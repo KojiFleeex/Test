@@ -182,7 +182,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     Bx(g, 9, 1.0, .05, panel, 0, .5, BZ + .17);
     for (const sd of [-1, 1]) { const sw = Bx(g, .3, H, 10, plaster, sd * 4.5, H / 2, 1.5); Bx(g, .05, 1.0, 10, panel, sd * 4.33, .5, 1.5); }
     // ceiling + beams
-    Bx(g, 9.3, .2, 10.2, mat('#4A2E1A'), 0, H + .1, 1.5);
+    Bx(g, 9.3, .2, 10.2, mat('#8A6A4A'), 0, H + .1, 1.5);
     for (const z of [-2.6, -.6, 1.4, 3.4, 5.4]) Bx(g, 9, .3, .3, mat('#5A3A22', { map: P.woodTex('#5A3A22', { seed: 3 }) }), 0, H - .15, z);
     // windows: frames, mullion/transom, leaded diamonds, vista behind, light shafts
     const vmat = new THREE.MeshBasicMaterial({ map: goldenVista, color: new THREE.Color(1.5, 1.4, 1.3), toneMapped: false });
@@ -238,7 +238,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       put(g, P.paintingFrame({ w: .8, h: 1.0, seed: 61 }), RX - .1, 3.1, 1.2, -PI / 2);
     }
     // ceiling curiosities: stuffed crocodile + iron chandelier
-    { const cr = new THREE.Group(); put(g, cr, -1.2, 3.75, -1.7, .25, .62); const gm = mat('#6E8A3A', { roughness: .8 }), gd = mat('#4E6A2A');
+    { const cr = new THREE.Group(); put(g, cr, 1.6, 3.8, .8, -.35, .62); const gm = mat('#6E8A3A', { roughness: .8 }), gd = mat('#4E6A2A');
       const body = mesh(cr, new THREE.CapsuleGeometry(.22, 1.1, 6, 12), gm, 0, 0, 0); body.rotation.z = PI / 2; body.scale.set(1, 1, .8);
       const snout = Bx(cr, .7, .12, .22, gm, -1.0, -.03, 0); const jaw = Bx(cr, .6, .06, .2, gd, -.95, -.11, 0);
       const tail = mesh(cr, new THREE.ConeGeometry(.18, 1.3, 10), gm, 1.25, 0, 0); tail.rotation.z = PI / 2;
@@ -246,7 +246,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       for (const x of [-.95, -.7]) Sp(cr, .035, mat('#F2B632'), x + .2, .1, .08 * (x > -.8 ? 1 : -1));
       for (let i = 0; i < 8; i++) Bx(cr, .08, .05, .1, gd, -.5 + i * .22, .2, 0);
       for (const x of [-.5, .6]) Cy(cr, .008, .008, .7, mat('#C9B99A'), x, .5, 0, 6, false);
-      put(g, P.chandelier({ radius: .55, arms: 6, tiers: 1, drop: .8, light: false }), 1.9, H, .9);
+      put(g, P.chandelier({ radius: .55, arms: 6, tiers: 1, drop: .8, light: false }), -1.4, H, 1.8);
     }
     // ---- main workbench (center) with instruments ----
     const bench = new THREE.Group(); put(g, bench, 0, 0, -.6); labA.bench = bench;
@@ -321,7 +321,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     const brickT = T(256, 256, (c, w, h) => { c.fillStyle = '#3A2018'; c.fillRect(0, 0, w, h); const r = P.rng(3); for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { c.fillStyle = `hsl(${10 + r() * 12},${40 + r() * 15}%,${26 + r() * 12}%)`; c.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); } });
     const brickM = mat('#fff', { map: rep(brickT, 36, 18), roughness: .95, side: THREE.DoubleSide });
     const cone = mesh(g, new THREE.CylinderGeometry(1.8, 7.2, 15, 36, 1, true), brickM, 0, 7.5, 0); cone.receiveShadow = true;
-    const flo = mesh(g, new THREE.CircleGeometry(7.3, 36), mat('#fff', { map: rep(brickT, 6, 6), roughness: .9 }), 0, .005, 0); flo.rotation.x = -PI / 2;
+    const flo = mesh(g, new THREE.CircleGeometry(7.3, 36), mat('#fff', { map: rep(T(128, 128, (c, w, h) => { c.fillStyle = '#4A3A30'; c.fillRect(0, 0, w, h); const r = P.rng(6); for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = `hsl(${20 + r() * 15},${15 + r() * 15}%,${30 + r() * 14}%)`; c.fillRect(x * 32 + 2, y * 32 + 2, 28, 28); } }), 14, 14), roughness: .9 }), 0, .005, 0); flo.rotation.x = -PI / 2;
     // smoky dark top cap
     const cap = mesh(g, new THREE.CircleGeometry(1.8, 24), new THREE.MeshBasicMaterial({ color: '#1A1A30' }), 0, 14.9, 0, false); cap.rotation.x = PI / 2;
     // back arch doorway with dusk vista (z=-6.9)
@@ -329,11 +329,11 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       const fs = archShape(3.3, 4.0); fs.holes.push(archShape(2.6, 3.6)); mesh(ar, new THREE.ExtrudeGeometry(fs, { depth: .3, bevelEnabled: false }), mat('#7A4A34'), 0, 0, -.05);
       const signT = T(512, 128, (c, w, h) => { c.fillStyle = '#2E1C10'; c.fillRect(0, 0, w, h); c.fillStyle = '#F2C36A'; c.font = 'bold 64px Georgia, serif'; c.textAlign = 'center'; c.fillText('GLASS HOUSE', w / 2, 88); });
       mesh(ar, new THREE.PlaneGeometry(2.4, .6), mat('#fff', { map: signT }), 0, 4.5, .3, false);
-      const cool = new THREE.PointLight('#6F8CFF', 4, 9, 1.4); cool.position.set(0, 2, 1.2); ar.add(cool); glA.door = ar; }
+      const cool = new THREE.PointLight('#6F8CFF', 10, 12, 1.2); cool.position.set(0, 2, 1.2); ar.add(cool); glA.door = ar; }
     // central furnace with 4 glory holes
     const fur = new THREE.Group(); put(g, fur, 0, 0, -.6); glA.furnace = fur;
     { const fm = mat('#fff', { map: rep(brickT, 4, 2), roughness: .9 });
-      Cy(fur, 1.7, 1.85, 2.4, fm, 0, 1.2, 0, 28); const dome = mesh(fur, new THREE.SphereGeometry(1.7, 28, 12, 0, TAU, 0, PI / 2), fm, 0, 2.4, 0); dome.scale.y = .55;
+      Cy(fur, 1.7, 1.85, 2.4, fm, 0, 1.2, 0, 28); const dome = mesh(fur, new THREE.SphereGeometry(1.7, 28, 12, 0, TAU, 0, PI / 2), fm, 0, 2.4, 0); fur.scale.set(.78, 1, .78); dome.scale.y = .55;
       Cy(fur, .55, .7, 11, mat('#2A1A14'), 0, 8, 0, 16); Cy(fur, 1.95, 1.95, .25, mat('#5A3A2A'), 0, .12, 0, 28);
       const hot = glow('#FF8A2A', 2.6);
       for (let i = 0; i < 4; i++) { const a = i * PI / 2; const hx = Math.sin(a) * 1.76, hz = Math.cos(a) * 1.76;
@@ -348,12 +348,12 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     }
     // glassmaker's chairs (bench with long arms) + marver + tools
     const gchair = (x, z, ry) => { const c = new THREE.Group(); put(g, c, x, 0, z, ry); const wm = mat('#6B4226'); Bx(c, 1.4, .08, .4, wm, 0, .55, 0); for (const s of [-1, 1]) { Bx(c, .08, .55, .35, wm, s * .6, .27, 0); Bx(c, .08, .08, 1.6, wm, s * .62, .75, .2); Bx(c, .06, .2, .06, wm, s * .62, .65, -.5); } return c; };
-    gchair(2.9, 2.3, -.5); gchair(-2.9, 2.2, .5);
+    gchair(-2.7, 2.0, .5); gchair(2.9, -2.4, -2.2);
     { const mv = new THREE.Group(); put(g, mv, -1.4, 0, 3.6, .2); Bx(mv, .9, .08, .5, mat('#9AA0AA', { metalness: .9, roughness: .25 }), 0, .82, 0); for (const sx of [-.38, .38]) for (const sz of [-.18, .18]) Bx(mv, .07, .8, .07, mat('#5A3A22'), sx, .4, sz); glA.marver = mv; }
     // WATER TROUGH (drop-making, story prop)
-    { const tr = new THREE.Group(); put(g, tr, 2.4, 0, 4.4, -.3); const wm = mat('#fff', { map: P.woodTex('#7A4E2D', { seed: 19 }) });
+    { const tr = new THREE.Group(); put(g, tr, 1.9, 0, 3.7, -.3); const wm = mat('#fff', { map: P.woodTex('#7A4E2D', { seed: 19 }) });
       Bx(tr, 1.5, .08, .6, wm, 0, .45, 0); for (const s of [-1, 1]) { Bx(tr, 1.5, .5, .06, wm, 0, .7, s * .3); Bx(tr, .06, .5, .6, wm, s * .75, .7, 0); } for (const s of [-1, 1]) Bx(tr, .1, .45, .5, mat('#5A3A22'), s * .6, .22, 0);
-      const w = mesh(tr, new THREE.PlaneGeometry(1.42, .52), mat('#2E6FC0', { roughness: .08, metalness: .25, envMapIntensity: 2 }), 0, .86, 0); w.rotation.x = -PI / 2; glA.water = w; glA.trough = tr;
+      const w = mesh(tr, new THREE.PlaneGeometry(1.42, .52), mat('#4F8FE0', { roughness: .08, metalness: .2, envMapIntensity: 2.5 }), 0, .86, 0); w.rotation.x = -PI / 2; glA.water = w; glA.trough = tr;
       for (let i = 0; i < 4; i++) { const d = new THREE.Group(); put(tr, d, -.5 + i * .25, .51, (i % 2 - .5) * .2, i); Sp(d, .03, glassM('#E9F7FF', .7), 0, 0, 0, false); }
     }
     // annealing oven (lehr) along the right wall
@@ -385,11 +385,16 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       Cy(pp, .012, .012, 1.4, pipeM, 0, .7, 0, 6, false); const gb = Sp(pp, .07, gobM, 0, 1.42, 0, false); gb.scale.set(1, 1.2, 1);
       return m;
     };
-    glA.workers = [blower(1.9, 1.6, false, 'smug'), blower(-2.0, 1.7, true, 'neutral'),
+    glA.workers = [blower(1.3, 2.0, false, 'smug'), blower(-1.8, 1.6, true, 'neutral'),
       person(g, 'guard', -1.1, -2.9, { h: 1.72, ry: 0, looks: { idle: ['guard', 'neutral', 'carry'], laugh: ['guard', 'laugh', 'laugh'], shocked: ['guard', 'shocked', 'idle'] } }),
       person(g, 'court3', 3.9, 3.4, { h: 1.45, mirror: true, looks: { idle: ['court3', 'happy', 'carry'], laugh: ['court3', 'laugh', 'laugh'], shocked: ['court3', 'shocked', 'idle'] } })];
     glass.userData.mode = 'idle'; glass.setMode = (m) => { glass.userData.mode = m; };
     glass.userData.update = (t) => animCards(glA.workers, t, glass.userData.mode);
+    // extra dressing on the left/back arc (visible in glassWide)
+    put(g, P.barrel({ seed: 31 }), -4.6, 0, -.3); put(g, P.barrel({ seed: 32 }), -4.0, 0, .5); put(g, P.crate({ size: .7, seed: 33 }), -3.4, 0, -3.6, .4); put(g, P.crate({ size: .5, seed: 34 }), -3.4, .7, -3.6, -.2);
+    put(g, P.scrollPile({ mode: 'basket', seed: 35 }), -2.9, 0, -.6); put(g, P.table({ w: 1.4, d: .7, cloth: false, items: false, seed: 36 }), -4.4, 0, 1.9, 1.2);
+    { const tb = new THREE.Group(); put(g, tb, -4.4, .82, 1.9, 1.2); const cols = ['#5FC28A', '#4FA3E8', '#E8A33A', '#E6F2FF']; for (let i = 0; i < 6; i++) { const b = Cy(tb, .06, .08, .25 + (i % 3) * .08, glassM(cols[i % 4], .75), -.5 + i * .2, .15, (i % 2) * .15, 12, false); } }
+    for (const [x, z] of [[-3.8, .5], [3.6, 1.8], [-.5, 4.6]]) { const lp = new THREE.Group(); put(g, lp, x, 3.6, z); Cy(lp, .006, .006, 1.2, iron, 0, .6, 0, 4, false); Bx(lp, .22, .3, .22, mat('#2A2A2A', { metalness: .6 }), 0, -.1, 0); mesh(lp, new THREE.BoxGeometry(.16, .22, .16), glow('#FFD27A', 2), 0, -.1, 0, false); }
     const amb = new THREE.PointLight('#FFB070', 6, 16, 1.0); amb.position.set(0, 7, 4); g.add(amb);
   }
 
@@ -457,27 +462,27 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     { const sp = new THREE.Group(); put(g, sp, 62, .9, -125, .15); Bx(sp, 60, 16, 13, mat('#D6C6A6'), 0, 8, 0); mesh(sp, prism(60, 6, 13), mat('#5E6A7A'), 0, 16, 0); Bx(sp, 14, 34, 14, mat('#D6C6A6'), -6, 17, 0); for (const s of [-1, 1]) for (const t of [-1, 1]) Cy(sp, .6, .6, 4, mat('#D6C6A6'), -6 + s * 6.5, 36, t * 6.5, 6); }
     { const ab = new THREE.Group(); put(g, ab, -78, .9, -95, -.2); Bx(ab, 30, 14, 10, mat('#C9B99A'), 0, 7, 0); mesh(ab, prism(30, 5, 10), mat('#5E6A7A'), 0, 14, 0); for (const s of [-1, 1]) Bx(ab, 5, 24, 5, mat('#C9B99A'), 16, 12, s * 3.5); }
     // boats: royal barge (signature), wherries with boatmen, sailing barges
-    exA.boats = [];
+    exA.boats = []; exA.people = [];
     const hull = (L, Wd, Hh, col) => { const s = new THREE.Shape(); s.moveTo(-L / 2, Hh); s.quadraticCurveTo(-L / 2 + L * .1, 0, -L / 2 + L * .25, 0); s.lineTo(L / 2 - L * .2, 0); s.quadraticCurveTo(L / 2, 0, L / 2 + L * .05, Hh * 1.2); s.closePath(); const geo = new THREE.ExtrudeGeometry(s, { depth: Wd, bevelEnabled: true, bevelThickness: .1, bevelSize: .1, bevelSegments: 1 }); geo.translate(0, 0, -Wd / 2); return new THREE.Mesh(geo, mat(col)); };
     const boat = (x, z, ry, kind) => { const b = new THREE.Group(); put(g, b, x, 0, z, ry); b.userData.base = [x, z, ry, exA.boats.length];
       if (kind === 'royal') { const h = hull(8, 2.2, .9, '#8E1A22'); h.position.y = -.35; h.castShadow = true; b.add(h); Bx(b, 8.2, .12, .3, mat(P.PAL.gold, { metalness: .7, roughness: .3 }), 0, .6, 1.15); Bx(b, 8.2, .12, .3, mat(P.PAL.gold, { metalness: .7, roughness: .3 }), 0, .6, -1.15);
         Bx(b, 3.2, .1, 2.0, mat('#B3242C'), 1.3, 2.3, 0); for (const sx of [-.2, 2.8]) for (const sz of [-.9, .9]) Cy(b, .05, .05, 1.7, mat(P.PAL.gold, { metalness: .7 }), sx, 1.45, sz, 6); Sp(b, .25, mat(P.PAL.gold, { metalness: .8, roughness: .3 }), -4.2, 1.3, 0);
         for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const o = Cy(b, .04, .04, 3, mat('#C9A46A'), -2.5 + i * .9, .3, s * 1.9, 5); o.rotation.x = s * 1.2; }
         const f = mesh(b, new THREE.PlaneGeometry(1.6, 1, 6, 1), new THREE.MeshStandardMaterial({ map: flagT, side: THREE.DoubleSide }), -3.2, 2.6, 0, false); Cy(b, .04, .04, 2.6, iron, -4, 1.6, 0, 5); f.userData.base = f.geometry.attributes.position.array.slice(); exA.flags.push(f); exA.barge = b;
-        person(b, 'king', 1.3, 0, { h: 1.6, ry: 0, looks: { idle: ['king', 'smug', 'idle'] } }); person(b, 'prince', -.6, 0, { h: 1.5, ry: 0, looks: { idle: ['prince', 'happy', 'wave'] } }); }
-      else if (kind === 'wherry') { const h = hull(4, 1.2, .55, '#7A4E2D'); h.position.y = -.2; h.castShadow = true; b.add(h); person(b, R() < .5 ? 'court3' : 'guard', 0, 0, { h: 1.3, ry: 0, y: .15, looks: { idle: [R() < .5 ? 'court3' : 'guard', 'neutral', 'carry'] } }); for (const s of [-1, 1]) { const o = Cy(b, .03, .03, 2.4, mat('#C9A46A'), .3, .3, s * .9, 5); o.rotation.x = s * 1.1; } }
+        exA.people.push(person(b, 'king', 1.3, 0, { h: 1.6, ry: 0, looks: { idle: ['king', 'smug', 'idle'] } }), person(b, 'prince', -.6, 0, { h: 1.5, ry: 0, looks: { idle: ['prince', 'happy', 'wave'] } })); }
+      else if (kind === 'wherry') { const h = hull(4, 1.2, .55, '#7A4E2D'); h.position.y = -.2; h.castShadow = true; b.add(h); { const rl = R() < .5 ? 'court3' : 'guard'; exA.people.push(person(b, rl, 0, 0, { h: 1.3, ry: 0, y: .15, looks: { idle: [rl, 'neutral', 'carry'] } })); } for (const s of [-1, 1]) { const o = Cy(b, .03, .03, 2.4, mat('#C9A46A'), .3, .3, s * .9, 5); o.rotation.x = s * 1.1; } }
       else { const h = hull(9, 2.6, 1.0, '#4A3424'); h.position.y = -.4; h.castShadow = true; b.add(h); Cy(b, .12, .15, 9, mat('#5A3A22'), 0, 4.8, 0, 8); const sail = mesh(b, new THREE.PlaneGeometry(4.2, 6.5, 4, 4), new THREE.MeshStandardMaterial({ color: '#C8743A', side: THREE.DoubleSide, roughness: .9 }), 1.0, 5.2, 0, true); sail.rotation.y = .2; Bx(b, 5, .15, .15, mat('#5A3A22'), 1.0, 8.4, 0); }
       exA.boats.push(b); return b; };
     boat(-6, -10, .1, 'royal'); boat(9, -4, -.4, 'wherry'); boat(-18, 2, .5, 'wherry'); boat(20, -14, .2, 'wherry'); boat(32, -6, -.1, 'sail'); boat(-34, -16, .15, 'sail');
     // foreground: near-bank wooden jetty with posts, barrels, rope, mooring (bottom-left occluder)
-    { const j = new THREE.Group(); put(g, j, -5.5, 0, 25, .25); const wm = mat('#fff', { map: P.woodTex('#7A5A3A', { planks: 6, seed: 2 }) }); Bx(j, 5, .25, 9, wm, 0, 1.0, 0); for (const sx of [-2.3, 2.3]) for (const sz of [-4, -1.3, 1.4, 4]) Cy(j, .18, .2, 2.4, mat('#5A3A22'), sx, .3, sz, 8);
+    { const j = new THREE.Group(); put(g, j, -3.2, 0, 25, .25); const wm = mat('#fff', { map: P.woodTex('#7A5A3A', { planks: 6, seed: 2 }) }); Bx(j, 5, .25, 9, wm, 0, 1.0, 0); for (const sx of [-2.3, 2.3]) for (const sz of [-4, -1.3, 1.4, 4]) Cy(j, .18, .2, 2.4, mat('#5A3A22'), sx, .3, sz, 8);
       put(j, P.barrel({ seed: 7 }), -1.4, 1.12, -2.8); put(j, P.barrel({ seed: 8 }), -.6, 1.12, -3.3); put(j, P.crate({ size: .8, seed: 9 }), -1.6, 1.12, -1.5, .3);
       const rope = mesh(j, new THREE.TorusGeometry(.35, .08, 6, 20), mat('#C9A46A'), 1.2, 1.2, -3, true); rope.rotation.x = PI / 2; Cy(j, .16, .2, 1.2, mat('#3A2A1A'), 2.0, 1.6, -4.0, 8);
-      person(j, 'court2', .4, -2.0, { h: 1.6, ry: -.3, looks: { idle: ['court2', 'happy', 'wave'] } }); }
+      exA.people.push(person(j, 'court2', .4, -2.0, { h: 1.6, ry: -.3, looks: { idle: ['court2', 'happy', 'wave'] } })); }
     // gulls
     const gullT = T(64, 32, (c, w, h) => { c.strokeStyle = '#2A2A3A'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(4, 12); c.quadraticCurveTo(18, 2, 32, 18); c.quadraticCurveTo(46, 2, 60, 12); c.stroke(); });
     exA.gulls = []; for (let i = 0; i < 7; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gullT, transparent: true, fog: false })); s.scale.set(1.6, .8, 1); g.add(s); exA.gulls.push(s); }
-    ext.userData.update = (t) => {
+    ext.userData.update = (t) => { animCards(exA.people, t, 'idle');
       exA.boats.forEach(b => { const [x, z, ry, i] = b.userData.base; b.position.y = Math.sin(t * 1.3 + i) * .08; b.rotation.z = Math.sin(t * 1.1 + i * 2) * .025; b.rotation.x = Math.sin(t * .9 + i) * .015; });
       if (exA.barge) exA.barge.position.x = -6 + t * .25 % 30 * 0; // static by default; move with SETS.anchors if desired
       exA.flags.forEach((f, k) => { const p = f.geometry.attributes.position.array, b = f.userData.base; for (let i = 0; i < p.length; i += 3) { const u = b[i] + 1.2; p[i + 2] = Math.sin(u * 2.4 - t * 6 + k) * .18 * (u / 2.4); } f.geometry.attributes.position.needsUpdate = true; });
@@ -521,15 +526,15 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
   const anchors = {
     labBenchTop: W(LAB, 0, .95, -.6), labDropTray: W(LAB, -.45, 1.0, -.3), labHammer: W(LAB, .95, .99, -.25), labWindowL: W(LAB, -2.2, 2.3, -3.5),
     labSciSpot: W(LAB, -.6, 0, .25), labSci2Spot: W(LAB, .7, 0, .3),
-    glassFurnaceMouth: W(GLASS, 0, 1.35, 1.16), glassTroughWater: W(GLASS, 2.4, .86, 4.4), glassBlowerSpot: W(GLASS, 1.6, 0, 3.6),
+    glassFurnaceMouth: W(GLASS, 0, 1.35, 1.16), glassTroughWater: W(GLASS, 1.9, .86, 3.7), glassBlowerSpot: W(GLASS, 1.6, 0, 3.6),
     extBarge: W(EXT, -6, 1, -10), extStairs: W(EXT, -2, 1, -22), extPalace: W(EXT, 10, 6, -38),
   };
   const cam3 = (o, p, l, fov) => ({ pos: W(o, ...p), look: W(o, ...l), fov });
   const CAMS = {
     labWide: cam3(LAB, [.3, 2.1, 6.3], [0, 1.75, -2], 62), labWideEnd: cam3(LAB, [.2, 1.9, 4.6], [0, 1.6, -2], 56),
     labBench: cam3(LAB, [.4, 1.7, 2.6], [-.2, 1.1, -.6], 38), labWindow: cam3(LAB, [-3.2, 1.6, 1.8], [-1.0, 2.0, -3.5], 44),
-    glassWide: cam3(GLASS, [4.0, 1.9, 4.4], [-1.6, 1.9, -1.8], 64), glassHigh: cam3(GLASS, [2.4, 6.5, 4.2], [0, 1, -.5], 60),
-    glassTrough: cam3(GLASS, [2.9, 1.7, 6.2], [2.3, .9, 4.2], 40),
+    glassWide: cam3(GLASS, [4.1, 2.1, 4.2], [-2.4, 1.6, -1.2], 66), glassHigh: cam3(GLASS, [2.4, 6.5, 4.2], [0, 1, -.5], 60),
+    glassTrough: cam3(GLASS, [2.3, 1.75, 5.6], [1.8, .85, 3.6], 44),
     extEstablish: cam3(EXT, [-4, 7, 34], [6, 8, -30], 50), extEstablishEnd: cam3(EXT, [-2, 5, 22], [6, 6, -30], 46),
     extLow: cam3(EXT, [-10, 1.6, 8], [0, 3, -30], 42),
   };

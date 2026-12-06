@@ -45,6 +45,9 @@ LOUD = {
     "pop": -23, "ting": -23, "tick": -24, "desat": -23, "sparkle": -25,
     "steps": -24, "bubbles": -24, "counter": -24, "reel": -25, "clockspin": -24,
     "tick_loop": -26, "laughs": -26, "room": -38,
+    # v3 additions (measured on the reference shorts, see autocue.py)
+    "impact": -18, "rubble": -18, "run_steps": -23, "bloop": -21, "clink": -22,
+    "swish": -22, "waves": -27, "wind": -30, "bed_curious": -26,
 }
 
 
@@ -595,6 +598,108 @@ def sfx(name, dur=None, seed=0):
         out = verb(out, .45, 1.0, 3500, rng)[: _N(n) + _N(.5)]
         return _finish(out, name, lpf=5500, fade_in=.03, fade_out=.3)
 
+    # ------------------------------------------------------------ v3 additions
+    if name == "impact":  # refs' main hit: short, LOW-dominant (60-75% of energy < 150 Hz), soft top
+        n = .6
+        t = _t(n)
+        x = _thump(rng, n, 230, 75, .07, noise_lp=1100, noise_tau=.025, sweep_tau=.02)
+        x += .25 * chirp(52 + 40 * np.exp(-t / .04)) * adsr(n, .002, .12)
+        x += modal([310, 540, 830], [.5, .3, .15], [.04, .025, .015], n, rng, .0008)
+        x += bp(pink(len(t), rng), 400, 2500) * adsr(n, .0008, .01) * .35
+        x = verb(x, .2, .45, 2000, rng)[: len(t)]
+        return _finish(x, name, lpf=4500, hpf=28, fade_out=.1)
+
+    if name == "rubble":  # collapse / debris: low rumble swell + many stone knocks + gravel hiss
+        n = dur or 1.6
+        t = _t(n); u = t / n
+        e = np.minimum(1, t / .12) * np.exp(-2.2 * u)
+        out = lp(brown(len(t), rng), 180) * e * 1.2
+        out += bp(pink(len(t), rng), 700, 5000) * e ** 1.5 * .25
+        x0 = 0.0
+        while x0 < n - .15:
+            x0 += rng.exponential(.035 + .09 * x0 / n)
+            if x0 >= n - .15: break
+            k = modal([rng.uniform(180, 700) * r for r in (1, 1.7, 2.9)], [1, .5, .2], [.025, .015, .008], .12, rng, .0006)
+            place(out, _N(x0), k * rng.uniform(.2, 1) * np.exp(-x0 / (n * .5)) * .6)
+        out = verb(out, .3, .9, 2500, rng)[: len(t)]
+        return _finish(out, name, lpf=6000, hpf=28, fade_in=.01, fade_out=.25)
+
+    if name == "run_steps":  # quick cartoon running feet (~5 steps/s), falling-pitch patter
+        n = dur or 1.6
+        out = np.zeros(_N(n))
+        x0 = .0; i = 0
+        while x0 < n - .1:
+            k = .09; t = _t(k)
+            f = 650 + 800 * np.exp(-t / .02)
+            st = chirp(f) * adsr(k, .001, .018) * .5 + _thump(rng, k, 160, 90, .02, noise_lp=1200, noise_tau=.008, sweep_tau=.01)
+            place(out, _N(x0), st * (1 if i % 2 else .8) * rng.uniform(.85, 1))
+            x0 += rng.normal(.19, .01); i += 1
+        return _finish(verb(out, .15, .35, 3000, rng)[: len(out)], name, lpf=6000, fade_out=.05)
+
+    if name == "bloop":  # cartoon pop-off / take-away: descending pitched pluck 1.5k -> 450 Hz in ~0.15 s
+        n = .3
+        t = _t(n)
+        f = 450 + 1050 * np.exp(-t / .05)
+        x = chirp(f) * adsr(n, .002, .07) + .3 * chirp(2 * f) * adsr(n, .002, .03)
+        x += .4 * _thump(rng, n, 140, 80, .03, noise_lp=500, noise_tau=.01, sweep_tau=.01)
+        return _finish(x, name, lpf=5000, fade_out=.06)
+
+    if name == "clink":  # small metal (bronze) object: bright harmonic-ish ring, ~0.4 s
+        n = .8
+        f0 = 1180 * rng.uniform(.97, 1.03)
+        x = modal([f0, f0 * 2.02, f0 * 2.98, f0 * 4.1, f0 * 5.4], [1, .55, .3, .15, .06], [.25, .12, .07, .04, .02], n, rng, .00025, detune=.003)
+        x += .25 * bp(white(_N(n), rng), 1500, 6000) * adsr(n, .0002, .002)
+        return _finish(verb(x, .15, .5, 6000, rng)[: _N(n)], name, lpf=7000, harsh_cut=-4, fade_out=.12)
+
+    if name == "swish":  # short light whoosh (0.3 s) for small fast moves / pop-ins of objects
+        n = dur or .3
+        x = _whoosh(rng, n)
+        return _finish(x, name, lpf=8000, fade_in=.015, fade_out=.04)
+
+    if name in ("waves", "wind"):  # location ambience: slow noise swells (sea wash / wind gusts)
+        n = dur or 6.0
+        t = _t(n)
+        if name == "waves":
+            per = 4.5
+            sw = .35 + .65 * np.clip(np.sin(np.pi * ((t / per + rng.uniform()) % 1)) ** 3, 0, 1)
+            fc = 500 + 2500 * sw
+            x = tv_bandpass(pink(len(t), rng), fc, 2.5) * sw + .4 * lp(brown(len(t), rng), 200) * sw
+        else:
+            g = lp(rng.standard_normal(len(t)), .6); g = (g - g.min()) / (np.ptp(g) + 1e-9)
+            x = tv_bandpass(pink(len(t), rng), 300 + 900 * g, 1.2) * (.4 + .6 * g)
+        e = np.minimum(1, t / .8) * np.minimum(1, (n - t) / .8)
+        return _finish(x * e, name, lpf=7000, fade_in=.3, fade_out=.3)
+
+    if name == "bed_curious":  # light, NOT sad music bed: G-major pentatonic, 100 bpm, no drums
+        n = dur or 16.0
+        out = np.zeros(_N(n) + _N(3))
+        bpm = 100; beat = 60 / bpm; bar = 4 * beat
+        hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+        chords = [[55, 59, 62, 66], [52, 55, 59, 62], [48, 55, 59, 64], [50, 54, 57, 62]]  # Gmaj7 Em7 Cmaj9 D
+        mel = [[74, 71, 67, 71, 74, 76, 74, 71], [71, 67, 64, 67, 71, 74, 71, 67], [72, 71, 67, 64, 67, 71, 72, 76], [74, 69, 66, 69, 74, 78, 76, 74]]
+        nb = int(np.ceil(n / bar)) + 1
+        for b in range(nb):
+            ci = b % 4; t0 = b * bar
+            # soft sustained pad (few harmonics, slow attack) -> refs' bed is sustained & rich
+            L = bar + .6; t = _t(L)
+            pad = sum(np.sin(2 * np.pi * hz(m) * d * t + rng.uniform(0, 6.3)) * (1 if h == 1 else .25 / h)
+                      for m in chords[ci] for d in (1, 1.003) for h in (1, 2, 3))
+            pad *= np.minimum(1, t / .35) * np.minimum(1, (L - t) / .5) * .05
+            place(out, _N(t0), lp(pad, 2500))
+            # bass (warm pluck) on beats 1 and 3
+            for j in (0, 2):
+                m = chords[ci][0] - 12; tb = _t(.6)
+                bs = sum(np.sin(2 * np.pi * hz(m) * h * tb) * np.exp(-tb * (4 + 3 * h)) / h for h in range(1, 5))
+                place(out, _N(t0 + j * beat), bs * np.minimum(1, tb / .004) * .22)
+            # marimba/pizzicato-like melody in eighths, every other bar sparser
+            for j, m in enumerate(mel[ci]):
+                if b % 2 == 1 and j % 2 == 1: continue
+                pl_ = modal([hz(m), hz(m) * 3.9, hz(m) * 9.2], [1, .18, .05], [.22, .05, .015], .7, rng, .0006)
+                place(out, _N(t0 + j * beat / 2 + rng.normal(0, .004)), pl_ * .16 * rng.uniform(.8, 1))
+        out = verb(out, .25, 1.2, 4000, rng)[: _N(n)]
+        out *= np.minimum(1, _t(n) / .05)
+        return _finish(out, name, lpf=7000, hpf=60, fade_in=.02, fade_out=.25)
+
     if name in ("room", "roomtone", "room_tone"):
         n = dur or 4.0
         t = _t(n)
@@ -607,7 +712,8 @@ def sfx(name, dur=None, seed=0):
 
 NAMES = ["whoosh", "whoosh_down", "riser", "rewind", "pop", "pop_big", "boom", "slam", "thud", "clunk",
          "tick", "tick_loop", "reel", "clockspin", "counter", "reelstop", "clang", "ting", "sparkle", "chime",
-         "notif", "fail", "bubbles", "desat", "boing", "sizzle", "crack", "shatter", "press", "steps", "laughs", "room"]
+         "notif", "fail", "bubbles", "desat", "boing", "sizzle", "crack", "shatter", "press", "steps", "laughs", "room",
+         "impact", "rubble", "run_steps", "bloop", "clink", "swish", "waves", "wind", "bed_curious"]
 
 if __name__ == "__main__":
     import sys, soundfile as sf, os

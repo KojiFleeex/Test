@@ -118,10 +118,17 @@ const ICON = {
     g.lineCap = 'round'; const P = () => { g.beginPath(); g.moveTo(w * .5, h * .95); g.bezierCurveTo(w * .1, h * .7, w * .9, h * .5, w * .5, h * .3); g.bezierCurveTo(w * .25, h * .18, w * .55, h * .08, w * .6, h * .04); };
     P(); g.strokeStyle = 'rgba(70,80,95,.85)'; g.lineWidth = w * .2; g.stroke(); P(); g.strokeStyle = '#FFFFFF'; g.lineWidth = w * .13; g.stroke();
   },
-  crown: (g, w, h) => { // cartoon splash crown
-    const P = () => { g.beginPath(); g.moveTo(w * .05, h * .95); const n = 7; for (let i = 0; i <= n; i++) { const x = w * (.1 + .8 * i / n), tip = h * (i % 2 ? .45 : .08 + .1 * Math.abs(i - n / 2) / n * 2); g.quadraticCurveTo(x - w * .05, h * .7, x, tip); g.quadraticCurveTo(x + w * .04, h * .62, x + w * .05, h * .75); } g.lineTo(w * .95, h * .95); g.closePath(); };
-    g.lineJoin = 'round'; P(); g.fillStyle = '#E8F7FF'; g.fill(); g.lineWidth = w * .03; g.strokeStyle = '#1B3A6B'; g.stroke();
-    g.save(); P(); g.clip(); g.fillStyle = '#9FD3F5'; g.fillRect(0, h * .78, w, h); g.restore(); P(); g.stroke();
+  crown: (g, w, h) => { // cartoon splash crown: rounded tongues leaning outward + flying droplets, inked
+    const sh = [[.5, .8, .42, .13, 0]]; // [x, y, rx, ry, rot] ellipses (base pool)
+    const tongues = [[-.34, .5, -.5], [-.18, .36, -.22], [0, .3, 0], [.18, .36, .22], [.34, .5, .5]];
+    for (const [dx, top, rot] of tongues) sh.push([.5 + dx, (top + .8) / 2, .055, (.8 - top) / 2 + .03, rot]);
+    const drops = tongues.map(([dx, top, rot], i) => [.5 + dx * 1.25 + Math.sin(rot) * .05, top - .1 - (i % 2) * .05, .028 + (i % 2) * .01]);
+    const E = (x, y, rx, ry, r, grow) => { g.beginPath(); g.ellipse(x * w, y * h, rx * w + grow, ry * h + grow, r, 0, Math.PI * 2); g.fill(); };
+    g.fillStyle = '#1B3A6B'; for (const e of sh) E(...e, w * .022); for (const [x, y, r] of drops) E(x, y, r, r * 1.25, 0, w * .022);
+    g.fillStyle = '#8CC9F2'; for (const e of sh) E(...e, 0); for (const [x, y, r] of drops) E(x, y, r, r * 1.25, 0, 0);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#EAF8FF';
+    for (const [x, y, rx, ry, r] of sh) E(x - .015, y - .02, rx * .7, ry * .8, r, 0); for (const [x, y, r] of drops) E(x - .006, y - .008, r * .6, r * .7, 0, 0);
+    g.globalCompositeOperation = 'source-over';
   },
 };
 const iconTex = (k) => ctex('icon|' + k, 256, 256, ICON[k]);
@@ -477,11 +484,11 @@ export function glassShatter(t0, pos, opts = {}) {
   const sg = new THREE.TetrahedronGeometry(1, 0); sg.scale(1, .22, .6);
   const sm = new THREE.MeshStandardMaterial({ color: o.shardColor, metalness: .1, roughness: .06, envMapIntensity: 3, transparent: true, opacity: .92, emissive: '#A8DCFF', emissiveIntensity: .25 });
   const shards = noOutline(new THREE.InstancedMesh(sg, sm, o.shards)); shards.visible = false; root().add(shards);
-  const sd = [...Array(o.shards)].map(() => ({ v: randDir(R).multiplyScalar((.25 + Math.pow(R(), 1.5) * 1.1) * o.speed * sc), s: (.003 + Math.pow(R(), 2) * .012) * sc, r: V3(R() - .5, R() - .5, R() - .5).multiplyScalar(40), o: V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius * 1.5) }));
-  const glit = streakSystem([...Array(o.glitter)].map(() => ({ p: P.clone().add(V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius)), v: randDir(R).multiplyScalar((.2 + R() * .9) * o.speed * sc), t0: R() * .05, life: .8 + R() * 1.6, w: (.004 + R() * .006) * sc, stretch: 0, color: col('#FFFFFF') })),
+  const sd = [...Array(o.shards)].map(() => ({ v: randDir(R).multiplyScalar((.25 + Math.pow(R(), 1.5) * 1.1) * o.speed * sc), s: (.002 + Math.pow(R(), 2.5) * .008) * sc, r: V3(R() - .5, R() - .5, R() - .5).multiplyScalar(40), o: V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius * 1.5) }));
+  const glit = streakSystem([...Array(o.glitter)].map(() => ({ p: P.clone().add(V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius)), v: randDir(R).multiplyScalar((.2 + R() * .9) * o.speed * sc), t0: R() * .05, life: .8 + R() * 1.6, w: (.0025 + R() * .004) * sc, stretch: 0, color: col('#FFFFFF') })),
     { additive: true, shape: 3, drag: 2.2, grav: V3(0, -.35 * sc, 0), minLen: 2, twinkle: .85 });
-  const powder = streakSystem([...Array(o.powder)].map(() => ({ p: P.clone().add(V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius * .8)), v: randDir(R).multiplyScalar((.15 + R() * .5) * o.speed * sc), t0: R() * .1, life: 1.6 + R() * 1.6, w: (.012 + R() * .02) * sc, stretch: 0, color: col('#E3F1FF') })),
-    { additive: false, shape: 2, drag: 3.5, grav: V3(0, .02, 0), minLen: 2, opacity: .28, fadeIn: .06 });
+  const powder = streakSystem([...Array(o.powder)].map(() => ({ p: P.clone().add(V3(R() - .5, R() - .5, R() - .5).multiplyScalar(o.radius * .8)), v: randDir(R).multiplyScalar((.15 + R() * .5) * o.speed * sc), t0: R() * .1, life: 1.6 + R() * 1.6, w: (.006 + R() * .012) * sc, stretch: 0, color: col('#E3F1FF') })),
+    { additive: false, shape: 2, drag: 3.5, grav: V3(0, .02, 0), minLen: 2, opacity: .22, fadeIn: .06 });
   const fx = {
     update(tt) {
       const t = this.clock(tt), d = t - t0;
@@ -492,7 +499,7 @@ export function glassShatter(t0, pos, opts = {}) {
         else { line.visible = false; head.hide(); }
       }
       if (d < 0) { shards.visible = false; glit.visible = powder.visible = false; flash.hide(); return; }
-      if (o.flash && d < .15) { const k = d < .067 ? 1 : 1 - (d - .067) / .083; const fc = col('#E8F6FF'); flash.set(0, P, .35 * sc * (1 + d * 6), null, 1, k, fc); flash.set(1, P, .6 * sc, null, 0, .8 * k, fc); } else flash.hide();
+      if (o.flash && d < .15) { const k = d < .067 ? 1 : 1 - (d - .067) / .083; const fc = col('#E8F6FF'); flash.set(0, P, .16 * sc * (1 + d * 6), null, 1, k, fc); flash.set(1, P, .3 * sc, null, 0, .7 * k, fc); } else flash.hide();
       shards.visible = true;
       sd.forEach((q, i) => {
         const dd = Math.min(d, 3), drag = 1.2, k = (1 - Math.exp(-drag * dd)) / drag;
