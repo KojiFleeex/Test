@@ -1,6 +1,6 @@
 // Short S01 — "The Glass Drop That Survives a Hammer"
 // World: royal hall (throne, columns, sun through windows), scholars' bench, glass furnace, x-ray void.
-import { THREE, scene, cam, bloom, renderer, envMap, W, H, clamp, lerp, prog, ease, easeOut, easeIn, hash, V, lerpV,
+import { THREE, scene, cam, bloom, grade, renderer, envMap, W, H, clamp, lerp, prog, ease, easeOut, easeIn, hash, V, lerpV,
   canvasTex, M, add, box, cyl, sphere, makeParticles, card, billboard, camAt, project, missingCards } from '../../engine3d/core.js';
 import { charSVG } from '../../engine3d/cast.js';
 
@@ -226,9 +226,10 @@ function reset(t) {
   gob.visible = true; gob.scale.set(1, 1, 1); gob.position.set(1.4, 1.2, .8); gobL.position.copy(gob.position); gobL.intensity = 4;
   for (const a of arrows) a.visible = false; spring.visible = false; tailRing.visible = false; xrHammer.visible = false;
   xr.scale.setScalar(1); xr.position.set(0, 0, 0); xr.rotation.set(0, 0, 0); xrCore.scale.setScalar(1); coreM.color.set('#FF8A2A'); xrShellM.opacity = .28; xrL.intensity = 25;
-  renderer.toneMappingExposure = 1.0; scene.fog.near = 18; scene.fog.far = 46;
+  renderer.toneMappingExposure = GR.exposure; const gu = grade.uniforms; gu.contrast.value = GR.contrast; gu.sat.value = GR.sat; gu.gain.value = GR.gain; gu.gamma.value = GR.gamma; gu.vignette.value = GR.vignette; gu.tint.value.set(...GR.tint); scene.fog.near = 18; scene.fog.far = 46;
 }
 const BLOOM = .35;
+export const GR = { exposure: .85, contrast: 1.3, sat: 1.18, gain: 1.0, gamma: 1.08, vignette: .35, tint: [1.02, 1.0, .96] };
 const hideCourt = () => { for (const k of ['court1', 'court2', 'court3', 'court4', 'court5', 'guard']) C[k].visible = false; };
 const bob = (t, s = 1, f = 9) => Math.abs(Math.sin(t * f)) * .04 * s;
 function wpos(obj) { return obj.getWorldPosition(new THREE.Vector3()); }

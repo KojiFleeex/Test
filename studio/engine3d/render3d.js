@@ -26,16 +26,17 @@ const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t
     for (const t of still.split(',').map(Number)) { fs.writeFileSync(path.join(epDir, 'stills', `t${t.toFixed(2)}.jpg`), await grab(page, t)); console.log('still', t); }
     await browser.close(); return;
   }
-  const page0 = await openPage(browser); const dur = await page0.evaluate(() => window.DUR); await page0.close();
-  const N = Math.ceil(dur * FPS); const per = Math.ceil(N / WORKERS);
+  const page0 = await openPage(browser); const dur = +(opt('dur') || await page0.evaluate(() => window.DUR)); const t0 = +(opt('from') || 0); await page0.close();
+  const N = Math.ceil((dur - t0) * FPS); const per = Math.ceil(N / WORKERS);
   const parts = [];
   await Promise.all([...Array(WORKERS)].map(async (_, w) => {
     const a = w * per, b = Math.min(N, a + per); if (a >= b) return;
     const file = path.join(epDir, `part${w}.mp4`); parts[w] = file;
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
-    const page = await openPage(browser);
-    for (let f = a; f < b; f++) { const buf = await grab(page, f / FPS); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if (w === 0 && f % 30 === 0) console.log(`w0 ${f - a}/${b - a}`); }
-    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await page.close();
+    const br = await chromium.launch({ args: FLAGS });
+    const page = await openPage(br);
+    for (let f = a; f < b; f++) { const buf = await grab(page, t0 + f / FPS); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if (w === 0 && f % 30 === 0) console.log(`w0 ${f - a}/${b - a}`); }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await br.close();
   }));
   await browser.close();
   const list = path.join(epDir, 'parts.txt'); fs.writeFileSync(list, parts.filter(Boolean).map(p => `file '${p}'`).join('\n'));

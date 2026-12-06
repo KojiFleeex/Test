@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 export { THREE };
 export const W = 1080, H = 1920;
@@ -26,6 +27,7 @@ export const cam = new THREE.PerspectiveCamera(40, W / H, .01, 400);
 const pmrem = new THREE.PMREMGenerator(renderer);
 export const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 scene.environment = envMap;
+scene.environmentIntensity = 0.5;
 
 const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
 export const composer = new EffectComposer(renderer, rt);
@@ -33,6 +35,26 @@ composer.addPass(new RenderPass(scene, cam));
 export const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .55, .82);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+// display-referred grade: lift/gamma/gain, S-curve contrast, saturation, warm/cool tint, vignette
+export const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, contrast: { value: 1.0 }, sat: { value: 1.0 }, gamma: { value: 1.0 }, gain: { value: 1.0 }, lift: { value: 0.0 },
+    tint: { value: new THREE.Vector3(1, 1, 1) }, vignette: { value: 0.0 }, aspect: { value: W / H } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float contrast, sat, gamma, gain, lift, vignette, aspect; uniform vec3 tint; varying vec2 vUv;
+  void main(){
+    vec3 c = texture2D(tDiffuse, vUv).rgb;
+    c = c * gain * tint + lift * (1.0 - c);
+    c = pow(max(c, 0.0), vec3(gamma));
+    vec3 s = c * c * (3.0 - 2.0 * c);            // smoothstep S-curve
+    c = mix(c, s, clamp(contrast - 1.0, 0.0, 1.0));
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(l), c, sat);
+    vec2 d = (vUv - 0.5) * vec2(1.0, 1.0 / aspect) * vec2(1.0, aspect * 0.75);
+    c *= 1.0 - vignette * smoothstep(0.25, 0.85, length((vUv - 0.5) * vec2(1.0, 1.0)) * 1.25);
+    gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+  }`,
+});
+composer.addPass(grade);
 
 // ---------- helpers ----------
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -107,7 +129,7 @@ export async function preloadCards(list, drawFn) {
 }
 export function card(height = 1.7, aspect = .5) {
   const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(.93, .93, .93) });
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;
