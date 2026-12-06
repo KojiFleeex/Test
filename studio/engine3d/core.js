@@ -155,24 +155,27 @@ export function buildCaptionChunks(TL) {
   const chunks = [];
   TL.segments.forEach(seg => {
     let cur = [];
+    const flush = () => { if (cur.length) chunks.push({ text: cur.map(x => x.w.trim()).join(' '), start: cur[0].start, end: cur[cur.length - 1].end }); cur = []; };
     seg.words.forEach((w, i) => {
       cur.push(w);
       const core = w.w.replace(/[^A-Za-z0-9']/g, '');
       const next = seg.words[i + 1];
-      const shortMerge = core.length <= 3 && next && !/[.,?!:]$/.test(w.w) && cur.length < 3;
-      if (!shortMerge) { chunks.push({ text: cur.map(x => x.w).join(' '), start: cur[0].start, end: cur[cur.length - 1].end }); cur = []; }
+      const len = cur.map(x => x.w.trim()).join(' ').length + (next ? 1 + next.w.trim().length : 0);
+      const shortMerge = core.length <= 3 && next && !/[.,?!:;]$/.test(w.w.trim()) && cur.length < 3 && len <= 16;
+      if (!shortMerge) flush();
     });
-    if (cur.length) chunks.push({ text: cur.map(x => x.w).join(' '), start: cur[0].start, end: cur[cur.length - 1].end });
+    flush();
   });
-  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + .9) : c.end + .6; });
+  // hold each chunk until the next one starts (refs never blank mid-sentence); cap long pauses
+  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + 1.0) : c.end + 0.6; });
   return chunks;
 }
+const CAP_DEFS = `<defs><filter id="capShadow" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#000" flood-opacity="0.8"/></filter></defs>`;
 export function captionSVG(chunks, t) {
   const c = chunks.find(c => t >= c.start && t < c.hide);
   if (!c) return '';
-  const k = easeOut(prog(t, c.start, .06));
-  const txt = c.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  return `<g transform="translate(540,${H * .70}) scale(${.92 + .08 * k})"><text text-anchor="middle" dominant-baseline="middle" font-family="Inter" font-weight="800" font-size="64" fill="#fff" stroke="#151515" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${txt}</text></g>`;
+  const txt = c.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `${CAP_DEFS}<text x="540" y="${Math.round(H * .717)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="76" letter-spacing="-1" word-spacing="3" fill="#fff" stroke="#000" stroke-width="8" stroke-linejoin="round" paint-order="stroke" filter="url(#capShadow)">${txt}</text>`;
 }
 
 // ---------- frame compositor with crossfade ----------

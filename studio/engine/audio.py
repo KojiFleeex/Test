@@ -12,6 +12,8 @@ rng = np.random.default_rng(7)
 ep = sys.argv[1]
 TL = json.load(open(os.path.join(ep, "timeline.json")))
 CUES = json.load(open(os.path.join(ep, "cues.json")))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sfx2 import sfx as sfx2
 
 
 def tt(n):
@@ -356,7 +358,7 @@ for m in CUES["music"]:
     p = int(a * SR); k = min(len(seg), N - p)
     mus[p:p + k] += seg[:k]
 
-for c in CUES["sfx"]:
+for ci, c in enumerate(CUES["sfx"]):
     if "word" in c:
         ref, pre = c["word"].split(":"); sc, bt = ref.split(".")
         nth = int(pre.split("#")[1]) if "#" in pre else 1; pre = pre.split("#")[0]
@@ -365,16 +367,99 @@ for c in CUES["sfx"]:
         at = (hits[nth - 1] if len(hits) >= nth else sg["start"]) + c.get("off", 0)
     else:
         at = beat_time(c["at"]) + c.get("off", 0)
-    s = sfx(c["sfx"], c.get("dur")) * c.get("gain", .5)
+    s = sfx2(c["sfx"], c.get("dur"), seed=ci) * c.get("gain", .5)
     p = max(0, int(at * SR)); k = min(len(s), N - p)
     fx[p:p + k] += s[:k]
 
-# duck music under voice (smoothed envelope)
-venv = np.abs(voice)
-win = int(.15 * SR)
-venv = np.convolve(venv, np.ones(win) / win, mode="same")
-duck = 1 - CUES.get("duck", 0.45) * np.clip(venv / (np.percentile(venv, 90) + 1e-9), 0, 1)
-mix = voice * 1.0 + mus * duck + fx * .8
-mix = np.tanh(mix * 1.1) / np.tanh(1.1)  # soft limiter
+# ---------------- Bus processing (per loudness analysis vs reference shorts) ----------------
+from scipy import signal
+import pyloudnorm as pyln
+
+
+def bq(x, kind, f, order=2):
+    sos = signal.butter(order, f, btype=kind, fs=SR, output="sos")
+    return signal.sosfilt(sos, x)
+
+
+def peq(x, f0, gain_db, q):
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
+    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
+    return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x)
+
+
+def env_follow(x, win_s):
+    w = max(1, int(win_s * SR))
+    return np.sqrt(np.convolve(x ** 2, np.ones(w) / w, mode="same") + 1e-12)
+
+
+def smooth_gain(g, att, rel):
+    out = np.empty_like(g); acc = 1.0
+    ka = np.exp(-1 / (att * SR)); kr = np.exp(-1 / (rel * SR))
+    for i in range(len(g)):
+        k = ka if g[i] < acc else kr
+        acc = k * acc + (1 - k) * g[i]; out[i] = acc
+    return out
+
+
+def downsampled_gain(g_fn, x, att, rel, hop=48):
+    # compute gain on a hop grid (fast), then interpolate
+    xs = x[::hop]
+    g = g_fn(xs)
+    out = np.empty_like(g); acc = 1.0
+    ka = np.exp(-hop / (att * SR)); kr = np.exp(-hop / (rel * SR))
+    for i in range(len(g)):
+        k = ka if g[i] < acc else kr
+        acc = k * acc + (1 - k) * g[i]; out[i] = acc
+    return np.interp(np.arange(len(x)), np.arange(len(out)) * hop, out)
+
+
+# voice: HPF 75 Hz, low-shelf-ish cut, 3:1 compression
+voice = bq(voice, "highpass", 75)
+voice = peq(voice, 120, -2, .7)
+venv10 = env_follow(voice, .01)
+thr = np.percentile(venv10[venv10 > 1e-4], 55)
+def comp_gain(e):
+    over = np.maximum(e / thr, 1.0)
+    return over ** (1 / 4 - 1)
+vg = downsampled_gain(lambda xs: comp_gain(xs), venv10, .005, .08)
+voice = voice * vg
+voice = voice / (np.max(np.abs(voice)) + 1e-9) * .89
+
+# speech activity for ducking
+vrms = env_follow(voice, .1)
+talk = np.clip(vrms / (np.percentile(vrms, 60) + 1e-9), 0, 1)
+
+# SFX bus: HPF 80, LPF 10k, -4 dB @3.5k, duck -3 dB under voice, peak ceiling voice_peak - 6 dB
+fx = bq(fx, "highpass", 80); fx = bq(fx, "lowpass", 10000)
+fx = peq(fx, 3500, -4, .9)
+dk = downsampled_gain(lambda xs: 1 - (1 - 10 ** (-3 / 20)) * xs, talk, .01, .15)
+fx = fx * 0.8 * dk
+ceil = np.max(np.abs(voice)) * 10 ** (-6 / 20)
+fx = fx * downsampled_gain(lambda xs: np.minimum(1, ceil / (np.maximum.reduceat(np.abs(fx), np.arange(0, len(fx), 48))[:len(xs)] + 1e-9)), fx, .002, .05)
+
+# ambience bed: HPF 110 (24 dB/oct), LPF 4k, duck ~6 dB under speech
+mus = bq(mus, "highpass", 110, 4); mus = bq(mus, "lowpass", 4000)
+mus = mus * downsampled_gain(lambda xs: 1 - CUES.get("duck", 0.5) * xs, talk, .05, .3)
+
+mix = voice + fx + mus
+# master: two-pass normalize to -14 LUFS, then look-ahead true-peak-ish limiter at -1 dBTP
+meter = pyln.Meter(SR)
+def limit(mix):
+    up = signal.resample_poly(mix, 4, 1)
+    la = int(.005 * SR)
+    pk = np.maximum.reduceat(np.abs(up), np.arange(0, len(up), 4))[:len(mix)]
+    pkw = np.array([pk[i:i + la].max() for i in range(0, len(pk), la)]).repeat(la)[:len(pk)]
+    lim = 10 ** (-1.2 / 20)
+    gl = np.minimum(1, lim / (pkw + 1e-9))
+    gl = np.minimum(gl, np.roll(gl, -la))
+    gs = smooth_gain(gl[::24], 1e-4, .06).repeat(24)[:len(mix)]
+    gs = np.minimum(gs, np.minimum(gl, 1))
+    mix = mix * gs
+    return mix
+
+for _ in range(4):
+    mix = mix * 10 ** ((-14 - meter.integrated_loudness(mix)) / 20)
+    mix = limit(mix)
+print("LUFS", round(meter.integrated_loudness(mix), 2), "peak dBFS", round(20 * np.log10(np.max(np.abs(mix))), 2))
 sf.write(os.path.join(ep, "mix.wav"), np.stack([mix, mix], 1).astype(np.float32), SR)
 print("mix written", N / SR, "s")
