@@ -196,6 +196,60 @@ def sfx(name, dur=None):
             b = bell(rng.choice([2093, 2637, 3136, 3520]), .3, 14)
             p = int(rng.uniform(0, n - .3) * SR); add(out, p, b * .25)
         return out
+    if name == "clang":  # hammer on hardened glass: metallic hit + glassy ring
+        n = 1.2
+        hit = lp_fast(noise(n), 5000) * env(n, .0005, .02, 3)
+        ring = bell(2350, n, 3.5) * .6 + bell(3720, n, 5) * .35 + bell(1180, n, 4) * .4
+        body = sweep(180, 70, n) * env(n, .001, .08, 3) * .8
+        return norm(hit * 1.2 + ring + body, .95)
+    if name == "ting":
+        n = 1.0
+        return norm(bell(3136, n, 4) + .5 * bell(4699, n, 6), .7)
+    if name == "sizzle":
+        n = dur or 1.8
+        t = tt(n)
+        crackle = (rng.random(len(t)) < .004) * rng.standard_normal(len(t)) * 3
+        e = np.minimum(1, t / .03) * np.exp(-1.4 * t)
+        return norm(bp_fast(noise(n) + crackle, 2500, 11000) * e + .4 * lp_fast(noise(n), 500) * e, .8)
+    if name == "crack":  # tiny glass snap
+        n = .25
+        return norm(bp_fast(noise(n), 3000, 12000) * env(n, .0003, .01, 3) + .5 * bell(5200, n, 30), .9)
+    if name == "shatter":
+        n = 2.2
+        out = bp_fast(noise(n), 1500, 14000) * env(n, .001, .35, 3) * 1.2
+        for i in range(140):
+            x = rng.exponential(.25)
+            if x > n - .2: continue
+            b = bell(rng.uniform(2500, 7500), .2, rng.uniform(20, 45)) * rng.uniform(.1, .5) * np.exp(-x * 1.5)
+            add(out, int(x * SR), b)
+        thump = sweep(120, 35, n) * env(n, .002, .25, 3) * .9
+        return norm(out + thump, .95)
+    if name == "press":  # screw press creak + grind
+        n = dur or 1.0
+        t = tt(n)
+        f = 90 + 40 * np.sin(2 * np.pi * 1.3 * t)
+        sq = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (rng.random(len(t)) < .3)
+        return norm(bp_fast(sq + .3 * noise(n), 300, 2500) * np.minimum(1, t / .1) * np.minimum(1, (n - t) / .1), .6)
+    if name == "steps":
+        n = dur or 2
+        out = np.zeros(int(n * SR))
+        for x in np.arange(0, n - .2, .42):
+            st = lp_fast(noise(.12), 900) * env(.12, .002, .03, 3)
+            add(out, int(x * SR), st * (.8 if int(x / .42) % 2 else .6))
+        return out
+    if name == "laughs":  # synthetic crowd chuckle: pitched "ha" bursts
+        n = dur or 1.6
+        out = np.zeros(int(n * SR))
+        for v in range(5):
+            f0 = rng.uniform(150, 320); x = rng.uniform(0, .2)
+            while x < n - .2:
+                k = .13
+                t = tt(k)
+                vow = np.sin(2 * np.pi * np.cumsum(np.full(len(t), f0 * (1 - .15 * t / k))) / SR)
+                vow = bp_fast(np.sign(vow) * np.abs(vow) ** .5 + .5 * noise(k), 400, 2600)
+                add(out, int(x * SR), vow * np.sin(np.pi * t / k) ** 2 * .3)
+                x += rng.uniform(.16, .24)
+        return norm(out, .7)
     raise ValueError(name)
 
 
@@ -231,7 +285,14 @@ def kick(n=0.35):
 
 def music(mood, n):
     out = np.zeros(int(n * SR))
-    if mood == "dark":
+    if mood == "room":  # hall room tone: brown noise + far air, no tones
+        b = np.cumsum(noise(n)); b -= np.convolve(b, np.ones(4801) / 4801, mode="same")
+        out = lp_fast(b, 350) * .7 + bp_fast(noise(n), 900, 3000) * .05
+    elif mood == "void":  # x-ray world: airy low hum
+        t = tt(n)
+        out = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t)) * (.6 + .4 * np.sin(2 * np.pi * .25 * t)) * .4
+        out += bp_fast(noise(n), 200, 1500) * .3
+    elif mood == "dark":
         chords = [[45, 52, 60], [41, 48, 57], [43, 50, 59], [40, 47, 55]]  # Am F G Em (low)
         bar = 2.4
         for i in range(int(np.ceil(n / bar))):
@@ -289,14 +350,21 @@ N = len(voice)
 mus = np.zeros(N); fx = np.zeros(N)
 
 for m in CUES["music"]:
-    a = 0 if m["from"] == "bed.a" else beat_time(m["from"])
-    b = beat_time(m["to"])
+    a = 0 if m["from"] in ("bed.a", "START") else beat_time(m["from"]) + m.get("off", 0)
+    b = beat_time(m["to"]) + m.get("toff", 0)
     seg = music(m["mood"], b - a + .3) * m["gain"]
     p = int(a * SR); k = min(len(seg), N - p)
     mus[p:p + k] += seg[:k]
 
 for c in CUES["sfx"]:
-    at = beat_time(c["at"]) + c.get("off", 0)
+    if "word" in c:
+        ref, pre = c["word"].split(":"); sc, bt = ref.split(".")
+        nth = int(pre.split("#")[1]) if "#" in pre else 1; pre = pre.split("#")[0]
+        sg = next(x for x in TL["segments"] if x["scene"] == sc and x["beat"] == bt)
+        hits = [w["start"] for w in sg["words"] if "".join(ch for ch in w["w"].lower() if ch.isalpha()).startswith(pre)]
+        at = (hits[nth - 1] if len(hits) >= nth else sg["start"]) + c.get("off", 0)
+    else:
+        at = beat_time(c["at"]) + c.get("off", 0)
     s = sfx(c["sfx"], c.get("dur")) * c.get("gain", .5)
     p = max(0, int(at * SR)); k = min(len(s), N - p)
     fx[p:p + k] += s[:k]
@@ -305,7 +373,7 @@ for c in CUES["sfx"]:
 venv = np.abs(voice)
 win = int(.15 * SR)
 venv = np.convolve(venv, np.ones(win) / win, mode="same")
-duck = 1 - 0.45 * np.clip(venv / (np.percentile(venv, 90) + 1e-9), 0, 1)
+duck = 1 - CUES.get("duck", 0.45) * np.clip(venv / (np.percentile(venv, 90) + 1e-9), 0, 1)
 mix = voice * 1.0 + mus * duck + fx * .8
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)  # soft limiter
 sf.write(os.path.join(ep, "mix.wav"), np.stack([mix, mix], 1).astype(np.float32), SR)

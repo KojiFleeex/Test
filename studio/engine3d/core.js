@@ -1,0 +1,169 @@
+// ===== 3D core: "2D characters in 3D worlds" =====
+// three.js renderer + bloom, procedural textures, 2D character cards (SVG -> texture, cast shadows),
+// shot system with camera moves + 6-frame crossfades, one-word captions at 70% height.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+export { THREE };
+export const W = 1080, H = 1920;
+
+export const glCanvas = document.getElementById('gl');
+export const out = document.getElementById('out').getContext('2d');
+export const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+
+export const scene = new THREE.Scene();
+export const cam = new THREE.PerspectiveCamera(40, W / H, .01, 400);
+const pmrem = new THREE.PMREMGenerator(renderer);
+export const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environment = envMap;
+
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+export const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, cam));
+export const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .55, .82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- helpers ----------
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const lerp = (a, b, k) => a + (b - a) * k;
+export const prog = (t, a, d) => clamp((t - a) / d);
+export const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+export const easeOut = k => 1 - Math.pow(1 - k, 3);
+export const easeIn = k => k * k * k;
+export const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+export const V = (x, y, z) => new THREE.Vector3(x, y, z);
+export const lerpV = (a, b, k) => a.clone().lerp(b, k);
+
+export function canvasTex(w, h, draw, rep = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8;
+  return t;
+}
+export const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, ...o });
+export function add(mesh, parent = scene, shadow = true) { mesh.castShadow = mesh.receiveShadow = shadow; parent.add(mesh); return mesh; }
+export function box(w, h, d, mat, x, y, z, r = .02, parent = scene) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2, h / 2, d / 2)), mat);
+  m.position.set(x, y, z); return add(m, parent);
+}
+export function cyl(rt, rb, h, mat, x, y, z, seg = 24, parent = scene) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); return add(m, parent);
+}
+export function sphere(r, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), mat); m.position.set(x, y, z); return add(m, parent);
+}
+
+// glow sprite texture (for particles / light blobs)
+export const glowTex = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.3, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+
+// particle system: deterministic (pure function of time)
+export function makeParticles(n, { color = '#ffffff', size = .05, additive = true, opacity = 1 } = {}) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const mat = new THREE.PointsMaterial({ color, size, map: glowTex, transparent: true, opacity, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, sizeAttenuation: true });
+  const p = new THREE.Points(geo, mat); p.frustumCulled = false; scene.add(p);
+  p.n = n; p.visible = false;
+  // update(fn(i) -> [x,y,z] or null)
+  p.update = (fn) => {
+    const a = geo.attributes.position.array;
+    for (let i = 0; i < n; i++) { const v = fn(i); if (v) { a[i * 3] = v[0]; a[i * 3 + 1] = v[1]; a[i * 3 + 2] = v[2]; } else { a[i * 3] = 0; a[i * 3 + 1] = -999; a[i * 3 + 2] = 0; } }
+    geo.attributes.position.needsUpdate = true;
+  };
+  return p;
+}
+
+// ---------- 2D character cards ----------
+const cardTexCache = {};
+export const missingCards = new Set();
+export async function preloadCards(list, drawFn) {
+  // list of [key, svgString]
+  await Promise.all(list.map(([key, svg]) => new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      cardTexCache[key] = t; res();
+    };
+    img.onerror = rej;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  })));
+}
+export function card(height = 1.7, aspect = .5) {
+  const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false });
+  const m = new THREE.Mesh(geo, mat);
+  m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
+  m.castShadow = true; m.receiveShadow = false;
+  m.setLook = (key) => { const t = cardTexCache[key]; if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
+  m.tint = (k) => mat.color.setScalar(k);
+  scene.add(m);
+  return m;
+}
+export function billboard(m) {
+  m.lookAt(cam.position.x, m.position.y, cam.position.z);
+}
+
+// ---------- project to screen ----------
+export function project(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
+
+// ---------- camera helper ----------
+export function camAt(pos, look, fov = 40, roll = 0) {
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(look);
+}
+
+// ---------- captions (style bible: 1 word, white, thin outline, 70% height, small) ----------
+export function buildCaptionChunks(TL) {
+  const chunks = [];
+  TL.segments.forEach(seg => {
+    let cur = [];
+    seg.words.forEach((w, i) => {
+      cur.push(w);
+      const core = w.w.replace(/[^A-Za-z0-9']/g, '');
+      const next = seg.words[i + 1];
+      const shortMerge = core.length <= 3 && next && !/[.,?!:]$/.test(w.w) && cur.length < 3;
+      if (!shortMerge) { chunks.push({ text: cur.map(x => x.w).join(' '), start: cur[0].start, end: cur[cur.length - 1].end }); cur = []; }
+    });
+    if (cur.length) chunks.push({ text: cur.map(x => x.w).join(' '), start: cur[0].start, end: cur[cur.length - 1].end });
+  });
+  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + .9) : c.end + .6; });
+  return chunks;
+}
+export function captionSVG(chunks, t) {
+  const c = chunks.find(c => t >= c.start && t < c.hide);
+  if (!c) return '';
+  const k = easeOut(prog(t, c.start, .06));
+  const txt = c.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<g transform="translate(540,${H * .70}) scale(${.92 + .08 * k})"><text text-anchor="middle" dominant-baseline="middle" font-family="Inter" font-weight="800" font-size="64" fill="#fff" stroke="#151515" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${txt}</text></g>`;
+}
+
+// ---------- frame compositor with crossfade ----------
+// shots: [{start, fn(T, t)}] sorted; fn sets world state + camera for time t
+export function renderShot(shot, t) { shot.fn(t - shot.start, t); composer.render(); }
+export function composite(shots, t, overlaySVG, fade = 6 / 30) {
+  let i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start));
+  if (i < 0) i = 0;
+  const cur = shots[i];
+  const T = t - cur.start;
+  if (i > 0 && T < fade && !cur.cut) {
+    renderShot(shots[i - 1], t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0);
+    renderShot(cur, t); out.globalAlpha = ease(T / fade); out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1;
+  } else { renderShot(cur, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
+  document.getElementById('ov').innerHTML = overlaySVG;
+}

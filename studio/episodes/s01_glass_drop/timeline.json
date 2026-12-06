@@ -1,0 +1,1044 @@
+{
+ "title": "The Glass Drop That Survives a Hammer",
+ "format": "short",
+ "duration": 54.303,
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "This tiny drop of glass can survive a hammer.",
+   "gap": 0.25,
+   "i": 0,
+   "start": 0.6,
+   "end": 3.333,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.6,
+     "end": 0.904
+    },
+    {
+     "w": "tiny",
+     "start": 0.904,
+     "end": 1.207
+    },
+    {
+     "w": "drop",
+     "start": 1.207,
+     "end": 1.511
+    },
+    {
+     "w": "of",
+     "start": 1.511,
+     "end": 1.707
+    },
+    {
+     "w": "glass",
+     "start": 1.707,
+     "end": 2.065
+    },
+    {
+     "w": "can",
+     "start": 2.065,
+     "end": 2.315
+    },
+    {
+     "w": "survive",
+     "start": 2.315,
+     "end": 2.779
+    },
+    {
+     "w": "a",
+     "start": 2.779,
+     "end": 2.922
+    },
+    {
+     "w": "hammer.",
+     "start": 2.922,
+     "end": 3.333
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "beat": "a",
+   "text": "In sixteen sixty-one, Prince Rupert brought it to the King of England.",
+   "gap": 0.2,
+   "i": 1,
+   "start": 3.583,
+   "end": 7.63,
+   "words": [
+    {
+     "w": "In",
+     "start": 3.583,
+     "end": 3.772
+    },
+    {
+     "w": "sixteen",
+     "start": 3.772,
+     "end": 4.221
+    },
+    {
+     "w": "sixty-one,",
+     "start": 4.221,
+     "end": 4.721
+    },
+    {
+     "w": "Prince",
+     "start": 4.836,
+     "end": 5.233
+    },
+    {
+     "w": "Rupert",
+     "start": 5.233,
+     "end": 5.63
+    },
+    {
+     "w": "brought",
+     "start": 5.63,
+     "end": 6.078
+    },
+    {
+     "w": "it",
+     "start": 6.078,
+     "end": 6.268
+    },
+    {
+     "w": "to",
+     "start": 6.268,
+     "end": 6.457
+    },
+    {
+     "w": "the",
+     "start": 6.457,
+     "end": 6.699
+    },
+    {
+     "w": "King",
+     "start": 6.699,
+     "end": 6.992
+    },
+    {
+     "w": "of",
+     "start": 6.992,
+     "end": 7.182
+    },
+    {
+     "w": "England.",
+     "start": 7.182,
+     "end": 7.63
+    }
+   ]
+  },
+  {
+   "scene": "laugh",
+   "beat": "a",
+   "text": "The court laughed.",
+   "gap": 0.1,
+   "i": 2,
+   "start": 7.83,
+   "end": 8.768,
+   "words": [
+    {
+     "w": "The",
+     "start": 7.83,
+     "end": 8.049
+    },
+    {
+     "w": "court",
+     "start": 8.049,
+     "end": 8.361
+    },
+    {
+     "w": "laughed.",
+     "start": 8.361,
+     "end": 8.768
+    }
+   ]
+  },
+  {
+   "scene": "laugh",
+   "beat": "b",
+   "text": "It's glass. It breaks.",
+   "gap": 0.25,
+   "i": 3,
+   "start": 8.868,
+   "end": 10.128,
+   "words": [
+    {
+     "w": "It's",
+     "start": 8.868,
+     "end": 9.122
+    },
+    {
+     "w": "glass.",
+     "start": 9.122,
+     "end": 9.42
+    },
+    {
+     "w": "It",
+     "start": 9.62,
+     "end": 9.784
+    },
+    {
+     "w": "breaks.",
+     "start": 9.784,
+     "end": 10.128
+    }
+   ]
+  },
+  {
+   "scene": "king",
+   "beat": "a",
+   "text": "So the King had his men bring a hammer.",
+   "gap": 0.1,
+   "i": 4,
+   "start": 10.378,
+   "end": 12.459,
+   "words": [
+    {
+     "w": "So",
+     "start": 10.378,
+     "end": 10.547
+    },
+    {
+     "w": "the",
+     "start": 10.547,
+     "end": 10.763
+    },
+    {
+     "w": "King",
+     "start": 10.763,
+     "end": 11.025
+    },
+    {
+     "w": "had",
+     "start": 11.025,
+     "end": 11.241
+    },
+    {
+     "w": "his",
+     "start": 11.241,
+     "end": 11.457
+    },
+    {
+     "w": "men",
+     "start": 11.457,
+     "end": 11.673
+    },
+    {
+     "w": "bring",
+     "start": 11.673,
+     "end": 11.981
+    },
+    {
+     "w": "a",
+     "start": 11.981,
+     "end": 12.105
+    },
+    {
+     "w": "hammer.",
+     "start": 12.105,
+     "end": 12.459
+    }
+   ]
+  },
+  {
+   "scene": "swing",
+   "beat": "a",
+   "text": "And swung.",
+   "gap": 0.3,
+   "i": 5,
+   "start": 12.559,
+   "end": 13.25,
+   "words": [
+    {
+     "w": "And",
+     "start": 12.559,
+     "end": 12.844
+    },
+    {
+     "w": "swung.",
+     "start": 12.844,
+     "end": 13.25
+    }
+   ]
+  },
+  {
+   "scene": "intact",
+   "beat": "a",
+   "text": "Nothing. Not even a scratch.",
+   "gap": 0.2,
+   "i": 6,
+   "start": 13.55,
+   "end": 15.14,
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 13.55,
+     "end": 13.946
+    },
+    {
+     "w": "Not",
+     "start": 14.15,
+     "end": 14.363
+    },
+    {
+     "w": "even",
+     "start": 14.363,
+     "end": 14.622
+    },
+    {
+     "w": "a",
+     "start": 14.622,
+     "end": 14.744
+    },
+    {
+     "w": "scratch.",
+     "start": 14.744,
+     "end": 15.14
+    }
+   ]
+  },
+  {
+   "scene": "again",
+   "beat": "a",
+   "text": "He swung again. And again.",
+   "gap": 0.3,
+   "i": 7,
+   "start": 15.341,
+   "end": 16.884,
+   "words": [
+    {
+     "w": "He",
+     "start": 15.341,
+     "end": 15.513
+    },
+    {
+     "w": "swung",
+     "start": 15.513,
+     "end": 15.827
+    },
+    {
+     "w": "again.",
+     "start": 15.827,
+     "end": 16.141
+    },
+    {
+     "w": "And",
+     "start": 16.35,
+     "end": 16.57
+    },
+    {
+     "w": "again.",
+     "start": 16.57,
+     "end": 16.884
+    }
+   ]
+  },
+  {
+   "scene": "sci",
+   "beat": "a",
+   "text": "The royal scientists were furious.",
+   "gap": 0.15,
+   "i": 8,
+   "start": 17.184,
+   "end": 19.061,
+   "words": [
+    {
+     "w": "The",
+     "start": 17.184,
+     "end": 17.419
+    },
+    {
+     "w": "royal",
+     "start": 17.419,
+     "end": 17.754
+    },
+    {
+     "w": "scientists",
+     "start": 17.754,
+     "end": 18.34
+    },
+    {
+     "w": "were",
+     "start": 18.34,
+     "end": 18.625
+    },
+    {
+     "w": "furious.",
+     "start": 18.625,
+     "end": 19.061
+    }
+   ]
+  },
+  {
+   "scene": "tests",
+   "beat": "a",
+   "text": "They crushed it in a press, they dropped it, they hit it with iron.",
+   "gap": 0.15,
+   "i": 9,
+   "start": 19.211,
+   "end": 22.352,
+   "words": [
+    {
+     "w": "They",
+     "start": 19.211,
+     "end": 19.436
+    },
+    {
+     "w": "crushed",
+     "start": 19.436,
+     "end": 19.782
+    },
+    {
+     "w": "it",
+     "start": 19.782,
+     "end": 19.928
+    },
+    {
+     "w": "in",
+     "start": 19.928,
+     "end": 20.074
+    },
+    {
+     "w": "a",
+     "start": 20.074,
+     "end": 20.181
+    },
+    {
+     "w": "press,",
+     "start": 20.181,
+     "end": 20.447
+    },
+    {
+     "w": "they",
+     "start": 20.535,
+     "end": 20.761
+    },
+    {
+     "w": "dropped",
+     "start": 20.761,
+     "end": 21.107
+    },
+    {
+     "w": "it,",
+     "start": 21.107,
+     "end": 21.253
+    },
+    {
+     "w": "they",
+     "start": 21.341,
+     "end": 21.567
+    },
+    {
+     "w": "hit",
+     "start": 21.567,
+     "end": 21.753
+    },
+    {
+     "w": "it",
+     "start": 21.753,
+     "end": 21.9
+    },
+    {
+     "w": "with",
+     "start": 21.9,
+     "end": 22.126
+    },
+    {
+     "w": "iron.",
+     "start": 22.126,
+     "end": 22.352
+    }
+   ]
+  },
+  {
+   "scene": "tests",
+   "beat": "b",
+   "text": "The drop didn't care.",
+   "gap": 0.3,
+   "i": 10,
+   "start": 22.502,
+   "end": 23.643,
+   "words": [
+    {
+     "w": "The",
+     "start": 22.502,
+     "end": 22.727
+    },
+    {
+     "w": "drop",
+     "start": 22.727,
+     "end": 23.0
+    },
+    {
+     "w": "didn't",
+     "start": 23.0,
+     "end": 23.37
+    },
+    {
+     "w": "care.",
+     "start": 23.37,
+     "end": 23.643
+    }
+   ]
+  },
+  {
+   "scene": "dive",
+   "beat": "a",
+   "text": "Here's the secret.",
+   "gap": 0.2,
+   "i": 11,
+   "start": 23.943,
+   "end": 24.868,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 23.943,
+     "end": 24.297
+    },
+    {
+     "w": "the",
+     "start": 24.297,
+     "end": 24.513
+    },
+    {
+     "w": "secret.",
+     "start": 24.513,
+     "end": 24.868
+    }
+   ]
+  },
+  {
+   "scene": "make",
+   "beat": "a",
+   "text": "It's made by dripping hot glass into cold water.",
+   "gap": 0.2,
+   "i": 12,
+   "start": 25.068,
+   "end": 28.036,
+   "words": [
+    {
+     "w": "It's",
+     "start": 25.068,
+     "end": 25.379
+    },
+    {
+     "w": "made",
+     "start": 25.379,
+     "end": 25.691
+    },
+    {
+     "w": "by",
+     "start": 25.691,
+     "end": 25.892
+    },
+    {
+     "w": "dripping",
+     "start": 25.892,
+     "end": 26.423
+    },
+    {
+     "w": "hot",
+     "start": 26.423,
+     "end": 26.68
+    },
+    {
+     "w": "glass",
+     "start": 26.68,
+     "end": 27.046
+    },
+    {
+     "w": "into",
+     "start": 27.046,
+     "end": 27.358
+    },
+    {
+     "w": "cold",
+     "start": 27.358,
+     "end": 27.669
+    },
+    {
+     "w": "water.",
+     "start": 27.669,
+     "end": 28.036
+    }
+   ]
+  },
+  {
+   "scene": "inside",
+   "beat": "a",
+   "text": "The outside freezes instantly, into a hard shell.",
+   "gap": 0.15,
+   "i": 13,
+   "start": 28.236,
+   "end": 31.394,
+   "words": [
+    {
+     "w": "The",
+     "start": 28.236,
+     "end": 28.501
+    },
+    {
+     "w": "outside",
+     "start": 28.501,
+     "end": 28.994
+    },
+    {
+     "w": "freezes",
+     "start": 28.994,
+     "end": 29.486
+    },
+    {
+     "w": "instantly,",
+     "start": 29.486,
+     "end": 30.093
+    },
+    {
+     "w": "into",
+     "start": 30.219,
+     "end": 30.541
+    },
+    {
+     "w": "a",
+     "start": 30.541,
+     "end": 30.693
+    },
+    {
+     "w": "hard",
+     "start": 30.693,
+     "end": 31.015
+    },
+    {
+     "w": "shell.",
+     "start": 31.015,
+     "end": 31.394
+    }
+   ]
+  },
+  {
+   "scene": "inside",
+   "beat": "b",
+   "text": "But the inside is still hot. And as it cools, it shrinks.",
+   "gap": 0.15,
+   "i": 14,
+   "start": 31.544,
+   "end": 35.103,
+   "words": [
+    {
+     "w": "But",
+     "start": 31.544,
+     "end": 31.783
+    },
+    {
+     "w": "the",
+     "start": 31.783,
+     "end": 32.021
+    },
+    {
+     "w": "inside",
+     "start": 32.021,
+     "end": 32.413
+    },
+    {
+     "w": "is",
+     "start": 32.413,
+     "end": 32.6
+    },
+    {
+     "w": "still",
+     "start": 32.6,
+     "end": 32.941
+    },
+    {
+     "w": "hot.",
+     "start": 32.941,
+     "end": 33.179
+    },
+    {
+     "w": "And",
+     "start": 33.406,
+     "end": 33.644
+    },
+    {
+     "w": "as",
+     "start": 33.644,
+     "end": 33.832
+    },
+    {
+     "w": "it",
+     "start": 33.832,
+     "end": 34.019
+    },
+    {
+     "w": "cools,",
+     "start": 34.019,
+     "end": 34.36
+    },
+    {
+     "w": "it",
+     "start": 34.473,
+     "end": 34.66
+    },
+    {
+     "w": "shrinks.",
+     "start": 34.66,
+     "end": 35.103
+    }
+   ]
+  },
+  {
+   "scene": "inside",
+   "beat": "c",
+   "text": "It pulls on the shell from within, squeezing it so tight that nothing can crack it.",
+   "gap": 0.2,
+   "i": 15,
+   "start": 35.253,
+   "end": 40.03,
+   "words": [
+    {
+     "w": "It",
+     "start": 35.253,
+     "end": 35.438
+    },
+    {
+     "w": "pulls",
+     "start": 35.438,
+     "end": 35.773
+    },
+    {
+     "w": "on",
+     "start": 35.773,
+     "end": 35.958
+    },
+    {
+     "w": "the",
+     "start": 35.958,
+     "end": 36.193
+    },
+    {
+     "w": "shell",
+     "start": 36.193,
+     "end": 36.528
+    },
+    {
+     "w": "from",
+     "start": 36.528,
+     "end": 36.814
+    },
+    {
+     "w": "within,",
+     "start": 36.814,
+     "end": 37.2
+    },
+    {
+     "w": "squeezing",
+     "start": 37.312,
+     "end": 37.849
+    },
+    {
+     "w": "it",
+     "start": 37.849,
+     "end": 38.033
+    },
+    {
+     "w": "so",
+     "start": 38.033,
+     "end": 38.218
+    },
+    {
+     "w": "tight",
+     "start": 38.218,
+     "end": 38.553
+    },
+    {
+     "w": "that",
+     "start": 38.553,
+     "end": 38.839
+    },
+    {
+     "w": "nothing",
+     "start": 38.839,
+     "end": 39.275
+    },
+    {
+     "w": "can",
+     "start": 39.275,
+     "end": 39.51
+    },
+    {
+     "w": "crack",
+     "start": 39.51,
+     "end": 39.845
+    },
+    {
+     "w": "it.",
+     "start": 39.845,
+     "end": 40.03
+    }
+   ]
+  },
+  {
+   "scene": "inside",
+   "beat": "d",
+   "text": "The whole drop is loaded, like a spring, waiting.",
+   "gap": 0.25,
+   "i": 16,
+   "start": 40.23,
+   "end": 43.052,
+   "words": [
+    {
+     "w": "The",
+     "start": 40.23,
+     "end": 40.459
+    },
+    {
+     "w": "whole",
+     "start": 40.459,
+     "end": 40.787
+    },
+    {
+     "w": "drop",
+     "start": 40.787,
+     "end": 41.065
+    },
+    {
+     "w": "is",
+     "start": 41.065,
+     "end": 41.245
+    },
+    {
+     "w": "loaded,",
+     "start": 41.245,
+     "end": 41.622
+    },
+    {
+     "w": "like",
+     "start": 41.731,
+     "end": 42.009
+    },
+    {
+     "w": "a",
+     "start": 42.009,
+     "end": 42.14
+    },
+    {
+     "w": "spring,",
+     "start": 42.14,
+     "end": 42.517
+    },
+    {
+     "w": "waiting.",
+     "start": 42.626,
+     "end": 43.052
+    }
+   ]
+  },
+  {
+   "scene": "tail",
+   "beat": "a",
+   "text": "There's only one weak spot.",
+   "gap": 0.15,
+   "i": 17,
+   "start": 43.302,
+   "end": 44.819,
+   "words": [
+    {
+     "w": "There's",
+     "start": 43.302,
+     "end": 43.735
+    },
+    {
+     "w": "only",
+     "start": 43.735,
+     "end": 44.019
+    },
+    {
+     "w": "one",
+     "start": 44.019,
+     "end": 44.252
+    },
+    {
+     "w": "weak",
+     "start": 44.252,
+     "end": 44.536
+    },
+    {
+     "w": "spot.",
+     "start": 44.536,
+     "end": 44.819
+    }
+   ]
+  },
+  {
+   "scene": "tail",
+   "beat": "b",
+   "text": "The tail.",
+   "gap": 0.3,
+   "i": 18,
+   "start": 44.969,
+   "end": 45.633,
+   "words": [
+    {
+     "w": "The",
+     "start": 44.969,
+     "end": 45.269
+    },
+    {
+     "w": "tail.",
+     "start": 45.269,
+     "end": 45.633
+    }
+   ]
+  },
+  {
+   "scene": "snap",
+   "beat": "a",
+   "text": "One scientist picked up the drop, and gently snapped the thin glass tail.",
+   "gap": 0.1,
+   "i": 19,
+   "start": 45.933,
+   "end": 50.252,
+   "words": [
+    {
+     "w": "One",
+     "start": 45.933,
+     "end": 46.176
+    },
+    {
+     "w": "scientist",
+     "start": 46.176,
+     "end": 46.732
+    },
+    {
+     "w": "picked",
+     "start": 46.732,
+     "end": 47.131
+    },
+    {
+     "w": "up",
+     "start": 47.131,
+     "end": 47.323
+    },
+    {
+     "w": "the",
+     "start": 47.323,
+     "end": 47.566
+    },
+    {
+     "w": "drop,",
+     "start": 47.566,
+     "end": 47.861
+    },
+    {
+     "w": "and",
+     "start": 47.977,
+     "end": 48.22
+    },
+    {
+     "w": "gently",
+     "start": 48.22,
+     "end": 48.62
+    },
+    {
+     "w": "snapped",
+     "start": 48.62,
+     "end": 49.071
+    },
+    {
+     "w": "the",
+     "start": 49.071,
+     "end": 49.314
+    },
+    {
+     "w": "thin",
+     "start": 49.314,
+     "end": 49.61
+    },
+    {
+     "w": "glass",
+     "start": 49.61,
+     "end": 49.957
+    },
+    {
+     "w": "tail.",
+     "start": 49.957,
+     "end": 50.252
+    }
+   ]
+  },
+  {
+   "scene": "boom",
+   "beat": "a",
+   "text": "The whole drop exploded into dust.",
+   "gap": 0.1,
+   "i": 20,
+   "start": 50.352,
+   "end": 52.426,
+   "words": [
+    {
+     "w": "The",
+     "start": 50.352,
+     "end": 50.607
+    },
+    {
+     "w": "whole",
+     "start": 50.607,
+     "end": 50.971
+    },
+    {
+     "w": "drop",
+     "start": 50.971,
+     "end": 51.28
+    },
+    {
+     "w": "exploded",
+     "start": 51.28,
+     "end": 51.808
+    },
+    {
+     "w": "into",
+     "start": 51.808,
+     "end": 52.117
+    },
+    {
+     "w": "dust.",
+     "start": 52.117,
+     "end": 52.426
+    }
+   ]
+  },
+  {
+   "scene": "boom",
+   "beat": "b",
+   "text": "Faster than a bullet.",
+   "gap": 0.6,
+   "i": 21,
+   "start": 52.526,
+   "end": 53.703,
+   "words": [
+    {
+     "w": "Faster",
+     "start": 52.526,
+     "end": 52.908
+    },
+    {
+     "w": "than",
+     "start": 52.908,
+     "end": 53.189
+    },
+    {
+     "w": "a",
+     "start": 53.189,
+     "end": 53.322
+    },
+    {
+     "w": "bullet.",
+     "start": 53.322,
+     "end": 53.703
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "title": "The Glass Drop That Survives a Hammer",
+ "format": "short",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "This tiny drop of glass can survive a hammer.",
+   "gap": 0.25
+  },
+  {
+   "scene": "arrive",
+   "beat": "a",
+   "text": "In sixteen sixty-one, Prince Rupert brought it to the King of England.",
+   "gap": 0.2
+  },
+  {
+   "scene": "laugh",
+   "beat": "a",
+   "text": "The court laughed.",
+   "gap": 0.1
+  },
+  {
+   "scene": "laugh",
+   "beat": "b",
+   "text": "It's glass. It breaks.",
+   "gap": 0.25
+  },
+  {
+   "scene": "king",
+   "beat": "a",
+   "text": "So the King had his men bring a hammer.",
+   "gap": 0.1
+  },
+  {
+   "scene": "swing",
+   "beat": "a",
+   "text": "And swung.",
+   "gap": 0.3
+  },
+  {
+   "scene": "intact",
+   "beat": "a",
+   "text": "Nothing. Not even a scratch.",
+   "gap": 0.2
+  },
+  {
+   "scene": "again",
+   "beat": "a",
+   "text": "He swung again. And again.",
+   "gap": 0.3
+  },
+  {
+   "scene": "sci",
+   "beat": "a",
+   "text": "The royal scientists were furious.",
+   "gap": 0.15
+  },
+  {
+   "scene": "tests",
+   "beat": "a",
+   "text": "They crushed it in a press, they dropped it, they hit it with iron.",
+   "gap": 0.15
+  },
+  {
+   "scene": "tests",
+   "beat": "b",
+   "text": "The drop didn't care.",
+   "gap": 0.3
+  },
+  {
+   "scene": "dive",
+   "beat": "a",
+   "text": "Here's the secret.",
+   "gap": 0.2
+  },
+  {
+   "scene": "make",
+   "beat": "a",
+   "text": "It's made by dripping hot glass into cold water.",
+   "gap": 0.2
+  },
+  {
+   "scene": "inside",
+   "beat": "a",
+   "text": "The outside freezes instantly, into a hard shell.",
+   "gap": 0.15
+  },
+  {
+   "scene": "inside",
+   "beat": "b",
+   "text": "But the inside is still hot. And as it cools, it shrinks.",
+   "gap": 0.15
+  },
+  {
+   "scene": "inside",
+   "beat": "c",
+   "text": "It pulls on the shell from within, squeezing it so tight that nothing can crack it.",
+   "gap": 0.2
+  },
+  {
+   "scene": "inside",
+   "beat": "d",
+   "text": "The whole drop is loaded, like a spring, waiting.",
+   "gap": 0.25
+  },
+  {
+   "scene": "tail",
+   "beat": "a",
+   "text": "There's only one weak spot.",
+   "gap": 0.15
+  },
+  {
+   "scene": "tail",
+   "beat": "b",
+   "text": "The tail.",
+   "gap": 0.3
+  },
+  {
+   "scene": "snap",
+   "beat": "a",
+   "text": "One scientist picked up the drop, and gently snapped the thin glass tail.",
+   "gap": 0.1
+  },
+  {
+   "scene": "boom",
+   "beat": "a",
+   "text": "The whole drop exploded into dust.",
+   "gap": 0.1
+  },
+  {
+   "scene": "boom",
+   "beat": "b",
+   "text": "Faster than a bullet.",
+   "gap": 0.6
+  }
+ ]
+}
