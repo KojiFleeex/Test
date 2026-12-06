@@ -24,20 +24,20 @@
  ],
  "sfx": [
   {
-   "word": "hook.a:hammer",
-   "off": -0.3,
+   "word": "hook.a:break",
+   "off": -0.2,
    "sfx": "whoosh",
    "gain": 0.27
   },
   {
-   "word": "hook.a:hammer",
-   "off": 0.15,
+   "word": "hook.a:break",
+   "off": 0.1,
    "sfx": "clang",
    "gain": 0.5
   },
   {
-   "word": "hook.a:hammer",
-   "off": 0.15,
+   "word": "hook.a:break",
+   "off": 0.1,
    "sfx": "thud",
    "gain": 0.4
   },
@@ -145,40 +145,9 @@
   {
    "at": "sci.a",
    "off": 0.2,
-   "sfx": "sizzle",
-   "dur": 1.4,
-   "gain": 0.27
-  },
-  {
-   "word": "tests.a:press",
-   "off": -0.45,
-   "sfx": "press",
-   "dur": 0.9,
-   "gain": 0.21
-  },
-  {
-   "word": "tests.a:press",
-   "off": 0.45,
-   "sfx": "ting",
-   "gain": 0.33
-  },
-  {
-   "word": "tests.a:dropped",
-   "off": 0.57,
-   "sfx": "ting",
-   "gain": 0.33
-  },
-  {
-   "word": "tests.a:dropped",
-   "off": 0.57,
-   "sfx": "tick",
-   "gain": 0.55
-  },
-  {
-   "word": "tests.a:iron",
-   "off": 0.1,
-   "sfx": "clang",
-   "gain": 0.42
+   "sfx": "sparkle",
+   "dur": 1.0,
+   "gain": 0.3
   },
   {
    "at": "tests.b",
@@ -199,7 +168,7 @@
    "gain": 0.27
   },
   {
-   "word": "make.a:dripping",
+   "word": "make.a:dripp",
    "off": 0.56,
    "sfx": "sizzle",
    "dur": 2.2,
@@ -230,7 +199,7 @@
    "gain": 0.27
   },
   {
-   "word": "inside.c:nothing",
+   "word": "inside.c:cracks",
    "off": -0.1,
    "sfx": "clang",
    "gain": 0.42
@@ -266,22 +235,64 @@
    "gain": 0.58
   },
   {
-   "at": "boom.a",
-   "off": 0.25,
+   "off": 0.05,
    "sfx": "shatter",
-   "gain": 0.45
+   "gain": 0.45,
+   "word": "boom.a:burst"
   },
   {
-   "at": "boom.a",
-   "off": 0.25,
+   "off": 0.05,
    "sfx": "boom",
-   "gain": 0.3
+   "gain": 0.3,
+   "word": "boom.a:burst"
   },
   {
    "at": "boom.b",
    "off": 0.1,
    "sfx": "whoosh",
    "gain": 0.27
+  },
+  {
+   "word": "tests.a:hammered",
+   "off": -0.1,
+   "sfx": "whoosh",
+   "gain": 0.27
+  },
+  {
+   "word": "tests.a:hammered",
+   "off": 0.15,
+   "sfx": "clang",
+   "gain": 0.42
+  },
+  {
+   "word": "tests.a:one#2",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.27
+  },
+  {
+   "word": "tests.a:one#2",
+   "off": 0.1,
+   "sfx": "clang",
+   "gain": 0.42
+  },
+  {
+   "at": "tests.a",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.27
+  },
+  {
+   "word": "boom.a:burst",
+   "off": -0.3,
+   "sfx": "crack",
+   "gain": 0.5
+  },
+  {
+   "at": "END",
+   "off": -0.55,
+   "sfx": "pop_big",
+   "gain": 0.3
   }
  ]
 }

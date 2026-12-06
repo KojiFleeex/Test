@@ -1,132 +1,137 @@
 {
  "title": "The Glass Drop That Survives a Hammer",
  "format": "short",
- "duration": 54.303,
+ "duration": 53.497,
  "segments": [
   {
    "scene": "hook",
    "beat": "a",
-   "text": "This tiny drop of glass can survive a hammer.",
+   "text": "A hammer can't break this drop of glass. Your fingertip can.",
    "gap": 0.25,
    "i": 0,
    "start": 0.6,
-   "end": 3.333,
+   "end": 4.086,
    "words": [
     {
-     "w": "This",
+     "w": "A",
      "start": 0.6,
-     "end": 0.904
+     "end": 0.731
     },
     {
-     "w": "tiny",
-     "start": 0.904,
-     "end": 1.207
+     "w": "hammer",
+     "start": 0.731,
+     "end": 1.109
+    },
+    {
+     "w": "can't",
+     "start": 1.109,
+     "end": 1.437
+    },
+    {
+     "w": "break",
+     "start": 1.437,
+     "end": 1.766
+    },
+    {
+     "w": "this",
+     "start": 1.766,
+     "end": 2.045
     },
     {
      "w": "drop",
-     "start": 1.207,
-     "end": 1.511
+     "start": 2.045,
+     "end": 2.324
     },
     {
      "w": "of",
-     "start": 1.511,
-     "end": 1.707
+     "start": 2.324,
+     "end": 2.504
     },
     {
-     "w": "glass",
-     "start": 1.707,
-     "end": 2.065
+     "w": "glass.",
+     "start": 2.504,
+     "end": 2.833
     },
     {
-     "w": "can",
-     "start": 2.065,
-     "end": 2.315
+     "w": "Your",
+     "start": 3.051,
+     "end": 3.33
     },
     {
-     "w": "survive",
-     "start": 2.315,
-     "end": 2.779
+     "w": "fingertip",
+     "start": 3.33,
+     "end": 3.856
     },
     {
-     "w": "a",
-     "start": 2.779,
-     "end": 2.922
-    },
-    {
-     "w": "hammer.",
-     "start": 2.922,
-     "end": 3.333
+     "w": "can.",
+     "start": 3.856,
+     "end": 4.086
     }
    ]
   },
   {
    "scene": "arrive",
    "beat": "a",
-   "text": "In sixteen sixty-one, Prince Rupert brought it to the King of England.",
+   "text": "In sixteen sixty, Prince Rupert brought some to England's brand-new king.",
    "gap": 0.2,
    "i": 1,
-   "start": 3.583,
-   "end": 7.63,
+   "start": 4.336,
+   "end": 8.376,
    "words": [
     {
      "w": "In",
-     "start": 3.583,
-     "end": 3.772
+     "start": 4.336,
+     "end": 4.52
     },
     {
      "w": "sixteen",
-     "start": 3.772,
-     "end": 4.221
+     "start": 4.52,
+     "end": 4.954
     },
     {
-     "w": "sixty-one,",
-     "start": 4.221,
-     "end": 4.721
+     "w": "sixty,",
+     "start": 4.954,
+     "end": 5.289
     },
     {
      "w": "Prince",
-     "start": 4.836,
-     "end": 5.233
+     "start": 5.4,
+     "end": 5.785
     },
     {
      "w": "Rupert",
-     "start": 5.233,
-     "end": 5.63
+     "start": 5.785,
+     "end": 6.169
     },
     {
      "w": "brought",
-     "start": 5.63,
-     "end": 6.078
+     "start": 6.169,
+     "end": 6.604
     },
     {
-     "w": "it",
-     "start": 6.078,
-     "end": 6.268
+     "w": "some",
+     "start": 6.604,
+     "end": 6.888
     },
     {
      "w": "to",
-     "start": 6.268,
-     "end": 6.457
+     "start": 6.888,
+     "end": 7.072
     },
     {
-     "w": "the",
-     "start": 6.457,
-     "end": 6.699
+     "w": "England's",
+     "start": 7.072,
+     "end": 7.607
     },
     {
-     "w": "King",
-     "start": 6.699,
-     "end": 6.992
+     "w": "brand-new",
+     "start": 7.607,
+     "end": 8.092
     },
     {
-     "w": "of",
-     "start": 6.992,
-     "end": 7.182
-    },
-    {
-     "w": "England.",
-     "start": 7.182,
-     "end": 7.63
+     "w": "king.",
+     "start": 8.092,
+     "end": 8.376
     }
    ]
   },
@@ -136,23 +141,23 @@
    "text": "The court laughed.",
    "gap": 0.1,
    "i": 2,
-   "start": 7.83,
-   "end": 8.768,
+   "start": 8.576,
+   "end": 9.482,
    "words": [
     {
      "w": "The",
-     "start": 7.83,
-     "end": 8.049
+     "start": 8.576,
+     "end": 8.788
     },
     {
      "w": "court",
-     "start": 8.049,
-     "end": 8.361
+     "start": 8.788,
+     "end": 9.089
     },
     {
      "w": "laughed.",
-     "start": 8.361,
-     "end": 8.768
+     "start": 9.089,
+     "end": 9.482
     }
    ]
   },
@@ -162,407 +167,422 @@
    "text": "It's glass. It breaks.",
    "gap": 0.25,
    "i": 3,
-   "start": 8.868,
-   "end": 10.128,
+   "start": 9.582,
+   "end": 10.799,
    "words": [
     {
      "w": "It's",
-     "start": 8.868,
-     "end": 9.122
+     "start": 9.582,
+     "end": 9.827
     },
     {
      "w": "glass.",
-     "start": 9.122,
-     "end": 9.42
+     "start": 9.827,
+     "end": 10.116
     },
     {
      "w": "It",
-     "start": 9.62,
-     "end": 9.784
+     "start": 10.308,
+     "end": 10.467
     },
     {
      "w": "breaks.",
-     "start": 9.784,
-     "end": 10.128
+     "start": 10.467,
+     "end": 10.799
     }
    ]
   },
   {
    "scene": "king",
    "beat": "a",
-   "text": "So the King had his men bring a hammer.",
+   "text": "So the King sent for a hammer.",
    "gap": 0.1,
    "i": 4,
-   "start": 10.378,
-   "end": 12.459,
+   "start": 11.049,
+   "end": 12.526,
    "words": [
     {
      "w": "So",
-     "start": 10.378,
-     "end": 10.547
+     "start": 11.049,
+     "end": 11.206
     },
     {
      "w": "the",
-     "start": 10.547,
-     "end": 10.763
+     "start": 11.206,
+     "end": 11.404
     },
     {
      "w": "King",
-     "start": 10.763,
-     "end": 11.025
+     "start": 11.404,
+     "end": 11.646
     },
     {
-     "w": "had",
-     "start": 11.025,
-     "end": 11.241
+     "w": "sent",
+     "start": 11.646,
+     "end": 11.887
     },
     {
-     "w": "his",
-     "start": 11.241,
-     "end": 11.457
-    },
-    {
-     "w": "men",
-     "start": 11.457,
-     "end": 11.673
-    },
-    {
-     "w": "bring",
-     "start": 11.673,
-     "end": 11.981
+     "w": "for",
+     "start": 11.887,
+     "end": 12.086
     },
     {
      "w": "a",
-     "start": 11.981,
-     "end": 12.105
+     "start": 12.086,
+     "end": 12.199
     },
     {
      "w": "hammer.",
-     "start": 12.105,
-     "end": 12.459
+     "start": 12.199,
+     "end": 12.526
     }
    ]
   },
   {
    "scene": "swing",
    "beat": "a",
-   "text": "And swung.",
+   "text": "And his man swung.",
    "gap": 0.3,
    "i": 5,
-   "start": 12.559,
-   "end": 13.25,
+   "start": 12.626,
+   "end": 13.633,
    "words": [
     {
      "w": "And",
-     "start": 12.559,
-     "end": 12.844
+     "start": 12.626,
+     "end": 12.853
+    },
+    {
+     "w": "his",
+     "start": 12.853,
+     "end": 13.081
+    },
+    {
+     "w": "man",
+     "start": 13.081,
+     "end": 13.308
     },
     {
      "w": "swung.",
-     "start": 12.844,
-     "end": 13.25
+     "start": 13.308,
+     "end": 13.633
     }
    ]
   },
   {
    "scene": "intact",
    "beat": "a",
-   "text": "Nothing. Not even a scratch.",
+   "text": "Nothing. Not even a crack.",
    "gap": 0.2,
    "i": 6,
-   "start": 13.55,
-   "end": 15.14,
+   "start": 13.933,
+   "end": 15.353,
    "words": [
     {
      "w": "Nothing.",
-     "start": 13.55,
-     "end": 13.946
+     "start": 13.933,
+     "end": 14.309
     },
     {
      "w": "Not",
-     "start": 14.15,
-     "end": 14.363
+     "start": 14.501,
+     "end": 14.703
     },
     {
      "w": "even",
-     "start": 14.363,
-     "end": 14.622
+     "start": 14.703,
+     "end": 14.949
     },
     {
      "w": "a",
-     "start": 14.622,
-     "end": 14.744
+     "start": 14.949,
+     "end": 15.064
     },
     {
-     "w": "scratch.",
-     "start": 14.744,
-     "end": 15.14
+     "w": "crack.",
+     "start": 15.064,
+     "end": 15.353
     }
    ]
   },
   {
    "scene": "again",
    "beat": "a",
-   "text": "He swung again. And again.",
+   "text": "Again. And again.",
    "gap": 0.3,
    "i": 7,
-   "start": 15.341,
-   "end": 16.884,
+   "start": 15.553,
+   "end": 16.53,
    "words": [
     {
-     "w": "He",
-     "start": 15.341,
-     "end": 15.513
-    },
-    {
-     "w": "swung",
-     "start": 15.513,
-     "end": 15.827
-    },
-    {
-     "w": "again.",
-     "start": 15.827,
-     "end": 16.141
+     "w": "Again.",
+     "start": 15.553,
+     "end": 15.843
     },
     {
      "w": "And",
-     "start": 16.35,
-     "end": 16.57
+     "start": 16.037,
+     "end": 16.24
     },
     {
      "w": "again.",
-     "start": 16.57,
-     "end": 16.884
+     "start": 16.24,
+     "end": 16.53
     }
    ]
   },
   {
    "scene": "sci",
    "beat": "a",
-   "text": "The royal scientists were furious.",
+   "text": "So he passed them to his new Royal Society.",
    "gap": 0.15,
    "i": 8,
-   "start": 17.184,
-   "end": 19.061,
+   "start": 16.83,
+   "end": 19.296,
    "words": [
     {
-     "w": "The",
-     "start": 17.184,
-     "end": 17.419
+     "w": "So",
+     "start": 16.83,
+     "end": 17.014
     },
     {
-     "w": "royal",
-     "start": 17.419,
-     "end": 17.754
+     "w": "he",
+     "start": 17.014,
+     "end": 17.199
     },
     {
-     "w": "scientists",
-     "start": 17.754,
-     "end": 18.34
+     "w": "passed",
+     "start": 17.199,
+     "end": 17.585
     },
     {
-     "w": "were",
-     "start": 18.34,
-     "end": 18.625
+     "w": "them",
+     "start": 17.585,
+     "end": 17.87
     },
     {
-     "w": "furious.",
-     "start": 18.625,
-     "end": 19.061
+     "w": "to",
+     "start": 17.87,
+     "end": 18.055
+    },
+    {
+     "w": "his",
+     "start": 18.055,
+     "end": 18.29
+    },
+    {
+     "w": "new",
+     "start": 18.29,
+     "end": 18.524
+    },
+    {
+     "w": "Royal",
+     "start": 18.524,
+     "end": 18.86
+    },
+    {
+     "w": "Society.",
+     "start": 18.86,
+     "end": 19.296
     }
    ]
   },
   {
    "scene": "tests",
    "beat": "a",
-   "text": "They crushed it in a press, they dropped it, they hit it with iron.",
+   "text": "They had more made, and hammered them one by one.",
    "gap": 0.15,
    "i": 9,
-   "start": 19.211,
-   "end": 22.352,
+   "start": 19.446,
+   "end": 22.141,
    "words": [
     {
      "w": "They",
-     "start": 19.211,
-     "end": 19.436
+     "start": 19.446,
+     "end": 19.715
     },
     {
-     "w": "crushed",
-     "start": 19.436,
-     "end": 19.782
+     "w": "had",
+     "start": 19.715,
+     "end": 19.936
     },
     {
-     "w": "it",
-     "start": 19.782,
-     "end": 19.928
+     "w": "more",
+     "start": 19.936,
+     "end": 20.204
     },
     {
-     "w": "in",
-     "start": 19.928,
-     "end": 20.074
+     "w": "made,",
+     "start": 20.204,
+     "end": 20.472
     },
     {
-     "w": "a",
-     "start": 20.074,
-     "end": 20.181
+     "w": "and",
+     "start": 20.578,
+     "end": 20.799
     },
     {
-     "w": "press,",
-     "start": 20.181,
-     "end": 20.447
+     "w": "hammered",
+     "start": 20.799,
+     "end": 21.257
     },
     {
-     "w": "they",
-     "start": 20.535,
-     "end": 20.761
+     "w": "them",
+     "start": 21.257,
+     "end": 21.525
     },
     {
-     "w": "dropped",
-     "start": 20.761,
-     "end": 21.107
+     "w": "one",
+     "start": 21.525,
+     "end": 21.746
     },
     {
-     "w": "it,",
-     "start": 21.107,
-     "end": 21.253
+     "w": "by",
+     "start": 21.746,
+     "end": 21.92
     },
     {
-     "w": "they",
-     "start": 21.341,
-     "end": 21.567
-    },
-    {
-     "w": "hit",
-     "start": 21.567,
-     "end": 21.753
-    },
-    {
-     "w": "it",
-     "start": 21.753,
-     "end": 21.9
-    },
-    {
-     "w": "with",
-     "start": 21.9,
-     "end": 22.126
-    },
-    {
-     "w": "iron.",
-     "start": 22.126,
-     "end": 22.352
+     "w": "one.",
+     "start": 21.92,
+     "end": 22.141
     }
    ]
   },
   {
    "scene": "tests",
    "beat": "b",
-   "text": "The drop didn't care.",
+   "text": "The fat end would not break.",
    "gap": 0.3,
    "i": 10,
-   "start": 22.502,
-   "end": 23.643,
+   "start": 22.291,
+   "end": 23.762,
    "words": [
     {
      "w": "The",
-     "start": 22.502,
-     "end": 22.727
+     "start": 22.291,
+     "end": 22.505
     },
     {
-     "w": "drop",
-     "start": 22.727,
-     "end": 23.0
+     "w": "fat",
+     "start": 22.505,
+     "end": 22.72
     },
     {
-     "w": "didn't",
-     "start": 23.0,
-     "end": 23.37
+     "w": "end",
+     "start": 22.72,
+     "end": 22.935
     },
     {
-     "w": "care.",
-     "start": 23.37,
-     "end": 23.643
+     "w": "would",
+     "start": 22.935,
+     "end": 23.241
+    },
+    {
+     "w": "not",
+     "start": 23.241,
+     "end": 23.456
+    },
+    {
+     "w": "break.",
+     "start": 23.456,
+     "end": 23.762
     }
    ]
   },
   {
    "scene": "dive",
    "beat": "a",
-   "text": "Here's the secret.",
+   "text": "You see, the trick is how it's made.",
    "gap": 0.2,
    "i": 11,
-   "start": 23.943,
-   "end": 24.868,
+   "start": 24.062,
+   "end": 25.839,
    "words": [
     {
-     "w": "Here's",
-     "start": 23.943,
-     "end": 24.297
+     "w": "You",
+     "start": 24.062,
+     "end": 24.257
+    },
+    {
+     "w": "see,",
+     "start": 24.257,
+     "end": 24.452
     },
     {
      "w": "the",
-     "start": 24.297,
-     "end": 24.513
+     "start": 24.545,
+     "end": 24.74
     },
     {
-     "w": "secret.",
-     "start": 24.513,
-     "end": 24.868
+     "w": "trick",
+     "start": 24.74,
+     "end": 25.018
+    },
+    {
+     "w": "is",
+     "start": 25.018,
+     "end": 25.171
+    },
+    {
+     "w": "how",
+     "start": 25.171,
+     "end": 25.366
+    },
+    {
+     "w": "it's",
+     "start": 25.366,
+     "end": 25.603
+    },
+    {
+     "w": "made.",
+     "start": 25.603,
+     "end": 25.839
     }
    ]
   },
   {
    "scene": "make",
    "beat": "a",
-   "text": "It's made by dripping hot glass into cold water.",
+   "text": "It's molten glass, dripped into cold water.",
    "gap": 0.2,
    "i": 12,
-   "start": 25.068,
-   "end": 28.036,
+   "start": 26.039,
+   "end": 28.663,
    "words": [
     {
      "w": "It's",
-     "start": 25.068,
-     "end": 25.379
+     "start": 26.039,
+     "end": 26.343
     },
     {
-     "w": "made",
-     "start": 25.379,
-     "end": 25.691
+     "w": "molten",
+     "start": 26.343,
+     "end": 26.755
     },
     {
-     "w": "by",
-     "start": 25.691,
-     "end": 25.892
+     "w": "glass,",
+     "start": 26.755,
+     "end": 27.113
     },
     {
-     "w": "dripping",
-     "start": 25.892,
-     "end": 26.423
-    },
-    {
-     "w": "hot",
-     "start": 26.423,
-     "end": 26.68
-    },
-    {
-     "w": "glass",
-     "start": 26.68,
-     "end": 27.046
+     "w": "dripped",
+     "start": 27.232,
+     "end": 27.697
     },
     {
      "w": "into",
-     "start": 27.046,
-     "end": 27.358
+     "start": 27.697,
+     "end": 28.001
     },
     {
      "w": "cold",
-     "start": 27.358,
-     "end": 27.669
+     "start": 28.001,
+     "end": 28.305
     },
     {
      "w": "water.",
-     "start": 27.669,
-     "end": 28.036
+     "start": 28.305,
+     "end": 28.663
     }
    ]
   },
@@ -572,48 +592,48 @@
    "text": "The outside freezes instantly, into a hard shell.",
    "gap": 0.15,
    "i": 13,
-   "start": 28.236,
-   "end": 31.394,
+   "start": 28.863,
+   "end": 31.863,
    "words": [
     {
      "w": "The",
-     "start": 28.236,
-     "end": 28.501
+     "start": 28.863,
+     "end": 29.115
     },
     {
      "w": "outside",
-     "start": 28.501,
-     "end": 28.994
+     "start": 29.115,
+     "end": 29.583
     },
     {
      "w": "freezes",
-     "start": 28.994,
-     "end": 29.486
+     "start": 29.583,
+     "end": 30.051
     },
     {
      "w": "instantly,",
-     "start": 29.486,
-     "end": 30.093
+     "start": 30.051,
+     "end": 30.627
     },
     {
      "w": "into",
-     "start": 30.219,
-     "end": 30.541
+     "start": 30.747,
+     "end": 31.053
     },
     {
      "w": "a",
-     "start": 30.541,
-     "end": 30.693
+     "start": 31.053,
+     "end": 31.197
     },
     {
      "w": "hard",
-     "start": 30.693,
-     "end": 31.015
+     "start": 31.197,
+     "end": 31.503
     },
     {
      "w": "shell.",
-     "start": 31.015,
-     "end": 31.394
+     "start": 31.503,
+     "end": 31.863
     }
    ]
   },
@@ -623,159 +643,159 @@
    "text": "But the inside is still hot. And as it cools, it shrinks.",
    "gap": 0.15,
    "i": 14,
-   "start": 31.544,
-   "end": 35.103,
+   "start": 32.013,
+   "end": 35.359,
    "words": [
     {
      "w": "But",
-     "start": 31.544,
-     "end": 31.783
+     "start": 32.013,
+     "end": 32.237
     },
     {
      "w": "the",
-     "start": 31.783,
-     "end": 32.021
+     "start": 32.237,
+     "end": 32.461
     },
     {
      "w": "inside",
-     "start": 32.021,
-     "end": 32.413
+     "start": 32.461,
+     "end": 32.829
     },
     {
      "w": "is",
-     "start": 32.413,
-     "end": 32.6
+     "start": 32.829,
+     "end": 33.005
     },
     {
      "w": "still",
-     "start": 32.6,
-     "end": 32.941
+     "start": 33.005,
+     "end": 33.326
     },
     {
      "w": "hot.",
-     "start": 32.941,
-     "end": 33.179
+     "start": 33.326,
+     "end": 33.55
     },
     {
      "w": "And",
-     "start": 33.406,
-     "end": 33.644
+     "start": 33.763,
+     "end": 33.987
     },
     {
      "w": "as",
-     "start": 33.644,
-     "end": 33.832
+     "start": 33.987,
+     "end": 34.164
     },
     {
      "w": "it",
-     "start": 33.832,
-     "end": 34.019
+     "start": 34.164,
+     "end": 34.34
     },
     {
      "w": "cools,",
-     "start": 34.019,
-     "end": 34.36
-    },
-    {
-     "w": "it",
-     "start": 34.473,
+     "start": 34.34,
      "end": 34.66
     },
     {
+     "w": "it",
+     "start": 34.767,
+     "end": 34.943
+    },
+    {
      "w": "shrinks.",
-     "start": 34.66,
-     "end": 35.103
+     "start": 34.943,
+     "end": 35.359
     }
    ]
   },
   {
    "scene": "inside",
    "beat": "c",
-   "text": "It pulls on the shell from within, squeezing it so tight that nothing can crack it.",
+   "text": "It pulls on the shell from within, squeezing the surface so tight that cracks can't grow.",
    "gap": 0.2,
    "i": 15,
-   "start": 35.253,
-   "end": 40.03,
+   "start": 35.509,
+   "end": 40.281,
    "words": [
     {
      "w": "It",
-     "start": 35.253,
-     "end": 35.438
+     "start": 35.509,
+     "end": 35.683
     },
     {
      "w": "pulls",
-     "start": 35.438,
-     "end": 35.773
+     "start": 35.683,
+     "end": 35.998
     },
     {
      "w": "on",
-     "start": 35.773,
-     "end": 35.958
+     "start": 35.998,
+     "end": 36.171
     },
     {
      "w": "the",
-     "start": 35.958,
-     "end": 36.193
+     "start": 36.171,
+     "end": 36.392
     },
     {
      "w": "shell",
-     "start": 36.193,
-     "end": 36.528
+     "start": 36.392,
+     "end": 36.707
     },
     {
      "w": "from",
-     "start": 36.528,
-     "end": 36.814
+     "start": 36.707,
+     "end": 36.976
     },
     {
      "w": "within,",
-     "start": 36.814,
-     "end": 37.2
+     "start": 36.976,
+     "end": 37.338
     },
     {
      "w": "squeezing",
-     "start": 37.312,
-     "end": 37.849
+     "start": 37.443,
+     "end": 37.948
     },
     {
-     "w": "it",
-     "start": 37.849,
-     "end": 38.033
+     "w": "the",
+     "start": 37.948,
+     "end": 38.169
+    },
+    {
+     "w": "surface",
+     "start": 38.169,
+     "end": 38.579
     },
     {
      "w": "so",
-     "start": 38.033,
-     "end": 38.218
+     "start": 38.579,
+     "end": 38.752
     },
     {
      "w": "tight",
-     "start": 38.218,
-     "end": 38.553
+     "start": 38.752,
+     "end": 39.067
     },
     {
      "w": "that",
-     "start": 38.553,
-     "end": 38.839
+     "start": 39.067,
+     "end": 39.335
     },
     {
-     "w": "nothing",
-     "start": 38.839,
-     "end": 39.275
+     "w": "cracks",
+     "start": 39.335,
+     "end": 39.698
     },
     {
-     "w": "can",
-     "start": 39.275,
-     "end": 39.51
+     "w": "can't",
+     "start": 39.698,
+     "end": 40.013
     },
     {
-     "w": "crack",
-     "start": 39.51,
-     "end": 39.845
-    },
-    {
-     "w": "it.",
-     "start": 39.845,
-     "end": 40.03
+     "w": "grow.",
+     "start": 40.013,
+     "end": 40.281
     }
    ]
   },
@@ -785,53 +805,53 @@
    "text": "The whole drop is loaded, like a spring, waiting.",
    "gap": 0.25,
    "i": 16,
-   "start": 40.23,
-   "end": 43.052,
+   "start": 40.481,
+   "end": 43.124,
    "words": [
     {
      "w": "The",
-     "start": 40.23,
-     "end": 40.459
+     "start": 40.481,
+     "end": 40.696
     },
     {
      "w": "whole",
-     "start": 40.459,
-     "end": 40.787
+     "start": 40.696,
+     "end": 41.003
     },
     {
      "w": "drop",
-     "start": 40.787,
-     "end": 41.065
+     "start": 41.003,
+     "end": 41.263
     },
     {
      "w": "is",
-     "start": 41.065,
-     "end": 41.245
+     "start": 41.263,
+     "end": 41.432
     },
     {
      "w": "loaded,",
-     "start": 41.245,
-     "end": 41.622
+     "start": 41.432,
+     "end": 41.785
     },
     {
      "w": "like",
-     "start": 41.731,
-     "end": 42.009
+     "start": 41.887,
+     "end": 42.147
     },
     {
      "w": "a",
-     "start": 42.009,
-     "end": 42.14
+     "start": 42.147,
+     "end": 42.27
     },
     {
      "w": "spring,",
-     "start": 42.14,
-     "end": 42.517
+     "start": 42.27,
+     "end": 42.623
     },
     {
      "w": "waiting.",
-     "start": 42.626,
-     "end": 43.052
+     "start": 42.725,
+     "end": 43.124
     }
    ]
   },
@@ -841,33 +861,33 @@
    "text": "There's only one weak spot.",
    "gap": 0.15,
    "i": 17,
-   "start": 43.302,
-   "end": 44.819,
+   "start": 43.374,
+   "end": 44.862,
    "words": [
     {
      "w": "There's",
-     "start": 43.302,
-     "end": 43.735
+     "start": 43.374,
+     "end": 43.799
     },
     {
      "w": "only",
-     "start": 43.735,
-     "end": 44.019
+     "start": 43.799,
+     "end": 44.077
     },
     {
      "w": "one",
-     "start": 44.019,
-     "end": 44.252
+     "start": 44.077,
+     "end": 44.306
     },
     {
      "w": "weak",
-     "start": 44.252,
-     "end": 44.536
+     "start": 44.306,
+     "end": 44.584
     },
     {
      "w": "spot.",
-     "start": 44.536,
-     "end": 44.819
+     "start": 44.584,
+     "end": 44.862
     }
    ]
   },
@@ -877,166 +897,171 @@
    "text": "The tail.",
    "gap": 0.3,
    "i": 18,
-   "start": 44.969,
-   "end": 45.633,
+   "start": 45.012,
+   "end": 45.664,
    "words": [
     {
      "w": "The",
-     "start": 44.969,
-     "end": 45.269
+     "start": 45.012,
+     "end": 45.307
     },
     {
      "w": "tail.",
-     "start": 45.269,
-     "end": 45.633
+     "start": 45.307,
+     "end": 45.664
     }
    ]
   },
   {
    "scene": "snap",
    "beat": "a",
-   "text": "One scientist picked up the drop, and gently snapped the thin glass tail.",
+   "text": "Then someone snapped off its thin glass tail.",
    "gap": 0.1,
    "i": 19,
-   "start": 45.933,
-   "end": 50.252,
+   "start": 45.964,
+   "end": 48.176,
    "words": [
     {
-     "w": "One",
-     "start": 45.933,
-     "end": 46.176
+     "w": "Then",
+     "start": 45.964,
+     "end": 46.213
     },
     {
-     "w": "scientist",
-     "start": 46.176,
-     "end": 46.732
-    },
-    {
-     "w": "picked",
-     "start": 46.732,
-     "end": 47.131
-    },
-    {
-     "w": "up",
-     "start": 47.131,
-     "end": 47.323
-    },
-    {
-     "w": "the",
-     "start": 47.323,
-     "end": 47.566
-    },
-    {
-     "w": "drop,",
-     "start": 47.566,
-     "end": 47.861
-    },
-    {
-     "w": "and",
-     "start": 47.977,
-     "end": 48.22
-    },
-    {
-     "w": "gently",
-     "start": 48.22,
-     "end": 48.62
+     "w": "someone",
+     "start": 46.213,
+     "end": 46.594
     },
     {
      "w": "snapped",
-     "start": 48.62,
-     "end": 49.071
+     "start": 46.594,
+     "end": 46.975
     },
     {
-     "w": "the",
-     "start": 49.071,
-     "end": 49.314
+     "w": "off",
+     "start": 46.975,
+     "end": 47.18
+    },
+    {
+     "w": "its",
+     "start": 47.18,
+     "end": 47.385
     },
     {
      "w": "thin",
-     "start": 49.314,
-     "end": 49.61
+     "start": 47.385,
+     "end": 47.634
     },
     {
      "w": "glass",
-     "start": 49.61,
-     "end": 49.957
+     "start": 47.634,
+     "end": 47.927
     },
     {
      "w": "tail.",
-     "start": 49.957,
-     "end": 50.252
+     "start": 47.927,
+     "end": 48.176
     }
    ]
   },
   {
    "scene": "boom",
    "beat": "a",
-   "text": "The whole drop exploded into dust.",
+   "text": "And the drop that beat a hammer burst into glittering powder.",
    "gap": 0.1,
    "i": 20,
-   "start": 50.352,
-   "end": 52.426,
+   "start": 48.276,
+   "end": 51.268,
    "words": [
     {
-     "w": "The",
-     "start": 50.352,
-     "end": 50.607
+     "w": "And",
+     "start": 48.276,
+     "end": 48.48
     },
     {
-     "w": "whole",
-     "start": 50.607,
-     "end": 50.971
+     "w": "the",
+     "start": 48.48,
+     "end": 48.684
     },
     {
      "w": "drop",
-     "start": 50.971,
-     "end": 51.28
+     "start": 48.684,
+     "end": 48.933
     },
     {
-     "w": "exploded",
-     "start": 51.28,
-     "end": 51.808
+     "w": "that",
+     "start": 48.933,
+     "end": 49.181
+    },
+    {
+     "w": "beat",
+     "start": 49.181,
+     "end": 49.429
+    },
+    {
+     "w": "a",
+     "start": 49.429,
+     "end": 49.546
+    },
+    {
+     "w": "hammer",
+     "start": 49.546,
+     "end": 49.881
+    },
+    {
+     "w": "burst",
+     "start": 49.881,
+     "end": 50.173
     },
     {
      "w": "into",
-     "start": 51.808,
-     "end": 52.117
+     "start": 50.173,
+     "end": 50.421
     },
     {
-     "w": "dust.",
-     "start": 52.117,
-     "end": 52.426
+     "w": "glittering",
+     "start": 50.421,
+     "end": 50.932
+    },
+    {
+     "w": "powder.",
+     "start": 50.932,
+     "end": 51.268
     }
    ]
   },
   {
    "scene": "boom",
    "beat": "b",
-   "text": "Faster than a bullet.",
+   "text": "Faster than a rifle bullet.",
    "gap": 0.6,
    "i": 21,
-   "start": 52.526,
-   "end": 53.703,
+   "start": 51.368,
+   "end": 52.897,
    "words": [
     {
      "w": "Faster",
-     "start": 52.526,
-     "end": 52.908
+     "start": 51.368,
+     "end": 51.754
     },
     {
      "w": "than",
-     "start": 52.908,
-     "end": 53.189
+     "start": 51.754,
+     "end": 52.04
     },
     {
      "w": "a",
-     "start": 53.189,
-     "end": 53.322
+     "start": 52.04,
+     "end": 52.174
+    },
+    {
+     "w": "rifle",
+     "start": 52.174,
+     "end": 52.51
     },
     {
      "w": "bullet.",
-     "start": 53.322,
-     "end": 53.703
+     "start": 52.51,
+     "end": 52.897
     }
    ]
   }

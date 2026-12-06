@@ -2,18 +2,18 @@
  "title": "The Glass Drop That Survives a Hammer",
  "format": "short",
  "voice": "am_michael",
- "speed": 1.05,
+ "speed": 1.12,
  "segments": [
   {
    "scene": "hook",
    "beat": "a",
-   "text": "This tiny drop of glass can survive a hammer.",
+   "text": "A hammer can't break this drop of glass. Your fingertip can.",
    "gap": 0.25
   },
   {
    "scene": "arrive",
    "beat": "a",
-   "text": "In sixteen sixty-one, Prince Rupert brought it to the King of England.",
+   "text": "In sixteen sixty, Prince Rupert brought some to England's brand-new king.",
    "gap": 0.2
   },
   {
@@ -31,55 +31,55 @@
   {
    "scene": "king",
    "beat": "a",
-   "text": "So the King had his men bring a hammer.",
+   "text": "So the King sent for a hammer.",
    "gap": 0.1
   },
   {
    "scene": "swing",
    "beat": "a",
-   "text": "And swung.",
+   "text": "And his man swung.",
    "gap": 0.3
   },
   {
    "scene": "intact",
    "beat": "a",
-   "text": "Nothing. Not even a scratch.",
+   "text": "Nothing. Not even a crack.",
    "gap": 0.2
   },
   {
    "scene": "again",
    "beat": "a",
-   "text": "He swung again. And again.",
+   "text": "Again. And again.",
    "gap": 0.3
   },
   {
    "scene": "sci",
    "beat": "a",
-   "text": "The royal scientists were furious.",
+   "text": "So he passed them to his new Royal Society.",
    "gap": 0.15
   },
   {
    "scene": "tests",
    "beat": "a",
-   "text": "They crushed it in a press, they dropped it, they hit it with iron.",
+   "text": "They had more made, and hammered them one by one.",
    "gap": 0.15
   },
   {
    "scene": "tests",
    "beat": "b",
-   "text": "The drop didn't care.",
+   "text": "The fat end would not break.",
    "gap": 0.3
   },
   {
    "scene": "dive",
    "beat": "a",
-   "text": "Here's the secret.",
+   "text": "You see, the trick is how it's made.",
    "gap": 0.2
   },
   {
    "scene": "make",
    "beat": "a",
-   "text": "It's made by dripping hot glass into cold water.",
+   "text": "It's molten glass, dripped into cold water.",
    "gap": 0.2
   },
   {
@@ -97,7 +97,7 @@
   {
    "scene": "inside",
    "beat": "c",
-   "text": "It pulls on the shell from within, squeezing it so tight that nothing can crack it.",
+   "text": "It pulls on the shell from within, squeezing the surface so tight that cracks can't grow.",
    "gap": 0.2
   },
   {
@@ -121,19 +121,19 @@
   {
    "scene": "snap",
    "beat": "a",
-   "text": "One scientist picked up the drop, and gently snapped the thin glass tail.",
+   "text": "Then someone snapped off its thin glass tail.",
    "gap": 0.1
   },
   {
    "scene": "boom",
    "beat": "a",
-   "text": "The whole drop exploded into dust.",
+   "text": "And the drop that beat a hammer burst into glittering powder.",
    "gap": 0.1
   },
   {
    "scene": "boom",
    "beat": "b",
-   "text": "Faster than a bullet.",
+   "text": "Faster than a rifle bullet.",
    "gap": 0.6
   }
  ]

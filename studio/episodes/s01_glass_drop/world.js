@@ -271,7 +271,7 @@ function reset(t) {
   motes.update(i => { const ph = (t * .03 + hash(i)) % 1; return [(hash(i + 1) - .5) * 16, .3 + hash(i + 2) * 6 + Math.sin(t * .5 + i) * .1, -12 + ph * 24]; });
   flashL.intensity = 0; keyL.intensity = 0; bloom.strength = BLOOM; bloom.threshold = 1.05; bloom.radius = .3;
   dropA.visible = true; dropB.visible = true; dropB.position.set(-.6, 1.03, 0); dropB.rotation.set(0, 0, 0); dropB.scale.setScalar(1);
-  press.visible = true; plate.position.y = .4; crank.rotation.y = 0; screw.position.y = .6; ironBar.position.set(.9, 1.1, .1); ironBar.rotation.set(0, 0, 0);
+  press.visible = false; plate.position.y = .4; crank.rotation.y = 0; screw.position.y = .6; ironBar.position.set(.9, 1.1, .1); ironBar.rotation.set(0, 0, 0);
   gob.visible = true; gob.scale.set(1, 1, 1); gob.position.set(1.4, 1.2, .8); gobL.position.copy(gob.position); gobL.intensity = 4;
   for (const a of arrows) a.visible = false; spring.visible = false; tailRing.visible = false; xrHammer.visible = false;
   xr.scale.setScalar(1); xr.position.set(0, 0, 0); xr.rotation.set(0, 0, 0); xrCore.scale.setScalar(1); coreM.color.set('#FF8A2A'); xrShellM.opacity = 1; xrL.intensity = 25;
@@ -319,7 +319,7 @@ const drift = (t, a = .01) => V(Math.sin(t * .7) * a, Math.sin(t * .9 + 1) * a *
 const DROP_TAIL = .045 * 4.25;
 
 // ---------------- HOOK ----------------
-const hitHook = word('hook', 'a', 'hammer') + .15;
+const hitHook = word('hook', 'a', 'break') + .1;
 function hammerSwing(t, hit, wind = .35) { // angle: raised 1.7 -> strike -.36, small bounce after hit
   if (t < hit - wind) return 1.7;
   if (t < hit) return lerp(1.7, -.36, easeIn(prog(t, hit - wind, wind)));
@@ -331,22 +331,13 @@ function hitFX(t, hit, p, n = 140, speed = 1.2) {
   flashL.position.copy(p).add(V(0, .12, .15)); flashL.intensity = 6 * Math.exp(-(t - hit) * 12);
   if (t - hit < .22) shakeCam(.025, t);
 }
-shot(0, (T, t) => { // drop macro, guard + raised hammer behind it
-  reset(t); const p = dropAPos();
-  hammer.visible = true; hammerAngle(1.7); look('guard', 'angry', 'raise');
-  for (const k of ['court1', 'court2', 'court3']) C[k].visible = false;
-  const a = -.35 + T * .12;
-  const c = objCam(p.clone().add(V(.06, 0, 0)), .26, .62, { fov: 30, yaw: Math.PI + a, pitch: .12 });
-  go(push(c, T * .05));
-  keyL.intensity = 5; keyL.position.set(p.x + .5, p.y + .9, p.z - .4); keyL.target.position.copy(p);
-});
-shot(1.75, (T, t) => { // tilt up to the furious guard winding up
+shot(0, (T, t) => { // furious guard winding up
   reset(t); hammer.visible = true; hammerAngle(lerp(1.5, 1.85, prog(T, 0, .9)));
   look('guard', 'angry', 'raise');
-  const c = faceCam('guard', { w: .42, eye: .36, fov: 34, yaw: -.5 + T * .15, pitch: -.1 });
-  go(push(c, T * .08));
+  const c = faceCam('guard', { w: .42, eye: .36, fov: 34, yaw: -.5 + T * .2, pitch: -.1 });
+  go(push(c, T * .1));
 });
-shot(hitHook - .2, (T, t) => { // side close-up: the hit
+shot(hitHook - .22, (T, t) => { // side close-up: the hit
   reset(t); const p = dropAPos();
   hammer.visible = true; hammerAngle(hammerSwing(t, hitHook, .2)); look('guard', 'angry', 'strike');
   for (const k of ['court1', 'court2', 'court3']) C[k].visible = false;
@@ -354,6 +345,21 @@ shot(hitHook - .2, (T, t) => { // side close-up: the hit
   go(push(c, T * .06)); hitFX(t, hitHook, p);
   keyL.intensity = 5; keyL.position.set(p.x + .6, p.y + .8, p.z + .4); keyL.target.position.copy(p);
 }, true);
+shot(word('hook', 'a', 'drop') - .1, (T, t) => { // macro orbit: unharmed drop
+  reset(t); const p = dropAPos();
+  hammer.visible = true; hammerAngle(-.36 + Math.min(1, T * 1.5) * .9); look('guard', 'shocked', 'strike');
+  for (const k of ['court1', 'court2', 'court3']) C[k].visible = false;
+  const a = -.35 + T * .18;
+  const c = objCam(p.clone().add(V(.06, 0, 0)), .26, .62, { fov: 30, yaw: Math.PI + a, pitch: .14 });
+  go(push(c, T * .05));
+  keyL.intensity = 5; keyL.position.set(p.x + .5, p.y + .9, p.z - .4); keyL.target.position.copy(p);
+});
+shot(word('hook', 'a', 'your') - .1, (T, t) => { // tease: slide along the thin tail to its tip
+  reset(t); const p = dropAPos(); hideCourt();
+  const tip = dropA.localToWorld(V(DROP_TAIL * lerp(.55, .95, ease(prog(T, 0, 1.0))), 0, 0));
+  camAt(tip.clone().add(V(.06, .05, .16)), tip, 30, .05);
+  keyL.intensity = 6; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
+});
 
 // ---------------- ARRIVE ----------------
 shot(S('arrive'), (T, t) => { // aerial crane down through the chandelier into the hall
@@ -445,45 +451,38 @@ shot((hitsAgain[1] || S('again') + 1.2) - .35, (T, t) => { // sweating guard, hi
 // ---------------- SCIENTISTS ----------------
 shot(S('sci'), (T, t) => {
   reset(t);
-  look('sci', 'angry', 'hips'); look('sci2', 'angry', 'shrug');
-  C.sci.position.y = Math.abs(Math.sin(t * 14)) * .02; C.sci2.position.y = Math.abs(Math.sin(t * 13 + 1)) * .02;
+  look('sci', 'happy', 'hold'); look('sci2', 'smug', 'hips');
   const k = easeOut(prog(T, 0, .35)); // whip-pan in
   const mid = V(6.5, 1.0, 6.25);
   camAt(V(6.5 + lerp(-2.5, 0, k) + T * .05, 1.5, 10.6 - T * .25), mid.clone().add(V(lerp(-3, 0, k), .1, 0)), 42);
-  steam.visible = true;
-  steam.update(i => { if (i > 80) return null; const who = i % 2 ? C.sci : C.sci2; const d = ((t * .9 + hash(i)) % 1); const sd = hash(i + 4) > .5 ? 1 : -1;
-    return [who.position.x + sd * (.3 + d * .35), 1.55 + d * .5, who.position.z + .05]; });
 });
 
 // ---------------- TESTS ----------------
-const tPress = word('tests', 'a', 'press') - .1, tDrop = word('tests', 'a', 'dropped') - .1, tIron = word('tests', 'a', 'iron') - .2;
-shot(S('tests'), (T, t) => { // press tilt-down
+const testWords = seg('tests').words;
+const tHam1 = word('tests', 'a', 'hammered') + .15;
+const tHam2 = (testWords.filter(w => w.w.toLowerCase().startsWith('one')).pop() || testWords[testWords.length - 1]).start + .1;
+function benchHammer(t, hit) { // the 3D hammer striking the bench drop
+  const p = wpos(dropB);
+  hammer.visible = true; hammer.rotation.order = 'YXZ';
+  hammer.position.set(p.x, p.y + .05 + .385, p.z + 1.03); hammerAngle(hammerSwing(t, hit, .25), 0);
+  return p;
+}
+shot(S('tests'), (T, t) => { // more drops are made: bench overview, scientists at work
   reset(t); const b = wpos(bench);
-  const k = ease(prog(t, tPress - .4, .9));
-  plate.position.y = lerp(.4, .09, k); screw.position.y = lerp(.6, .29, k); crank.position.y = lerp(1.0, .69, k); crank.rotation.y = k * 9;
-  const pp = V(b.x - .6, 1.25, b.z);
-  camAt(V(pp.x + .45, lerp(2.1, 1.55, ease(prog(T, 0, 1.2))), pp.z + 1.1), V(pp.x, lerp(1.6, 1.12, ease(prog(T, 0, 1.2))), pp.z), 38);
-  look('sci', 'angry', 'hold');
-}, true);
-shot(tDrop, (T, t) => { // high angle: follow the drop falling to the floor
-  reset(t); const b = wpos(bench);
-  dropB.visible = false;
-  const g = 9.8, y0 = 1.5, tt = T - .1;
-  let y = y0; if (tt > 0) { const tf = Math.sqrt(2 * (y0 - .03) / g); if (tt < tf) y = y0 - .5 * g * tt * tt; else { const tb = tt - tf; y = .03 + Math.max(0, 1.2 * tb - .5 * g * tb * tb); } }
-  const tmp = dropA.parent; scene.attach(dropA);
-  const p0 = V(b.x - 1.9, y, b.z + .6); dropA.position.copy(p0); dropA.contact.visible = false; dropA.rotation.set(0, t * 3, Math.min(tt, .5) * 3);
-  shots._restoreA = () => { tmp.attach(dropA); dropA.position.set(-.06, 1.2, 0); dropA.rotation.set(0, .4, 0); dropA.contact.visible = true; };
-  C.sci.position.set(p0.x - .5, 0, p0.z - .6); look('sci', 'angry', 'strike');
-  camAt(V(p0.x + .6, Math.max(.9, y + .9), p0.z + 1.0), V(p0.x, Math.max(.1, y - .1), p0.z), 42);
-  if (tt > .52) burst(sparks, t, tDrop + .1 + .52, V(p0.x, .04, p0.z), 50, .6, 1.0, .4);
-}, true);
-shot(tIron, (T, t) => { // iron strike close-up
-  reset(t); const p = wpos(dropB);
-  const hitT = tIron + .3;
-  ironBar.position.set(-.45, 1.1 + (t < hitT ? lerp(.45, .02, easeIn(prog(t, hitT - .25, .25))) : .02), 0); ironBar.rotation.z = t < hitT ? .6 : .1;
-  const c = objCam(p.clone().add(V(.05, .08, 0)), .55, .8, { fov: 36, yaw: .35 + T * .1, pitch: .25 });
-  go(c); hitFX(t, hitT, p, 120, 1.0);
+  look('sci', 'smug', 'hold'); look('sci2', 'happy', 'point');
+  camAt(V(b.x + .6 - T * .2, 1.75, b.z + 3.0 - T * .3), V(b.x - .4, 1.05, b.z), 40);
+});
+shot(tHam1 - .3, (T, t) => { // hammer blow 1
+  reset(t); const p = benchHammer(t, tHam1);
   look('sci', 'angry', 'strike');
+  const c = objCam(p.clone().add(V(.05, .1, 0)), .6, .8, { fov: 36, yaw: 1.2 + T * .1, pitch: .2 });
+  go(c); hitFX(t, tHam1, p, 120, 1.0);
+}, true);
+shot(tHam2 - .3, (T, t) => { // hammer blow 2, top-down
+  reset(t); const p = benchHammer(t, tHam2);
+  look('sci', 'angry', 'strike');
+  camAt(V(p.x + .25, p.y + 1.2 - T * .15, p.z + .3), p, 40, -.1 + T * .1);
+  hitFX(t, tHam2, p, 120, 1.0);
 }, true);
 shot(S('tests', 'b'), (T, t) => { // gleaming drop in front, worried scientists behind
   reset(t); const p = wpos(dropB);
@@ -503,7 +502,7 @@ shot(S('dive'), (T, t) => {
   keyL.intensity = 6; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
   bloom.strength = BLOOM + k * .2;
 });
-const tDrip = word('make', 'a', 'dripping') + .2;
+const tDrip = word('make', 'a', 'dripp') + .2;
 shot(S('make'), (T, t) => { // wide furnace with the glassmaker
   reset(t); const f = wpos(furn);
   C.sci2.position.set(f.x + .4, 0, f.z + 1.1); look('sci2', 'smug', 'hold');
@@ -532,7 +531,7 @@ shot(tDrip - .55, (T, t) => { // tilt down with the gob into the water
 
 // ---------------- INSIDE (x-ray, drop vertical, tail up) ----------------
 const tShrink = S('inside', 'b'), tSqueeze = S('inside', 'c'), tSpring = S('inside', 'd');
-const tCrackNot = word('inside', 'c', 'nothing');
+const tCrackNot = word('inside', 'c', 'cracks');
 const VP = V(0, 100, 0);
 function xray(t, { freeze = 1, shrink = 0, arrowsOn = false, springOn = false } = {}) {
   hall.visible = false; voidG.visible = true; motes.visible = false; for (const k in C) C[k].visible = false;
@@ -633,7 +632,7 @@ shot(tSnap - .9, (T, t) => { // pliers insert, snap
 });
 
 // ---------------- BOOM ----------------
-const tBoom = S('boom') + .25;
+const tBoom = word('boom', 'a', 'burst') + .05;
 function shardsAt(p, d, slow = 1) {
   shards.visible = true;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
@@ -651,9 +650,9 @@ shot(S('boom'), (T, t) => { // crack front races to the bulb, then explosion wit
   look('sci', 'shocked', 'hold');
   const c = objCam(p.clone().add(V(.06, .06, 0)), .45, .75, { fov: 34, yaw: .3, pitch: .1 });
   go(push(c, T * .04));
-  if (t < tBoom) {
+  if (t < tBoom - .3) { /* calm before */ } else if (t < tBoom) {
     crack.visible = true; dropB.add(crack);
-    const xw = lerp(DROP_TAIL, -.05, ease(prog(t, S('boom'), .25)));
+    const xw = lerp(DROP_TAIL, -.05, ease(prog(t, tBoom - .3, .3)));
     const pw = dropB.localToWorld(V(xw, 0, 0));
     const nrm = V(1, 0, 0).applyQuaternion(dropB.getWorldQuaternion(new THREE.Quaternion()));
     crackM.clippingPlanes[0].setFromNormalAndCoplanarPoint(nrm, pw);
