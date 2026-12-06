@@ -350,7 +350,7 @@ void main(){ vS = aS; vRad = aRad; vL = position;
 // blue, green, ... pastel at high order. stress=0 -> black body (unstressed glass looks dark between crossed polarisers).
 const STRESS_FRAG = /* glsl */`
 ${GLSL_COMMON}
-uniform float stress, heat, fringes, tailBoost, opacity, crack, rimI, glassI;
+uniform float stress, heat, fringes, tailBoost, opacity, crack, rimI, glassI, sat;
 uniform vec3 rimColor, bodyColor;
 varying float vS; varying float vRad; varying vec3 vWN; varying vec3 vWP; varying vec3 vL;
 vec3 michelLevy(float N){
@@ -360,7 +360,9 @@ vec3 michelLevy(float N){
   // crude CIE-ish weights (r,g,b) for each sample
   const vec3 K[7] = vec3[7](vec3(.32,.0,.9), vec3(.05,.12,1.), vec3(0.,.55,.55), vec3(.15,1.,.05), vec3(.85,.75,0.), vec3(1.,.25,0.), vec3(.55,.05,0.));
   for (int i = 0; i < 7; i++){ float s = sin(3.14159 * N * 550. / W[i]); c += K[i] * s * s; }
-  return c / vec3(2.37, 2.67, 2.5) * 1.45;
+  c /= vec3(2.92, 2.72, 2.5);
+  float l = dot(c, vec3(.3, .5, .2));
+  return max(mix(vec3(l), c, sat), 0.) * 1.15;
 }
 void main(){
   vec3 N = normalize(vWN), V = normalize(cameraPosition - vWP);
@@ -377,8 +379,8 @@ void main(){
   // heat view: interior still glowing while the skin has frozen (heat 1 = all molten, 0 = cold)
   float shell = 1. - heat;                                   // frozen skin thickness grows inward as heat falls
   float core = smoothstep(1. - shell * .9 - .05, 1. - shell * .9 - .35, u) * heat;
-  col += blackbody(.35 + .75 * heat) * core * ch * 1.3;
-  col += blackbody(1.) * (1. - smoothstep(0., .25, shell)) * .6;   // fully molten: whole body glows
+  col += blackbody(.3 + .5 * heat) * core * ch * .8;
+  col += blackbody(.75) * (1. - smoothstep(0., .25, shell)) * .35;   // fully molten: whole body glows
   // glass silhouette so the drop always reads (thin rim + faint dark-blue body)
   float f = 1. - ndv;
   col += rimColor * smoothstep(.75, .98, f) * rimI;
@@ -402,15 +404,15 @@ void main(){
  * makeStressDrop(THREE, r, opts) -> Mesh group (tail +X) showing the drop between crossed polarisers.
  *  .set({ stress 0..1 (fringes appear as it cools), heat 0..1 (glowing core / frozen skin), crack 0..1 (front tail->head),
  *         opacity })
- *  opts: fringes (max fringe order, default 5.5), tailBoost (1.4), rim '#9FD8FF', body '#0B1A2A', geometry opts
+ *  opts: fringes (max fringe order, default 3.2), saturation (2.2), tailBoost (1.4), rim '#9FD8FF', body '#0B1A2A', geometry opts
  * Use on a near-black backdrop (crossed polarisers are dark): e.g. scene background '#05080D' + faint blue vignette.
  */
 export function makeStressDrop(THREE, r = 2, o = {}) {
   const geo = o.geometry || rupertGeometry(THREE, r, { radial: 64, ...o });
   const mat = new THREE.ShaderMaterial({
-    uniforms: { stress: { value: 0 }, heat: { value: 0 }, crack: { value: 0 }, fringes: { value: o.fringes ?? 5.5 }, tailBoost: { value: o.tailBoost ?? 1.4 }, opacity: { value: 1 },
+    uniforms: { stress: { value: 0 }, heat: { value: 0 }, crack: { value: 0 }, fringes: { value: o.fringes ?? 3.2 }, sat: { value: o.saturation ?? 2.2 }, tailBoost: { value: o.tailBoost ?? 1.4 }, opacity: { value: 1 },
       rimI: { value: o.rimIntensity ?? 1.3 }, glassI: { value: o.glassIntensity ?? .5 }, rimColor: { value: new THREE.Color(o.rim ?? '#9FD8FF') }, bodyColor: { value: new THREE.Color(o.body ?? '#0B1A2A') } },
-    vertexShader: STRESS_VERT, fragmentShader: STRESS_FRAG, transparent: true, depthWrite: true,
+    vertexShader: STRESS_VERT, fragmentShader: STRESS_FRAG, transparent: true, depthWrite: true, toneMapped: false,
   });
   const g = new THREE.Group(); const m = new THREE.Mesh(geo, mat); m.rotation.z = -Math.PI / 2; g.add(m);
   g.mesh = m; g.material = mat; g.geometry = geo;

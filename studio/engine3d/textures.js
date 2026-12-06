@@ -144,7 +144,7 @@ function jitterColor(c, R, dl, dh = 0) { // c sRGB array -> jittered (lightness 
 // ============ STONE WALL (castle ashlar, irregular widths, ink outlines) ============
 export function stoneWall(o = {}) {
   o = { size: 1024, base: '#8E8A96', base2: '#A49C92', mortar: '#4B4652', ink: '#2A2230', rows: 8, colsMin: 3, colsMax: 5, gap: 5,
-    jitL: .12, jitH: .05, line: 2.4, bevel: 10, grime: .35, moss: 0, cracks: 14, chips: 120, seed: 11, rough: .85, ...o };
+    jitL: .12, jitH: .05, line: 2.4, bevel: 10, grime: .35, moss: 0, cracks: 8, chips: 90, seed: 11, rough: .85, ...o };
   return cached(keyOf('stone', o), () => {
     const N = o.size, R = rng(o.seed);
     const hs = splitN(N, o.rows, .18, R);
@@ -153,7 +153,7 @@ export function stoneWall(o = {}) {
     const b1 = hex(o.base), b2 = hex(o.base2), mo = hex(o.mortar), ink = hex(o.ink);
     const bc = L.blocks.map(() => { const t = R(); const c = [b1[0] + (b2[0] - b1[0]) * t, b1[1] + (b2[1] - b1[1]) * t, b1[2] + (b2[2] - b1[2]) * t]; return { c: jitterColor(c, R, o.jitL, o.jitH), hv: R(), dark: R() < .12 ? .78 : 1 }; });
     const n1 = fbm(N, 8, 5, R), n2 = fbm(N, 32, 3, R), streak = fbm(N, 6, 4, R, { sx: 4, sy: .5 }), big = fbm(N, 2, 3, R), edgeN = fbm(N, 24, 2, R);
-    const cr = crackMask(N, o.cracks, R, { len: .07, width: 1.1 });
+    const cr = crackMask(N, o.cracks, R, { len: .05, width: .9 });
     const chipM = new Float32Array(N * N); for (let i = 0; i < o.chips; i++) { const cx = R() * N, cy = R() * N, rr = (1 + R() * 3) * N / 512; for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.hypot(x, y) / rr; if (d < 1) chipM[wrap(Math.floor(cy) + y, N) * N + wrap(Math.floor(cx) + x, N)] = Math.max(chipM[wrap(Math.floor(cy) + y, N) * N + wrap(Math.floor(cx) + x, N)], 1 - d); } }
     const H = new Float32Array(N * N), A = new Float32Array(N * N * 3), Rg = new Float32Array(N * N);
     const sc = N / 1024, line = o.line * sc * 2, bev = o.bevel * sc * 2;
@@ -217,7 +217,7 @@ export function marbleFloor(o = {}) {
     const rows = []; for (let i = 0; i < o.tiles; i++) rows.push({ h: Math.round((i + 1) * t) - Math.round(i * t), items: splitN(N, o.tiles, 0, R), off: 0, cr: 2 });
     const L = layout(N, rows, o.gap);
     const C = o.colors.map(hex), VC = o.vein.map(hex), ink = hex(o.ink);
-    const tl = L.blocks.map((b, i) => { const ci = o.checker ? ((i % o.tiles) + Math.floor(i / o.tiles)) % 2 : 0; return { ci, c: jitterColor(C[ci], R, .05, .02), ox: R() * N, oy: R() * N, ang: R() * 3.14, f: R.range(2, 4) }; });
+    const tl = L.blocks.map((b, i) => { const ci = o.checker ? ((i % o.tiles) + Math.floor(i / o.tiles)) % 2 : 0; return { ci, c: jitterColor(C[ci], R, .05, .02), ox: R() * N, oy: R() * N, ang: R() * 3.14, f: R.range(5, 9) }; });
     const warp = fbm(N, 4, 5, R), fine = fbm(N, 32, 3, R), cloud = fbm(N, 6, 4, R), scuff = fbm(N, 8, 4, R, { sx: 3, sy: 1 });
     const H = new Float32Array(N * N), A = new Float32Array(N * N * 3), Rg = new Float32Array(N * N);
     const sc = N / 1024;
@@ -227,8 +227,8 @@ export function marbleFloor(o = {}) {
       if (id >= 0 && d > 0) {
         const T = tl[id]; const ca = Math.cos(T.ang), sa = Math.sin(T.ang);
         const u = (x * ca + y * sa) / N, v = warp[wrap(Math.floor(x + T.ox), N) * 0 + wrap(Math.floor(y + T.oy), N) * N + wrap(Math.floor(x + T.ox), N)];
-        const s = Math.abs(Math.sin((u * T.f + v * 3.2 * o.veinK) * Math.PI * 2));
-        const vein = (1 - sstep(0, .06, s)) * .9 + (1 - sstep(0, .25, s)) * .25;
+        const s = Math.abs(Math.sin((u * T.f + v * 2.2 * o.veinK) * Math.PI));
+        const vein = ((1 - sstep(0, .035, s)) * .85 + (1 - sstep(0, .3, s)) * .22) * sstep(.35, .6, fine[k] * .5 + cloud[k] * .5 + .1);
         const vc = VC[T.ci];
         const cl = .9 + .2 * cloud[wrap(Math.floor(y + T.oy), N) * N + wrap(Math.floor(x + T.ox), N)];
         r = T.c[0] * cl; g = T.c[1] * cl; b = T.c[2] * cl;
@@ -284,11 +284,11 @@ export function woodPlanks(o = {}) {
 
 // ============ PLASTER / STUCCO ============
 export function plaster(o = {}) {
-  o = { size: 512, base: '#C9B79A', base2: '#B09C80', ink: '#3A2A20', cracks: 6, grime: .4, bottomGrime: 0, patches: .3, rough: .92, seed: 51, ...o };
+  o = { size: 512, base: '#C9B79A', base2: '#B09C80', ink: '#3A2A20', cracks: 4, grime: .4, bottomGrime: 0, patches: .3, rough: .92, seed: 51, ...o };
   return cached(keyOf('plaster', o), () => {
     const N = o.size, R = rng(o.seed); const b1 = hex(o.base), b2 = hex(o.base2), ink = hex(o.ink);
     const n1 = fbm(N, 4, 5, R), n2 = fbm(N, 48, 2, R), streak = fbm(N, 6, 4, R, { sx: 4, sy: .5 }), patch = fbm(N, 3, 4, R);
-    const cr = crackMask(N, o.cracks, R, { len: .25, width: 1 });
+    const cr = crackMask(N, o.cracks, R, { len: .15, width: .7 });
     const H = new Float32Array(N * N), A = new Float32Array(N * N * 3), Rg = new Float32Array(N * N);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const k = y * N + x; const t = n1[k]; let r = b1[0] + (b2[0] - b1[0]) * t, g = b1[1] + (b2[1] - b1[1]) * t, b = b1[2] + (b2[2] - b1[2]) * t;
