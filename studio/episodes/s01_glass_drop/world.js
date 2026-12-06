@@ -12,16 +12,16 @@ const word = (sc, b, w) => { const x = seg(sc, b).words.find(x => x.w.toLowerCas
 // ================= textures =================
 const marble = canvasTex(512, 512, (g, w, h) => {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-    g.fillStyle = (x + y) % 2 ? '#E3D3B4' : '#7E5B3C'; g.fillRect(x * w / 4, y * h / 4, w / 4, h / 4);
+    g.fillStyle = (x + y) % 2 ? '#B8A68A' : '#6A4A30'; g.fillRect(x * w / 4, y * h / 4, w / 4, h / 4);
   }
   for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(120,100,80,${Math.random() * .12})`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 80; y += (Math.random() - .5) * 80; g.lineTo(x, y); } g.stroke(); }
   g.strokeStyle = 'rgba(70,55,40,.5)'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4, h); g.stroke(); g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); }
 }, [10, 16]);
 const stone = canvasTex(512, 512, (g, w, h) => {
-  g.fillStyle = '#7A5A3E'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#4E3524'; g.fillRect(0, 0, w, h);
   for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) {
     const off = r % 2 ? w / 8 : 0; const l = 150 + Math.random() * 30;
-    g.fillStyle = `rgb(${l},${l - 18},${l - 45})`; g.fillRect(c * w / 4 + off + 3, r * h / 8 + 3, w / 4 - 6, h / 8 - 6);
+    g.fillStyle = `rgb(${l * .95},${l * .78},${l * .55})`; g.fillRect(c * w / 4 + off + 3, r * h / 8 + 3, w / 4 - 6, h / 8 - 6);
   }
 }, [6, 3]);
 const carpetT = canvasTex(128, 512, (g, w, h) => {
@@ -36,13 +36,13 @@ const woodT = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#7A4E2D'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(40,20,5,${Math.random() * .25})`; g.beginPath(); const y = Math.random() * h; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 5, w * .6, y - 5, w, y); g.stroke(); }
 });
-const skyT = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#05081a'); gr.addColorStop(.6, '#0f1a44'); gr.addColorStop(1, '#22306a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const skyT = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#101a3c'); gr.addColorStop(.6, '#1c2a5e'); gr.addColorStop(1, '#2c3f80'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
 
 // ================= hall =================
 const hall = new THREE.Group(); scene.add(hall);
 const winM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.2, 1.5), toneMapped: false });
 scene.background = new THREE.Color('#2a1d14');
-scene.fog = new THREE.Fog('#5a3618', 16, 44);
+scene.fog = new THREE.Fog('#3a2a30', 12, 40);
 const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 40), M('#fff', { map: marble, roughness: .35, envMapIntensity: .6 })), hall);
 floor.rotation.x = -Math.PI / 2;
 const carpet = add(new THREE.Mesh(new THREE.PlaneGeometry(3, 24), M('#fff', { map: carpetT, roughness: 1 })), hall);
@@ -191,7 +191,8 @@ cyl(.012, .012, .05, M('#C9A04A', { metalness: 1, roughness: .25 }), 0, 0, 0, 16
 const bt = new THREE.Mesh(new THREE.ConeGeometry(.012, .03, 16), M('#B87333', { metalness: 1, roughness: .25 })); bt.rotation.z = -Math.PI / 2; bt.position.x = .04; bullet.add(bt);
 
 // ================= lights =================
-scene.add(new THREE.HemisphereLight('#FFE7C4', '#3A2A1E', .55));
+scene.add(new THREE.HemisphereLight('#FFE7C4', '#2A2230', .3));
+const coolFill = new THREE.DirectionalLight('#6f86c9', .5); coolFill.position.set(-10, 6, 8); scene.add(coolFill);
 const sun = new THREE.DirectionalLight('#FFD58A', 2.4);
 sun.position.set(14, 12, 4); sun.target.position.set(0, 0, 0); scene.add(sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -220,7 +221,7 @@ function reset(t) {
   hammer.visible = false; sparks.visible = steam.visible = dust.visible = false; shards.visible = false; crack.visible = false; tailTip.visible = false; bullet.visible = false;
   motes.visible = true;
   motes.update(i => { const ph = (t * .03 + hash(i)) % 1; return [(hash(i + 1) - .5) * 16, .3 + hash(i + 2) * 6 + Math.sin(t * .5 + i) * .1, -12 + ph * 24]; });
-  flashL.intensity = 0; keyL.intensity = 0; bloom.strength = BLOOM; bloom.threshold = 1.0; bloom.radius = .5;
+  flashL.intensity = 0; keyL.intensity = 0; bloom.strength = BLOOM; bloom.threshold = 1.05; bloom.radius = .3;
   dropA.visible = true; dropB.visible = true; dropB.position.set(-.6, 1.03, 0); dropB.rotation.set(0, 0, 0); dropB.scale.setScalar(1);
   press.visible = true; plate.position.y = .4; crank.rotation.y = 0; screw.position.y = .6; ironBar.position.set(.9, 1.1, .1); ironBar.rotation.set(0, 0, 0);
   gob.visible = true; gob.scale.set(1, 1, 1); gob.position.set(1.4, 1.2, .8); gobL.position.copy(gob.position); gobL.intensity = 4;
@@ -228,8 +229,8 @@ function reset(t) {
   xr.scale.setScalar(1); xr.position.set(0, 0, 0); xr.rotation.set(0, 0, 0); xrCore.scale.setScalar(1); coreM.color.set('#FF8A2A'); xrShellM.opacity = .28; xrL.intensity = 25;
   renderer.toneMappingExposure = GR.exposure; const gu = grade.uniforms; gu.contrast.value = GR.contrast; gu.sat.value = GR.sat; gu.gain.value = GR.gain; gu.gamma.value = GR.gamma; gu.vignette.value = GR.vignette; gu.tint.value.set(...GR.tint); scene.fog.near = 18; scene.fog.far = 46;
 }
-const BLOOM = .35;
-export const GR = { exposure: .85, contrast: 1.3, sat: 1.18, gain: 1.0, gamma: 1.08, vignette: .35, tint: [1.02, 1.0, .96] };
+const BLOOM = .2;
+export const GR = { exposure: .8, contrast: 1.4, sat: 1.25, gain: 1.04, gamma: 1.08, vignette: .45, tint: [1.0, 1.0, 1.0] };
 const hideCourt = () => { for (const k of ['court1', 'court2', 'court3', 'court4', 'court5', 'guard']) C[k].visible = false; };
 const bob = (t, s = 1, f = 9) => Math.abs(Math.sin(t * f)) * .04 * s;
 function wpos(obj) { return obj.getWorldPosition(new THREE.Vector3()); }
@@ -393,7 +394,7 @@ shot(S('dive'), (T, t) => {
   camAt(lerpV(V(p.x + .3, p.y + .1, p.z + .35), V(p.x + .07, p.y + .015, p.z + .07), k), p, lerp(34, 22, k));
   keyL.intensity = 8; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
   C.guard.visible = false;
-  bloom.strength = BLOOM + k * .5;
+  bloom.strength = BLOOM + k * .25;
 });
 // 11 MAKE: molten glass drips into cold water
 const tDrip = word('make', 'a', 'dripping') + .2, tWater = word('make', 'a', 'water');
@@ -472,7 +473,7 @@ shot(S('tail'), (T, t) => {
   camAt(V(lerp(2, 7.5, k), 100 + lerp(2.5, 1.2, k), lerp(8, 3.2, k)), V(lerp(1.5, 8, k), 100, 0), 40);
   tailRing.visible = t > S('tail', 'b');
   tailRing.position.set(8.2, 0, 0); tailRing.scale.setScalar(1 + Math.sin(t * 10) * .12);
-  bloom.strength = .5;
+  bloom.strength = .3;
 });
 // 17 SNAP: scientist holds the drop, pliers on the tail
 const tSnap = word('snap', 'a', 'snapped') + .15;
@@ -529,7 +530,7 @@ shot(S('boom'), (T, t) => {
     shards.instanceMatrix.needsUpdate = true;
     burst(dust, t, tBoom, p, 700, .5, .3, 3, 1);
     flashL.position.copy(p); flashL.intensity = 15 * Math.exp(-d * 6);
-    bloom.strength = BLOOM + .6 * Math.exp(-d * 4);
+    bloom.strength = BLOOM + .25 * Math.exp(-d * 4);
     if (d < .35) shakeCam(.02, t);
   }
   shots._restoreB = () => { bench.attach(dropB); };
@@ -555,7 +556,7 @@ shot(S('boom', 'b'), (T, t) => {
   bullet.visible = true; bullet.position.set(p.x - .36 + T * .14, p.y + .1, p.z + .2); bullet.rotation.set(T * 6, 0, 0);
   press.visible = false;
   camAt(V(p.x - .2 + T * .08, p.y + .15, p.z + .9), V(p.x - .2 + T * .1, p.y + .08, p.z), 34, -.05);
-  bloom.strength = .6; flashL.position.copy(p); flashL.intensity = 6;
+  bloom.strength = .3; flashL.position.copy(p); flashL.intensity = 6;
   look('sci', 'shocked', 'shrug'); C.sci.position.set(p.x - .55, 0, p.z - 1.0);
 });
 

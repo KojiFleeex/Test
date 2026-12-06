@@ -27,7 +27,7 @@ export const cam = new THREE.PerspectiveCamera(40, W / H, .01, 400);
 const pmrem = new THREE.PMREMGenerator(renderer);
 export const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 scene.environment = envMap;
-scene.environmentIntensity = 0.5;
+scene.environmentIntensity = 0.25;
 
 const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
 export const composer = new EffectComposer(renderer, rt);
@@ -50,7 +50,7 @@ export const grade = new ShaderPass({
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
     c = mix(vec3(l), c, sat);
     vec2 d = (vUv - 0.5) * vec2(1.0, 1.0 / aspect) * vec2(1.0, aspect * 0.75);
-    c *= 1.0 - vignette * smoothstep(0.25, 0.85, length((vUv - 0.5) * vec2(1.0, 1.0)) * 1.25);
+    c *= 1.0 - vignette * smoothstep(0.2, 0.8, length((vUv - 0.5) * vec2(1.0, 1.0)) * 1.25);
     gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
   }`,
 });
@@ -129,7 +129,7 @@ export async function preloadCards(list, drawFn) {
 }
 export function card(height = 1.7, aspect = .5) {
   const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(.93, .93, .93) });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1, 1, 1) });
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;
