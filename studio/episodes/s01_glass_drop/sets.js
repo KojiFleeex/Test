@@ -173,17 +173,17 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     const plaster = mat('#fff', { map: T(256, 256, (c, w, h) => { c.fillStyle = '#E8D7B4'; c.fillRect(0, 0, w, h); const r = P.rng(4); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(150,110,60,${r() * .08})`; c.beginPath(); c.arc(r() * w, r() * h, r() * 14, 0, TAU); c.fill(); } }, [3, 2]), roughness: .95 });
     const panel = mat('#fff', { map: T(256, 128, (c, w, h) => { c.fillStyle = '#5A3A22'; c.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) { c.fillStyle = '#6E4A2C'; c.fillRect(i * 64 + 8, 14, 48, h - 28); c.strokeStyle = 'rgba(25,12,4,.7)'; c.lineWidth = 3; c.strokeRect(i * 64 + 8, 14, 48, h - 28); } }, [4, 1]) });
     const floorM = mat('#fff', { map: rep(P.woodTex('#8A5A33', { planks: 6, seed: 41 }), 3, 3), roughness: .6 });
-    const fl = mesh(g, new THREE.PlaneGeometry(9, 7.5), floorM, 0, 0, -.25); fl.rotation.x = -PI / 2;
+    const fl = mesh(g, new THREE.PlaneGeometry(9, 10.5), floorM, 0, 0, 1.5); fl.rotation.x = -PI / 2;
     // back wall with two window openings (x=-2.2 and +2.2, w 1.5, sill 1.0, top 3.6)
     const wins = [-2.2, 2.2], ww = 1.5, s0 = 1.0, s1 = 3.6;
     const wallPiece = (x0, x1, y0, y1) => Bx(g, x1 - x0, y1 - y0, .3, plaster, (x0 + x1) / 2, (y0 + y1) / 2, BZ);
     wallPiece(-4.5, 4.5, s1, H); wallPiece(-4.5, 4.5, 0, s0);
     wallPiece(-4.5, wins[0] - ww / 2, s0, s1); wallPiece(wins[0] + ww / 2, wins[1] - ww / 2, s0, s1); wallPiece(wins[1] + ww / 2, 4.5, s0, s1);
     Bx(g, 9, 1.0, .05, panel, 0, .5, BZ + .17);
-    for (const sd of [-1, 1]) { const sw = Bx(g, .3, H, 7, plaster, sd * 4.5, H / 2, -.25); Bx(g, .05, 1.0, 7, panel, sd * 4.33, .5, -.25); }
+    for (const sd of [-1, 1]) { const sw = Bx(g, .3, H, 10, plaster, sd * 4.5, H / 2, 1.5); Bx(g, .05, 1.0, 10, panel, sd * 4.33, .5, 1.5); }
     // ceiling + beams
-    Bx(g, 9.3, .2, 7.2, mat('#4A2E1A'), 0, H + .1, -.25);
-    for (const z of [-2.6, -.6, 1.4]) Bx(g, 9, .3, .3, mat('#5A3A22', { map: P.woodTex('#5A3A22', { seed: 3 }) }), 0, H - .15, z);
+    Bx(g, 9.3, .2, 10.2, mat('#4A2E1A'), 0, H + .1, 1.5);
+    for (const z of [-2.6, -.6, 1.4, 3.4, 5.4]) Bx(g, 9, .3, .3, mat('#5A3A22', { map: P.woodTex('#5A3A22', { seed: 3 }) }), 0, H - .15, z);
     // windows: frames, mullion/transom, leaded diamonds, vista behind, light shafts
     const vmat = new THREE.MeshBasicMaterial({ map: goldenVista, color: new THREE.Color(1.5, 1.4, 1.3), toneMapped: false });
     const vista = mesh(g, new THREE.PlaneGeometry(26, 16), vmat, 0, 5.3, BZ - 7, false);
@@ -319,7 +319,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
   {
     const g = glass;
     const brickT = T(256, 256, (c, w, h) => { c.fillStyle = '#3A2018'; c.fillRect(0, 0, w, h); const r = P.rng(3); for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { c.fillStyle = `hsl(${10 + r() * 12},${40 + r() * 15}%,${26 + r() * 12}%)`; c.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); } });
-    const brickM = mat('#fff', { map: rep(brickT, 14, 7), roughness: .95, side: THREE.DoubleSide });
+    const brickM = mat('#fff', { map: rep(brickT, 36, 18), roughness: .95, side: THREE.DoubleSide });
     const cone = mesh(g, new THREE.CylinderGeometry(1.8, 7.2, 15, 36, 1, true), brickM, 0, 7.5, 0); cone.receiveShadow = true;
     const flo = mesh(g, new THREE.CircleGeometry(7.3, 36), mat('#fff', { map: rep(brickT, 6, 6), roughness: .9 }), 0, .005, 0); flo.rotation.x = -PI / 2;
     // smoky dark top cap
@@ -411,7 +411,8 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     const cr = P.rng(12); exA.clouds = [];
     for (let i = 0; i < 7; i++) { const cl = mesh(g, new THREE.PlaneGeometry(60, 26), new THREE.MeshBasicMaterial({ map: cloudT, transparent: true, depthWrite: false, fog: false, toneMapped: false, color: new THREE.Color(1.15, 1.0, .95) }), -100 + i * 34 + cr() * 10, 32 + cr() * 40, -150 + cr() * 15, false); exA.clouds.push(cl); }
     // water
-    const waterM = new THREE.MeshStandardMaterial({ color: '#5F86B4', roughness: .1, metalness: .3, envMapIntensity: 1.8 });
+    const waterT = T(16, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#F3B47E'); gr.addColorStop(.25, '#C98E95'); gr.addColorStop(.55, '#5E7DB8'); gr.addColorStop(1, '#2F4F8E'); c.fillStyle = gr; c.fillRect(0, 0, w, h); for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(255,255,255,${Math.random() * .12})`; c.fillRect(Math.random() * w, Math.random() * h, 6, 1); } });
+    const waterM = new THREE.MeshBasicMaterial({ map: waterT });
     const water = mesh(g, new THREE.PlaneGeometry(340, 60, 1, 1), waterM, 0, 0, 5, false); water.rotation.x = -PI / 2; water.receiveShadow = true;
     // sun glitter path
     const glitT = T(64, 512, (c, w, h) => { const r = P.rng(5); for (let i = 0; i < 500; i++) { const y = r() * h, sp = (y / h) * w * .5 + 4; c.fillStyle = `rgba(255,${210 + r() * 40},150,${.3 + r() * .6})`; c.fillRect(w / 2 + (r() - .5) * sp, y, 3 + r() * 8 * (y / h + .2), 1.5 + y / h * 2); } });
@@ -469,7 +470,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       exA.boats.push(b); return b; };
     boat(-6, -10, .1, 'royal'); boat(9, -4, -.4, 'wherry'); boat(-18, 2, .5, 'wherry'); boat(20, -14, .2, 'wherry'); boat(32, -6, -.1, 'sail'); boat(-34, -16, .15, 'sail');
     // foreground: near-bank wooden jetty with posts, barrels, rope, mooring (bottom-left occluder)
-    { const j = new THREE.Group(); put(g, j, -9, 0, 20, .25); const wm = mat('#fff', { map: P.woodTex('#7A5A3A', { planks: 6, seed: 2 }) }); Bx(j, 5, .25, 9, wm, 0, 1.0, 0); for (const sx of [-2.3, 2.3]) for (const sz of [-4, -1.3, 1.4, 4]) Cy(j, .18, .2, 2.4, mat('#5A3A22'), sx, .3, sz, 8);
+    { const j = new THREE.Group(); put(g, j, -5.5, 0, 25, .25); const wm = mat('#fff', { map: P.woodTex('#7A5A3A', { planks: 6, seed: 2 }) }); Bx(j, 5, .25, 9, wm, 0, 1.0, 0); for (const sx of [-2.3, 2.3]) for (const sz of [-4, -1.3, 1.4, 4]) Cy(j, .18, .2, 2.4, mat('#5A3A22'), sx, .3, sz, 8);
       put(j, P.barrel({ seed: 7 }), -1.4, 1.12, -2.8); put(j, P.barrel({ seed: 8 }), -.6, 1.12, -3.3); put(j, P.crate({ size: .8, seed: 9 }), -1.6, 1.12, -1.5, .3);
       const rope = mesh(j, new THREE.TorusGeometry(.35, .08, 6, 20), mat('#C9A46A'), 1.2, 1.2, -3, true); rope.rotation.x = PI / 2; Cy(j, .16, .2, 1.2, mat('#3A2A1A'), 2.0, 1.6, -4.0, 8);
       person(j, 'court2', .4, -2.0, { h: 1.6, ry: -.3, looks: { idle: ['court2', 'happy', 'wave'] } }); }
@@ -525,9 +526,9 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
   };
   const cam3 = (o, p, l, fov) => ({ pos: W(o, ...p), look: W(o, ...l), fov });
   const CAMS = {
-    labWide: cam3(LAB, [0, 2.2, 8.4], [0, 1.8, -2], 56), labWideEnd: cam3(LAB, [0, 2.0, 6.4], [0, 1.7, -2], 52),
+    labWide: cam3(LAB, [.3, 2.1, 6.3], [0, 1.75, -2], 62), labWideEnd: cam3(LAB, [.2, 1.9, 4.6], [0, 1.6, -2], 56),
     labBench: cam3(LAB, [.4, 1.7, 2.6], [-.2, 1.1, -.6], 38), labWindow: cam3(LAB, [-3.2, 1.6, 1.8], [-1.0, 2.0, -3.5], 44),
-    glassWide: cam3(GLASS, [.6, 2.0, 5.9], [0, 2.4, -3], 62), glassHigh: cam3(GLASS, [2.4, 6.5, 4.2], [0, 1, -.5], 60),
+    glassWide: cam3(GLASS, [4.0, 1.9, 4.4], [-1.6, 1.9, -1.8], 64), glassHigh: cam3(GLASS, [2.4, 6.5, 4.2], [0, 1, -.5], 60),
     glassTrough: cam3(GLASS, [2.9, 1.7, 6.2], [2.3, .9, 4.2], 40),
     extEstablish: cam3(EXT, [-4, 7, 34], [6, 8, -30], 50), extEstablishEnd: cam3(EXT, [-2, 5, 22], [6, 6, -30], 46),
     extLow: cam3(EXT, [-10, 1.6, 8], [0, 3, -30], 42),
