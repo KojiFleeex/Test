@@ -2,7 +2,11 @@
 // Style family: huge white round heads with thick ink outlines, small pill/bean bodies in period
 // costume, thin ink stick limbs with round mitt hands, flat colours + one soft shade side.
 // viewBox 512 x 1024, feet at y≈1005. Returns an SVG string (used as a card texture).
-// API: charSVG(role, expr = 'neutral', pose = 'idle')
+// API: charSVG(role, expr = 'neutral', pose = 'idle', opts = {})
+//   opts (all optional, '' = default): mouth: X S W O L (talk shapes) | eyes: half closed L R U D (blink / gaze)
+//                                      legs: w1 (stride) w2 (left knee up) w3 (right knee up) | fx: '' or '2' (2nd phase of steam/sweat/laugh lines)
+//   Card keys: 'role|expr|pose|mouth|eyes|legs|fx' (old 3-field keys still valid). Use cardKey()/svgForKey().
+//   HANDS[pose] = { l:[x,y], r:[x,y] } hand centres in card SVG px (512x1024, y down) for parenting props.
 //   roles: king prince guard sci sci2 court1 court2 court3 (+ any unknown role falls back to court1)
 //   expr : neutral laugh happy shocked smug angry worried (+ sad sleepy)
 //   pose : idle raise strike hold laugh shrug point hips carry (+ wave think)
@@ -56,7 +60,21 @@ const POSES = {
   carry:  { L: [330, 560], Le: [220, 620], R: [392, 540], Re: [440, 600] },
   wave:   { L: [104, 700], Le: [112, 590], R: [470, 236], Re: [450, 360] },
   think:  { L: [210, 640], Le: [120, 610], R: [318, 392], Re: [430, 560] },
+  // --- added: talking gestures, emotion poses, prop-holding poses ---
+  gesture:  { L: [104, 700], Le: [112, 590], R: [468, 520], Re: [440, 610] },   // open hand out at chest height (explaining)
+  gesture2: { L: [44, 520], Le: [72, 610], R: [408, 700], Re: [400, 590] },     // same, left hand
+  fists:    { L: [72, 356], Le: [30, 500], R: [440, 356], Re: [482, 500] },    // angry fists up beside the head
+  cheeks:   { L: [118, 330], Le: [52, 470], R: [394, 330], Re: [460, 470] },    // shocked: hands to the cheeks
+  swing_up:   { L: [104, 700], Le: [112, 590], R: [430, 150], Re: [470, 330] }, // hammer raised (hand up right, above head)
+  swing_down: { L: [104, 700], Le: [112, 590], R: [470, 690], Re: [470, 560] }, // hammer struck down/forward (hand low right)
+  hold_out: { L: [104, 700], Le: [112, 590], R: [330, 560], Re: [430, 600] },   // arm extended forward, presenting (hand in front of belly-right)
+  pinch:    { L: [104, 700], Le: [112, 590], R: [380, 410], Re: [440, 540] },   // hand raised to eye height, pinching something small
+  swingA:   { L: [70, 660], Le: [96, 570], R: [440, 640], Re: [420, 560] },     // walk arm swing (used automatically with legs w2)
+  swingB:   { L: [72, 640], Le: [92, 560], R: [442, 660], Re: [416, 570] },     // walk arm swing (legs w3)
 };
+// hand centres per pose (SVG px of the 512x1024 card, origin top-left). l = character's right side drawn on the
+// viewer's left. Pinch/hold poses: the prop should sit at r. Note: mirrored cards (scale.x<0) swap sides in world.
+export const HANDS = Object.fromEntries(Object.entries(POSES).map(([k, P]) => [k, { l: P.L.slice(), r: P.R.slice() }]));
 
 // limb through elbow: quadratic control so the curve passes through e at t=.5
 function arm(s, e, h, w = LIMB) {
@@ -238,7 +256,7 @@ function hat(r) {
 }
 
 // ---------- face ----------
-function face(expr, r) {
+function face(expr, r, o = {}) {
   const { cx, cy } = HEAD;
   const ex = 58, ey = cy + 14;            // eye offset / height
   const by = cy - 40;                     // brow height
@@ -259,12 +277,27 @@ function face(expr, r) {
     }
   };
   // angry eyes: simple slanted half-ovals (inner corners lower)
-  if (purple) {
+  const skinC = purple ? ANGRY : SKIN;
+  const gz = { L: [-13, 0], R: [13, 0], U: [0, -9], D: [0, 9] }[o.eyes] || [0, 0];
+  const closedEyes = expr === 'laugh' || expr === 'sleepy';
+  if (o.eyes === 'closed' && !closedEyes) {
+    for (const sd of [-1, 1]) {
+      const x = cx + sd * ex;
+      const tilt = purple ? sd * -6 : 0;
+      s += `<path d="M${x - 24},${ey + 2 - tilt} Q${x},${ey + 12} ${x + 24},${ey + 2 + tilt}" fill="none" ${ink(9)}/>`;
+    }
+  } else if (purple) {
     for (const sd of [-1, 1]) {
       const x = cx + sd * ex, inner = x - sd * 20, outer = x + sd * 20;
       s += `<path d="M${outer},${ey - 14} L${inner},${ey - 2} Q${inner + sd * 2},${ey + 20} ${x},${ey + 20} Q${outer},${ey + 18} ${outer},${ey - 14}Z" fill="${INK}"/>`;
     }
-  } else s += eye(cx - ex, -1) + eye(cx + ex, 1);
+  } else s += `<g transform="translate(${gz[0]},${gz[1]})">` + eye(cx - ex, -1) + eye(cx + ex, 1) + `</g>`;
+  if (o.eyes === 'half' && !closedEyes) {  // upper lid down to the eye centre
+    for (const sd of [-1, 1]) {
+      const x = cx + sd * ex, h = expr === 'shocked' ? 44 : 30, yl = expr === 'shocked' ? ey - 4 : ey;
+      s += `<rect x="${x - 36}" y="${yl - h}" width="72" height="${h}" fill="${skinC}"/><path d="M${x - 26},${yl} L${x + 26},${yl}" ${ink(8)}/>`;
+    }
+  }
 
   // brows: [inner y offset, outer y offset]
   const BR = {
@@ -280,7 +313,8 @@ function face(expr, r) {
 
   // mouth
   const m = ink(10);
-  switch (expr) {
+  if (o.mouth) s += talkMouth(expr, o.mouth, cx, my);
+  else switch (expr) {
     case 'neutral': s += `<path d="M${cx - 22},${my + 4} Q${cx},${my - 6} ${cx + 22},${my + 4}" fill="none" ${m}/>`; break;
     case 'sleepy': s += `<ellipse cx="${cx + 6}" cy="${my}" rx="12" ry="9" fill="${INK}"/>`; break;
     case 'sad': s += `<path d="M${cx - 30},${my + 10} Q${cx},${my - 14} ${cx + 30},${my + 10}" fill="none" ${m}/>`; break;
@@ -317,6 +351,51 @@ function face(expr, r) {
   return s;
 }
 
+// ---------- talking mouth shapes (measured on refs: closed line, small slit, wide flat, round O, large open) ----------
+const MOUTH_IN = '#5A1A1A', TONGUE = '#E46A6A';
+function talkMouth(expr, k, cx, my) {
+  const m = ink(10);
+  if (expr === 'angry') {  // gritted teeth box, opening grows
+    const d = { X: [44, 26, 0], S: [46, 34, 6], W: [52, 46, 14], O: [40, 52, 18], L: [54, 60, 24] }[k] || [44, 26, 0];
+    const [w, h, gap] = d, y0 = my - 16;
+    let s = `<rect x="${cx - w}" y="${y0}" width="${2 * w}" height="${h}" rx="10" fill="#FFFFFF" ${ink(8)}/>`;
+    if (gap) s += `<rect x="${cx - w + 5}" y="${y0 + (h - gap) / 2}" width="${2 * w - 10}" height="${gap}" fill="${MOUTH_IN}"/>`;
+    const th = (h - gap) / 2;
+    s += `<path d="` + [-w / 2, 0, w / 2].map(dx => `M${cx + dx},${y0} L${cx + dx},${y0 + th} M${cx + dx},${y0 + h - th} L${cx + dx},${y0 + h}`).join(' ') +
+      (gap ? '' : ` M${cx - w},${y0 + h / 2} L${cx + w},${y0 + h / 2}`) + `" stroke="${INK}" stroke-width="5"/>`;
+    return s;
+  }
+  const smiley = expr === 'happy' || expr === 'laugh' || expr === 'smug';
+  const sad = expr === 'sad' || expr === 'worried';
+  switch (k) {
+    case 'X':
+      if (smiley) return `<path d="M${cx - 34},${my - 6} Q${cx},${my + 22} ${cx + 34},${my - 6}" fill="none" ${m}/>`;
+      if (sad) return `<path d="M${cx - 26},${my + 8} Q${cx},${my - 10} ${cx + 26},${my + 8}" fill="none" ${m}/>`;
+      if (expr === 'shocked') return `<ellipse cx="${cx}" cy="${my + 6}" rx="11" ry="13" fill="${MOUTH_IN}" ${ink(7)}/>`;
+      return `<path d="M${cx - 22},${my + 2} L${cx + 22},${my + 2}" fill="none" ${m}/>`;
+    case 'S': {
+      const c = smiley ? 6 : sad ? -4 : 0;
+      return `<path d="M${cx - 26},${my - c} Q${cx},${my + 14 + c} ${cx + 26},${my - c} Q${cx},${my - 6} ${cx - 26},${my - c}Z" fill="${MOUTH_IN}" ${ink(7)}/>`;
+    }
+    case 'W': {  // wide flat open, top teeth
+      const w = 40, top = my - 10 - (smiley ? 6 : 0), bot = my + 24, c = smiley ? 10 : sad ? -6 : 0;
+      const P = `M${cx - w},${top + c} Q${cx},${top - c * .3} ${cx + w},${top + c} Q${cx + w - 4},${bot} ${cx},${bot} Q${cx - w + 4},${bot} ${cx - w},${top + c}Z`;
+      return `<path d="${P}" fill="${MOUTH_IN}"/><ellipse cx="${cx}" cy="${bot - 4}" rx="20" ry="8" fill="${TONGUE}"/>` +
+        `<path d="M${cx - w + 8},${top + c + 4} Q${cx},${top + 4} ${cx + w - 8},${top + c + 4}" fill="none" stroke="#FFFFFF" stroke-width="9"/><path d="${P}" fill="none" ${ink(8)}/>`;
+    }
+    case 'O':
+      return `<ellipse cx="${cx}" cy="${my + 8}" rx="19" ry="24" fill="${MOUTH_IN}" ${ink(8)}/><ellipse cx="${cx}" cy="${my + 22}" rx="10" ry="6" fill="${TONGUE}"/>`;
+    case 'L': {
+      const w = smiley ? 50 : 34, top = my - 18, bot = my + 46;
+      const P = smiley ? `M${cx - w},${top} Q${cx},${top + 8} ${cx + w},${top} Q${cx + w - 6},${bot} ${cx},${bot} Q${cx - w + 6},${bot} ${cx - w},${top}Z`
+        : `M${cx},${top} C${cx + w * 1.3},${top} ${cx + w * 1.1},${bot} ${cx},${bot} C${cx - w * 1.1},${bot} ${cx - w * 1.3},${top} ${cx},${top}Z`;
+      return `<path d="${P}" fill="${MOUTH_IN}"/><ellipse cx="${cx}" cy="${bot - 8}" rx="${w * .55}" ry="12" fill="${TONGUE}"/>` +
+        `<path d="M${cx - w * .7},${top + 8} Q${cx},${top + 2} ${cx + w * .7},${top + 8}" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="${P}" fill="none" ${ink(9)}/>`;
+    }
+  }
+  return '';
+}
+
 // ---------- extras: steam, sweat, laugh shakes ----------
 function puff(x, y, k = 1) {
   const c = [[0, 0, 30], [28, -12, 24], [-26, -8, 22], [6, -30, 22]];
@@ -324,8 +403,14 @@ function puff(x, y, k = 1) {
     c.map(([a, b, rr]) => `<circle cx="${a}" cy="${b}" r="${rr - 3.5}" fill="#FFFFFF"/>`).join('') +
     `<path d="M-14,8 Q8,16 26,2" fill="none" stroke="${SKIN_SH}" stroke-width="7" stroke-linecap="round"/></g>`;
 }
-function extras(expr) {
+function extras(expr, fx = '') {
   const { cx, cy, rx, ry } = HEAD;
+  const p2 = fx === '2';
+  if (expr === 'angry' && p2) return puff(cx - rx - 30, cy - ry + 20, 1.25) + puff(cx + rx + 28, cy - ry + 66, .8) + puff(cx + rx + 44, cy - ry - 10, .55) +
+    `<path d="M${cx - rx + 20},${cy - ry + 70} l-26,-10 M${cx + rx - 20},${cy - ry + 66} l26,-10" ${ink(8)}/>`;
+  if (expr === 'worried' && p2) return `<g transform="translate(6,34)"><path d="M${cx + 122},${cy - 124} Q${cx + 150},${cy - 82} ${cx + 144},${cy - 62} Q${cx + 134},${cy - 40} ${cx + 112},${cy - 50} Q${cx + 96},${cy - 62} ${cx + 106},${cy - 84} Z" transform="translate(22,82)" fill="#8FD3FF" ${ink(6)}/><path transform="translate(22,82)" d="M${cx + 116},${cy - 72} q2,-10 8,-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  if (expr === 'laugh' && p2) return [-1, 1].map(sd => `<path d="M${cx + sd * (rx + 26)},${cy - 52} l${sd * 30},-20 M${cx + sd * (rx + 32)},${cy + 6} l${sd * 36},4 M${cx + sd * (rx + 22)},${cy + 52} l${sd * 28},20" ${ink(8)}/>`).join('');
+  if (expr === 'shocked' && p2) return [-1, 1].map(sd => `<path d="M${cx + sd * (rx - 4)},${cy - ry - 14} l${sd * 22},-34 M${cx + sd * (rx + 24)},${cy - ry + 30} l${sd * 36},-18" ${ink(8)}/>`).join('');
   if (expr === 'angry') return puff(cx - rx - 14, cy - ry + 50, 1.05) + puff(cx + rx + 14, cy - ry + 40, 1.05) +
     `<path d="M${cx - rx + 20},${cy - ry + 70} l-20,-14 M${cx + rx - 20},${cy - ry + 66} l20,-14" ${ink(8)}/>`;
   if (expr === 'worried') return `<path d="M${cx + 122},${cy - 124} Q${cx + 150},${cy - 82} ${cx + 144},${cy - 62} Q${cx + 134},${cy - 40} ${cx + 112},${cy - 50} Q${cx + 96},${cy - 62} ${cx + 106},${cy - 84} Z" transform="translate(22,82)" fill="#8FD3FF" ${ink(6)}/><path transform="translate(22,82)" d="M${cx + 116},${cy - 72} q2,-10 8,-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -336,8 +421,12 @@ function extras(expr) {
 }
 
 // ---------- main ----------
-export function charSVG(role, expr = 'neutral', pose = 'idle') {
+export function charSVG(role, expr = 'neutral', pose = 'idle', o = {}) {
+  o = o || {};
   const r = ROLES[role] || ROLES.court1;
+  const legs = o.legs || '';
+  // walking with an idle pose: arms swing opposite to the lifted leg
+  if ((!pose || pose === 'idle') && (legs === 'w2' || legs === 'w3')) pose = legs === 'w2' ? 'swingA' : 'swingB';
   const P = POSES[pose] || POSES.idle;
   const { cx, cy, rx, ry } = HEAD;
   const purple = expr === 'angry';
@@ -355,9 +444,15 @@ export function charSVG(role, expr = 'neutral', pose = 'idle') {
   // legs + shoes (thin stick legs, slight outward bend)
   const lx = 48, legTop = bot - 30, footY = 992;
   for (const sd of [-1, 1]) {
-    const x0 = cx + sd * lx, x1 = cx + sd * (lx + 6);
-    s += `<path d="M${x0},${legTop} Q${x0 + sd * 10},${(legTop + footY) / 2} ${x1},${footY - 6}" fill="none" ${ink(LIMB)}/>`;
-    s += `<path d="M${x1 - sd * 14},${footY - 14} Q${x1 + sd * 10},${footY - 26} ${x1 + sd * 40},${footY - 6} Q${x1 + sd * 44},${footY + 10} ${x1 + sd * 20},${footY + 10} L${x1 - sd * 14},${footY + 10} Q${x1 - sd * 24},${footY - 2} ${x1 - sd * 14},${footY - 14}Z" fill="${r.shoe}" ${ink(6)}/>`;
+    const x0 = cx + sd * lx;
+    // foot position + knee control per leg frame (sd=-1 is the leg on the viewer's left)
+    let x1 = cx + sd * (lx + 6), fy = footY, kx = x0 + sd * 10, ky = (legTop + footY) / 2, rot = 0;
+    if (legs === 'w1') { x1 = cx + sd * (lx + 44); kx = x0 + sd * 30; rot = sd * 8; }
+    const up = (legs === 'w2' && sd === -1) || (legs === 'w3' && sd === 1);
+    if (up) { x1 = cx + sd * (lx - 6); fy = footY - 62; kx = x0 + sd * 74; ky = legTop + 90; rot = sd * -14; }
+    else if (legs === 'w2' || legs === 'w3') { x1 = cx + sd * (lx - 4); kx = x0 - sd * 6; }
+    s += `<path d="M${x0},${legTop} Q${kx},${ky} ${x1},${fy - 6}" fill="none" ${ink(LIMB)}/>`;
+    s += `<path transform="rotate(${rot} ${x1} ${fy})" d="M${x1 - sd * 14},${fy - 14} Q${x1 + sd * 10},${fy - 26} ${x1 + sd * 40},${fy - 6} Q${x1 + sd * 44},${fy + 10} ${x1 + sd * 20},${fy + 10} L${x1 - sd * 14},${fy + 10} Q${x1 - sd * 24},${fy - 2} ${x1 - sd * 14},${fy - 14}Z" fill="${r.shoe}" ${ink(6)}/>`;
   }
   // hair behind head
   s += hairBack(r);
@@ -381,14 +476,31 @@ export function charSVG(role, expr = 'neutral', pose = 'idle') {
     `<ellipse cx="${cx + 20}" cy="${cy + ry + 10}" rx="${rx}" ry="36" fill="${skinSh}" opacity=".6" filter="url(#soft2)"/></g>`;
   s += `<path d="${headP}" fill="none" ${ink(LW + 1)}/>`;
   s += hairFront(r);
-  s += face(expr, r);
+  s += face(expr, r, o);
   s += hat(r);
   // pose-specific front mitt (think: hand on chin over the head)
-  if (pose === 'think') s += mitt(P.R[0], P.R[1], 17, purple);
-  s += extras(expr);
+  if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up')
+    s += (pose === 'cheeks' || pose === 'fists' ? mitt(P.L[0], P.L[1], 17, purple) : '') + mitt(P.R[0], P.R[1], 17, purple);
+  s += extras(expr, o.fx);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1024" viewBox="0 0 512 1024">${s}</svg>`;
 }
 
 export const CAST_ROLES = Object.keys(ROLES);
 export const CAST_EXPRS = ['neutral', 'laugh', 'happy', 'shocked', 'smug', 'angry', 'worried', 'sad', 'sleepy'];
 export const CAST_POSES = Object.keys(POSES);
+export const CAST_MOUTHS = ['X', 'S', 'W', 'O', 'L'];
+export const CAST_EYES = ['half', 'closed', 'L', 'R', 'U', 'D'];
+export const CAST_LEGS = ['w1', 'w2', 'w3'];
+
+// ---------- card keys ----------
+// 'role|expr|pose|mouth|eyes|legs|fx' — trailing empty fields are dropped, so plain looks keep the old 3-field key.
+export function cardKey(role, expr = 'neutral', pose = 'idle', o = {}) {
+  const f = [role, expr || 'neutral', pose || 'idle', o.mouth || '', o.eyes || '', o.legs || '', o.fx || ''];
+  while (f.length > 3 && !f[f.length - 1]) f.pop();
+  return f.join('|');
+}
+export function parseKey(key) {
+  const [role, expr, pose, mouth = '', eyes = '', legs = '', fx = ''] = key.split('|');
+  return { role, expr, pose, o: { mouth, eyes, legs, fx } };
+}
+export function svgForKey(key) { const k = parseKey(key); return charSVG(k.role, k.expr, k.pose, k.o); }

@@ -141,9 +141,9 @@ void main(){
   vec3 N = normalize(vWN), V = normalize(cameraPosition - vWP);
   if (dot(N, V) < 0.) N = -N;
   float ndv = clamp(dot(N, V), 0., 1.);
-  float lit = .62 + .38 * clamp(dot(N, normalize(vec3(-.4, .8, .5))) * .5 + .5, 0., 1.);
+  float lit = .4 + .6 * clamp(dot(N, normalize(vec3(-.4, .8, .5))) * .5 + .5, 0., 1.);
   vec3 c = frostColor * lit * mix(.78, 1.08, n);
-  c *= mix(1., .55, smoothstep(.55, .95, 1. - ndv));      // soft dark contour so the white shape still reads
+  c *= mix(1., .4, smoothstep(.35, .95, 1. - ndv));      // soft dark contour so the white shape still reads
   float lines = smoothstep(.47, .5, n2) * (1. - smoothstep(.5, .53, n2));
   c = mix(c, c * .55, lines * .7);                        // crack lines
   float band = 1. - smoothstep(0., w * 1.6, abs(vS - front));
@@ -155,8 +155,8 @@ void main(){
 }`;
 export function makeFrostMaterial(THREE, o = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { front: { value: 2 }, dissolve: { value: 2 }, opacity: { value: 1 }, frontGlow: { value: o.frontGlow ?? 2.6 }, inflate: { value: o.inflate ?? 0 }, rScale: { value: 1 },
-      frostColor: { value: new THREE.Color(o.frostColor ?? '#E9F1F4') }, frontColor: { value: new THREE.Color(o.frontColor ?? '#CFF2FF') } },
+    uniforms: { front: { value: 2 }, dissolve: { value: 2 }, opacity: { value: 1 }, frontGlow: { value: o.frontGlow ?? 1.8 }, inflate: { value: o.inflate ?? 0 }, rScale: { value: 1 },
+      frostColor: { value: new THREE.Color(o.frostColor ?? '#D3DEE4') }, frontColor: { value: new THREE.Color(o.frontColor ?? '#CFF2FF') } },
     vertexShader: FROST_VERT, fragmentShader: FROST_FRAG, transparent: true, depthWrite: true, clipping: true,
   });
 }
@@ -214,8 +214,8 @@ function makePowder(THREE, gd, o, seed) {
   geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('aDir', new THREE.BufferAttribute(D, 3));
   geo.setAttribute('aSeed', new THREE.BufferAttribute(S, 4)); geo.setAttribute('aS0', new THREE.BufferAttribute(S0, 1));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tc: { value: -1 }, crackDur: { value: .3 }, hold: { value: .1 }, travel: { value: o.travel ?? 3.5 }, drag: { value: o.drag ?? 3.2 }, gravity: { value: o.gravity ?? 2.5 },
-      size: { value: o.size ?? .09 }, pxScale: { value: (o.height ?? 1920) / 2 }, fade: { value: 1 }, rUnit: { value: gd.r }, glintRate: { value: 24 }, opacity: { value: 1 },
+    uniforms: { tc: { value: -1 }, crackDur: { value: .3 }, hold: { value: .1 }, travel: { value: o.travel ?? 2.6 }, drag: { value: o.drag ?? 3.2 }, gravity: { value: o.gravity ?? 2.5 },
+      size: { value: o.size ?? .055 }, pxScale: { value: (o.height ?? 1920) / 2 }, fade: { value: 1 }, rUnit: { value: gd.r }, glintRate: { value: 24 }, opacity: { value: 1 },
       down: { value: new THREE.Vector3(0, -1, 0) }, color: { value: new THREE.Color(o.color ?? '#F2FAFF') }, tint2: { value: new THREE.Color(o.tint2 ?? '#BFE6FF') } },
     vertexShader: POWDER_VERT, fragmentShader: POWDER_FRAG, transparent: true, depthWrite: false,
   });
@@ -245,8 +245,8 @@ function makePuff(THREE, gd, o, seed) {
   const n = 22, rand = rng(seed), P = new Float32Array(n * 3), S = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) { P.set([(rand() - .5) * gd.r, (rand() - .3) * gd.r * 1.4, (rand() - .5) * gd.r], i * 3); S.set([rand(), rand(), rand(), rand()], i * 4); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('aSeed', new THREE.BufferAttribute(S, 4));
-  const mat = new THREE.ShaderMaterial({ uniforms: { t0: { value: 0 }, tc: { value: -1 }, rUnit: { value: gd.r }, pxScale: { value: (o.height ?? 1920) / 2 }, grow: { value: o.puffGrow ?? 6 },
-    up: { value: new THREE.Vector3(0, 1, 0) }, color: { value: new THREE.Color(o.puffColor ?? '#E8F2F6') }, opacity: { value: o.puff ?? .22 } },
+  const mat = new THREE.ShaderMaterial({ uniforms: { t0: { value: 0 }, tc: { value: -1 }, rUnit: { value: gd.r }, pxScale: { value: (o.height ?? 1920) / 2 }, grow: { value: o.puffGrow ?? 4 },
+    up: { value: new THREE.Vector3(0, 1, 0) }, color: { value: new THREE.Color(o.puffColor ?? '#E8F2F6') }, opacity: { value: o.puff ?? .12 } },
     vertexShader: PUFF_VERT, fragmentShader: PUFF_FRAG, transparent: true, depthWrite: false });
   const p = new THREE.Points(geo, mat); p.frustumCulled = false; p.renderOrder = 6; return p;
 }
@@ -286,7 +286,7 @@ function makeShards(THREE, gd, o, seed) {
  * makeRupertDrop(THREE, r, opts, makeGlassDrop?) -> Group (bulb at origin, tail +X)
  *  opts: anything glass.js makeGlassDrop takes (envMap, ground, contactLight...) + rupertGeometry opts (tail, bend, curl...)
  *        crackDur (.3 story s for the front tail->head), hold (.08 s the white "ghost" holds its shape),
- *        powder: { count 3500, travel 3.5 (in r), drag 3.2, gravity 2.5 (r/s^2), size .09 (r) }, shards 36, puff .22
+ *        powder: { count 3500, travel 2.6 (in r), drag 3.2, gravity 2.5 (r/s^2), size .055 (r) }, shards 36, puff .12
  *  Pass glass.js' makeGlassDrop as 4th arg to get the glass body (else the drop is frost/powder only).
  *  .explode(tc)  tc = story seconds since the snap; <0 resets to intact. Returns {front, dissolve, headHit}.
  *  .glass (glass group or null), .frost, .powder, .shards, .puff, .geometry, .tTotal (time when the head is reached)
@@ -302,7 +302,7 @@ export function makeRupertDrop(THREE, r = .009, o = {}, makeGlassDrop = null) {
     g.add(g.glass);
     for (const m of [g.glass.material, g.glass.innerMaterial]) if (m) m.clippingPlanes = [clip];
   }
-  g.frost = new THREE.Mesh(geo, makeFrostMaterial(THREE, { inflate: r * .012, ...o })); g.frost.renderOrder = 4; g.frost.visible = false; inner.add(g.frost);
+  g.frost = new THREE.Mesh(geo, makeFrostMaterial(THREE, { inflate: r * .012, ...o })); g.frost.renderOrder = 4; g.frost.visible = false; g.frost.userData.outline = false; inner.add(g.frost); // (ink-outline pass would ignore the shader's discard)
   g.powder = makePowder(THREE, gd, { ...(o.powder || {}), height: o.height }, o.seed ?? 7); g.powder.visible = false; inner.add(g.powder);
   g.puff = makePuff(THREE, gd, o, (o.seed ?? 7) + 1); g.puff.visible = false; inner.add(g.puff);
   g.shards = makeShards(THREE, gd, o, (o.seed ?? 7) + 2); g.shards.visible = false; inner.add(g.shards);
@@ -318,7 +318,7 @@ export function makeRupertDrop(THREE, r = .009, o = {}, makeGlassDrop = null) {
     const front = 1 - tc / crackDur;                                   // aS units
     const dissolve = 1 - Math.max(0, tc - hold) / crackDur - .02;      // crumbles a little behind the front
     const fu = g.frost.material.uniforms; fu.front.value = front; fu.dissolve.value = dissolve;
-    fu.frontGlow.value = (o.frontGlow ?? 2.6) * (front > -.02 ? 1 : 0);
+    fu.frontGlow.value = (o.frontGlow ?? 1.8) * (front > -.02 ? 1 : 0);
     const pu = g.powder.material.uniforms; pu.tc.value = tc; pu.crackDur.value = crackDur; pu.hold.value = hold; pu.down.value.copy(down);
     const fu2 = g.puff.material.uniforms; fu2.tc.value = tc; fu2.t0.value = crackDur * .9; fu2.up.value.copy(down).negate();
     g.shards.updateAt(tc, crackDur, down, r);
@@ -328,10 +328,11 @@ export function makeRupertDrop(THREE, r = .009, o = {}, makeGlassDrop = null) {
     Pw.set(0, yCut, 0); inner.localToWorld(Pw);
     clip.setFromNormalAndCoplanarPoint(A.clone().negate(), Pw);
     if (g.glass) g.glass.visible = dissolve > -.04;
+    g.frost.visible = dissolve > -.08;              // (outline/override passes ignore discard)
     return { front, dissolve, headHit: tc >= crackDur };
   };
   /** fade powder / puff (e.g. when the dust has settled) */
-  g.setDustOpacity = k => { g.powder.material.uniforms.fade.value = k; g.puff.material.uniforms.opacity.value = (o.puff ?? .22) * k; g.shards.material.uniforms.opacity.value = k; };
+  g.setDustOpacity = k => { g.powder.material.uniforms.fade.value = k; g.puff.material.uniforms.opacity.value = (o.puff ?? .12) * k; g.shards.material.uniforms.opacity.value = k; };
   g.explode(-1);
   return g;
 }
@@ -488,24 +489,25 @@ void main(){ vec2 p = (vUv - .5) * 2.; float d = length(p); float a = 0.;
  *  .update(t)  t = seconds since this effect started. Returns { phase: 'sag'|'fall'|'water', y, cool }.
  *  .tWater     time the drop hits the water;  .drop (glow mesh)  .rod  .steam  .bubbles  .ripple  .light
  *  After hitting the water the drop sinks ~2 r, the skin darkens first and the glow dies over ~1.6 s (cool 0->1).
- *  The water surface itself is the caller's (make it semi-transparent to see the bubbles, e.g. opacity .6).
+ *  The water surface itself is the caller's: make it transparent (opacity ~.5) with depthWrite:false so the glowing
+ *  drop and bubbles show through it.  temp (.8) = start temperature (1 = white-hot, .8 = orange-yellow like real gobs).
  */
 export function makeMoltenDrip(THREE, o = {}) {
   const r = o.r ?? .009, fall = o.fall ?? .45, tSag = o.tSag ?? 1.0, tSnap = tSag + (o.snapDelay ?? .05), G = o.g ?? 9.8;
-  const tailF = o.tail ?? 9, sc = o.steam ?? Math.max(.025, r * 4);
+  const tailF = o.tail ?? 9, sc = o.steam ?? Math.max(.04, r * 7);
   const g = new THREE.Group();
   // rod (glass rod / pontil end with a glowing gather)
   const rodLen = o.rodLen ?? .5, rodR = o.rodR ?? r * .6;
   const rodGeo = new THREE.CylinderGeometry(rodR, rodR, rodLen, 16, 8); rodGeo.translate(0, rodLen / 2, 0);
   const rodMat = new THREE.ShaderMaterial({ uniforms: { len: { value: rodLen } }, vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vW; void main(){ vY = position.y; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = mat3(modelMatrix)*normal; gl_Position = projectionMatrix*viewMatrix*w; }',
-    fragmentShader: `${GLSL_COMMON} uniform float len; varying float vY; varying vec3 vN; varying vec3 vW; void main(){ float k = exp(-vY / (len * .12)); float l = .35 + .65 * clamp(dot(normalize(vN), normalize(vec3(-.4,.8,.5))) * .5 + .5, 0., 1.);
-      vec3 c = mix(vec3(.18, .2, .22) * l, blackbody(.95 * k), smoothstep(.05, .5, k)); gl_FragColor = vec4(c, 1.);
+    fragmentShader: `${GLSL_COMMON} uniform float len; varying float vY; varying vec3 vN; varying vec3 vW; void main(){ float k = exp(-vY / (len * .08)); float l = .35 + .65 * clamp(dot(normalize(vN), normalize(vec3(-.4,.8,.5))) * .5 + .5, 0., 1.);
+      vec3 c = mix(vec3(.18, .2, .22) * l, blackbody(.8 * k), smoothstep(.05, .5, k)); gl_FragColor = vec4(c, 1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }` });
   const rod = new THREE.Mesh(rodGeo, rodMat); rod.rotation.z = o.rodTilt ?? .5; g.add(rod); g.rod = rod;
   // molten body (geometry rebuilt per frame: ~45 x 24 verts, trivial)
-  const glowMat = new THREE.ShaderMaterial({ uniforms: { temp: { value: 1 }, cool: { value: 0 }, opacity: { value: 1 }, rodTop: { value: 0 } }, vertexShader: GLOW_VERT, fragmentShader: GLOW_FRAG, transparent: true });
+  const glowMat = new THREE.ShaderMaterial({ uniforms: { temp: { value: o.temp ?? .8 }, cool: { value: 0 }, opacity: { value: 1 }, rodTop: { value: 0 } }, vertexShader: GLOW_VERT, fragmentShader: GLOW_FRAG, transparent: true });
   const body = new THREE.Mesh(new THREE.BufferGeometry(), glowMat); body.renderOrder = 3; g.add(body); g.drop = body;
   function build(neckLen, attached, elong, sway) {
     // lathe along -Y: bulb centre at (0,0); neck goes UP to +neckLen
@@ -530,7 +532,7 @@ export function makeMoltenDrip(THREE, o = {}) {
   }
   // steam, bubbles, ripple
   const mkSeeds = (n, seed) => { const rand = rng(seed), S = new Float32Array(n * 4); for (let i = 0; i < S.length; i++) S[i] = rand(); return S; };
-  const ns = 26, sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ns * 3), 3)); sGeo.setAttribute('aSeed', new THREE.BufferAttribute(mkSeeds(ns, 11), 4));
+  const ns = 40, sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ns * 3), 3)); sGeo.setAttribute('aSeed', new THREE.BufferAttribute(mkSeeds(ns, 11), 4));
   const steam = new THREE.Points(sGeo, new THREE.ShaderMaterial({ uniforms: { tc: { value: -1 }, scale: { value: sc }, pxScale: { value: (o.height ?? 1920) / 2 }, color: { value: new THREE.Color('#F4F7F8') }, opacity: { value: o.steamOpacity ?? .5 } },
     vertexShader: STEAM_VERT, fragmentShader: STEAM_FRAG, transparent: true, depthWrite: false }));
   steam.frustumCulled = false; steam.renderOrder = 7; steam.position.y = -fall; g.add(steam); g.steam = steam;
@@ -548,7 +550,7 @@ export function makeMoltenDrip(THREE, o = {}) {
   const tFall = Math.sqrt(2 * Math.max(0, (fall + ySnap) + r) / G); // until the bulb bottom touches the water
   g.tWater = tSnap + tFall;
   g.update = (t) => {
-    let phase, y, neck, attached = true, elong = 1, cool = 0, temp = 1, sway = 0;
+    const T0 = o.temp ?? .8; let phase, y, neck, attached = true, elong = 1, cool = 0, temp = T0, sway = 0;
     if (t < tSnap) {           // sag: slow at first, then the neck runs away (viscous thinning)
       const k = sm(0, 1, t / tSnap), k2 = Math.pow(Math.min(1, t / tSnap), 2.2);
       neck = L0 + (Lsnap - L0) * k2; y = y0 + (ySnap - y0) * k2; elong = 1 + .25 * k; phase = 'sag';
@@ -557,7 +559,7 @@ export function makeMoltenDrip(THREE, o = {}) {
       const d = t - tSnap; y = ySnap - .5 * G * d * d; neck = Lsnap * .95; attached = false; elong = 1.2 - .1 * sm(0, .15, d); phase = 'fall'; sway = .08 * sm(0, .2, d);
     } else {                   // in water: sinks slowly, glow dies (skin first)
       const d = t - g.tWater; y = -fall - r - r * 2.5 * (1 - Math.exp(-d * 2)); neck = Lsnap * .95; attached = false; elong = 1.1; phase = 'water';
-      cool = sm(0, 1.6, d); temp = 1 - .35 * sm(0, .4, d); sway = .1;
+      cool = sm(0, 1.6, d); temp = T0 * (1 - .3 * sm(0, .4, d)); sway = .1;
     }
     build(neck, attached, elong, sway);
     body.position.set(0, y, 0); body.visible = cool < .999;
