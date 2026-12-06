@@ -12,7 +12,9 @@ const [Wd, Hd] = TL.format === 'short' ? [1080, 1920] : [1920, 1080];
 const eng = __dirname;
 const html = `<!doctype html><html><body style="margin:0;background:#000">
 <svg id="svg" xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}"></svg>
+<script>var FW = ${Wd}, FH = ${Hd};</script>
 <script>${fs.readFileSync(path.join(eng, 'lib.js'))}</script>
+<script>${fs.readFileSync(path.join(eng, 'blocky.js'))}</script>
 <script>${fs.readFileSync(path.join(ep, 'scenes.js'))}</script>
 <script>${fs.readFileSync(path.join(eng, 'frame.js'))}</script>
 <script>var TL = ${JSON.stringify(TL)};</script></body></html>`;

@@ -1,0 +1,356 @@
+{
+ "title": "Why You Can't Stop Scrolling (And How to Actually Quit)",
+ "format": "long",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "segments": [
+  {
+   "scene": "bed",
+   "beat": "a",
+   "text": "It's two in the morning.",
+   "gap": 0.25
+  },
+  {
+   "scene": "bed",
+   "beat": "b",
+   "text": "You told yourself: just five more minutes.",
+   "gap": 0.2
+  },
+  {
+   "scene": "bed",
+   "beat": "c",
+   "text": "That was three hours ago.",
+   "gap": 0.45
+  },
+  {
+   "scene": "bed",
+   "beat": "d",
+   "text": "And tomorrow? You'll do it again.",
+   "gap": 0.4
+  },
+  {
+   "scene": "game",
+   "beat": "a",
+   "text": "Not because you're weak.",
+   "gap": 0.25
+  },
+  {
+   "scene": "game",
+   "beat": "b",
+   "text": "But because you're playing a game that was designed for you to lose.",
+   "gap": 0.4
+  },
+  {
+   "scene": "title",
+   "beat": "a",
+   "text": "So today, let's learn the rules.",
+   "gap": 0.2
+  },
+  {
+   "scene": "title",
+   "beat": "b",
+   "text": "And then, let's break them.",
+   "gap": 0.6
+  },
+  {
+   "scene": "swipe",
+   "beat": "a",
+   "text": "Every time you swipe, your brain doesn't know what comes next.",
+   "gap": 0.3
+  },
+  {
+   "scene": "swipe",
+   "beat": "b",
+   "text": "Maybe it's boring.",
+   "gap": 0.25
+  },
+  {
+   "scene": "swipe",
+   "beat": "c",
+   "text": "Maybe it's the funniest thing you've seen all week.",
+   "gap": 0.4
+  },
+  {
+   "scene": "maybe",
+   "beat": "a",
+   "text": "That maybe is the hook.",
+   "gap": 0.25
+  },
+  {
+   "scene": "maybe",
+   "beat": "b",
+   "text": "Scientists call it a variable reward.",
+   "gap": 0.3
+  },
+  {
+   "scene": "slot",
+   "beat": "a",
+   "text": "It's the same trick that keeps people glued to slot machines.",
+   "gap": 0.4
+  },
+  {
+   "scene": "brain",
+   "beat": "a",
+   "text": "Your brain releases dopamine not when you get the reward,",
+   "gap": 0.15
+  },
+  {
+   "scene": "brain",
+   "beat": "b",
+   "text": "but when you expect it.",
+   "gap": 0.35
+  },
+  {
+   "scene": "brain",
+   "beat": "c",
+   "text": "So the scrolling itself becomes the drug.",
+   "gap": 0.5
+  },
+  {
+   "scene": "worse",
+   "beat": "a",
+   "text": "And here's the worst part.",
+   "gap": 0.3
+  },
+  {
+   "scene": "worse",
+   "beat": "b",
+   "text": "The more you scroll, the more boring everything else feels.",
+   "gap": 0.3
+  },
+  {
+   "scene": "list",
+   "beat": "a",
+   "text": "Reading.",
+   "gap": 0.15
+  },
+  {
+   "scene": "list",
+   "beat": "b",
+   "text": "Studying.",
+   "gap": 0.15
+  },
+  {
+   "scene": "list",
+   "beat": "c",
+   "text": "Training.",
+   "gap": 0.15
+  },
+  {
+   "scene": "list",
+   "beat": "d",
+   "text": "Even talking to friends.",
+   "gap": 0.35
+  },
+  {
+   "scene": "bar",
+   "beat": "a",
+   "text": "Your phone raised the bar so high, real life can't compete.",
+   "gap": 0.6
+  },
+  {
+   "scene": "cost",
+   "beat": "a",
+   "text": "A lot of people spend four hours a day on their phone.",
+   "gap": 0.3
+  },
+  {
+   "scene": "cost",
+   "beat": "b",
+   "text": "That's around sixty days a year.",
+   "gap": 0.2
+  },
+  {
+   "scene": "cost",
+   "beat": "c",
+   "text": "Two full months.",
+   "gap": 0.3
+  },
+  {
+   "scene": "cost",
+   "beat": "d",
+   "text": "Gone.",
+   "gap": 0.35
+  },
+  {
+   "scene": "cost",
+   "beat": "e",
+   "text": "Not on your dreams. On other people's highlights.",
+   "gap": 0.6
+  },
+  {
+   "scene": "rig",
+   "beat": "a",
+   "text": "So how do you win a game that was rigged from the start?",
+   "gap": 0.3
+  },
+  {
+   "scene": "rig",
+   "beat": "b",
+   "text": "You don't play harder.",
+   "gap": 0.2
+  },
+  {
+   "scene": "rig",
+   "beat": "c",
+   "text": "You change the rules.",
+   "gap": 0.5
+  },
+  {
+   "scene": "r1",
+   "beat": "a",
+   "text": "Rule one: make it harder to start.",
+   "gap": 0.3
+  },
+  {
+   "scene": "r1",
+   "beat": "b",
+   "text": "Your phone sleeps outside your bedroom.",
+   "gap": 0.25
+  },
+  {
+   "scene": "r1",
+   "beat": "c",
+   "text": "Delete the apps you scroll the most.",
+   "gap": 0.25
+  },
+  {
+   "scene": "r1",
+   "beat": "d",
+   "text": "Every extra step is a moment where you get to choose.",
+   "gap": 0.5
+  },
+  {
+   "scene": "r2",
+   "beat": "a",
+   "text": "Rule two: make it boring.",
+   "gap": 0.3
+  },
+  {
+   "scene": "r2",
+   "beat": "b",
+   "text": "Turn on grayscale.",
+   "gap": 0.25
+  },
+  {
+   "scene": "r2",
+   "beat": "c",
+   "text": "Turn off every notification that isn't from a real person.",
+   "gap": 0.25
+  },
+  {
+   "scene": "r2",
+   "beat": "d",
+   "text": "A gray, silent phone is a phone you forget about.",
+   "gap": 0.5
+  },
+  {
+   "scene": "r3",
+   "beat": "a",
+   "text": "Rule three: replace, don't remove.",
+   "gap": 0.3
+  },
+  {
+   "scene": "r3",
+   "beat": "b",
+   "text": "Your brain still wants something.",
+   "gap": 0.2
+  },
+  {
+   "scene": "r3",
+   "beat": "c",
+   "text": "So decide before you get bored: a book on your desk, a walk, ten push-ups.",
+   "gap": 0.25
+  },
+  {
+   "scene": "r3",
+   "beat": "d",
+   "text": "When the urge hits, you already have the answer.",
+   "gap": 0.5
+  },
+  {
+   "scene": "r4",
+   "beat": "a",
+   "text": "Rule four: ask one question.",
+   "gap": 0.3
+  },
+  {
+   "scene": "r4",
+   "beat": "b",
+   "text": "Before you unlock it, ask: what am I here for?",
+   "gap": 0.3
+  },
+  {
+   "scene": "r4",
+   "beat": "c",
+   "text": "No answer? Put it down.",
+   "gap": 0.6
+  },
+  {
+   "scene": "days",
+   "beat": "a",
+   "text": "Day one will feel empty.",
+   "gap": 0.25
+  },
+  {
+   "scene": "days",
+   "beat": "b",
+   "text": "Day three, you reach for your pocket and find nothing.",
+   "gap": 0.3
+  },
+  {
+   "scene": "days",
+   "beat": "c",
+   "text": "Day seven gets quiet.",
+   "gap": 0.3
+  },
+  {
+   "scene": "days",
+   "beat": "d",
+   "text": "And around day thirty, something strange happens.",
+   "gap": 0.35
+  },
+  {
+   "scene": "days",
+   "beat": "e",
+   "text": "Books get interesting again.",
+   "gap": 0.2
+  },
+  {
+   "scene": "days",
+   "beat": "f",
+   "text": "Your focus comes back.",
+   "gap": 0.2
+  },
+  {
+   "scene": "days",
+   "beat": "g",
+   "text": "You get your mind back.",
+   "gap": 0.6
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Your phone is a tool.",
+   "gap": 0.15
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "Not your boss.",
+   "gap": 0.5
+  },
+  {
+   "scene": "end",
+   "beat": "c",
+   "text": "This channel is about how to actually do the hard things.",
+   "gap": 0.25
+  },
+  {
+   "scene": "end",
+   "beat": "d",
+   "text": "One small step at a time.",
+   "gap": 8.0
+  }
+ ]
+}

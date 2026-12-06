@@ -7,7 +7,7 @@ const C = {
   pants: '#2A2B33', leaf: '#74C94C', leafDark: '#4E9A30', yellow: '#FFD93B', red: '#FF4B4B',
   pink: '#FF5FA2', white: '#FFFFFF', bag: '#9A7FB0'
 };
-const W = 1080, H = 1920;
+var W = (typeof FW !== "undefined") ? FW : 1080, H = (typeof FH !== "undefined") ? FH : 1920;
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, k) => a + (b - a) * k;
