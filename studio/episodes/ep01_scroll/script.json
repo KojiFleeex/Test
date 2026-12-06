@@ -1,0 +1,28 @@
+{
+  "title": "How to Stop Scrolling (For Real)",
+  "format": "short",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "segments": [
+    {"scene": "bed",   "beat": "a", "text": "It's two in the morning.", "gap": 0.25},
+    {"scene": "bed",   "beat": "b", "text": "You told yourself: just five more minutes.", "gap": 0.2},
+    {"scene": "bed",   "beat": "c", "text": "That was three hours ago.", "gap": 0.45},
+    {"scene": "phone", "beat": "a", "text": "You're not weak.", "gap": 0.2},
+    {"scene": "phone", "beat": "b", "text": "Your phone was designed to beat you.", "gap": 0.35},
+    {"scene": "slot",  "beat": "a", "text": "Every swipe is a slot machine.", "gap": 0.15},
+    {"scene": "slot",  "beat": "b", "text": "Maybe the next video is the good one.", "gap": 0.15},
+    {"scene": "slot",  "beat": "c", "text": "So your brain keeps pulling.", "gap": 0.6},
+    {"scene": "win",   "beat": "a", "text": "Here's how you win.", "gap": 0.35},
+    {"scene": "door",  "beat": "a", "text": "One. Your phone sleeps outside your bedroom.", "gap": 0.15},
+    {"scene": "door",  "beat": "b", "text": "Out of sight, out of reach.", "gap": 0.35},
+    {"scene": "gray",  "beat": "a", "text": "Two. Turn on grayscale.", "gap": 0.15},
+    {"scene": "gray",  "beat": "b", "text": "A gray screen is a boring screen.", "gap": 0.35},
+    {"scene": "ask",   "beat": "a", "text": "Three. Before you unlock it, ask: what am I here for?", "gap": 0.3},
+    {"scene": "ask",   "beat": "b", "text": "No answer? Put it down.", "gap": 0.45},
+    {"scene": "days",  "beat": "a", "text": "Day one feels empty.", "gap": 0.2},
+    {"scene": "days",  "beat": "b", "text": "Day seven feels quiet.", "gap": 0.2},
+    {"scene": "days",  "beat": "c", "text": "Day thirty, you get your mind back.", "gap": 0.4},
+    {"scene": "end",   "beat": "a", "text": "Your phone is a tool.", "gap": 0.15},
+    {"scene": "end",   "beat": "b", "text": "Not your boss.", "gap": 1.2}
+  ]
+}

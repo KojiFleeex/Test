@@ -1,0 +1,312 @@
+"""Synthesize SFX + music from cues.json, duck under the voice, write mix.wav.
+
+Everything is generated procedurally with numpy -> no licensing issues.
+Usage: python audio.py <episode_dir>
+"""
+import json, os, subprocess, sys
+import numpy as np
+import soundfile as sf
+
+SR = 48000
+rng = np.random.default_rng(7)
+ep = sys.argv[1]
+TL = json.load(open(os.path.join(ep, "timeline.json")))
+CUES = json.load(open(os.path.join(ep, "cues.json")))
+
+
+def tt(n):
+    return np.arange(int(n * SR)) / SR
+
+
+def env(n, a=0.005, r=0.2, curve=4):
+    t = tt(n)
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-curve * np.maximum(0, t - a) / max(r, 1e-4))
+    return e
+
+
+def lowpass(x, cutoff):
+    """one-pole lowpass; cutoff may be an array"""
+    cutoff = np.broadcast_to(cutoff, x.shape)
+    a = np.exp(-2 * np.pi * cutoff / SR)
+    y = np.zeros_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc = (1 - a[i]) * x[i] + a[i] * acc
+        y[i] = acc
+    return y
+
+
+def lp_fast(x, cutoff):
+    # fixed-cutoff lowpass via FFT (fast)
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= 1 / np.sqrt(1 + (f / cutoff) ** 4)
+    return np.fft.irfft(X, len(x))
+
+
+def bp_fast(x, lo, hi):
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= (1 / np.sqrt(1 + (f / hi) ** 4)) * (1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 4))
+    return np.fft.irfft(X, len(x))
+
+
+def sweep(f0, f1, n, shape="exp"):
+    t = tt(n)
+    k = t / n
+    f = f0 * (f1 / f0) ** k if shape == "exp" else f0 + (f1 - f0) * k
+    return np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+
+def noise(n):
+    return rng.standard_normal(int(n * SR))
+
+
+def bell(freq, n, decay=1.5):
+    t = tt(n)
+    s = sum(a * np.sin(2 * np.pi * freq * m * t) * np.exp(-decay * m ** .7 * t) for m, a in [(1, 1), (2.76, .4), (5.4, .2), (8.9, .08)])
+    return s * np.minimum(1, t / 0.002)
+
+
+def add(out, p, b):
+    k = min(len(b), len(out) - p)
+    if k > 0: out[p:p + k] += b[:k]
+
+
+def norm(x, p=1.0):
+    m = np.max(np.abs(x)) or 1
+    return x / m * p
+
+
+# ---------------- SFX library ----------------
+def sfx(name, dur=None):
+    if name == "whoosh" or name == "whoosh_down":
+        n = 0.5
+        t = tt(n)
+        e = np.sin(np.pi * np.clip(t / n, 0, 1)) ** 2
+        x = noise(n)
+        lo = bp_fast(x, 300, 2500) * e
+        hi = bp_fast(x, 1500, 6000) * e * np.clip((t / n) * 2 - .3, 0, 1)
+        out = lo + (0 if name == "whoosh_down" else .6 * hi)
+        if name == "whoosh_down":
+            out += .4 * sweep(900, 150, n) * e
+        return norm(out, .9)
+    if name == "riser":
+        n = 0.6
+        t = tt(n)
+        e = (t / n) ** 2
+        return norm(bp_fast(noise(n), 800, 7000) * e + .5 * sweep(200, 1200, n) * e, .8)
+    if name == "rewind":
+        n = 0.7
+        t = tt(n)
+        s = sweep(1400, 300, n) * (0.6 + .4 * np.sign(np.sin(2 * np.pi * 18 * t)))
+        return norm(s * env(n, .02, .5, 2), .6)
+    if name == "pop" or name == "pop_big":
+        n = 0.12 if name == "pop" else 0.2
+        s = sweep(900 if name == "pop" else 600, 220, n) * env(n, .002, .06 if name == "pop" else .1, 3)
+        if name == "pop_big":
+            s += .5 * sweep(160, 60, n) * env(n, .002, .1, 3)
+        return norm(s, .9)
+    if name in ("boom", "slam", "thud"):
+        n = {"boom": 1.6, "slam": 0.7, "thud": 0.45}[name]
+        body = sweep(85 if name != "thud" else 120, 32, n) * env(n, .003, {"boom": .9, "slam": .3, "thud": .15}[name], 3)
+        click = lp_fast(noise(n), 3000 if name != "boom" else 1500) * env(n, .001, .03 if name != "slam" else .08, 3)
+        tail = lp_fast(noise(n), 400) * env(n, .005, .5 if name == "boom" else .15, 3) * .5
+        return norm(body + .7 * click + tail, .95)
+    if name == "notif":
+        n = 0.35
+        t = tt(n)
+        a = bell(1046, n, 6) * (t < .09)
+        b = np.roll(bell(1568, n, 5), int(.08 * SR))
+        return norm(a + b, .7)
+    if name == "tick":
+        n = 0.04
+        return norm(bp_fast(noise(n), 2000, 7000) * env(n, .0005, .006, 3), .8)
+    if name == "tick_loop":
+        n = dur or 2
+        out = np.zeros(int(n * SR))
+        tk = sfx("tick")
+        for i in range(int(n)):
+            p = int(i * SR); add(out, p, tk[: len(out) - p] * (1 if i % 2 == 0 else .7))
+        return out
+    if name == "clockspin":
+        n = 0.8
+        out = np.zeros(int(n * SR))
+        tk = sfx("tick")
+        times = np.cumsum(np.linspace(.09, .025, 22))
+        for x in times:
+            p = int(x * SR)
+            if p + len(tk) < len(out): add(out, p, tk * .8)
+        return out
+    if name == "reel":
+        n = dur or 2
+        out = np.zeros(int(n * SR))
+        tk = sfx("tick")
+        for x in np.arange(0, n - .05, 1 / 22):
+            p = int(x * SR); add(out, p, tk * .6 * (1 if int(x * 22) % 3 == 0 else .6))
+        return out
+    if name == "reelstop":
+        n = 0.25
+        return norm(sweep(300, 120, n) * env(n, .001, .05, 3) + .6 * bp_fast(noise(n), 800, 4000) * env(n, .001, .02, 3), .9)
+    if name == "clunk":
+        n = 0.3
+        return norm(sweep(220, 90, n) * env(n, .002, .07, 3) + lp_fast(noise(n), 1800) * env(n, .001, .04, 3), .9)
+    if name == "fail":
+        n = 0.9
+        t = tt(n)
+        f = np.where(t < .3, 392, np.where(t < .6, 370, 349)) * (1 + .01 * np.sin(2 * np.pi * 6 * t))
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR)
+        s = np.sign(s) * np.abs(s) ** .6
+        return norm(lp_fast(s, 1800) * env(n, .01, .8, 1.5), .6)
+    if name == "bubbles":
+        n = dur or 1.6
+        out = np.zeros(int(n * SR))
+        for i in range(int(n * 9)):
+            p = int(rng.uniform(0, n - .1) * SR)
+            b = sweep(rng.uniform(400, 900), rng.uniform(1200, 2200), .07) * env(.07, .002, .03, 3)
+            add(out, p, b * .5)
+        return out
+    if name == "desat":
+        n = 0.9
+        e = env(n, .02, .6, 2)
+        return norm(sweep(1200, 80, n) * e + .4 * lp_fast(noise(n), 900) * e, .7)
+    if name == "boing":
+        n = 0.55
+        t = tt(n)
+        f = 250 + 250 * (t / n) + 60 * np.sin(2 * np.pi * 14 * t) * np.exp(-4 * t)
+        return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .003, .35, 2.5), .8)
+    if name == "counter":
+        n = dur or .6
+        out = np.zeros(int(n * SR))
+        for x in np.arange(0, n - .05, n / 10):
+            b = bell(1800, .08, 40)
+            p = int(x * SR); add(out, p, b * .5)
+        return out
+    if name == "chime":
+        n = 2.0
+        out = np.zeros(int(n * SR))
+        for i, fq in enumerate([1046.5, 1318.5, 1568, 2093]):
+            b = bell(fq, n - i * .07, 2.2)
+            p = int(i * .07 * SR); add(out, p, b * .35)
+        return out
+    if name == "sparkle":
+        n = dur or 1.5
+        out = np.zeros(int(n * SR))
+        for i in range(int(n * 8)):
+            b = bell(rng.choice([2093, 2637, 3136, 3520]), .3, 14)
+            p = int(rng.uniform(0, n - .3) * SR); add(out, p, b * .25)
+        return out
+    raise ValueError(name)
+
+
+# ---------------- Music ----------------
+def note_hz(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def pad(chord, n, bright=1.0):
+    t = tt(n)
+    s = np.zeros_like(t)
+    for m in chord:
+        for det in (-0.12, 0, 0.12):
+            f = note_hz(m + det)
+            ph = rng.uniform(0, 2 * np.pi)
+            # soft saw: few harmonics
+            for h in range(1, 6):
+                s += np.sin(2 * np.pi * f * h * t + ph * h) / h ** (1.6 / bright)
+    a = np.minimum(1, t / 0.6) * np.minimum(1, (n - t) / 0.4)
+    return s * a
+
+
+def pluck(m, n=0.6):
+    t = tt(n)
+    f = note_hz(m)
+    s = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (5 + 3 * h)) / h for h in range(1, 6))
+    return s * np.minimum(1, t / .003)
+
+
+def kick(n=0.35):
+    return sweep(140, 45, n) * env(n, .002, .12, 3)
+
+
+def music(mood, n):
+    out = np.zeros(int(n * SR))
+    if mood == "dark":
+        chords = [[45, 52, 60], [41, 48, 57], [43, 50, 59], [40, 47, 55]]  # Am F G Em (low)
+        bar = 2.4
+        for i in range(int(np.ceil(n / bar))):
+            seg = pad(chords[i % 4], bar + .5, .7)
+            p = int(i * bar * SR)
+            m = min(len(seg), len(out) - p)
+            if m > 0: out[p:p + m] += seg[:m] * .5
+        out = lp_fast(out, 900)
+        # slow heartbeat pulse
+        for x in np.arange(0.0, n, 1.2):
+            k = kick(.3) * .5
+            p = int(x * SR); m = min(len(k), len(out) - p)
+            out[p:p + m] += k[:m]
+            p2 = int((x + .22) * SR); m2 = min(len(k), len(out) - p2)
+            if m2 > 0: out[p2:p2 + m2] += k[:m2] * .6
+    else:
+        bpm = 100; beat = 60 / bpm; bar = beat * 4
+        chords = [[48, 55, 64], [43, 50, 59], [45, 52, 60], [41, 48, 57]]  # C G Am F
+        arp = [0, 1, 2, 1, 2, 1, 0, 2]
+        for i in range(int(np.ceil(n / bar))):
+            ch = chords[i % 4]
+            seg = pad(ch, bar + .4, 1.0) * .3
+            p = int(i * bar * SR); m = min(len(seg), len(out) - p)
+            if m > 0: out[p:p + m] += seg[:m]
+            for j in range(8):
+                pl = pluck(ch[arp[j]] + 24, .5) * .55
+                q = int((i * bar + j * beat / 2) * SR); m = min(len(pl), len(out) - q)
+                if m > 0: out[q:q + m] += pl[:m]
+            for j in range(4):
+                k = kick() * (.9 if j % 2 == 0 else .55)
+                q = int((i * bar + j * beat) * SR); m = min(len(k), len(out) - q)
+                if m > 0: out[q:q + m] += k[:m]
+                hh = bp_fast(noise(.05), 6000, 12000) * env(.05, .001, .015, 3) * .25
+                q2 = int((i * bar + j * beat + beat / 2) * SR); m2 = min(len(hh), len(out) - q2)
+                if m2 > 0: out[q2:q2 + m2] += hh[:m2]
+        out = lp_fast(out, 6000)
+    fade = int(.3 * SR)
+    out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
+    return norm(out, 1.0)
+
+
+# ---------------- Mix ----------------
+def beat_time(ref):
+    if ref == "END": return TL["duration"]
+    sc, bt = ref.split(".")
+    for s in TL["segments"]:
+        if s["scene"] == sc and s["beat"] == bt: return s["start"]
+    raise KeyError(ref)
+
+
+tmpv = os.path.join(ep, "_voice48.wav")
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(ep, "voice.wav"), "-ar", str(SR), "-ac", "1", tmpv], check=True)
+voice, _ = sf.read(tmpv); os.remove(tmpv)
+N = len(voice)
+mus = np.zeros(N); fx = np.zeros(N)
+
+for m in CUES["music"]:
+    a = 0 if m["from"] == "bed.a" else beat_time(m["from"])
+    b = beat_time(m["to"])
+    seg = music(m["mood"], b - a + .3) * m["gain"]
+    p = int(a * SR); k = min(len(seg), N - p)
+    mus[p:p + k] += seg[:k]
+
+for c in CUES["sfx"]:
+    at = beat_time(c["at"]) + c.get("off", 0)
+    s = sfx(c["sfx"], c.get("dur")) * c.get("gain", .5)
+    p = max(0, int(at * SR)); k = min(len(s), N - p)
+    fx[p:p + k] += s[:k]
+
+# duck music under voice (smoothed envelope)
+venv = np.abs(voice)
+win = int(.15 * SR)
+venv = np.convolve(venv, np.ones(win) / win, mode="same")
+duck = 1 - 0.45 * np.clip(venv / (np.percentile(venv, 90) + 1e-9), 0, 1)
+mix = voice * 1.0 + mus * duck + fx * .8
+mix = np.tanh(mix * 1.1) / np.tanh(1.1)  # soft limiter
+sf.write(os.path.join(ep, "mix.wav"), np.stack([mix, mix], 1).astype(np.float32), SR)
+print("mix written", N / SR, "s")
