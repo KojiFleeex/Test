@@ -186,7 +186,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     for (const z of [-2.6, -.6, 1.4]) Bx(g, 9, .3, .3, mat('#5A3A22', { map: P.woodTex('#5A3A22', { seed: 3 }) }), 0, H - .15, z);
     // windows: frames, mullion/transom, leaded diamonds, vista behind, light shafts
     const vmat = new THREE.MeshBasicMaterial({ map: goldenVista, color: new THREE.Color(1.5, 1.4, 1.3), toneMapped: false });
-    const vista = mesh(g, new THREE.PlaneGeometry(26, 16), vmat, 0, 3.0, BZ - 7, false);
+    const vista = mesh(g, new THREE.PlaneGeometry(26, 16), vmat, 0, 5.3, BZ - 7, false);
     const leadT = T(128, 128, (c, w, h) => { c.strokeStyle = 'rgba(30,22,16,.9)'; c.lineWidth = 3; for (let i = -4; i < 9; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke(); c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 - h, h); c.stroke(); } }, [3, 5]);
     for (const x of wins) {
       const fm = mat('#4A2E1A');
@@ -207,7 +207,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       c.font = '20px Georgia, serif'; c.fillText('fig. I', 150, 360); c.fillText('fig. II', 360, 370); c.fillText('fig. III', 250, 560);
       for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(80,50,20,.35)'; c.fillRect(40 + (i % 3) * 150, 600 - (i > 5 ? 0 : 1) * 10, 110, 4); }
     });
-    const chart = mesh(g, new THREE.PlaneGeometry(1.6, 2.0), mat('#fff', { map: chartT, roughness: .9 }), 0, 2.35, BZ + .17, false);
+    const chart = mesh(g, new THREE.PlaneGeometry(1.6, 2.0), mat('#fff', { map: chartT, roughness: .9 }), 0, 2.35, BZ + .2, false);
     Bx(g, 1.75, 2.15, .05, mat('#4A2E1A'), 0, 2.35, BZ + .15);
     const mottoT = T(512, 96, (c, w, h) => { c.fillStyle = '#8E1A22'; c.beginPath(); c.moveTo(0, 10); c.lineTo(w, 10); c.lineTo(w - 30, h / 2); c.lineTo(w, h - 10); c.lineTo(0, h - 10); c.lineTo(30, h / 2); c.fill(); c.fillStyle = '#F2D27A'; c.font = 'bold 44px Georgia, serif'; c.textAlign = 'center'; c.fillText('NULLIUS IN VERBA', w / 2, h / 2 + 15); });
     mesh(g, new THREE.PlaneGeometry(2.6, .5), new THREE.MeshStandardMaterial({ map: mottoT, transparent: true, alphaTest: .1, roughness: .8 }), 0, 3.95, BZ + .17, false);
@@ -238,7 +238,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       put(g, P.paintingFrame({ w: .8, h: 1.0, seed: 61 }), RX - .1, 3.1, 1.2, -PI / 2);
     }
     // ceiling curiosities: stuffed crocodile + iron chandelier
-    { const cr = new THREE.Group(); put(g, cr, -.4, 3.55, .6, .3); const gm = mat('#6E8A3A', { roughness: .8 }), gd = mat('#4E6A2A');
+    { const cr = new THREE.Group(); put(g, cr, -1.2, 3.75, -1.7, .25, .62); const gm = mat('#6E8A3A', { roughness: .8 }), gd = mat('#4E6A2A');
       const body = mesh(cr, new THREE.CapsuleGeometry(.22, 1.1, 6, 12), gm, 0, 0, 0); body.rotation.z = PI / 2; body.scale.set(1, 1, .8);
       const snout = Bx(cr, .7, .12, .22, gm, -1.0, -.03, 0); const jaw = Bx(cr, .6, .06, .2, gd, -.95, -.11, 0);
       const tail = mesh(cr, new THREE.ConeGeometry(.18, 1.3, 10), gm, 1.25, 0, 0); tail.rotation.z = PI / 2;
@@ -246,7 +246,7 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
       for (const x of [-.95, -.7]) Sp(cr, .035, mat('#F2B632'), x + .2, .1, .08 * (x > -.8 ? 1 : -1));
       for (let i = 0; i < 8; i++) Bx(cr, .08, .05, .1, gd, -.5 + i * .22, .2, 0);
       for (const x of [-.5, .6]) Cy(cr, .008, .008, .7, mat('#C9B99A'), x, .5, 0, 6, false);
-      put(g, P.chandelier({ radius: .55, arms: 6, tiers: 1, drop: .8, light: false }), 1.2, H, -.8);
+      put(g, P.chandelier({ radius: .55, arms: 6, tiers: 1, drop: .8, light: false }), 1.9, H, .9);
     }
     // ---- main workbench (center) with instruments ----
     const bench = new THREE.Group(); put(g, bench, 0, 0, -.6); labA.bench = bench;
@@ -411,11 +411,11 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
     const cr = P.rng(12); exA.clouds = [];
     for (let i = 0; i < 7; i++) { const cl = mesh(g, new THREE.PlaneGeometry(60, 26), new THREE.MeshBasicMaterial({ map: cloudT, transparent: true, depthWrite: false, fog: false, toneMapped: false, color: new THREE.Color(1.15, 1.0, .95) }), -100 + i * 34 + cr() * 10, 32 + cr() * 40, -150 + cr() * 15, false); exA.clouds.push(cl); }
     // water
-    const waterM = new THREE.MeshStandardMaterial({ color: '#3A5E8E', roughness: .12, metalness: .35, envMapIntensity: 1.5 });
+    const waterM = new THREE.MeshStandardMaterial({ color: '#5F86B4', roughness: .1, metalness: .3, envMapIntensity: 1.8 });
     const water = mesh(g, new THREE.PlaneGeometry(340, 60, 1, 1), waterM, 0, 0, 5, false); water.rotation.x = -PI / 2; water.receiveShadow = true;
     // sun glitter path
     const glitT = T(64, 512, (c, w, h) => { const r = P.rng(5); for (let i = 0; i < 500; i++) { const y = r() * h, sp = (y / h) * w * .5 + 4; c.fillStyle = `rgba(255,${210 + r() * 40},150,${.3 + r() * .6})`; c.fillRect(w / 2 + (r() - .5) * sp, y, 3 + r() * 8 * (y / h + .2), 1.5 + y / h * 2); } });
-    const glit = mesh(g, new THREE.PlaneGeometry(24, 60), new THREE.MeshBasicMaterial({ map: glitT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 14, .03, 5, false); glit.rotation.x = -PI / 2; glit.rotation.z = -.25; exA.glitter = glitT;
+    const glit = mesh(g, new THREE.PlaneGeometry(24, 60), new THREE.MeshBasicMaterial({ map: glitT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 10, .03, -6, false); glit.rotation.x = -PI / 2; glit.rotation.z = .29; exA.glitter = glitT;
     // far bank ground + embankment
     const grass = mesh(g, new THREE.PlaneGeometry(340, 150), mat('#7E8A4A'), 0, .9, -100); grass.rotation.x = -PI / 2;
     const stoneM = mat('#fff', { map: rep(P.stoneTex('#C9B99A', { rows: 4, cols: 4, seed: 4 }), 40, 1) });
@@ -525,10 +525,10 @@ export function buildSets({ THREE, scene, core, P, hall = null }) {
   };
   const cam3 = (o, p, l, fov) => ({ pos: W(o, ...p), look: W(o, ...l), fov });
   const CAMS = {
-    labWide: cam3(LAB, [0, 2.3, 7.2], [0, 1.7, -2], 48), labWideEnd: cam3(LAB, [0, 2.0, 5.6], [0, 1.6, -2], 46),
+    labWide: cam3(LAB, [0, 2.2, 8.4], [0, 1.8, -2], 56), labWideEnd: cam3(LAB, [0, 2.0, 6.4], [0, 1.7, -2], 52),
     labBench: cam3(LAB, [.4, 1.7, 2.6], [-.2, 1.1, -.6], 38), labWindow: cam3(LAB, [-3.2, 1.6, 1.8], [-1.0, 2.0, -3.5], 44),
-    glassWide: cam3(GLASS, [0, 2.4, 9.6], [0, 2.6, -2], 52), glassHigh: cam3(GLASS, [3, 7, 7], [0, 1, 0], 50),
-    glassTrough: cam3(GLASS, [3.2, 1.6, 6.4], [2.4, .9, 4.4], 36),
+    glassWide: cam3(GLASS, [.6, 2.0, 5.9], [0, 2.4, -3], 62), glassHigh: cam3(GLASS, [2.4, 6.5, 4.2], [0, 1, -.5], 60),
+    glassTrough: cam3(GLASS, [2.9, 1.7, 6.2], [2.3, .9, 4.2], 40),
     extEstablish: cam3(EXT, [-4, 7, 34], [6, 8, -30], 50), extEstablishEnd: cam3(EXT, [-2, 5, 22], [6, 6, -30], 46),
     extLow: cam3(EXT, [-10, 1.6, 8], [0, 3, -30], 42),
   };

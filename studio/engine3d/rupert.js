@@ -290,6 +290,7 @@ function makeShards(THREE, gd, o, seed) {
  *  Pass glass.js' makeGlassDrop as 4th arg to get the glass body (else the drop is frost/powder only).
  *  .explode(tc)  tc = story seconds since the snap; <0 resets to intact. Returns {front, dissolve, headHit}.
  *  .glass (glass group or null), .frost, .powder, .shards, .puff, .geometry, .tTotal (time when the head is reached)
+ *  .tailTip() world pos of the tail tip, .tailTipLocal(), .length (bulb centre -> tip), .setDustOpacity(k)
  */
 export function makeRupertDrop(THREE, r = .009, o = {}, makeGlassDrop = null) {
   const geo = o.geometry || rupertGeometry(THREE, r, o);
@@ -333,6 +334,10 @@ export function makeRupertDrop(THREE, r = .009, o = {}, makeGlassDrop = null) {
   };
   /** fade powder / puff (e.g. when the dust has settled) */
   g.setDustOpacity = k => { g.powder.material.uniforms.fade.value = k; g.puff.material.uniforms.opacity.value = (o.puff ?? .12) * k; g.shards.material.uniforms.opacity.value = k; };
+  /** tail tip in group-local (x along the tail; the tail droops towards -Y by the bend) / world coordinates */
+  g.tailTipLocal = () => new THREE.Vector3(gd.yMax, -gd.offset(gd.yMax), 0);
+  g.tailTip = () => g.localToWorld(g.tailTipLocal());
+  g.length = gd.yMax;                                   // bulb centre -> tail tip along +X
   g.explode(-1);
   return g;
 }
