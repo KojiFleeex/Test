@@ -9,6 +9,9 @@ try {
   window.TL = await (await fetch(`../episodes/${ep}/timeline.json`)).json();
   const core = await import('./core.js');
   const world = await import(`../episodes/${ep}/world.js`);
+  const sty = await import('./stylize.js');
+  sty.addOutlinePass(core.composer, core.scene, core.cam);
+  sty.toonifyScene(core.scene);
   const shots = world.SHOTS;
   const chunks = core.buildCaptionChunks(window.TL);
   const dur = window.TL.duration;
