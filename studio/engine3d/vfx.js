@@ -7,7 +7,7 @@
 //
 // Usage (world.js):
 //   import * as VFX from '../../engine3d/vfx.js';
-//   VFX.init(scene);                                  // once, after core import
+//   VFX.init(scene, cam);                             // once, after core import (cam: billboards face it)
 //   const hit = VFX.impactBurst(tHit, V(0,1.1,-3), { group: 'hook' });
 //   ... in every shot fn (after reset + camera):  VFX.update(t, 'hook');   // or VFX.update(t) for all groups
 //   const s = VFX.screenShake(t, [tHit]); const z = VFX.zoomPunch(t, tHit); VFX.applyCam(cam, s, z);
@@ -27,10 +27,10 @@ export const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; r
 const rnd = (seed) => { let i = 0; return () => hash(seed * 7.13 + (i++) * 1.618); };
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const col = c => (c && c.isColor) ? c.clone() : new THREE.Color(c);
-let SCENE = null; let SEED = 1;
+let SCENE = null, CAM = null; let SEED = 1;
 const REG = [];
 const RES = new THREE.Vector2(1080, 1920);
-export function init(scene, { width = 1080, height = 1920 } = {}) { SCENE = scene; RES.set(width, height); OVERLAY = null; }
+export function init(scene, cam = null, { width = 1080, height = 1920 } = {}) { SCENE = scene; CAM = cam; RES.set(width, height); OVERLAY = null; }
 function root() { if (!SCENE) throw new Error('VFX.init(scene) first'); return SCENE; }
 const noOutline = o => { o.userData.outline = false; o.userData.noOutline = true; o.frustumCulled = false; return o; };
 function register(fx, opts) { fx.group = opts.group || null; fx.clock = opts.clock || (t => t); REG.push(fx); return fx; }
@@ -134,17 +134,31 @@ const ICON = {
 const iconTex = (k) => ctex('icon|' + k, 256, 256, ICON[k]);
 
 // ---------------- sprite pool ----------------
+// additive glows -> THREE.Sprite. Opaque inked cut-outs -> camera-facing planes with alphaTest, so the ink-outline
+// pass (stylize.js) treats them like character cards: they occlude geometry edges behind them and get no 2nd outline.
+const _PLANE = new THREE.PlaneGeometry(1, 1);
 function spritePool(n, tex, { additive = false, depthTest = true, order = 0 } = {}) {
   const grp = new THREE.Group(); root().add(grp); grp.renderOrder = order;
   const arr = [];
   for (let i = 0; i < n; i++) {
-    const m = new THREE.SpriteMaterial({ map: Array.isArray(tex) ? tex[i % tex.length] : tex, transparent: true, depthWrite: false, depthTest, fog: false, toneMapped: false,
-      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
-    const s = noOutline(new THREE.Sprite(m)); s.visible = false; s.renderOrder = order; grp.add(s); arr.push(s);
+    const map = Array.isArray(tex) ? tex[i % tex.length] : tex;
+    let s;
+    if (additive) {
+      s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, depthTest, fog: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+      noOutline(s);
+    } else {
+      s = new THREE.Mesh(_PLANE, new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: .5, depthTest, depthWrite: true, fog: false, toneMapped: false, side: THREE.DoubleSide }));
+      s.frustumCulled = false; s.userData.noOutline = true;
+    }
+    s.visible = false; s.renderOrder = order; grp.add(s); arr.push(s);
   }
   return {
     grp, arr,
-    set(i, p, sx, sy, rot = 0, op = 1, color = null) { const s = arr[i]; s.visible = op > .003 && sx > 1e-4; s.position.copy(p); s.scale.set(sx, sy ?? sx, 1); s.material.rotation = rot; s.material.opacity = op; if (color) s.material.color.copy(color); },
+    set(i, p, sx, sy, rot = 0, op = 1, color = null) {
+      const s = arr[i]; s.visible = op > .003 && sx > 1e-4; if (!s.visible) return; s.position.copy(p);
+      s.scale.set(sx, sy ?? sx, 1); s.material.opacity = op; if (color) s.material.color.copy(color);
+      if (s.isSprite) s.material.rotation = rot; else { if (CAM) s.quaternion.copy(CAM.quaternion); s.rotateZ(rot); }
+    },
     hide() { for (const s of arr) s.visible = false; },
   };
 }
@@ -530,7 +544,7 @@ export function splash(t0, pos, opts = {}) {
       const d = this.clock(tt) - t0; if (d < 0 || d > 1.2) return this.hide();
       drops.at(d);
       const ck = clamp(d / .5); const h = .55 * S * Math.sin(Math.PI * Math.min(1, ck * 1.1)) ;
-      crown.set(0, P.clone().add(V3(0, h * .45, 0)), .5 * S * (1 + ck * .4), h, 0, ck < 1 ? 1 : 0);
+      crown.set(0, P.clone().add(V3(0, h * .45, 0)), .36 * S * (1 + ck * .4), h * .8, 0, ck < 1 ? 1 : 0);
       ring.visible = true; ring.position.copy(P).add(V3(0, .005, 0)); const rs = .2 * S + d * 1.1 * S; ring.scale.set(rs, rs, 1); ring.material.opacity = 1 - d / 1.2;
     },
     hide() { drops.visible = false; crown.hide(); ring.visible = false; },

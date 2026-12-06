@@ -497,8 +497,9 @@ export function matchFrame(sA, pA, sizeA, pB, sizeB, o = {}) {
 // ---------------------------------------------------------------- transitions (phase 2)
 /**
  * Dissolve alpha of the INCOMING shot, T = seconds since the incoming shot started (core.composite's T).
- * Reproduces the refs' measured alpha-per-frame (smootherstep over 13 frames; frames 1..12 =
- * .004 .029 .08 .15 .25 .36 .50 .64 .75 .85 .92 .97 then 1). Both shots must keep moving through it (drift).
+ * Reproduces the refs' measured alpha-per-frame (smootherstep over 13 frames; frames n=0..13 ->
+ * 0 .004 .029 .084 .173 .291 .428 .572 .709 .827 .916 .971 .996 1; refs aligned at .5: .05 .12 .23 .36 .50 .64 .77 .88 .94 .98,
+ * RMSE .004). Our v2 used 6-frame inOutCubic: .03 .17 .47 .75 .95 (twice as steep). Both shots must keep moving (drift).
  * @param {number} T @param {number} [frames=DEFAULTS.dissolveFrames] @param {number} [fps=30]
  */
 export const dissolveAlpha = (T, frames = DEFAULTS.dissolveFrames, fps = DEFAULTS.fps) => ease.smoother(T * fps / frames);
@@ -522,9 +523,10 @@ export function pushThrough(o) {
   if ((o.mode ?? 'out') === 'out') {
     const a = o.from, dir = sub3(thr, a.pos), L = len3(dir), u = mul3(dir, 1 / (L || 1));
     const end = add3(thr, mul3(u, ov)), at = o.at ?? dur;
-    return T => { const k = clamp((T - (at - dur)) / dur), e = ease.inCubic(k);
-      const s = { ...a, pos: lerp3(a.pos, end, e), look: add3(lerp3(a.pos, end, e), mul3(u, Math.max(1, L))), fov: a.fov + kick * e };
-      return T < at - dur ? fin(a, T, o) : s; };
+    const a0 = fin(a, at - dur, o);   // drift frozen at the start of the push -> C0-continuous
+    return T => { if (T < at - dur) return fin(a, T, o);
+      const e = ease.inCubic(clamp((T - (at - dur)) / dur)), p = lerp3(a0.pos, end, e);
+      return { ...a0, pos: p, look: add3(p, mul3(u, Math.max(1, L))), fov: a0.fov + kick * e }; };
   }
   const b = o.to, dir = sub3(b.pos, thr), L = len3(dir), u = mul3(dir, 1 / (L || 1)), start = sub3(thr, mul3(u, ov)), at = o.at ?? 0;
   const lookDir = sub3(b.look, b.pos);
@@ -536,7 +538,8 @@ export function pushThrough(o) {
  * Foreground lens-pass ("wipe" by a near object, e.g. a pillar / barrel / courtier sliding past the lens — the refs
  * hide ~50 % of their location changes this way). Returns the WORLD position for an occluder at `dist` metres in
  * front of the camera state s, crossing the frame horizontally (dir +1 = left->right) centred on tMid.
- * Put a big dark prop there for the frames around tMid and dissolve/cut behind it (it covers the frame for ~3-5 frames).
+ * It travels ±2.2 half-frame-widths over `dur`, i.e. it is on screen for ≈ dur/2.2 (0.4 s -> ~5 frames). Put a big
+ * dark prop there (width ≥ frame width at `dist` = frameWidthAt(dist)) and dissolve/cut behind it while it covers the frame.
  * @param {object} s current camera state @param {number} T @param {{tMid:number, dur?:number, dist?:number, dir?:number, y?:number}} o
  */
 export function lensPass(s, T, o) {
