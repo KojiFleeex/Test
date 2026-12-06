@@ -6,7 +6,7 @@ Usage: python3 engine/tts2.py <episode_dir> [--out DIR] [--voice SPEC] [--speed 
 Drop-in replacement for engine/tts.py (same outputs, same timeline.json format).
 Pipeline (all offline):
   1. Kokoro v1.0 (kokoro-onnx) with a blended style vector, default
-     "0.5*am_fenrir+0.5*am_eric" at speed 1.22 (per-segment override: seg["speed_mul"],
+     "0.5*am_fenrir+0.5*am_eric" at speed 1.15 (per-segment override: seg["speed_mul"],
      optional spoken-text override seg["say"]; displayed words always come from seg["text"]).
   2. Internal pauses compressed to <= 0.12 s, segment gaps = min(0.16, gap*0.55)
      (reference narrator: ~0.15 s median pauses, ~3.6 words/s).
@@ -31,7 +31,7 @@ SCR = "/tmp/claude-0/s/714727588067/scratchpad"
 KOKORO_DIR = os.environ.get("KOKORO_DIR", SCR + "/tts")
 PARAKEET_DIR = os.environ.get("PARAKEET_DIR", SCR + "/p2/voice/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8")
 SR = 24000
-LEAD = 0.6  # silence before first line
+LEAD = 0.12  # refs start speaking on frame 0-3
 
 
 def arg(name, default, cast=str):
@@ -221,7 +221,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     script = json.load(open(os.path.join(ep, "script.json")))
     spec = arg("--voice", script.get("voice2", "0.5*am_fenrir+0.5*am_eric"))
-    speed = arg("--speed", script.get("speed2", 1.22), float)
+    speed = arg("--speed", script.get("speed2", 1.15), float)
     shift = arg("--shift", 2.0, float)
     expand = arg("--expand", 1.25, float)
 

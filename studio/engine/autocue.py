@@ -50,12 +50,13 @@ try:
 except Exception:  # pragma: no cover
     LOUD = {}
 
-# ---- calibration: measured 10ms-peak (dB re median speech) of each sfx2 sound at cue gain 1.0
-# after engine/audio.py (fx*0.8, -3 dB duck, ceiling). Derived from the v2 mix (gain-normalised).
-PK_AT_GAIN1 = {
-    "whoosh": -6.8, "whoosh_down": -6.5, "clang": -9.2, "thud": -9.0, "slam": -8.0, "crack": -9.5,
-    "shatter": -10.2, "boom": -6.6, "riser": -8.9, "sizzle": -9.0, "desat": -8.0, "sparkle": -6.8,
-    "steps": -11.3, "laughs": -14.6, "pop_big": -15.3, "pop": -14.0, "ting": -10.0,
+# ---- calibration: 10ms-peak (dB re median speech) of each sfx2 sound at cue gain 1.0 after
+# engine/audio.py (fx*0.8, -3 dB duck, -6 dB ceiling), measured like the references.
+PK_AT_GAIN1 = {  # v3: re-measured on a test mix rendered with these recipes (MDX-separated, same detector as refs)
+    "whoosh": -1.9, "whoosh_down": -2.0, "clang": -3.6, "impact": -2.4, "thud": -4.5, "slam": -3.5,
+    "crack": -5.8, "shatter": -3.9, "boom": 1.0, "rubble": -2.5, "steps": -6.6, "run_steps": -7.5,
+    "sizzle": -3.9, "riser": -10.4, "desat": -9.5, "sparkle": -8.3, "laughs": -16.1, "pop_big": -16.8,
+    "pop": -15.5, "ting": -11.5, "clink": -9.5, "bloop": -7.5, "swish": -12.5, "bubbles": -14.5, "boing": -15.5,
 }
 
 

@@ -2,139 +2,233 @@
  "title": "The Glass Drop That Survives a Hammer",
  "format": "short",
  "voice": "am_michael",
- "speed": 1.12,
+ "speed": 1.2,
  "segments": [
   {
    "scene": "hook",
    "beat": "a",
-   "text": "A hammer can't break this drop of glass. Your fingertip can.",
-   "gap": 0.25
+   "text": "He handed the King a drop of glass that a hammer can't break, but a fingertip can.",
+   "gap": 0.25,
+   "emph": "*hammer* can't *break* ... *fingertip* can",
+   "style": "confident, intriguing; tiny smile on 'fingertip'",
+   "visual": "ECU push-in on one glass tadpole in Rupert's gloved palm, drop vertical (tail up) at ~45% height, throne-room bokeh behind. On 'hammer' a hammer head slides into FG left and hovers; on 'fingertip' a fingertip enters right and hovers over the tail.",
+   "words": 17
   },
   {
    "scene": "arrive",
    "beat": "a",
-   "text": "In sixteen sixty, Prince Rupert brought some to England's brand-new king.",
-   "gap": 0.2
+   "text": "It's sixteen sixty, and Prince Rupert has brought a handful to his cousin, England's brand-new king.",
+   "gap": 0.2,
+   "emph": "*sixteen sixty* ... *Prince Rupert* ... *brand-new* king",
+   "style": "storytelling, brisk",
+   "visual": "Swoop over the palace exterior (flags, '1660' banner) into the royal hall; Rupert walks up the carpet, opens his palm (insert CU: drops glinting); land on Charles II on the throne, fresh shiny crown, push 15%.",
+   "words": 17
   },
   {
    "scene": "laugh",
    "beat": "a",
-   "text": "The court laughed.",
-   "gap": 0.1
+   "text": "The courtiers snicker.",
+   "gap": 0.05,
+   "emph": "*snicker*",
+   "style": "amused, teasing",
+   "visual": "Courtiers in FG with fans, shoulders shaking, expression switch neutral->smirk on 'snicker'; Rupert small in BG.",
+   "words": 3
   },
   {
    "scene": "laugh",
    "beat": "b",
-   "text": "It's glass. It breaks.",
-   "gap": 0.25
+   "text": "Glass breaks.",
+   "gap": 0.2,
+   "emph": "Glass *breaks*",
+   "style": "mock-dismissive deadpan",
+   "visual": "MCU smug courtier snaps his fan shut on 'breaks' and side-eyes camera.",
+   "words": 2
   },
   {
    "scene": "king",
    "beat": "a",
-   "text": "So the King sent for a hammer.",
-   "gap": 0.1
+   "text": "So the King sends for a hammer,",
+   "gap": 0.0,
+   "emph": "*hammer*",
+   "style": "building",
+   "visual": "MCU King points (card lean-in); cut to guard striding in, oversized iron hammer on his shoulder, low angle, hammer crossing the lens in FG.",
+   "words": 7
   },
   {
    "scene": "swing",
    "beat": "a",
-   "text": "And his man swung.",
-   "gap": 0.3
+   "text": "and his guard brings it down with everything he's got.",
+   "gap": 0.1,
+   "emph": "*everything* he's got",
+   "style": "building to impact",
+   "visual": "Low table-height angle: drop's fat end on an anvil block in FG, hammer arcs down; speed lines; HARD CUT on impact with spark burst + camera shake.",
+   "words": 10
   },
   {
    "scene": "intact",
    "beat": "a",
-   "text": "Nothing. Not even a crack.",
-   "gap": 0.2
+   "text": "Clang. Not a crack.",
+   "gap": 0.2,
+   "emph": "*Clang* ... not a *crack*",
+   "style": "punchy stab, then deadpan",
+   "visual": "Rack focus: intact drop glinting in FG, courtiers in BG whose jaws drop; guard's arms vibrating with shake lines.",
+   "words": 4
   },
   {
    "scene": "again",
    "beat": "a",
-   "text": "Again. And again.",
-   "gap": 0.3
+   "text": "Again, harder, and now nobody's laughing.",
+   "gap": 0.25,
+   "emph": "*harder* ... *nobody's* laughing",
+   "style": "dry, ironic",
+   "visual": "Two quick shots: top-down second swing with sparks; then MS of courtiers with fans frozen mid-air, smiles gone, King leaning forward.",
+   "words": 6
   },
   {
    "scene": "sci",
    "beat": "a",
-   "text": "So he passed them to his new Royal Society.",
-   "gap": 0.15
+   "text": "So the King ships some to his new Royal Society,",
+   "gap": 0.0,
+   "emph": "*Royal Society*",
+   "style": "explanatory, brisk",
+   "visual": "Whip-pan from hall to scholars' bench: a wooden box with the royal seal is set down, lid opens on drops lying on velvet; 2-3 scholars lean in, curious (not angry).",
+   "words": 10
   },
   {
    "scene": "tests",
    "beat": "a",
-   "text": "They had more made, and hammered them one by one.",
-   "gap": 0.15
+   "text": "who have more made in sixteen sixty-one and hammer them one by one.",
+   "gap": 0.15,
+   "emph": "*sixteen sixty-one* ... *one* by *one*",
+   "style": "rhythmic, building",
+   "visual": "3 hard cuts in rhythm with 'one by one': scholar taps a drop with a small hammer, quill scribbling in a ledger, a row of intact drops growing on the bench; inkpot/candle in FG.",
+   "words": 14
   },
   {
    "scene": "tests",
    "beat": "b",
-   "text": "The fat end would not break.",
-   "gap": 0.3
+   "text": "The fat ends won't break, and nobody can say why.",
+   "gap": 0.3,
+   "emph": "won't *break* ... nobody can say *why*",
+   "style": "puzzled, slowing",
+   "visual": "MCU two scholars, one scratches his wig, the other shrugs; switch to baffled on 'why'; drop between them in FG.",
+   "words": 10
   },
   {
    "scene": "dive",
    "beat": "a",
-   "text": "You see, the trick is how it's made.",
-   "gap": 0.2
+   "text": "You see, it's all in how they're made.",
+   "gap": 0.15,
+   "emph": "*You see* ... how they're *made*",
+   "style": "confiding, warm, a touch slower",
+   "visual": "Accelerating push into the drop until it fills frame, glow ramps to orange, match-crossfade into the furnace mouth.",
+   "words": 8
   },
   {
    "scene": "make",
    "beat": "a",
-   "text": "It's molten glass, dripped into cold water.",
-   "gap": 0.2
+   "text": "Molten glass gets dripped into cold water,",
+   "gap": 0.0,
+   "emph": "*Molten* glass ... *cold* water",
+   "style": "vivid, flowing",
+   "visual": "Glass furnace: glassmaker lifts a glowing gob on a rod; tilt down with a drip stretching into a tadpole; splash + steam burst in the water bucket.",
+   "words": 7
   },
   {
    "scene": "inside",
    "beat": "a",
-   "text": "The outside freezes instantly, into a hard shell.",
-   "gap": 0.15
+   "text": "and the outside freezes into a hard shell while the inside is still glowing hot.",
+   "gap": 0.15,
+   "emph": "hard *shell* ... still *glowing* hot",
+   "style": "explanatory, vivid",
+   "visual": "X-ray of the drop (vertical, tail up, fully in frame): skin flashes blue-white into a shell, core stays orange; side view, slow orbit.",
+   "words": 15
   },
   {
    "scene": "inside",
    "beat": "b",
-   "text": "But the inside is still hot. And as it cools, it shrinks.",
-   "gap": 0.15
+   "text": "As that core cools, it shrinks and pulls the shell inward,",
+   "gap": 0.05,
+   "emph": "*shrinks* ... *inward*",
+   "style": "building",
+   "visual": "Exploded cutaway (halves slide apart, top-down 3/4): orange core contracts, arrows from shell pointing inward all round.",
+   "words": 11
   },
   {
    "scene": "inside",
    "beat": "c",
-   "text": "It pulls on the shell from within, squeezing the surface so tight that cracks can't grow.",
-   "gap": 0.2
+   "text": "squeezing the surface so hard that cracks can't grow.",
+   "gap": 0.2,
+   "emph": "*squeezing* ... cracks can't *grow*",
+   "style": "confident payoff of the mystery",
+   "visual": "Surface CU: red compression arrows on the skin; a hairline crack starts and stalls at the shell; quick x-ray replay of the hammer bouncing off the head.",
+   "words": 9
   },
   {
    "scene": "inside",
    "beat": "d",
-   "text": "The whole drop is loaded, like a spring, waiting.",
-   "gap": 0.25
+   "text": "Robert Hooke later figured it out: the whole drop is loaded like a spring.",
+   "gap": 0.25,
+   "emph": "*Robert Hooke*, loaded like a *spring*",
+   "style": "admiring, then ominous",
+   "visual": "Scholars' bench: Hooke card at a microscope with a quill and 'Micrographia' book prop; cut to x-ray where a coiled spring glyph tightens and trembles inside the drop.",
+   "words": 8
   },
   {
    "scene": "tail",
    "beat": "a",
-   "text": "There's only one weak spot.",
-   "gap": 0.15
+   "text": "But it has one weak spot.",
+   "gap": 0.1,
+   "emph": "*one* weak spot",
+   "style": "low, ominous",
+   "visual": "Slow tilt along the x-ray drop from head to tail; light dims, spring glyph flickers.",
+   "words": 6
   },
   {
    "scene": "tail",
    "beat": "b",
    "text": "The tail.",
-   "gap": 0.3
+   "gap": 0.3,
+   "emph": "*The tail*",
+   "style": "hushed stab",
+   "visual": "ECU tail tip with red pulse ring and glint, camera still drifting.",
+   "words": 2
   },
   {
    "scene": "snap",
    "beat": "a",
-   "text": "Then someone snapped off its thin glass tail.",
-   "gap": 0.1
+   "text": "Snap that thin thread with your fingers, and a crack gets inside the tension,",
+   "gap": 0.0,
+   "emph": "*Snap* ... *inside* the tension",
+   "style": "quick, accelerating",
+   "visual": "Back at court: CU fingers pinch the tail, snap with a tiny spark; HARD CUT to x-ray: a bright crack front leaves the tail and enters the core.",
+   "words": 14
   },
   {
    "scene": "boom",
    "beat": "a",
-   "text": "And the drop that beat a hammer burst into glittering powder.",
-   "gap": 0.1
+   "text": "racing to the head faster than a rifle bullet,",
+   "gap": 0.0,
+   "emph": "*faster* than a *rifle bullet*",
+   "style": "fast, rising",
+   "visual": "Slow-mo race: branching crack front through the x-ray drop toward the head, a rifle bullet streaking alongside and losing; speed lines.",
+   "words": 9
   },
   {
    "scene": "boom",
    "beat": "b",
-   "text": "Faster than a rifle bullet.",
-   "gap": 0.6
+   "text": "and the drop that beat a royal hammer turns to powder in a pinch.",
+   "gap": 0.6,
+   "emph": "*royal hammer* ... *powder* in a *pinch*",
+   "style": "dry, ironic; hard downbeat on 'pinch'",
+   "visual": "Drop bursts into glittering powder between two fingers; HARD CUT to shocked King (crown askew) with powder drifting past, guard holding the useless hammer in FG; end abruptly, camera still moving.",
+   "words": 14
   }
- ]
+ ],
+ "meta": {
+  "version": "v3",
+  "word_count": 203,
+  "target_seconds": "55-58",
+  "rationale": "v3 matches the reference density (~3.6 words/s): 203 words, ~55-57 s at speed ~1.2. It replaces v2's stab chain with long run-ons joined by and/but/so, with short stabs ('Clang. Not a crack.', 'The tail.'). Present tense keeps the action live, as in Tree/Rail. Hook: a man does something odd with the object, the payoff is hidden, and the ending answers the hook ('fingertip' -> 'in a pinch'). The skeptics mock twice: the courtiers snicker, then 'nobody's laughing'. The 'You see,' pivot sits on the dive. The explanation is concrete and mechanical, follows Hooke's 1665 account and his own phrase 'springy tension'. The ending is ironic and abrupt, on the hard noun 'pinch'. Facts follow agentH: 1660 (Rupert, the newly restored Charles II, his cousin), the King sending drops to the Royal Society (Mar 1661), more drops made and hammered in 1661 (Moray, Aug 1661), Hooke's explanation a few years later (Micrographia 1665), a quench in water, the surface under compression so cracks can't grow (not 'uncrackable'), the crack front at ~1.45-1.9 km/s (= 3,200-4,300 mph, so 'faster than a rifle bullet'), and 'powder', not 'dust'. Dramatized, but plausible and not stated as documented quotes: the snickering courtiers, the King calling for a hammer at court, and the guard's swings. Visual mapping, from the refs: each clause gets its own shot, and the noun spoken on screen is the noun shown (drop, hammer, Society box, bucket, shell, spring, tail). An expression flips on the keyword (smirk, jaw drop, baffled). Hard cuts are kept for impacts (swing, snap, final King). The x-ray section is split into 6+ framings with the drop vertical. The last shot hard-cuts to the King, which calls back to the court."
+ }
 }

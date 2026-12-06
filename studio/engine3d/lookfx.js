@@ -113,13 +113,13 @@ export const DEFAULTS = {
   fog: { enabled: true, color: '#8C8FA8', density: .02, falloff: .12, base: 0, start: 4, max: .55, skyDist: 80, skyFog: 1, sunColor: '#000000', sunDir: [1, .3, 0], sunPow: 8 },
   dof: { enabled: true, focus: 6, farK: .6, nearK: 1.2, maxBlur: 18, mix: 1 },   // maxBlur in full-res px
   ca: { enabled: true, amount: .0025 },
-  sharpen: { enabled: true, amount: .25 },
-  grain: { enabled: true, amount: .022, size: 1.5 },
+  sharpen: { enabled: true, amount: .4 },
+  grain: { enabled: true, amount: .03, size: 1.5 },
   vignette: { enabled: false, amount: .2 },
 };
 export const PRESETS = {
   // castle hall / warm interior: warm-grey haze, sun inscatter toward the windows, moderate DoF
-  interiorWarm: { fog: { color: '#7A6A66', density: .03, falloff: .08, start: 5, max: .45, sunColor: '#3A2A14', sunPow: 6 }, dof: { farK: .55, nearK: 1.4, maxBlur: 16 } },
+  interiorWarm: { fog: { color: '#857A8E', density: .035, falloff: .08, start: 5, max: .4, sunColor: '#3A2A14', sunPow: 6 }, dof: { farK: .32, nearK: 1.4, maxBlur: 14 } },
   // bright exterior: pale blue aerial perspective, little near blur, long range
   exteriorDay: { fog: { color: '#B9C8DA', density: .012, falloff: .05, start: 10, max: .6, skyFog: .2, sunColor: '#40382A', sunPow: 10 }, dof: { farK: .35, nearK: 1.2, maxBlur: 12 } },
   // moonlit exterior / night: blue-violet haze, stronger
