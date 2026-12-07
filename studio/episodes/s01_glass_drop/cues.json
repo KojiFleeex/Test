@@ -318,7 +318,7 @@
   }
  ],
  "music_bed": {
-  "file": "assets/openverse/music_curious_ambience_reg1n0ld.mp3",
+  "file": "assets/openverse/music_sneaky_snitch_kevin_macleod.ogg",
   "trim": 0.0,
   "lu_re_voice": -19,
   "duck_db": 2,
@@ -326,6 +326,6 @@
   "tail_db": 4,
   "fade_out": 0.5,
   "hpf": 70,
-  "_why": "v5: continuous curious bed from frame 0 (refs: ~20 LU under voice, never stops, +3..7 dB in last 5 s). CC0, see studio/ATTRIBUTION.md"
+  "_why": "v5: continuous playful pizzicato bed from frame 0 (user: ambient track did not fit, wants pizzicato) (refs: ~20 LU under voice, never stops, +3..7 dB in last 5 s). CC BY 4.0 - credit required, see studio/ATTRIBUTION.md"
  }
 }

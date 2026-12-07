@@ -17,7 +17,7 @@ async function openPage(browser) {
   const err = await page.evaluate(() => window.ERR); if (err) throw new Error(err);
   return page;
 }
-const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t); return page.locator('#wrap').screenshot({ type: 'jpeg', quality: 92 }); };
+const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t); return page.locator('#wrap').screenshot({ type: 'png' }); };   // v5b: lossless grabs (JPEG q92 + grain smeared edges)
 (async () => {
   const browser = await chromium.launch({ args: FLAGS });
   const still = opt('still');
@@ -27,7 +27,7 @@ const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t
     console.log('cards', info.n); if (args.includes('--list')) console.log(JSON.stringify(info.shots));
     let ts = still.split(',');
     if (still === 'shots') { ts = []; const S = info.shots; S.forEach((s, i) => { const e = i + 1 < S.length ? S[i + 1].start : info.dur; ts.push(s.start + .05, (s.start + e) / 2, e - .05); }); }
-    for (const t of ts.map(Number)) { const c0 = Date.now(); fs.writeFileSync(path.join(epDir, 'stills', `t${t.toFixed(2)}.jpg`), await grab(page, t)); console.log('still', t.toFixed(2), (Date.now() - c0) + 'ms'); }
+    for (const t of ts.map(Number)) { const c0 = Date.now(); fs.writeFileSync(path.join(epDir, 'stills', `t${t.toFixed(2)}.png`), await grab(page, t)); console.log('still', t.toFixed(2), (Date.now() - c0) + 'ms'); }
     await browser.close(); return;
   }
   const page0 = await openPage(browser); const dur = +(opt('dur') || await page0.evaluate(() => window.DUR)); const t0 = +(opt('from') || 0); await page0.close();
@@ -36,7 +36,7 @@ const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t
   await Promise.all([...Array(WORKERS)].map(async (_, w) => {
     const a = w * per, b = Math.min(N, a + per); if (a >= b) return;
     const file = path.join(epDir, `part${w}.mp4`); parts[w] = file;
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
     const br = await chromium.launch({ args: FLAGS });
     const page = await openPage(br);
     for (let f = a; f < b; f++) { const buf = await grab(page, t0 + f / FPS); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if (w === 0 && f % 30 === 0) console.log(`w0 ${f - a}/${b - a}`); }
