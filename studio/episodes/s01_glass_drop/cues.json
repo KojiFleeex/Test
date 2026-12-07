@@ -3,296 +3,334 @@
  "music": [
   {
    "from": "START",
-   "to": "inside.a",
-   "mood": "room",
-   "gain": 0.16
-  },
-  {
-   "from": "inside.a",
-   "to": "snap.a",
-   "mood": "void",
-   "gain": 0.1,
-   "off": -0.1
-  },
-  {
-   "from": "snap.a",
    "to": "END",
    "mood": "room",
-   "gain": 0.16,
-   "off": -0.1
+   "gain": 0.12
   }
  ],
  "sfx": [
   {
-   "word": "hook.a:break",
-   "off": -0.2,
-   "sfx": "whoosh",
-   "gain": 0.27
+   "at": "hook.a",
+   "off": 1.79,
+   "sfx": "swish",
+   "gain": 1.059,
+   "_why": "trans:swish/swish"
   },
   {
-   "word": "hook.a:break",
-   "off": 0.1,
+   "at": "hook.a",
+   "off": 2.08,
+   "sfx": "whoosh_down",
+   "gain": 0.316,
+   "_why": "event:hammer/swish"
+  },
+  {
+   "at": "hook.a",
+   "off": 2.38,
    "sfx": "clang",
-   "gain": 0.5
+   "gain": 0.537,
+   "_why": "event:hammer/impact"
   },
   {
-   "word": "hook.a:break",
-   "off": 0.1,
-   "sfx": "thud",
-   "gain": 0.4
+   "at": "hook.a",
+   "off": 2.38,
+   "sfx": "impact",
+   "gain": 0.263,
+   "_why": "event:hammer/soft"
+  },
+  {
+   "at": "hook.a",
+   "off": 3.11,
+   "sfx": "ting",
+   "gain": 0.75,
+   "_why": "event:ting/tonal"
   },
   {
    "at": "arrive.a",
-   "off": -0.1,
-   "sfx": "whoosh",
-   "gain": 0.27
+   "off": 0.11,
+   "sfx": "waves",
+   "gain": 0.501,
+   "dur": 1.3,
+   "_why": "event:waves/amb"
+  },
+  {
+   "at": "hook.a",
+   "off": 3.878,
+   "sfx": "swish",
+   "gain": 0.668,
+   "_why": "trans:swish/swish"
   },
   {
    "at": "arrive.a",
-   "off": 0.2,
+   "off": 1.23,
    "sfx": "steps",
-   "dur": 4.0,
-   "gain": 0.32
+   "gain": 0.285,
+   "dur": 1.1,
+   "_why": "event:step/foley demoted"
   },
   {
-   "at": "laugh.a",
-   "off": 0.0,
-   "sfx": "laughs",
-   "dur": 2.4,
-   "gain": 0.38
+   "at": "arrive.a",
+   "off": 4.08,
+   "sfx": "ting",
+   "gain": 1.189,
+   "_why": "event:ting/tonal"
   },
   {
    "at": "laugh.b",
-   "off": 0.05,
-   "sfx": "laughs",
-   "dur": 1.4,
-   "gain": 0.38
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.531,
+   "_why": "trans:swish/swish demoted"
   },
   {
    "at": "king.a",
-   "off": 0.3,
+   "off": 0.91,
    "sfx": "steps",
-   "dur": 1.5,
-   "gain": 0.32
-  },
-  {
-   "at": "king.a",
-   "off": 0.0,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "swing.a:swung",
-   "off": -0.1,
-   "sfx": "whoosh_down",
-   "gain": 0.27
-  },
-  {
-   "word": "swing.a:swung",
-   "off": 0.2,
-   "sfx": "clang",
-   "gain": 0.42
-  },
-  {
-   "word": "swing.a:swung",
-   "off": 0.2,
-   "sfx": "slam",
-   "gain": 0.33
-  },
-  {
-   "at": "intact.a",
-   "off": 0.3,
-   "sfx": "ting",
-   "gain": 0.33
-  },
-  {
-   "at": "intact.a",
-   "off": 0.9,
-   "sfx": "sparkle",
-   "dur": 0.8,
-   "gain": 0.3
-  },
-  {
-   "word": "again.a:again",
-   "off": -0.15,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "again.a:again",
-   "off": 0.1,
-   "sfx": "clang",
-   "gain": 0.42
-  },
-  {
-   "word": "again.a:again#2",
-   "off": -0.15,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "again.a:again#2",
-   "off": 0.1,
-   "sfx": "clang",
-   "gain": 0.42
-  },
-  {
-   "at": "sci.a",
-   "off": 0.0,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "at": "sci.a",
-   "off": 0.2,
-   "sfx": "sparkle",
+   "gain": 0.285,
    "dur": 1.0,
-   "gain": 0.3
+   "_why": "event:step/foley demoted"
   },
   {
-   "at": "tests.b",
-   "off": 0.0,
-   "sfx": "pop",
-   "gain": 0.4
+   "at": "swing.a",
+   "off": 0.52,
+   "sfx": "swish",
+   "gain": 0.531,
+   "_why": "event:swish/swish demoted"
   },
   {
-   "at": "dive.a",
-   "off": 0.0,
-   "sfx": "riser",
-   "gain": 0.27
-  },
-  {
-   "at": "make.a",
-   "off": -0.1,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "make.a:dripp",
-   "off": 0.56,
-   "sfx": "sizzle",
-   "dur": 2.2,
-   "gain": 0.27
-  },
-  {
-   "at": "inside.a",
-   "off": -0.1,
+   "at": "swing.a",
+   "off": 2.31,
    "sfx": "whoosh_down",
-   "gain": 0.27
+   "gain": 0.316,
+   "_why": "event:hammer/swish"
   },
   {
-   "at": "inside.a",
-   "off": 0.4,
-   "sfx": "desat",
-   "gain": 0.25
-  },
-  {
-   "at": "inside.b",
-   "off": 1.6,
-   "sfx": "desat",
-   "gain": 0.25
-  },
-  {
-   "at": "inside.c",
-   "off": 0.0,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "inside.c:cracks",
-   "off": -0.1,
+   "at": "swing.a",
+   "off": 2.61,
    "sfx": "clang",
-   "gain": 0.42
+   "gain": 0.537,
+   "_why": "event:hammer/impact"
   },
   {
-   "at": "inside.d",
-   "off": 0.05,
-   "sfx": "boing",
-   "gain": 0.28
+   "at": "swing.a",
+   "off": 2.61,
+   "sfx": "impact",
+   "gain": 0.263,
+   "_why": "event:hammer/soft"
   },
   {
-   "at": "tail.a",
-   "off": 0.0,
-   "sfx": "whoosh",
-   "gain": 0.27
+   "at": "intact.a",
+   "off": 0.54,
+   "sfx": "ting",
+   "gain": 1.189,
+   "_why": "event:glass/tonal"
   },
   {
-   "at": "tail.b",
-   "off": 0.0,
-   "sfx": "pop_big",
-   "gain": 0.33
+   "at": "again.a",
+   "off": 0.09,
+   "sfx": "whoosh_down",
+   "gain": 0.316,
+   "_why": "event:hammer/swish"
   },
   {
-   "at": "snap.a",
-   "off": -0.05,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "snap.a:snapped",
-   "off": 0.15,
-   "sfx": "crack",
-   "gain": 0.58
-  },
-  {
-   "off": 0.05,
-   "sfx": "shatter",
-   "gain": 0.45,
-   "word": "boom.a:burst"
-  },
-  {
-   "off": 0.05,
-   "sfx": "boom",
-   "gain": 0.3,
-   "word": "boom.a:burst"
-  },
-  {
-   "at": "boom.b",
-   "off": 0.1,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "tests.a:hammered",
-   "off": -0.1,
-   "sfx": "whoosh",
-   "gain": 0.27
-  },
-  {
-   "word": "tests.a:hammered",
-   "off": 0.15,
+   "at": "again.a",
+   "off": 0.39,
    "sfx": "clang",
-   "gain": 0.42
+   "gain": 0.537,
+   "_why": "event:hammer/impact"
   },
   {
-   "word": "tests.a:one#2",
-   "off": 0.0,
+   "at": "again.a",
+   "off": 0.39,
+   "sfx": "impact",
+   "gain": 0.263,
+   "_why": "event:hammer/soft"
+  },
+  {
+   "at": "again.a",
+   "off": 1.07,
+   "sfx": "swish",
+   "gain": 0.531,
+   "_why": "trans:swish/swish demoted"
+  },
+  {
+   "at": "again.a",
+   "off": 2.036,
    "sfx": "whoosh",
-   "gain": 0.27
+   "gain": 0.394,
+   "_why": "trans:whoosh/whoosh"
   },
   {
-   "word": "tests.a:one#2",
-   "off": 0.1,
-   "sfx": "clang",
-   "gain": 0.42
+   "at": "sci.a",
+   "off": 0.57,
+   "sfx": "impact",
+   "gain": 0.132,
+   "_why": "event:impact/impact demoted"
+  },
+  {
+   "at": "sci.a",
+   "off": 1.24,
+   "sfx": "swish",
+   "gain": 0.531,
+   "_why": "event:swish/swish demoted"
   },
   {
    "at": "tests.a",
+   "off": 2.31,
+   "sfx": "clink",
+   "gain": 0.944,
+   "_why": "event:clink/tonal"
+  },
+  {
+   "at": "tests.a",
+   "off": 2.77,
+   "sfx": "clink",
+   "gain": 0.473,
+   "_why": "event:clink/tonal demoted"
+  },
+  {
+   "at": "tests.a",
+   "off": 3.17,
+   "sfx": "clink",
+   "gain": 0.473,
+   "_why": "event:clink/tonal demoted"
+  },
+  {
+   "at": "dive.a",
+   "off": 0.57,
+   "sfx": "riser",
+   "gain": 1.3,
+   "_why": "event:riser/riser"
+  },
+  {
+   "at": "make.a",
    "off": 0.0,
-   "sfx": "whoosh",
-   "gain": 0.27
+   "sfx": "sizzle",
+   "gain": 0.197,
+   "dur": 0.9,
+   "_why": "event:sizzle/soft"
   },
   {
-   "word": "boom.a:burst",
-   "off": -0.3,
+   "at": "make.a",
+   "off": 1.71,
+   "sfx": "bubbles",
+   "gain": 1.059,
+   "dur": 1.2,
+   "_why": "event:splash/soft"
+  },
+  {
+   "at": "make.a",
+   "off": 1.71,
+   "sfx": "impact",
+   "gain": 0.263,
+   "_why": "event:splash/soft"
+  },
+  {
+   "at": "make.a",
+   "off": 1.79,
+   "sfx": "sizzle",
+   "gain": 0.313,
+   "dur": 2.0,
+   "_why": "event:sizzle/soft"
+  },
+  {
+   "at": "inside.b",
+   "off": 1.549,
+   "sfx": "press",
+   "gain": 0.631,
+   "dur": 1.0,
+   "_why": "event:press/soft"
+  },
+  {
+   "at": "inside.c",
+   "off": 1.18,
+   "sfx": "impact",
+   "gain": 0.331,
+   "_why": "event:hit/impact"
+  },
+  {
+   "at": "inside.c",
+   "off": 1.21,
+   "sfx": "ting",
+   "gain": 1.189,
+   "_why": "event:ting/tonal"
+  },
+  {
+   "at": "inside.d",
+   "off": 0.91,
+   "sfx": "pop",
+   "gain": 1.189,
+   "_why": "event:pop/soft"
+  },
+  {
+   "at": "tail.b",
+   "off": 0.19,
+   "sfx": "ting",
+   "gain": 0.422,
+   "_why": "event:ting/tonal demoted"
+  },
+  {
+   "at": "snap.a",
+   "off": 0.12,
    "sfx": "crack",
-   "gain": 0.5
+   "gain": 0.871,
+   "_why": "event:crack/impact"
   },
   {
-   "at": "END",
-   "off": -0.55,
-   "sfx": "pop_big",
-   "gain": 0.3
+   "at": "snap.a",
+   "off": 2.15,
+   "sfx": "crack",
+   "gain": 0.174,
+   "_why": "event:crack/impact demoted"
+  },
+  {
+   "at": "snap.a",
+   "off": 3.294,
+   "sfx": "whoosh",
+   "gain": 0.394,
+   "_why": "event:whoosh/whoosh"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.21,
+   "sfx": "riser",
+   "gain": 1.3,
+   "_why": "event:riser/riser"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.93,
+   "sfx": "shatter",
+   "gain": 0.881,
+   "_why": "event:burst/key"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.93,
+   "sfx": "boom",
+   "gain": 0.224,
+   "_why": "event:burst/soft"
+  },
+  {
+   "at": "boom.b",
+   "off": 0.89,
+   "sfx": "swish",
+   "gain": 0.531,
+   "_why": "trans:swish/swish demoted"
+  },
+  {
+   "at": "boom.b",
+   "off": 1.71,
+   "sfx": "sparkle",
+   "gain": 0.519,
+   "dur": 1.0,
+   "_why": "event:sparkle/soft"
+  },
+  {
+   "at": "boom.b",
+   "off": 2.66,
+   "sfx": "impact",
+   "gain": 0.331,
+   "_why": "event:impact/impact"
   }
  ]
 }

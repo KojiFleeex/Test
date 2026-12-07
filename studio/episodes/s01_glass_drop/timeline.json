@@ -1,7 +1,8 @@
 {
  "title": "The Glass Drop That Survives a Hammer",
  "format": "short",
- "duration": 54.144,
+ "duration": 57.893,
+ "voice": "gemini",
  "segments": [
   {
    "scene": "hook",
@@ -14,93 +15,93 @@
    "words": [
     {
      "w": "He",
-     "start": 0.12,
-     "end": 0.23
+     "start": 0.0,
+     "end": 0.32
     },
     {
      "w": "handed",
-     "start": 0.23,
-     "end": 0.55
+     "start": 0.32,
+     "end": 0.56
     },
     {
      "w": "the",
-     "start": 0.55,
-     "end": 0.63
+     "start": 0.56,
+     "end": 0.72
     },
     {
      "w": "King",
-     "start": 0.63,
-     "end": 0.87
+     "start": 0.72,
+     "end": 0.96
     },
     {
      "w": "a",
-     "start": 0.87,
-     "end": 0.95
+     "start": 0.96,
+     "end": 1.12
     },
     {
      "w": "drop",
-     "start": 0.95,
-     "end": 1.27
+     "start": 1.12,
+     "end": 1.36
     },
     {
      "w": "of",
-     "start": 1.27,
-     "end": 1.35
+     "start": 1.36,
+     "end": 1.6
     },
     {
      "w": "glass",
-     "start": 1.35,
-     "end": 1.67
+     "start": 1.6,
+     "end": 2.0
     },
     {
      "w": "that",
-     "start": 1.67,
-     "end": 1.83
+     "start": 2.0,
+     "end": 2.24
     },
     {
      "w": "a",
-     "start": 1.83,
-     "end": 1.91
+     "start": 2.24,
+     "end": 2.4
     },
     {
      "w": "hammer",
-     "start": 1.91,
-     "end": 2.23
+     "start": 2.4,
+     "end": 2.8
     },
     {
      "w": "can't",
-     "start": 2.23,
-     "end": 2.47
+     "start": 2.8,
+     "end": 3.16
     },
     {
      "w": "break,",
-     "start": 2.47,
-     "end": 2.79
+     "start": 3.16,
+     "end": 3.52
     },
     {
      "w": "but",
-     "start": 2.79,
-     "end": 2.95
+     "start": 3.52,
+     "end": 3.68
     },
     {
      "w": "a",
-     "start": 2.95,
-     "end": 3.03
+     "start": 3.68,
+     "end": 3.76
     },
     {
      "w": "fingertip",
-     "start": 3.03,
-     "end": 3.59
+     "start": 3.76,
+     "end": 4.4
     },
     {
      "w": "can.",
-     "start": 3.59,
-     "end": 3.901
+     "start": 4.4,
+     "end": 4.8
     }
    ],
    "i": 0,
-   "start": 0.12,
-   "end": 3.901
+   "start": 0.0,
+   "end": 4.8
   },
   {
    "scene": "arrive",
@@ -113,88 +114,88 @@
    "words": [
     {
      "w": "It's",
-     "start": 4.038,
-     "end": 4.348
+     "start": 4.8,
+     "end": 5.04
     },
     {
      "w": "sixteen",
-     "start": 4.348,
-     "end": 4.728
+     "start": 5.04,
+     "end": 5.6
     },
     {
      "w": "sixty,",
-     "start": 4.728,
-     "end": 5.028
+     "start": 5.6,
+     "end": 6.0
     },
     {
      "w": "and",
-     "start": 5.108,
-     "end": 5.268
+     "start": 6.0,
+     "end": 6.08
     },
     {
      "w": "Prince",
-     "start": 5.268,
-     "end": 5.508
+     "start": 6.08,
+     "end": 6.4
     },
     {
      "w": "Rupert",
-     "start": 5.508,
-     "end": 5.988
+     "start": 6.4,
+     "end": 6.72
     },
     {
      "w": "has",
-     "start": 5.988,
-     "end": 6.148
+     "start": 6.72,
+     "end": 6.8
     },
     {
      "w": "brought",
-     "start": 6.148,
-     "end": 6.308
+     "start": 6.8,
+     "end": 7.04
     },
     {
      "w": "a",
-     "start": 6.308,
-     "end": 6.388
+     "start": 7.04,
+     "end": 7.12
     },
     {
      "w": "handful",
-     "start": 6.388,
-     "end": 6.788
+     "start": 7.12,
+     "end": 7.44
     },
     {
      "w": "to",
-     "start": 6.788,
-     "end": 6.948
+     "start": 7.44,
+     "end": 7.6
     },
     {
      "w": "his",
-     "start": 6.948,
-     "end": 7.108
+     "start": 7.6,
+     "end": 7.76
     },
     {
      "w": "cousin,",
-     "start": 7.108,
-     "end": 7.588
+     "start": 7.76,
+     "end": 8.16
     },
     {
      "w": "England's",
-     "start": 7.588,
-     "end": 8.068
+     "start": 8.16,
+     "end": 8.64
     },
     {
      "w": "brand-new",
-     "start": 8.068,
-     "end": 8.468
+     "start": 8.64,
+     "end": 9.12
     },
     {
      "w": "king.",
-     "start": 8.468,
-     "end": 8.788
+     "start": 9.12,
+     "end": 9.52
     }
    ],
    "i": 1,
-   "start": 4.038,
-   "end": 8.812
+   "start": 4.8,
+   "end": 9.52
   },
   {
    "scene": "laugh",
@@ -207,23 +208,23 @@
    "words": [
     {
      "w": "The",
-     "start": 8.922,
-     "end": 9.032
+     "start": 9.52,
+     "end": 9.6
     },
     {
      "w": "courtiers",
-     "start": 9.032,
-     "end": 9.432
+     "start": 9.6,
+     "end": 10.08
     },
     {
      "w": "snicker.",
-     "start": 9.512,
-     "end": 9.912
+     "start": 10.08,
+     "end": 10.64
     }
    ],
    "i": 2,
-   "start": 8.922,
-   "end": 9.943
+   "start": 9.52,
+   "end": 10.64
   },
   {
    "scene": "laugh",
@@ -236,18 +237,18 @@
    "words": [
     {
      "w": "Glass",
-     "start": 9.97,
-     "end": 10.32
+     "start": 10.64,
+     "end": 11.04
     },
     {
      "w": "breaks.",
-     "start": 10.32,
-     "end": 10.759
+     "start": 11.04,
+     "end": 11.68
     }
    ],
    "i": 3,
-   "start": 9.97,
-   "end": 10.759
+   "start": 10.64,
+   "end": 11.68
   },
   {
    "scene": "king",
@@ -260,43 +261,43 @@
    "words": [
     {
      "w": "So",
-     "start": 10.869,
-     "end": 11.059
+     "start": 11.68,
+     "end": 11.84
     },
     {
      "w": "the",
-     "start": 11.059,
-     "end": 11.139
+     "start": 11.84,
+     "end": 11.92
     },
     {
      "w": "King",
-     "start": 11.139,
-     "end": 11.379
+     "start": 11.92,
+     "end": 12.08
     },
     {
      "w": "sends",
-     "start": 11.379,
-     "end": 11.619
+     "start": 12.08,
+     "end": 12.32
     },
     {
      "w": "for",
-     "start": 11.619,
-     "end": 11.699
+     "start": 12.32,
+     "end": 12.48
     },
     {
      "w": "a",
-     "start": 11.699,
-     "end": 11.779
+     "start": 12.48,
+     "end": 12.56
     },
     {
      "w": "hammer,",
-     "start": 11.779,
-     "end": 12.226
+     "start": 12.56,
+     "end": 12.88
     }
    ],
    "i": 4,
-   "start": 10.869,
-   "end": 12.226
+   "start": 11.68,
+   "end": 12.88
   },
   {
    "scene": "swing",
@@ -309,58 +310,58 @@
    "words": [
     {
      "w": "and",
-     "start": 12.226,
-     "end": 12.416
+     "start": 12.96,
+     "end": 13.12
     },
     {
      "w": "his",
-     "start": 12.416,
-     "end": 12.576
+     "start": 13.12,
+     "end": 13.2
     },
     {
      "w": "guard",
-     "start": 12.576,
-     "end": 12.896
+     "start": 13.2,
+     "end": 13.52
     },
     {
      "w": "brings",
-     "start": 12.896,
-     "end": 13.216
+     "start": 13.52,
+     "end": 13.84
     },
     {
      "w": "it",
-     "start": 13.216,
-     "end": 13.376
+     "start": 13.84,
+     "end": 14.0
     },
     {
      "w": "down",
-     "start": 13.376,
-     "end": 13.536
+     "start": 14.0,
+     "end": 14.24
     },
     {
      "w": "with",
-     "start": 13.536,
-     "end": 13.856
+     "start": 14.24,
+     "end": 14.56
     },
     {
      "w": "everything",
-     "start": 13.856,
-     "end": 14.176
+     "start": 14.56,
+     "end": 14.88
     },
     {
      "w": "he's",
-     "start": 14.176,
-     "end": 14.536
+     "start": 15.04,
+     "end": 15.32
     },
     {
      "w": "got.",
-     "start": 14.536,
-     "end": 14.801
+     "start": 15.32,
+     "end": 15.68
     }
    ],
    "i": 5,
-   "start": 12.226,
-   "end": 14.801
+   "start": 12.96,
+   "end": 15.68
   },
   {
    "scene": "intact",
@@ -373,28 +374,28 @@
    "words": [
     {
      "w": "Clang.",
-     "start": 14.856,
-     "end": 15.206
+     "start": 15.68,
+     "end": 16.32
     },
     {
      "w": "Not",
-     "start": 15.206,
-     "end": 15.286
+     "start": 16.32,
+     "end": 16.48
     },
     {
      "w": "a",
-     "start": 15.366,
-     "end": 15.446
+     "start": 16.48,
+     "end": 16.56
     },
     {
      "w": "crack.",
-     "start": 15.446,
-     "end": 15.804
+     "start": 16.56,
+     "end": 17.12
     }
    ],
    "i": 6,
-   "start": 14.856,
-   "end": 15.804
+   "start": 15.68,
+   "end": 17.12
   },
   {
    "scene": "again",
@@ -407,38 +408,38 @@
    "words": [
     {
      "w": "Again,",
-     "start": 15.914,
-     "end": 16.264
+     "start": 17.12,
+     "end": 17.52
     },
     {
      "w": "harder,",
-     "start": 16.264,
-     "end": 16.664
+     "start": 17.52,
+     "end": 18.0
     },
     {
      "w": "and",
-     "start": 16.664,
-     "end": 16.824
+     "start": 18.0,
+     "end": 18.16
     },
     {
      "w": "now",
-     "start": 16.824,
-     "end": 16.984
+     "start": 18.16,
+     "end": 18.4
     },
     {
      "w": "nobody's",
-     "start": 16.984,
-     "end": 17.464
+     "start": 18.4,
+     "end": 18.88
     },
     {
      "w": "laughing.",
-     "start": 17.464,
-     "end": 17.864
+     "start": 18.88,
+     "end": 19.44
     }
    ],
    "i": 7,
-   "start": 15.914,
-   "end": 17.883
+   "start": 17.12,
+   "end": 19.44
   },
   {
    "scene": "sci",
@@ -451,58 +452,58 @@
    "words": [
     {
      "w": "So",
-     "start": 18.02,
-     "end": 18.21
+     "start": 19.44,
+     "end": 19.68
     },
     {
      "w": "the",
-     "start": 18.21,
-     "end": 18.29
+     "start": 19.68,
+     "end": 19.76
     },
     {
      "w": "King",
-     "start": 18.29,
-     "end": 18.45
+     "start": 19.76,
+     "end": 20.08
     },
     {
      "w": "ships",
-     "start": 18.45,
-     "end": 18.85
+     "start": 20.08,
+     "end": 20.4
     },
     {
      "w": "some",
-     "start": 18.85,
-     "end": 19.01
+     "start": 20.4,
+     "end": 20.56
     },
     {
      "w": "to",
-     "start": 19.01,
-     "end": 19.09
+     "start": 20.56,
+     "end": 20.72
     },
     {
      "w": "his",
-     "start": 19.09,
-     "end": 19.25
+     "start": 20.72,
+     "end": 20.88
     },
     {
      "w": "new",
-     "start": 19.25,
-     "end": 19.41
+     "start": 20.88,
+     "end": 21.12
     },
     {
      "w": "Royal",
-     "start": 19.41,
-     "end": 19.81
+     "start": 21.12,
+     "end": 21.6
     },
     {
      "w": "Society,",
-     "start": 19.81,
-     "end": 20.37
+     "start": 21.6,
+     "end": 22.24
     }
    ],
    "i": 8,
-   "start": 18.02,
-   "end": 20.394
+   "start": 19.44,
+   "end": 22.24
   },
   {
    "scene": "tests",
@@ -515,73 +516,73 @@
    "words": [
     {
      "w": "who",
-     "start": 20.394,
-     "end": 20.504
+     "start": 22.24,
+     "end": 22.4
     },
     {
      "w": "have",
-     "start": 20.584,
-     "end": 20.744
+     "start": 22.4,
+     "end": 22.64
     },
     {
      "w": "more",
-     "start": 20.744,
-     "end": 20.984
+     "start": 22.64,
+     "end": 22.88
     },
     {
      "w": "made",
-     "start": 20.984,
-     "end": 21.224
+     "start": 22.96,
+     "end": 23.12
     },
     {
      "w": "in",
-     "start": 21.224,
-     "end": 21.384
+     "start": 23.12,
+     "end": 23.28
     },
     {
      "w": "sixteen",
-     "start": 21.384,
-     "end": 21.832
+     "start": 23.28,
+     "end": 23.728
     },
     {
      "w": "sixty-one",
-     "start": 21.832,
-     "end": 22.344
+     "start": 23.728,
+     "end": 24.24
     },
     {
      "w": "and",
-     "start": 22.424,
-     "end": 22.584
+     "start": 24.4,
+     "end": 24.56
     },
     {
      "w": "hammer",
-     "start": 22.584,
-     "end": 22.984
+     "start": 24.56,
+     "end": 25.04
     },
     {
      "w": "them",
-     "start": 22.984,
-     "end": 23.144
+     "start": 25.04,
+     "end": 25.28
     },
     {
      "w": "one",
-     "start": 23.144,
-     "end": 23.384
+     "start": 25.28,
+     "end": 25.52
     },
     {
      "w": "by",
-     "start": 23.384,
-     "end": 23.544
+     "start": 25.52,
+     "end": 25.76
     },
     {
      "w": "one.",
-     "start": 23.544,
-     "end": 23.852
+     "start": 25.76,
+     "end": 26.16
     }
    ],
    "i": 9,
-   "start": 20.394,
-   "end": 23.852
+   "start": 22.24,
+   "end": 26.16
   },
   {
    "scene": "tests",
@@ -594,58 +595,58 @@
    "words": [
     {
      "w": "The",
-     "start": 23.934,
-     "end": 24.044
+     "start": 26.16,
+     "end": 26.24
     },
     {
      "w": "fat",
-     "start": 24.044,
-     "end": 24.284
+     "start": 26.24,
+     "end": 26.56
     },
     {
      "w": "ends",
-     "start": 24.284,
-     "end": 24.604
+     "start": 26.56,
+     "end": 26.96
     },
     {
      "w": "won't",
-     "start": 24.604,
-     "end": 24.844
+     "start": 26.96,
+     "end": 27.32
     },
     {
      "w": "break,",
-     "start": 24.844,
-     "end": 25.084
+     "start": 27.32,
+     "end": 27.6
     },
     {
      "w": "and",
-     "start": 25.084,
-     "end": 25.324
+     "start": 27.76,
+     "end": 27.92
     },
     {
      "w": "nobody",
-     "start": 25.324,
-     "end": 25.644
+     "start": 27.92,
+     "end": 28.32
     },
     {
      "w": "can",
-     "start": 25.644,
-     "end": 25.884
+     "start": 28.32,
+     "end": 28.48
     },
     {
      "w": "say",
-     "start": 25.884,
-     "end": 26.044
+     "start": 28.48,
+     "end": 28.64
     },
     {
      "w": "why.",
-     "start": 26.044,
-     "end": 26.417
+     "start": 28.64,
+     "end": 29.04
     }
    ],
    "i": 10,
-   "start": 23.934,
-   "end": 26.417
+   "start": 26.16,
+   "end": 29.04
   },
   {
    "scene": "dive",
@@ -658,48 +659,48 @@
    "words": [
     {
      "w": "You",
-     "start": 26.577,
-     "end": 26.687
+     "start": 29.04,
+     "end": 29.2
     },
     {
      "w": "see,",
-     "start": 26.687,
-     "end": 26.927
+     "start": 29.2,
+     "end": 29.44
     },
     {
      "w": "it's",
-     "start": 26.927,
-     "end": 27.127
+     "start": 29.44,
+     "end": 29.72
     },
     {
      "w": "all",
-     "start": 27.127,
-     "end": 27.247
+     "start": 29.72,
+     "end": 29.84
     },
     {
      "w": "in",
-     "start": 27.247,
-     "end": 27.407
+     "start": 29.84,
+     "end": 30.0
     },
     {
      "w": "how",
-     "start": 27.407,
-     "end": 27.567
+     "start": 30.0,
+     "end": 30.16
     },
     {
      "w": "they're",
-     "start": 27.567,
-     "end": 27.767
+     "start": 30.16,
+     "end": 30.4
     },
     {
      "w": "made.",
-     "start": 27.767,
-     "end": 28.085
+     "start": 30.4,
+     "end": 30.72
     }
    ],
    "i": 11,
-   "start": 26.577,
-   "end": 28.085
+   "start": 29.04,
+   "end": 30.72
   },
   {
    "scene": "make",
@@ -712,43 +713,43 @@
    "words": [
     {
      "w": "Molten",
-     "start": 28.168,
-     "end": 28.598
+     "start": 30.72,
+     "end": 31.2
     },
     {
      "w": "glass",
-     "start": 28.598,
-     "end": 28.838
+     "start": 31.2,
+     "end": 31.52
     },
     {
      "w": "gets",
-     "start": 28.838,
-     "end": 29.078
+     "start": 31.52,
+     "end": 31.76
     },
     {
      "w": "dripped",
-     "start": 29.078,
-     "end": 29.478
+     "start": 31.76,
+     "end": 32.16
     },
     {
      "w": "into",
-     "start": 29.478,
-     "end": 29.638
+     "start": 32.16,
+     "end": 32.4
     },
     {
      "w": "cold",
-     "start": 29.638,
-     "end": 29.878
+     "start": 32.4,
+     "end": 32.64
     },
     {
      "w": "water,",
-     "start": 29.878,
-     "end": 30.278
+     "start": 32.64,
+     "end": 32.96
     }
    ],
    "i": 12,
-   "start": 28.168,
-   "end": 30.299
+   "start": 30.72,
+   "end": 32.96
   },
   {
    "scene": "inside",
@@ -761,83 +762,83 @@
    "words": [
     {
      "w": "and",
-     "start": 30.299,
-     "end": 30.489
+     "start": 33.12,
+     "end": 33.28
     },
     {
      "w": "the",
-     "start": 30.489,
-     "end": 30.569
+     "start": 33.28,
+     "end": 33.44
     },
     {
      "w": "outside",
-     "start": 30.569,
-     "end": 30.969
+     "start": 33.44,
+     "end": 33.92
     },
     {
      "w": "freezes",
-     "start": 30.969,
-     "end": 31.449
+     "start": 33.92,
+     "end": 34.4
     },
     {
      "w": "into",
-     "start": 31.449,
-     "end": 31.609
+     "start": 34.4,
+     "end": 34.56
     },
     {
      "w": "a",
-     "start": 31.609,
-     "end": 31.689
+     "start": 34.56,
+     "end": 34.72
     },
     {
      "w": "hard",
-     "start": 31.689,
-     "end": 32.009
+     "start": 34.72,
+     "end": 34.96
     },
     {
      "w": "shell",
-     "start": 32.009,
-     "end": 32.329
+     "start": 34.96,
+     "end": 35.28
     },
     {
      "w": "while",
-     "start": 32.329,
-     "end": 32.569
+     "start": 35.44,
+     "end": 35.68
     },
     {
      "w": "the",
-     "start": 32.569,
-     "end": 32.729
+     "start": 35.68,
+     "end": 35.76
     },
     {
      "w": "inside",
-     "start": 32.729,
-     "end": 33.129
+     "start": 35.76,
+     "end": 36.16
     },
     {
      "w": "is",
-     "start": 33.129,
-     "end": 33.289
+     "start": 36.16,
+     "end": 36.4
     },
     {
      "w": "still",
-     "start": 33.289,
-     "end": 33.449
+     "start": 36.4,
+     "end": 36.56
     },
     {
      "w": "glowing",
-     "start": 33.449,
-     "end": 33.849
+     "start": 36.56,
+     "end": 37.04
     },
     {
      "w": "hot.",
-     "start": 33.849,
-     "end": 34.169
+     "start": 37.04,
+     "end": 37.44
     }
    ],
    "i": 13,
-   "start": 30.299,
-   "end": 34.196
+   "start": 33.12,
+   "end": 37.44
   },
   {
    "scene": "inside",
@@ -850,63 +851,63 @@
    "words": [
     {
      "w": "As",
-     "start": 34.279,
-     "end": 34.388
+     "start": 37.44,
+     "end": 37.6
     },
     {
      "w": "that",
-     "start": 34.388,
-     "end": 34.548
+     "start": 37.6,
+     "end": 37.76
     },
     {
      "w": "core",
-     "start": 34.548,
-     "end": 34.868
+     "start": 37.76,
+     "end": 38.16
     },
     {
      "w": "cools,",
-     "start": 34.868,
-     "end": 35.188
+     "start": 38.16,
+     "end": 38.64
     },
     {
      "w": "it",
-     "start": 35.188,
-     "end": 35.349
+     "start": 38.64,
+     "end": 38.8
     },
     {
      "w": "shrinks",
-     "start": 35.349,
-     "end": 35.669
+     "start": 38.8,
+     "end": 39.36
     },
     {
      "w": "and",
-     "start": 35.669,
-     "end": 35.828
+     "start": 39.36,
+     "end": 39.52
     },
     {
      "w": "pulls",
-     "start": 35.828,
-     "end": 36.068
+     "start": 39.52,
+     "end": 39.92
     },
     {
      "w": "the",
-     "start": 36.068,
-     "end": 36.148
+     "start": 39.92,
+     "end": 40.0
     },
     {
      "w": "shell",
-     "start": 36.148,
-     "end": 36.469
+     "start": 40.0,
+     "end": 40.4
     },
     {
      "w": "inward,",
-     "start": 36.469,
-     "end": 36.84
+     "start": 40.4,
+     "end": 41.12
     }
    ],
    "i": 14,
-   "start": 34.279,
-   "end": 36.84
+   "start": 37.44,
+   "end": 41.12
   },
   {
    "scene": "inside",
@@ -919,53 +920,53 @@
    "words": [
     {
      "w": "squeezing",
-     "start": 36.868,
-     "end": 37.378
+     "start": 41.12,
+     "end": 41.6
     },
     {
      "w": "the",
-     "start": 37.378,
-     "end": 37.458
+     "start": 41.6,
+     "end": 41.68
     },
     {
      "w": "surface",
-     "start": 37.458,
-     "end": 37.858
+     "start": 41.68,
+     "end": 42.16
     },
     {
      "w": "so",
-     "start": 37.858,
-     "end": 38.018
+     "start": 42.16,
+     "end": 42.32
     },
     {
      "w": "hard",
-     "start": 38.018,
-     "end": 38.258
+     "start": 42.32,
+     "end": 42.64
     },
     {
      "w": "that",
-     "start": 38.258,
-     "end": 38.418
+     "start": 42.64,
+     "end": 42.88
     },
     {
      "w": "cracks",
-     "start": 38.418,
-     "end": 38.818
+     "start": 42.88,
+     "end": 43.36
     },
     {
      "w": "can't",
-     "start": 38.818,
-     "end": 39.058
+     "start": 43.36,
+     "end": 43.6
     },
     {
      "w": "grow.",
-     "start": 39.058,
-     "end": 39.435
+     "start": 43.6,
+     "end": 44.08
     }
    ],
    "i": 15,
-   "start": 36.868,
-   "end": 39.435
+   "start": 41.12,
+   "end": 44.08
   },
   {
    "scene": "inside",
@@ -978,78 +979,78 @@
    "words": [
     {
      "w": "Robert",
-     "start": 39.545,
-     "end": 39.815
+     "start": 44.08,
+     "end": 44.4
     },
     {
      "w": "Hooke",
-     "start": 39.815,
-     "end": 40.215
+     "start": 44.4,
+     "end": 44.72
     },
     {
      "w": "later",
-     "start": 40.215,
-     "end": 40.455
+     "start": 44.72,
+     "end": 44.88
     },
     {
      "w": "figured",
-     "start": 40.455,
-     "end": 40.695
+     "start": 44.96,
+     "end": 45.2
     },
     {
      "w": "it",
-     "start": 40.695,
-     "end": 40.775
+     "start": 45.2,
+     "end": 45.28
     },
     {
      "w": "out:",
-     "start": 40.775,
-     "end": 41.095
+     "start": 45.28,
+     "end": 45.6
     },
     {
      "w": "the",
-     "start": 41.095,
-     "end": 41.255
+     "start": 45.6,
+     "end": 45.76
     },
     {
      "w": "whole",
-     "start": 41.255,
-     "end": 41.415
+     "start": 45.76,
+     "end": 45.92
     },
     {
      "w": "drop",
-     "start": 41.495,
-     "end": 41.895
+     "start": 46.0,
+     "end": 46.4
     },
     {
      "w": "is",
-     "start": 41.895,
-     "end": 42.055
+     "start": 46.4,
+     "end": 46.56
     },
     {
      "w": "loaded",
-     "start": 42.055,
-     "end": 42.455
+     "start": 46.56,
+     "end": 46.96
     },
     {
      "w": "like",
-     "start": 42.455,
-     "end": 42.615
+     "start": 46.96,
+     "end": 47.12
     },
     {
      "w": "a",
-     "start": 42.615,
-     "end": 42.695
+     "start": 47.12,
+     "end": 47.28
     },
     {
      "w": "spring.",
-     "start": 42.695,
-     "end": 43.052
+     "start": 47.28,
+     "end": 47.76
     }
    ],
    "i": 16,
-   "start": 39.545,
-   "end": 43.052
+   "start": 44.08,
+   "end": 47.76
   },
   {
    "scene": "tail",
@@ -1062,38 +1063,38 @@
    "words": [
     {
      "w": "But",
-     "start": 43.189,
-     "end": 43.379
+     "start": 47.76,
+     "end": 47.92
     },
     {
      "w": "it",
-     "start": 43.379,
-     "end": 43.459
+     "start": 47.92,
+     "end": 48.08
     },
     {
      "w": "has",
-     "start": 43.459,
-     "end": 43.619
+     "start": 48.08,
+     "end": 48.24
     },
     {
      "w": "one",
-     "start": 43.619,
-     "end": 43.779
+     "start": 48.24,
+     "end": 48.48
     },
     {
      "w": "weak",
-     "start": 43.779,
-     "end": 44.099
+     "start": 48.48,
+     "end": 48.8
     },
     {
      "w": "spot.",
-     "start": 44.099,
-     "end": 44.492
+     "start": 48.8,
+     "end": 49.2
     }
    ],
    "i": 17,
-   "start": 43.189,
-   "end": 44.492
+   "start": 47.76,
+   "end": 49.2
   },
   {
    "scene": "tail",
@@ -1106,18 +1107,18 @@
    "words": [
     {
      "w": "The",
-     "start": 44.547,
-     "end": 44.737
+     "start": 49.2,
+     "end": 49.36
     },
     {
      "w": "tail.",
-     "start": 44.737,
-     "end": 44.897
+     "start": 49.36,
+     "end": 49.92
     }
    ],
    "i": 18,
-   "start": 44.547,
-   "end": 45.138
+   "start": 49.2,
+   "end": 49.92
   },
   {
    "scene": "snap",
@@ -1130,78 +1131,78 @@
    "words": [
     {
      "w": "Snap",
-     "start": 45.298,
-     "end": 45.648
+     "start": 49.92,
+     "end": 50.24
     },
     {
      "w": "that",
-     "start": 45.648,
-     "end": 45.808
+     "start": 50.24,
+     "end": 50.4
     },
     {
      "w": "thin",
-     "start": 45.808,
-     "end": 46.048
+     "start": 50.4,
+     "end": 50.64
     },
     {
      "w": "thread",
-     "start": 46.048,
-     "end": 46.368
+     "start": 50.64,
+     "end": 50.88
     },
     {
      "w": "with",
-     "start": 46.368,
-     "end": 46.528
+     "start": 50.88,
+     "end": 50.96
     },
     {
      "w": "your",
-     "start": 46.528,
-     "end": 46.608
+     "start": 50.96,
+     "end": 51.12
     },
     {
      "w": "fingers,",
-     "start": 46.608,
-     "end": 47.088
+     "start": 51.12,
+     "end": 51.44
     },
     {
      "w": "and",
-     "start": 47.088,
-     "end": 47.248
+     "start": 51.44,
+     "end": 51.52
     },
     {
      "w": "a",
-     "start": 47.248,
-     "end": 47.328
+     "start": 51.52,
+     "end": 51.6
     },
     {
      "w": "crack",
-     "start": 47.328,
-     "end": 47.648
+     "start": 51.6,
+     "end": 52.0
     },
     {
      "w": "gets",
-     "start": 47.648,
-     "end": 47.888
+     "start": 52.0,
+     "end": 52.24
     },
     {
      "w": "inside",
-     "start": 47.888,
-     "end": 48.208
+     "start": 52.24,
+     "end": 52.64
     },
     {
      "w": "the",
-     "start": 48.208,
-     "end": 48.288
+     "start": 52.64,
+     "end": 52.72
     },
     {
      "w": "tension,",
-     "start": 48.288,
-     "end": 48.842
+     "start": 52.72,
+     "end": 53.28
     }
    ],
    "i": 19,
-   "start": 45.298,
-   "end": 48.842
+   "start": 49.92,
+   "end": 53.28
   },
   {
    "scene": "boom",
@@ -1214,53 +1215,53 @@
    "words": [
     {
      "w": "racing",
-     "start": 48.842,
-     "end": 49.272
+     "start": 53.28,
+     "end": 53.6
     },
     {
      "w": "to",
-     "start": 49.272,
-     "end": 49.352
+     "start": 53.6,
+     "end": 53.68
     },
     {
      "w": "the",
-     "start": 49.352,
-     "end": 49.432
+     "start": 53.68,
+     "end": 53.76
     },
     {
      "w": "head",
-     "start": 49.432,
-     "end": 49.672
+     "start": 53.76,
+     "end": 54.08
     },
     {
      "w": "faster",
-     "start": 49.672,
-     "end": 49.992
+     "start": 54.08,
+     "end": 54.4
     },
     {
      "w": "than",
-     "start": 49.992,
-     "end": 50.152
+     "start": 54.4,
+     "end": 54.56
     },
     {
      "w": "a",
-     "start": 50.152,
-     "end": 50.232
+     "start": 54.56,
+     "end": 54.64
     },
     {
      "w": "rifle",
-     "start": 50.232,
-     "end": 50.552
+     "start": 54.64,
+     "end": 54.96
     },
     {
      "w": "bullet,",
-     "start": 50.552,
-     "end": 50.952
+     "start": 54.96,
+     "end": 55.36
     }
    ],
    "i": 20,
-   "start": 48.842,
-   "end": 50.957
+   "start": 53.28,
+   "end": 55.36
   },
   {
    "scene": "boom",
@@ -1273,78 +1274,78 @@
    "words": [
     {
      "w": "and",
-     "start": 50.957,
-     "end": 51.147
+     "start": 55.36,
+     "end": 55.44
     },
     {
      "w": "the",
-     "start": 51.147,
-     "end": 51.227
+     "start": 55.44,
+     "end": 55.52
     },
     {
      "w": "drop",
-     "start": 51.227,
-     "end": 51.547
+     "start": 55.52,
+     "end": 55.84
     },
     {
      "w": "that",
-     "start": 51.547,
-     "end": 51.627
+     "start": 55.84,
+     "end": 55.92
     },
     {
      "w": "beat",
-     "start": 51.627,
-     "end": 51.867
+     "start": 55.92,
+     "end": 56.16
     },
     {
      "w": "a",
-     "start": 51.867,
-     "end": 51.947
+     "start": 56.16,
+     "end": 56.24
     },
     {
      "w": "royal",
-     "start": 51.947,
-     "end": 52.267
+     "start": 56.24,
+     "end": 56.48
     },
     {
      "w": "hammer",
-     "start": 52.267,
-     "end": 52.667
+     "start": 56.48,
+     "end": 56.72
     },
     {
      "w": "turns",
-     "start": 52.667,
-     "end": 52.907
+     "start": 56.8,
+     "end": 57.04
     },
     {
      "w": "to",
-     "start": 52.907,
-     "end": 53.067
+     "start": 57.04,
+     "end": 57.12
     },
     {
      "w": "powder",
-     "start": 53.067,
-     "end": 53.467
+     "start": 57.12,
+     "end": 57.44
     },
     {
      "w": "in",
-     "start": 53.467,
-     "end": 53.547
+     "start": 57.44,
+     "end": 57.52
     },
     {
      "w": "a",
-     "start": 53.547,
-     "end": 53.627
+     "start": 57.52,
+     "end": 57.6
     },
     {
      "w": "pinch.",
-     "start": 53.627,
-     "end": 53.984
+     "start": 57.6,
+     "end": 57.84
     }
    ],
    "i": 21,
-   "start": 50.957,
-   "end": 53.984
+   "start": 55.36,
+   "end": 57.84
   }
  ]
 }

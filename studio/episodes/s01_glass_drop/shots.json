@@ -1,0 +1,379 @@
+[
+ {
+  "start": 0,
+  "kind": "cut",
+  "name": "hook"
+ },
+ {
+  "start": 1.91,
+  "kind": "cut",
+  "name": "hookHit",
+  "events": [
+   {
+    "word": "hook.a:break",
+    "off": 0.03,
+    "type": "hammer",
+    "prio": 1
+   },
+   {
+    "word": "hook.a:fingertip",
+    "off": 0.2,
+    "type": "ting",
+    "prio": 3,
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "start": 4.148,
+  "kind": "dissolve",
+  "name": "ext",
+  "sound": true,
+  "events": [
+   {
+    "word": "arrive.a:sixteen",
+    "off": -0.2,
+    "type": "waves",
+    "dur": 1.3
+   }
+  ]
+ },
+ {
+  "start": 5.308,
+  "kind": "dissolve",
+  "name": "walk",
+  "events": [
+   {
+    "word": "arrive.a:prince",
+    "off": 0.0,
+    "type": "step",
+    "dur": 1.1,
+    "prio": 3
+   }
+  ]
+ },
+ {
+  "start": 6.908,
+  "kind": "dissolve",
+  "name": "king",
+  "events": [
+   {
+    "word": "arrive.a:brand",
+    "off": 0.05,
+    "type": "ting",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 9.032,
+  "kind": "cut",
+  "name": "laugh"
+ },
+ {
+  "start": 9.97,
+  "kind": "cut",
+  "name": "glassBreaks"
+ },
+ {
+  "start": 11.779,
+  "kind": "cut",
+  "name": "guardEnter",
+  "events": [
+   {
+    "word": "king.a:hammer",
+    "off": 0.0,
+    "type": "step",
+    "dur": 1.0,
+    "prio": 3
+   },
+   {
+    "word": "swing.a:brings",
+    "off": 0.0,
+    "type": "swish",
+    "prio": 3
+   }
+  ]
+ },
+ {
+  "start": 13.376,
+  "kind": "cut",
+  "name": "strike",
+  "events": [
+   {
+    "word": "intact.a:clang",
+    "off": -0.02,
+    "type": "hammer",
+    "prio": 1
+   },
+   {
+    "word": "intact.a:crack",
+    "off": -0.05,
+    "type": "glass",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 15.206,
+  "kind": "cut",
+  "name": "again",
+  "events": [
+   {
+    "word": "again.a:harder",
+    "off": 0.04,
+    "type": "hammer",
+    "prio": 1
+   }
+  ]
+ },
+ {
+  "start": 16.984,
+  "kind": "cut",
+  "name": "nobody"
+ },
+ {
+  "start": 18.25,
+  "kind": "whip",
+  "name": "box",
+  "events": [
+   {
+    "word": "sci.a:ships",
+    "off": 0.15,
+    "type": "impact",
+    "prio": 3,
+    "gain_db": -5
+   },
+   {
+    "word": "sci.a:royal",
+    "off": 0.0,
+    "type": "swish",
+    "prio": 3
+   }
+  ]
+ },
+ {
+  "start": 21.184,
+  "kind": "dissolve",
+  "name": "tests",
+  "events": [
+   {
+    "word": "tests.a:hammer",
+    "off": 0.12,
+    "type": "clink",
+    "prio": 2
+   },
+   {
+    "word": "tests.a:one#1",
+    "off": 0.02,
+    "type": "clink",
+    "prio": 2
+   },
+   {
+    "word": "tests.a:one#2",
+    "off": 0.02,
+    "type": "clink",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 23.844,
+  "kind": "dissolve",
+  "name": "puzzle"
+ },
+ {
+  "start": 26.377,
+  "kind": "dissolve",
+  "name": "dive",
+  "events": [
+   {
+    "word": "dive.a:made",
+    "off": 0.0,
+    "type": "riser",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 27.567,
+  "kind": "dissolve",
+  "name": "furnace",
+  "events": [
+   {
+    "word": "make.a:molten",
+    "off": 0.0,
+    "type": "sizzle",
+    "dur": 0.9,
+    "prio": 3,
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "start": 29.078,
+  "kind": "cut",
+  "name": "drip",
+  "events": [
+   {
+    "word": "make.a:water",
+    "off": 0.0,
+    "type": "splash",
+    "prio": 1
+   },
+   {
+    "word": "make.a:water",
+    "off": 0.08,
+    "type": "sizzle",
+    "dur": 2.0,
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 31.809,
+  "kind": "dissolve",
+  "name": "polar",
+  "events": [
+   {
+    "word": "inside.b:pulls",
+    "off": 0.0,
+    "type": "press",
+    "prio": 3
+   }
+  ]
+ },
+ {
+  "start": 36.668,
+  "kind": "dissolve",
+  "name": "squeeze",
+  "events": [
+   {
+    "word": "inside.c:hard",
+    "off": 0.04,
+    "type": "hit",
+    "prio": 1,
+    "gain_db": -3
+   },
+   {
+    "word": "inside.c:hard",
+    "off": 0.06,
+    "type": "ting",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 39.345,
+  "kind": "dissolve",
+  "name": "hooke",
+  "events": [
+   {
+    "word": "inside.d:figured",
+    "off": 0.0,
+    "type": "pop",
+    "prio": 3
+   }
+  ]
+ },
+ {
+  "start": 43.419,
+  "kind": "dissolve",
+  "name": "weak",
+  "events": [
+   {
+    "word": "tail.b:tail",
+    "off": 0.0,
+    "type": "ting",
+    "prio": 3,
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "start": 45.258,
+  "kind": "cut",
+  "name": "snap",
+  "events": [
+   {
+    "word": "snap.a:snap",
+    "off": 0.12,
+    "type": "crack",
+    "prio": 1,
+    "gain_db": 2
+   }
+  ]
+ },
+ {
+  "start": 47.128,
+  "kind": "dissolve",
+  "name": "xray",
+  "events": [
+   {
+    "word": "snap.a:crack",
+    "off": 0.12,
+    "type": "crack",
+    "prio": 3,
+    "gain_db": -6
+   },
+   {
+    "word": "boom.a:racing",
+    "off": 0.05,
+    "type": "whoosh",
+    "prio": 2
+   },
+   {
+    "word": "boom.a:bullet",
+    "off": 0.12,
+    "type": "riser",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 50.712,
+  "kind": "cut",
+  "name": "burst",
+  "events": [
+   {
+    "word": "boom.a:bullet",
+    "off": 0.22,
+    "type": "burst",
+    "prio": 1,
+    "gain_db": 2
+   }
+  ]
+ },
+ {
+  "start": 51.847,
+  "kind": "cut",
+  "name": "guardEnd"
+ },
+ {
+  "start": 52.617,
+  "kind": "cut",
+  "name": "pour",
+  "events": [
+   {
+    "word": "boom.b:turns",
+    "off": 0.0,
+    "type": "sparkle",
+    "prio": 2
+   }
+  ]
+ },
+ {
+  "start": 53.627,
+  "kind": "cut",
+  "name": "kingEnd",
+  "events": [
+   {
+    "word": "boom.b:pinch",
+    "off": 0.0,
+    "type": "impact",
+    "prio": 2,
+    "gain_db": -3
+   }
+  ]
+ }
+]

@@ -429,12 +429,12 @@ voice = voice / (np.max(np.abs(voice)) + 1e-9) * .89
 vrms = env_follow(voice, .1)
 talk = np.clip(vrms / (np.percentile(vrms, 60) + 1e-9), 0, 1)
 
-# SFX bus: HPF 80, LPF 10k, -4 dB @3.5k, duck -3 dB under voice, peak ceiling voice_peak - 6 dB
+# SFX bus: HPF 80, LPF 10k, -4 dB @3.5k, duck -3 dB under voice, peak ceiling voice_peak - 3 dB (was -6; soundedit rec.)
 fx = bq(fx, "highpass", 80); fx = bq(fx, "lowpass", 10000)
 fx = peq(fx, 3500, -4, .9)
 dk = downsampled_gain(lambda xs: 1 - (1 - 10 ** (-3 / 20)) * xs, talk, .01, .15)
 fx = fx * 0.8 * dk
-ceil = np.max(np.abs(voice)) * 10 ** (-6 / 20)
+ceil = np.max(np.abs(voice)) * 10 ** (-3 / 20)
 fx = fx * downsampled_gain(lambda xs: np.minimum(1, ceil / (np.maximum.reduceat(np.abs(fx), np.arange(0, len(fx), 48))[:len(xs)] + 1e-9)), fx, .002, .05)
 
 # ambience bed: HPF 110 (24 dB/oct), LPF 4k, duck ~6 dB under speech
