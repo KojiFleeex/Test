@@ -42,6 +42,14 @@ const ROLES = {
   sci2:   { coat: '#2F7A57', hw: 104, legs: '#2E2E2E', shoe: '#1F1F1F', hat: 'goggles', hair: '#C2703A', bun: true, costume: 'apron' },
   court1: { coat: '#6E4AAE', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'tricorn', hair: '#F4F1EA', wig: true, costume: 'frock', trim: '#F2D27A' },
   court2: { coat: '#E7AE2F', hw: 112, legs: '#2E2E2E', shoe: '#B8324A', hat: null, hair: '#EAD9AE', tall: true, costume: 'dress', trim: '#FFFFFF' },
+  // --- S02 (chess Turk) ---
+  napoleon: { coat: '#2C3F86', hw: 100, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#3A2A1E', fringe: true, costume: 'frock', trim: '#F2D27A' },
+  empress:  { coat: '#86BDE2', hw: 118, legs: '#2E2E2E', shoe: '#C9A04A', hat: 'crown', hair: '#D8B878', tall: true, costume: 'dress', trim: '#FFFFFF' },
+  franklin: { coat: '#8A6A44', hw: 114, legs: '#E8E0CC', shoe: '#2A1A10', hat: null, hair: '#E6E6E6', tufts: true, specs: true, costume: 'frock', trim: '#D9C9A0' },
+  poe:      { coat: '#2A2A33', hw: 100, legs: '#2E2E2E', shoe: '#1F1F1F', hat: null, hair: '#1E1A1A', fringe: true, stache: 'thin', costume: 'frock', trim: '#BBBBBB' },
+  showman:  { coat: '#2F8A5A', hw: 108, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'tricorn', hair: '#F4F1EA', wig: true, costume: 'frock', trim: '#F2D27A' },
+  master:   { coat: '#D9CDB0', hw: 104, legs: '#4A3A2A', shoe: '#2A1A10', hat: null, hair: '#6A4428', fringe: true, costume: 'apron', stubble: true },
+  turk:     { coat: '#B8352E', hw: 118, legs: '#3A2A20', shoe: '#E2B13C', hat: 'turban', hair: '#1E1A1A', beard: true, stache: 'curl', costume: 'kaftan', trim: '#F2C230' },
   court3: { coat: '#2A9C98', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#5A3A22', queue: true, costume: 'frock', trim: '#F2F2F2', stache: 'thin' },
 };
 
@@ -111,6 +119,16 @@ function costume(r, d) {
       s += `<path d="M${CX - 88},${T + 34} Q${CX},${T + 150} ${CX + 88},${T + 34}" fill="none" stroke="#F2C230" stroke-width="10" stroke-dasharray="2 14" stroke-linecap="round"/>`;
       s += `<path d="M${CX - 88},${T + 34} Q${CX},${T + 150} ${CX + 88},${T + 34}" fill="none" stroke="${INK}" stroke-width="3" opacity=".35"/>`;
       s += `<circle cx="${CX}" cy="${T + 104}" r="22" fill="#F2C230" ${ink(6)}/><circle cx="${CX}" cy="${T + 104}" r="8" fill="#D7263D"/>`;
+      break;
+    }
+    case 'kaftan': {
+      // open front with gold borders, wide striped sash
+      s += `<path d="M${CX - 30},${T} L${CX - 52},${B + 10} L${CX + 52},${B + 10} L${CX + 30},${T}Z" fill="${shade(c, 1.35)}"/>`;
+      s += `<path d="M${CX - 30},${T} L${CX - 52},${B + 10} M${CX + 30},${T} L${CX + 52},${B + 10}" stroke="${r.trim}" stroke-width="16"/>`;
+      s += `<path d="M${CX - 30},${T} L${CX - 52},${B + 10} M${CX + 30},${T} L${CX + 52},${B + 10}" stroke="${INK}" stroke-width="4" opacity=".5"/>`;
+      s += `<path d="M${CX - hw - 10},${T + 170} Q${CX},${T + 196} ${CX + hw + 10},${T + 170} L${CX + hw + 10},${T + 226} Q${CX},${T + 252} ${CX - hw - 10},${T + 226}Z" fill="#2E6FB8" ${ink(7)}/>`;
+      s += `<path d="M${CX - hw - 10},${T + 198} Q${CX},${T + 224} ${CX + hw + 10},${T + 198}" fill="none" stroke="${r.trim}" stroke-width="8"/>`;
+      s += `<path d="M${CX - hw - 10},${B - 40} Q${CX},${B - 10} ${CX + hw + 10},${B - 40}" fill="none" stroke="${r.trim}" stroke-width="12"/>`;
       break;
     }
     case 'doublet': {
@@ -216,6 +234,12 @@ function hairFront(r) {
 function hat(r) {
   const { cx, cy, ry } = HEAD, top = cy - ry; // ≈106
   switch (r.hat) {
+    case 'turban':
+      return `<path d="M${cx - 168},${top + 74} Q${cx - 190},${top - 40} ${cx - 90},${top - 92} Q${cx},${top - 130} ${cx + 90},${top - 92} Q${cx + 190},${top - 40} ${cx + 168},${top + 74} Q${cx},${top + 40} ${cx - 168},${top + 74}Z" fill="#F4EEDC" ${ink(LW)}/>` +
+        `<path d="M${cx - 160},${top + 30} Q${cx - 20},${top - 40} ${cx + 150},${top - 50} M${cx - 150},${top - 10} Q${cx},${top - 80} ${cx + 120},${top - 84} M${cx - 166},${top + 60} Q${cx + 10},${top} ${cx + 166},${top + 2}" fill="none" stroke="#C9BFA4" stroke-width="9" stroke-linecap="round"/>` +
+        `<path d="M${cx + 40},${top - 100} Q${cx + 170},${top - 60} ${cx + 168},${top + 74} Q${cx + 100},${top + 54} ${cx + 60},${top + 56}Z" fill="#000" opacity=".16"/>` +
+        `<path d="M${cx + 6},${top - 60} Q${cx - 10},${top - 170} ${cx + 70},${top - 200} Q${cx + 40},${top - 130} ${cx + 30},${top - 60}Z" fill="#FFFFFF" ${ink(7)}/>` +
+        `<ellipse cx="${cx + 14}" cy="${top - 40}" rx="26" ry="32" fill="#D7263D" ${ink(7)}/><circle cx="${cx + 6}" cy="${top - 50}" r="7" fill="#fff" opacity=".8"/>`;
     case 'crown':
       return `<path d="M${cx - 104},${top + 56} L${cx - 116},${top - 56} L${cx - 56},${top - 6} L${cx},${top - 86} L${cx + 56},${top - 6} L${cx + 116},${top - 56} L${cx + 104},${top + 56} Q${cx},${top + 74} ${cx - 104},${top + 56}Z" fill="#F4C531" ${ink(LW)}/>` +
         `<path d="M${cx + 30},${top - 30} L${cx + 60},${top + 4} L${cx + 104},${top - 30} L${cx + 98},${top + 56} Q${cx + 60},${top + 64} ${cx + 30},${top + 66}Z" fill="#D29A17" opacity=".55"/>` +
@@ -338,6 +362,7 @@ function face(expr, r, o = {}) {
     }
   }
   // facial hair (drawn over mouth top)
+  if (r.beard) s += `<path d="M${cx - 120},${cy + 40} Q${cx - 110},${cy + 150} ${cx - 40},${cy + 200} Q${cx},${cy + 250} ${cx + 40},${cy + 200} Q${cx + 110},${cy + 150} ${cx + 120},${cy + 40} Q${cx + 100},${cy + 120} ${cx + 50},${my + 30} Q${cx},${my + 50} ${cx - 50},${my + 30} Q${cx - 100},${cy + 120} ${cx - 120},${cy + 40}Z" fill="${r.hair}" ${ink(7)}/>`;
   if (r.stache === 'curl') s += `<path d="M${cx},${my - 30} Q${cx - 30},${my - 48} ${cx - 62},${my - 26} Q${cx - 86},${my - 10} ${cx - 92},${my - 34} Q${cx - 84},${my + 2} ${cx - 56},${my - 6} Q${cx - 24},${my - 12} ${cx},${my - 22} Q${cx + 24},${my - 12} ${cx + 56},${my - 6} Q${cx + 84},${my + 2} ${cx + 92},${my - 34} Q${cx + 86},${my - 10} ${cx + 62},${my - 26} Q${cx + 30},${my - 48} ${cx},${my - 30}Z" fill="${r.hair}" ${ink(6)}/>`;
   if (r.stache === 'thin') s += `<path d="M${cx - 48},${my - 30} Q${cx - 22},${my - 46} ${cx},${my - 36} Q${cx + 22},${my - 46} ${cx + 48},${my - 30}" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
   if (r.stubble) for (const [x, y] of [[-70, 40], [-56, 56], [-84, 60], [70, 42], [58, 58], [84, 62], [-40, 70], [40, 72], [-24, 92], [24, 92]])
