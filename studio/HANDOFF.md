@@ -73,3 +73,11 @@
 - Hooke later explained it ("loaded like a spring" is our wording, not a quote).
 - The crack FRONT (about 1.5–1.9 km/s) outruns a rifle bullet (about 0.9 km/s); the fragments only travel centimetres.
 - Glass on steel makes no sparks.
+
+## v5 status (2026-12-07)
+- Clean full render of world.js done; glitch scan (frame-diff, luminance and sharpness spikes) found no single-frame glitches.
+- Music bed: "Curious Ambience" by Reg1n0ld (CC0), `cues.json` -> `music_bed` (−19 LU target, ~−20 LU after 2 dB duck, +4 dB over the last 4 s).
+- Recorded SFX (CC0): anvil hits, glass burst and sizzle use `"file"` cues, matched to the synth version's loudest 50 ms.
+- Credits: `studio/ATTRIBUTION.md` and `episodes/s01_glass_drop/credits.txt`.
+- v5 delivered as `out/s01_glass_drop_SHORT_v5.mp4`: −14.0 LUFS, x264 CRF 20 with a 14 Mbit/s cap (~104 MB). The stream-copy master is 206 MB.
+- Python deps for audio.py: `pip install soundfile scipy pyloudnorm`.
