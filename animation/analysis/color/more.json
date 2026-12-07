@@ -1,0 +1,178 @@
+{
+ "mood:BEWOELKT": {
+  "n": 9,
+  "corner_over_center": 0.7289747651504389,
+  "side_over_center": 0.9451916648079194,
+  "top_over_center": 1.0613236912079342,
+  "bot_over_center": 0.47537108770418,
+  "bp": "#312025",
+  "wp": "#d9dae3",
+  "hi": "#c3c7d5",
+  "lo": "#3a2b30"
+ },
+ "mood:BUERO_TAG": {
+  "n": 12,
+  "corner_over_center": 0.9074912700238567,
+  "side_over_center": 0.9949831959872729,
+  "top_over_center": 1.0661194767640874,
+  "bot_over_center": 0.6748339046001814,
+  "bp": "#211e30",
+  "wp": "#e6ded4",
+  "hi": "#d8d4c1",
+  "lo": "#353c60"
+ },
+ "mood:CANYON": {
+  "n": 7,
+  "corner_over_center": 0.7468246032582749,
+  "side_over_center": 0.9485456266974827,
+  "top_over_center": 0.7793065526065677,
+  "bot_over_center": 0.8740877513030073,
+  "bp": "#3d131a",
+  "wp": "#f5e7db",
+  "hi": "#e5c6ad",
+  "lo": "#471c21"
+ },
+ "mood:GLUEHBIRNE": {
+  "n": 40,
+  "corner_over_center": 0.5051872518636531,
+  "side_over_center": 0.625805579955909,
+  "top_over_center": 0.7050344341863206,
+  "bot_over_center": 0.5765730517055498,
+  "bp": "#25131a",
+  "wp": "#e7d8c6",
+  "hi": "#cdb8a2",
+  "lo": "#2d1a21"
+ },
+ "mood:GOLDEN": {
+  "n": 14,
+  "corner_over_center": 0.8211622392240137,
+  "side_over_center": 1.0952700743617387,
+  "top_over_center": 1.0848702327297124,
+  "bot_over_center": 0.4912699304135918,
+  "bp": "#3c1e24",
+  "wp": "#fdf6dc",
+  "hi": "#fae9ce",
+  "lo": "#49272b"
+ },
+ "mood:NACHT_BLAU": {
+  "n": 13,
+  "corner_over_center": 0.7087086957658932,
+  "side_over_center": 0.9327689125621151,
+  "top_over_center": 0.7473113002634518,
+  "bot_over_center": 0.9099251767941788,
+  "bp": "#16185a",
+  "wp": "#9fa4dd",
+  "hi": "#7787d8",
+  "lo": "#19206f"
+ },
+ "mood:NEON": {
+  "n": 11,
+  "corner_over_center": 0.3766244045708723,
+  "side_over_center": 0.5583763094532693,
+  "top_over_center": 0.38822617130045656,
+  "bot_over_center": 0.38660934347733317,
+  "bp": "#13112c",
+  "wp": "#d3c6c1",
+  "hi": "#ac959b",
+  "lo": "#161635"
+ },
+ "mood:TAG": {
+  "n": 18,
+  "corner_over_center": 0.8347681426185497,
+  "side_over_center": 0.8814371728159928,
+  "top_over_center": 0.8813614754141897,
+  "bot_over_center": 0.7736082493638975,
+  "bp": "#2c1827",
+  "wp": "#e9eaea",
+  "hi": "#d7d8da",
+  "lo": "#382232"
+ },
+ "mood:UNTERWASSER": {
+  "n": 3,
+  "corner_over_center": 0.41551434139325016,
+  "side_over_center": 0.9876183698230862,
+  "top_over_center": 0.6282720436272132,
+  "bot_over_center": 0.30671227060292,
+  "bp": "#0f152b",
+  "wp": "#9ab4c7",
+  "hi": "#7a9eaf",
+  "lo": "#121a32"
+ },
+ "video:v01": {
+  "n": 20,
+  "corner_over_center": 0.7054205791475756,
+  "side_over_center": 0.9635144398136606,
+  "top_over_center": 0.8762342381569286,
+  "bot_over_center": 0.5982709525917539,
+  "bp": "#311f2d",
+  "wp": "#ebd7ba",
+  "hi": "#d4baa2",
+  "lo": "#3b2b38"
+ },
+ "video:v02": {
+  "n": 20,
+  "corner_over_center": 0.7464240066430685,
+  "side_over_center": 0.925472031141463,
+  "top_over_center": 0.9777083726445192,
+  "bot_over_center": 0.6001735033190793,
+  "bp": "#201e3c",
+  "wp": "#e0d4cb",
+  "hi": "#cdc5bf",
+  "lo": "#2b3263"
+ },
+ "video:v03": {
+  "n": 20,
+  "corner_over_center": 0.7597035712078354,
+  "side_over_center": 1.006782051368874,
+  "top_over_center": 1.0212026943276156,
+  "bot_over_center": 0.4932992758412987,
+  "bp": "#311a1f",
+  "wp": "#eeece8",
+  "hi": "#e1dedb",
+  "lo": "#3c2426"
+ },
+ "video:v04": {
+  "n": 20,
+  "corner_over_center": 0.7996642215783241,
+  "side_over_center": 0.8808119429627319,
+  "top_over_center": 0.9243563424117551,
+  "bot_over_center": 0.7731162879979323,
+  "bp": "#35192a",
+  "wp": "#e2dad7",
+  "hi": "#cab9b3",
+  "lo": "#3f2134"
+ },
+ "video:v05": {
+  "n": 20,
+  "corner_over_center": 0.6701464106516791,
+  "side_over_center": 0.8604560793108944,
+  "top_over_center": 0.6025923428605057,
+  "bot_over_center": 0.7543782041408275,
+  "bp": "#221538",
+  "wp": "#cfd7ee",
+  "hi": "#bcc3da",
+  "lo": "#2d1e45"
+ },
+ "video:v06": {
+  "n": 20,
+  "corner_over_center": 0.47881345517227264,
+  "side_over_center": 0.695564900820278,
+  "top_over_center": 0.6408772771589742,
+  "bot_over_center": 0.37747553984141674,
+  "bp": "#221220",
+  "wp": "#e5dad1",
+  "hi": "#cab5ac",
+  "lo": "#291727"
+ },
+ "video:v07": {
+  "n": 20,
+  "corner_over_center": 0.4140372229130932,
+  "side_over_center": 0.43549747707008124,
+  "top_over_center": 0.524653419755969,
+  "bot_over_center": 0.7075284933160554,
+  "bp": "#1b1213",
+  "wp": "#cdc2b8",
+  "hi": "#a79c91",
+  "lo": "#201615"
+ }
+}

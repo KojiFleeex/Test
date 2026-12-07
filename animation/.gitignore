@@ -1,0 +1,5 @@
+src_links/
+analysis/**/*.png
+analysis/**/*.jpg
+analysis/**/*.wav
+analysis/**/*.mp4
