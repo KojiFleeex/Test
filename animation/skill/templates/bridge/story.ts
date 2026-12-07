@@ -63,6 +63,10 @@ export const SHOTS: ShotDef[] = [
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
 export const XFADE: Record<number, number> = { 9: 6, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8 };
 export const FLASH_AT = 130;
+/** v2 screen-space effect cues (kit/Overlay2D.tsx): rain / godRays / speedlines / glow / lightning, in frames.
+ *  Example for a storm beat: [{ kind: "rain", a: 900, b: 1100 }, { kind: "godRays", a: 1040, b: 1100 }, { kind: "lightning", a: 960 }] */
+import type { OverlayCue } from "../kit/Overlay2D";
+export const OVERLAY: OverlayCue[] = [];
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 /** layers to draw at frame f: base shot, plus the next shot fading in during a crossfade */

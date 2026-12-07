@@ -41,6 +41,11 @@ a new style bible. The v2 baseline for comparisons is reference **v05** (12 gold
   - Ink is tinted `#1a0a02` and runs 4.2 → 2.4 px (was #030303, 5.1 → 3.3), far opacity .85.
   - `WATER_MODE = "sea"` in world.ts plus `seaFoam` in paint.ts for open ocean with ~45 % foam bands. With sea, set
     the crest colour to `#cef5fe`.
+  - `kit/Overlay2D.tsx` sits on top of the 3D picture in Bridge.tsx and is driven by `OVERLAY` cues in story.ts:
+    rain, godRays, speedlines, glow, lightning. Proof: `animation/proof/storm_*.jpg`.
+  - toon.ts `bodyFront/bodySide({ face2: "smirk", skeptic, look })` draws the faces2 catalog on the 3D cards and adds
+    a hat shadow automatically. Without `face2` the old faces are drawn. Open points: kid brows sit on the cap, and the
+    officer loses his moustache with face2.
 - **Audio:**
   - mix.py defaults: TARGET_LUFS -16.5, CEIL -2.0 dBTP, DUCK -1.5 dB with 0.25 s release. The music bed should sit
     ~-14 LU under the voice.

@@ -3,6 +3,7 @@
 // seeded side bulge + tilt), bean torsos, single-stroke limbs with ink-dot hands, a thick-thin plum outline weighted
 // away from the light, soft painted crescents, deadpan lidded eyes, no blush, no catchlights.
 // Design space 600 x 1000 units (soles at y = 975); the canvas transform scales it.
+import { face2 as drawFace2, hatShadow, Expr2 } from "../kit/faces2"; // import cycle is fine: both sides only use the other at call time
 export const INK = "#241726";
 export const SKIN = "#ffe2c2";
 const WHITE = "#ffffff";
@@ -433,6 +434,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 };
 
 export type FrontOpts = {
+  /** catalog v2 face (kit/faces2.ts) instead of the old face; adds the hat shadow on the forehead for hat outfits */
+  face2?: Expr2; skeptic?: boolean;
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -597,14 +600,17 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatBehind(p, o, H, 300, hc, light, thick, ow, false);
   const hp = blobPts(300, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+  if (opts.face2 && o.hat) hatShadow(p, hp, crown + 0.2 * HH, 0.3, 0.25);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (opts.face2) drawFace2(p, 300 + 7 * u * facing, hc + (brim ? 0.07 * W : o.hat ? 0.05 * W : 0.02 * W), W, opts.face2, { look: look * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+  else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };
 
 export type SideOpts = {
+  face2?: Expr2; skeptic?: boolean; look?: number;
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
@@ -720,10 +726,12 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+  if (opts.face2 && o.hat) hatShadow(p, hp, crown + 0.2 * HH, 0.3, 0.25);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  if (opts.face2) drawFace2(p, hx + 0.2 * W, hc + (brim ? 0.07 * W : o.hat ? 0.05 * W : 0.02 * W), W * 0.8, opts.face2, { look: 0.1 + (opts.look ?? 0) * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+  else faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };
 
