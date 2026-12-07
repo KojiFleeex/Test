@@ -10,7 +10,7 @@ try {
   const core = await import('./core.js');
   const world = await import(`../episodes/${ep}/world.js`);
   const sty = await import('./stylize.js');
-  sty.addOutlinePass(core.composer, core.scene, core.cam, { color: '#150c08', thickness: 3.0, colorMix: 0, minAlpha: .4, fadeFar: 40, depthK: .03, normalK: .2 });
+  sty.addOutlinePass(core.composer, core.scene, core.cam, { color: '#150c08', thickness: 3.0, colorMix: 0, minAlpha: .4, fadeFar: 40, depthK: .03, normalK: .2, lumaK: .16, lumaAmt: .55 });
   sty.toonifyScene(core.scene);
   // look FX (depth haze + DoF + finish); per-shot preset, focus from the shot's return value or auto-focus
   const { installLookFX } = await import('./lookfx.js');

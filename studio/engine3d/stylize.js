@@ -47,7 +47,7 @@ void main() {
 
 const COMPOSITE_FS = /* glsl */`
 uniform sampler2D tDiffuse, tNormal, tDepth;
-uniform vec2 texel; uniform float near, far, thickness, depthK, normalK, idK, fadeNear, fadeFar, minAlpha, strength, colorMix, thinFar;
+uniform vec2 texel; uniform float near, far, thickness, depthK, normalK, idK, fadeNear, fadeFar, minAlpha, strength, colorMix, thinFar, lumaK, lumaAmt;
 uniform vec3 lineColor;
 varying vec2 vUv;
 float linZ(float d) { return (near * far) / (far - d * (far - near)); }
@@ -75,6 +75,14 @@ void main() {
   float dE = smoothstep(depthK, depthK * 2.5, abs(lap) / iz);
   float e = max(dE, max(smoothstep(normalK, normalK * 2.0, nE), idE * idK));
   float f = 1.0 - smoothstep(fadeNear, fadeFar, zmin);
+  // painted-ink term: luma edges of the world's textures (panel frames, carpet bands, planks) get a thin ink line
+  if (lumaAmt > 0.0) {
+    vec2 q = texel * 1.25; vec3 W = vec3(.299, .587, .114);
+    float gx = dot(texture2D(tDiffuse, vUv + vec2(q.x, 0.)).rgb - texture2D(tDiffuse, vUv - vec2(q.x, 0.)).rgb, W);
+    float gy = dot(texture2D(tDiffuse, vUv + vec2(0., q.y)).rgb - texture2D(tDiffuse, vUv - vec2(0., q.y)).rgb, W);
+    float lE = smoothstep(lumaK, lumaK * 2.2, length(vec2(gx, gy))) * lumaAmt * sc.a * fade;
+    e = max(e, lE);
+  }
   e *= m * mix(minAlpha, 1.0, f) * strength;
   vec3 lc = mix(lineColor, col.rgb * 0.18, colorMix);
   gl_FragColor = vec4(mix(col.rgb, lc, clamp(e, 0.0, 1.0)), col.a);
@@ -91,6 +99,7 @@ export class OutlinePass extends Pass {
       depthK: 0.04, normalK: 0.25, idK: 1.0,
       fadeNear: 6, fadeFar: 30, minAlpha: 0.15, thinFar: 0.6,
       strength: 1.0, colorMix: 0.25, // 0 = pure brown, 1 = darkened local color
+      lumaK: 0.16, lumaAmt: 0.0,      // >0: also ink strong texture-luma edges (painted look)
       skipOpacityBelow: 0.4,
     }, opts);
     const s = this.o.scale;
@@ -104,7 +113,7 @@ export class OutlinePass extends Pass {
         lineColor: { value: new THREE.Color(this.o.color) }, // Color() converts sRGB hex -> linear working space
         thickness: { value: this.o.thickness }, depthK: { value: this.o.depthK }, normalK: { value: this.o.normalK }, idK: { value: this.o.idK },
         fadeNear: { value: this.o.fadeNear }, fadeFar: { value: this.o.fadeFar }, minAlpha: { value: this.o.minAlpha }, thinFar: { value: this.o.thinFar },
-        strength: { value: this.o.strength }, colorMix: { value: this.o.colorMix },
+        strength: { value: this.o.strength }, colorMix: { value: this.o.colorMix }, lumaK: { value: this.o.lumaK }, lumaAmt: { value: this.o.lumaAmt },
       },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: COMPOSITE_FS, depthTest: false, depthWrite: false,
