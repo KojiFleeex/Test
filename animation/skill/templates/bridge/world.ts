@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
 import { Batch, Strand, boxGeo, V, lam, buildTown, flagTex, Kit, Ray, kitClone } from "./build";
-import { beam, bed, rep, ctex, planksHD, beamHD, stoneHD, cobbleHD, grassHD, chainHD, waterNear, waterFar, cloudHD } from "./paint";
+import { beam, bed, rep, ctex, planksHD, beamHD, stoneHD, cobbleHD, grassHD, chainHD, waterNear, waterFar, seaNear, seaFar, cloudHD } from "./paint";
 import { Pen, fxSign } from "./toon";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, twoTone, untone } from "./shade";
@@ -99,7 +99,7 @@ export class World {
   private WU: Record<string, THREE.IUniform>;
   private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
-  private cloudMaps: Record<"day" | "golden", THREE.Texture[]>;
+  private cloudMaps: Record<"day" | "golden" | "night", THREE.Texture[]>;
   private fgs: { o: THREE.Object3D; a: number; b: number }[] = [];
   private deckTop: THREE.BufferGeometry; private deckSide: THREE.BufferGeometry;
   private posts: THREE.InstancedMesh; private hangers: THREE.InstancedMesh; private ribs: THREE.InstancedMesh; private bunting: THREE.InstancedMesh;
@@ -143,7 +143,7 @@ export class World {
     this.sun.shadow.mapSize.set(4096, 4096);
     this.fill = new THREE.DirectionalLight("#9fb8ff", 0.35);
     R.add(this.hemi, this.sun, this.sun.target, this.fill, this.fill.target);
-    this.cloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)) };
+    this.cloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)), night: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.night.cloud)) };
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * Math.PI * 2 + 0.3, d = 620 + (i % 3) * 60;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.cloudMaps.day[i % 4], color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, depthWrite: false, fog: false }));
@@ -220,7 +220,7 @@ export class World {
 
     // water: its own mesh so the ripples can drift
     // river: depression-angle gradient + sparse marks (textures.md 5.2 #4), sun visibility captured for the bridge shadow
-    const wNear = waterNear(), wFar = waterFar();
+    const wNear = WATER_MODE === "sea" ? seaNear() : waterNear(), wFar = WATER_MODE === "sea" ? seaFar() : waterFar();
     for (const t of [wNear, wFar]) { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16; t.needsUpdate = true; }
     this.WU = {
       wNearC: { value: new THREE.Color() }, wMidC: { value: new THREE.Color() }, wFarC: { value: new THREE.Color() },
@@ -540,6 +540,10 @@ export class World {
   }
 }
 
+/** v2: "river" = calm bridge river (sparse marks); "sea" = open ocean with ~45 % foam bands (animation/analysis/world.md).
+ *  For "sea" also set the look's water.crest to white foam #cef5fe in lights.ts (river crest #7ddfe8 is too close to the water). */
+export const WATER_MODE = "river" as "river" | "sea";
+
 const WATER_DECL = `#include <common>
 varying vec3 vWP;
 uniform vec3 wNearC, wMidC, wFarC, wCrest, wTrough, wGlint, wShade;
@@ -552,7 +556,7 @@ const WATER_COL = `
   float wf = 1.0 - smoothstep(0.0, 0.42, wDep);         // 1 at the horizon .. 0 at 24 deg down
   vec3 wc = mix(mix(wNearC, wMidC, smoothstep(0.0, 0.55, wf)), wFarC, smoothstep(0.55, 1.0, wf));
   vec2 wp = vWP.xz + vec2(0.35 * wTime, 0.0);           // slow river along +x
-  vec4 mk = mix(texture2D(wNearTex, wp / 8.0), texture2D(wFarTex, wp / 40.0 + 0.37), smoothstep(25.0, 90.0, wd));
+  vec4 mk = mix(texture2D(wNearTex, wp / ${WATER_MODE === "sea" ? "16.0" : "8.0"}), texture2D(wFarTex, wp / 40.0 + 0.37), smoothstep(25.0, 90.0, wd));
   wc = mix(wc, wTrough, mk.g * 0.6);
   wc = mix(wc, wCrest, mk.r * 0.7);
   wc = mix(wc, wGlint, mk.b * (0.3 + 0.5 * wf));

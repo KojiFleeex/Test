@@ -15,6 +15,50 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
 - Never say the channel's name in a voice-over or description.
 
+## v2 upgrade (2026-12-07): read this first
+A second look-match study on 7 more reference shorts (14 analysis agents + 4 build agents) produced numbers, code and
+a new style bible. The v2 baseline for comparisons is reference **v05** (12 gold frames, see below).
+- **Style bible v2:** `references/STYLE_BIBLE_v2.md`. It replaces STYLE_BIBLE.md where they differ (see its "Changed vs v1" table).
+- **Raw reports:** in the user's repo under `animation/analysis/`. One report per area: motion, color, characters,
+  effects, audio, script, world, plus a shot-by-shot breakdown per video `shots_v01..v07`. Transcripts with word
+  times are in `transcripts/`.
+- **New code in `templates/kit/`:** copy it to `src/videos/kit/`. It imports the Pen from `../bridge/toon`.
+  - `camera.ts`: move, pushIn, pushPunch, flipKick/kicksAt, rumble, vertical whip, xfade/xfadeOnWord, lightning, craneZoom.
+  - `looks.ts`: 9 moods (day, overcast, canyon, golden, stormNight, bulb, neon, underwater, office). Each has lights,
+    a grade (black/white point, vignette, bloom) and a DOF table.
+  - `fx2.ts`: effect library with the FX_TIMING table: sweat, speedlines, puff/steam, glow, sparks, toon boom, rings,
+    Zzz, anger fill, rain, god rays, and makeSign for diegetic text props.
+  - `faces2.ts`: 10-expression catalog (deadpan, smirk, stern, shock, worried, happy, grin, calm, cool, sweat), the
+    plum/warm ink styles and the hat shadow.
+  - `Infographic.tsx`: DepthScale, Strata, Corkboard and LowerTitle (one motion each, dissolve in/out).
+  - `Captions.tsx`: optional captions, measured spec. Default stays OFF.
+  - `plan.py`: words.json → shot/transition/move/FX plan with stat checks. It hits 50 % of the real cut points within
+    ±0.5 s; treat it as a first draft only.
+  - Demos: `KitDemo.tsx`, `FacesDemo.tsx`, `InfographicDemo.tsx`.
+- **Applied to `templates/bridge/` (verified by renders, proof stills in the repo's `animation/proof/`):**
+  - New light `"night"` (stormNight) in lights.ts LIGHTS/LOOK, grade.ts GRADE_NIGHT2, cast.ts, world.ts. Use it with
+    `light: "night"` in SHOTS.
+  - Ink is tinted `#1a0a02` and runs 4.2 → 2.4 px (was #030303, 5.1 → 3.3), far opacity .85.
+  - `WATER_MODE = "sea"` in world.ts plus `seaFoam` in paint.ts for open ocean with ~45 % foam bands. With sea, set
+    the crest colour to `#cef5fe`.
+- **Audio:**
+  - mix.py defaults: TARGET_LUFS -16.5, CEIL -2.0 dBTP, DUCK -1.5 dB with 0.25 s release. The music bed should sit
+    ~-14 LU under the voice.
+  - New `templates/audio/music_pad.py`: beatless pad/mallet bed, `--key --mood --seed`, -24 LUFS stem.
+- **Biggest v2 rules:**
+  - The camera is never still: ~8 small moves per 10 s and pushIn 0.3 %/f on every hold.
+  - Place changes are 6 f crossfades centred on the sentence start.
+  - One effect every 2-3 s on its word, and the short ends on a payoff effect.
+  - The mood changes with the story beat (the explanation goes to night, bulb or underwater) with coloured shadows.
+  - Foreground props in ≥ 50 % of shots. Head at 44 % of the height, never inside the 62-78 % caption band.
+  - 3-8 readable text props per video.
+- **Linux / cloud render:** add `--gl=swangle --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+  Use TypeScript 5.x: TS 6 breaks the Remotion bundler. Missing Kenney GLBs only log 404s; the scene still renders.
+- **Gold frames:** 12 frames from v05 in the repo, `animation/analysis/shots_v05/gold/` (local only, not committed).
+  Run side-by-sides against them with `scripts/sbs_sheet.py`.
+- **User rule conflict:** "music +3 dB" is still a listed user rule. The v2 measurement says the bed should be
+  quieter (~-14 LU under the voice). Ask the user once which rule to use.
+
 User rules that apply:
 - No captions or labels in the video.
 - English only.
@@ -45,7 +89,7 @@ User rules that apply:
 4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
    - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
    - `XFADE`: crossfades at place/time changes.
-   - `FLASH_AT`: a white flash after the hook.
+   - `FLASH_AT`: a white flash after the hook (v2: not seen in the 7 new references; optional, weather only).
    - `CAMS`: per-shot keys `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`.
    - `KICKS`: impact flip-shakes.
    - `DOF`/`dofAt`: lens blur per beat.
@@ -117,7 +161,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - **Camera:**
   - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
   - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
+  - Rolls of 4-5° (v2 measures 2-4°, never a permanent dutch).
   - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
 - **Characters:**
   - About 3.5 head-heights tall, legs 1.4 HH.

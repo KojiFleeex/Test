@@ -657,6 +657,38 @@ export const waterMarks = (key: string, nCrest: number, nGlint: number) => ctex(
 export const waterNear = () => waterMarks("near", 28, 5);  // ~0.3 % crest area
 export const waterFar = () => waterMarks("far", 220, 30);  // ~2.5 % crest + glints, at 40 m tiles
 
+/** v2 OPEN SEA marks (animation/analysis/world.md 3): the reference ocean is NOT a calm river: connected white foam
+ *  bands cover ~45 % of the day sea (aspect ~4, 40-120 px wide at 1080p, no line), crest-coloured, with thin glints.
+ *  Same data layout as waterMarks (R crest/foam, G trough, B glint), so world.ts needs no change: swap the texture.
+ *  Storm sea: use coverage ~0.25 with the stormNight look (base #2951d8 / #1c3ac5, crest #3b74ed). */
+export const seaFoam = (key: string, coverage = 0.45, nGlint = 40) => ctex("seaFoam" + key, 1024, 1024, (g, r) => {
+  const S = 1024;
+  g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
+  g.globalCompositeOperation = "lighter";
+  const n = Math.round(260 * coverage);
+  for (let i = 0; i < n; i++) { // soft-edged elongated foam blobs, chained into bands
+    const x = U(r, 0, S), y = U(r, 0, S), w = U(r, 60, 150), h = w / U(r, 3, 5), a = U(r, -0.35, 0.35);
+    wrap2(S, S, x, y, w, (xx, yy) => {
+      g.save(); g.translate(xx, yy); g.rotate(a); g.scale(1, h / w);
+      const gr = g.createRadialGradient(0, 0, w * 0.25, 0, 0, w * 0.5);
+      gr.addColorStop(0, "rgba(255,0,0,1)"); gr.addColorStop(1, "rgba(255,0,0,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, w * 0.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(0,120,0,1)"; g.fillRect(-w * 0.4, w * 0.42, w * 0.8, w * 0.06); // trough under each band
+      g.restore();
+    });
+  }
+  for (let i = 0; i < nGlint; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), len = U(r, 40, 140), lw = U(r, 1.2, 2.4), a = U(r, -0.3, 0.3);
+    wrap2(S, S, x, y, len, (xx, yy) => {
+      g.save(); g.translate(xx, yy); g.rotate(a); g.strokeStyle = "rgb(0,0,255)"; g.lineWidth = lw;
+      g.beginPath(); g.moveTo(-len / 2, 0); g.lineTo(len / 2, 0); g.stroke(); g.restore();
+    });
+  }
+  g.globalCompositeOperation = "source-over";
+});
+export const seaNear = () => seaFoam("near", 0.45, 20);
+export const seaFar = () => seaFoam("far", 0.45, 60);
+
 /** Cloud sprite, 1024 x 512, three painted tones and a flat soft bottom, no outline.
  *  Ref cumulus: lit crown #f1f6fc-#fbfafd (L* 96-98, warm in haze #faedd7), mid #dadae9-#e5edf9, lavender-blue
  *  underside #b6c1f2 / #c7cedf / #d1d4e1 (L* 79-86) mostly in the bottom third, edge ramp 8-20 px at 1080p

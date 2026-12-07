@@ -17,13 +17,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, "_cache")
 N = ns(T.DUR)                    # 3,240,000 samples = 67.500 s
-TARGET_LUFS = -15.0
-CEIL_DBTP = -1.2                 # limiter ceiling (spec: true peak <= -1 dBTP)
-DUCK_DB = -3.0                   # music dip while the voice speaks (key = words.json, not the audio)
+TARGET_LUFS = -16.5             # v2: reference measures -17.1 LUFS integrated (animation/analysis/audio.md)
+CEIL_DBTP = -2.0                 # v2: reference true peak -1.3..-3.1 (mean -2.2)
+DUCK_DB = -1.5                   # v2 (was -3.0): music dip while the voice speaks (key = words.json, not the audio)
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10 instead of the old -13; sway/swing deliberately softer and warmer, rule/tourists leave room
 # for the hammer blows and the strolling footsteps)
+# v2: the reference bed sits ~14 LU under the voice everywhere (-13 hook/payoff .. -16 quiet), beatless pad, no
+# dead-stop dropouts. For a new short set every section to about -14 (the bridge values below were -9.5..-10.5).
 MUSIC_TARGET = {"hook": -9.5, "town": -10.5, "march": -10.0, "bounce": -10.0, "whistle": -9.5, "tension": -10.0,
                 "sway": -12.0, "swing": -11.5, "march2": -10.5, "rule": -11.5, "tourists": -11.0}
 
@@ -77,7 +79,7 @@ def speech_spans(words, merge=0.3):
     return sp
 
 
-def duck_db(spans, depth=DUCK_DB, pre=0.08, post=0.12, att=0.07, rel=0.45):
+def duck_db(spans, depth=DUCK_DB, pre=0.08, post=0.12, att=0.07, rel=0.25):  # v2: mild duck, 0.25 s release
     ctrl = 1000
     nc = int(T.DUR * ctrl) + 2
     va = np.zeros(nc)

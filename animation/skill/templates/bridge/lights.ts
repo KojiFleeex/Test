@@ -12,7 +12,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
 };
-export const LIGHTS: Record<"day" | "golden", LightPreset> = {
+export const LIGHTS: Record<"day" | "golden" | "night", LightPreset> = {
   day: {
     az: 75, el: 48,
     lit: [1.58, 1.5, 1.33], shade: [0.3, 0.29, 0.36], lift: [0.05, 0.06, 0.11], lambert: 0.35, sideK: 0.84, term: 0.2,
@@ -31,6 +31,17 @@ export const LIGHTS: Record<"day" | "golden", LightPreset> = {
     sunCol: "#ffab5e", sunI: 5.5, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
     bias: -0.0006, normalBias: 0.03,
   },
+  // v2 "night" = stormNight mood measured on the reference (animation/analysis/color.md): night is COLOURED, not dark:
+  // saturated cobalt (C* p50 66), moon high top-left, monochrome blue shade, black point #16185a, whites capped ~#9fa4dd.
+  night: {
+    az: -50, el: 40,
+    lit: [0.43, 0.53, 1.3], shade: [0.08, 0.25, 1.44].map((v) => v * 0.45) as C3, lift: [0.01, 0.01, 0.15], lambert: 0.35, sideK: 0.8, term: 0.12,
+    charTint: [0.61, 0.65, 0.85], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.8, 0.85, 1.0],
+    blob: [0.55, 0.6, 0.85], actorShadow: false,
+    top: "#0d3397", hor: "#3f5db3", skyCurve: [0.0, 0.5, 0.7], fog: "#3a4fb0", fogNear: 10, fogFar: 150, sunDisc: "#000000",
+    sunCol: "#b8c8ff", sunI: 1.6, sky: "#3f5db3", ground: "#1c2a66", hemiI: 0.45,
+    bias: -0.00025, normalBias: 0.015,
+  },
 };
 
 /** world-only look per light (sky stops by elevation in degrees, river colours, cloud palette). All colours are
@@ -42,7 +53,7 @@ export type WorldLook = {
   sat: number;                                                // shade.ts uSat: world albedo saturation (1 = as painted)
   cloud: { lit: string; mid: string; shade: string };
 };
-export const LOOK: Record<"day" | "golden", WorldLook> = {
+export const LOOK: Record<"day" | "golden" | "night", WorldLook> = {
   day: {
     // depth.md 2.2: horizon #9fb6e6 just above the skyline, upper sky #5e93d9 at ~20 deg (grade: frame top #5997e2)
     sky: { c: ["#b8d0ec", "#9cbfea", "#6a9fe0", "#4f8cdb", "#3373cc"], e: [0, 3, 8, 16, 40] },
@@ -59,5 +70,12 @@ export const LOOK: Record<"day" | "golden", WorldLook> = {
     cloud: { lit: "#ffd2a8", mid: "#f2a08f", shade: "#a98fc4" },
     bounce: [0.04, 0.02, 0.0],
     sat: 1.1,
+  },
+  night: {
+    sky: { c: ["#3f5db3", "#3552ab", "#26449f", "#1a3a9a", "#0d3397"], e: [0, 4, 10, 20, 40] },
+    water: { near: "#2951d8", mid: "#1c3ac5", far: "#2a3f9e", crest: "#3b74ed", trough: "#101f78", glint: "#adaffa", shade: [0.5, 0.55, 0.85] },
+    cloud: { lit: "#6b7fc4", mid: "#4a5ca8", shade: "#36457f" },
+    bounce: [0, 0, 0],
+    sat: 1.3,
   },
 };
