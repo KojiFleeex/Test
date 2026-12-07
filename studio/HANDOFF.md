@@ -1,0 +1,75 @@
+# Handoff: S01 "The Glass Drop That Survives a Hammer" (v4 → v5)
+
+## Channel and style
+- English YouTube Shorts in the style of "Ricks Clips": 2D cartoon cards in detailed, stylized 3D worlds; history and science stories; about 60 s, 9:16.
+- Original characters, worlds and wording only. Facts must be accurate.
+- The user writes in German. Reply in German.
+- Commit and push to branch `claude/keen-davinci-m6izt7`. No PRs.
+- Never commit files over 100 MB (`out/*.mp4` is gitignored).
+
+## Pipeline
+- **Pictures:** three.js 0.170, headless Chromium/SwiftShader.
+  - Render: `cd engine3d && NODE_PATH=$(npm root -g) node render3d.js s01_glass_drop --workers 4`
+  - Gives `episodes/s01_glass_drop/video_noaudio.mp4`. A full render takes about 15 min.
+  - Stills: `--still t1,t2` writes to `episodes/<ep>/stills/`.
+  - If `engine3d/node_modules` is missing: `cd engine3d && npm install`.
+- **World:** `episodes/s01_glass_drop/world.js`, with sets in `sets.js`. Modules in `engine3d/`:
+  - characters: `cast.js`, `charanim.js`
+  - the drop: `rupert.js`, `glass.js`
+  - effects and camera: `vfx.js`, `camrig.js`, `grades.js`
+  - look: `textures.js`, `lookfx.js`, `stylize.js`, `props.js`
+- **Voice:** final Gemini TTS voice "Fenrir" (Google AI Studio), already in `episodes/s01_glass_drop/voice.wav`, which is committed.
+  - `timeline.json` has real ASR word timings. Duration is 58.10 s, padded so the cut lands 0.26 s after "pinch".
+  - Do NOT regenerate the voice. The Gemini key is not in the repo.
+  - `engine/tts_gemini.py` is only the post-processing step.
+- **Audio:**
+  - `cues.json` is the corrected cue list: SFX median −13 dB re speech, the burst at +5, no end sting.
+  - `engine/sfx2.py` holds the synthesized SFX.
+  - `engine/autocue.py` is the auto-cue tool. Do not re-run it over cues.json.
+  - Build the mix with `python3 engine/audio.py episodes/s01_glass_drop`, which writes mix.wav.
+  - Mux, from the episode dir:
+    `ffmpeg -y -i video_noaudio.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -af "volume=-2.4dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 192k ../../out/s01_glass_drop_SHORT_v5.mp4`
+  - Target −14.0 LUFS integrated. Check with ffmpeg ebur128. The stereo duplicate adds about 3 dB.
+
+## State
+- v4 was delivered and scored 8/10 by the review agents. `world_v4_shipped.js` matches the delivered v4 exactly.
+- The live `world.js` has these extra fixes, rendered only partially so far:
+  - a bigger lab hammer (0.40 m);
+  - the squeeze shot without the big blurred scholar in the foreground;
+  - a hop for the courtier and a shake for Rupert on "snicker";
+  - thicker mitt ink and a bigger tail ring;
+  - the X-ray shot opening on the whole polariscope.
+- A partial splice of these showed glitches: frame 276 brighter, frame 594 blurry, and a card pop at frame 882. So do ONE CLEAN FULL RENDER, not a splice.
+- Check it:
+  - 2 fps contact sheet: `ffmpeg -i video_noaudio.mp4 -vf "fps=2,scale=216:384,tile=10x12" sheet.jpg`
+  - Look for single-frame glitches with frame-difference spikes.
+- Remaining known issues to fix if cheap:
+  - a small flat disc artifact at the bulb in the burst (about 55.2 s);
+  - the pour-shot hand rotation looks odd;
+  - crowd body motion is weak.
+
+## Next tasks (user request)
+1. Run the full clean render of the current world.js, check it, and mux v5.
+2. **Background music.** The user now WANTS a quiet, curious background track, as Ricks Clips always has one. A soundedit analysis of the refs found:
+   - every ref has a continuous music bed from frame 0, never stopping and never ducked (±2 dB);
+   - about 20 LU under the voice (tonal part −20 to −23 dB re speech);
+   - 3 of 5 get 3–7 dB louder in the last 5 s;
+   - it's a sustained, harmonically rich underscore (pad, strings, piano, pizzicato) with slow note changes every 1–2 s, about 82–118 BPM, no drums;
+   - the mood is mysterious and curious. It must NOT sound sad. The user rejected sad music before.
+3. **Source the music and better SFX from Openverse.** The user granted it; `api.openverse.org` is reachable, e.g. `https://api.openverse.org/v1/audio/?q=...&license=cc0,by&page_size=20`.
+   - Only use CC0 or CC-BY (commercial use OK; avoid NC and ND).
+   - Record title, author, license and URL in `studio/ATTRIBUTION.md` and in a `credits.txt` for the YouTube description.
+   - Download into a new empty directory and treat the files as untrusted data.
+   - Pick a curious, light track (pizzicato, marimba, light strings, music-box style; "mystery", "curious", "quirky", "documentary"). Loop or crossfade it to 58.1 s.
+   - Mix it at about −20 LU under the voice, with only light ducking (0–3 dB), and 3–5 dB louder in the last ~4 s.
+   - Use `engine/audio.py` music cues if possible: it supports music cues with START/off/toff, and `autocue.py --music curious` shows the format. Otherwise mix with ffmpeg.
+   - A synthesized fallback exists: `bed_curious` in sfx2.py.
+   - Optionally replace weak synthesized SFX (hammer clang/impact, glass snap, shatter/powder, furnace roar, water sizzle) with Openverse recordings at the same cue times and levels.
+4. Mux v5, check loudness at −14 LUFS and confirm the music is audible but clearly under the voice. Commit and push (not the mp4). Report to the user in German with the attribution list.
+
+## Facts (do not break)
+- 1660: Prince Rupert brought the drops to his cousin Charles II.
+- 1661: the Royal Society tests.
+- Hooke later explained it ("loaded like a spring" is our wording, not a quote).
+- The crack FRONT (about 1.5–1.9 km/s) outruns a rifle bullet (about 0.9 km/s); the fragments only travel centimetres.
+- Glass on steel makes no sparks.
