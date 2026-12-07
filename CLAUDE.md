@@ -13,6 +13,11 @@ Schätze vor jeder Aufgabe kurz ein, wie schwer sie ist, und wähle danach:
 | **Mittel** | Skripte schreiben, Feature umsetzen, Content-Texte/Skripte entwerfen, Recherche über mehrere Quellen | Subagent mit `model: sonnet`, wenn die Aufgabe groß und klar abgegrenzt ist; sonst direkt |
 | **Schwer** | Planung, Strategie, Architektur, kniffliche Bugs, finale Qualitätsprüfung | Hauptsitzung selbst (kein Subagent) |
 
+### Feste Zuordnung für dieses Projekt
+- **Schreiben → Sonnet**: Video-Skripte, Titel, Beschreibungen, Content-Kalender, Strategie-Texte, Recherche-Notizen. Läuft die Sitzung auf Opus, wird das Schreiben an einen Subagenten mit `model: sonnet` abgegeben; Opus prüft nur kurz das Ergebnis.
+- **Videos erstellen → Opus**: Planung und Umsetzung der Videos (Szenen, 3D/Remotion-Code, Rendering, Fehlersuche) macht die Opus-Hauptsitzung selbst. Mechanische Teilschritte darin (z. B. Dateien umbenennen, Assets suchen) dürfen an `model: haiku` gehen.
+- Ist eine Aufgabe gemischt (z. B. Skript schreiben + Video bauen): erst Skript per Sonnet, dann Video in Opus.
+
 Regeln:
 - Kleine Aufgaben (unter ~5 Minuten Arbeit) **nicht** abgeben: der Overhead eines Subagenten ist dann teurer als die Arbeit selbst.
 - Subagenten bekommen einen vollständigen, eigenständigen Auftrag (Ziel, Dateien, gewünschtes Ergebnisformat), damit sie nicht unnötig suchen.
