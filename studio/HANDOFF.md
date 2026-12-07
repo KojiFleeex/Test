@@ -113,3 +113,26 @@
 - **Delivery:**
   - `out/s02_chess_turk_SHORT.mp4`: 1080×1920, x264 CRF 16 slow, no cap, −14 LUFS.
   - `out/s02_chess_turk_SHORT_4K.mp4`: 2160×3840 lanczos, for upload.
+
+## Next session: low-poly look + review loop (state 2026-12-07)
+User request (German): characters get our OWN look = low-poly (rest of the style stays); ≥10 review agents compare our
+video with the ref channel, we polish continuously, score 0–10 each round, repeat until EVERY topic is ≥ 9/10.
+Save usage: compare with stills / short clips (`--from X --dur Y`), not full renders. Voice stays Gemini TTS
+(user dropped ElevenLabs; its network secret holds only a key ID and is unusable).
+- Done: `engine3d/lowpoly.js` (faceted polygon cards: facet overlay lit from upper-left, mitred limbs, hexagon hands,
+  per-role head cut, red angry face). `cast.js` `setCastStyle('lowpoly')` switches it on; S02 `world.js` uses it.
+  S01 and old episodes stay 'bean' (default).
+- Round 1 was started with 11 Sonnet agents (read-only; one report each to `review/reports/<topic>.md`, first line
+  `SCORE x/10`) but they all hit the usage limit before writing reports. Restart them in the new session:
+  1. Rebuild the material in the scratchpad `review/` dir: `cd engine3d && NODE_PATH=$(npm root -g) node render3d.js
+     s02_chess_turk --still shots` -> copy `episodes/s02_chess_turk/stills/*.png` to `review/ours/`; clip:
+     `--from 22 --dur 30 --workers 4` (writes video_noaudio.mp4, 22–30 s) -> `review/clip_22-30s.mp4`; ours_sheet.jpg =
+     middle still of each shot; copy script.json, timeline.json, cues.json. Context file: `studio/review/CONTEXT.md`
+     (fix its paths to the new scratchpad).
+  2. Topics: characters-design, character-integration, lighting-grade, world-detail (incl. style coherence of
+     low-poly chars vs world), composition-depth, camera-transitions, character-animation, vfx-polish, captions,
+     story-pacing (visual/edit fixes only, audio is recorded), sound-design.
+  3. Apply fixes, re-render only affected stills/clips, re-run the agents (SendMessage-continue or fresh), until all ≥ 9.
+  Then one clean full render, glitch scan, mux −14 LUFS, 4K upscale, send to the user, commit + push.
+- Ref material: `~/.claude/skills/cartoon-3d-short/references/{frames,sheets,reports}` (installed by the env setup script).
+- `episodes/s02_chess_turk/video_noaudio_bean_v1.mp4` (not committed) = the delivered bean-style render.
