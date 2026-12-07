@@ -10,327 +10,301 @@
  ],
  "sfx": [
   {
-   "at": "hook.a",
-   "off": 2.4,
-   "sfx": "swish",
-   "gain": 1.059,
-   "_why": "trans:swish/swish"
-  },
-  {
-   "at": "hook.a",
-   "off": 2.89,
+   "word": "hook.a:cant",
+   "off": 0.09,
    "sfx": "whoosh_down",
-   "gain": 0.316,
-   "_why": "event:hammer/swish"
+   "gain": 0.309,
+   "_why": "v3audio: hammer swings in [-14 dB re speech]"
   },
   {
-   "at": "hook.a",
-   "off": 3.19,
+   "word": "hook.a:break",
+   "off": 0.03,
    "sfx": "clang",
-   "gain": 0.537,
-   "_why": "event:hammer/impact"
+   "gain": 0.455,
+   "_why": "v3audio: hammer hits anvil on 'break' [-8 dB re speech]"
   },
   {
-   "at": "hook.a",
-   "off": 3.19,
+   "word": "hook.a:break",
+   "off": 0.03,
    "sfx": "impact",
-   "gain": 0.263,
-   "_why": "event:hammer/soft"
+   "gain": 0.562,
+   "_why": "v3audio: bass layer [-6 dB re speech]"
   },
   {
-   "at": "hook.a",
-   "off": 3.96,
+   "word": "hook.a:fingertip",
+   "off": 0.05,
    "sfx": "ting",
-   "gain": 0.75,
-   "_why": "event:ting/tonal"
+   "gain": 0.761,
+   "_why": "v3audio: fingertip glint [-15 dB re speech]"
   },
   {
-   "at": "arrive.a",
-   "off": 0.04,
-   "sfx": "waves",
-   "gain": 0.501,
-   "dur": 1.3,
-   "_why": "event:waves/amb"
+   "word": "arrive.a:sixteen",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.387,
+   "_why": "v3audio: aerial swoop [-10 dB re speech]"
   },
   {
-   "at": "hook.a",
-   "off": 4.69,
-   "sfx": "swish",
-   "gain": 0.668,
-   "_why": "trans:swish/swish"
-  },
-  {
-   "at": "arrive.a",
-   "off": 1.28,
+   "word": "arrive.a:prince",
+   "off": 0.0,
    "sfx": "steps",
-   "gain": 0.285,
    "dur": 1.1,
-   "_why": "event:step/foley demoted"
+   "gain": 0.216,
+   "_why": "v3audio: Rupert walks [-15 dB re speech]"
   },
   {
-   "at": "arrive.a",
-   "off": 3.89,
+   "word": "arrive.a:brand",
+   "off": 0.05,
    "sfx": "ting",
-   "gain": 1.189,
-   "_why": "event:ting/tonal"
+   "gain": 0.995,
+   "_why": "v3audio: new crown glint [-13 dB re speech]"
   },
   {
-   "at": "laugh.b",
+   "at": "laugh.a",
+   "off": -0.1,
+   "sfx": "murmur",
+   "dur": 10.0,
+   "gain": 0.235,
+   "_why": "v3audio: quiet hall murmur (courtiers) to 19.4 [-27 dB re speech]"
+  },
+  {
+   "word": "laugh.a:snicker",
+   "off": 0.05,
+   "sfx": "rustle",
+   "gain": 0.588,
+   "_why": "v3audio: snicker = fan/cloth rustle [-17 dB re speech]"
+  },
+  {
+   "word": "king.a:hammer",
+   "off": 0.0,
+   "sfx": "steps",
+   "dur": 1.0,
+   "gain": 0.193,
+   "_why": "v3audio: guard enters [-15 dB re speech]"
+  },
+  {
+   "word": "swing.a:brings",
    "off": 0.0,
    "sfx": "swish",
-   "gain": 0.531,
-   "_why": "trans:swish/swish demoted"
+   "gain": 0.3,
+   "_why": "v3audio: hammer lifted [-14 dB re speech]"
   },
   {
-   "at": "king.a",
-   "off": 0.88,
-   "sfx": "steps",
-   "gain": 0.569,
-   "dur": 1.0,
-   "_why": "event:step/foley"
-  },
-  {
-   "at": "swing.a",
-   "off": 0.41,
-   "sfx": "swish",
-   "gain": 0.376,
-   "_why": "event:swish/swish demoted"
-  },
-  {
-   "at": "swing.a",
-   "off": 2.4,
+   "word": "swing.a:got",
+   "off": 0.0,
    "sfx": "whoosh_down",
-   "gain": 0.316,
-   "_why": "event:hammer/swish"
+   "gain": 0.327,
+   "_why": "v3audio: swing down [-13 dB re speech]"
   },
   {
-   "at": "swing.a",
-   "off": 2.7,
+   "word": "intact.a:clang",
+   "off": 0.03,
    "sfx": "clang",
-   "gain": 0.537,
-   "_why": "event:hammer/impact"
+   "gain": 0.419,
+   "_why": "v3audio: CLANG [-6 dB re speech]"
   },
   {
-   "at": "swing.a",
-   "off": 2.7,
+   "word": "intact.a:clang",
+   "off": 0.03,
    "sfx": "impact",
-   "gain": 0.263,
-   "_why": "event:hammer/soft"
+   "gain": 0.505,
+   "_why": "v3audio: bass layer [-5 dB re speech]"
   },
   {
-   "at": "intact.a",
-   "off": 0.83,
+   "word": "intact.a:crack",
+   "off": 0.0,
    "sfx": "ting",
-   "gain": 1.189,
-   "_why": "event:glass/tonal"
+   "gain": 0.801,
+   "_why": "v3audio: intact drop glints [-15 dB re speech]"
   },
   {
-   "at": "again.a",
+   "word": "again.a:again",
    "off": 0.14,
    "sfx": "whoosh_down",
-   "gain": 0.316,
-   "_why": "event:hammer/swish"
+   "gain": 0.359,
+   "_why": "v3audio: swing 2 [-13 dB re speech]"
   },
   {
-   "at": "again.a",
-   "off": 0.44,
+   "word": "again.a:harder",
+   "off": 0.04,
    "sfx": "clang",
-   "gain": 0.537,
-   "_why": "event:hammer/impact"
+   "gain": 0.661,
+   "_why": "v3audio: harder hit [-4 dB re speech]"
   },
   {
-   "at": "again.a",
-   "off": 0.44,
+   "word": "again.a:harder",
+   "off": 0.04,
    "sfx": "impact",
-   "gain": 0.263,
-   "_why": "event:hammer/soft"
-  },
-  {
-   "at": "again.a",
-   "off": 1.28,
-   "sfx": "swish",
-   "gain": 0.531,
-   "_why": "trans:swish/swish demoted"
+   "gain": 0.589,
+   "_why": "v3audio: bass layer [-3 dB re speech]"
   },
   {
    "at": "sci.a",
    "off": 0.14,
    "sfx": "whoosh",
-   "gain": 0.394,
-   "_why": "trans:whoosh/whoosh"
+   "gain": 0.428,
+   "_why": "v3audio: whip to crate/Royal Society (19.88) [-10 dB re speech]"
   },
   {
-   "at": "sci.a",
-   "off": 0.78,
+   "word": "sci.a:ships",
+   "off": 0.15,
    "sfx": "impact",
-   "gain": 0.132,
-   "_why": "event:impact/impact demoted"
+   "gain": 0.16,
+   "_why": "v3audio: crate [-17 dB re speech]"
   },
   {
-   "at": "sci.a",
-   "off": 1.53,
-   "sfx": "swish",
-   "gain": 0.531,
-   "_why": "event:swish/swish demoted"
+   "word": "tests.a:hammer",
+   "off": 0.05,
+   "sfx": "clang",
+   "gain": 0.32,
+   "_why": "v3audio: test hammer tap [-11 dB re speech]"
   },
   {
-   "at": "tests.a",
-   "off": 2.44,
-   "sfx": "clink",
-   "gain": 0.944,
-   "_why": "event:clink/tonal"
+   "word": "tests.a:hammer",
+   "off": 0.05,
+   "sfx": "impact",
+   "gain": 0.232,
+   "_why": "v3audio: bass [-12 dB re speech]"
   },
   {
-   "at": "tests.a",
-   "off": 3.06,
-   "sfx": "clink",
-   "gain": 0.473,
-   "_why": "event:clink/tonal demoted"
+   "word": "tests.a:one#1",
+   "off": 0.02,
+   "sfx": "clang",
+   "gain": 0.18,
+   "_why": "v3audio: tap [-15 dB re speech]"
   },
   {
-   "at": "tests.a",
-   "off": 3.54,
-   "sfx": "clink",
-   "gain": 0.944,
-   "_why": "event:clink/tonal"
+   "word": "tests.a:one#2",
+   "off": 0.02,
+   "sfx": "clang",
+   "gain": 0.16,
+   "_why": "v3audio: tap [-14 dB re speech]"
+  },
+  {
+   "word": "dive.a:you",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.396,
+   "_why": "v3audio: 'You see' dive [-10 dB re speech]"
   },
   {
    "at": "dive.a",
-   "off": 0.74,
-   "sfx": "riser",
-   "gain": 1.3,
-   "_why": "event:riser/riser"
+   "off": 1.16,
+   "sfx": "furnace",
+   "dur": 3.4,
+   "gain": 0.258,
+   "_why": "v3audio: furnace roar 30.20-33.6 [-20 dB re speech]"
   },
   {
-   "at": "make.a",
-   "off": 0.0,
+   "word": "make.a:dripped",
+   "off": 0.05,
+   "sfx": "impact",
+   "gain": 0.203,
+   "_why": "v3audio: drop plops in water [-14 dB re speech]"
+  },
+  {
+   "word": "make.a:dripped",
+   "off": 0.08,
    "sfx": "sizzle",
-   "gain": 0.197,
-   "dur": 0.9,
-   "_why": "event:sizzle/soft"
+   "dur": 1.8,
+   "gain": 0.412,
+   "_why": "v3audio: hot glass sizzles [-12 dB re speech]"
   },
   {
-   "at": "make.a",
-   "off": 1.92,
+   "word": "make.a:dripped",
+   "off": 0.1,
    "sfx": "bubbles",
-   "gain": 0.531,
-   "dur": 1.2,
-   "_why": "event:splash/soft"
+   "dur": 1.0,
+   "gain": 0.164,
+   "_why": "v3audio: bubbles [-18 dB re speech]"
   },
   {
-   "at": "make.a",
-   "off": 1.92,
-   "sfx": "impact",
-   "gain": 0.132,
-   "_why": "event:splash/soft"
-  },
-  {
-   "at": "make.a",
-   "off": 2.0,
-   "sfx": "sizzle",
-   "gain": 0.124,
-   "dur": 2.0,
-   "_why": "event:sizzle/soft"
-  },
-  {
-   "at": "inside.b",
-   "off": 2.08,
+   "word": "inside.b:pulls",
+   "off": 0.0,
    "sfx": "press",
-   "gain": 0.631,
    "dur": 1.0,
-   "_why": "event:press/soft"
+   "gain": 0.246,
+   "_why": "v3audio: shell pulled inward (creak) [-16 dB re speech]"
   },
   {
-   "at": "inside.c",
-   "off": 1.23,
+   "word": "inside.c:hard",
+   "off": 0.1,
    "sfx": "impact",
-   "gain": 0.331,
-   "_why": "event:hit/impact"
+   "gain": 0.326,
+   "_why": "v3audio: hammer on drop (picture ~42.45) [-10 dB re speech]"
   },
   {
-   "at": "inside.c",
-   "off": 1.26,
+   "word": "inside.c:hard",
+   "off": 0.1,
    "sfx": "ting",
-   "gain": 1.189,
-   "_why": "event:ting/tonal"
+   "gain": 0.608,
+   "_why": "v3audio: glass survives [-15 dB re speech]"
   },
   {
-   "at": "inside.d",
-   "off": 0.88,
-   "sfx": "pop",
-   "gain": 0.237,
-   "_why": "event:pop/soft"
+   "word": "tail.a:one",
+   "off": 0.0,
+   "sfx": "drone",
+   "dur": 2.4,
+   "gain": 0.368,
+   "_why": "v3audio: ominous low tone 'one weak spot' [-17 dB re speech]"
   },
   {
-   "at": "tail.b",
-   "off": 0.16,
+   "word": "tail.b:tail",
+   "off": 0.0,
    "sfx": "ting",
-   "gain": 0.422,
-   "_why": "event:ting/tonal demoted"
+   "gain": 0.625,
+   "_why": "v3audio: tail glint [-17 dB re speech]"
   },
   {
-   "at": "snap.a",
-   "off": 0.12,
+   "word": "snap.a:snap",
+   "off": 0.05,
    "sfx": "crack",
-   "gain": 0.871,
-   "_why": "event:crack/impact"
+   "gain": 0.39,
+   "_why": "v3audio: small glass snap [-9 dB re speech]"
   },
   {
-   "at": "snap.a",
-   "off": 1.8,
+   "word": "snap.a:crack",
+   "off": 0.05,
    "sfx": "crack",
-   "gain": 0.174,
-   "_why": "event:crack/impact demoted"
+   "gain": 0.171,
+   "_why": "v3audio: crack enters [-15 dB re speech]"
   },
   {
-   "at": "snap.a",
-   "off": 3.11,
-   "sfx": "whoosh",
-   "gain": 0.394,
-   "_why": "event:whoosh/whoosh"
+   "word": "boom.a:racing",
+   "off": 0.02,
+   "sfx": "crackle_rise",
+   "dur": 1.85,
+   "gain": 0.908,
+   "_why": "v3audio: crack race 53.30->55.15 [-8 dB re speech]"
   },
   {
    "at": "boom.a",
-   "off": 1.18,
-   "sfx": "riser",
-   "gain": 1.3,
-   "_why": "event:riser/riser"
-  },
-  {
-   "at": "boom.a",
-   "off": 1.9,
+   "off": 1.87,
    "sfx": "shatter",
-   "gain": 0.881,
-   "_why": "event:burst/key"
+   "gain": 2.45,
+   "_why": "v3audio: BURST (picture flash 55.15) - loudest hit [+5 dB re speech]"
   },
   {
    "at": "boom.a",
-   "off": 1.9,
-   "sfx": "boom",
-   "gain": 0.224,
-   "_why": "event:burst/soft"
-  },
-  {
-   "at": "boom.b",
-   "off": 0.78,
-   "sfx": "swish",
-   "gain": 0.531,
-   "_why": "trans:swish/swish demoted"
-  },
-  {
-   "at": "boom.b",
-   "off": 1.44,
-   "sfx": "sparkle",
-   "gain": 0.519,
-   "dur": 1.0,
-   "_why": "event:sparkle/soft"
-  },
-  {
-   "at": "boom.b",
-   "off": 2.23,
+   "off": 1.87,
    "sfx": "impact",
-   "gain": 0.331,
-   "_why": "event:impact/impact"
+   "gain": 1.281,
+   "_why": "v3audio: burst bass [+3 dB re speech]"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.87,
+   "sfx": "boom",
+   "gain": 0.853,
+   "_why": "v3audio: burst sub [-6 dB re speech]"
+  },
+  {
+   "at": "boom.b",
+   "off": 0.2,
+   "sfx": "sparkle",
+   "dur": 2.0,
+   "gain": 0.782,
+   "_why": "v3audio: glitter: powder drifting 55.6-57.6 [-15 dB re speech]"
   }
  ]
 }

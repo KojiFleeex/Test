@@ -48,6 +48,8 @@ LOUD = {
     # v3 additions (measured on the reference shorts, see autocue.py)
     "impact": -18, "rubble": -18, "run_steps": -23, "bloop": -21, "clink": -22,
     "swish": -22, "waves": -27, "wind": -30, "bed_curious": -26,
+    # v3audio additions
+    "rustle": -26, "furnace": -26, "drone": -22, "crackle_rise": -20, "murmur": -32,
 }
 
 
@@ -707,13 +709,77 @@ def sfx(name, dur=None, seed=0):
         mod = lp(rng.standard_normal(len(t)), 1.5); mod = 1 + .15 * mod / (np.std(mod) + 1e-9)
         return _finish(x * mod, "room", lpf=3000, fade_in=.3, fade_out=.3)
 
+    # ------------------------------------------------------------ v3audio additions (s01 v3 brief)
+    if name == "rustle":  # courtiers' snicker as a tiny cloth / hand-fan flutter (NOT a laugh)
+        n = dur or .6
+        t = _t(n)
+        flap = .5 + .5 * np.sin(2 * np.pi * 11 * t + rng.uniform(0, 6.3)) ** 2   # fan flaps ~11/s
+        x = bp(pink(len(t), rng), 1200, 5500) * flap + .4 * bp(white(len(t), rng), 2500, 7000) * flap ** 3
+        x *= np.sin(np.pi * np.clip(t / n, 0, 1)) ** 1.2
+        x = verb(x, .2, .4, 5000, rng)[: len(t)]
+        return _finish(x, name, lpf=7500, fade_in=.03, fade_out=.12)
+
+    if name == "furnace":  # glasshouse furnace roar: low rumble + breathing flame + small crackles
+        n = dur or 3.0
+        t = _t(n)
+        fl = lp(rng.standard_normal(len(t)), 3); fl = 1 + .3 * fl / (np.std(fl) + 1e-9)
+        rumble = lp(brown(len(t), rng), 220, 4)
+        flame = tv_bandpass(pink(len(t), rng), 350 + 250 * np.clip(fl, 0, 2), 1.5)
+        cr = np.zeros(len(t))
+        for x0 in t[rng.random(len(t)) < 14 / SR]:
+            place(cr, _N(x0), reson(rng.standard_normal(_N(.008)) * np.exp(-_t(.008) / .001), rng.uniform(1200, 3000), 3))
+        x = (rumble + .6 * flame) * np.clip(fl, .4, 1.8) + .25 * cr
+        x *= np.minimum(1, t / .5) * np.minimum(1, (n - t) / .6)
+        return _finish(x, name, lpf=4000, hpf=35, fade_in=.2, fade_out=.3)
+
+    if name == "drone":  # ominous low tone ("one weak spot"): D minor-ish low cluster, swell + slow fade
+        n = dur or 2.2
+        t = _t(n)
+        f = [73.4, 87.3, 110.0, 146.8]
+        x = sum(a * sum(np.sin(2 * np.pi * fr * h * t * (1 + .002 * k)) / h ** 1.3 for h in (1, 2, 3, 4))
+                for k, (fr, a) in enumerate(zip(f, [1, .7, .45, .25])))
+        x += .15 * lp(brown(len(t), rng), 300)
+        x *= np.minimum(1, t / .35) ** 1.5 * np.exp(-np.maximum(0, t - .6) / (n * .5))
+        return _finish(x, name, lpf=2500, hpf=40, fade_in=.05, fade_out=.4)
+
+    if name == "crackle_rise":  # crack racing through the drop: crackles accelerating + rising hiss, ends hot
+        n = dur or 1.85
+        t = _t(n); u = t / n
+        out = np.zeros(len(t))
+        rate = 12 * (450 / 12) ** (u ** 1.3)
+        for i in np.nonzero(rng.random(len(t)) < rate / SR)[0]:
+            uu = i / len(t)
+            tick = _glass_tick(rng, .05, f=rng.uniform(1500, 2500) * (1 + 1.2 * uu), tau=rng.uniform(.003, .01))
+            place(out, i, tick * rng.uniform(.3, 1) * (.15 + .85 * uu ** 1.5))
+        hiss = tv_bandpass(pink(len(t), rng), 800 * (5 ** u), 1.0) * u ** 2.5 * .5
+        x = out + hiss
+        x = verb(x, .15, .35, 5000, rng)[: len(t)]
+        return _finish(x, name, lpf=8000, fade_in=.02, fade_out=.01)
+
+    if name == "murmur":  # quiet, indistinct hall murmur (low-passed babble, no laughs)
+        n = dur or 6.0
+        out = np.zeros(_N(n) + _N(.5))
+        for v in range(10):
+            f0 = rng.uniform(95, 210)
+            F = [(rng.uniform(500, 800), 8, 1), (rng.uniform(1000, 1700), 12, .5), (2500, 18, .15)]
+            x0 = rng.uniform(0, .8)
+            while x0 < n - .3:
+                d = rng.uniform(.12, .22)
+                place(out, _N(x0), _syllable(rng, f0 * rng.uniform(.92, 1.08), d, F, breath=.15) * rng.uniform(.3, .8))
+                x0 += d + rng.uniform(.03, .5) + (rng.uniform(.5, 1.5) if rng.random() < .15 else 0)
+        out = lp(verb(out, .6, 1.2, 1500, rng)[: len(out)], 1100)
+        t = _t(len(out) / SR)
+        out *= np.minimum(1, t / .6) * np.minimum(1, np.maximum(0, (len(out) / SR - t)) / .8)
+        return _finish(out, name, lpf=1200, fade_in=.4, fade_out=.5)
+
     raise ValueError(name)
 
 
 NAMES = ["whoosh", "whoosh_down", "riser", "rewind", "pop", "pop_big", "boom", "slam", "thud", "clunk",
          "tick", "tick_loop", "reel", "clockspin", "counter", "reelstop", "clang", "ting", "sparkle", "chime",
          "notif", "fail", "bubbles", "desat", "boing", "sizzle", "crack", "shatter", "press", "steps", "laughs", "room",
-         "impact", "rubble", "run_steps", "bloop", "clink", "swish", "waves", "wind", "bed_curious"]
+         "impact", "rubble", "run_steps", "bloop", "clink", "swish", "waves", "wind", "bed_curious",
+         "rustle", "furnace", "drone", "crackle_rise", "murmur"]
 
 if __name__ == "__main__":
     import sys, soundfile as sf, os

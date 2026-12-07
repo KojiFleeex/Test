@@ -225,6 +225,9 @@ function makeMitt() {
   g.setPinch = (k, open = .55) => { idx.rotation.z = lerp(open, -.18, k); th.rotation.z = lerp(-open * .9, .3, k); };   // k=1: tips touch at ~(.058,0)
   g.setPoint = () => { idx.rotation.z = 0; th.rotation.z = 1.1; };
   g.pinchLocal = V(.058, -.001, .003);
+  // ink outline hull (cards have ink lines; the 3D mitts get a BackSide black shell)
+  const hullM = new THREE.MeshBasicMaterial({ color: '#1B1B1B', side: THREE.BackSide });
+  for (const m of [palm, idx.children[0], th.children[0]]) { const h = new THREE.Mesh(m.geometry, hullM); h.scale.setScalar(1.12); h.userData.outline = false; m.add(h); }
   g.visible = false; scene.add(g); return g;
 }
 const mittL = makeMitt(), mittR = makeMitt();
@@ -398,6 +401,7 @@ function reset(t) {
   if (labA.extras && labA.extras[2]) labA.extras[2].visible = false;
   if (glA.workers && glA.workers[0]) glA.workers[0].visible = false;
   for (const k in C) { const c = C[k]; c.visible = false; c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.set(1, 1, 1); c.ground = 0; c.fixedYaw = null; }
+  mittL.scale.setScalar(1); mittR.scale.setScalar(1);
   for (const o of allProps) o.visible = false; for (const o of lateProps) o.visible = false;
   dropHall.visible = true; dropHall.explode(-1); dropLab.visible = true; dropLab.explode(-1);
   dropFull.explode(-1); dropBroken.explode(-1);
@@ -862,13 +866,13 @@ const crackTc = (t) => t < CRACK_T ? -1 : t < HEAD_T ? dropBroken.crackDur * Mat
 {
   const t0 = K.oneW - PRE;
   dropFull.updateMatrixWorld(true); const tip = dropFull.tailTip().clone(), bulb = SNAP_P.clone();
-  const A = R.frameAt(bulb.clone().lerp(tip, .3), { size: .085, frac: .95, fov: 55, yaw: .4, dy: .02, screen: [.5, .52] });
-  const B = R.frameAt(bulb.clone().lerp(tip, .78), { size: .06, frac: .95, fov: 55, yaw: .12, dy: .01, screen: [.5, .45] });
+  const A = R.frameAt(bulb.clone().lerp(tip, .38), { size: .1, frac: .95, fov: 55, yaw: .45, dy: .02, screen: [.42, .5] });
+  const B = R.frameAt(bulb.clone().lerp(tip, .85), { size: .055, frac: .95, fov: 55, yaw: -.2, dy: .008, screen: [.34, .42] });
   const rig = R.flyTo(A, B, { dur: K.tail - t0 + .15, ease: R.ease.inOutSine, drift: .08, ...R.leadIn() });
   shot(t0, (T, t) => {
     reset(t);
     dropHall.visible = false; dropFull.visible = true;
-    mittL.visible = true; mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058, -.001, .003)).add(V(-RDR * .2, 0, 0));
+    mittL.visible = true; mittL.scale.setScalar(.62); mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058 * .62, -.001, .003)).add(V(-RDR * .2, 0, 0));
     place('king', HALL.king); act('king', t, { expr: 'neutral', pose: 'idle', gaze: 'D', blinkMode: 'lite' });
     renderer.toneMappingExposure = BASE.exposure * lerp(1, .88, ease(clamp((t - K.weak) / .6)));
     if (t > K.tail - .1) { const k = (t - K.tail + .1) % .55 / .55; tailRing.visible = true; tailRing.position.copy(tip); tailRing.rotation.set(0, 0, 0); tailRing.scale.setScalar(.8 + 1.8 * k); tailRing.material.opacity = 1 - k; }
@@ -877,15 +881,16 @@ const crackTc = (t) => t < CRACK_T ? -1 : t < HEAD_T ? dropBroken.crackDur * Mat
   }, { name: 'weak' });
 }
 // 22) SNAP macro insert: right fingers close on the thin thread ON "Snap", flick -> the tail breaks off and flies away.
+const MS = .62;   // macro mitt scale (smaller hands read as fingers, not marshmallows)
 function handsAt(t, broken) {
   // left mitt grips the bulb from the side; right mitt comes down from above and pinches the thread at BRK, then flicks it off
-  mittL.visible = true; mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058, -.001, .003)).add(V(-RDR * .2, 0, 0));
+  mittL.visible = true; mittL.scale.setScalar(MS); mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058 * MS, -.001, .003)).add(V(-RDR * .2, 0, 0));
   const kClose = ease(clamp((t - (K.snap - .16)) / .2));
-  const away = ease(clamp((t - SNAP_T) / .3));
-  mittR.visible = true; mittR.setPinch(kClose); mittR.rotation.set(0, 0, -PI / 2 - .7 * away);
-  mittR.position.copy(BRK).add(V(.001 + .05 * away, .058 + .03 * (1 - kClose) + .025 * away, -.003));
+  const away = ease(clamp((t - SNAP_T - .22) / .3)), kink = ease(clamp((t - SNAP_T) / .06));   // break: visible gap + kink held ~7 frames, then the flick
+  mittR.visible = true; mittR.scale.setScalar(MS); mittR.setPinch(kClose); mittR.rotation.set(0, 0, -PI / 2 - .7 * away);
+  mittR.position.copy(BRK).add(V(.001 + .05 * away + .0012 * kink, .058 * MS + .02 * (1 - kClose) + .025 * away + .0025 * kink, -.003));
   if (broken) {
-    mittR.updateMatrixWorld(true); const P = mittR.localToWorld(mittR.pinchLocal.clone()), f = -.7 * away, len = (9 - BROKEN_TAIL) * RDR;
+    mittR.updateMatrixWorld(true); const P = mittR.localToWorld(mittR.pinchLocal.clone()), f = -.22 * kink - .7 * away, len = (9 - BROKEN_TAIL) * RDR;
     tailPiece.visible = true; tailPiece.rotation.set(0, 0, f); tailPiece.position.copy(P).add(V(-Math.sin(f) * (len / 2 - .003), Math.cos(f) * (len / 2 - .003), 0));
   }
 }
@@ -893,8 +898,8 @@ VFX.impactBurst(SNAP_T, BRK.clone(), { scale: .03, sparks: 10, sparkColor: '#FFF
 VFX.emphasis(SNAP_T + .02, BRK.clone().add(V(-.008, 0, .004)), 'shock', { size: .016, dur: .35, group: 'snap' });
 {
   const t0 = K.snap - .04, brk = BRK.clone();
-  const A = R.frameAt(brk.clone().add(V(0, .008, 0)), { size: .07, frac: .95, fov: 55, yaw: .3, dy: .012, screen: [.5, .5] });
-  const B = R.frameAt(brk.clone().add(V(0, .002, 0)), { size: .055, frac: .95, fov: 55, yaw: .12, dy: .006, screen: [.5, .5] });
+  const A = R.frameAt(brk.clone().add(V(0, .004, 0)), { size: .095, frac: .95, fov: 55, yaw: .35, dy: .012, screen: [.5, .56] });
+  const B = R.frameAt(brk.clone().add(V(0, .0, 0)), { size: .075, frac: .95, fov: 55, yaw: .12, dy: .006, screen: [.5, .5] });
   const Cc = R.frameAt(SNAP_P.clone().lerp(brk, .45), { size: .07, frac: .95, fov: 55, yaw: -.1, dy: .01, screen: [.5, .5] });
   const rig = R.chain([
     { at: 0, rig: R.flyTo(A, B, { dur: SNAP_T - t0 + .35, ease: R.ease.inOutSine, drift: .06, ...R.leadIn() }) },
@@ -910,7 +915,7 @@ VFX.emphasis(SNAP_T + .02, BRK.clone().add(V(-.008, 0, .004)), 'shock', { size: 
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: SNAP_T, amp: .7 }]), VFX.zoomPunch(t, SNAP_T, { amount: .08, hold: .1, release: .25 }));
     flashExp(t, [SNAP_T], .2); post(t, 'snap');
     keyOn(brk, { k: 6, rim: 3 });
-    return { focus: brk, fx: MACRO_DOF };
+    return { focus: brk, fx: { dof: { farK: .65, nearK: 0, maxBlur: 30 } } };
   }, { cut: true, name: 'snap' });
 }
 // 23) X-RAY RACE (photoelastic cutaway, dissolve on "crack"): the crack creeps into the tension at the broken end, then on
@@ -933,23 +938,24 @@ const bigBullet = new THREE.Group(); scene.add(bigBullet); bigBullet.visible = f
   const ring = new THREE.Mesh(new THREE.CylinderGeometry(rr * 1.05, rr * 1.05, .004, 24), M('#8A5426', { metalness: .9, roughness: .4 })); ring.rotation.z = PI / 2; ring.position.x = L * .75; bigBullet.add(ring);
   const tr = new THREE.Mesh(new THREE.PlaneGeometry(.34, .012), new THREE.MeshBasicMaterial({ map: core.canvasTex(256, 16, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,240,210,.85)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   tr.position.x = L + .17; tr.userData.outline = false; bigBullet.add(tr); }
-const BUL_Y = XR_P.y + 2 * XR_S * 1.9;            // bullet flies level with the race, just above the bulb
+const BUL_Y = XR_P.y + .024;            // bullet flies level with the race, just above the bulb
 const T_RACE = K.racing, CREEP = .07;            // crack param when the race starts (front just inside the broken end)
 const xrCrack = (t) => t < K.crack2 + .1 ? 0 : t < T_RACE ? CREEP * ease(clamp((t - K.crack2 - .1) / (T_RACE - K.crack2 - .1))) : t < HEAD_T ? lerp(CREEP, C_HEAD, Math.pow(clamp((t - T_RACE) / (HEAD_T - T_RACE)), 1.1)) : Math.min(1, C_HEAD + (t - HEAD_T) * 1.2);
 const xrFrontX = (t) => XR_P.x + XR_S * (XR_Y0 + (1 - xrCrack(t)) * (XR_Y1 - XR_Y0));
 const XR_RUN = XR_S * (XR_Y1 - XR_SH);                                         // distance the front runs (broken end -> head)
 const bulletX = (t) => XR_TAIL - .53 * XR_RUN * (t - T_RACE) / (HEAD_T - T_RACE);   // level at the start, ~0.53x the front's speed
 VFX.speedLines(T_RACE, HEAD_T + .12, { mode: 'linear', angle: 0, strength: .6, speed: 2.5, group: 'race' });
-VFX.screenFlash(HEAD_T, { peak: .3, hold: .03, dur: .1, color: '#EAF4FF', group: 'race' });
 {
   const t0 = K.crack2 - PRE, mid = V((XR_HEAD + XR_TAIL) / 2, XR_P.y + .012, XR_P.z);
-  const A = R.frameAt(V(XR_TAIL - .06, XR_P.y, XR_P.z), { size: .17, frac: .95, fov: 55, yaw: -.12, dy: .01, screen: [.5, .5] });
+  const W0 = R.frameAt(mid.clone().add(V(.01, 0, 0)), { size: .32, frac: .95, fov: 55, yaw: -.1, dy: .012, screen: [.5, .5] });
+  const A = R.frameAt(V(XR_TAIL - .045, XR_P.y, XR_P.z), { size: .13, frac: .95, fov: 55, yaw: -.12, dy: .01, screen: [.5, .5] });
   const B = R.frameAt(mid, { size: .3, frac: .95, fov: 58, yaw: .1, dy: .015, screen: [.5, .5] });
-  const Cc = R.frameAt(mid.clone().add(V(-.04, 0, 0)), { size: .27, frac: .95, fov: 58, yaw: .2, dy: .02, screen: [.5, .5] });
+  const Cc = R.frameAt(mid.clone().add(V(-.03, 0, 0)), { size: .28, frac: .95, fov: 58, yaw: .2, dy: .02, screen: [.5, .5] });
   const rig = R.chain([
-    { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 55, scale: 1.12, dur: T_RACE - t0, ...R.leadIn() }) },
-    { at: T_RACE - t0 - .25, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: 55, scale: 1.12, dur: T_RACE - t0, ...R.leadIn() })(T_RACE - t0 - .25), B, { dur: .5, ease: R.ease.move, drift: .04 }) },
-    { at: T_RACE - t0 + .35, rig: R.flyTo(B, Cc, { dur: HEAD_T - T_RACE, ease: R.ease.inOutSine, drift: .05 }), blend: .2 },
+    { at: 0, rig: R.dolly({ from: W0.pos, look: W0.look, fov0: 55, scale: 1.05, dur: 1, ...R.leadIn() }) },
+    { at: .55, rig: R.flyTo(R.dolly({ from: W0.pos, look: W0.look, fov0: 55, scale: 1.05, dur: 1, ...R.leadIn() })(.55), A, { dur: .7, ease: R.ease.move, drift: .05 }) },
+    { at: T_RACE - t0 - .3, rig: R.flyTo(A, B, { dur: .5, ease: R.ease.move, drift: .04 }), blend: .15 },
+    { at: T_RACE - t0 + .3, rig: R.flyTo(B, Cc, { dur: HEAD_T - T_RACE, ease: R.ease.inOutSine, drift: .05 }), blend: .2 },
   ]);
   shot(t0, (T, t) => {
     reset(t); use('void'); setLook('polar');
@@ -967,8 +973,8 @@ VFX.screenFlash(HEAD_T, { peak: .3, hold: .03, dur: .1, color: '#EAF4FF', group:
 VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColor: '#FFFFFF', sparkSpeed: .8, puffs: 0, puffColor: '#F4F7FF', puffShade: '#C9D3E6', flash: false, flashColor: '#EAF4FF', group: 'burst' });
 {
   const t0 = HEAD_T + .04;
-  const A = R.frameAt(SNAP_P.clone().add(V(0, .012, 0)), { size: .05, frac: .95, fov: 55, yaw: .25, dy: .01, screen: [.5, .5] });
-  const B = R.frameAt(SNAP_P.clone().add(V(0, .02, 0)), { size: .09, frac: .95, fov: 58, yaw: .45, dy: .025, screen: [.5, .52] });
+  const A = R.frameAt(SNAP_P.clone().add(V(0, .012, 0)), { size: .06, frac: .95, fov: 55, yaw: .7, dy: .01, screen: [.6, .5] });
+  const B = R.frameAt(SNAP_P.clone().add(V(0, .02, 0)), { size: .1, frac: .95, fov: 58, yaw: .8, dy: .025, screen: [.58, .52] });
   const rig = R.flyTo(A, B, { dur: K.royalH - t0, ease: R.ease.outCubic, drift: -.04 });
   shot(t0, (T, t) => {
     reset(t);
@@ -978,7 +984,7 @@ VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColo
     mittL.setPinch(lerp(.52, .75, ease(clamp((t - HEAD_T) / .2))));
     place('king', HALL.king); act('king', t, { expr: t < HEAD_T + .2 ? 'worried' : 'shocked', pose: 'idle', blink: false });
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: HEAD_T, amp: 1.0 }]), VFX.zoomPunch(t, HEAD_T, { amount: .1, hold: .1, release: .3 }));
-    flashExp(t, [HEAD_T + .1], .18); bloom.strength = .22 + .18 * Math.exp(-Math.max(0, t - HEAD_T) * 5) * (t > HEAD_T ? 1 : 0);
+    flashExp(t, [HEAD_T + .1], .1); bloom.strength = .22 + .08 * Math.exp(-Math.max(0, t - HEAD_T) * 5) * (t > HEAD_T ? 1 : 0);
     post(t, 'burst'); keyOn(SNAP_P, { k: 6, rim: 3 });
     return { focus: SNAP_P, fx: MACRO_DOF };
   }, { cut: true, name: 'burst' });
@@ -986,14 +992,14 @@ VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColo
 // 25) "...that beat a royal hammer": the guard stares at his useless hammer, powder drifting past.
 {
   const t0 = K.royalH - .1, H = C.guard.hgt;
-  const A = fc(GUARD_POS, H, { size: 'ms', yaw: GY - .35, x: .45, fov: 74, height: 'chest' });
-  const B = fc(GUARD_POS, H, { size: 'mcu', yaw: GY - .1, x: .45, fov: 72 });
+  const A = fc(GUARD_POS, H, { size: 'ms', yaw: GY + .25, x: .45, fov: 74, height: 'chest' });
+  const B = fc(GUARD_POS, H, { size: .36, yaw: GY + .1, x: .42, fov: 72, eyeY: .26 });
   const rig = R.flyTo(A, B, { dur: K.turns - t0 + .4, ease: R.ease.inOutSine, drift: .07, ...R.leadIn() });
   shot(t0, (T, t) => {
     reset(t);
     place('guard', GUARD_POS); C.guard.fixedYaw = null;
     act('guard', t, { expr: 'shocked', pose: 'swing_down', blinkAt: [K.hammerB + .05] });
-    placeHammer(bigHammer, C.guard, { pose: 'swing_down', angle: -1.15 - .25 * ease(clamp((t - K.hammerB) / .3)) });
+    placeHammer(bigHammer, C.guard, { pose: 'swing_down', angle: -.3 - .6 * ease(clamp((t - K.hammerB) / .35)) });   // holds it up, staring; droops on "hammer"
     place('court', HALL.court); act('court', t, { expr: 'shocked', pose: 'cheeks', blink: false });
     runCam(rig, T); post(t, 'guardEnd');
   }, { cut: true, name: 'guardEnd' });
@@ -1019,8 +1025,8 @@ const powderFall = VFX.ambient('snow', new THREE.Box3(V(SNAP_P.x - .03, SNAP_P.y
 // 27) HARD CUT on "pinch": the shocked King (hop, shock lines), powder drifting, camera still pushing.
 {
   const t0 = K.pinch, H = C.king.hgt;
-  const A = fc(HALL.king, H, { size: 'ms', yaw: .95, fov: 76, x: .42 });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 72, scale: 1.25, dur: DUR - t0 + .5, ease: R.ease.outCubic, drift: .08, roll: .03, ...R.leadIn(.15) });
+  const A = fc(HALL.king, H, { size: 'ms', yaw: .95, fov: 76, x: .42, eyeY: .4 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 72, scale: 1.1, dur: DUR - t0 + .5, ease: R.ease.outCubic, drift: .08, roll: .03, ...R.leadIn(.15) });
   shot(t0, (T, t) => {
     reset(t);
     place('king', HALL.king); act('king', t, { expr: 'shocked', pose: 'cheeks', hop: { t0: t0 + .02, h: .08 }, blink: false });
