@@ -223,3 +223,17 @@ const roundRect = (g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
 };
+
+/** Warm practical light for night shots (QA_v2 gap 1): hanging/standing lantern card, 300 x 500 canvas.
+ *  Pair it with an Overlay2D `glow` cue (col "rgba(255,190,90,0.9)", r ~ 0.6 x lantern height on screen) and a
+ *  bloom-friendly emissive card. 2 of 3 night shots should carry one warm practical against the blue. */
+export const fxLantern = (p: Pen, lit = 1, hanging = true) => {
+  const brass = "#c8902e", glass = lit > 0 ? "#ffd27a" : "#9a8a6a";
+  if (hanging) p.stroke([[150, 0], [150, 90]], 8);
+  p.ell(150, 100, 26, 18, null, 7);                                   // ring
+  p.poly([[95, 130], [205, 130], [180, 165], [120, 165]], brass, 8);  // cap
+  p.poly([[110, 165], [190, 165], [200, 360], [100, 360]], glass, 8); // glass body
+  if (lit > 0) { p.g.save(); p.g.globalAlpha = 0.6 * lit; p.ell(150, 265, 30, 60, "#fff6d8", 0); p.g.restore(); } // flame core
+  p.stroke([[150, 165], [150, 360]], 6);                              // frame bars
+  p.poly([[90, 360], [210, 360], [200, 395], [100, 395]], brass, 8);  // base
+};
