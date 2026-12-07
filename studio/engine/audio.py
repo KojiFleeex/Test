@@ -438,7 +438,7 @@ def downsampled_gain(g_fn, x, att, rel, hop=48):
 # voice: HPF 75 Hz, low-shelf-ish cut, 3:1 compression
 voice = bq(voice, "highpass", 75)
 voice = peq(voice, 120, -2, .7)
-voice = peq(voice, 6500, CUES.get("deess_db", -3.5), 2.0)   # tame TTS sibilance (review r1: 5-9 kHz only 7 dB under mids)
+voice = peq(voice, 6500, CUES.get("deess_db", -5), 1.6); voice = peq(voice, 4200, -1.2, 1.0)   # tame TTS sibilance (review r1: 5-9 kHz only 7 dB under mids)
 venv10 = env_follow(voice, .01)
 thr = np.percentile(venv10[venv10 > 1e-4], 55)
 def comp_gain(e):
@@ -454,9 +454,9 @@ talk = np.clip(vrms / (np.percentile(vrms, 60) + 1e-9), 0, 1)
 
 # SFX bus: HPF 80, LPF 10k, -4 dB @3.5k, duck -3 dB under voice, peak ceiling voice_peak - 3 dB (was -6; soundedit rec.)
 fx = bq(fx, "highpass", 80); fx = bq(fx, "lowpass", 10000)
-fx = peq(fx, 3500, -2, .9); fx = peq(fx, 6500, 2.5, .8)   # r1: SFX top end was 25 dB down -> dull
+fx = peq(fx, 3500, -2, .9); fx = peq(fx, 6500, 4, .8)   # r1: SFX top end was 25 dB down -> dull
 dk = downsampled_gain(lambda xs: 1 - (1 - 10 ** (-3 / 20)) * xs, talk, .01, .15)
-fx = fx * CUES.get("fx_gain", 0.92) * dk
+fx = fx * CUES.get("fx_gain", 1.1) * dk
 ceil = np.max(np.abs(voice)) * 10 ** (-3 / 20)
 fx = fx * downsampled_gain(lambda xs: np.minimum(1, ceil / (np.maximum.reduceat(np.abs(fx), np.arange(0, len(fx), 48))[:len(xs)] + 1e-9)), fx, .002, .05)
 
@@ -473,11 +473,14 @@ if mb:
     bed[:len(m)] = m
     fo = int(mb.get("fade_out", .5) * SR); bed[N - fo:] *= np.linspace(1, 0, fo)
     bed = bq(bed, "highpass", mb.get("hpf", 70), 4)
-    for f0, g, q in mb.get("peq", []): bed = peq(bed, f0, g, q)   # e.g. presence lift so the bed survives phone speakers
+    for f0, g, q in mb.get("peq", []): bed = peq(bed, f0, g, q)
+    if mb.get("level", 0):   # slow leveller: lifts the quiet gaps of a staccato bed (ratio ~ 1/(1-level)), max +12 dB
+        be = env_follow(bed, .25); ref = np.percentile(be[be > 1e-5], 70)
+        bed = bed * downsampled_gain(lambda xs: np.clip((ref / (xs + 1e-6)) ** mb["level"], .7, 4.0), be, .02, .25)   # e.g. presence lift so the bed survives phone speakers
     bed *= 10 ** ((meter0.integrated_loudness(voice) + mb.get("lu_re_voice", -20) - meter0.integrated_loudness(bed)) / 20)
     bed *= downsampled_gain(lambda xs: 1 - (1 - 10 ** (-mb.get("duck_db", 2) / 20)) * xs, talk, .08, .5)
     tl = mb.get("tail_s", 4); t = np.arange(N) / SR
-    bed *= 10 ** (mb.get("tail_db", 4) / 20 * np.clip((t - (N / SR - tl)) / 1.5, 0, 1))
+    bed *= 10 ** (mb.get("tail_db", 4) / 20 * np.clip((t - (N / SR - tl)) / 2.5, 0, 1))
     print("music bed LU re voice:", round(meter0.integrated_loudness(bed) - meter0.integrated_loudness(voice), 1))
 
 mix = voice + fx + mus + bed

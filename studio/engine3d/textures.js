@@ -109,7 +109,7 @@ function finish(N, key, H, alb, rough, { normalStrength = 2, bake = .35, bakeDir
   const mk = (img, srgb) => {
     const c = document.createElement('canvas'); c.width = c.height = N; c.getContext('2d').putImageData(img, 0, 0);
     const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
   };
   return { key, size: N, map: mk(aimg, true), normalMap: mk(nimg, false), roughnessMap: mk(rimg, false), canvas: null };
 }

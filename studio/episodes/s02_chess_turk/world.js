@@ -127,7 +127,7 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 // ================= grade per location =================
 const LOOK = {
   hall: { exposure: 1.02, contrast: 1.12, sat: 1.12, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [1.0, .99, .97] },
-  road: { exposure: 1.0, contrast: 1.1, sat: 1.1, gain: 1.0, gamma: 1.0, lift: .04, vignette: .22, tint: [.96, .99, 1.06] },
+  road: { exposure: .97, contrast: 1.12, sat: 1.14, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
   study: { exposure: 1.08, contrast: 1.16, sat: 1.05, gain: 1.04, gamma: .95, lift: .05, vignette: .32, tint: [.9, .96, 1.12] },
   inside: { exposure: 1.1, contrast: 1.14, sat: 1.08, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
 };
@@ -148,7 +148,7 @@ function reset(t) {
   FIG.setLook('turk|neutral|idle');
   for (const o of [mitt, handCandle, glowSpr]) o.visible = false; handCandleL.intensity = 0;
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
-  keyL.intensity = 0; bloom.strength = .33; bloom.threshold = .88; bloom.radius = .55; coolFill.intensity = .5;
+  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .84; bloom.radius = .6; coolFill.intensity = .85;
 }
 const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
 const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
@@ -211,10 +211,10 @@ const QbadA = sq(4, 3);
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.machine1 + .2, ease: R.ease.inOutSine });
   shot(0, (T, t) => {
     reset(t);
-    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.cheated - .25 ? 'point' : 'idle', punch: { t0: K.cheated - .25 }, gaze: 'D', blinkMode: 'lite' });
-    arcMove(Q, Qh, Qbad, t, K.cheated - .05, .55, .02);
+    place('nap', S.nap); act('nap', t, { talk: TALK, expr: 'smug', pose: t > K.cheated - .25 ? 'point' : 'idle', punch: { t0: K.cheated - .25 }, gaze: 'D', blinkMode: 'lite' });
+    arcMove(Q, Qh, Qbad, t, K.cheated - .05, .55, .12);
     runCam(rig, T); post(t, 'hookNap');
-    return { focus: headOf('nap', S.nap), fx: HALL_FX };
+    return { focus: t > K.cheated - .35 ? Q.getWorldPosition(V(0, 0, 0)) : headOf('nap', S.nap), fx: HALL_FX };
   }, { cut: true, name: 'hookNap' });
 }
 // 1b) HOOK b: low angle on the Turk; on "swept" its arm sweeps the board, pieces fly at camera.
@@ -378,7 +378,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.1, dur: 1.4, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
-    place('frank', S.opp); act('frank', t, { expr: t > K.franklin + .3 ? 'happy' : 'neutral', pose: 'think', gaze: 'D', blinkMode: 'lite' });
+    place('frank', S.opp); act('frank', t, { talk: TALK, expr: t > K.franklin + .3 ? 'happy' : 'neutral', pose: 'think', gaze: 'D', blinkMode: 'lite' });
     figAct(t, { expr: 'smug', pose: 'strike', gaze: 'D' });
     runCam(rig, T); post(t, 'franklin');
     return { focus: headOf('frank', S.opp), fx: HALL_FX };
@@ -390,10 +390,10 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const from = V(.6, 0, 5.5), to = S.nap;
   const camP = [-1.45, .5, 1.75];
   const napAt = (t) => { const u = clamp((t - (t0 - .2)) / (K.napT - .05 - (t0 - .2))); return from.clone().lerp(to, u); };
-  const rig = T => { const t = t0 + T, n = napAt(t); const k = R.ease.smoother(T / (K.himself - t0)); return R.state([camP[0] + .25 * k, camP[1] + .1 * k, camP[2] + .15 * k], [n.x, 1.25 + .1 * (1 - k), n.z], 62 - 6 * k); };
+  const rig = T => { const t = t0 + T, n = napAt(t); const k = R.ease.smoother(T / (K.himself - t0 + .5)); return R.state([camP[0] + .15 * k, camP[1] + .05 * k, camP[2] + .1 * k], [n.x, 1.25 + .1 * (1 - k), n.z], 60 - 3 * k); };
   shot(t0, (T, t) => {
     reset(t);
-    place('nap', from); act('nap', t, { expr: 'smug', pose: t > K.napT ? 'point' : 'hips', walk: { from: [from.x, from.z], to: [to.x, to.z], t0: t0 - .2, t1: K.napT - .05, face: false }, blinkMode: 'lite' });
+    place('nap', from); act('nap', t, { talk: TALK, expr: 'smug', pose: t > K.napT ? 'point' : 'hips', walk: { from: [from.x, from.z], to: [to.x, to.z], t0: t0 - .2, t1: K.napT - .05, face: false }, blinkMode: 'lite' });
     figAct(t, { expr: t > K.himself ? 'smug' : 'neutral', pose: 'idle', gaze: 'R' });
     runCam(rig, T); post(t, 'napEnter');
     return { focus: headOf('nap', C.nap.position), fx: HALL_FX };
@@ -406,7 +406,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 50, scale: 1.12, dur: 1.6, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
-    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.illegal - .25 ? 'point' : 'idle', punch: { t0: K.illegal - .25 }, gaze: t > K.illegal + .3 ? 'L' : 'D', blinkMode: 'lite' });
+    place('nap', S.nap); act('nap', t, { talk: TALK, expr: 'smug', pose: t > K.illegal - .25 ? 'point' : 'idle', punch: { t0: K.illegal - .25 }, gaze: t > K.illegal + .3 ? 'L' : 'D', blinkMode: 'lite' });
     arcMove(Q, Qh, QbadA, t, K.illegal - .05, .5, .015);
     figAct(t, { expr: 'neutral', pose: 'idle', gaze: 'D' });
     runCam(rig, T); post(t, 'cheat1');
@@ -417,7 +417,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
 function boardCU(t0, look = boardW(.05, 0, .05)) {
   const A = R.frameAt(look, { size: .34, frac: .95, fov: 46, yaw: .5, dy: .26, screen: [.5, .56] });
   const B = R.frameAt(look, { size: .28, frac: .95, fov: 46, yaw: .35, dy: .2, screen: [.5, .56] });
-  return R.flyTo(A, B, { dur: 1.3, ease: R.ease.inOutSine, drift: .03 });
+  return R.flyTo(A, B, { dur: 1.3, ease: R.ease.fly, drift: .03 });
 }
 function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approaching from the Turk's side (-Z)
   mitt.visible = true; mitt.setPinch(pinch); mitt.rotation.set(0, rotY, -.35);
@@ -476,11 +476,11 @@ function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approa
 const NB = pieceAt(2, 5);
 {
   const t0 = K.third - .05;
-  const A = fc(S.nap, C.nap.hgt, { size: 'mcu', yaw: PI + .6, x: .5, fov: 44, eyeY: .33, height: 'high' });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.25, dur: K.turkC - t0 + .1, ease: R.ease.inOutSine });
+  const A = fc(S.nap, C.nap.hgt, { size: 'ms', yaw: PI - .75, x: .58, fov: 40, eyeY: .33, height: 'low' });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 40, scale: 1.12, dur: K.turkC - t0 + .1, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t); Q.visible = false;
-    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: 'point', gaze: 'D', blinkMode: 'lite' });
+    place('nap', S.nap); act('nap', t, { talk: TALK, expr: 'smug', pose: 'point', gaze: 'D', blinkMode: 'lite' });
     arcMove(NB, NB.userData.home, sq(6, 1), t, K.third + .15, .5, .03);
     figAct(t, { expr: 'angry', pose: 'idle', gaze: 'D', fx: false });
     runCam(rig, T); post(t, 'cheat3');

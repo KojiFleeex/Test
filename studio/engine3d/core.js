@@ -71,7 +71,7 @@ export function canvasTex(w, h, draw, rep = [1, 1]) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 16;
   return t;
 }
 export const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, ...o });
@@ -120,7 +120,7 @@ export async function preloadCards(list, drawFn) {
     img.onload = () => {
       const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
       c.getContext('2d').drawImage(img, 0, 0);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
       cardTexCache[key] = t; res();
     };
     img.onerror = rej;
@@ -161,7 +161,7 @@ export function buildCaptionChunks(TL) {
       const core = w.w.replace(/[^A-Za-z0-9']/g, '');
       const next = seg.words[i + 1];
       const len = cur.map(x => x.w.trim()).join(' ').length + (next ? 1 + next.w.trim().length : 0);
-      const shortMerge = core.length <= 3 && next && !/[.,?!:;]$/.test(w.w.trim()) && cur.length < 3 && len <= 16;
+      const shortMerge = core.length <= 3 && next && !/[.,?!:;]$/.test(w.w.trim()) && cur.length < 3 && len <= 12;
       if (!shortMerge) flush();
     });
     flush();
@@ -171,8 +171,8 @@ export function buildCaptionChunks(TL) {
     const c = chunks[i], n = chunks[i + 1];
     if (n.start - c.start < .3) {
       const txt = c.text + ' ' + n.text;
-      if (txt.length <= 13 && !/[.?!]$/.test(c.text)) { chunks.splice(i, 2, { text: txt, start: c.start, end: n.end }); i--; continue; }
-      const prev = chunks[i - 1], pull = Math.min(.08, prev ? c.start - prev.start - .3 : .08);
+      if (txt.length <= 11 && txt.split(' ').length <= 2 && !/[.?!]$/.test(c.text)) { chunks.splice(i, 2, { text: txt, start: c.start, end: n.end }); i--; continue; }
+      const prev = chunks[i - 1], pull = Math.min(.18, .3 - (n.start - c.start), prev ? c.start - prev.start - .3 : .18);
       if (pull > 0) c.start -= pull;
     }
   }

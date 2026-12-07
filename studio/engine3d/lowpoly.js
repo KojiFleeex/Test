@@ -230,7 +230,7 @@ function face(expr, r, o, skinC) {
   const ex = 62, ey = cy + 14, by = cy - 40, my = cy + 90;
   const angry = expr === 'angry';
   let s = '';
-  const wEye = (x, y, px, py) => poly(hexE(x, y, 24, 29), '#FFFFFF', stroke(6)) + poly(hexE(x + px, y + 3 + py, 12, 18), INK);
+  const wEye = (x, y, px, py) => poly(hexE(x, y, 24, 29), '#FFFFFF', stroke(r.specs ? 3 : 6)) + poly(hexE(x + px, y + 3 + py, 15, 21), INK);
   const hl = (x, y) => poly([[x - 8, y - 12], [x, y - 12], [x - 4, y - 4]], '#FFFFFF');
   const eye = (x, sd) => {
     switch (expr) {
@@ -255,7 +255,7 @@ function face(expr, r, o, skinC) {
     const x = cx + sd * ex, h = expr === 'shocked' ? 44 : 30, yl = expr === 'shocked' ? ey - 4 : ey;
     s += poly([[x - 36, yl - h], [x + 36, yl - h], [x + 36, yl], [x - 36, yl]], skinC) + line([[x - 26, yl], [x + 26, yl]], 8);
   }
-  const BR = { neutral: [4, 0], happy: [-10, -6], laugh: [-14, -10], shocked: [-34, -28], smug: null, angry: [26, -10], worried: [-20, 8], sad: [-16, 10], sleepy: [8, 6] }[expr] || [4, 0];
+  const BR = { neutral: [6, -2], happy: [-10, -6], laugh: [-14, -10], shocked: [-34, -28], smug: null, angry: [26, -10], worried: [-20, 8], sad: [-16, 10], sleepy: [8, 6] }[expr] || [4, 0];
   const brow = (sd, bi, bo) => { const xi = cx + sd * 26, xo = cx + sd * 92; return poly([[xi, by + bi - 10], [(xi + xo) / 2, by + (bi + bo) / 2 - 18], [xo, by + bo - 7], [xo - sd * 4, by + bo + 9], [(xi + xo) / 2, by + (bi + bo) / 2 + 2], [xi, by + bi + 10]], INK); };
   s += BR ? brow(-1, ...BR) + brow(1, ...BR) : brow(-1, 6, 4) + brow(1, -24, -30);
 
@@ -355,7 +355,7 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   const { cx, cy, rx, ry } = HEAD;
   const seed = seedOf(role);
   const angry = expr === 'angry';
-  const SKINS = ['#F6CDA2', '#F2C294', '#F8D6B4', '#E9B88A', '#F4CAA8'];
+  const SKINS = ['#F9C998', '#F2C294', '#F8D6B4', '#E9B88A', '#F4CAA8'];
   const skin = angry ? ANGRY : (r.skin || SKINS[seed % SKINS.length]);
   const dress = r.costume === 'dress', robe = r.costume === 'robe';
   const hw = r.hw, flare = dress ? 54 : robe ? 14 : 0;
@@ -379,7 +379,7 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
     const up = (legs === 'w2' && sd === -1) || (legs === 'w3' && sd === 1);
     if (up) { x1 = cx + sd * (lx - 6); fy = footY - 62; kx = x0 + sd * 70; ky = legTop + 90; }
     else if (legs === 'w2' || legs === 'w3') { x1 = cx + sd * (lx - 4); kx = x0 - sd * 6; }
-    s += limb([[x0, legTop], [kx, ky], [x1, fy - 14]], r.legs, 24);
+    s += limb([[x0, legTop], [kx, ky], [x1, fy - 14]], /^#(F2F2F2|EDEDED|F2F2F2)$/i.test(r.legs) ? '#E6E1D2' : r.legs, 24);
     s += gem([[x1 - sd * 18, fy - 22], [x1 + sd * 18, fy - 24], [x1 + sd * 46, fy - 4], [x1 + sd * 40, fy + 10], [x1 - sd * 18, fy + 10]], r.shoe, { depth: .5, seed: seed + sd, w: 6 });
   }
   s += hairBack(r, seed);

@@ -82,7 +82,7 @@ export function ptex(key, w, h, draw, rep = [1, 1], srgb = true) {
   let t = _tex.get(key);
   if (!t) {
     const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-    t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; _tex.set(key, t);
+    t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; _tex.set(key, t);
   }
   if (rep[0] !== 1 || rep[1] !== 1) { const k2 = key + '@' + rep; if (!_tex.has(k2)) { const c = t.clone(); c.repeat.set(...rep); c.needsUpdate = true; _tex.set(k2, c); } return _tex.get(k2); }
   return t;

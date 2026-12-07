@@ -55,8 +55,8 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
       // top cartouche
       g.beginPath(); g.moveTo(x + pw / 2 - 50, y); g.quadraticCurveTo(x + pw / 2, y - 46, x + pw / 2 + 50, y); g.stroke();
     };
-    panel(70, 140, w - 140, 560, '#CFE0D2');
-    panel(90, 790, w - 180, 170, '#E7DCC6');
+    panel(70, 140, w - 140, 560, '#9CCBB6');
+    panel(90, 790, w - 180, 170, '#E9D2A8');
     g.fillStyle = 'rgba(0,0,0,.06)'; g.fillRect(0, 980, w, 44);
   }, [1, 1]);
   const wallM = new THREE.MeshStandardMaterial({ map: wallT, roughness: .85 });
@@ -422,7 +422,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     for (const k in sets) sets[k].visible = (k === name);
     if (!sunL) return;
     if (name === 'hall') { sunL.position.copy(D.pos); sunL.target.position.copy(D.tgt); sunL.intensity = D.int; sunL.color.copy(D.col); hemi.intensity = D.hemi; scene.fog.color.set('#E9DCC8'); scene.fog.near = 16; scene.fog.far = 60; scene.background = new THREE.Color('#E9DCC8'); }
-    if (name === 'road') { sunL.position.set(ROAD[0] + 30, 40, ROAD[2] + 20); sunL.target.position.set(ROAD[0], 0, ROAD[2] - 10); sunL.intensity = 2.6; sunL.color.set('#FFE2B0'); hemi.intensity = .7; scene.fog.color.set('#CFE0EE'); scene.fog.near = 40; scene.fog.far = 220; scene.background = new THREE.Color('#9CC4EA'); }
+    if (name === 'road') { sunL.position.set(ROAD[0] + 36, 14, ROAD[2] - 26); sunL.target.position.set(ROAD[0], 0, ROAD[2] - 6); sunL.intensity = 2.5; sunL.color.set('#FFB27A'); hemi.intensity = .55; scene.fog.color.set('#D9C2B8'); scene.fog.near = 40; scene.fog.far = 220; scene.background = new THREE.Color('#9CC4EA'); }
     if (name === 'study') { sunL.position.set(STUDY[0] + 3, 6, STUDY[2] + 4); sunL.target.position.set(STUDY[0], 0, STUDY[2]); sunL.intensity = .35; sunL.color.set('#8FA0E8'); hemi.intensity = .22; scene.fog.color.set('#1A1A2A'); scene.fog.near = 8; scene.fog.far = 30; scene.background = new THREE.Color('#1A1A2A'); }
     sunL.target.updateMatrixWorld();
   }

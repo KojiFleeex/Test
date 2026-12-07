@@ -136,3 +136,17 @@ Save usage: compare with stills / short clips (`--from X --dur Y`), not full ren
   Then one clean full render, glitch scan, mux −14 LUFS, 4K upscale, send to the user, commit + push.
 - Ref material: `~/.claude/skills/cartoon-3d-short/references/{frames,sheets,reports}` (installed by the env setup script).
 - `episodes/s02_chess_turk/video_noaudio_bean_v1.mp4` (not committed) = the delivered bean-style render.
+
+### Review loop status (after round 2, 2026-12-07)
+Scores r1 -> r2: characters-design 7->8, captions 7->8, vfx-polish 7->7.5, story-pacing 7->7, composition 6->7,
+camera 5.5->6.5, world-detail 6.5->6.5, animation 5.5->6.5, lighting 6->6.5, integration 6->6.5, sound 6->6.
+Reports: scratchpad `review/reports/<topic>.md` and `<topic>_r2.md` (scratchpad, not durable).
+Applied after r2: pupils 15x21, skin #F9C998 first tone, neutral brows, off-white stockings; captions chunk len<=12,
+merge <=11 chars/2 words, pull up to .18 s; hook queen arcs .12 high with focus on it; napEnter slower; cheat3 low
+'ms' from the other side; putBack flyTo ease.fly; Napoleon/Franklin talk; wall panels #9CCBB6/#E9D2A8; anisotropy 16;
+sharpen .5; interiorWarm maxBlur 13; road golden-hour sun; bloom .38/.84/.6; coolFill .85; audio: de-ess −5 @6.5k,
+−1.2 @4.2k, fx gain 1.1 + 4 dB @6.5k, bed peq 1.8k +8/4k +5, bed leveller (level .45), tail 5 s/+5 dB, fade 1.0.
+Still open (largest gaps): ROAD set variety (layered hills/trees/sky, foreground bush), hall light shaping (window
+shafts, floor pools), study warm lamp pool, more crowd spots + staggered crowd reactions, napoleon MCU repetition
+(napEnter low full-body), clue plant at the doors beat (knock SFX + '?' emphasis on a courtier), orbit/crane shot,
+card skin luma (+10 %), cool-dominant frames (~20 %). Dissolve stays 13 frames (measured on refs).
