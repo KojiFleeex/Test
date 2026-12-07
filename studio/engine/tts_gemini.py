@@ -1,7 +1,7 @@
 """Post-process a Gemini TTS narration (Google AI Studio, made with the free-voice skill) into
 voice.wav + timeline.json, in the same format as tts.py / tts2.py.
 
-    python3 engine/tts_gemini.py episodes/<ep> raw_gemini.wav [--maxp 0.15] [--tempo 1.0] [--clean]
+    python3 engine/tts_gemini.py episodes/<ep> raw_gemini.wav [--maxp 0.15] [--tempo 1.0] [--clean | --natural]
 
 Steps: mono 24 kHz -> trim -> cap pauses (maxp) -> optional tempo (pitch-preserving, ffmpeg atempo)
 -> master (EQ, de-ess, compression, -16 LUFS) -> Parakeet ASR word timings for the whole script,
@@ -39,7 +39,9 @@ def main():
             sf.write(a, x, SR)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", f"atempo={tempo}", b], check=True)
             x, _ = sf.read(b); x = x.astype(np.float32)
-    if "--clean" in sys.argv:  # v5b anti-hiss master: no presence lift, stronger 2-pass de-ess, -4 dB shelf >6.5k, LPF 10.5k
+    if "--natural" in sys.argv:  # v5b (user preferred the raw Gemini sound): no presence lift, no de-ess, only HPF/comp/loudness
+        x = tts2.master(x, SR, presence=0.0, deess=0.0)
+    elif "--clean" in sys.argv:  # v5b anti-hiss master: no presence lift, stronger 2-pass de-ess, -4 dB shelf >6.5k, LPF 10.5k
         x = tts2.master(x, SR, presence=0.0, deess=10.0, ds_thr=7.0, ds_lo=4500, hshelf=-4.0, lpf=10500)
     else:
         x = tts2.master(x, SR)
