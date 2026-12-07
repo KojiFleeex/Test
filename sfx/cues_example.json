@@ -1,0 +1,4 @@
+[
+  {"time": 3.0, "query": "ceramic pot shatter", "volume": 0.6},
+  {"time": 10.0, "query": "distant thunder rumble", "volume": 0.5, "max_seconds": 8}
+]
