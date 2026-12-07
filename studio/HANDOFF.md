@@ -81,3 +81,17 @@
 - Credits: `studio/ATTRIBUTION.md` and `episodes/s01_glass_drop/credits.txt`.
 - v5 delivered as `out/s01_glass_drop_SHORT_v5.mp4`: −14.0 LUFS, x264 CRF 20 with a 14 Mbit/s cap (~104 MB). The stream-copy master is 206 MB.
 - Python deps for audio.py: `pip install soundfile scipy pyloudnorm`.
+
+## v5b status (2026-12-07, supersedes v5)
+- **Voice:** now Gemini "Algenib" (user pick), replacing Fenrir.
+  - Brisk-pace take, made with the free-voice skill.
+  - Built with `tts_gemini.py ... --maxp 0.15 --tempo 1.045 --natural`. The user preferred the raw sound, so there is no de-ess or presence lift; `--clean` is an alternative.
+  - Padded to 58.34 s, ending 0.26 s after "pinch".
+  - Parakeet ASR model: sherpa-onnx release `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8` (set PARAKEET_DIR).
+  - The Gemini key is NOT in the repo; the user supplies it per session.
+- **Music:** "Sneaky Snitch" by Kevin MacLeod (CC BY 4.0, credit required). The user rejected the ambient track and wanted pizzicato.
+- **Picture:** the user found v5 washed out. Fixes:
+  - PNG frame grabs instead of JPEG q92;
+  - part encode at CRF 12;
+  - grain .012 (was .03) and sharpen .55 (was .4).
+- **Delivery:** `out/s01_glass_drop_SHORT_v5b.mp4`: x264 CRF 16 slow with no bitrate cap (~111 MB), −14.1 LUFS. Do not cap the bitrate, because that made v5 look smeared.
