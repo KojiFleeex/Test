@@ -314,7 +314,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
   const road = new THREE.Group(); road.name = 'road'; road.position.set(...ROAD); scene.add(road);
   const roadA = {};
   {
-    const skyT = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3E7FD2'); gr.addColorStop(.55, '#9CC4EA'); gr.addColorStop(1, '#F2E2C4'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const skyT = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4F6FC0'); gr.addColorStop(.42, '#9DA9D8'); gr.addColorStop(.62, '#F4B98E'); gr.addColorStop(.8, '#FFDCA0'); gr.addColorStop(1, '#FFF0C8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
     const sky = mesh(road, new THREE.SphereGeometry(180, 32, 16), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, toneMapped: false }), 0, 0, 0, false); sky.userData.noOutline = true;
     const grassT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#7DAF4E'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2200; i++) { g.fillStyle = R() < .5 ? '#6E9F42' : '#8DBE5A'; g.fillRect(R() * w, R() * h, 3, 8); } }, [30, 30]);
     const ground = mesh(road, new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1 })); ground.rotation.x = -PI / 2;
@@ -322,10 +322,19 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     const rd = mesh(road, new THREE.PlaneGeometry(4, 300), new THREE.MeshStandardMaterial({ map: dirtT, roughness: 1 }), 0, .01, -100); rd.rotation.x = -PI / 2;
     // hills
     const hillM = new THREE.MeshStandardMaterial({ color: '#6FA34A', roughness: 1 }), hillM2 = new THREE.MeshStandardMaterial({ color: '#86B85C', roughness: 1 });
-    for (let i = 0; i < 16; i++) { const x = (R() < .5 ? -1 : 1) * (14 + R() * 70), z = -20 - R() * 140, r = 10 + R() * 22; const h = Sp(road, r, i % 2 ? hillM : hillM2, x, -r * .55, z); h.scale.y = .55; }
+    // low-poly hill layers (flat-shaded facets match the low-poly cast); colour fades toward the dusk sky with distance
+    const flatM = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, flatShading: true });
+    const LAY = [{ n: 16, d0: 26, d1: 60, r0: 8, r1: 16, c: ['#5F9A3E', '#76AE4C'] }, { n: 16, d0: 60, d1: 110, r0: 14, r1: 26, c: ['#6F9A6A', '#83A870'] }, { n: 14, d0: 110, d1: 170, r0: 22, r1: 40, c: ['#8E95B8', '#A3A5C4'] }];
+    for (const L of LAY) { const ms = L.c.map(flatM); for (let i = 0; i < L.n; i++) { const ang = (i + R() * .6) / L.n * TAU, d = L.d0 + R() * (L.d1 - L.d0), x = Math.cos(ang) * d, z = -20 + Math.sin(ang) * d, r = L.r0 + R() * (L.r1 - L.r0);
+      if (Math.abs(x) < r + 6) continue; const h = mesh(road, new THREE.IcosahedronGeometry(r, 1), ms[i % 2], x, -r * .12, z); h.scale.y = .5; h.rotation.y = R() * TAU; } }
+    void hillM; void hillM2;
+    // roadside bushes + flower dots (foreground depth layers for the tracking shot)
+    const bushM = [flatM('#3E7A34'), flatM('#4F8F3A'), flatM('#2F6A2C')], flowerM = [M('#F2D04A'), M('#E86A6A'), M('#F4F1EA')];
+    for (let i = 0; i < 46; i++) { const side = i % 2 ? 1 : -1, x = side * (2.4 + R() * 3.2), z = 8 - i * 1.6 - R(), r = .35 + R() * .5; const b = mesh(road, new THREE.IcosahedronGeometry(r, 0), bushM[i % 3], x, r * .55, z); b.scale.y = .75; b.rotation.y = R() * TAU;
+      if (i % 3 === 0) for (let j = 0; j < 4; j++) mesh(road, new THREE.IcosahedronGeometry(.07, 0), flowerM[(i + j) % 3], x + (R() - .5) * 1.2, .08, z + (R() - .5) * 1.2); }
     // trees
-    const trunkM = M('#6B4226'), leafA = M('#3F7F3A'), leafB = M('#5A9A44');
-    const tree = (x, z, s = 1) => { const g = new THREE.Group(); Cy(g, .12, .18, 1.6, trunkM, 0, .8, 0, 8); const a = Sp(g, 1.1, leafA, 0, 2.3, 0); a.scale.set(1, 1.15, 1); Sp(g, .75, leafB, .45, 2.8, .2); put(road, g, x, 0, z, R() * TAU, s); };
+    const trunkM = M('#6B4226'), leafA = new THREE.MeshStandardMaterial({ color: '#3F7F3A', roughness: 1, flatShading: true }), leafB = new THREE.MeshStandardMaterial({ color: '#5A9A44', roughness: 1, flatShading: true });
+    const tree = (x, z, s = 1) => { const g = new THREE.Group(); Cy(g, .12, .18, 1.6, trunkM, 0, .8, 0, 8); const a = mesh(g, new THREE.IcosahedronGeometry(1.15, 0), leafA, 0, 2.3, 0); a.scale.set(1, 1.2, 1); mesh(g, new THREE.IcosahedronGeometry(.8, 0), leafB, .45, 2.85, .2); put(road, g, x, 0, z, R() * TAU, s); };
     for (let i = 0; i < 40; i++) { const side = i % 2 ? 1 : -1; tree(side * (4 + R() * 12), 10 - i * 4.5 - R() * 2, .8 + R() * .7); }
     // town on the horizon (a few houses + church spire)
     const houseCols = ['#F0E0C0', '#E8C8A0', '#F3EBDD', '#D9B48A'];
@@ -422,7 +431,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     for (const k in sets) sets[k].visible = (k === name);
     if (!sunL) return;
     if (name === 'hall') { sunL.position.copy(D.pos); sunL.target.position.copy(D.tgt); sunL.intensity = D.int; sunL.color.copy(D.col); hemi.intensity = D.hemi; scene.fog.color.set('#E9DCC8'); scene.fog.near = 16; scene.fog.far = 60; scene.background = new THREE.Color('#E9DCC8'); }
-    if (name === 'road') { sunL.position.set(ROAD[0] + 36, 14, ROAD[2] - 26); sunL.target.position.set(ROAD[0], 0, ROAD[2] - 6); sunL.intensity = 2.5; sunL.color.set('#FFB27A'); hemi.intensity = .55; scene.fog.color.set('#D9C2B8'); scene.fog.near = 40; scene.fog.far = 220; scene.background = new THREE.Color('#9CC4EA'); }
+    if (name === 'road') { sunL.position.set(ROAD[0] + 36, 14, ROAD[2] - 26); sunL.target.position.set(ROAD[0], 0, ROAD[2] - 6); sunL.intensity = 2.5; sunL.color.set('#FFB27A'); hemi.intensity = .55; scene.fog.color.set('#E9C9B0'); scene.fog.near = 70; scene.fog.far = 320; scene.background = new THREE.Color('#9CC4EA'); }
     if (name === 'study') { sunL.position.set(STUDY[0] + 3, 6, STUDY[2] + 4); sunL.target.position.set(STUDY[0], 0, STUDY[2]); sunL.intensity = .35; sunL.color.set('#8FA0E8'); hemi.intensity = .22; scene.fog.color.set('#1A1A2A'); scene.fog.near = 8; scene.fog.far = 30; scene.background = new THREE.Color('#1A1A2A'); }
     sunL.target.updateMatrixWorld();
   }

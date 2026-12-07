@@ -357,7 +357,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const t0 = K.toured - .75;
   const W0 = V(ROAD[0], 0, ROAD[2] + 2), W1 = V(ROAD[0], 0, ROAD[2] - 9);
   const wpAt = t => W0.clone().lerp(W1, clamp((t - t0) / (K.benjamin - t0 + .2)));
-  const rig = T => { const t = t0 + T, w = wpAt(t), k = R.ease.smoother(T / 1.9); return R.state([w.x + 5.6 - 1.2 * k, 3.4 - .8 * k, w.z - 2.5 - 1.5 * k], [w.x - .3, 1.1, w.z - .4], 52); };
+  const rig = T => { const t = t0 + T, w = wpAt(t), k = R.ease.smoother(T / 1.9); return R.state([w.x + 5.6 - 1.2 * k, 2.2 - .4 * k, w.z - 2.5 - 1.5 * k], [w.x - .3, 1.45, w.z - .4], 52); };
   shot(t0, (T, t) => {
     reset(t); use('road');
     const u = clamp((t - t0) / (K.benjamin - t0 + .2)); const wp = W0.clone().lerp(W1, u);
@@ -368,7 +368,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     roadA.driver.visible = true; CA.act(roadA.driver, t, { role: 'showman', expr: 'happy', pose: 'hold', blinkMode: 'lite' });
     roadA.turkCard.position.set(0, .9 + .01 * Math.sin(t * 11), -.5); roadA.driver.position.set(0, .8, 1.15);
     runCam(rig, T); post(t, 'road');
-    return { focus: wp.clone().add(V(0, 1.2, 0)), fx: { fog: { color: '#CFE0EE', density: .006, start: 20, max: .45 } } };
+    return { focus: wp.clone().add(V(0, 1.2, 0)), fx: { fog: { color: '#F2D2B4', density: .004, start: 25, max: .22 }, dof: { farK: .25, maxBlur: 8 } } };
   }, { fx: 'exteriorDay', name: 'road' });
 }
 // 10) "took on Benjamin Franklin": Franklin at the board, pondering, then delighted.
