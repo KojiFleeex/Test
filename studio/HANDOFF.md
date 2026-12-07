@@ -95,3 +95,21 @@
   - part encode at CRF 12;
   - grain .012 (was .03) and sharpen .55 (was .4).
 - **Delivery:** `out/s01_glass_drop_SHORT_v5b.mp4`: x264 CRF 16 slow with no bitrate cap (~111 MB), −14.1 LUFS. Do not cap the bitrate, because that made v5 look smeared.
+
+## S02 "The Chess Machine That Beat Napoleon" (2026-12-07)
+- **Story:** the Turk (Kempelen 1770 for Maria Theresa; Franklin 1783; Napoleon at Schönbrunn 1809, illegal-move anecdote marked "they say"; Poe 1836; hidden player on a sliding seat, magnets, lever, candle; destroyed by fire 1854, so 84 years). Fact notes are in `episodes/s02_chess_turk/script.json` → `meta.facts`.
+- **Voice:** Gemini "Algenib" with the brisk storyteller style, `tts_gemini.py ... --maxp 0.15 --tempo 1.055 --natural`, padded to 58.0 s (cut 0.4 s after "player"). 205 words.
+- **World:** `episodes/s02_chess_turk/sets.js` + `world.js`.
+  - Sets: a rococo hall with the cabinet at the origin, ROAD (0,0,200), STUDY (60,0,0).
+  - The automaton API is `SETS.turk`: `openDoor(i|'back', k)`, `cutaway(on)`, `spinGears`, `magnetPull`, `setLever`, `pieces`, `sqPos`, and the figure card `fig`.
+  - There are 30 shots.
+  - New cast roles in `engine3d/cast.js`: napoleon, empress, franklin, poe, showman, master, turk. They add a `turban` hat, a `kaftan` costume and `beard`, and S01 is unaffected.
+  - Crowd cards within 1.9 m of the camera are hidden in `post()`, which avoids blurred giant heads.
+- **Audio:**
+  - `cues.json` has 68 synthesized SFX cues: median about −13 dB re speech, the reveal on "right" about −6 dB, and the sweep hits about −8 dB.
+  - Music bed: "Investigations" by Kevin MacLeod (CC BY 3.0, credit in `credits.txt`).
+  - Wikimedia rate-limits downloads (429): wait a minute and retry. incompetech.com is not reachable from the cloud container.
+- **Render:** one clean full render with 4 workers takes about 60 min on 4 CPUs (the hall is heavier than S01).
+- **Delivery:**
+  - `out/s02_chess_turk_SHORT.mp4`: 1080×1920, x264 CRF 16 slow, no cap, −14 LUFS.
+  - `out/s02_chess_turk_SHORT_4K.mp4`: 2160×3840 lanczos, for upload.

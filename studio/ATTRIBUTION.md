@@ -17,3 +17,11 @@ The music is CC BY 4.0 and must be credited in the description. The SFX are CC0 
 Only CC0 or CC BY may be used (no NC/ND). CC BY items must be credited in the YouTube description.
 
 Replaced in v5b: "Curious Ambience" by Reg1n0ld (CC0). The user said it did not fit and wanted pizzicato.
+
+## S02 "The Chess Machine That Beat Napoleon"
+
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–58 s, ~20 LU under voice) | Investigations | Kevin MacLeod (incompetech.com) | **CC BY 3.0 – credit required** | https://commons.wikimedia.org/w/index.php?curid=64741421 |
+
+All S02 sound effects are synthesized (`engine/sfx2.py`). Credit text for the description: `episodes/s02_chess_turk/credits.txt`.
