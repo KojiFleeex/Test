@@ -1,0 +1,131 @@
+{
+ "title": "The Chess Machine That Beat Napoleon",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "Napoleon once cheated at chess against a machine, and the machine swept every piece off the board.",
+   "gap": 0.25,
+   "visual": "Napoleon at the board, sneaky move; Turk's arm sweeps pieces flying toward camera.",
+   "words": 17
+  },
+  {
+   "scene": "meet",
+   "beat": "a",
+   "text": "Meet the Turk: a wooden cabinet with a robed figure on top, built in seventeen seventy to dazzle Empress Maria Theresa in Vienna.",
+   "gap": 0.15,
+   "visual": "Reveal the Turk automaton in a baroque palace hall; Empress on a throne, courtiers.",
+   "words": 23
+  },
+  {
+   "scene": "meet",
+   "beat": "b",
+   "text": "And it didn't just play chess. It usually won.",
+   "gap": 0.2,
+   "visual": "Turk moves a piece; opponent's face falls.",
+   "words": 9
+  },
+  {
+   "scene": "doors",
+   "beat": "a",
+   "text": "Before each game, its showman opened the doors one by one: gears, wheels, a candle shining right through.",
+   "gap": 0.05,
+   "visual": "Showman opens cabinet doors; gears inside; candle held behind glows through.",
+   "words": 18
+  },
+  {
+   "scene": "doors",
+   "beat": "b",
+   "text": "Nothing in there but clockwork.",
+   "gap": 0.2,
+   "visual": "Courtiers lean in, nodding.",
+   "words": 5
+  },
+  {
+   "scene": "tour",
+   "beat": "a",
+   "text": "For decades it toured Europe, took on Benjamin Franklin, and in eighteen-oh-nine, faced Napoleon himself.",
+   "gap": 0.15,
+   "visual": "Map/travel montage: cart on road, Franklin at the board, Napoleon arrives.",
+   "words": 15
+  },
+  {
+   "scene": "nap",
+   "beat": "a",
+   "text": "He tried an illegal move. The Turk put the piece back.",
+   "gap": 0.05,
+   "visual": "Napoleon slides a piece wrongly; Turk's hand puts it back.",
+   "words": 11
+  },
+  {
+   "scene": "nap",
+   "beat": "b",
+   "text": "He tried again. It took his piece away.",
+   "gap": 0.05,
+   "visual": "Second cheat; Turk removes piece.",
+   "words": 8
+  },
+  {
+   "scene": "nap",
+   "beat": "c",
+   "text": "A third time, and the Turk swept the whole board clean.",
+   "gap": 0.15,
+   "visual": "Big sweep: pieces fly.",
+   "words": 11
+  },
+  {
+   "scene": "nap",
+   "beat": "d",
+   "text": "Napoleon, they say, was amused.",
+   "gap": 0.25,
+   "visual": "Napoleon grins.",
+   "words": 5
+  },
+  {
+   "scene": "doubt",
+   "beat": "a",
+   "text": "But how can gears think? Edgar Allan Poe argued that a man had to be hiding inside.",
+   "gap": 0.2,
+   "visual": "Poe writing at a desk by lamplight.",
+   "words": 17
+  },
+  {
+   "scene": "twist",
+   "beat": "a",
+   "text": "He was right.",
+   "gap": 0.15,
+   "visual": "Cutaway of the cabinet.",
+   "words": 3
+  },
+  {
+   "scene": "twist",
+   "beat": "b",
+   "text": "A chess master sat in there on a sliding seat, shifting side to side as each door opened, so the crowd never saw him.",
+   "gap": 0.1,
+   "visual": "Cutaway: hidden player slides while doors open.",
+   "words": 24
+  },
+  {
+   "scene": "how",
+   "beat": "a",
+   "text": "Magnets under the board showed him every move, a lever worked the Turk's arm, and one candle lit his tiny hideout.",
+   "gap": 0.15,
+   "visual": "Underside of board with dangling iron discs; lever arm; candle.",
+   "words": 21
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "So for eighty-four years, the world's most famous thinking machine was really just a very cramped chess player.",
+   "gap": 0.6,
+   "visual": "Pull back: cramped player inside, Turk outside smug; end abruptly.",
+   "words": 18
+  }
+ ],
+ "meta": {
+  "word_count": 205,
+  "facts": "Kempelen built the Turk 1770 for Maria Theresa (Schoenbrunn). Franklin played it in Paris 1783. Maelzel showed it to Napoleon at Schoenbrunn 1809; the illegal-move anecdote (replace, remove, sweep) is reported (Standage, The Turk, 2002), hence 'they say'. Poe, 'Maelzel's Chess-Player' (1836), argued a man was inside. Mechanism (S. W. Mitchell, Chess Monthly 1857): sliding seat, magnetic pieces over iron discs, pantograph lever for the arm, candle. Destroyed by fire 1854 in Philadelphia -> 1770-1854 = 84 years."
+ }
+}

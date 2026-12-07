@@ -1,0 +1,1213 @@
+{
+ "title": "The Chess Machine That Beat Napoleon",
+ "format": "short",
+ "duration": 58.0,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "Napoleon once cheated at chess against a machine, and the machine swept every piece off the board.",
+   "gap": 0.25,
+   "visual": "Napoleon at the board, sneaky move; Turk's arm sweeps pieces flying toward camera.",
+   "words": [
+    {
+     "w": "Napoleon",
+     "start": 0.24,
+     "end": 0.88
+    },
+    {
+     "w": "once",
+     "start": 0.88,
+     "end": 1.04
+    },
+    {
+     "w": "cheated",
+     "start": 1.04,
+     "end": 1.44
+    },
+    {
+     "w": "at",
+     "start": 1.44,
+     "end": 1.6
+    },
+    {
+     "w": "chess",
+     "start": 1.6,
+     "end": 1.92
+    },
+    {
+     "w": "against",
+     "start": 1.92,
+     "end": 2.16
+    },
+    {
+     "w": "a",
+     "start": 2.16,
+     "end": 2.24
+    },
+    {
+     "w": "machine,",
+     "start": 2.24,
+     "end": 2.88
+    },
+    {
+     "w": "and",
+     "start": 2.88,
+     "end": 3.04
+    },
+    {
+     "w": "the",
+     "start": 3.04,
+     "end": 3.12
+    },
+    {
+     "w": "machine",
+     "start": 3.12,
+     "end": 3.6
+    },
+    {
+     "w": "swept",
+     "start": 3.6,
+     "end": 4.08
+    },
+    {
+     "w": "every",
+     "start": 4.08,
+     "end": 4.32
+    },
+    {
+     "w": "piece",
+     "start": 4.32,
+     "end": 4.56
+    },
+    {
+     "w": "off",
+     "start": 4.56,
+     "end": 4.8
+    },
+    {
+     "w": "the",
+     "start": 4.8,
+     "end": 4.88
+    },
+    {
+     "w": "board.",
+     "start": 4.88,
+     "end": 5.52
+    }
+   ],
+   "i": 0,
+   "start": 0.24,
+   "end": 5.52
+  },
+  {
+   "scene": "meet",
+   "beat": "a",
+   "text": "Meet the Turk: a wooden cabinet with a robed figure on top, built in seventeen seventy to dazzle Empress Maria Theresa in Vienna.",
+   "gap": 0.15,
+   "visual": "Reveal the Turk automaton in a baroque palace hall; Empress on a throne, courtiers.",
+   "words": [
+    {
+     "w": "Meet",
+     "start": 5.52,
+     "end": 5.84
+    },
+    {
+     "w": "the",
+     "start": 6.0,
+     "end": 6.16
+    },
+    {
+     "w": "Turk:",
+     "start": 6.16,
+     "end": 6.8
+    },
+    {
+     "w": "a",
+     "start": 6.8,
+     "end": 6.88
+    },
+    {
+     "w": "wooden",
+     "start": 6.88,
+     "end": 7.2
+    },
+    {
+     "w": "cabinet",
+     "start": 7.2,
+     "end": 7.6
+    },
+    {
+     "w": "with",
+     "start": 7.6,
+     "end": 7.68
+    },
+    {
+     "w": "a",
+     "start": 7.68,
+     "end": 7.76
+    },
+    {
+     "w": "robed",
+     "start": 7.76,
+     "end": 8.16
+    },
+    {
+     "w": "figure",
+     "start": 8.16,
+     "end": 8.48
+    },
+    {
+     "w": "on",
+     "start": 8.48,
+     "end": 8.64
+    },
+    {
+     "w": "top,",
+     "start": 8.64,
+     "end": 8.96
+    },
+    {
+     "w": "built",
+     "start": 8.96,
+     "end": 9.2
+    },
+    {
+     "w": "in",
+     "start": 9.2,
+     "end": 9.36
+    },
+    {
+     "w": "seventeen",
+     "start": 9.36,
+     "end": 9.765
+    },
+    {
+     "w": "seventy",
+     "start": 9.765,
+     "end": 10.08
+    },
+    {
+     "w": "to",
+     "start": 10.08,
+     "end": 10.16
+    },
+    {
+     "w": "dazzle",
+     "start": 10.16,
+     "end": 10.56
+    },
+    {
+     "w": "Empress",
+     "start": 10.56,
+     "end": 10.88
+    },
+    {
+     "w": "Maria",
+     "start": 10.88,
+     "end": 11.28
+    },
+    {
+     "w": "Theresa",
+     "start": 11.28,
+     "end": 11.68
+    },
+    {
+     "w": "in",
+     "start": 11.68,
+     "end": 11.76
+    },
+    {
+     "w": "Vienna.",
+     "start": 11.76,
+     "end": 12.16
+    }
+   ],
+   "i": 1,
+   "start": 5.52,
+   "end": 12.16
+  },
+  {
+   "scene": "meet",
+   "beat": "b",
+   "text": "And it didn't just play chess. It usually won.",
+   "gap": 0.2,
+   "visual": "Turk moves a piece; opponent's face falls.",
+   "words": [
+    {
+     "w": "And",
+     "start": 12.16,
+     "end": 12.32
+    },
+    {
+     "w": "it",
+     "start": 12.32,
+     "end": 12.48
+    },
+    {
+     "w": "didn't",
+     "start": 12.48,
+     "end": 12.76
+    },
+    {
+     "w": "just",
+     "start": 12.76,
+     "end": 12.88
+    },
+    {
+     "w": "play",
+     "start": 12.88,
+     "end": 13.12
+    },
+    {
+     "w": "chess.",
+     "start": 13.12,
+     "end": 13.6
+    },
+    {
+     "w": "It",
+     "start": 13.6,
+     "end": 13.76
+    },
+    {
+     "w": "usually",
+     "start": 13.76,
+     "end": 14.16
+    },
+    {
+     "w": "won.",
+     "start": 14.16,
+     "end": 14.96
+    }
+   ],
+   "i": 2,
+   "start": 12.16,
+   "end": 14.96
+  },
+  {
+   "scene": "doors",
+   "beat": "a",
+   "text": "Before each game, its showman opened the doors one by one: gears, wheels, a candle shining right through.",
+   "gap": 0.05,
+   "visual": "Showman opens cabinet doors; gears inside; candle held behind glows through.",
+   "words": [
+    {
+     "w": "Before",
+     "start": 14.96,
+     "end": 15.2
+    },
+    {
+     "w": "each",
+     "start": 15.2,
+     "end": 15.36
+    },
+    {
+     "w": "game,",
+     "start": 15.36,
+     "end": 15.68
+    },
+    {
+     "w": "its",
+     "start": 15.68,
+     "end": 15.84
+    },
+    {
+     "w": "showman",
+     "start": 15.84,
+     "end": 16.32
+    },
+    {
+     "w": "opened",
+     "start": 16.32,
+     "end": 16.56
+    },
+    {
+     "w": "the",
+     "start": 16.56,
+     "end": 16.64
+    },
+    {
+     "w": "doors",
+     "start": 16.64,
+     "end": 16.96
+    },
+    {
+     "w": "one",
+     "start": 16.96,
+     "end": 17.2
+    },
+    {
+     "w": "by",
+     "start": 17.2,
+     "end": 17.36
+    },
+    {
+     "w": "one:",
+     "start": 17.36,
+     "end": 17.76
+    },
+    {
+     "w": "gears,",
+     "start": 17.76,
+     "end": 18.24
+    },
+    {
+     "w": "wheels,",
+     "start": 18.24,
+     "end": 18.72
+    },
+    {
+     "w": "a",
+     "start": 18.72,
+     "end": 18.88
+    },
+    {
+     "w": "candle",
+     "start": 18.88,
+     "end": 19.28
+    },
+    {
+     "w": "shining",
+     "start": 19.28,
+     "end": 19.6
+    },
+    {
+     "w": "right",
+     "start": 19.6,
+     "end": 19.76
+    },
+    {
+     "w": "through.",
+     "start": 19.76,
+     "end": 20.16
+    }
+   ],
+   "i": 3,
+   "start": 14.96,
+   "end": 20.16
+  },
+  {
+   "scene": "doors",
+   "beat": "b",
+   "text": "Nothing in there but clockwork.",
+   "gap": 0.2,
+   "visual": "Courtiers lean in, nodding.",
+   "words": [
+    {
+     "w": "Nothing",
+     "start": 20.16,
+     "end": 20.48
+    },
+    {
+     "w": "in",
+     "start": 20.48,
+     "end": 20.56
+    },
+    {
+     "w": "there",
+     "start": 20.56,
+     "end": 20.72
+    },
+    {
+     "w": "but",
+     "start": 20.72,
+     "end": 20.88
+    },
+    {
+     "w": "clockwork.",
+     "start": 20.88,
+     "end": 21.44
+    }
+   ],
+   "i": 4,
+   "start": 20.16,
+   "end": 21.44
+  },
+  {
+   "scene": "tour",
+   "beat": "a",
+   "text": "For decades it toured Europe, took on Benjamin Franklin, and in eighteen-oh-nine, faced Napoleon himself.",
+   "gap": 0.15,
+   "visual": "Map/travel montage: cart on road, Franklin at the board, Napoleon arrives.",
+   "words": [
+    {
+     "w": "For",
+     "start": 21.44,
+     "end": 21.6
+    },
+    {
+     "w": "decades",
+     "start": 21.6,
+     "end": 22.0
+    },
+    {
+     "w": "it",
+     "start": 22.0,
+     "end": 22.16
+    },
+    {
+     "w": "toured",
+     "start": 22.16,
+     "end": 22.48
+    },
+    {
+     "w": "Europe,",
+     "start": 22.48,
+     "end": 22.88
+    },
+    {
+     "w": "took",
+     "start": 22.88,
+     "end": 23.04
+    },
+    {
+     "w": "on",
+     "start": 23.04,
+     "end": 23.2
+    },
+    {
+     "w": "Benjamin",
+     "start": 23.2,
+     "end": 23.68
+    },
+    {
+     "w": "Franklin,",
+     "start": 23.68,
+     "end": 24.16
+    },
+    {
+     "w": "and",
+     "start": 24.16,
+     "end": 24.32
+    },
+    {
+     "w": "in",
+     "start": 24.32,
+     "end": 24.48
+    },
+    {
+     "w": "eighteen-oh-nine,",
+     "start": 24.48,
+     "end": 25.04
+    },
+    {
+     "w": "faced",
+     "start": 25.2,
+     "end": 25.52
+    },
+    {
+     "w": "Napoleon",
+     "start": 25.52,
+     "end": 26.16
+    },
+    {
+     "w": "himself.",
+     "start": 26.16,
+     "end": 26.8
+    }
+   ],
+   "i": 5,
+   "start": 21.44,
+   "end": 26.8
+  },
+  {
+   "scene": "nap",
+   "beat": "a",
+   "text": "He tried an illegal move. The Turk put the piece back.",
+   "gap": 0.05,
+   "visual": "Napoleon slides a piece wrongly; Turk's hand puts it back.",
+   "words": [
+    {
+     "w": "He",
+     "start": 26.8,
+     "end": 26.88
+    },
+    {
+     "w": "tried",
+     "start": 26.88,
+     "end": 27.2
+    },
+    {
+     "w": "an",
+     "start": 27.2,
+     "end": 27.36
+    },
+    {
+     "w": "illegal",
+     "start": 27.36,
+     "end": 27.76
+    },
+    {
+     "w": "move.",
+     "start": 27.76,
+     "end": 28.08
+    },
+    {
+     "w": "The",
+     "start": 28.08,
+     "end": 28.16
+    },
+    {
+     "w": "Turk",
+     "start": 28.16,
+     "end": 28.48
+    },
+    {
+     "w": "put",
+     "start": 28.48,
+     "end": 28.56
+    },
+    {
+     "w": "the",
+     "start": 28.56,
+     "end": 28.64
+    },
+    {
+     "w": "piece",
+     "start": 28.64,
+     "end": 28.88
+    },
+    {
+     "w": "back.",
+     "start": 28.88,
+     "end": 29.28
+    }
+   ],
+   "i": 6,
+   "start": 26.8,
+   "end": 29.28
+  },
+  {
+   "scene": "nap",
+   "beat": "b",
+   "text": "He tried again. It took his piece away.",
+   "gap": 0.05,
+   "visual": "Second cheat; Turk removes piece.",
+   "words": [
+    {
+     "w": "He",
+     "start": 29.28,
+     "end": 29.44
+    },
+    {
+     "w": "tried",
+     "start": 29.44,
+     "end": 29.68
+    },
+    {
+     "w": "again.",
+     "start": 29.68,
+     "end": 30.24
+    },
+    {
+     "w": "It",
+     "start": 30.24,
+     "end": 30.4
+    },
+    {
+     "w": "took",
+     "start": 30.4,
+     "end": 30.56
+    },
+    {
+     "w": "his",
+     "start": 30.56,
+     "end": 30.72
+    },
+    {
+     "w": "piece",
+     "start": 30.72,
+     "end": 30.96
+    },
+    {
+     "w": "away.",
+     "start": 30.96,
+     "end": 31.36
+    }
+   ],
+   "i": 7,
+   "start": 29.28,
+   "end": 31.36
+  },
+  {
+   "scene": "nap",
+   "beat": "c",
+   "text": "A third time, and the Turk swept the whole board clean.",
+   "gap": 0.15,
+   "visual": "Big sweep: pieces fly.",
+   "words": [
+    {
+     "w": "A",
+     "start": 31.36,
+     "end": 31.52
+    },
+    {
+     "w": "third",
+     "start": 31.52,
+     "end": 31.76
+    },
+    {
+     "w": "time,",
+     "start": 31.76,
+     "end": 32.0
+    },
+    {
+     "w": "and",
+     "start": 32.0,
+     "end": 32.16
+    },
+    {
+     "w": "the",
+     "start": 32.16,
+     "end": 32.24
+    },
+    {
+     "w": "Turk",
+     "start": 32.24,
+     "end": 32.56
+    },
+    {
+     "w": "swept",
+     "start": 32.56,
+     "end": 32.88
+    },
+    {
+     "w": "the",
+     "start": 32.88,
+     "end": 33.04
+    },
+    {
+     "w": "whole",
+     "start": 33.04,
+     "end": 33.28
+    },
+    {
+     "w": "board",
+     "start": 33.28,
+     "end": 33.52
+    },
+    {
+     "w": "clean.",
+     "start": 33.52,
+     "end": 34.08
+    }
+   ],
+   "i": 8,
+   "start": 31.36,
+   "end": 34.08
+  },
+  {
+   "scene": "nap",
+   "beat": "d",
+   "text": "Napoleon, they say, was amused.",
+   "gap": 0.25,
+   "visual": "Napoleon grins.",
+   "words": [
+    {
+     "w": "Napoleon,",
+     "start": 34.08,
+     "end": 34.72
+    },
+    {
+     "w": "they",
+     "start": 34.72,
+     "end": 34.88
+    },
+    {
+     "w": "say,",
+     "start": 34.88,
+     "end": 35.12
+    },
+    {
+     "w": "was",
+     "start": 35.12,
+     "end": 35.36
+    },
+    {
+     "w": "amused.",
+     "start": 35.36,
+     "end": 36.16
+    }
+   ],
+   "i": 9,
+   "start": 34.08,
+   "end": 36.16
+  },
+  {
+   "scene": "doubt",
+   "beat": "a",
+   "text": "But how can gears think? Edgar Allan Poe argued that a man had to be hiding inside.",
+   "gap": 0.2,
+   "visual": "Poe writing at a desk by lamplight.",
+   "words": [
+    {
+     "w": "But",
+     "start": 36.16,
+     "end": 36.4
+    },
+    {
+     "w": "how",
+     "start": 36.4,
+     "end": 36.56
+    },
+    {
+     "w": "can",
+     "start": 36.56,
+     "end": 36.8
+    },
+    {
+     "w": "gears",
+     "start": 36.8,
+     "end": 37.28
+    },
+    {
+     "w": "think?",
+     "start": 37.28,
+     "end": 37.76
+    },
+    {
+     "w": "Edgar",
+     "start": 37.76,
+     "end": 38.16
+    },
+    {
+     "w": "Allan",
+     "start": 38.16,
+     "end": 38.4
+    },
+    {
+     "w": "Poe",
+     "start": 38.4,
+     "end": 38.72
+    },
+    {
+     "w": "argued",
+     "start": 38.72,
+     "end": 38.96
+    },
+    {
+     "w": "that",
+     "start": 38.96,
+     "end": 39.12
+    },
+    {
+     "w": "a",
+     "start": 39.12,
+     "end": 39.28
+    },
+    {
+     "w": "man",
+     "start": 39.28,
+     "end": 39.44
+    },
+    {
+     "w": "had",
+     "start": 39.44,
+     "end": 39.6
+    },
+    {
+     "w": "to",
+     "start": 39.6,
+     "end": 39.76
+    },
+    {
+     "w": "be",
+     "start": 39.76,
+     "end": 39.84
+    },
+    {
+     "w": "hiding",
+     "start": 39.84,
+     "end": 40.16
+    },
+    {
+     "w": "inside.",
+     "start": 40.16,
+     "end": 40.72
+    }
+   ],
+   "i": 10,
+   "start": 36.16,
+   "end": 40.72
+  },
+  {
+   "scene": "twist",
+   "beat": "a",
+   "text": "He was right.",
+   "gap": 0.15,
+   "visual": "Cutaway of the cabinet.",
+   "words": [
+    {
+     "w": "He",
+     "start": 40.72,
+     "end": 40.8
+    },
+    {
+     "w": "was",
+     "start": 40.8,
+     "end": 40.96
+    },
+    {
+     "w": "right.",
+     "start": 40.96,
+     "end": 41.28
+    }
+   ],
+   "i": 11,
+   "start": 40.72,
+   "end": 41.28
+  },
+  {
+   "scene": "twist",
+   "beat": "b",
+   "text": "A chess master sat in there on a sliding seat, shifting side to side as each door opened, so the crowd never saw him.",
+   "gap": 0.1,
+   "visual": "Cutaway: hidden player slides while doors open.",
+   "words": [
+    {
+     "w": "A",
+     "start": 41.28,
+     "end": 41.44
+    },
+    {
+     "w": "chess",
+     "start": 41.44,
+     "end": 41.76
+    },
+    {
+     "w": "master",
+     "start": 41.76,
+     "end": 42.08
+    },
+    {
+     "w": "sat",
+     "start": 42.08,
+     "end": 42.32
+    },
+    {
+     "w": "in",
+     "start": 42.32,
+     "end": 42.48
+    },
+    {
+     "w": "there",
+     "start": 42.48,
+     "end": 42.64
+    },
+    {
+     "w": "on",
+     "start": 42.64,
+     "end": 42.72
+    },
+    {
+     "w": "a",
+     "start": 42.72,
+     "end": 42.88
+    },
+    {
+     "w": "sliding",
+     "start": 42.88,
+     "end": 43.2
+    },
+    {
+     "w": "seat,",
+     "start": 43.2,
+     "end": 43.76
+    },
+    {
+     "w": "shifting",
+     "start": 43.76,
+     "end": 44.24
+    },
+    {
+     "w": "side",
+     "start": 44.24,
+     "end": 44.48
+    },
+    {
+     "w": "to",
+     "start": 44.48,
+     "end": 44.56
+    },
+    {
+     "w": "side",
+     "start": 44.56,
+     "end": 44.8
+    },
+    {
+     "w": "as",
+     "start": 44.8,
+     "end": 44.96
+    },
+    {
+     "w": "each",
+     "start": 44.96,
+     "end": 45.12
+    },
+    {
+     "w": "door",
+     "start": 45.12,
+     "end": 45.36
+    },
+    {
+     "w": "opened,",
+     "start": 45.36,
+     "end": 45.76
+    },
+    {
+     "w": "so",
+     "start": 45.76,
+     "end": 45.92
+    },
+    {
+     "w": "the",
+     "start": 45.92,
+     "end": 46.0
+    },
+    {
+     "w": "crowd",
+     "start": 46.0,
+     "end": 46.24
+    },
+    {
+     "w": "never",
+     "start": 46.24,
+     "end": 46.4
+    },
+    {
+     "w": "saw",
+     "start": 46.4,
+     "end": 46.64
+    },
+    {
+     "w": "him.",
+     "start": 46.64,
+     "end": 46.88
+    }
+   ],
+   "i": 12,
+   "start": 41.28,
+   "end": 46.88
+  },
+  {
+   "scene": "how",
+   "beat": "a",
+   "text": "Magnets under the board showed him every move, a lever worked the Turk's arm, and one candle lit his tiny hideout.",
+   "gap": 0.15,
+   "visual": "Underside of board with dangling iron discs; lever arm; candle.",
+   "words": [
+    {
+     "w": "Magnets",
+     "start": 46.88,
+     "end": 47.36
+    },
+    {
+     "w": "under",
+     "start": 47.36,
+     "end": 47.52
+    },
+    {
+     "w": "the",
+     "start": 47.52,
+     "end": 47.6
+    },
+    {
+     "w": "board",
+     "start": 47.6,
+     "end": 47.92
+    },
+    {
+     "w": "showed",
+     "start": 47.92,
+     "end": 48.16
+    },
+    {
+     "w": "him",
+     "start": 48.16,
+     "end": 48.32
+    },
+    {
+     "w": "every",
+     "start": 48.32,
+     "end": 48.48
+    },
+    {
+     "w": "move,",
+     "start": 48.48,
+     "end": 48.88
+    },
+    {
+     "w": "a",
+     "start": 48.88,
+     "end": 49.04
+    },
+    {
+     "w": "lever",
+     "start": 49.04,
+     "end": 49.36
+    },
+    {
+     "w": "worked",
+     "start": 49.36,
+     "end": 49.6
+    },
+    {
+     "w": "the",
+     "start": 49.6,
+     "end": 49.68
+    },
+    {
+     "w": "Turk's",
+     "start": 49.68,
+     "end": 50.16
+    },
+    {
+     "w": "arm,",
+     "start": 50.16,
+     "end": 50.32
+    },
+    {
+     "w": "and",
+     "start": 50.4,
+     "end": 50.56
+    },
+    {
+     "w": "one",
+     "start": 50.56,
+     "end": 50.72
+    },
+    {
+     "w": "candle",
+     "start": 50.72,
+     "end": 51.12
+    },
+    {
+     "w": "lit",
+     "start": 51.12,
+     "end": 51.36
+    },
+    {
+     "w": "his",
+     "start": 51.36,
+     "end": 51.44
+    },
+    {
+     "w": "tiny",
+     "start": 51.44,
+     "end": 51.68
+    },
+    {
+     "w": "hideout.",
+     "start": 51.68,
+     "end": 52.24
+    }
+   ],
+   "i": 13,
+   "start": 46.88,
+   "end": 52.24
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "So for eighty-four years, the world's most famous thinking machine was really just a very cramped chess player.",
+   "gap": 0.6,
+   "visual": "Pull back: cramped player inside, Turk outside smug; end abruptly.",
+   "words": [
+    {
+     "w": "So",
+     "start": 52.24,
+     "end": 52.4
+    },
+    {
+     "w": "for",
+     "start": 52.48,
+     "end": 52.56
+    },
+    {
+     "w": "eighty-four",
+     "start": 52.56,
+     "end": 53.04
+    },
+    {
+     "w": "years,",
+     "start": 53.04,
+     "end": 53.36
+    },
+    {
+     "w": "the",
+     "start": 53.36,
+     "end": 53.52
+    },
+    {
+     "w": "world's",
+     "start": 53.52,
+     "end": 53.84
+    },
+    {
+     "w": "most",
+     "start": 53.84,
+     "end": 54.0
+    },
+    {
+     "w": "famous",
+     "start": 54.0,
+     "end": 54.4
+    },
+    {
+     "w": "thinking",
+     "start": 54.4,
+     "end": 54.72
+    },
+    {
+     "w": "machine",
+     "start": 54.72,
+     "end": 55.28
+    },
+    {
+     "w": "was",
+     "start": 55.28,
+     "end": 55.6
+    },
+    {
+     "w": "really",
+     "start": 55.6,
+     "end": 55.84
+    },
+    {
+     "w": "just",
+     "start": 56.0,
+     "end": 56.16
+    },
+    {
+     "w": "a",
+     "start": 56.16,
+     "end": 56.4
+    },
+    {
+     "w": "very",
+     "start": 56.4,
+     "end": 56.64
+    },
+    {
+     "w": "cramped",
+     "start": 56.64,
+     "end": 57.12
+    },
+    {
+     "w": "chess",
+     "start": 57.12,
+     "end": 57.36
+    },
+    {
+     "w": "player.",
+     "start": 57.36,
+     "end": 57.6
+    }
+   ],
+   "i": 14,
+   "start": 52.24,
+   "end": 57.6
+  }
+ ]
+}
