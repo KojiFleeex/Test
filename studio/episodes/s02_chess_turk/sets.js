@@ -294,7 +294,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
       reset() {
         doors.forEach(d => d.rotation.y = 0); backDoor.rotation.y = 0;
         for (const k of ['front', 'right', 'left', 'top', 'back']) shell[k].visible = true; shell.front.children.forEach(ch => ch.visible = true);
-        magnets.visible = false; lever.visible = false; seat.visible = true; candleG.visible = false; candleL.intensity = 0; seatBox.visible = true;
+        candleG.position.set(.42, FY0 + .01, .14); candleL.position.set(.42, FY0 + .12, .14); magnets.visible = false; lever.visible = false; seat.visible = true; candleG.visible = false; candleL.intensity = 0; seatBox.visible = true;
         pieces.forEach(p => { p.visible = true; p.position.copy(p.userData.home); p.rotation.set(0, 0, 0); });
         mag.forEach(g => { g.userData.disc.position.y = -.06; g.userData.thread.scale.y = 1; g.userData.thread.position.y = -.03; });
         setLever(0); fig.visible = true;

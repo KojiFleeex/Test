@@ -620,7 +620,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
   const rig = R.flyTo(A, B, { dur: K.lever - t0, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
     reset(t); setLook('inside');
-    turk.cutaway(true); turk.magnets.visible = true; turk.candleG.visible = true; turk.candleL.intensity = 2.2 * (1 + .06 * Math.sin(t * 21));
+    turk.cutaway(true); turk.magnets.visible = true; turk.candleG.visible = true; turk.candleG.position.set(-.5, FY0 + .01, -.18); turk.candleL.position.set(-.5, FY0 + .12, -.18); turk.candleL.intensity = 2.2 * (1 + .06 * Math.sin(t * 21));
     MAG_SEQ.forEach(([f, r], i) => { const tt = K.showed + i * .2; const k = Math.exp(-Math.pow((t - tt - .08) / .1, 2)) + (t > tt + .1 ? .25 : 0) * 0; turk.magnetPull(f, r, clamp(t > tt ? Math.max(k, t < tt + .1 ? 1 : 0) : 0)); });
     masterIn(t, -.32, { expr: 'neutral', gaze: 'U', blinkMode: 'lite' });
     keyOn(p, { from: V(.3, -.3, .5), k: 2 });
