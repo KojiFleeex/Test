@@ -1,6 +1,7 @@
 """Synthesize SFX + music from cues.json, duck under the voice, write mix.wav.
 
-Everything is generated procedurally with numpy -> no licensing issues.
+SFX/music are synthesized with numpy, except cues that name a "file" (CC0/CC-BY
+recordings from Openverse, credited in studio/ATTRIBUTION.md).
 Usage: python audio.py <episode_dir>
 """
 import json, os, subprocess, sys
@@ -73,6 +74,22 @@ def bell(freq, n, decay=1.5):
 def add(out, p, b):
     k = min(len(b), len(out) - p)
     if k > 0: out[p:p + k] += b[:k]
+
+
+STUDIO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load_file(path, trim=0.0, dur=None):
+    """decode any audio file (mono, SR) via ffmpeg; path relative to studio/"""
+    args = ["ffmpeg", "-v", "error", "-ss", str(trim), "-i", os.path.join(STUDIO, path)]
+    if dur: args += ["-t", str(dur)]
+    raw = subprocess.run(args + ["-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def peak_rms(x, win=0.05):
+    w = max(1, int(win * SR))
+    return np.sqrt(np.max(np.convolve(x ** 2, np.ones(w) / w, mode="valid")) + 1e-12)
 
 
 def norm(x, p=1.0):
@@ -367,7 +384,12 @@ for ci, c in enumerate(CUES["sfx"]):
         at = (hits[nth - 1] if len(hits) >= nth else sg["start"]) + c.get("off", 0)
     else:
         at = beat_time(c["at"]) + c.get("off", 0)
-    s = sfx2(c["sfx"], c.get("dur"), seed=ci) * c.get("gain", .5)
+    s = sfx2(c["sfx"], c.get("dur"), seed=ci)
+    if "file" in c:  # recorded SFX, matched to the synth version's loudest 50 ms so cue gains still hold
+        f = load_file(c["file"], c.get("trim", 0), c.get("fdur"))
+        fo = int(.01 * SR); f[:fo] *= np.linspace(0, 1, fo); f[-fo:] *= np.linspace(1, 0, fo)
+        s = f * peak_rms(s) / peak_rms(f) * c.get("fgain", 1.0)
+    s = s * c.get("gain", .5)
     p = max(0, int(at * SR)); k = min(len(s), N - p)
     fx[p:p + k] += s[:k]
 
@@ -441,7 +463,22 @@ fx = fx * downsampled_gain(lambda xs: np.minimum(1, ceil / (np.maximum.reduceat(
 mus = bq(mus, "highpass", 110, 4); mus = bq(mus, "lowpass", 4000)
 mus = mus * downsampled_gain(lambda xs: 1 - CUES.get("duck", 0.5) * xs, talk, .05, .3)
 
-mix = voice + fx + mus
+# music bed (recorded track): own bus, set ~20 LU under the voice, light duck, lift at the end
+bed = np.zeros(N)
+mb = CUES.get("music_bed")
+if mb:
+    meter0 = pyln.Meter(SR)
+    m = load_file(mb["file"], mb.get("trim", 0), N / SR + .1)[:N]
+    bed[:len(m)] = m
+    fo = int(mb.get("fade_out", .5) * SR); bed[N - fo:] *= np.linspace(1, 0, fo)
+    bed = bq(bed, "highpass", mb.get("hpf", 70), 4)
+    bed *= 10 ** ((meter0.integrated_loudness(voice) + mb.get("lu_re_voice", -20) - meter0.integrated_loudness(bed)) / 20)
+    bed *= downsampled_gain(lambda xs: 1 - (1 - 10 ** (-mb.get("duck_db", 2) / 20)) * xs, talk, .08, .5)
+    tl = mb.get("tail_s", 4); t = np.arange(N) / SR
+    bed *= 10 ** (mb.get("tail_db", 4) / 20 * np.clip((t - (N / SR - tl)) / 1.5, 0, 1))
+    print("music bed LU re voice:", round(meter0.integrated_loudness(bed) - meter0.integrated_loudness(voice), 1))
+
+mix = voice + fx + mus + bed
 # master: two-pass normalize to -14 LUFS, then look-ahead true-peak-ish limiter at -1 dBTP
 meter = pyln.Meter(SR)
 def limit(mix):

@@ -21,7 +21,9 @@
    "off": 0.03,
    "sfx": "clang",
    "gain": 0.455,
-   "_why": "v3audio: hammer hits anvil on 'break' [-8 dB re speech]"
+   "_why": "v3audio: hammer hits anvil on 'break' [-8 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
   },
   {
    "word": "hook.a:break",
@@ -101,7 +103,9 @@
    "off": 0.03,
    "sfx": "clang",
    "gain": 0.419,
-   "_why": "v3audio: CLANG [-6 dB re speech]"
+   "_why": "v3audio: CLANG [-6 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
   },
   {
    "word": "intact.a:clang",
@@ -129,7 +133,9 @@
    "off": 0.04,
    "sfx": "clang",
    "gain": 0.661,
-   "_why": "v3audio: harder hit [-4 dB re speech]"
+   "_why": "v3audio: harder hit [-4 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
   },
   {
    "word": "again.a:harder",
@@ -157,7 +163,9 @@
    "off": 0.05,
    "sfx": "clang",
    "gain": 0.32,
-   "_why": "v3audio: test hammer tap [-11 dB re speech]"
+   "_why": "v3audio: test hammer tap [-11 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
   },
   {
    "word": "tests.a:hammer",
@@ -208,7 +216,8 @@
    "sfx": "sizzle",
    "dur": 1.8,
    "gain": 0.412,
-   "_why": "v3audio: hot glass sizzles [-12 dB re speech]"
+   "_why": "v3audio: hot glass sizzles [-12 dB re speech] [v5: Openverse sizzle recording]",
+   "file": "assets/openverse/sfx_match_sizzle_squareal.mp3"
   },
   {
    "word": "make.a:dripped",
@@ -282,7 +291,8 @@
    "off": 1.87,
    "sfx": "shatter",
    "gain": 2.45,
-   "_why": "v3audio: BURST (picture flash 55.15) - loudest hit [+5 dB re speech]"
+   "_why": "v3audio: BURST (picture flash 55.15) - loudest hit [+5 dB re speech] [v5: Openverse glass shatter recording]",
+   "file": "assets/openverse/sfx_glass_shatter_221beimesche.mp3"
   },
   {
    "at": "boom.a",
@@ -306,5 +316,16 @@
    "gain": 0.782,
    "_why": "v3audio: glitter: powder drifting 55.6-57.6 [-15 dB re speech]"
   }
- ]
+ ],
+ "music_bed": {
+  "file": "assets/openverse/music_curious_ambience_reg1n0ld.mp3",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 4,
+  "tail_db": 4,
+  "fade_out": 0.5,
+  "hpf": 70,
+  "_why": "v5: continuous curious bed from frame 0 (refs: ~20 LU under voice, never stops, +3..7 dB in last 5 s). CC0, see studio/ATTRIBUTION.md"
+ }
 }
