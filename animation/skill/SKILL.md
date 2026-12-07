@@ -43,6 +43,10 @@ a new style bible. The v2 baseline for comparisons is reference **v05** (12 gold
     the crest colour to `#cef5fe`.
   - `kit/Overlay2D.tsx` sits on top of the 3D picture in Bridge.tsx and is driven by `OVERLAY` cues in story.ts:
     rain, godRays, speedlines, glow, lightning. Proof: `animation/proof/storm_*.jpg`.
+  - In story.ts every CAMS key can take `ease` (e.g. `EASES.easeOutSoft` from kit/camera.ts). Without it the key
+    uses glide (smootherstep).
+  - Bridge.tsx sets the ink colour per light: night `#060a2e`, otherwise `#1a0a02`.
+  - `fxLantern` (fx2.ts) plus a `glow` cue gives the warm light source night shots need (QA_v2 gap 1).
   - toon.ts `bodyFront/bodySide({ face2: "smirk", skeptic, look })` draws the faces2 catalog on the 3D cards and adds
     a hat shadow automatically. Without `face2` the old faces are drawn. Open points: kid brows sit on the cap, and the
     officer loses his moustache with face2.

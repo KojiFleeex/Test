@@ -14,7 +14,7 @@ Geprüft in der Hauptsitzung per Side-by-side: unsere Stills aus `proof/` gegen 
 2. **Vordergrund und Tiefenunschärfe.** Die Referenz hat in ≥ 50 % der Shots ein unscharfes Vordergrund-Objekt, wir in ca. 1/3 (`FOREGROUND` in story.ts). Pro neuem Video mindestens jeden zweiten Shot planen.
 3. **Hero-Props zu klein.** In der Referenz sind Props 1,5-2,5x zu groß (Lupe, Topf, Zeitung). Beim Bauen pro Shot ein Hero-Prop groß und nah setzen.
 4. **Kamera.** Die Werte sind in `kit/camera.ts`, die Bridge-CAMS nutzen sie aber noch nicht. Bei neuen Videos ~8 kleine Moves pro 10 s, pushIn 0,3 %/f, 6-f-Crossfades auf Satzanfang.
-5. **Ink.** Eingefärbt und dünner (4,2 → 2,4 px). Bei Nacht `color` auf `#060a2e` setzen (ink.ts `set({ color })` pro Shot).
+5. **Ink.** Eingefärbt und dünner (4,2 → 2,4 px). Die Farbe wechselt jetzt automatisch pro Licht (Bridge.tsx: Nacht `#060a2e`, sonst `#1a0a02`). Ink-Breite gegen weitere Gold-Frames prüfen.
 6. **Offene Kleinigkeiten:**
    - Behoben: Die Brauen des Kindes liegen jetzt unter der Kappe, der Offizier behält mit `face2` den Schnurrbart.
    - Neu offen: Beim Kind mit Kappe ragt das breite Grinsen (`grin`) über das Kinn. Bei Kappe lieber `smirk` oder `happy` nehmen oder die Zahnreihe verkleinern.

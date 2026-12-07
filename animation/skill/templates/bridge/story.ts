@@ -98,7 +98,8 @@ export const bridgeState = (id: number, t: number): BridgeState => {
 // over >= 18 f on emphasis beats, held tilt <= 0.07 rad.
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 type Shot = Partial<Cam> & { pos: V3; look: V3 };
-type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot };
+/** ease (v2, kit/camera.ts EASES): default glide = smootherstep; measured mix ~40 % easeOutSoft, ~40 % easeInSoft, ~20 % smoother */
+type Key = { f: number; dur?: number; cut?: boolean; ease?: (u: number) => number; s: (f: number) => Shot };
 /** reference camera ease: symmetric smootherstep (attack = release, ~10 f each on a 23 f move) */
 export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
 const mix = (a: Cam, b: Cam, k: number): Cam => ({
@@ -111,7 +112,7 @@ const run = (keys: Key[], f: number) => {
   for (let i = 1; i < keys.length; i++) {
     const k = keys[i];
     if (f < k.f) break;
-    cur = k.cut ? full(k.s(f)) : mix(cur, full(k.s(f)), glide((f - k.f) / (k.dur ?? 24)));
+    cur = k.cut ? full(k.s(f)) : mix(cur, full(k.s(f)), (k.ease ?? glide)((f - k.f) / (k.dur ?? 24)));
   }
   return cur;
 };
