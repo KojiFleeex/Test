@@ -97,17 +97,28 @@ def _peq(f0, g, q, sr):
     return np.array([1 + al * A, -2 * c, 1 - al * A]) / a0, np.array([a0, -2 * c, 1 - al / A]) / a0
 
 
-def master(x, sr, presence=1.5, mud=-2.0, ratio=2.5, deess=6.0, lufs=-16.0):
+def _shelf_hi(f0, gain_db, sr):
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / sr; c = np.cos(w); al = np.sin(w) / 2 * np.sqrt(2)
+    b = [A * ((A + 1) + (A - 1) * c + 2 * np.sqrt(A) * al), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - 2 * np.sqrt(A) * al)]
+    a = [(A + 1) - (A - 1) * c + 2 * np.sqrt(A) * al, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - 2 * np.sqrt(A) * al]
+    return np.array(b) / a[0], np.array(a) / a[0]
+
+
+def master(x, sr, presence=1.5, mud=-2.0, ratio=2.5, deess=6.0, lufs=-16.0, ds_thr=4.0, ds_lo=5000, hshelf=0.0, lpf=None):
+    """hshelf/lpf/ds_*: anti-hiss options (v5b, Gemini voices have harsh 'S' and grainy 7-9 kHz)."""
     from scipy.signal import butter, sosfilt, lfilter
     from scipy.ndimage import uniform_filter1d as uf
     import pyloudnorm as pyln
     x = sosfilt(butter(2, 75, "hp", fs=sr, output="sos"), x)
     for b, a in [_peq(250, mud, 1.0, sr), _peq(3000, presence, 0.9, sr)]:
         x = lfilter(b, a, x)
-    s = sosfilt(butter(2, [5000, min(10000, sr / 2 - 100)], "bp", fs=sr, output="sos"), x)
-    es = np.sqrt(uf(s ** 2, int(0.01 * sr)) + 1e-10); ef = np.sqrt(uf(x ** 2, int(0.01 * sr)) + 1e-10)
-    over = np.clip(20 * np.log10(es / ef) + 4, 0, deess)
-    x = x - s * (1 - 10 ** (-over / 20))
+    for _ in range(2):  # two passes: sibilants are split-band reduced by up to `deess` dB
+        s = sosfilt(butter(2, [ds_lo, min(11000, sr / 2 - 100)], "bp", fs=sr, output="sos"), x)
+        es = np.sqrt(uf(s ** 2, int(0.008 * sr)) + 1e-10); ef = np.sqrt(uf(x ** 2, int(0.008 * sr)) + 1e-10)
+        over = uf(np.clip(20 * np.log10(es / ef) + ds_thr, 0, deess), int(0.004 * sr))
+        x = x - s * (1 - 10 ** (-over / 20))
+    if hshelf: b, a = _shelf_hi(6500, hshelf, sr); x = lfilter(b, a, x)
+    if lpf: x = sosfilt(butter(4, lpf, "lp", fs=sr, output="sos"), x)
     lvl = 10 * np.log10(uf(x ** 2, int(0.02 * sr)) + 1e-10)
     thr = np.percentile(lvl[lvl > -60], 70)
     gr = uf(np.where(lvl > thr, (lvl - thr) * (1 - 1 / ratio), 0), int(0.03 * sr))
