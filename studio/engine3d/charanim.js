@@ -115,12 +115,12 @@ export function handWorld(THREE, card, pose, side = 'r', aspect = .5) {
 export function idleOffsets(t, seed = 0, H = 1.7) {
   // refs: head drift 1-2% H at 0.5-2 Hz; we keep the card subtle: breath ±0.8% scaleY @0.35 Hz, sway ±0.8° @0.3 Hz
   const ph = hash(seed) * TAU;
-  return { sy: 1 + .008 * Math.sin(TAU * .35 * t + ph), rz: .014 * Math.sin(TAU * .3 * t + ph * 1.7) + .006 * Math.sin(TAU * .83 * t + ph) };
+  return { sy: 1 + .014 * Math.sin(TAU * .5 * t + ph), rz: .022 * Math.sin(TAU * .3 * t + ph * 1.7) + .010 * Math.sin(TAU * .83 * t + ph), x: H * .006 * Math.sin(TAU * .4 * t + ph * .7) };
 }
 export function talkOffsets(t, seed = 0, H = 1.7) {
   // head nods while talking: ±1.5° at ~2 Hz plus 0.5% H bounce on syllables
   const ph = hash(seed + 9) * TAU;
-  return { rz: .026 * Math.sin(TAU * 1.9 * t + ph), y: H * .005 * Math.abs(Math.sin(TAU * 2.25 * t + ph)) };
+  return { rz: .04 * Math.sin(TAU * 1.9 * t + ph), y: H * .009 * Math.abs(Math.sin(TAU * 2.25 * t + ph)) };
 }
 export function hopOffsets(t, t0, h = .10, dur = .28, H = 1.7) {
   // anticipation squash (2 frames) -> stretch in air -> land squash decaying over .15 s  (refs: pop-up/hop ≈0.25 s)
@@ -176,7 +176,9 @@ export function act(card, t, s = {}) {
     }
     if (w.face !== false && (w.to[0] - w.from[0]) < 0) flip = -1;
   }
-  if (s.idle !== false) { const o = idleOffsets(t, seed, H); sy *= o.sy; rz += o.rz; }
+  if (s.idle !== false) { const o = idleOffsets(t, seed, H); sy *= o.sy; rz += o.rz; dx += o.x; }
+  // pose-switch anticipation: damped squash/stretch for 0.25 s after punch.t0
+  if (s.punch && t >= s.punch.t0 && t < s.punch.t0 + .25) { const u = t - s.punch.t0, a = (s.punch.amp ?? .06) * Math.exp(-u * 12) * Math.cos(u * 30); sx *= 1 + a; sy *= 1 - a; }
 
   // talking
   const tStart = talkingAt(t, s.talk);

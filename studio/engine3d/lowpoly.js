@@ -71,12 +71,12 @@ function gem(P, fill, o = {}) {
 // faceted limb: dark ink, colour, lit upper-left edge strip, polyline with mitred knees/elbows
 function limb(P, col, w = 24) {
   const off = P.map(p => [p[0] - w * .2, p[1] - w * .12]);
-  return line(P, w + 9, inkOf(col)) + line(P, w, col) + line(off, w * .32, shade(col, 1.28)) +
+  return line(P, w + 11, inkOf(col)) + line(P, w, col) + line(off, w * .32, shade(col, 1.28)) +
     line(P.map(p => [p[0] + w * .24, p[1] + w * .1]), w * .26, shade(col, .74));
 }
-function hand(x, y, skin, r = 25) {
+function hand(x, y, skin, r = 31) {
   const P = ring(x, y, r, r * .95, 6, Math.PI / 6);
-  return gem(P, skin, { depth: .9, w: 6, seed: Math.round(x + y) });
+  return gem(P, skin, { depth: .9, w: 7, seed: Math.round(x + y) });
 }
 
 // ---------- body silhouette (convex octagon; dress flares out) ----------
@@ -227,9 +227,10 @@ function hat(r) {
 // ---------- face ----------
 function face(expr, r, o, skinC) {
   const { cx, cy } = HEAD;
-  const ex = 58, ey = cy + 14, by = cy - 40, my = cy + 90;
+  const ex = 62, ey = cy + 14, by = cy - 40, my = cy + 90;
   const angry = expr === 'angry';
   let s = '';
+  const wEye = (x, y, px, py) => poly(hexE(x, y, 24, 29), '#FFFFFF', stroke(6)) + poly(hexE(x + px, y + 3 + py, 12, 18), INK);
   const hl = (x, y) => poly([[x - 8, y - 12], [x, y - 12], [x - 4, y - 4]], '#FFFFFF');
   const eye = (x, sd) => {
     switch (expr) {
@@ -237,10 +238,10 @@ function face(expr, r, o, skinC) {
       case 'sleepy': return line([[x - 22, ey + 2], [x, ey + 11], [x + 22, ey + 2]], 10);
       case 'shocked': return poly(hexE(x, ey - 6, 30, 33), '#FFFFFF', stroke(7)) + poly([[x - sd * 3 - 7, ey - 11], [x - sd * 3 + 7, ey - 11], [x - sd * 3 + 7, ey + 3], [x - sd * 3 - 7, ey + 3]], INK);
       case 'smug': return poly([[x - 22, ey - 2], [x + 22, ey - 2], [x + 14, ey + 20], [x - 14, ey + 20]], INK) + line([[x - 28, ey - 4], [x + 28, ey - 4]], 8);
-      case 'worried': return poly(hexE(x, ey, 12, 18), INK) + hl(x + 4, ey + 2);
-      case 'sad': return poly(hexE(x, ey + 4, 11, 15), INK) + line([[x - 22, ey - 10], [x + 22, ey - 10]], 6);
-      case 'happy': return poly(hexE(x, ey, 13, 19), INK) + hl(x + 4, ey + 2);
-      default: return poly(hexE(x, ey, 12, 18), INK);
+      case 'worried': return wEye(x, ey + 2, 0, -3) + hl(x + 3, ey + 2);
+      case 'sad': return wEye(x, ey + 4, 0, 3) + poly([[x - 26, ey - 26], [x + 26, ey - 26], [x + 26, ey - 8], [x - 26, ey - 8]], skinC) + line([[x - 26, ey - 8], [x + 26, ey - 8]], 7);
+      case 'happy': return wEye(x, ey, 0, 0) + hl(x + 3, ey + 2);
+      default: return wEye(x, ey, 0, 0);
     }
   };
   const gz = { L: [-13, 0], R: [13, 0], U: [0, -9], D: [0, 9] }[o.eyes] || [0, 0];
@@ -255,13 +256,13 @@ function face(expr, r, o, skinC) {
     s += poly([[x - 36, yl - h], [x + 36, yl - h], [x + 36, yl], [x - 36, yl]], skinC) + line([[x - 26, yl], [x + 26, yl]], 8);
   }
   const BR = { neutral: [4, 0], happy: [-10, -6], laugh: [-14, -10], shocked: [-34, -28], smug: null, angry: [26, -10], worried: [-20, 8], sad: [-16, 10], sleepy: [8, 6] }[expr] || [4, 0];
-  const brow = (sd, bi, bo) => { const xi = cx + sd * 26, xo = cx + sd * 92; return poly([[xi, by + bi - 7], [(xi + xo) / 2, by + (bi + bo) / 2 - 15], [xo, by + bo - 5], [xo - sd * 4, by + bo + 6], [(xi + xo) / 2, by + (bi + bo) / 2 - 1], [xi, by + bi + 7]], INK); };
+  const brow = (sd, bi, bo) => { const xi = cx + sd * 26, xo = cx + sd * 92; return poly([[xi, by + bi - 10], [(xi + xo) / 2, by + (bi + bo) / 2 - 18], [xo, by + bo - 7], [xo - sd * 4, by + bo + 9], [(xi + xo) / 2, by + (bi + bo) / 2 + 2], [xi, by + bi + 10]], INK); };
   s += BR ? brow(-1, ...BR) + brow(1, ...BR) : brow(-1, 6, 4) + brow(1, -24, -30);
 
   const m = 10;
   if (o.mouth) s += talkMouth(expr, o.mouth, cx, my);
   else switch (expr) {
-    case 'neutral': s += line([[cx - 22, my + 3], [cx, my - 2], [cx + 22, my + 3]], m); break;
+    case 'neutral': s += line([[cx - 34, my + 4], [cx, my - 1], [cx + 34, my + 4]], 11); break;
     case 'sleepy': s += poly(hexE(cx + 6, my, 12, 9), INK); break;
     case 'sad': s += line([[cx - 30, my + 10], [cx, my - 4], [cx + 30, my + 10]], m); break;
     case 'happy': s += line([[cx - 40, my - 10], [cx - 14, my + 10], [cx + 14, my + 10], [cx + 40, my - 10]], m); break;
@@ -354,7 +355,8 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   const { cx, cy, rx, ry } = HEAD;
   const seed = seedOf(role);
   const angry = expr === 'angry';
-  const skin = angry ? ANGRY : (r.skin || SKIN);
+  const SKINS = ['#F6CDA2', '#F2C294', '#F8D6B4', '#E9B88A', '#F4CAA8'];
+  const skin = angry ? ANGRY : (r.skin || SKINS[seed % SKINS.length]);
   const dress = r.costume === 'dress', robe = r.costume === 'robe';
   const hw = r.hw, flare = dress ? 54 : robe ? 14 : 0;
   const bot = dress ? BODY.bot + 30 : BODY.bot;
@@ -382,13 +384,13 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   }
   s += hairBack(r, seed);
   // body
-  s += `<defs><clipPath id="lpb"><polygon points="${pts(body)}"/></clipPath></defs>` + poly(body, r.coat) + `<g clip-path="url(#lpb)">${costume(r, bot)}</g>` + facets(body, { depth: .7, seed, hi: .38, lo: .55, c: [cx, (BODY.top + bot) / 2 - 20] }) + `<polygon points="${pts(body)}" fill="none" ${stroke(9, inkOf(r.coat))}/>`;
+  s += `<defs><clipPath id="lpb"><polygon points="${pts(body)}"/></clipPath></defs>` + poly(body, r.coat) + `<g clip-path="url(#lpb)">${costume(r, bot)}</g>` + facets(body, { depth: .7, seed, hi: .3, lo: .4, c: [cx, (BODY.top + bot) / 2 - 20] }) + `<polygon points="${pts(body)}" fill="none" ${stroke(10, inkOf(r.coat))}/>`;
   // arms: faceted sleeves in the coat colour, hexagon hands
   const shL = [cx - hw + 18, SY], shR = [cx + hw - 18, SY];
   s += limb([shL, P.Le, P.L], r.coat, 26) + limb([shR, P.Re, P.R], r.coat, 26);
   s += hand(P.L[0], P.L[1], skin) + hand(P.R[0], P.R[1], skin);
   // head
-  s += poly(headP, skin) + facets(headP, { depth: .95, seed, hi: .34, lo: .3, inner: .5, shift: .16, loCol: '#8A3A2A' }) + `<polygon points="${pts(headP)}" fill="none" ${stroke(10, inkOf(skin))}/>`;
+  s += poly(headP, skin) + facets(headP, { depth: .95, seed, hi: .34, lo: .18, inner: .5, shift: .16, loCol: '#8A3A2A' }) + `<polygon points="${pts(headP)}" fill="none" ${stroke(11, inkOf(skin))}/>`;
   s += hairFront(r);
   s += face(expr, r, o, skin);
   s += hat(r);

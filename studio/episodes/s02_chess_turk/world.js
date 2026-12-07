@@ -22,6 +22,7 @@ const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const findW = (sb, prefix, n = 1) => { const g = segOf(sb); let k = 0; for (const w of g.words) if (norm(w.w).startsWith(prefix) && ++k === n) return w; throw new Error(`word not found: ${sb} "${prefix}" #${n}`); };
 const word = (sb, prefix, n = 1) => findW(sb, prefix, n).start;
 const DUR = TL.duration;
+const TALK = CA.wordsToTalk(TL.segments.flatMap(g => g.words), 0, DUR);   // narrator-synced mouth flaps for the on-screen 'speaker'
 const PRE = .2;
 
 const K = {
@@ -63,7 +64,7 @@ VFX.init(scene, cam);
 
 // ================= contact blobs =================
 const blobTex = core.canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(.45, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, color: '#1A1018', opacity: .5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, color: '#1A1018', opacity: .75, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
 function makeBlob() { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blobMat); m.rotation.x = -PI / 2; m.userData.noOutline = true; m.renderOrder = 1; return m; }
 for (const c of crowd.userData.list) { const b = makeBlob(); b.scale.set(c.hgt * .42, c.hgt * .2, 1); b.position.y = .006; c.add(b); }
 
@@ -125,10 +126,10 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 
 // ================= grade per location =================
 const LOOK = {
-  hall: { exposure: 1.02, contrast: 1.1, sat: 1.08, gain: 1.02, gamma: .97, lift: .05, vignette: .14, tint: [1.0, .99, .97] },
-  road: { exposure: 1.0, contrast: 1.08, sat: 1.05, gain: 1.0, gamma: 1.0, lift: .04, vignette: .1, tint: [1.0, 1.0, 1.0] },
-  study: { exposure: 1.15, contrast: 1.1, sat: 1.0, gain: 1.04, gamma: .92, lift: .06, vignette: .2, tint: [.98, .99, 1.04] },
-  inside: { exposure: 1.1, contrast: 1.12, sat: 1.05, gain: 1.04, gamma: .92, lift: .05, vignette: .22, tint: [1.03, .99, .94] },
+  hall: { exposure: 1.02, contrast: 1.12, sat: 1.12, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [1.0, .99, .97] },
+  road: { exposure: 1.0, contrast: 1.1, sat: 1.1, gain: 1.0, gamma: 1.0, lift: .04, vignette: .22, tint: [.96, .99, 1.06] },
+  study: { exposure: 1.08, contrast: 1.16, sat: 1.05, gain: 1.04, gamma: .95, lift: .05, vignette: .32, tint: [.9, .96, 1.12] },
+  inside: { exposure: 1.1, contrast: 1.14, sat: 1.08, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
 };
 const BASE = { exposure: 1 };
 function setLook(name) {
@@ -147,7 +148,7 @@ function reset(t) {
   FIG.setLook('turk|neutral|idle');
   for (const o of [mitt, handCandle, glowSpr]) o.visible = false; handCandleL.intensity = 0;
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
-  keyL.intensity = 0; bloom.strength = .25; bloom.threshold = .9; bloom.radius = .45; coolFill.intensity = .5;
+  keyL.intensity = 0; bloom.strength = .33; bloom.threshold = .82; bloom.radius = .55; coolFill.intensity = .5;
 }
 const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
 const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
@@ -158,7 +159,7 @@ function post(t, group) {
     const c = C[k];
     if (!c.visible) { c.blob.visible = false; continue; }
     c.rotation.y = c.fixedYaw != null ? c.fixedYaw : Math.atan2(cam.position.x - c.position.x, cam.position.z - c.position.z);
-    c.blob.visible = c.ground < .05; c.blob.position.set(c.position.x, c.ground + .006, c.position.z); c.blob.scale.set(c.hgt * .44, c.hgt * .2, 1); c.blob.rotation.set(-PI / 2, 0, c.rotation.y);
+    c.blob.visible = c.ground < .05; c.blob.position.set(c.position.x, c.ground + .006, c.position.z); c.blob.scale.set(c.hgt * .55, c.hgt * .24, 1); c.blob.rotation.set(-PI / 2, 0, c.rotation.y);
   }
   for (const f of [FIG, POE, roadA.turkCard, roadA.driver]) if (f.visible) { const v = f.getWorldPosition(V(0, 0, 0)); const pr = f.parent; const py = pr && pr !== scene ? new THREE.Euler().setFromQuaternion(pr.getWorldQuaternion(new THREE.Quaternion())).y : 0; f.rotation.y = Math.atan2(cam.position.x - v.x, cam.position.z - v.z) - py; }
   if (SETS.hall.visible) { for (const m of crowd.userData.list) { const dx = m.position.x - cam.position.x, dz = m.position.z - cam.position.z; m.visible = Math.hypot(dx, dz) > 1.9; } crowd.face(cam.position); }
@@ -210,7 +211,7 @@ const QbadA = sq(4, 3);
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.machine1 + .2, ease: R.ease.inOutSine });
   shot(0, (T, t) => {
     reset(t);
-    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.cheated - .25 ? 'point' : 'idle', gaze: 'D', blinkMode: 'lite' });
+    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.cheated - .25 ? 'point' : 'idle', punch: { t0: K.cheated - .25 }, gaze: 'D', blinkMode: 'lite' });
     arcMove(Q, Qh, Qbad, t, K.cheated - .05, .55, .02);
     runCam(rig, T); post(t, 'hookNap');
     return { focus: headOf('nap', S.nap), fx: HALL_FX };
@@ -246,7 +247,7 @@ const QbadA = sq(4, 3);
   shot(t0, (T, t) => {
     reset(t);
     figAct(t, { expr: t > K.top ? 'smug' : 'neutral', pose: t > K.robed ? 'hips' : 'idle' });
-    place('show', S.show); act('show', t, { expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
+    place('show', S.show); act('show', t, { talk: TALK, expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
     runCam(rig, T); post(t, 'reveal0');
     return { focus: T < K.robed - t0 ? V(0, .6, .3) : figHead(), fx: HALL_FX };
   }, { name: 'reveal' });
@@ -264,7 +265,7 @@ const QbadA = sq(4, 3);
     reset(t);
     figAct(t, { expr: 'smug', pose: t > K.dazzle ? 'wave' : 'idle' });
     place('emp', S.emp, S.emp.y); act('emp', t, { expr: t > K.empress - .1 ? 'happy' : 'neutral', pose: t > K.empress ? 'cheeks' : 'idle', hop: t > K.empress ? { t0: K.empress, h: .05 } : null, blinkMode: 'lite' });
-    place('show', S.showBow); act('show', t, { expr: 'happy', pose: 'gesture', lean: { deg: 14, t0: K.built, dur: .3 } });
+    place('show', S.showBow); act('show', t, { talk: TALK, expr: 'happy', pose: 'gesture', lean: { deg: 14, t0: K.built, dur: .3 } });
     runCam(rig, T); post(t, 'empress');
     return { focus: T < K.empress - t0 ? V(0, 1.4, -6).distanceTo(cam.position) : headOf('emp', S.emp), fx: HALL_FX };
   }, { name: 'empress' });
@@ -298,7 +299,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     turk.openDoor(0, doorK(t, K.opened)); turk.openDoor(1, doorK(t, K.one1)); turk.openDoor(2, doorK(t, K.one2));
     turk.spinGears(t, 1.0);
     figAct(t, { expr: 'smug', pose: 'idle' });
-    place('show', V(1.45 - .4 * clamp((t - K.showman) / .8), 0, .55)); act('show', t, { expr: 'happy', pose: t > K.opened - .15 ? 'gesture' : 'wave', blinkMode: 'lite' });
+    place('show', V(1.45 - .4 * clamp((t - K.showman) / .8), 0, .55)); act('show', t, { talk: TALK, expr: 'happy', pose: t > K.opened - .15 ? 'gesture' : 'wave', blinkMode: 'lite' });
     runCam(rig, T); post(t, 'doors');
     return { focus: V(-.1, .6, .35), fx: HALL_FX };
   }, { name: 'doors' });
@@ -316,7 +317,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     keyOn(p, { from: V(.3, .6, 1.1), k: 3.5 });
     runCam(rig, T); post(t, 'gears');
     return { focus: p };
-  }, { cut: true, name: 'gears' });
+  }, { name: 'gears' });
 }
 // 7) "a candle shining right through": the back door opens, the showman's candle glows through the gears.
 {
@@ -333,10 +334,10 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     handCandleL.position.copy(cp).add(V(0, .2, .15)); handCandleL.intensity = 6 * kb * fl;
     glowSpr.visible = true; glowSpr.position.copy(cp).add(V(0, .18, .1)); glowSpr.scale.setScalar(.5 * kb * fl); glowSpr.material.opacity = .8 * kb;
     bloom.strength = .5; bloom.threshold = .75;
-    place('show', V(-.4, 0, -.95)); act('show', t, { expr: 'happy', pose: 'hold', blink: false });
+    place('show', V(-.4, 0, -.95)); act('show', t, { talk: TALK, expr: 'happy', pose: 'hold', blink: false });
     runCam(rig, T); post(t, 'candle');
     return { focus: p };
-  }, { cut: true, name: 'candle' });
+  }, { name: 'candle' });
 }
 // 8) "Nothing in there but clockwork.": the crowd leans in, convinced, over the open cabinet.
 {
@@ -349,14 +350,14 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     figAct(t, { expr: 'smug', pose: 'hips' });
     runCam(rig, T); post(t, 'crowdNod');
     return { focus: V(-2.2, 1.4, -1.6), fx: HALL_FX };
-  }, { cut: true, name: 'crowdNod' });
+  }, { name: 'crowdNod' });
 }
 // 9) "For decades it toured Europe": the wagon rolls past the signpost (Paris / London / Vienna).
 {
   const t0 = K.toured - .75;
   const W0 = V(ROAD[0], 0, ROAD[2] + 2), W1 = V(ROAD[0], 0, ROAD[2] - 9);
   const wpAt = t => W0.clone().lerp(W1, clamp((t - t0) / (K.benjamin - t0 + .2)));
-  const rig = T => { const t = t0 + T, w = wpAt(t), k = clamp(T / 1.9); return R.state([w.x + 5.6 - 1.2 * k, 3.4 - .8 * k, w.z - 2.5 - 1.5 * k], [w.x - .3, 1.1, w.z - .4], 52); };
+  const rig = T => { const t = t0 + T, w = wpAt(t), k = R.ease.smoother(T / 1.9); return R.state([w.x + 5.6 - 1.2 * k, 3.4 - .8 * k, w.z - 2.5 - 1.5 * k], [w.x - .3, 1.1, w.z - .4], 52); };
   shot(t0, (T, t) => {
     reset(t); use('road');
     const u = clamp((t - t0) / (K.benjamin - t0 + .2)); const wp = W0.clone().lerp(W1, u);
@@ -381,7 +382,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     figAct(t, { expr: 'smug', pose: 'strike', gaze: 'D' });
     runCam(rig, T); post(t, 'franklin');
     return { focus: headOf('frank', S.opp), fx: HALL_FX };
-  }, { cut: true, name: 'franklin' });
+  }, { name: 'franklin' });
 }
 // 11) "and in 1809, faced Napoleon himself": Napoleon strides up the gallery (low angle), stops and points at the Turk.
 {
@@ -389,14 +390,14 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const from = V(.6, 0, 5.5), to = S.nap;
   const camP = [-1.45, .5, 1.75];
   const napAt = (t) => { const u = clamp((t - (t0 - .2)) / (K.napT - .05 - (t0 - .2))); return from.clone().lerp(to, u); };
-  const rig = T => { const t = t0 + T, n = napAt(t); const k = clamp(T / (K.himself - t0)); return R.state([camP[0] + .25 * k, camP[1] + .1 * k, camP[2] + .15 * k], [n.x, 1.25 + .1 * (1 - k), n.z], 62 - 6 * k); };
+  const rig = T => { const t = t0 + T, n = napAt(t); const k = R.ease.smoother(T / (K.himself - t0)); return R.state([camP[0] + .25 * k, camP[1] + .1 * k, camP[2] + .15 * k], [n.x, 1.25 + .1 * (1 - k), n.z], 62 - 6 * k); };
   shot(t0, (T, t) => {
     reset(t);
     place('nap', from); act('nap', t, { expr: 'smug', pose: t > K.napT ? 'point' : 'hips', walk: { from: [from.x, from.z], to: [to.x, to.z], t0: t0 - .2, t1: K.napT - .05, face: false }, blinkMode: 'lite' });
     figAct(t, { expr: t > K.himself ? 'smug' : 'neutral', pose: 'idle', gaze: 'R' });
     runCam(rig, T); post(t, 'napEnter');
     return { focus: headOf('nap', C.nap.position), fx: HALL_FX };
-  }, { cut: true, name: 'napEnter' });
+  }, { name: 'napEnter' });
 }
 // 12) "He tried an illegal move.": over the Turk's turban at Napoleon; the queen slides where it can't.
 {
@@ -405,12 +406,12 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 50, scale: 1.12, dur: 1.6, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
-    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.illegal - .25 ? 'point' : 'idle', gaze: t > K.illegal + .3 ? 'L' : 'D', blinkMode: 'lite' });
+    place('nap', S.nap); act('nap', t, { expr: 'smug', pose: t > K.illegal - .25 ? 'point' : 'idle', punch: { t0: K.illegal - .25 }, gaze: t > K.illegal + .3 ? 'L' : 'D', blinkMode: 'lite' });
     arcMove(Q, Qh, QbadA, t, K.illegal - .05, .5, .015);
     figAct(t, { expr: 'neutral', pose: 'idle', gaze: 'D' });
     runCam(rig, T); post(t, 'cheat1');
     return { focus: headOf('nap', S.nap), fx: HALL_FX };
-  }, { cut: true, name: 'cheat1' });
+  }, { name: 'cheat1' });
 }
 // board close-up helper: the Turk's mitt picks the queen and puts it back / takes it away
 function boardCU(t0, look = boardW(.05, 0, .05)) {
@@ -438,7 +439,7 @@ function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approa
     keyOn(boardC(), { k: 3 });
     runCam(rig, T); post(t, 'putBack');
     return { focus: boardC() };
-  }, { cut: true, name: 'putBack' });
+  }, { name: 'putBack' });
 }
 // 14) "He tried again.": Napoleon, eyes narrowed, slides the queen again.
 {
@@ -447,12 +448,12 @@ function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approa
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.1, dur: 1.0, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
-    place('nap', S.nap); act('nap', t, { expr: t > K.again ? 'angry' : 'smug', pose: 'point', gaze: 'D', fx: false, blinkMode: 'lite' });
+    place('nap', S.nap); act('nap', t, { expr: t > K.again ? 'angry' : 'smug', pose: 'point', shake: { t0: K.again, t1: K.again + .9, amp: .012, hz: 14 }, lean: { deg: -5, t0: K.again, dur: .15 }, punch: { t0: K.again }, gaze: 'D', fx: false, blinkMode: 'lite' });
     arcMove(Q, Qh, QbadA, t, K.again - .1, .4, .015);
     figAct(t, { expr: 'neutral', gaze: 'D' });
     runCam(rig, T); post(t, 'cheat2');
     return { focus: headOf('nap', S.nap), fx: HALL_FX };
-  }, { cut: true, name: 'cheat2' });
+  }, { name: 'cheat2' });
 }
 // 15) "It took his piece away.": CU, the mitt lifts the queen off the board and out of frame.
 {
@@ -469,7 +470,7 @@ function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approa
     keyOn(boardC(), { k: 3 });
     runCam(rig, T); post(t, 'takeAway');
     return { focus: boardC() };
-  }, { cut: true, name: 'takeAway' });
+  }, { name: 'takeAway' });
 }
 // 16) "A third time,": Napoleon grabs a bishop with a big grin (push-in).
 const NB = pieceAt(2, 5);
@@ -484,7 +485,7 @@ const NB = pieceAt(2, 5);
     figAct(t, { expr: 'angry', pose: 'idle', gaze: 'D', fx: false });
     runCam(rig, T); post(t, 'cheat3');
     return { focus: headOf('nap', S.nap), fx: HALL_FX };
-  }, { cut: true, name: 'cheat3' });
+  }, { name: 'cheat3' });
 }
 // 17) "and the Turk swept the whole board clean.": wide side view, the sweep, everyone shocked.
 {
@@ -514,7 +515,7 @@ const NB = pieceAt(2, 5);
     act('nap', t, { expr: laugh ? 'laugh' : t > K.say ? 'neutral' : 'shocked', pose: laugh ? 'laugh' : 'idle', laugh: laugh ? { t0: K.amused - .05 } : null, blinkMode: 'lite' });
     runCam(rig, T); post(t, 'amused');
     return { focus: headOf('nap', S.nap), fx: HALL_FX };
-  }, { cut: true, name: 'amused' });
+  }, { name: 'amused' });
 }
 // 19) "But how can gears think?": slow push on the Turk figure's face; question mark.
 {
@@ -537,7 +538,7 @@ const NB = pieceAt(2, 5);
   shot(t0, (T, t) => {
     reset(t); use('study');
     POE.visible = true; POE.position.set(0, 0, -1.05);
-    CA.act(POE, t, { role: 'poe', expr: t > K.argued ? 'smug' : 'worried', pose: t > K.argued - .1 ? 'point' : 'think', fx: false, blinkMode: 'lite' });
+    CA.act(POE, t, { role: 'poe', talk: TALK, expr: t > K.argued ? 'smug' : 'worried', pose: t > K.argued - .1 ? 'point' : 'think', fx: false, blinkMode: 'lite' });
     const fl = 1 + .06 * Math.sin(t * 19) + .04 * Math.sin(t * 31); studyA.lampL.intensity = 3.2 * fl;
     runCam(rig, T); post(t, 'poe');
     return { focus: V(P0.x, 1.3, P0.z), fx: { fog: { color: '#1E2340', density: .01, start: 6, max: .3 } } };
@@ -588,14 +589,14 @@ const NB = pieceAt(2, 5);
     const k0 = doorK(t, K.shifting), k1 = doorK(t, K.side2 + .05);
     const x = lerp(.25, -.38, ease(clamp((t - K.side2 + .2) / .35)));
     masterIn(t, x, { expr: 'worried', gaze: t < K.side2 ? 'L' : 'R' });
-    place('show', V(1.0, 0, .62)); act('show', t, { expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
+    place('show', V(1.0, 0, .62)); act('show', t, { talk: TALK, expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
     figAct(t, { expr: 'smug', pose: 'idle' });
     // cutaway keeps only the door leaves (swinging), so we see him dodge each opening
     turk.shell.front.visible = true; turk.shell.front.children.forEach(ch => { ch.visible = turk.doors.includes(ch); });
     turk.openDoor(0, k0); turk.openDoor(1, k1); turk.openDoor(2, k1);
     runCam(rig, T); post(t, 'shift');
     return { focus: V(0, .55, .2), fx: HALL_FX };
-  }, { cut: true, name: 'shift' });
+  }, { name: 'shift' });
 }
 // 24) "so the crowd never saw him.": the crowd's view: every door open, nothing but clockwork; they applaud.
 {
@@ -605,11 +606,11 @@ const NB = pieceAt(2, 5);
   shot(t0, (T, t) => {
     reset(t);
     for (const i of [0, 1, 2]) turk.openDoor(i, 1); turk.spinGears(t, 1);
-    place('show', V(1.0, 0, .62)); act('show', t, { expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
+    place('show', V(1.0, 0, .62)); act('show', t, { talk: TALK, expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
     figAct(t, { expr: 'smug', pose: 'hips' });
     runCam(rig, T); post(t, 'crowdView');
     return { focus: V(0, .6, .2), fx: HALL_FX };
-  }, { cut: true, name: 'crowdView' });
+  }, { name: 'crowdView' });
 }
 // 25) "Magnets under the board showed him every move,": inside, looking up at the iron discs; they jump as pieces move.
 const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
@@ -643,7 +644,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
     figAct(t, { expr: 'smug', pose: k > .5 ? 'strike' : 'idle', gaze: k > .5 ? 'D' : '' });
     runCam(rig, T); post(t, 'lever');
     return { focus: V(.1, .8, -.1), fx: HALL_FX };
-  }, { cut: true, name: 'lever' });
+  }, { name: 'lever' });
 }
 // 27) "and one candle lit his tiny hideout.": CU the player's face by candlelight, cramped and sweating.
 {
@@ -657,7 +658,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
     masterIn(t, .2, { expr: t > K.tiny ? 'worried' : 'neutral', gaze: t > K.candleC ? 'R' : '', blinkMode: 'lite' });
     runCam(rig, T); post(t, 'candleIn');
     return { focus: hp };
-  }, { cut: true, name: 'candleIn' });
+  }, { name: 'candleIn' });
 }
 // 28) "So for eighty-four years, the world's most famous thinking machine": the crowd applauds; the Turk taps its head.
 {
@@ -667,7 +668,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
   shot(t0, (T, t) => {
     reset(t);
     figAct(t, { expr: t > K.thinking ? 'smug' : 'happy', pose: t > K.thinking - .05 ? 'think' : 'wave' });
-    place('show', S.show); act('show', t, { expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
+    place('show', S.show); act('show', t, { talk: TALK, expr: 'happy', pose: 'gesture', blinkMode: 'lite' });
     runCam(rig, T); post(t, 'famous');
     return { focus: figHead(), fx: HALL_FX };
   }, { name: 'famous' });
@@ -686,7 +687,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
     figAct(t, { expr: 'smug', pose: 'hips' });
     runCam(rig, T); post(t, 'cramped');
     return { focus: V(.12, .6, 0), fx: HALL_FX };
-  }, { cut: true, name: 'cramped' });
+  }, { name: 'cramped' });
 }
 
 shots.sort((a, b) => a.start - b.start);
