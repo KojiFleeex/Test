@@ -509,7 +509,19 @@
   "tail_s": 4,
   "tail_db": 4,
   "fade_out": 0.5,
-  "hpf": 70,
-  "_why": "S02: continuous playful pizzicato mystery bed from frame 0 (user likes pizzicato, no sad music); ~20 LU under voice, +4 dB last 4 s. CC BY 3.0 - credit required, see studio/ATTRIBUTION.md"
+  "hpf": 150,
+  "_why": "S02: continuous playful pizzicato mystery bed from frame 0 (user likes pizzicato, no sad music); ~20 LU under voice, +4 dB last 4 s. CC BY 3.0 - credit required, see studio/ATTRIBUTION.md",
+  "peq": [
+   [
+    1800,
+    5,
+    0.8
+   ],
+   [
+    4000,
+    2,
+    0.9
+   ]
+  ]
  }
 }

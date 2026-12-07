@@ -148,7 +148,7 @@ function reset(t) {
   FIG.setLook('turk|neutral|idle');
   for (const o of [mitt, handCandle, glowSpr]) o.visible = false; handCandleL.intensity = 0;
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
-  keyL.intensity = 0; bloom.strength = .33; bloom.threshold = .82; bloom.radius = .55; coolFill.intensity = .5;
+  keyL.intensity = 0; bloom.strength = .33; bloom.threshold = .88; bloom.radius = .55; coolFill.intensity = .5;
 }
 const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
 const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
@@ -255,8 +255,8 @@ const QbadA = sq(4, 3);
 // 3) "built in 1770 to dazzle Empress Maria Theresa in Vienna": over the Turk toward the throne; sparkles; push to the Empress.
 {
   const t0 = K.built - PRE;
-  const A = R.state([-1.4, 1.75, 1.9], [0, 1.35, -9.5], 46);
-  const B = R.frameAt(V(S.emp.x, S.emp.y + 1.72 * .76, S.emp.z), { size: .56, frac: .3, fov: 34, yaw: -.08, dy: -.1, screen: [.5, .38] });
+  const A = R.state([-1.4, 1.3, 1.9], [0, 1.25, -9.5], 46);
+  const B = R.frameAt(V(S.emp.x, S.emp.y + 1.72 * .76, S.emp.z), { size: .42, frac: .45, fov: 30, yaw: -.08, dy: -.1, screen: [.5, .38] });
   const rig = R.chain([
     { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.06, dur: 1.6, ease: R.ease.inOutSine }) },
     { at: K.empress - t0 - .2, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.06, dur: 1.6, ease: R.ease.inOutSine })(K.empress - t0 - .2), B, { dur: .8, ease: R.ease.inOutSine, drift: .04 }) },
@@ -275,7 +275,7 @@ const TQ = pieceAt(3, 1), TQh = TQ.userData.home.clone(), TQto = sq(5, 6);
 const OK_ = pieceAt(6, 7);
 {
   const t0 = K.andB - PRE;
-  const A = R.frameAt(V(0, 1.15, .25), { size: 1.6, frac: .92, fov: 52, yaw: 1.25, dy: .2, screen: [.5, .45] });
+  const A = R.frameAt(V(0, 1.15, .25), { size: 1.9, frac: .92, fov: 52, yaw: .9, dy: .2, screen: [.5, .5] });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 52, scale: 1.15, dur: K.won - t0 + .6, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
@@ -506,7 +506,7 @@ const NB = pieceAt(2, 5);
 // 18) "Napoleon, they say, was amused.": CU Napoleon goes from stunned to laughing; pieces on the floor.
 {
   const t0 = K.napD - .1;
-  const A = fc(S.nap, C.nap.hgt, { size: 'mcu', yaw: -.45, x: .5, fov: 44, eyeY: .33 });
+  const A = fc(S.nap, C.nap.hgt, { size: 'mcu', yaw: -.2, x: .42, fov: 44, eyeY: .33 });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: 2.2, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t); Q.visible = false; sweep(K.swept2 + 3, K.swept2, -1, 3);
@@ -538,7 +538,7 @@ const NB = pieceAt(2, 5);
   shot(t0, (T, t) => {
     reset(t); use('study');
     POE.visible = true; POE.position.set(0, 0, -1.05);
-    CA.act(POE, t, { role: 'poe', talk: TALK, expr: t > K.argued ? 'smug' : 'worried', pose: t > K.argued - .1 ? 'point' : 'think', fx: false, blinkMode: 'lite' });
+    POE.tint(.8); CA.act(POE, t, { role: 'poe', talk: TALK, expr: t > K.argued ? 'smug' : 'worried', pose: t > K.argued - .1 ? 'point' : 'think', fx: false, blinkMode: 'lite' });
     const fl = 1 + .06 * Math.sin(t * 19) + .04 * Math.sin(t * 31); studyA.lampL.intensity = 3.2 * fl;
     runCam(rig, T); post(t, 'poe');
     return { focus: V(P0.x, 1.3, P0.z), fx: { fog: { color: '#1E2340', density: .01, start: 6, max: .3 } } };
@@ -552,7 +552,7 @@ const NB = pieceAt(2, 5);
   const rig = R.push({ from: A.pos, to: [pp.x + .03, pp.y + .44, pp.z + .14], look: A.look, fov0: 40, fov1: 38, dur: K.heR - t0 + .2, ease: R.ease.inOutSine, roll0: -.06, roll1: .02 });
   shot(t0, (T, t) => {
     reset(t); use('study');
-    POE.visible = true; POE.position.set(0, 0, -1.05); CA.act(POE, t, { role: 'poe', expr: 'smug', pose: 'point', fx: false, blink: false });
+    POE.visible = true; POE.position.set(0, 0, -1.05); POE.tint(.8); CA.act(POE, t, { role: 'poe', expr: 'smug', pose: 'point', fx: false, blink: false });
     studyA.lampL.intensity = 3.2 * (1 + .06 * Math.sin(t * 19));
     runCam(rig, T); post(t, 'sketch');
     return { focus: pp, fx: { fog: { enabled: false } } };
@@ -633,7 +633,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
 // 26) "a lever worked the Turk's arm,": cutaway, the player pushes the lever, the figure's arm moves above.
 {
   const t0 = K.lever - .1;
-  const A = R.frameAt(V(.05, 1.0, -.15), { size: 1.25, frac: .7, fov: 52, yaw: .6, dy: .1, screen: [.5, .5] });
+  const A = R.frameAt(V(.15, .72, -.1), { size: .8, frac: .9, fov: 52, yaw: .6, dy: 0, screen: [.5, .45] });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 52, scale: 1.08, dur: 1.6, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
@@ -676,8 +676,8 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
 // 29) "was really just a very cramped chess player.": the reveal again, the player squished below the smug figure; tiny wave.
 {
   const t0 = K.was - .03;
-  const A = R.frameAt(V(.12, .55, .0), { size: .5, frac: .9, fov: 46, yaw: .35, dy: .05, screen: [.5, .6] });
-  const B = R.frameAt(V(.06, .95, -.15), { size: 1.2, frac: .95, fov: 50, yaw: .3, dy: .1, screen: [.5, .55] });
+  const A = R.frameAt(V(.12, .55, .0), { size: .42, frac: .9, fov: 46, yaw: .35, dy: .05, screen: [.5, .42] });
+  const B = R.frameAt(V(.06, .7, -.1), { size: .9, frac: .95, fov: 50, yaw: .3, dy: -.05, screen: [.5, .40] });
   const rig = R.flyTo(A, B, { dur: DUR - t0 + .2, ease: R.ease.inOutSine, drift: .03 });
   shot(t0, (T, t) => {
     reset(t);
