@@ -604,7 +604,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  if (opts.face2) drawFace2(p, 300 + 7 * u * facing, hc + (brim ? 0.07 * W : o.hat ? 0.05 * W : 0.02 * W), W, opts.face2, { look: look * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+  if (opts.face2) {
+    const fy = hc + (brim ? 0.07 * W : o.hat === "cap" ? 0.15 * W : o.hat ? 0.05 * W : 0.02 * W) + (o.moustache ? 0.02 * W : 0), fcx = 300 + 7 * u * facing;
+    drawFace2(p, fcx, fy, W, opts.face2, { look: look * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+    if (o.moustache) for (const s of [-1, 1]) // above the mouth (mouth centre ~ fy + 0.26 W)
+      taper(p, [fcx + s * 0.015 * W, fy + 0.19 * W], [fcx + s * (o.build === "stout" ? 0.19 : 0.15) * W, fy + 0.17 * W], o.build === "stout" ? 0.055 * W : 0.045 * W, 0.016 * W, o.moustache);
+  }
   else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };
@@ -730,7 +735,11 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  if (opts.face2) drawFace2(p, hx + 0.2 * W, hc + (brim ? 0.07 * W : o.hat ? 0.05 * W : 0.02 * W), W * 0.8, opts.face2, { look: 0.1 + (opts.look ?? 0) * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+  if (opts.face2) {
+    const fy = hc + (brim ? 0.07 * W : o.hat === "cap" ? 0.15 * W : o.hat ? 0.05 * W : 0.02 * W) + (o.moustache ? 0.02 * W : 0), fcx = hx + 0.2 * W, fw = W * 0.8;
+    drawFace2(p, fcx, fy, fw, opts.face2, { look: 0.1 + (opts.look ?? 0) * 0.08, blink: !!blink && lid > 0.5, skeptic: opts.skeptic });
+    if (o.moustache) taper(p, [fcx + 0.12 * fw, fy + 0.19 * fw], [fcx - 0.08 * fw, fy + 0.17 * fw], o.build === "stout" ? 0.055 * fw : 0.045 * fw, 0.016 * fw, o.moustache);
+  }
   else faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };

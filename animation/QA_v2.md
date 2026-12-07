@@ -10,14 +10,15 @@ Geprüft in der Hauptsitzung per Side-by-side: unsere Stills aus `proof/` gegen 
 - **Infografiken**: Tiefenskala/Strata und Korkwand mit Fäden sind sauber.
 
 ## Lücken (nach Wirkung sortiert) und was zu tun ist
-1. **Warme Lichtquellen in der Nacht fehlen.** v05 hat in fast jedem Nacht-Shot 1-2 warme Laternen (#ffcf7a mit Glow) als Kontrast zum Blau. Regel: In 2 von 3 Nacht-Shots eine warme Lichtquelle als Prop plus `glow`-Cue.
+1. **Warme Lichtquellen in der Nacht fehlen.** Baustein ist jetzt da: `fxLantern` in fx2.ts plus `glow`-Cue. v05 hat in fast jedem Nacht-Shot 1-2 warme Laternen (#ffcf7a mit Glow) als Kontrast zum Blau. Regel: In 2 von 3 Nacht-Shots eine warme Lichtquelle als Prop plus `glow`-Cue.
 2. **Vordergrund und Tiefenunschärfe.** Die Referenz hat in ≥ 50 % der Shots ein unscharfes Vordergrund-Objekt, wir in ca. 1/3 (`FOREGROUND` in story.ts). Pro neuem Video mindestens jeden zweiten Shot planen.
 3. **Hero-Props zu klein.** In der Referenz sind Props 1,5-2,5x zu groß (Lupe, Topf, Zeitung). Beim Bauen pro Shot ein Hero-Prop groß und nah setzen.
 4. **Kamera.** Die Werte sind in `kit/camera.ts`, die Bridge-CAMS nutzen sie aber noch nicht. Bei neuen Videos ~8 kleine Moves pro 10 s, pushIn 0,3 %/f, 6-f-Crossfades auf Satzanfang.
 5. **Ink.** Eingefärbt und dünner (4,2 → 2,4 px). Bei Nacht `color` auf `#060a2e` setzen (ink.ts `set({ color })` pro Shot).
 6. **Offene Kleinigkeiten:**
-   - Die Brauen des Kindes liegen auf der Kappe.
-   - Der Offizier verliert mit `face2` den Schnurrbart.
+   - Behoben: Die Brauen des Kindes liegen jetzt unter der Kappe, der Offizier behält mit `face2` den Schnurrbart.
+   - Neu offen: Beim Kind mit Kappe ragt das breite Grinsen (`grin`) über das Kinn. Bei Kappe lieber `smirk` oder `happy` nehmen oder die Zahnreihe verkleinern.
+   - `bodySide` mit `face2` ist eingebaut, aber noch nicht gerendert.
    - Die Infografik-Wellenform hat noch keine eigene Burst-Zone.
    - `music_pad.py` ist gemessen, aber noch nicht angehört.
 
