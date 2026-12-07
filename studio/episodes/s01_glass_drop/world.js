@@ -234,7 +234,7 @@ const dropGeoStatic = RD.rupertGeometry(THREE, RDR);
 const staticDrop = (ground = '#7A4E2D') => makeGlassDrop(THREE, RDR, { envMap, ground, contact: false, geometry: dropGeoStatic });
 // Rupert's palm (hook) + his handful (arrival)
 const palmDrop = staticDrop('#F2F2F2'); C.prince.add(palmDrop); palmDrop.visible = false;
-const handful = new THREE.Group(); C.prince.add(handful); handful.visible = false;
+const handful = new THREE.Group(); C.prince.add(handful); handful.visible = false; handful.scale.setScalar(1.8);
 [[-.014, .0, .0, .4], [.012, .004, .006, -.5], [-.004, .008, -.008, 1.9], [.016, .01, -.004, 2.6]].forEach(([x, y, z, ry]) => { const d = staticDrop('#F2F2F2'); d.position.set(x, y, z); d.rotation.set(.15, ry, .1); handful.add(d); });
 
 // ================= LAB props (local coords of SETS.lab, origin LAB) =================
@@ -489,7 +489,7 @@ VFX.emphasis(K.pinch + .03, headOf('king', HALL.king).add(V(0, .3, 0)), 'shock',
   shot(0, (T, t) => {
     reset(t);
     place('prince', pR); C.prince.fixedYaw = yawA; act('prince', t, { expr: 'smug', pose: 'hold_out', blinkMode: 'lite' });
-    palmDrop.visible = true; palmDrop.position.set(hx, hy + .036, .04); palmDrop.rotation.set(0, .25, .1);
+    palmDrop.visible = true; palmDrop.scale.setScalar(2.2); palmDrop.position.set(hx - .01, hy + .036 + .012, .05); palmDrop.rotation.set(0, .25, 1.35);   // cartoon-scaled, tail up
     place('king', HALL.king); act('king', t, { expr: 'neutral', pose: 'idle', gaze: 'D', lean: { deg: 5, t0: .5, dur: .6 }, blinkMode: 'lite' });
     runCam(rig, T); post(t, 'hook0');
     keyOn(palmW, { k: 4, rim: 2 });
@@ -796,9 +796,9 @@ function arrowsAt(t, t0, amp = 1) {
 const HOOKE_POS = V(POL.x - .66, 0, POL.z + .1);
 {
   const t0 = K.shell - PRE, t1 = K.squeezing - PRE;
-  const A = R.frameAt(POL_C, { size: .52, frac: .95, fov: 62, yaw: .05, dy: 0, screen: [.5, .47] });
-  const B = R.frameAt(POL_C.clone().add(V(-.25, -.05, 0)), { size: 1.3, frac: .95, fov: 72, yaw: .35, dy: .05, screen: [.5, .42] });
-  const Cc = R.frameAt(POL_C, { size: .7, frac: .95, fov: 66, yaw: .15, dy: 0, screen: [.5, .47] });
+  const A = R.frameAt(POL_C, { size: .4, frac: .95, fov: 62, yaw: .05, dy: 0, screen: [.5, .47] });
+  const B = R.frameAt(POL_C.clone().add(V(-.22, -.05, 0)), { size: 1.05, frac: .95, fov: 72, yaw: .35, dy: .05, screen: [.5, .42] });
+  const Cc = R.frameAt(POL_C, { size: .46, frac: .95, fov: 64, yaw: .12, dy: 0, screen: [.5, .47] });
   const rig = R.chain([
     { at: 0, rig: R.flyTo(A, B, { dur: K.core - t0, ease: R.ease.inOutSine, drift: -.03 }) },
     { at: K.core - t0, rig: R.flyTo(B, Cc, { dur: t1 - K.core + .3, ease: R.ease.inOutSine, drift: .06 }), blend: .3 },
@@ -943,7 +943,7 @@ VFX.speedLines(T_RACE, HEAD_T + .12, { mode: 'linear', angle: 0, strength: .6, s
 VFX.screenFlash(HEAD_T, { peak: .3, hold: .03, dur: .1, color: '#EAF4FF', group: 'race' });
 {
   const t0 = K.crack2 - PRE, mid = V((XR_HEAD + XR_TAIL) / 2, XR_P.y + .012, XR_P.z);
-  const A = R.frameAt(V(XR_TAIL - .03, XR_P.y, XR_P.z), { size: .1, frac: .95, fov: 55, yaw: -.12, dy: .01, screen: [.5, .5] });
+  const A = R.frameAt(V(XR_TAIL - .06, XR_P.y, XR_P.z), { size: .17, frac: .95, fov: 55, yaw: -.12, dy: .01, screen: [.5, .5] });
   const B = R.frameAt(mid, { size: .3, frac: .95, fov: 58, yaw: .1, dy: .015, screen: [.5, .5] });
   const Cc = R.frameAt(mid.clone().add(V(-.04, 0, 0)), { size: .27, frac: .95, fov: 58, yaw: .2, dy: .02, screen: [.5, .5] });
   const rig = R.chain([
@@ -964,7 +964,7 @@ VFX.screenFlash(HEAD_T, { peak: .3, hold: .03, dur: .1, color: '#EAF4FF', group:
   }, { fx: 'off', name: 'xray' });
 }
 // 24) BURST macro (hard cut on the head hit): the real drop in your fingers bursts into powder, camera pulls back.
-VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColor: '#FFFFFF', sparkSpeed: .8, puffs: 0, puffColor: '#F4F7FF', puffShade: '#C9D3E6', flash: true, flashColor: '#EAF4FF', group: 'burst' });
+VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColor: '#FFFFFF', sparkSpeed: .8, puffs: 0, puffColor: '#F4F7FF', puffShade: '#C9D3E6', flash: false, flashColor: '#EAF4FF', group: 'burst' });
 {
   const t0 = HEAD_T + .04;
   const A = R.frameAt(SNAP_P.clone().add(V(0, .012, 0)), { size: .05, frac: .95, fov: 55, yaw: .25, dy: .01, screen: [.5, .5] });
@@ -978,7 +978,7 @@ VFX.impactBurst(HEAD_T + .1, SNAP_P.clone(), { scale: .04, sparks: 16, sparkColo
     mittL.setPinch(lerp(.52, .75, ease(clamp((t - HEAD_T) / .2))));
     place('king', HALL.king); act('king', t, { expr: t < HEAD_T + .2 ? 'worried' : 'shocked', pose: 'idle', blink: false });
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: HEAD_T, amp: 1.0 }]), VFX.zoomPunch(t, HEAD_T, { amount: .1, hold: .1, release: .3 }));
-    flashExp(t, [HEAD_T + .1], .18); bloom.strength = .22 + .35 * Math.exp(-Math.max(0, t - HEAD_T) * 5) * (t > HEAD_T ? 1 : 0);
+    flashExp(t, [HEAD_T + .1], .18); bloom.strength = .22 + .18 * Math.exp(-Math.max(0, t - HEAD_T) * 5) * (t > HEAD_T ? 1 : 0);
     post(t, 'burst'); keyOn(SNAP_P, { k: 6, rim: 3 });
     return { focus: SNAP_P, fx: MACRO_DOF };
   }, { cut: true, name: 'burst' });

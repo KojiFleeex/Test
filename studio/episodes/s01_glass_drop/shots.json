@@ -5,7 +5,7 @@
   "name": "hook"
  },
  {
-  "start": 1.91,
+  "start": 2.4,
   "kind": "cut",
   "name": "hookHit",
   "events": [
@@ -25,7 +25,7 @@
   ]
  },
  {
-  "start": 4.148,
+  "start": 4.84,
   "kind": "dissolve",
   "name": "ext",
   "sound": true,
@@ -39,7 +39,7 @@
   ]
  },
  {
-  "start": 5.308,
+  "start": 6.2,
   "kind": "dissolve",
   "name": "walk",
   "events": [
@@ -53,7 +53,7 @@
   ]
  },
  {
-  "start": 6.908,
+  "start": 7.56,
   "kind": "dissolve",
   "name": "king",
   "events": [
@@ -66,17 +66,17 @@
   ]
  },
  {
-  "start": 9.032,
+  "start": 9.6,
   "kind": "cut",
   "name": "laugh"
  },
  {
-  "start": 9.97,
+  "start": 10.64,
   "kind": "cut",
   "name": "glassBreaks"
  },
  {
-  "start": 11.779,
+  "start": 12.56,
   "kind": "cut",
   "name": "guardEnter",
   "events": [
@@ -91,12 +91,13 @@
     "word": "swing.a:brings",
     "off": 0.0,
     "type": "swish",
-    "prio": 3
+    "prio": 3,
+    "gain_db": -3
    }
   ]
  },
  {
-  "start": 13.376,
+  "start": 14,
   "kind": "cut",
   "name": "strike",
   "events": [
@@ -115,7 +116,7 @@
   ]
  },
  {
-  "start": 15.206,
+  "start": 16.32,
   "kind": "cut",
   "name": "again",
   "events": [
@@ -128,12 +129,12 @@
   ]
  },
  {
-  "start": 16.984,
+  "start": 18.4,
   "kind": "cut",
   "name": "nobody"
  },
  {
-  "start": 18.25,
+  "start": 19.88,
   "kind": "whip",
   "name": "box",
   "events": [
@@ -153,7 +154,7 @@
   ]
  },
  {
-  "start": 21.184,
+  "start": 23.08,
   "kind": "dissolve",
   "name": "tests",
   "events": [
@@ -178,12 +179,12 @@
   ]
  },
  {
-  "start": 23.844,
+  "start": 26.04,
   "kind": "dissolve",
   "name": "puzzle"
  },
  {
-  "start": 26.377,
+  "start": 28.84,
   "kind": "dissolve",
   "name": "dive",
   "events": [
@@ -196,7 +197,7 @@
   ]
  },
  {
-  "start": 27.567,
+  "start": 30.2,
   "kind": "dissolve",
   "name": "furnace",
   "events": [
@@ -211,7 +212,7 @@
   ]
  },
  {
-  "start": 29.078,
+  "start": 31.76,
   "kind": "cut",
   "name": "drip",
   "events": [
@@ -219,19 +220,21 @@
     "word": "make.a:water",
     "off": 0.0,
     "type": "splash",
-    "prio": 1
+    "prio": 1,
+    "gain_db": -6
    },
    {
     "word": "make.a:water",
     "off": 0.08,
     "type": "sizzle",
     "dur": 2.0,
-    "prio": 2
+    "prio": 2,
+    "gain_db": -8
    }
   ]
  },
  {
-  "start": 31.809,
+  "start": 34.76,
   "kind": "dissolve",
   "name": "polar",
   "events": [
@@ -244,7 +247,7 @@
   ]
  },
  {
-  "start": 36.668,
+  "start": 40.92,
   "kind": "dissolve",
   "name": "squeeze",
   "events": [
@@ -264,7 +267,7 @@
   ]
  },
  {
-  "start": 39.345,
+  "start": 43.88,
   "kind": "dissolve",
   "name": "hooke",
   "events": [
@@ -272,12 +275,13 @@
     "word": "inside.d:figured",
     "off": 0.0,
     "type": "pop",
-    "prio": 3
+    "prio": 3,
+    "gain_db": -14
    }
   ]
  },
  {
-  "start": 43.419,
+  "start": 48.04,
   "kind": "dissolve",
   "name": "weak",
   "events": [
@@ -291,7 +295,7 @@
   ]
  },
  {
-  "start": 45.258,
+  "start": 49.88,
   "kind": "cut",
   "name": "snap",
   "events": [
@@ -305,7 +309,7 @@
   ]
  },
  {
-  "start": 47.128,
+  "start": 51.4,
   "kind": "dissolve",
   "name": "xray",
   "events": [
@@ -331,7 +335,7 @@
   ]
  },
  {
-  "start": 50.712,
+  "start": 55.12,
   "kind": "cut",
   "name": "burst",
   "events": [
@@ -345,12 +349,12 @@
   ]
  },
  {
-  "start": 51.847,
+  "start": 56.14,
   "kind": "cut",
   "name": "guardEnd"
  },
  {
-  "start": 52.617,
+  "start": 56.75,
   "kind": "cut",
   "name": "pour",
   "events": [
@@ -363,7 +367,7 @@
   ]
  },
  {
-  "start": 53.627,
+  "start": 57.6,
   "kind": "cut",
   "name": "kingEnd",
   "events": [
