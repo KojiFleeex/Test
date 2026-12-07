@@ -46,8 +46,8 @@ const K = {
 };
 
 // ================= lights =================
-const hemi = new THREE.HemisphereLight('#FFF1DC', '#7A6A70', .75); scene.add(hemi);
-const coolFill = new THREE.DirectionalLight('#A8B8E8', .5); coolFill.position.set(-10, 6, 8); scene.add(coolFill);
+const hemi = new THREE.HemisphereLight('#FFF1DC', '#56648C', .75); scene.add(hemi);
+const coolFill = new THREE.DirectionalLight('#8FA8F0', .5); coolFill.position.set(-10, 6, 8); scene.add(coolFill);
 const sun = new THREE.DirectionalLight('#FFE0A8', 2.6);
 sun.position.set(16, 11, 4); sun.target.position.set(0, 0, 0); scene.add(sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -126,7 +126,7 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 
 // ================= grade per location =================
 const LOOK = {
-  hall: { exposure: 1.02, contrast: 1.12, sat: 1.16, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [1.0, .99, .97] },
+  hall: { exposure: 1.02, contrast: 1.12, sat: 1.16, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [.98, .99, 1.01] },
   road: { exposure: .97, contrast: 1.12, sat: 1.18, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
   study: { exposure: .98, contrast: 1.18, sat: 1.1, gain: 1.04, gamma: .95, lift: .05, vignette: .34, tint: [.84, .93, 1.18] },
   inside: { exposure: 1.1, contrast: 1.14, sat: 1.08, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
@@ -162,7 +162,7 @@ function post(t, group) {
     c.blob.visible = c.ground < .05; c.blob.position.set(c.position.x, c.ground + .006, c.position.z); c.blob.scale.set(c.hgt * .55, c.hgt * .24, 1); c.blob.rotation.set(-PI / 2, 0, c.rotation.y);
   }
   for (const f of [FIG, POE, roadA.turkCard, roadA.driver]) if (f.visible) { const v = f.getWorldPosition(V(0, 0, 0)); const pr = f.parent; const py = pr && pr !== scene ? new THREE.Euler().setFromQuaternion(pr.getWorldQuaternion(new THREE.Quaternion())).y : 0; f.rotation.y = Math.atan2(cam.position.x - v.x, cam.position.z - v.z) - py; }
-  if (SETS.hall.visible) { for (const m of crowd.userData.list) { const dx = m.position.x - cam.position.x, dz = m.position.z - cam.position.z; m.visible = Math.hypot(dx, dz) > 1.9; } crowd.face(cam.position); }
+  if (SETS.hall.visible) { for (const m of crowd.userData.list) { const dx = m.position.x - cam.position.x, dz = m.position.z - cam.position.z; const d = Math.hypot(dx, dz); m.visible = d > 1.9; if (m.visible && d < 3.4) { const q = V(m.position.x, m.position.y + m.hgt * .75, m.position.z).project(cam); if (q.z < 1 && Math.abs(q.x) < .9 && q.y > -.62 && q.y < -.12) m.visible = false; } } crowd.face(cam.position); }   // near blurred faces kept out of the caption band
   VFX.update(t, group);
 }
 function runCam(rig, T, ...layers) { R.run(cam, rig, T, R.handheld(T + 3.1), ...layers); }
