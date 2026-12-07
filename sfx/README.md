@@ -21,11 +21,6 @@ Einzelschritte: `search "query"` und `rank "query" DATEIEN...`.
 
 Bei CC-BY-Sounds entsteht neben dem Video eine `.credits.txt` mit der Namensnennung für die Videobeschreibung.
 
-## Einmalige Einrichtung (pro Cloud-Session)
-```bash
-git clone --depth 1 https://github.com/Leonxlnx/earshot /home/user/leonxlnx/earshot
-python3 -m venv /home/user/earshot-venv
-/home/user/earshot-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
-/home/user/earshot-venv/bin/pip install "earshot[listen] @ file:///home/user/leonxlnx/earshot"
-HF_HUB_DISABLE_XET=1 /home/user/earshot-venv/bin/earshot doctor --fetch   # Hör-Modelle, ca. 1,1 GB
-```
+## Einrichtung
+Passiert automatisch: Das Setup-Skript der Cloud-Umgebung installiert earshot nach `~/.earshot` und lädt die Hör-Modelle (ca. 1,1 GB). Openverse braucht keine Installation und keinen Key.
+Prüfen: `~/.earshot/venv/bin/earshot doctor`

@@ -27,7 +27,8 @@ UA = {"User-Agent": "sfx-workflow/1.0"}
 # Licences usable in monetised videos. "by" needs a credit line (written to credits.txt).
 OK_LICENSES = {"cc0", "pdm", "by"}
 WORK = Path(__file__).resolve().parent / "work"
-EARSHOT = os.environ.get("EARSHOT_BIN", "/home/user/earshot-venv/bin/earshot")
+_LOCAL = Path.home() / ".earshot/venv/bin/earshot"  # installed by the environment's setup script
+EARSHOT = os.environ.get("EARSHOT_BIN") or (str(_LOCAL) if _LOCAL.exists() else "earshot")
 
 
 def slug(text):
