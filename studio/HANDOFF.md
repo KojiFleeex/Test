@@ -163,3 +163,6 @@ smile, lighter skin palette (#FDD6AA lead), card colour 1.04 (1.13 bloomed close
 study, study exposure .86 + lamp 7.5, sharpen .62, showman cycles gestures every 1.1 s with punch, doors shot yaw .7
 (3/4 view), magnets fov 54/50 + key k 6, amused 'ms' yaw −.45, captions letter-spacing −2.2 / pull ≤.32, bed hpf 230,
 leveller .75.
+- 2026-12-07: delivered S02 v2 low-poly (clean full render, no single-frame spikes, −14.0 LUFS after mux at −2.6 dB,
+  CRF 16 slow, 4K lanczos): out/s02_chess_turk_SHORT_v2_lowpoly(.mp4|_4K.mp4) (not committed). Round 5 was cut short by
+  the usage limit (only story-pacing scored: 7). Next: resume the loop in a new chat after the user's go-ahead.
