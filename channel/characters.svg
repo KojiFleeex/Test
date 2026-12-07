@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" font-family="Impact,Arial Black,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a6b"/><stop offset="1" stop-color="#7a2cc4"/></linearGradient></defs>
+<rect width="1600" height="700" fill="url(#bg)"/>
+<g stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<!-- ZED -->
+<g transform="translate(60,40)">
+<path d="M170 140 L215 40 L195 40 L235 -40 L215 -10 L180 20 L200 60 L150 130Z" fill="#ffd400" transform="translate(40,50)"/>
+<path d="M120 440 Q110 330 180 310 L330 310 Q400 330 390 440 L390 560 L120 560Z" fill="#14b8a6"/>
+<path d="M170 310 Q255 380 340 310" fill="#0e8f83"/>
+<path d="M120 360 L40 470 L80 495 L150 420" fill="#fff"/><path d="M390 360 L470 470 L430 495 L360 420" fill="#fff"/>
+<ellipse cx="255" cy="210" rx="150" ry="125" fill="#fff"/>
+<ellipse cx="205" cy="215" rx="22" ry="26" fill="#111"/><ellipse cx="305" cy="215" rx="22" ry="26" fill="#111"/>
+<path d="M170 188 L240 200 M270 200 L340 188" fill="none" stroke-width="12"/>
+<path d="M215 275 Q255 285 295 275" fill="none"/>
+<rect x="150" y="555" width="80" height="60" rx="14" fill="#233"/><rect x="280" y="555" width="80" height="60" rx="14" fill="#233"/>
+</g>
+<!-- NUTMEG -->
+<g transform="translate(640,70)">
+<path d="M80 200 Q60 60 200 60 Q340 60 320 200 L330 470 Q200 540 70 470Z" fill="#a0642b"/>
+<path d="M120 340 L120 520 L280 520 L280 340 Q200 400 120 340Z" fill="#fff"/>
+<path d="M110 90 L90 30 L160 70Z M290 90 L310 30 L240 70Z" fill="#a0642b"/>
+<circle cx="150" cy="170" r="55" fill="#fff"/><circle cx="250" cy="170" r="55" fill="#fff"/>
+<circle cx="150" cy="170" r="42" fill="none"/><circle cx="250" cy="170" r="42" fill="none"/><path d="M192 170 L208 170" />
+<circle cx="150" cy="172" r="12" fill="#111"/><circle cx="250" cy="172" r="12" fill="#111"/>
+<path d="M180 230 L200 275 L220 230Z" fill="#ff9d00"/>
+<ellipse cx="200" cy="320" rx="22" ry="30" fill="#5a2d0c"/>
+<path d="M70 300 Q20 250 50 190" fill="none" stroke-width="22" stroke="#a0642b"/><path d="M330 300 Q380 250 350 190" fill="none" stroke-width="22" stroke="#a0642b"/>
+</g>
+<!-- ORGANS -->
+<g transform="translate(1160,90)">
+<path d="M90 120 C0 60 -20 190 90 270 C200 190 180 60 90 120Z" fill="#ef233c"/><circle cx="60" cy="170" r="9" fill="#111"/><circle cx="120" cy="170" r="9" fill="#111"/><path d="M65 205 Q90 225 115 205" fill="none"/>
+<path d="M260 120 Q330 30 400 110 Q430 190 360 230 Q290 250 260 190Z" fill="#ff9ec4"/><circle cx="320" cy="160" r="9" fill="#111"/><circle cx="365" cy="160" r="9" fill="#111"/><path d="M325 200 Q345 185 365 200" fill="none"/>
+<path d="M60 350 Q40 300 130 310 Q220 320 200 400 Q150 450 90 430 Q40 410 60 350Z" fill="#f4a261"/><circle cx="110" cy="365" r="9" fill="#111"/><circle cx="160" cy="365" r="9" fill="#111"/><path d="M110 340 L135 350 M165 350 L185 340" fill="none"/><path d="M115 405 L155 405" fill="none"/>
+<path d="M280 360 L420 360 L420 420 L280 420Z" fill="#ffd400"/><text x="350" y="410" font-size="46" text-anchor="middle" fill="#c1121f" stroke="none">ALARM!</text>
+</g>
+</g>
+<g font-size="56" fill="#ffd400" stroke="#111" stroke-width="10" paint-order="stroke" text-anchor="middle">
+<text x="310" y="660">ZED</text><text x="840" y="660">DR. NUTMEG</text><text x="1370" y="660">DER KÖRPER</text></g>
+</svg>
