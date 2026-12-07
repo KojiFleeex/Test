@@ -156,3 +156,10 @@ sound 7, lighting 6.5, integration 6.5). Applied after r3: crowd +6 spots, stagg
 '?' clue on a sceptic at "clockwork" + quiet clunk SFX; captions pull ≤.26 s, lead .05 s; mouthAt open bias (env*.95+.1);
 outline thickness 3.0 minAlpha .4 depthK .03 normalK .2; card colour 1.13; sat hall 1.16 / road 1.18; cool night study grade;
 bloom threshold .9; 'famous' shot is now an orbit; putBack flyTo 1.0 s; bed peq 1.8k +10 / 4k +7, leveller .6, fx_gain 1.2.
+
+### After round 4 (r4: captions 8.5, chars 8, composition 8, animation 8, camera 7.5, vfx 7.5, story 7, world 7,
+integration 7, lighting 7, sound 7). Applied after r4: octagon eyes/pupils, head facets hi .38 lo .22, 1/3 of extras
+smile, lighter skin palette (#FDD6AA lead), card colour 1.04 (1.13 bloomed close-ups), sat 1.24 hall/road, 1.16 inside/
+study, study exposure .86 + lamp 7.5, sharpen .62, showman cycles gestures every 1.1 s with punch, doors shot yaw .7
+(3/4 view), magnets fov 54/50 + key k 6, amused 'ms' yaw −.45, captions letter-spacing −2.2 / pull ≤.32, bed hpf 230,
+leveller .75.

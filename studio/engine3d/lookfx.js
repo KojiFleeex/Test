@@ -113,7 +113,7 @@ export const DEFAULTS = {
   fog: { enabled: true, color: '#8C8FA8', density: .02, falloff: .12, base: 0, start: 4, max: .55, skyDist: 80, skyFog: 1, sunColor: '#000000', sunDir: [1, .3, 0], sunPow: 8 },
   dof: { enabled: true, focus: 6, farK: .6, nearK: 1.2, maxBlur: 18, mix: 1 },   // maxBlur in full-res px
   ca: { enabled: true, amount: .0007 },
-  sharpen: { enabled: true, amount: .5 },   // v5b: was .4
+  sharpen: { enabled: true, amount: .62 },   // v5b: was .4
   grain: { enabled: true, amount: .008, size: 2 },   // v5b: was .03; heavy grain turned to mush after YouTube/x264
   vignette: { enabled: false, amount: .2 },
 };

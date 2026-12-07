@@ -418,7 +418,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     const lamp = P.candle({ h: .18, r: .03, seed: 9 }); put(desk, lamp, -.55, .79, -.15);
     Bx(desk, .2, .02, .14, M('#C9A24A', { metalness: .7, roughness: .3 }), -.55, .79, -.15);
     for (let i = 0; i < 3; i++) Bx(desk, .22, .05, .3, M(['#7A1F2A', '#2B2B6C', '#3E5A4A'][i]), .58, .815 + i * .05, .18, 0).rotation.y = .2 * i;
-    const lampL = new THREE.PointLight('#FFB55A', 3.2, 6, 1.4); lampL.position.set(STUDY[0] - .55, 1.15, STUDY[2] - .75); study.add(lampL); lampL.position.set(-.55, 1.15, -.75);
+    const lampL = new THREE.PointLight('#FFB55A', 7.5, 7, 1.3); lampL.position.set(STUDY[0] - .55, 1.15, STUDY[2] - .75); study.add(lampL); lampL.position.set(-.55, 1.15, -.75);
     studyA.lampL = lampL; studyA.desk = desk;
     studyA.poe = card(1.7); studyA.poe.hgt = 1.7; study.add(studyA.poe); studyA.poe.position.set(0, 0, -1.05);
     put(study, P.chair({ wood: '#4E2E18', cushion: '#7A1F2A' }), 0, 0, -1.25, 0);

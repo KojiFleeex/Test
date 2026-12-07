@@ -126,10 +126,10 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 
 // ================= grade per location =================
 const LOOK = {
-  hall: { exposure: 1.02, contrast: 1.12, sat: 1.16, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [.98, .99, 1.01] },
-  road: { exposure: .97, contrast: 1.12, sat: 1.18, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
-  study: { exposure: .98, contrast: 1.18, sat: 1.1, gain: 1.04, gamma: .95, lift: .05, vignette: .34, tint: [.84, .93, 1.18] },
-  inside: { exposure: 1.1, contrast: 1.14, sat: 1.08, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
+  hall: { exposure: 1.02, contrast: 1.12, sat: 1.24, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [.98, .99, 1.01] },
+  road: { exposure: .97, contrast: 1.12, sat: 1.24, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
+  study: { exposure: .86, contrast: 1.2, sat: 1.16, gain: 1.04, gamma: .95, lift: .05, vignette: .34, tint: [.84, .93, 1.18] },
+  inside: { exposure: 1.1, contrast: 1.14, sat: 1.16, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
 };
 const BASE = { exposure: 1 };
 function setLook(name) {
@@ -150,7 +150,12 @@ function reset(t) {
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
   keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .9; bloom.radius = .6; coolFill.intensity = .85;
 }
-const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
+const act = (k, t, spec) => {
+  C[k].visible = true;
+  // the showman never holds one gesture for long: cycle presenting poses every 1.1 s with a small anticipation punch
+  if (k === 'show' && spec.pose === 'gesture') { const i = Math.floor((t + .3) / 1.1); spec = { ...spec, pose: ['gesture', 'gesture2', 'hold_out', 'gesture'][i % 4], punch: spec.punch || { t0: i * 1.1 - .3, amp: .045 } }; }
+  return CA.act(C[k], t, { role: C[k].role, ...spec });
+};
 const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
 const figAct = (t, spec) => CA.act(FIG, t, { role: 'turk', blinkMode: 'lite', ...spec });
 function post(t, group) {
@@ -293,7 +298,7 @@ const OK_ = pieceAt(6, 7);
 const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
 {
   const t0 = K.before - PRE;
-  const A = R.frameAt(V(.25, .75, .3), { size: 2.1, frac: .95, fov: 56, yaw: -.2, dy: .35, screen: [.5, .55] });
+  const A = R.frameAt(V(.25, .75, .3), { size: 1.7, frac: .95, fov: 56, yaw: .7, dy: .35, screen: [.5, .55] });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 56, scale: 1.22, dur: K.gears - t0, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t);
@@ -507,7 +512,7 @@ const NB = pieceAt(2, 5);
 // 18) "Napoleon, they say, was amused.": CU Napoleon goes from stunned to laughing; pieces on the floor.
 {
   const t0 = K.napD - .1;
-  const A = fc(S.nap, C.nap.hgt, { size: 'mcu', yaw: -.2, x: .42, fov: 44, eyeY: .33 });
+  const A = fc(S.nap, C.nap.hgt, { size: 'ms', yaw: -.45, x: .62, fov: 52, eyeY: .33 });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: 2.2, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t); Q.visible = false; sweep(K.swept2 + 3, K.swept2, -1, 3);
@@ -618,15 +623,15 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
 {
   const t0 = K.magnets - .04;
   const p = V(.0, TOP - .1, 0);
-  const A = R.state([.48, .34, .2], [.0, TOP - .07, -.08], 64);
-  const B = R.state([.4, .38, .16], [-.04, TOP - .07, -.08], 60);
+  const A = R.state([.48, .34, .2], [.0, TOP - .07, -.08], 54);
+  const B = R.state([.4, .38, .16], [-.04, TOP - .07, -.08], 50);
   const rig = R.flyTo(A, B, { dur: K.lever - t0, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
     reset(t); setLook('inside');
     turk.cutaway(true); turk.magnets.visible = true; turk.candleG.visible = true; turk.candleG.position.set(-.5, FY0 + .01, -.18); turk.candleL.position.set(-.5, FY0 + .12, -.18); turk.candleL.intensity = 2.2 * (1 + .06 * Math.sin(t * 21));
     MAG_SEQ.forEach(([f, r], i) => { const tt = K.showed + i * .2; const k = Math.exp(-Math.pow((t - tt - .08) / .1, 2)) + (t > tt + .1 ? .25 : 0) * 0; turk.magnetPull(f, r, clamp(t > tt ? Math.max(k, t < tt + .1 ? 1 : 0) : 0)); });
     masterIn(t, -.32, { expr: 'neutral', gaze: 'U', blinkMode: 'lite' });
-    keyOn(p, { from: V(.3, -.3, .5), k: 2 });
+    keyOn(p, { from: V(.3, -.2, .3), k: 6 });
     runCam(rig, T); post(t, 'magnets');
     return { focus: p };
   }, { cut: true, name: 'magnets' });

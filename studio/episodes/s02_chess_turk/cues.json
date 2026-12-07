@@ -516,7 +516,7 @@
   "tail_s": 5,
   "tail_db": 5,
   "fade_out": 1.0,
-  "hpf": 150,
+  "hpf": 230,
   "_why": "S02: continuous playful pizzicato mystery bed from frame 0 (user likes pizzicato, no sad music); ~20 LU under voice, +4 dB last 4 s. CC BY 3.0 - credit required, see studio/ATTRIBUTION.md",
   "peq": [
    [
@@ -530,7 +530,7 @@
     0.9
    ]
   ],
-  "level": 0.6
+  "level": 0.75
  },
  "fx_gain": 1.2
 }

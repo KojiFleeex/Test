@@ -129,12 +129,12 @@ export async function preloadCards(list, drawFn) {
 }
 export function card(height = 1.7, aspect = .5) {
   const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.13, 1.13, 1.13) });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.04, 1.04, 1.04) });
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;
   m.setLook = (key) => { const t = cardTexCache[key]; if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
-  m.tint = (k) => mat.color.setScalar(1.13 * k);
+  m.tint = (k) => mat.color.setScalar(1.04 * k);
   scene.add(m);
   return m;
 }
@@ -172,13 +172,13 @@ export function buildCaptionChunks(TL) {
     if (n.start - c.start < .3) {
       const txt = c.text + ' ' + n.text;
       if (txt.length <= 11 && txt.split(' ').length <= 2 && !/[.?!]$/.test(c.text)) { chunks.splice(i, 2, { text: txt, start: c.start, end: n.end }); i--; continue; }
-      const prev = chunks[i - 1], pull = Math.min(.26, .3 - (n.start - c.start), prev ? c.start - prev.start - .22 : .26);
+      const prev = chunks[i - 1], pull = Math.min(.32, .3 - (n.start - c.start), prev ? c.start - prev.start - .22 : .32);
       if (pull > 0) c.start -= pull;
     }
   }
   chunks.forEach(c => { c.start = Math.max(0, c.start - .05); });   // lead captions slightly (refs appear on the syllable onset)
   // hold each chunk until the next one starts (refs never blank mid-sentence); cap long pauses
-  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + 1.0) : c.end + 0.6; });
+  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + 1.0) : Math.min(c.end + 0.6, TL.duration ?? 1e9); });
   return chunks;
 }
 const CAP_DEFS = `<defs><filter id="capShadow" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="3" dy="5" stdDeviation="1" flood-color="#000" flood-opacity="0.85"/></filter></defs>`;
@@ -186,7 +186,7 @@ export function captionSVG(chunks, t) {
   const c = chunks.find(c => t >= c.start && t < c.hide);
   if (!c) return '';
   const txt = c.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return `${CAP_DEFS}<text x="540" y="${Math.round(H * .717)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="72" letter-spacing="-1.5" word-spacing="3" fill="#fff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" filter="url(#capShadow)">${txt}</text>`;
+  return `${CAP_DEFS}<text x="540" y="${Math.round(H * .717)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="72" letter-spacing="-2.2" word-spacing="3" fill="#fff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" filter="url(#capShadow)">${txt}</text>`;
 }
 
 // ---------- frame compositor with dissolve ----------
