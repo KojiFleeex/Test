@@ -150,3 +150,9 @@ Still open (largest gaps): ROAD set variety (layered hills/trees/sky, foreground
 shafts, floor pools), study warm lamp pool, more crowd spots + staggered crowd reactions, napoleon MCU repetition
 (napEnter low full-body), clue plant at the doors beat (knock SFX + '?' emphasis on a courtier), orbit/crane shot,
 card skin luma (+10 %), cool-dominant frames (~20 %). Dissolve stays 13 frames (measured on refs).
+
+### After round 3 (scores r3: chars 8, captions 8, composition 7.5, animation 7.5, vfx 7.5, story 7, world 7, camera 7,
+sound 7, lighting 6.5, integration 6.5). Applied after r3: crowd +6 spots, staggered crowd reactions (ph*.07 s) + blinks;
+'?' clue on a sceptic at "clockwork" + quiet clunk SFX; captions pull ≤.26 s, lead .05 s; mouthAt open bias (env*.95+.1);
+outline thickness 3.0 minAlpha .4 depthK .03 normalK .2; card colour 1.13; sat hall 1.16 / road 1.18; cool night study grade;
+bloom threshold .9; 'famous' shot is now an orbit; putBack flyTo 1.0 s; bed peq 1.8k +10 / 4k +7, leveller .6, fx_gain 1.2.

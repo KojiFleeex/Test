@@ -135,7 +135,7 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     const L = (role, a = 'neutral', b = 'idle', happy = 'happy', hp = 'idle', sh = 'shocked', sp = 'cheeks', laugh = 'laugh', lp = 'laugh') =>
       ({ idle: [role, a, b], happy: [role, happy, hp], shocked: [role, sh, sp], laugh: [role, laugh, lp], clap: [role, 'happy', 'laugh'] });
     const C1 = [L('court1'), L('court2', 'happy'), L('court3', 'smug', 'hips'), L('court2', 'neutral', 'idle'), L('court1', 'happy', 'gesture'), L('court3'), L('court2', 'smug'), L('court1', 'neutral', 'think')];
-    const spots = [[-2.2, -1.6], [-2.8, -.4], [-2.5, .9], [-3.3, 1.9], [2.2, -1.5], [2.8, -.3], [2.6, 1.0], [3.4, 2.0], [-1.4, -2.6], [1.3, -2.7], [-4.2, -2.4], [4.1, -2.6], [-4.6, .4], [4.6, .5]];
+    const spots = [[-2.2, -1.6], [-2.8, -.4], [-2.5, .9], [-3.3, 1.9], [2.2, -1.5], [2.8, -.3], [2.6, 1.0], [3.4, 2.0], [-1.4, -2.6], [1.3, -2.7], [-4.2, -2.4], [4.1, -2.6], [-4.6, .4], [4.6, .5], [-3.4, -3.2], [3.2, -3.4], [-5.4, -1.2], [5.3, -1.0], [-1.9, 2.6], [2.0, 2.7]];
     spots.forEach(([x, z], i) => person(crowd, x, z, C1[i % C1.length], { h: 1.6 + R() * .18, mirror: x > 0 ? R() < .7 : R() < .3 }));
     crowd.userData.list = crowd.children.slice();
     crowd.userData.schedule = [[0, 'idle']]; crowd.userData.mode = null;
@@ -144,7 +144,10 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
     crowd.userData.update = (t) => {
       let mode = crowd.userData.mode; if (!mode) { mode = 'idle'; for (const [t0, m] of crowd.userData.schedule) if (t >= t0) mode = m; }
       for (const m of crowd.userData.list) {
-        const lk = m.userData.looks[mode] || m.userData.looks.idle; m.setLook(lk.join('|'));
+        // staggered reactions: each courtier reacts up to ~.45 s late; plus sparse blinks
+        let pm = crowd.userData.mode; if (!pm) { const tl = t - m.userData.ph * .07; pm = 'idle'; for (const [t0, mm] of crowd.userData.schedule) if (tl >= t0) pm = mm; }
+        const lk = (m.userData.looks[pm] || m.userData.looks.idle).slice(); const blink = pm !== 'laugh' && ((t + m.userData.ph * 1.7) % 3.1) < .1;
+        if (blink) { while (lk.length < 5) lk.push(''); lk[4] = 'closed'; } m.setLook(lk.join('|'));
         const b = m.userData.base, ph = m.userData.ph, H = m.hgt;
         const bob = mode === 'laugh' || mode === 'clap' ? Math.abs(Math.sin(t * 9 + ph)) * .03 * H : Math.sin(t * 1.7 + ph) * .006 * H;
         m.position.set(b.x, b.y + bob, b.z); m.rotation.z = (mode === 'shocked' ? .04 : .015) * Math.sin(t * 2.3 + ph);

@@ -129,12 +129,12 @@ export async function preloadCards(list, drawFn) {
 }
 export function card(height = 1.7, aspect = .5) {
   const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.08, 1.08, 1.08) });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.13, 1.13, 1.13) });
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;
   m.setLook = (key) => { const t = cardTexCache[key]; if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
-  m.tint = (k) => mat.color.setScalar(1.08 * k);
+  m.tint = (k) => mat.color.setScalar(1.13 * k);
   scene.add(m);
   return m;
 }
@@ -172,10 +172,11 @@ export function buildCaptionChunks(TL) {
     if (n.start - c.start < .3) {
       const txt = c.text + ' ' + n.text;
       if (txt.length <= 11 && txt.split(' ').length <= 2 && !/[.?!]$/.test(c.text)) { chunks.splice(i, 2, { text: txt, start: c.start, end: n.end }); i--; continue; }
-      const prev = chunks[i - 1], pull = Math.min(.18, .3 - (n.start - c.start), prev ? c.start - prev.start - .3 : .18);
+      const prev = chunks[i - 1], pull = Math.min(.26, .3 - (n.start - c.start), prev ? c.start - prev.start - .22 : .26);
       if (pull > 0) c.start -= pull;
     }
   }
+  chunks.forEach(c => { c.start = Math.max(0, c.start - .05); });   // lead captions slightly (refs appear on the syllable onset)
   // hold each chunk until the next one starts (refs never blank mid-sentence); cap long pauses
   chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + 1.0) : c.end + 0.6; });
   return chunks;

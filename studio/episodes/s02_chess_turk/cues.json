@@ -499,6 +499,13 @@
    "sfx": "boing",
    "gain": 0.448,
    "_why": "squish"
+  },
+  {
+   "word": "doors.b:clockwork",
+   "off": 0.35,
+   "sfx": "clunk",
+   "gain": 0.5,
+   "_why": "clue plant: a muffled knock from inside the cabinet (the sceptic's '?')"
   }
  ],
  "music_bed": {
@@ -514,15 +521,16 @@
   "peq": [
    [
     1800,
-    8,
+    10,
     0.8
    ],
    [
     4000,
-    5,
+    7,
     0.9
    ]
   ],
-  "level": 0.45
- }
+  "level": 0.6
+ },
+ "fx_gain": 1.2
 }

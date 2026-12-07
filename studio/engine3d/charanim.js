@@ -45,7 +45,7 @@ export function mouthAt(t, seed = 0, t0 = 0, shapes = null) {
   const shapeOf = (i, a) => {
     const ts = a / FPS;
     const env = Math.abs(Math.sin(Math.PI * ts * 4.5 + hash(seed) * 3));
-    const open = clamp(env * .8 + (hash(i * 7.7 + seed * 1.3) - .5) * .45);
+    const open = clamp(env * .95 + .1 + (hash(i * 7.7 + seed * 1.3) - .5) * .45);
     return open < .25 ? 'X' : open < .5 ? 'S' : open < .84 ? (hash(i * 1.9 + seed) < .5 ? 'W' : 'O') : 'L';
   };
   let m = shapeOf(k, acc);

@@ -126,9 +126,9 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 
 // ================= grade per location =================
 const LOOK = {
-  hall: { exposure: 1.02, contrast: 1.12, sat: 1.12, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [1.0, .99, .97] },
-  road: { exposure: .97, contrast: 1.12, sat: 1.14, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
-  study: { exposure: 1.08, contrast: 1.16, sat: 1.05, gain: 1.04, gamma: .95, lift: .05, vignette: .32, tint: [.9, .96, 1.12] },
+  hall: { exposure: 1.02, contrast: 1.12, sat: 1.16, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [1.0, .99, .97] },
+  road: { exposure: .97, contrast: 1.12, sat: 1.18, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
+  study: { exposure: .98, contrast: 1.18, sat: 1.1, gain: 1.04, gamma: .95, lift: .05, vignette: .34, tint: [.84, .93, 1.18] },
   inside: { exposure: 1.1, contrast: 1.14, sat: 1.08, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
 };
 const BASE = { exposure: 1 };
@@ -148,7 +148,7 @@ function reset(t) {
   FIG.setLook('turk|neutral|idle');
   for (const o of [mitt, handCandle, glowSpr]) o.visible = false; handCandleL.intensity = 0;
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
-  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .84; bloom.radius = .6; coolFill.intensity = .85;
+  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .9; bloom.radius = .6; coolFill.intensity = .85;
 }
 const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
 const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
@@ -185,6 +185,7 @@ VFX.emphasis(K.swept + .1, V(.5, 1.95, .95), 'shock', { size: .55, dur: .5, grou
 VFX.impactBurst(K.dazzle + .02, V(0, 1.5, -.4), { scale: .4, sparks: 26, sparkColor: '#FFF2B0', sparkSpeed: 2.2, puffs: 0, flash: true, group: 'empress' });
 VFX.emphasis(K.won + .02, V(.05, 1.68, .95), 'shock', { size: .5, dur: .5, group: 'play' });
 VFX.emphasis(K.clockwork, V(-2.2, 1.9, -1.6), 'exclaim', { size: .3, dur: .6, group: 'crowdNod' });
+VFX.emphasis(K.clockwork + .3, V(-.9, 1.95, -2.2), 'question', { size: .32, dur: .8, group: 'crowdNod' });   // clue plant: one sceptic
 VFX.emphasis(K.illegal + .1, V(.4, 1.9, .95), 'sweat', { size: .22, dur: .8, group: 'cheat1' });
 VFX.speedLines(K.swept2 - .05, K.swept2 + .35, { mode: 'radial', center: [.5, .5], strength: .9, group: 'sweep2' });
 VFX.impactBurst(K.swept2 + .02, V(0, TOP + .08, 0), { scale: .4, sparks: 0, puffs: 8, flash: true, group: 'sweep2' });
@@ -417,7 +418,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
 function boardCU(t0, look = boardW(.05, 0, .05)) {
   const A = R.frameAt(look, { size: .34, frac: .95, fov: 46, yaw: .5, dy: .26, screen: [.5, .56] });
   const B = R.frameAt(look, { size: .28, frac: .95, fov: 46, yaw: .35, dy: .2, screen: [.5, .56] });
-  return R.flyTo(A, B, { dur: 1.3, ease: R.ease.fly, drift: .03 });
+  return R.flyTo(A, B, { dur: 1.0, ease: R.ease.fly, drift: .03 });
 }
 function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approaching from the Turk's side (-Z)
   mitt.visible = true; mitt.setPinch(pinch); mitt.rotation.set(0, rotY, -.35);
@@ -664,7 +665,7 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
 {
   const t0 = K.so - PRE;
   const A = R.frameAt(V(0, 1.35, -.3), { size: 1.0, frac: .5, fov: 46, yaw: .15, dy: -.1, screen: [.5, .42] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: .72, dur: K.was - t0 + .2, ease: R.ease.inOutSine });
+  void A; const rig = R.orbit({ center: [0, 1.3, -.3], radius: 3.6, radius1: 2.9, a0: -.65, a1: .3, height: .15, height1: .35, fov: 46, fov1: 44, dur: K.was - t0 + .2, ease: R.ease.move });   // orbit: the one crane/orbit move of the film
   shot(t0, (T, t) => {
     reset(t);
     figAct(t, { expr: t > K.thinking ? 'smug' : 'happy', pose: t > K.thinking - .05 ? 'think' : 'wave' });
