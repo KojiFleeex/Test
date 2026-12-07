@@ -12,11 +12,22 @@ try {
   const sty = await import('./stylize.js');
   sty.addOutlinePass(core.composer, core.scene, core.cam);
   sty.toonifyScene(core.scene);
+  // look FX (depth haze + DoF + finish); per-shot preset, focus from the shot's return value or auto-focus
+  const { installLookFX } = await import('./lookfx.js');
+  const fx = installLookFX(core); window.FX = fx;
   const shots = world.SHOTS;
+  shots.forEach(s => { const f = s.fn; s.fn = (T, t) => {
+    fx.preset(s.fx || 'interiorWarm'); const r = f(T, t) || {};
+    if (r.fx) fx.set(r.fx);
+    if (r.focus != null) fx.focusOn(r.focus); else fx.autoFocus(core.scene);
+    fx.setTime(t);
+  }; });
   const chunks = core.buildCaptionChunks(window.TL);
   const dur = window.TL.duration;
   // dry pass: collect every character look used
-  for (let t = 0; t < dur; t += 1 / 30) { const i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start)); shots[Math.max(0, i)].fn(t - shots[Math.max(0, i)].start, t); }
+  for (let t = 0; t < dur; t += 1 / 30) { const i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start)); shots[Math.max(0, i)].fn(t - shots[Math.max(0, i)].start, t);
+    const j = Math.max(0, i); if (j > 0 && !shots[j].cut && t - shots[j].start < 13 / 30) shots[j - 1].fn(t - shots[j - 1].start, t); }
+  window.NCARDS = core.missingCards.size;
   await core.preloadCards(world.neededCards());
   window.renderAt = (t) => { core.composite(shots, t, core.captionSVG(chunks, t)); return true; };
   window.DUR = dur;

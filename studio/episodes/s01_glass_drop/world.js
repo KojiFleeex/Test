@@ -1,103 +1,126 @@
-// Short S01 — "The Glass Drop That Survives a Hammer"
-// World: royal hall (throne, columns, sun through windows), scholars' bench, glass furnace, x-ray void.
-import { THREE, scene, cam, bloom, grade, renderer, envMap, W, H, clamp, lerp, prog, ease, easeOut, easeIn, hash, V, lerpV,
-  canvasTex, M, add, box, cyl, sphere, makeParticles, card, billboard, camAt, project, missingCards } from '../../engine3d/core.js';
-import { charSVG } from '../../engine3d/cast.js';
-import { makeGlassMaterial, makeGlassDrop } from '../../engine3d/glass.js';
+// Short S01 v3 — "The Glass Drop That Survives a Hammer"
+// Four locations (sets.js): royal hall (+24-card crowd), Thames exterior (aerial), Royal Society lab (tests, polariscope,
+// Hooke), glasshouse (molten drip). Realistic-scale Rupert drops (rupert.js) in macro inserts; card acting (charanim.js);
+// camrig framing (wide lenses, eye-line, every shot moves); VFX for impacts; lookfx haze + DoF (page.html).
+// EVERY time below is derived from timeline.json word times via word()/wend(): never hardcode seconds.
+import * as core from '../../engine3d/core.js';
+import { svgForKey, HANDS } from '../../engine3d/cast.js';
+import * as CA from '../../engine3d/charanim.js';
+import { makeGlassDrop } from '../../engine3d/glass.js';
+import * as RD from '../../engine3d/rupert.js';
 import * as P from '../../engine3d/props.js';
+import * as VFX from '../../engine3d/vfx.js';
+import * as R from '../../engine3d/camrig.js';
+import * as TX from '../../engine3d/textures.js';
+import { makeShaft } from '../../engine3d/lookfx.js';
+import { buildSets, LAB, GLASS, EXT } from './sets.js';
 
+const { THREE, scene, cam, bloom, grade, renderer, envMap, clamp, lerp, prog, ease, easeOut, easeIn, hash, V, M, add, box, cyl, sphere, card, missingCards } = core;
+const PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
+
+// optional per-section grades from the grading agent (engine3d/grades.js); silently skipped if absent
+let GRADES = null;
+try { GRADES = await import('../../engine3d/grades.js'); } catch (e) { GRADES = null; }
+
+// ================= timeline helpers (word-keyed) =================
 export const TL = window.TL;
-const seg = (scene_, beat = 'a') => TL.segments.find(s => s.scene === scene_ && s.beat === beat);
-const S = (sc, b = 'a') => seg(sc, b).start;
-const word = (sc, b, w) => { const x = seg(sc, b).words.find(x => x.w.toLowerCase().replace(/[^a-z]/g, '').startsWith(w)); return x ? x.start : seg(sc, b).start; };
+const segOf = (sb) => { const [s, b = 'a'] = sb.split('.'); const g = TL.segments.find(x => x.scene === s && x.beat === b); if (!g) throw new Error('no segment ' + sb); return g; };
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+const findW = (sb, prefix, n = 1) => { const g = segOf(sb); let k = 0; for (const w of g.words) if (norm(w.w).startsWith(prefix) && ++k === n) return w; throw new Error(`word not found: ${sb} "${prefix}" #${n}`); };
+export const word = (sb, prefix, n = 1) => findW(sb, prefix, n).start;   // start time of the n-th word in scene.beat starting with prefix
+export const wend = (sb, prefix, n = 1) => findW(sb, prefix, n).end;
+const segStart = sb => segOf(sb).words[0].start, segEnd = sb => { const w = segOf(sb).words; return w[w.length - 1].end; };
+const DUR = TL.duration;
+const DISS = R.dissolveDur();          // 13 frames
+const PRE = .2;                        // dissolve starts 0.2 s before the word (50 % point lands on the word)
 
-// ================= textures =================
-const marble = canvasTex(512, 512, (g, w, h) => {
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-    g.fillStyle = (x + y) % 2 ? '#B8A68A' : '#6A4A30'; g.fillRect(x * w / 4, y * h / 4, w / 4, h / 4);
-  }
-  for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(120,100,80,${Math.random() * .12})`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 80; y += (Math.random() - .5) * 80; g.lineTo(x, y); } g.stroke(); }
-  g.strokeStyle = 'rgba(70,55,40,.5)'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4, h); g.stroke(); g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); }
-}, [10, 16]);
-const stone = canvasTex(512, 512, (g, w, h) => {
-  g.fillStyle = '#4E3524'; g.fillRect(0, 0, w, h);
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) {
-    const off = r % 2 ? w / 8 : 0; const l = 150 + Math.random() * 30;
-    g.fillStyle = `rgb(${l * .95},${l * .78},${l * .55})`; g.fillRect(c * w / 4 + off + 3, r * h / 8 + 3, w / 4 - 6, h / 8 - 6);
-  }
-}, [6, 3]);
-const carpetT = canvasTex(128, 512, (g, w, h) => {
+// ================= key times =================
+const K = {
+  hookHammer: word('hook.a', 'hammer'), hookBreak: word('hook.a', 'break'), hookFinger: word('hook.a', 'fingertip'),
+  sixteen: word('arrive.a', 'sixteen'), rupert: word('arrive.a', 'rupert'), handful: word('arrive.a', 'handful'), cousin: word('arrive.a', 'cousin'), brandnew: word('arrive.a', 'brand'),
+  courtiers: word('laugh.a', 'courtiers'), snicker: word('laugh.a', 'snicker'), glass: word('laugh.b', 'glass'), breaks: word('laugh.b', 'breaks'),
+  king2: word('king.a', 'king'), sends: word('king.a', 'sends'), hammer2: word('king.a', 'hammer'),
+  guard: word('swing.a', 'guard'), brings: word('swing.a', 'brings'), down: word('swing.a', 'down'), everything: word('swing.a', 'everything'),
+  clang: word('intact.a', 'clang'), not: word('intact.a', 'not'), crack1: word('intact.a', 'crack'),
+  again: word('again.a', 'again'), harder: word('again.a', 'harder'), nobody: word('again.a', 'nobody'), laughing: word('again.a', 'laughing'),
+  ships: word('sci.a', 'ships'), royal: word('sci.a', 'royal'), society: word('sci.a', 'society'),
+  made1: word('tests.a', 'made'), s1661: word('tests.a', 'sixteen'), hammerT: word('tests.a', 'hammer'), one1: word('tests.a', 'one', 1), one2: word('tests.a', 'one', 2), by: word('tests.a', 'by'),
+  fat: word('tests.b', 'fat'), wont: word('tests.b', 'won'), why: word('tests.b', 'why'), nobodyB: word('tests.b', 'nobody'),
+  yousee: word('dive.a', 'you'), made2: word('dive.a', 'made'),
+  molten: word('make.a', 'molten'), dripped: word('make.a', 'dripped'), cold: word('make.a', 'cold'), water: word('make.a', 'water'),
+  outside: word('inside.a', 'outside'), freezes: word('inside.a', 'freezes'), shell: word('inside.a', 'shell'), glowing: word('inside.a', 'glowing'), hot: word('inside.a', 'hot'),
+  core: word('inside.b', 'core'), cools: word('inside.b', 'cools'), shrinks: word('inside.b', 'shrinks'), pulls: word('inside.b', 'pulls'), inward: word('inside.b', 'inward'),
+  squeezing: word('inside.c', 'squeezing'), hard: word('inside.c', 'hard'), cracks: word('inside.c', 'cracks'), grow: word('inside.c', 'grow'),
+  robert: word('inside.d', 'robert'), figured: word('inside.d', 'figured'), whole: word('inside.d', 'whole'), drop3: word('inside.d', 'drop'), loaded: word('inside.d', 'loaded'), spring: word('inside.d', 'spring'),
+  but: word('tail.a', 'but'), oneW: word('tail.a', 'one'), weak: word('tail.a', 'weak'), tail: word('tail.b', 'tail'),
+  snap: word('snap.a', 'snap'), thread: word('snap.a', 'thread'), fingers: word('snap.a', 'fingers'), crack2: word('snap.a', 'crack'), inside: word('snap.a', 'inside'),
+  racing: word('boom.a', 'racing'), head: word('boom.a', 'head'), faster: word('boom.a', 'faster'), rifle: word('boom.a', 'rifle'), bullet: word('boom.a', 'bullet'),
+  royalH: word('boom.b', 'royal'), hammerB: word('boom.b', 'hammer'), powder: word('boom.b', 'powder'), pinch: word('boom.b', 'pinch'),
+};
+// impacts
+const HIT = {
+  hook: K.hookBreak + .03,
+  big: K.clang - .02,
+  again: K.harder + .04,
+  t1: K.hammerT + .12, t2: K.one1 + .02, t3: K.one2 + .02,
+  squeeze: K.hard + .04,
+};
+const SNAP_T = K.snap + .12;                         // fingers close at "Snap", thread breaks a beat later
+const CRACK_T = K.crack2;                             // crack front leaves the broken end
+const HEAD_T = K.bullet + .12;                       // front reaches the head as "bullet" lands (crack wins the race)
+
+// ================= world materials (textures.js) =================
+const wallSet = TX.stoneWall({ base: '#8C8794', base2: '#A69C90', mortar: '#4A4450', ink: '#2A2230', seed: 11 });
+const colSet = TX.stoneWall({ base: '#B5AC9E', base2: '#C8BEAE', mortar: '#6A6058', rows: 6, colsMin: 1, colsMax: 2, cracks: 4, seed: 12, size: 512 });
+const floorSet = TX.marbleFloor({ colors: ['#B3A592', '#46323A'], vein: ['#8E7E72', '#2A1C20'] });
+const woodSet = TX.woodPlanks({ base: '#6E4A30', base2: '#8A5E3A' });
+const wallM = TX.applyTex(M('#fff'), wallSet, { normalScale: .9 });
+const floorM = TX.applyTex(M('#fff'), floorSet, { normalScale: .5, envMapIntensity: .8 });
+const colM = TX.applyTex(M('#fff'), colSet, { normalScale: .7 });
+const woodM = TX.applyTex(M('#fff'), woodSet, { normalScale: .6 });
+const ironM = M('#4A4F57', { metalness: .75, roughness: .38 });
+const carpetT = core.canvasTex(128, 512, (g, w, h) => {
   g.fillStyle = '#A3202A'; g.fillRect(0, 0, w, h); g.fillStyle = '#E8B53A'; g.fillRect(8, 0, 8, h); g.fillRect(w - 16, 0, 8, h);
   for (let y = 20; y < h; y += 64) { g.beginPath(); g.moveTo(w / 2, y); g.lineTo(w / 2 + 22, y + 22); g.lineTo(w / 2, y + 44); g.lineTo(w / 2 - 22, y + 22); g.fill(); }
 }, [1, 6]);
-const brick = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#5a2f22'; g.fillRect(0, 0, w, h);
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) { const off = r % 2 ? 32 : 0; g.fillStyle = `hsl(${12 + Math.random() * 8},45%,${32 + Math.random() * 10}%)`; g.fillRect(c * 64 + off + 2, r * 32 + 2, 60, 28); }
-}, [2, 2]);
-const woodT = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#7A4E2D'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(40,20,5,${Math.random() * .25})`; g.beginPath(); const y = Math.random() * h; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 5, w * .6, y - 5, w, y); g.stroke(); }
-});
-const skyT = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#101a3c'); gr.addColorStop(.6, '#1c2a5e'); gr.addColorStop(1, '#2c3f80'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
 
-// ================= hall =================
-const hall = new THREE.Group(); scene.add(hall);
-const winM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.2, 1.5), toneMapped: false });
-scene.background = new THREE.Color('#2a1d14');
-scene.fog = new THREE.Fog('#3a2a30', 12, 40);
-const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 40), M('#fff', { map: marble, roughness: .35, envMapIntensity: .6 })), hall);
-floor.rotation.x = -Math.PI / 2;
-const carpet = add(new THREE.Mesh(new THREE.PlaneGeometry(3, 24), M('#fff', { map: carpetT, roughness: 1 })), hall);
-carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, .01, 0);
-const wallM = M('#fff', { map: stone, roughness: .9 });
-const backWall = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 12), wallM), hall); backWall.position.set(0, 6, -14);
-for (const sd of [-1, 1]) {
-  const sw = add(new THREE.Mesh(new THREE.PlaneGeometry(40, 12), wallM), hall); sw.position.set(sd * 10, 6, 0); sw.rotation.y = -sd * Math.PI / 2;
-  // tall windows with warm daylight
-  for (let z = -10; z <= 10; z += 5) {
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 5), winM);
-    win.position.set(sd * 9.97, 5.2, z + 2.5); win.rotation.y = -sd * Math.PI / 2; hall.add(win);
-    const arch = new THREE.Mesh(new THREE.CircleGeometry(.9, 24, 0, Math.PI), winM);
-    arch.position.set(sd * 9.97, 7.7, z + 2.5); arch.rotation.y = -sd * Math.PI / 2; hall.add(arch);
-    box(.25, 5.4, .2, M('#5b4030'), sd * 9.9, 5.2, z + 2.5 - .95, .02, hall); box(.25, 5.4, .2, M('#5b4030'), sd * 9.9, 5.2, z + 2.5 + .95, .02, hall);
-  }
-  // columns
-  for (let z = -10; z <= 10; z += 5) {
-    cyl(.45, .5, 9, M('#D8CDB8', { roughness: .5 }), sd * 6.5, 4.5, z, 20, hall);
-    box(1.3, .4, 1.3, M('#C9BCA4'), sd * 6.5, .2, z, .04, hall); box(1.3, .4, 1.3, M('#C9BCA4'), sd * 6.5, 8.9, z, .04, hall);
-  }
-}
-// god rays from the right windows
-const rayM = new THREE.MeshBasicMaterial({ color: '#FFD98A', transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-for (let z = -10; z <= 10; z += 5) {
-  const r = new THREE.Mesh(new THREE.CylinderGeometry(.9, 2.2, 14, 16, 1, true), rayM);
-  r.position.set(3.6, 2.6, z + 2.5); r.rotation.z = -1.0; hall.add(r);
-}
-// throne + dais + banners
-box(7, .5, 4.5, M('#8E6B4A'), 0, .25, -12, .05, hall);
-box(2.2, .25, 2, M('#A3202A'), 0, .62, -12, .05, hall);
-box(2.2, 3.6, .4, M('#E2B13C', { metalness: .6, roughness: .3 }), 0, 2.3, -12.9, .08, hall);
-box(1.7, 2.8, .2, M('#A3202A'), 0, 2.4, -12.65, .05, hall);
-box(.35, 1.4, 1.6, M('#E2B13C', { metalness: .6, roughness: .3 }), -1.05, 1.2, -12.1, .05, hall);
-box(.35, 1.4, 1.6, M('#E2B13C', { metalness: .6, roughness: .3 }), 1.05, 1.2, -12.1, .05, hall);
-for (const x of [-4, 4]) { box(1.6, 4.5, .06, M('#A3202A'), x, 6.5, -13.9, .02, hall); const em = sphere(.4, M('#E8B53A', { metalness: .7, roughness: .3 }), x, 7, -13.8, hall); em.scale.z = .2; }
-// chandelier glows
-for (const z of [-6, 2]) { const c = sphere(.25, new THREE.MeshBasicMaterial({ color: '#FFD27A', toneMapped: false }), 0, 7.5, z, hall); const pl = new THREE.PointLight('#FFB45A', 18, 14, 1.6); pl.position.set(0, 7, z); hall.add(pl); }
-
-
-// ================= set dressing (props.js) =================
+// ================= HALL =================
+const hall = new THREE.Group(); hall.name = 'hall'; scene.add(hall);
+scene.background = new THREE.Color('#3a2c26');
+scene.fog = new THREE.Fog('#5a4a50', 14, 46);
 {
+  const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 40), floorM), hall); floor.rotation.x = -PI / 2; TX.worldUV(floor, 2.4);
+  const carpet = add(new THREE.Mesh(new THREE.PlaneGeometry(3, 24), M('#fff', { map: carpetT, roughness: 1 })), hall);
+  carpet.rotation.x = -PI / 2; carpet.position.set(0, .01, 0);
+  const backWall = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 12), wallM), hall); backWall.position.set(0, 6, -14); TX.worldUV(backWall, 2.6);
+  const frontWall = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 12), wallM), hall); frontWall.position.set(0, 6, 15); frontWall.rotation.y = PI; TX.worldUV(frontWall, 2.6);
+  const ceil = add(new THREE.Mesh(new THREE.PlaneGeometry(24, 40), M('#4A3A30', { roughness: 1 })), hall); ceil.rotation.x = PI / 2; ceil.position.y = 11.2;
+  for (const sd of [-1, 1]) {
+    const sw = add(new THREE.Mesh(new THREE.PlaneGeometry(40, 12), wallM), hall); sw.position.set(sd * 10, 6, 0); sw.rotation.y = -sd * PI / 2; TX.worldUV(sw, 2.6);
+    for (let z = -10; z <= 10; z += 5) {
+      box(.25, 6.1, .2, M('#5b4030'), sd * 9.9, 5.65, z + 2.5 - .95, .02, hall); box(.25, 6.1, .2, M('#5b4030'), sd * 9.9, 5.65, z + 2.5 + .95, .02, hall);
+      const c = cyl(.45, .5, 9, colM, sd * 6.5, 4.5, z, 20, hall); TX.worldUV(c, 2.2);
+      box(1.3, .4, 1.3, M('#C9BCA4'), sd * 6.5, .2, z, .04, hall); box(1.3, .4, 1.3, M('#C9BCA4'), sd * 6.5, 8.9, z, .04, hall);
+    }
+  }
+  // throne + dais
+  const dais = box(7, .5, 4.5, woodM, 0, .25, -12, .05, hall); TX.worldUV(dais, 1.2);
+  box(2.2, .25, 2, M('#A3202A'), 0, .62, -12.2, .05, hall);
+  const goldM = M('#E2B13C', { metalness: .6, roughness: .3 });
+  box(2.2, 3.6, .4, goldM, 0, 2.3, -12.9, .08, hall);
+  box(1.7, 2.8, .2, M('#A3202A'), 0, 2.4, -12.65, .05, hall);
+  box(.35, 1.4, 1.6, goldM, -1.05, 1.2, -12.1, .05, hall); box(.35, 1.4, 1.6, goldM, 1.05, 1.2, -12.1, .05, hall);
+  for (const x of [-4, 4]) { box(1.6, 4.5, .06, M('#A3202A'), x, 6.5, -13.9, .02, hall); const em = sphere(.4, M('#E8B53A', { metalness: .7, roughness: .3 }), x, 7, -13.8, hall); em.scale.z = .2; }
+  for (const z of [-6, 2]) { const pl = new THREE.PointLight('#FFB45A', 16, 14, 1.6); pl.position.set(0, 7, z); hall.add(pl); }
   const put = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; hall.add(o); return o; };
-  const L = Math.PI / 2, R = -Math.PI / 2;
+  const L = PI / 2, Rr = -PI / 2;
   put(P.woodenBeams({ span: 20, count: 7, spacing: 4.5 }), 0, 10.6, 1);
   for (const z of [-6, 2]) put(P.chandelier({ radius: 1.3, drop: 3.1, light: false }), 0, 10.6, z);
   [-10, -5, 0, 5, 10].forEach((z, i) => {
     put(P.banner({ w: .9, h: 2.6, bottom: 'swallow', emblem: i % 2 ? 'fleur' : 'crown', color: i % 2 ? P.PAL.navy : P.PAL.red, seed: i }), -6.0, 7.8, z, L);
-    put(P.banner({ w: .9, h: 2.6, bottom: 'swallow', emblem: i % 2 ? 'crown' : 'fleur', color: i % 2 ? P.PAL.red : P.PAL.navy, seed: i + 9 }), 6.0, 7.8, z, R);
+    put(P.banner({ w: .9, h: 2.6, bottom: 'swallow', emblem: i % 2 ? 'crown' : 'fleur', color: i % 2 ? P.PAL.red : P.PAL.navy, seed: i + 9 }), 6.0, 7.8, z, Rr);
   });
-  for (const z of [-10, -5, 0]) { put(P.wallSconce({ arms: 2 }), -6.0, 2.7, z, L); put(P.wallSconce({ arms: 2 }), 6.0, 2.7, z, R); }
-  for (const z of [-10, 10]) { put(P.torch(), -9.95, 3.0, z, L); put(P.torch(), 9.95, 3.0, z, R); }
-  // throne end
+  for (const z of [-10, -5, 0]) { put(P.wallSconce({ arms: 2 }), -6.0, 2.7, z, L); put(P.wallSconce({ arms: 2 }), 6.0, 2.7, z, Rr); }
   put(P.curtains({ w: 3.0, h: 5.6, color: P.PAL.crimson, gather: .3 }), 0, 7.4, -13.95);
   put(P.leadedWindow({ w: 2.2, h: 2.2, style: 'rose', glow: 1.6 }), 0, 8.4, -14);
   put(P.steps({ count: 2, w: 4.2, rise: .25, run: .35, carpet: '#A3202A', carpetW: 2.2 }), 0, 0, -9.05);
@@ -107,580 +130,823 @@ for (const z of [-6, 2]) { const c = sphere(.25, new THREE.MeshBasicMaterial({ c
   put(P.tapestry({ w: 2.6, h: 3.2, emblem: 'sun' }), -7.6, 8.4, -13.95); put(P.tapestry({ w: 2.6, h: 3.2, emblem: 'tower', color: P.PAL.crimson, field2: '#7A1820' }), 7.6, 8.4, -13.95);
   put(P.stoneArchway({ w: 1.8, h: 3.2, depth: .5 }), -7.6, 0, -14); put(P.stoneArchway({ w: 1.8, h: 3.2, depth: .5 }), 7.6, 0, -14);
   for (const x of [-7.6, 7.6]) put(P.shieldDecor({ emblem: 'drop', c1: P.PAL.blue, c2: P.PAL.red }), x, 4.7, -13.9);
-  // left (court) side
-  for (const z of [-7.5, -2.5, 2.5]) put(P.curtains({ w: 2.0, h: 6.0 }), -9.95, 8.9, z, L);
   put(P.table({ w: 3, d: 1.1, items: true }), -4.4, 0, -7.2, L);
-  put(P.chair({ style: 'bench', len: 2.6 }), -3.55, 0, -7.2, L); put(P.chair({ style: 'bench', len: 2.6 }), -5.25, 0, -7.2, L);
   put(P.rug({ w: 3, d: 4.5 }), -4.0, 0, -3.2);
   put(P.paintingFrame({ w: 1.1, h: 1.4 }), -9.95, 3.6, -5, L); put(P.shieldDecor({ emblem: 'fleur' }), -9.95, 3.8, 0, L);
-  put(P.pottedPlant({ kind: 'fern' }), -5.6, 0, -0.6);
-  // right side
   put(P.rug({ w: 3, d: 4.5, colors: ['#1F2F5C', '#9E1F2A', '#E3A93A', '#F0DDB0'] }), 4.0, 0, -4.6);
   put(P.table({ w: 1.6, d: .8, cloth: false, items: false, wood: '#5A3A22' }), 5.2, 0, -8.2);
   put(P.scrollPile({ count: 6 }), 5.0, .82, -8.2, .3); put(P.candleCluster({ count: 5, radius: .15, maxH: .3 }), 5.7, .82, -8.3);
-  put(P.globe(), 4.3, 0, -6.6); put(P.scrollPile({ mode: 'basket' }), 6.0, 0, -9.3);
-  put(P.paintingFrame({ subject: 'landscape', w: 1.4, h: 1.0 }), 9.95, 3.6, -5, R); put(P.pottedPlant({ kind: 'topiary' }), 5.6, 0, -0.6);
-  // scholars
-  put(P.table({ w: 1.4, d: .7, cloth: false, items: false }), 5.6, 0, 4.5); put(P.alchemySet(), 5.6, .82, 4.5);
-  put(P.bookshelf({ w: 1.6, h: 2.3 }), 9.75, 0, 10.0, R); put(P.bookshelf({ seed: 44 }), 9.75, 0, 4.2, R);
-  put(P.globe({ seed: 3 }), 8.4, 0, 4.4); put(P.scrollPile({ count: 10 }), 3.5, 0, 5.4, .4);
-  put(P.chair({ style: 'stool' }), 5.0, 0, 5.6); put(P.pottedPlant({ kind: 'bush' }), 3.6, 0, 8.9);
-  // furnace
-  put(P.anvil(), -8.0, 0, 8.9, .4); put(P.toolRack({ w: 1.8 }), -9.95, 1.2, 9.6, L); put(P.firewoodPile({ rows: 4 }), -8.6, 0, 4.5);
-  put(P.barrel(), -4.7, 0, 4.6); put(P.barrel({ lying: true, seed: 3 }), -4.4, 0, 3.6, .5);
-  put(P.crate(), -8.9, 0, 3.0, .2); put(P.crate({ size: .5, seed: 2 }), -8.9, .7, 3.0, -.3); put(P.torch({ flameH: .3 }), -9.95, 2.8, 5.0, L);
-  // front of hall
+  put(P.globe(), 4.3, 0, -6.6);
+  put(P.paintingFrame({ subject: 'landscape', w: 1.4, h: 1.0 }), 9.95, 3.6, -5, Rr);
+  for (const z of [-7.5, -2.5, 2.5]) put(P.curtains({ w: 2.0, h: 6.0 }), -9.95, 8.9, z, L);
   put(P.suitOfArmor(), -3.0, 0, 10.5); put(P.suitOfArmor(), 3.0, 0, 10.5);
-  for (const x of [-3, 3]) { put(P.crate({ size: .9 }), x, 0, 13.0); put(P.candleCluster({ count: 9 }), x, .9, 13.0); put(P.pottedPlant({ kind: 'cypress', size: 1.3 }), x * 1.53, 0, 12.4); }
+  for (const x of [-3, 3]) put(P.pottedPlant({ kind: 'cypress', size: 1.3 }), x * 1.53, 0, 6.4);
+  // volumetric window shafts (lookfx), right-hand windows, along the sun
+  const sd = new THREE.Vector3(-14, -12, -4).normalize();
+  for (let z = -10; z <= 10; z += 5) hall.add(makeShaft({ from: [9.6, 6.2, z + 2.5], dir: sd.toArray(), length: 13, w0: 1.6, w1: 3.2, color: '#FFD89A', intensity: .2, seed: z }));
 }
-
-// ---------- pedestal + glass drop ----------
-const pedestal = new THREE.Group(); pedestal.position.set(0, 0, -3); hall.add(pedestal);
-box(.9, 1.0, .7, M('#5A3A22', { map: woodT }), 0, .5, 0, .04, pedestal);
-box(1.0, .06, .8, M('#2B2B5C'), 0, 1.03, 0, .02, pedestal);
-const cushion = box(.5, .1, .4, M('#A3202A', { roughness: 1 }), 0, 1.1, 0, .05, pedestal);
-
-function dropGeo(r = 1) {
-  const pts = [];
-  for (let a = -90; a <= 55; a += 5) { const t = a * Math.PI / 180; pts.push(new THREE.Vector2(Math.cos(t) * r, Math.sin(t) * r)); }
-  const x0 = Math.cos(55 * Math.PI / 180) * r, y0 = Math.sin(55 * Math.PI / 180) * r;
-  for (let i = 1; i <= 30; i++) { const k = i / 30; pts.push(new THREE.Vector2(lerp(x0, r * .025, Math.pow(k, .45)), y0 + k * r * 4.2)); }
-  pts.push(new THREE.Vector2(0, y0 + r * 4.25));
-  return new THREE.LatheGeometry(pts, 48);
-}
-const glassM = makeGlassMaterial(THREE, { envMap });
-function makeDrop(r, ground = '#A3202A') { return makeGlassDrop(THREE, r, { envMap, ground, contactLight: [14, 12, 4] }); }
-const dropA = makeDrop(.045); dropA.position.set(-.06, 1.2, 0); dropA.rotation.y = .4; pedestal.add(dropA);
-
-// ---------- hammer (3D) ----------
-const hammer = new THREE.Group(); hall.add(hammer);
-const handle = cyl(.025, .03, 1.1, M('#6B4226', { map: woodT }), 0, 0, -.55, 12, hammer); handle.rotation.x = Math.PI / 2;
-const head = box(.32, .16, .16, M('#5B6068', { metalness: .9, roughness: .35 }), 0, 0, -1.1, .02, hammer);
-hammer.position.set(.12, 1.55, -1.95);
-hammer.rotation.order = 'YXZ';
-function hammerAngle(a, yaw = 0) { hammer.rotation.set(a, yaw, 0); }
-
-// ---------- bench zone (scholars) ----------
-const bench = new THREE.Group(); bench.position.set(6.2, 0, 7); hall.add(bench);
-box(3.2, .12, 1.3, M('#7A4E2D', { map: woodT }), 0, .92, 0, .02, bench);
-for (const [x, z] of [[-1.4, -.5], [1.4, -.5], [-1.4, .5], [1.4, .5]]) box(.12, .9, .12, M('#5A3A22'), x, .45, z, .02, bench);
-// screw press
-const press = new THREE.Group(); press.position.set(-.6, .98, 0); bench.add(press);
-box(.7, .08, .5, M('#4A4F57', { metalness: .8, roughness: .4 }), 0, 0, 0, .02, press);
-box(.08, .9, .08, M('#4A4F57', { metalness: .8, roughness: .4 }), -.3, .45, 0, .02, press); box(.08, .9, .08, M('#4A4F57', { metalness: .8, roughness: .4 }), .3, .45, 0, .02, press);
-box(.7, .1, .14, M('#4A4F57', { metalness: .8, roughness: .4 }), 0, .9, 0, .02, press);
-const screw = cyl(.03, .03, .8, M('#9AA0AA', { metalness: .9, roughness: .3 }), 0, .6, 0, 12, press);
-const plate = box(.3, .05, .3, M('#9AA0AA', { metalness: .9, roughness: .3 }), 0, .4, 0, .01, press);
-const crank = box(.6, .03, .03, M('#9AA0AA', { metalness: .9, roughness: .3 }), 0, 1.0, 0, .01, press);
-const dropB = makeDrop(.045, '#7A4E2D'); dropB.contact.visible = false; dropB.position.set(-.6, 1.03, 0); bench.add(dropB);
-const ironBar = box(.7, .05, .05, M('#3A3D44', { metalness: .8, roughness: .5 }), .9, 1.1, .1, .01, bench);
-for (const x of [-1.3, 1.2]) {
-  cyl(.04, .05, .25, M('#F4F0E0'), x, 1.1, -.45, 12, bench);
-  const fl = sphere(.035, new THREE.MeshBasicMaterial({ color: '#FFC35A', toneMapped: false }), x, 1.26, -.45, bench); fl.scale.y = 1.8;
-  const pl = new THREE.PointLight('#FFB04A', 2.2, 4, 1.8); pl.position.set(x, 1.4, -.45); bench.add(pl);
-}
-// bookshelf
-box(.4, 2.6, 2.4, M('#5A3A22', { map: woodT }), 3.5, 1.3, -1.6 + 1.6, .03, bench);
-['#8E1E1C', '#2F5FB3', '#E8B53A', '#2F6B4F', '#6E4AA8', '#C8302E', '#2B9C9C'].forEach((c, i) => { for (let r = 0; r < 3; r++) box(.25, .32, .1, M(c), 3.35, .5 + r * .8, -.9 + i * .26 + r * .03, .01, bench); });
-
-// ---------- furnace zone ----------
-const furn = new THREE.Group(); furn.position.set(-6.4, 0, 7); hall.add(furn);
-box(2.2, 2.4, 1.6, M('#fff', { map: brick }), 0, 1.2, -.6, .05, furn);
-const mouth = new THREE.Mesh(new THREE.CircleGeometry(.45, 24), new THREE.MeshBasicMaterial({ color: '#FF8A2A', toneMapped: false })); mouth.position.set(0, 1.1, .21); furn.add(mouth);
-const furnL = new THREE.PointLight('#FF7A1A', 25, 7, 1.5); furnL.position.set(0, 1.1, .8); furn.add(furnL);
-const bucket = cyl(.38, .32, .55, M('#7A4E2D', { map: woodT }), 1.4, .28, .8, 24, furn);
-const water = new THREE.Mesh(new THREE.CircleGeometry(.34, 32), M('#3A7BD5', { roughness: .1, metalness: .2, envMapIntensity: 2 })); water.rotation.x = -Math.PI / 2; water.position.set(1.4, .5, .8); furn.add(water);
-const rod = cyl(.015, .015, 1.6, M('#555', { metalness: .9 }), 1.0, 1.55, .8, 8, furn); rod.rotation.z = 1.1;
-const gobM = new THREE.MeshBasicMaterial({ color: '#FFB347', toneMapped: false });
-const gob = sphere(.06, gobM, 1.4, 1.2, .8, furn);
-const gobL = new THREE.PointLight('#FF9A3A', 4, 2.5, 1.8); furn.add(gobL);
-
-// ================= x-ray void =================
-const voidG = new THREE.Group(); voidG.position.set(0, 100, 0); scene.add(voidG);
-const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false })); voidG.add(sky);
-const xrShellM = makeGlassMaterial(THREE, { tint: '#9FD3FF', ground: '#2A3550', alphaCenter: .08, edgeDark: .6, rimIntensity: 2.2, windowSize: .25, opacity: 1 });
-const xr = new THREE.Group(); voidG.add(xr);
-const xrShell = new THREE.Mesh(dropGeo(2), xrShellM); xrShell.rotation.z = -Math.PI / 2; xr.add(xrShell);
-const coreM = new THREE.MeshBasicMaterial({ color: '#FF8A2A', transparent: true, opacity: .9, toneMapped: false });
-const xrCore = new THREE.Mesh(dropGeo(1.55), coreM); xrCore.rotation.z = -Math.PI / 2; xr.add(xrCore);
-const xrL = new THREE.PointLight('#FF8A3A', 25, 20, 1.5); xr.add(xrL);
-const xrFill = new THREE.PointLight('#8FC8FF', 15, 30, 1.2); xrFill.position.set(-4, 5, 6); voidG.add(xrFill);
-// compression arrows (blue, pointing inward)
-const arrows = [];
-const arrM = new THREE.MeshBasicMaterial({ color: '#4FB3FF', toneMapped: false });
-for (let i = 0; i < 14; i++) {
-  const a = (i / 14) * Math.PI * 2;
-  const g = new THREE.Group();
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .7, 8), arrM); shaft.position.y = .55; g.add(shaft);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.15, .3, 12), arrM); tip.rotation.x = Math.PI; tip.position.y = .1; g.add(tip);
-  g.dir = a; xr.add(g); arrows.push(g);
-}
-// spring
-const springCurve = new (class extends THREE.Curve { getPoint(t) { const a = t * Math.PI * 2 * 7; return new THREE.Vector3(-1.2 + t * 2.4, Math.cos(a) * .5, Math.sin(a) * .5); } })();
-const spring = new THREE.Mesh(new THREE.TubeGeometry(springCurve, 300, .06, 8), new THREE.MeshStandardMaterial({ color: '#FFE08A', emissive: '#FF6A00', emissiveIntensity: 1.2, metalness: .6, roughness: .3 })); xr.add(spring);
-const tailRing = new THREE.Mesh(new THREE.TorusGeometry(.35, .06, 12, 48), new THREE.MeshBasicMaterial({ color: '#FF3B3B', toneMapped: false })); tailRing.rotation.y = Math.PI / 2; xr.add(tailRing);
-const xrHammer = new THREE.Group(); voidG.add(xrHammer);
-cyl(.12, .12, 3, M('#6B4226', { map: woodT }), 0, 1.5, 0, 12, xrHammer); box(1.4, .7, .7, M('#5B6068', { metalness: .9, roughness: .35 }), 0, 3.1, 0, .05, xrHammer);
-
-// ================= particles =================
-const sparks = makeParticles(160, { color: '#FFC861', size: .03 });
-const steam = makeParticles(160, { color: '#FFFFFF', size: .07, additive: false, opacity: .3 });
-const dust = makeParticles(700, { color: '#CFE8FF', size: .006, opacity: .7 });
-const motes = makeParticles(300, { color: '#FFE2A0', size: .03, opacity: .6 });
-const shardGeo = new THREE.TetrahedronGeometry(.011);
-const shardM = new THREE.MeshPhysicalMaterial({ color: '#E6F4FF', roughness: .05, metalness: 0, envMap, envMapIntensity: 3, transparent: true, opacity: .85 });
-const shards = new THREE.InstancedMesh(shardGeo, shardM, 700); shards.frustumCulled = false; scene.add(shards); shards.visible = false;
-const flashL = new THREE.PointLight('#DDF0FF', 0, 3, 2); scene.add(flashL);
-const crackM = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 1, toneMapped: false, clippingPlanes: [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)] });
-const crack = new THREE.Mesh(dropGeo(.0455), crackM); crack.rotation.z = -Math.PI / 2; crack.visible = false;
-const tailTip = new THREE.Mesh(new THREE.CylinderGeometry(.002, .004, .05, 8), glassM); scene.add(tailTip); tailTip.visible = false;
-const bullet = new THREE.Group(); scene.add(bullet); bullet.visible = false;
-cyl(.012, .012, .05, M('#C9A04A', { metalness: 1, roughness: .25 }), 0, 0, 0, 16, bullet).rotation.z = Math.PI / 2;
-const bt = new THREE.Mesh(new THREE.ConeGeometry(.012, .03, 16), M('#B87333', { metalness: 1, roughness: .25 })); bt.rotation.z = -Math.PI / 2; bt.position.x = .04; bullet.add(bt);
 
 // ================= lights =================
-scene.add(new THREE.HemisphereLight('#FFE7C4', '#2A2230', .3));
-const coolFill = new THREE.DirectionalLight('#6f86c9', .5); coolFill.position.set(-10, 6, 8); scene.add(coolFill);
+const hemi = new THREE.HemisphereLight('#FFE7C4', '#4A4050', .55); scene.add(hemi);
+const coolFill = new THREE.DirectionalLight('#8FA0D8', .55); coolFill.position.set(-10, 6, 8); scene.add(coolFill);
 const sun = new THREE.DirectionalLight('#FFD58A', 2.4);
 sun.position.set(14, 12, 4); sun.target.position.set(0, 0, 0); scene.add(sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
 scene.add(sun);
-const keyL = new THREE.SpotLight('#FFF1D6', 0, 6, .5, .6, 1.5); scene.add(keyL); scene.add(keyL.target);
+const keyL = new THREE.SpotLight('#FFF1D6', 0, 6, .55, .6, 1.5); scene.add(keyL); scene.add(keyL.target);   // macro key light
+const rimL = new THREE.PointLight('#BFD8FF', 0, 3, 2); scene.add(rimL);                                       // macro rim / glint light
 
-// ================= cast =================
+// ================= SETS (lab, glasshouse, exterior, crowd) =================
+export const SETS = buildSets({ THREE, scene, core, P, hall });
+const { labA, glA, exA } = SETS;
+// duplicates of our main cast inside the sets: hide (scholar extra in the lab, the trough glassblower)
+if (labA.extras && labA.extras[2]) labA.extras[2].visible = false;
+if (glA.workers && glA.workers[0]) glA.workers[0].visible = false;
+// water must be see-through for the quench
+if (glA.water) { const wm = glA.water.material; wm.transparent = true; wm.opacity = .55; wm.depthWrite = false; wm.color.set('#5C9BE0'); }
+VFX.init(scene, cam);
+
+// ================= contact shadows (soft ellipse decals) =================
+const blobTex = core.canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(.45, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, color: '#1A1018', opacity: .55, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+function makeBlob() { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blobMat); m.rotation.x = -PI / 2; m.userData.outline = false; m.userData.noOutline = true; m.renderOrder = 1; m.castShadow = m.receiveShadow = false; return m; }
+for (const c of SETS.cards) { const b = makeBlob(); const h = c.geometry.parameters.height; b.scale.set(h * .42, h * .2, 1); b.position.y = .006 - c.position.y + (c.userData.base ? c.userData.base.y : 0); c.add(b); }
+
+// ================= MAIN CAST =================
 const C = {};
-const placements = {
-  king: [0, .5, -12], prince: [0, 0, 2], guard: [.2, 0, -1.7], sci: [6.0, 0, 6.2], sci2: [7.0, 0, 6.3],
-  court1: [-1.9, 0, -4.2], court2: [-2.7, 0, -3.3], court3: [-1.9, 0, -2.3], court4: [1.9, 0, -4.2], court5: [2.7, 0, -3.2],
+function mk(name, role, h) { const c = card(h); c.hgt = h; c.role = role; c.name = name; c.blob = makeBlob(); scene.add(c.blob); c.ground = 0; C[name] = c; return c; }
+mk('prince', 'prince', 1.66); mk('king', 'king', 1.9); mk('guard', 'guard', 1.78); mk('court', 'court1', 1.7);
+mk('sci', 'sci', 1.7); mk('fellow', 'court3', 1.68); mk('blower', 'sci2', 1.68);
+export function neededCards() { return [...missingCards].map(k => [k, svgForKey(k)]); }
+
+// spots (world)
+const HALL = {
+  king: V(0, .5, -11.7), rupert: V(.75, 0, -6.3), anvil: V(-.55, 0, -5.1), court: V(-2.35, 0, -4.0), hookRupert: V(.55, 0, -7.7),
 };
-const roleOf = { court4: 'court3', court5: 'court2' };
-for (const k in placements) { C[k] = card(k === 'king' ? 1.9 : 1.7); C[k].hgt = k === 'king' ? 1.9 : 1.7; C[k].position.set(...placements[k]); C[k].role = roleOf[k] || k; C[k].home = V(...placements[k]); }
-function look(k, expr, pose = 'idle') { C[k].setLook(`${C[k].role}|${expr}|${pose}`); }
-export function neededCards() { return [...missingCards].map(k => { const [r, e, p] = k.split('|'); return [k, charSVG(r, e, p)]; }); }
-export { charSVG };
+const T0 = V(LAB[0] + .25, 0, 1.55);      // lab test table (front of the main bench)
+const TABLE_TOP = .82, CARD_Z = T0.z - .2;   // scholars stand behind the table: card plane inside its back half
 
-// ================= state reset =================
+// ================= props =================
+// --- hall anvil (iron block on the carpet) with the hero drop
+const anvil = P.anvil({ stump: false }); anvil.position.copy(HALL.anvil); hall.add(anvil);
+const ANVIL_TOP = .437;
+const RDR = .009;   // real bulb radius (1.8 cm bulb, ~10 cm drop)
+const mkDrop = (ground, o = {}) => RD.makeRupertDrop(THREE, RDR, { envMap, ground, contactLight: [14, 12, 4], seed: 7, ...o }, makeGlassDrop);
+const dropHall = mkDrop('#5A5F68'); dropHall.position.set(HALL.anvil.x - .2, ANVIL_TOP + RDR * .98, HALL.anvil.z + .02); dropHall.rotation.set(0, -.25, -.08); scene.add(dropHall);
+const bulbTopHall = () => dropHall.localToWorld(V(0, RDR * 1.0, 0));
+
+// --- hammers (handle along +X from the grip; head long axis along Y; striking face at -Y)
+function makeHammer({ L = .82, hl = .24, hw = .1, r = .022, wood = '#7A4E2D', head = '#4E535C' } = {}) {
+  const g = new THREE.Group();
+  const h = cyl(r * .85, r, L + .12, M(wood, { roughness: .8 }), 0, 0, 0, 10, g); h.rotation.z = -PI / 2; h.position.x = (L + .12) / 2 - .1;
+  box(hw * .8, hl, hw, M(head, { metalness: .85, roughness: .32 }), L, 0, 0, .012, g);
+  box(hw * .9, hl * .1, hw * 1.08, M('#2E3138', { metalness: .9, roughness: .3 }), L, -hl / 2 + hl * .05, 0, .006, g);
+  g.userData.contact = V(L, -hl / 2, 0); g.userData.L = L; g.userData.hl = hl; g.visible = false;
+  return g;
+}
+const bigHammer = makeHammer(); C.guard.add(bigHammer);
+const smallHammer = makeHammer({ L: .27, hl: .085, hw: .036, r: .008, wood: '#8A5A33' }); C.sci.add(smallHammer);
+
+// --- 3D "mitt" hands for macro inserts (same design language as the cards: white mitt, ink stick arm)
+const skinM = M('#FFFFFF', { roughness: .55 }), inkM = new THREE.MeshBasicMaterial({ color: '#1B1B1B' });
+function makeMitt() {
+  const g = new THREE.Group();
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(.026, 24, 16), skinM); palm.scale.set(1, .86, .8); g.add(palm);
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(.0098, .0098, .8, 10), inkM); arm.rotation.z = PI / 2; arm.position.x = -.42; g.add(arm);
+  const mkF = (len) => { const f = new THREE.Group(); const m = new THREE.Mesh(new THREE.CapsuleGeometry(.0092, len, 6, 12), skinM); m.rotation.z = -PI / 2; m.position.x = len / 2 + .0092; f.add(m); return f; };
+  const idx = mkF(.026); idx.position.set(.016, .008, 0); g.add(idx);
+  const th = mkF(.018); th.position.set(.016, -.012, .005); g.add(th);
+  g.idx = idx; g.th = th;
+  g.setPinch = (k, open = .55) => { idx.rotation.z = lerp(open, -.18, k); th.rotation.z = lerp(-open * .9, .3, k); };   // k=1: tips touch at ~(.058,0)
+  g.setPoint = () => { idx.rotation.z = 0; th.rotation.z = 1.1; };
+  g.pinchLocal = V(.058, -.001, .003);
+  g.visible = false; scene.add(g); return g;
+}
+const mittL = makeMitt(), mittR = makeMitt();
+
+// --- static glass drops (cheap: glass only) for palms, trays and the box
+const dropGeoStatic = RD.rupertGeometry(THREE, RDR);
+const staticDrop = (ground = '#7A4E2D') => makeGlassDrop(THREE, RDR, { envMap, ground, contact: false, geometry: dropGeoStatic });
+// Rupert's palm (hook) + his handful (arrival)
+const palmDrop = staticDrop('#F2F2F2'); C.prince.add(palmDrop); palmDrop.visible = false;
+const handful = new THREE.Group(); C.prince.add(handful); handful.visible = false;
+[[-.014, .0, .0, .4], [.012, .004, .006, -.5], [-.004, .008, -.008, 1.9], [.016, .01, -.004, 2.6]].forEach(([x, y, z, ry]) => { const d = staticDrop('#F2F2F2'); d.position.set(x, y, z); d.rotation.set(.15, ry, .1); handful.add(d); });
+
+// ================= LAB props (local coords of SETS.lab, origin LAB) =================
+const lab = SETS.lab, LX = (p) => V(p.x - LAB[0], p.y - LAB[1], p.z - LAB[2]);
+const T0L = LX(T0);
+const testTable = P.table({ w: 1.5, d: .75, cloth: false, items: false, wood: '#6B4226' }); testTable.position.copy(T0L); lab.add(testTable);
+const BLOCK = V(T0.x + .16, TABLE_TOP, CARD_Z + .02);           // iron test block (world), top at +.05
+{ const b = box(.17, .05, .12, ironM, 0, 0, 0, .008, lab); b.position.copy(LX(BLOCK)).add(V(0, .025, 0)); }
+const BLOCK_TOP = TABLE_TOP + .05;
+const dropLab = mkDrop('#4E535C'); dropLab.position.set(BLOCK.x - .03, BLOCK_TOP + RDR * .98, BLOCK.z); dropLab.rotation.set(0, -.55, -.07); scene.add(dropLab);
+const bulbTopLab = () => dropLab.localToWorld(V(0, RDR, 0));
+// row of tested drops on a velvet strip (grows during "more made")
+const ROWN = 6, row = [];
+{ const v = box(.62, .012, .08, M('#A3202A', { roughness: 1 }), 0, 0, 0, .004, lab); v.position.copy(LX(V(T0.x - .2, TABLE_TOP + .006, T0.z + .27)));
+  for (let i = 0; i < ROWN; i++) { const d = staticDrop('#A3202A'); d.position.copy(LX(V(T0.x - .47 + i * .1, TABLE_TOP + .012 + RDR, T0.z + .27))); d.rotation.y = .3 + (i % 2) * .4; lab.add(d); row.push(d); } }
+// royal box with seal, hinged lid, drops on velvet
+const sealT = core.canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#9E1B22'; g.beginPath(); g.arc(64, 64, 58, 0, TAU); g.fill(); g.strokeStyle = '#5E0E12'; g.lineWidth = 6; g.stroke();
+  g.fillStyle = '#E8B53A'; g.beginPath(); g.moveTo(34, 80); g.lineTo(30, 44); g.lineTo(46, 60); g.lineTo(64, 36); g.lineTo(82, 60); g.lineTo(98, 44); g.lineTo(94, 80); g.closePath(); g.fill(); g.fillRect(34, 82, 60, 10); });
+const royalBox = new THREE.Group(); royalBox.position.copy(LX(V(T0.x - .02, TABLE_TOP, T0.z + .16))); royalBox.rotation.y = .15; lab.add(royalBox);
+const rbW = .34, rbH = .11, rbD = .22, boxWood = M('#8A5A33', { roughness: .8 });
+box(rbW, .012, rbD, boxWood, 0, .006, 0, .003, royalBox);
+for (const s of [-1, 1]) { box(rbW, rbH, .012, boxWood, 0, rbH / 2, s * (rbD / 2 - .006), .003, royalBox); box(.012, rbH, rbD, boxWood, s * (rbW / 2 - .006), rbH / 2, 0, .003, royalBox); }
+box(rbW - .03, .02, rbD - .03, M('#2B2B6C', { roughness: 1 }), 0, .03, 0, .004, royalBox);
+for (let i = 0; i < 3; i++) { const d = staticDrop('#2B2B6C'); d.position.set(-.08 + i * .07, .04 + RDR, -.03 + (i % 2) * .05); d.rotation.y = .4 + i; royalBox.add(d); }
+const lidPivot = new THREE.Group(); lidPivot.position.set(0, rbH, -rbD / 2); royalBox.add(lidPivot);
+box(rbW + .01, .018, rbD + .01, boxWood, 0, .009, rbD / 2, .004, lidPivot);
+{ const s = new THREE.Mesh(new THREE.CircleGeometry(.032, 24), new THREE.MeshStandardMaterial({ map: sealT, roughness: .5 })); s.position.set(0, rbH * .55, rbD / 2 + .002); royalBox.add(s); }
+// ledger "1661" + quill + inkpot + candle
+const ledgerT = core.canvasTex(512, 360, (g, w, h) => {
+  g.fillStyle = '#EFE3C4'; g.fillRect(0, 0, w, h); g.fillStyle = '#E2D3AE'; g.fillRect(w / 2 - 3, 0, 6, h);
+  g.fillStyle = '#2A1E14'; g.font = 'italic 700 64px Georgia, serif'; g.fillText('Anno', 40, 92); g.font = 'italic 800 96px Georgia, serif'; g.fillText('1661', 40, 190);
+  g.strokeStyle = 'rgba(42,30,20,.6)'; g.lineWidth = 3; for (let y = 230; y < h - 20; y += 30) { g.beginPath(); g.moveTo(40, y); g.lineTo(220 - (y % 60), y); g.stroke(); }
+  g.font = 'italic 600 34px Georgia, serif'; for (let i = 0; i < 8; i++) g.fillText(`${['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'][i]}.  whole`, 290, 60 + i * 38);
+});
+const LEDGER = V(T0.x + .5, TABLE_TOP + .014, T0.z + .1);
+{ const lg = new THREE.Group(); lg.position.copy(LX(LEDGER)); lg.rotation.y = -.35; lab.add(lg);
+  box(.4, .022, .28, M('#6E1E1C'), 0, -.006, 0, .004, lg);
+  const pg = new THREE.Mesh(new THREE.PlaneGeometry(.38, .26), new THREE.MeshStandardMaterial({ map: ledgerT, roughness: .9 })); pg.rotation.x = -PI / 2; pg.position.y = .007; lg.add(pg);
+  const ink = cyl(.025, .03, .05, M('#1E1E28', { roughness: .2 }), .26, .02, -.06, 16, lg);
+  const q = new THREE.Mesh(new THREE.ConeGeometry(.012, .26, 8), M('#F4F1EA', { roughness: .8 })); q.position.set(.25, .12, -.06); q.rotation.z = -.35; lg.add(q);
+  }
+// polariscope (crossed polarisers on a brass stand): photoelastic view of a drop, in the lab
+const POL = V(LAB[0] - 2.05, 1.5, 1.25);
+const polar = new THREE.Group(); polar.position.copy(LX(POL)); lab.add(polar);
+const brass = M('#C9A24A', { metalness: .8, roughness: .3 });
+{ const ring = new THREE.Mesh(new THREE.TorusGeometry(.31, .03, 14, 64), brass); polar.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(.31, .02, 10, 64), brass); ring2.position.z = -.09; polar.add(ring2);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.325, .325, .09, 48, 1, true), M('#3A2A1A', { side: THREE.DoubleSide })); tube.rotation.x = PI / 2; tube.position.z = -.045; polar.add(tube);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(.31, 48), new THREE.MeshBasicMaterial({ color: '#05080D' })); disc.position.z = -.088; polar.add(disc);
+  cyl(.03, .035, 1.05, brass, 0, -.31 - .52, -.045, 12, polar);
+  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; const l = cyl(.015, .015, .5, M('#5A3A22'), Math.cos(a) * .15, -1.32, -.045 + Math.sin(a) * .15, 6, polar); l.rotation.set(Math.sin(a) * .35, 0, -Math.cos(a) * .35); }
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(.2, .04, .12), brass); plate.position.set(0, -.36, -.045); polar.add(plate);
+}
+const stress = RD.makeStressDrop(THREE, 2); stress.scale.setScalar(.0188); stress.rotation.z = PI / 2; stress.position.set(0, -.2, -.05); polar.add(stress);
+const SR = 2;   // stress drop local units
+// compression arrows (point inward at the skin) + spring glyph, in stress-drop local coords (tail along +X)
+const arrowM = new THREE.MeshBasicMaterial({ color: '#FF6A55', toneMapped: false }), arrows = [];
+{ const spots = []; for (let i = 0; i < 9; i++) { const a = (40 + i * 35) * DEG; spots.push([Math.cos(a) * SR, Math.sin(a) * SR, a]); }
+  for (const x of [3.4, 6.2, 9.4]) for (const s of [-1, 1]) spots.push([x, s * SR * (x < 4 ? .55 : x < 7 ? .32 : .2), s * PI / 2]);
+  for (const [x, y, a] of spots) { const g = new THREE.Group(); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.1, 8), arrowM); sh.position.y = 1.0; g.add(sh);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(.32, .55, 12), arrowM); tip.rotation.x = PI; tip.position.y = .3; g.add(tip);
+    g.position.set(x, y, .5); g.rotation.z = a - PI / 2; g.userData.base = [x, y, a]; g.userData.outline = false; stress.add(g); arrows.push(g); } }
+const springCurve = new (class extends THREE.Curve { getPoint(t) { const a = t * TAU * 6; return new THREE.Vector3(-1.25 + t * 2.5, Math.cos(a) * .62, Math.sin(a) * .62); } })();
+const spring = new THREE.Mesh(new THREE.TubeGeometry(springCurve, 240, .085, 8), new THREE.MeshStandardMaterial({ color: '#FFE08A', emissive: '#FF8A20', emissiveIntensity: 1.1, metalness: .5, roughness: .3 }));
+spring.position.z = .2; stress.add(spring);
+// red pulse ring for "the tail" (on the lab drop's tail tip)
+const tailRing = new THREE.Mesh(new THREE.TorusGeometry(.006, .0007, 8, 40), new THREE.MeshBasicMaterial({ color: '#FF3B30', toneMapped: false, transparent: true })); tailRing.userData.outline = false; scene.add(tailRing);
+// "You see" glow (bulb heating up into the furnace match)
+const glowSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: core.glowTex, color: '#FF9A3A', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); scene.add(glowSpr);
+
+// ================= GLASSHOUSE: molten drip into the trough =================
+const DRIP_FALL = .32, DRIP_ROD = .95;
+const drip = RD.makeMoltenDrip(THREE, { r: RDR, fall: DRIP_FALL, rodLen: DRIP_ROD, rodTilt: 1.62 });
+SETS.glass.add(drip);
+const TROUGH_W = (() => { glA.trough.updateMatrixWorld(true); return glA.trough.localToWorld(V(.3, .86, -.02)); })();
+const DRIP_W = TROUGH_W.clone().add(V(0, DRIP_FALL, 0));
+drip.position.copy(DRIP_W).sub(V(...GLASS));
+const T_DRIP0 = K.water - drip.tWater;          // drip clock: hits the water exactly on "water"
+// glassmaker holds the far rod end (card plane = drip plane)
+const ROD_END = DRIP_W.clone().add(V(-Math.sin(1.62) * DRIP_ROD, Math.cos(1.62) * DRIP_ROD, 0));
+const steamFX = VFX.steamPuffs(K.water + .05, K.shell, TROUGH_W.clone().add(V(0, .03, 0)), { mode: 'wisp', width: .12, size: .1, period: .22, life: .8, group: 'drip' });
+const splashFX = VFX.splash(K.water, TROUGH_W.clone(), { scale: .28, drops: 26, group: 'drip' });
+
+// ================= SNAP / RACE (hall, "your" hands) =================
+const SNAP_P = V(.35, 1.22, -5.2);                                    // bulb centre (world)
+const dropFull = mkDrop('#6A4A40', { bend: 0, curl: 0, seed: 9 }); dropFull.position.copy(SNAP_P); scene.add(dropFull);
+const BROKEN_TAIL = 6.0;
+const dropBroken = mkDrop('#6A4A40', { bend: 0, curl: 0, tail: BROKEN_TAIL, tip: .1, seed: 11, crackDur: .3 }); dropBroken.position.copy(SNAP_P); scene.add(dropBroken);
+const BREAK_X = RDR * 1.1 + BROKEN_TAIL * RDR * .985;                    // break point along +X (local)
+const tailPiece = new THREE.Mesh(new THREE.CylinderGeometry(RDR * .028, RDR * .11, (9 - BROKEN_TAIL) * RDR, 8), dropFull.glass ? dropFull.glass.material : M('#fff'));
+tailPiece.rotation.z = -PI / 2; tailPiece.userData.outline = false; scene.add(tailPiece);
+const bullet = new THREE.Group(); scene.add(bullet);
+{ const cu = M('#C07A3A', { metalness: 1, roughness: .25 }); const b = new THREE.Mesh(new THREE.CylinderGeometry(.0039, .0039, .016, 20), cu); b.rotation.z = PI / 2; b.position.x = .008; bullet.add(b);
+  const n = new THREE.Mesh(new THREE.ConeGeometry(.0039, .015, 20), cu); n.rotation.z = PI / 2; n.position.x = -.0075; bullet.add(n);
+  const tr = new THREE.Mesh(new THREE.PlaneGeometry(.11, .007), new THREE.MeshBasicMaterial({ map: core.canvasTex(256, 16, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  tr.position.x = .07; tr.userData.outline = false; bullet.add(tr); }
+
+// ================= rig + guard math =================
+const GY = .2;                                   // fixed yaw of the guard card in every strike shot
+const AY = 0;                                    // fixed yaw of the lab scholar card (hammer tests)
+// contact point of a parented hammer in card-local coords for a pose + angle
+function contactLocal(hm, pose, H, a) { const [hx, hy] = CA.handLocal(pose, 'r', H, .5, .03); const L = hm.userData.L, hl = hm.userData.hl; return V(hx + L * Math.cos(a) + hl / 2 * Math.sin(a), hy + L * Math.sin(a) - hl / 2 * Math.cos(a), .03); }
+function solveAngle(hm, pose, H, yTarget) { let lo = -1.2, hi = .9; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (contactLocal(hm, pose, H, m).y > yTarget) hi = m; else lo = m; } return (lo + hi) / 2; }
+function solveCardPos(hm, pose, H, yaw, a, target) { const c = contactLocal(hm, pose, H, a); const x = c.x * Math.cos(yaw) + c.z * Math.sin(yaw), z = -c.x * Math.sin(yaw) + c.z * Math.cos(yaw); return V(target.x - x, 0, target.z - z); }
+dropHall.updateMatrixWorld(true); dropLab.updateMatrixWorld(true);
+const HIT_HALL = bulbTopHall(), HIT_LAB = bulbTopLab().add(V(-.004, 0, 0));
+const A_BIG = solveAngle(bigHammer, 'swing_down', C.guard.hgt, HIT_HALL.y);
+const GUARD_POS = solveCardPos(bigHammer, 'swing_down', C.guard.hgt, GY, A_BIG, HIT_HALL);
+const A_SMALL = solveAngle(smallHammer, 'pinch', C.sci.hgt, HIT_LAB.y);
+const SCI_POS = solveCardPos(smallHammer, 'pinch', C.sci.hgt, AY, A_SMALL, HIT_LAB);
+// hammer animation: { pose, angle, k } for a swing that lands at tHit; `ready` = when the raise starts
+function swingState(t, tHit, { wind = .2, up = 1.75, aHit = A_BIG, ready = -1e9, rest = null, poseUp = 'swing_up', poseDown = 'swing_down', bounce = .42 } = {}) {
+  if (t < ready) return { pose: 'carry', angle: 2.1, phase: 'carry' };
+  if (t < tHit - wind) { const k = ease(clamp((t - ready) / .3)); return { pose: poseUp, angle: lerp(2.3, up, k) + .05 * Math.sin(t * 7), phase: 'up' }; }
+  if (t < tHit) { const k = easeIn(clamp((t - (tHit - wind)) / wind)); return { pose: k < .45 ? poseUp : poseDown, angle: lerp(up, aHit, k), phase: 'swing', k }; }
+  const d = t - tHit;
+  let a = aHit + bounce * Math.abs(Math.sin(Math.min(d, .5) * PI / .25)) * Math.exp(-d * 6);   // two rebounds off the glass
+  if (rest != null && d > .28) a = lerp(a, rest, ease(clamp((d - .28) / .35)));
+  return { pose: poseDown, angle: a, phase: 'after' };
+}
+function placeHammer(hm, cardObj, st) { const [hx, hy] = CA.handLocal(st.pose, 'r', cardObj.hgt, .5, .03); hm.position.set(hx, hy, .035); hm.rotation.set(0, 0, st.angle); hm.visible = true; }
+
+// ================= state =================
+const crowd = SETS.crowd;
+crowd.userData.schedule = [[0, 'idle'], [K.snicker, 'laugh'], [K.sends, 'idle'], [HIT.big + .06, 'shocked']];
+const BASE = { exposure: 1.0 };
+const LOOK = {   // per-location grade (display-referred) — tuned with numpy on stills
+  hall: { exposure: 1.05, contrast: 1.12, sat: 1.05, gain: 1.02, gamma: .96, lift: .07, vignette: .14, tint: [1.0, .99, .97] },
+  lab: { exposure: 1.1, contrast: 1.1, sat: 1.0, gain: 1.02, gamma: .95, lift: .07, vignette: .14, tint: [1.0, .99, .96] },
+  glass: { exposure: 1.15, contrast: 1.1, sat: .95, gain: 1.04, gamma: .92, lift: .08, vignette: .12, tint: [1.0, .98, .97] },
+  ext: { exposure: 1.0, contrast: 1.08, sat: .95, gain: 1.0, gamma: 1.0, lift: .05, vignette: .1, tint: [1.0, .99, 1.0] },
+  polar: { exposure: 1.1, contrast: 1.08, sat: 1.05, gain: 1.03, gamma: .95, lift: .07, vignette: .12, tint: [1.0, 1.0, 1.0] },
+};
+let curLook = 'hall';
+// grades.js section presets, with section bounds keyed to word cues (not seconds)
+const SECTIONS = [['hook', 0, K.sixteen - PRE], ['conflict', K.sixteen - PRE, K.yousee - PRE], ['explain', K.yousee - PRE, K.but - PRE], ['payoff', K.but - PRE, 1e9]];
+// per-location trims on top of the section grade (measured with numpy on stills): e = exposure x, s = sat x, t = tint x
+const LOCX = {
+  hall: { e: 1.14, s: .95, t: [.98, 1, 1.02] }, 'payoff.hall': { e: 1.06, s: .8, t: [.94, 1, 1.07] },
+  lab: { e: 1.0, s: 1, t: [1, 1, 1] }, 'explain.lab': { e: .86, s: 1, t: [.98, 1, 1.02] },
+  glass: { e: .9, s: .9, t: [.93, 1, 1.07] }, ext: { e: .85, s: 1, t: [1.1, 1, .88] }, polar: { e: 1.0, s: 1, t: [1, 1, 1] },
+};
+let curT = 0;
+function setLook(name) {
+  curLook = name; let L = LOOK[name];
+  if (GRADES && GRADES.gradeAt) {
+    const G = GRADES.gradeAt(curT, SECTIONS, .01), sec = (SECTIONS.find(([, a, b]) => curT >= a && curT < b) || SECTIONS[0])[0];
+    const X = LOCX[sec + '.' + name] || LOCX[name] || { e: 1, s: 1, t: [1, 1, 1] };
+    L = { ...G, exposure: G.exposure * X.e, sat: G.sat * X.s, tint: G.tint.map((v, i) => v * X.t[i]) };
+  }
+  BASE.exposure = L.exposure; renderer.toneMappingExposure = L.exposure;
+  const u = grade.uniforms; u.contrast.value = L.contrast; u.sat.value = L.sat; u.gain.value = L.gain; u.gamma.value = L.gamma; u.lift.value = L.lift; u.vignette.value = L.vignette; u.tint.value.set(...L.tint);
+}
+function use(set) { SETS.use(set); setLook(set === 'void' ? 'polar' : set); }
+const allProps = [bigHammer, smallHammer, mittL, mittR, palmDrop, handful, tailRing, glowSpr, dropFull, dropBroken, tailPiece, bullet];
 function reset(t) {
-  if (shots._restoreA) { shots._restoreA(); shots._restoreA = null; }
-  if (shots._restoreB) { shots._restoreB(); shots._restoreB = null; }
-  hall.visible = true; voidG.visible = false;
-  for (const k in C) { C[k].visible = true; C[k].position.copy(C[k].home); C[k].rotation.set(0, 0, 0); C[k].scale.setScalar(1); look(k, 'neutral'); }
-  hammer.visible = false; sparks.visible = steam.visible = dust.visible = false; shards.visible = false; crack.visible = false; tailTip.visible = false; bullet.visible = false;
-  motes.visible = true; P.updateProps(hall, t); pliers.visible = false;
-  motes.update(i => { const ph = (t * .03 + hash(i)) % 1; return [(hash(i + 1) - .5) * 16, .3 + hash(i + 2) * 6 + Math.sin(t * .5 + i) * .1, -12 + ph * 24]; });
-  flashL.intensity = 0; keyL.intensity = 0; bloom.strength = BLOOM; bloom.threshold = 1.05; bloom.radius = .3;
-  dropA.visible = true; dropB.visible = true; dropB.position.set(-.6, 1.03, 0); dropB.rotation.set(0, 0, 0); dropB.scale.setScalar(1);
-  press.visible = false; plate.position.y = .4; crank.rotation.y = 0; screw.position.y = .6; ironBar.position.set(.9, 1.1, .1); ironBar.rotation.set(0, 0, 0);
-  gob.visible = true; gob.scale.set(1, 1, 1); gob.position.set(1.4, 1.2, .8); gobL.position.copy(gob.position); gobL.intensity = 4;
-  for (const a of arrows) a.visible = false; spring.visible = false; tailRing.visible = false; xrHammer.visible = false;
-  xr.scale.setScalar(1); xr.position.set(0, 0, 0); xr.rotation.set(0, 0, 0); xrCore.scale.setScalar(1); coreM.color.set('#FF8A2A'); xrShellM.opacity = 1; xrL.intensity = 25;
-  renderer.toneMappingExposure = GR.exposure; const gu = grade.uniforms; gu.contrast.value = GR.contrast; gu.sat.value = GR.sat; gu.gain.value = GR.gain; gu.gamma.value = GR.gamma; gu.vignette.value = GR.vignette; gu.tint.value.set(...GR.tint); scene.fog.near = 12; scene.fog.far = 40;
+  curT = t; use('hall'); crowd.setMode(null);
+  P.updateProps(hall, t); SETS.update(t);
+  if (labA.extras && labA.extras[2]) labA.extras[2].visible = false;
+  if (glA.workers && glA.workers[0]) glA.workers[0].visible = false;
+  for (const k in C) { const c = C[k]; c.visible = false; c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.set(1, 1, 1); c.ground = 0; c.fixedYaw = null; }
+  for (const o of allProps) o.visible = false;
+  dropHall.visible = true; dropHall.explode(-1); dropLab.visible = true; dropLab.explode(-1);
+  dropFull.explode(-1); dropBroken.explode(-1);
+  row.forEach(d => d.visible = true); lidPivot.rotation.x = 0; royalBox.visible = false;
+  stress.set({ heat: 0, stress: 1, crack: 0, opacity: 1 }); arrows.forEach(a => a.visible = false); spring.visible = false;
+  drip.update(0); drip.visible = false;
+  keyL.intensity = 0; rimL.intensity = 0; bloom.strength = .22; bloom.threshold = .9; bloom.radius = .4;
+  coolFill.intensity = .55;
 }
-const BLOOM = .2;
-export const GR = { exposure: .8, contrast: 1.4, sat: 1.25, gain: 1.04, gamma: 1.08, vignette: .45, tint: [1.0, 1.0, 1.0] };
-const hideCourt = () => { for (const k of ['court1', 'court2', 'court3', 'court4', 'court5', 'guard']) C[k].visible = false; };
-const bob = (t, s = 1, f = 9) => Math.abs(Math.sin(t * f)) * .04 * s;
-function wpos(obj) { return obj.getWorldPosition(new THREE.Vector3()); }
-function shakeCam(amount, t) { cam.position.x += (hash(t * 91) - .5) * amount; cam.position.y += (hash(t * 57 + 3) - .5) * amount; }
-function burst(p, t, t0, origin, n, speed, grav, life, spread = 1) {
-  p.visible = true;
-  p.update(i => {
-    if (i >= n) return null;
-    const dt = t - t0 - hash(i + 7) * .05; if (dt < 0 || dt > life) return null;
-    const a = hash(i) * Math.PI * 2, b = (hash(i + 3) - .3) * Math.PI * spread, v = speed * (.4 + hash(i + 5));
-    return [origin.x + Math.cos(a) * Math.cos(b) * v * dt, origin.y + Math.sin(b) * v * dt - grav * dt * dt, origin.z + Math.sin(a) * Math.cos(b) * v * dt];
-  });
+const act = (k, t, spec) => { C[k].visible = true; return CA.act(C[k], t, { role: C[k].role, ...spec }); };
+const place = (k, p, ground = null) => { const c = C[k]; c.visible = true; c.position.copy(p); c.ground = ground ?? p.y; };
+// after camera: billboard (or fixed yaw) + contact blobs + crowd facing + vfx
+function post(t, group, { faceCrowd = true } = {}) {
+  cam.updateMatrixWorld();
+  for (const k in C) {
+    const c = C[k];
+    if (!c.visible) { c.blob.visible = false; continue; }
+    c.rotation.y = c.fixedYaw != null ? c.fixedYaw : Math.atan2(cam.position.x - c.position.x, cam.position.z - c.position.z);
+    const air = Math.max(0, c.position.y - c.ground), s = c.hgt * (1 - Math.min(.5, air * 2.5));
+    c.blob.visible = true; c.blob.position.set(c.position.x, c.ground + .006, c.position.z); c.blob.scale.set(s * .44, s * .2, 1); c.blob.rotation.set(-PI / 2, 0, c.rotation.y);
+  }
+  if (faceCrowd && hall.visible) crowd.face(cam.position);
+  VFX.update(t, group);
 }
-const dropAPos = () => wpos(dropA);
-
-// ================= shots =================
+function runCam(rig, T, ...layers) { R.run(cam, rig, T, R.handheld(T + 3.1), ...layers); }
+const fc = (p, h, o) => R.frameChar({ pos: p, height: h }, o);
+const stVec = s => V(s.pos[0], s.pos[1], s.pos[2]);
 const shots = [];
-const shot = (start, fn, cut = false) => shots.push({ start, fn, cut });
-const ASP = W / H, TAN = f => Math.tan(f * Math.PI / 360);
-// frame a character face like the references: head = w of frame width, eyes at `eye` of frame height from top
-function faceCam(k, { w = .45, eye = .3, fov = 32, yaw = 0, pitch = .05, dx = 0 } = {}) {
-  const c = C[k], h = c.hgt * c.scale.y;
-  const head = c.position.clone().add(V(0, h * .744, 0)), hw = h * .324;
-  const d = hw / (w * 2 * TAN(fov) * ASP);
-  const frameH = 2 * d * TAN(fov);
-  const lk = head.clone().add(V(dx, -(.5 - eye) * frameH, 0));
-  return { pos: V(head.x + Math.sin(yaw) * d, lk.y + Math.sin(pitch) * d, head.z + Math.cos(yaw) * d), look: lk, fov };
+function shot(start, fn, o = {}) { shots.push({ start, fn, cut: !!o.cut, fx: o.fx || 'interiorWarm', name: o.name || '' }); }
+const flashExp = (t, hits, peak = .3) => { let f = 0; for (const h of hits) f = Math.max(f, R.flash(t, h, { peak })); renderer.toneMappingExposure = BASE.exposure * (1 + 2 * f); };
+
+// ================= macro key light helper =================
+function keyOn(p, { from = V(.5, .9, .6), k = 6, rim = 0 } = {}) {
+  keyL.intensity = k; keyL.position.copy(p).add(from); keyL.target.position.copy(p); keyL.target.updateMatrixWorld();
+  if (rim) { rimL.intensity = rim; rimL.position.copy(p).add(V(-.25, .2, -.35)); }
 }
-// frame an object of size `size` (m) to `frac` of frame width
-function objCam(p, size, frac, { fov = 32, yaw = 0, pitch = .15, up = 0 } = {}) {
-  const d = size / (frac * 2 * TAN(fov) * ASP);
-  return { pos: V(p.x + Math.sin(yaw) * Math.cos(pitch) * d, p.y + Math.sin(pitch) * d, p.z + Math.cos(yaw) * Math.cos(pitch) * d), look: p.clone().add(V(0, up, 0)), fov };
+const headOf = (k, p) => V(p.x, p.y + C[k].hgt * .82, p.z);
+
+// ================= VFX (absolute word-keyed times; group = shot) =================
+// hook hit
+VFX.impactBurst(HIT.hook, HIT_HALL.clone(), { scale: .32, sparks: 0, puffs: 6, flash: true, group: 'hook' });
+VFX.emphasis(HIT.hook, HIT_HALL.clone().add(V(0, .12, 0)), 'shock', { size: .5, dur: .4, group: 'hook' });
+VFX.speedLines(HIT.hook - .14, HIT.hook + .06, { mode: 'radial', center: [.5, .55], strength: .7, group: 'hook' });
+// king glint on "brand-new"
+const crownP = V(HALL.king.x, HALL.king.y + 1.9 * .97, HALL.king.z + .05);
+VFX.impactBurst(K.brandnew + .05, crownP, { scale: .2, sparks: 8, sparkColor: '#FFF2B0', sparkSpeed: 1.5, puffs: 0, flash: true, group: 'king' });
+// guard steam / sweat / big hit
+VFX.steamPuffs(K.brings, K.down + .3, headOf('guard', GUARD_POS).add(V(0, .3, .05)), { group: 'enter' });
+VFX.steamPuffs(K.down - .3, HIT.big, headOf('guard', GUARD_POS).add(V(0, .3, .05)), { group: 'strike' });
+VFX.emphasis(K.everything, headOf('guard', GUARD_POS).add(V(.3, .12, .1)), 'sweat', { size: .28, dur: .9, group: 'strike' });
+VFX.speedLines(HIT.big - .2, HIT.big + .08, { mode: 'radial', center: [.5, .5], strength: .9, group: 'strike' });
+VFX.impactBurst(HIT.big, HIT_HALL.clone(), { scale: .5, sparks: 0, puffs: 8, flash: true, group: 'strike' });
+VFX.emphasis(HIT.big, HIT_HALL.clone().add(V(0, .2, 0)), 'shock', { size: .9, dur: .5, group: 'strike' });
+VFX.screenFlash(HIT.big, { peak: .35, hold: .05, dur: .15, group: 'strike' });
+// intact glint + second hit
+VFX.impactBurst(K.crack1 - .05, HIT_HALL.clone().add(V(.004, .002, .006)), { scale: .05, sparks: 0, puffs: 0, flash: true, flashColor: '#FFFFFF', group: 'again' });
+VFX.impactBurst(HIT.again, HIT_HALL.clone(), { scale: .3, sparks: 0, puffs: 6, flash: true, group: 'again' });
+VFX.emphasis(HIT.again, HIT_HALL.clone().add(V(0, .1, 0)), 'shock', { size: .45, dur: .4, group: 'again' });
+// court shock
+VFX.emphasis(K.nobody + .03, headOf('court', HALL.court).add(V(0, .25, 0)), 'shock', { size: .9, dur: .5, group: 'nobody' });
+VFX.emphasis(K.nobody + .25, headOf('king', HALL.king).add(V(.35, .2, 0)), 'sweat', { size: .3, dur: .9, group: 'nobody' });
+// lab
+VFX.emphasis(K.society + .05, V(T0.x - .2, 1.85, CARD_Z), 'exclaim', { size: .32, dur: .6, group: 'box' });
+for (const h of [HIT.t1, HIT.t2, HIT.t3]) VFX.impactBurst(h, HIT_LAB.clone(), { scale: .1, sparks: 0, puffs: 3, flash: true, group: 'tests' });
+VFX.emphasis(K.why + .02, V(T0.x, 2.0, CARD_Z), 'question', { size: .35, dur: .9, group: 'puzzle' });
+VFX.impactBurst(HIT.squeeze, HIT_LAB.clone(), { scale: .08, sparks: 0, puffs: 3, flash: true, group: 'squeeze' });
+VFX.emphasis(HIT.squeeze, HIT_LAB.clone().add(V(0, .03, 0)), 'shock', { size: .12, dur: .4, group: 'squeeze' });
+VFX.emphasis(K.figured, V(POL.x - .62, 2.05, POL.z + .1), 'exclaim', { size: .3, dur: .6, group: 'hooke' });
+// race / burst / end
+VFX.speedLines(K.racing, HEAD_T + .05, { mode: 'linear', angle: 0, strength: .55, group: 'race' });
+VFX.impactBurst(HEAD_T, SNAP_P.clone(), { scale: .06, sparks: 0, puffs: 0, flash: true, flashColor: '#E8F4FF', group: 'race' });
+VFX.impactBurst(SNAP_T, SNAP_P.clone().add(V(BREAK_X, 0, 0)), { scale: .025, sparks: 0, puffs: 0, flash: true, flashColor: '#FFFFFF', group: 'snap' });
+const powderBoxG = new THREE.Box3(V(GUARD_POS.x - 1.2, .4, GUARD_POS.z - .4), V(GUARD_POS.x + 1.6, 2.4, GUARD_POS.z + 2.2));
+VFX.ambient('snow', powderBoxG, { n: 220, color: '#F6FBFF', w: .006, v: V(.06, -.06, 0), vr: .05, twinkle: .7, group: 'guardEnd' });
+const powderBoxK = new THREE.Box3(V(HALL.king.x - 1.2, .8, HALL.king.z + .2), V(HALL.king.x + 1.2, 2.8, HALL.king.z + 2.2));
+VFX.ambient('snow', powderBoxK, { n: 200, color: '#F6FBFF', w: .006, v: V(.05, -.06, 0), vr: .05, twinkle: .7, group: 'kingEnd' });
+VFX.emphasis(K.pinch + .03, headOf('king', HALL.king).add(V(0, .3, 0)), 'shock', { size: 1.1, dur: .5, group: 'kingEnd' });
+
+// ======================================================================================
+// SHOTS (25). start = word time (cut) or word - PRE (dissolve, 13-frame smootherstep).
+// ======================================================================================
+
+// 1) HOOK: Rupert presents the drop on his palm to the King (character + object + action on frame 1), push to the palm.
+{
+  const pR = HALL.hookRupert, H = C.prince.hgt;
+  const A = fc(pR, H, { size: 'ms', yaw: .5, x: .6 });
+  const yawA = Math.atan2(A.pos[0] - pR.x, A.pos[2] - pR.z);
+  const [hx, hy] = CA.handLocal('hold_out', 'r', H);
+  const palmW = V(pR.x + hx * Math.cos(yawA) + .04 * Math.sin(yawA), hy + .035, pR.z - hx * Math.sin(yawA) + .04 * Math.cos(yawA));
+  const B = R.frameAt(palmW, { size: .2, frac: .7, fov: 62, yaw: yawA - .12, dy: .12, screen: [.5, .5] });
+  const rig = R.flyTo(A, B, { dur: K.hookHammer - .1, ease: R.ease.inOutSine, drift: .05 });
+  shot(0, (T, t) => {
+    reset(t);
+    place('prince', pR); act('prince', t, { expr: 'smug', pose: 'hold_out', blinkMode: 'lite' });
+    palmDrop.visible = true; palmDrop.position.set(hx, hy + .036, .04); palmDrop.rotation.set(0, .25, .1);
+    place('king', HALL.king); act('king', t, { expr: 'neutral', pose: 'idle', gaze: 'D', lean: { deg: 5, t0: .5, dur: .6 }, blinkMode: 'lite' });
+    runCam(rig, T); post(t, 'hook0');
+    keyOn(palmW, { k: 4, rim: 2 });
+    return { focus: palmW };
+  }, { cut: true, name: 'hook' });
 }
-const go = (c, roll = 0) => camAt(c.pos, c.look, c.fov, roll);
-const mixCam = (a, b, k) => ({ pos: lerpV(a.pos, b.pos, k), look: lerpV(a.look, b.look, k), fov: lerp(a.fov, b.fov, k) });
-const push = (c, k) => ({ pos: lerpV(c.pos, c.look, k), look: c.look, fov: c.fov }); // dolly toward target by fraction k
-const drift = (t, a = .01) => V(Math.sin(t * .7) * a, Math.sin(t * .9 + 1) * a * .6, 0); // gentle handheld
-const DROP_TAIL = .045 * 4.25;
-
-// ---------------- HOOK ----------------
-const hitHook = word('hook', 'a', 'break') + .1;
-function hammerSwing(t, hit, wind = .35) { // angle: raised 1.7 -> strike -.36, small bounce after hit
-  if (t < hit - wind) return 1.7;
-  if (t < hit) return lerp(1.7, -.36, easeIn(prog(t, hit - wind, wind)));
-  return -.36 + Math.sin((t - hit) * 30) * .05 * Math.exp(-(t - hit) * 8);
+// 2) HOOK HIT: guard brings the hammer down on the drop (iron block) ON "break"; bounce; fly into the macro; a fingertip hovers on "fingertip".
+{
+  const t0 = K.hookHammer, H = C.guard.hgt;
+  const mid = HIT_HALL.clone().lerp(V(GUARD_POS.x, 1.15, GUARD_POS.z), .5);
+  const A = R.frameAt(mid, { size: 2.3, frac: .95, fov: 74, yaw: GY + .45, dy: -.15, screen: [.5, .48] });
+  const B = R.frameAt(HIT_HALL.clone().add(V(.02, -.006, 0)), { size: .15, frac: .62, fov: 55, yaw: GY + .3, dy: .075, screen: [.52, .55] });
+  const rig = R.chain([
+    { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.12, dur: 1.0, ...R.leadIn() }) },
+    { at: HIT.hook - t0 + .28, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.12, dur: 1.0, ...R.leadIn() })(HIT.hook - t0 + .28), B, { dur: .42, ease: R.ease.fly, drift: .06 }) },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t);
+    place('guard', GUARD_POS); C.guard.fixedYaw = GY;
+    const st = swingState(t, HIT.hook, { wind: .2, rest: 1.9 });
+    act('guard', t, { expr: t < HIT.hook ? 'angry' : 'shocked', pose: st.pose, blinkMode: 'lite' }); placeHammer(bigHammer, C.guard, st);
+    place('prince', HALL.rupert); act('prince', t, { expr: 'smug', pose: 'hips', blink: false });
+    // fingertip enters from the right and hovers over the tail
+    if (t > K.hookFinger - .15) {
+      const tip = dropHall.tailTip(); const k = easeOut(clamp((t - (K.hookFinger - .15)) / .35));
+      mittR.visible = true; mittR.setPoint(); mittR.rotation.set(0, PI, -.25);
+      mittR.position.copy(tip).add(V(-.022, .016, 0)).add(V(.0604, -.008, 0)).add(V(.16 * (1 - k), .05 * (1 - k) + .002 * Math.sin(t * 9), 0));
+    }
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [HIT.hook]), VFX.zoomPunch(t, HIT.hook, { amount: .12, hold: .15, release: .2 }));
+    flashExp(t, [HIT.hook]); post(t, 'hook');
+    keyOn(HIT_HALL, { k: 5, rim: 2.5 });
+    return { focus: T < HIT.hook - t0 + .3 ? HIT_HALL.distanceTo(cam.position) : HIT_HALL };
+  }, { cut: true, name: 'hookHit' });
 }
-function hitFX(t, hit, p, n = 140, speed = 1.2) {
-  if (t < hit) return;
-  burst(sparks, t, hit, p.clone().add(V(0, .04, 0)), n, speed, 1.3, .6);
-  flashL.position.copy(p).add(V(0, .12, .15)); flashL.intensity = 6 * Math.exp(-(t - hit) * 12);
-  if (t - hit < .22) shakeCam(.025, t);
+// 3) EXTERIOR aerial on "sixteen sixty": Thames + Whitehall at golden hour.
+{
+  const c0 = SETS.CAMS.extEstablish, c1 = SETS.CAMS.extEstablishEnd;
+  const A = R.state(c0.pos, c0.look, 80), B = R.state(c1.pos, c1.look, 74);
+  const rig = R.flyTo(A, B, { dur: 1.9, ease: R.ease.inOutSine, drift: .05, ...R.leadIn(.4) });
+  shot(K.sixteen - PRE, (T, t) => { reset(t); use('ext'); runCam(rig, T); post(t, 'ext'); return { fx: { fog: { density: .004, max: .25 } } }; }, { fx: 'exteriorDay', name: 'ext' });
 }
-shot(0, (T, t) => { // furious guard winding up
-  reset(t); hammer.visible = true; hammerAngle(lerp(1.5, 1.85, prog(T, 0, .9)));
-  look('guard', 'angry', 'raise');
-  const c = faceCam('guard', { w: .42, eye: .36, fov: 34, yaw: -.5 + T * .2, pitch: -.1 });
-  go(push(c, T * .1));
-});
-shot(hitHook - .22, (T, t) => { // side close-up: the hit
-  reset(t); const p = dropAPos();
-  hammer.visible = true; hammerAngle(hammerSwing(t, hitHook, .2)); look('guard', 'angry', 'strike');
-  for (const k of ['court1', 'court2', 'court3']) C[k].visible = false;
-  const c = objCam(p.clone().add(V(.03, .1, 0)), .5, .8, { fov: 34, yaw: 1.45 - T * .1, pitch: .1 });
-  go(push(c, T * .06)); hitFX(t, hitHook, p);
-  keyL.intensity = 5; keyL.position.set(p.x + .6, p.y + .8, p.z + .4); keyL.target.position.copy(p);
-}, true);
-shot(word('hook', 'a', 'drop') - .1, (T, t) => { // macro orbit: unharmed drop
-  reset(t); const p = dropAPos();
-  hammer.visible = true; hammerAngle(-.36 + Math.min(1, T * 1.5) * .9); look('guard', 'shocked', 'strike');
-  for (const k of ['court1', 'court2', 'court3']) C[k].visible = false;
-  const a = -.35 + T * .18;
-  const c = objCam(p.clone().add(V(.06, 0, 0)), .26, .62, { fov: 30, yaw: Math.PI + a, pitch: .14 });
-  go(push(c, T * .05));
-  keyL.intensity = 5; keyL.position.set(p.x + .5, p.y + .9, p.z - .4); keyL.target.position.copy(p);
-});
-shot(word('hook', 'a', 'your') - .1, (T, t) => { // tease: slide along the thin tail to its tip
-  reset(t); const p = dropAPos(); hideCourt();
-  const tip = dropA.localToWorld(V(DROP_TAIL * lerp(.55, .95, ease(prog(T, 0, 1.0))), 0, 0));
-  camAt(tip.clone().add(V(.06, .05, .16)), tip, 30, .05);
-  keyL.intensity = 6; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
-});
-
-// ---------------- ARRIVE ----------------
-shot(S('arrive'), (T, t) => { // aerial crane down through the chandelier into the hall
-  reset(t); C.guard.visible = false;
-  const k = ease(prog(T, 0, 1.7));
-  camAt(V(lerp(1.5, .6, k), lerp(9, 3.2, k), lerp(9, 5, k)), V(0, lerp(1, 1.6, k), -9), 46, lerp(.08, 0, k));
-  C.prince.position.set(0, bob(t, 1, 6), lerp(3, 1.2, prog(T, 0, 1.7))); look('prince', 'smug', 'carry');
-});
-shot(S('arrive') + 1.65, (T, t) => { // over-the-shoulder walk to the king
-  reset(t); C.guard.visible = false;
-  const pz = lerp(1.2, -5, prog(t, S('arrive') + 1.65, 2.6));
-  C.prince.position.set(0, bob(t, 1, 6), pz); look('prince', 'smug', 'carry');
-  for (const k of ['court1', 'court3', 'court4']) look(k, 'smug');
-  camAt(V(.75, 1.75, pz + 2.3), V(-.1, 1.35, pz - 6), 40);
-});
-
-// ---------------- LAUGH ----------------
-shot(S('laugh'), (T, t) => {
-  reset(t); C.guard.visible = false;
-  for (const k of ['court1', 'court2', 'court3', 'court4', 'court5']) { look(k, 'laugh', 'laugh'); C[k].position.y = bob(t + C[k].home.x, 1.4, 11); C[k].rotation.z = Math.sin(t * 9 + C[k].home.x) * .05; }
-  C.prince.position.set(0, 0, -5.2); look('prince', 'worried', 'carry');
-  camAt(V(-.2 + T * .12, 1.5, -.6 - T * .3), V(-2.0, 1.15, -3.4), 42);
-});
-shot(S('laugh', 'b'), (T, t) => {
-  reset(t); look('king', 'laugh', 'laugh'); C.king.position.y = .5 + bob(t, 1.2, 10);
-  const c = faceCam('king', { w: .42, eye: .32, fov: 34, yaw: .15 - T * .1 });
-  go(push(c, T * .12));
-});
-
-// ---------------- KING / SWING ----------------
-shot(S('king'), (T, t) => {
-  reset(t); look('king', 'smug', 'point');
-  const c = faceCam('king', { w: .38, eye: .3, fov: 34, yaw: -.2 + T * .08 });
-  go(push(c, T * .1));
-});
-shot(S('king') + 1.1, (T, t) => { // guard pops into frame, hammer on shoulder in foreground
-  reset(t);
-  const k = easeOut(prog(T, 0, .6));
-  C.guard.position.set(lerp(1.6, .2, k), 0, -1.7); look('guard', 'smug', 'carry');
-  hammer.visible = true; hammer.position.set(C.guard.position.x - .05, 1.5, -1.75); hammerAngle(1.25);
-  for (const k2 of ['court4', 'court5']) look(k2, 'smug');
-  camAt(V(1.3 - T * .1, 1.45, 1.2 - T * .2), V(.1, 1.15, -2.6), 40);
-  hammer.position.x += 0; // keep
-});
-const hitSwing = word('swing', 'a', 'swung') + .2;
-shot(S('swing'), (T, t) => { // low angle wind-up
-  reset(t); const p = dropAPos();
-  look('guard', 'angry', 'raise'); hammer.visible = true; hammerAngle(hammerSwing(t, hitSwing, .3));
-  const c = faceCam('guard', { w: .3, eye: .42, fov: 40, yaw: .9, pitch: -.35, dx: -.35 });
-  go(push(c, T * .1), .06);
-});
-shot(hitSwing - .05, (T, t) => {
-  reset(t); const p = dropAPos();
-  look('guard', 'angry', 'strike'); hammer.visible = true; hammerAngle(hammerSwing(t, hitSwing, .3));
-  const c = objCam(p.clone().add(V(0, .12, 0)), .6, .75, { fov: 36, yaw: 1.2 + T * .1, pitch: .12 });
-  go(push(c, T * .05)); hitFX(t, hitSwing, p, 160, 1.4);
-}, true);
-
-// ---------------- INTACT ----------------
-shot(S('intact'), (T, t) => { // orbit the unharmed drop
-  reset(t); const p = dropAPos(); C.guard.visible = false;
-  for (const k of ['court1', 'court2', 'court3']) look(k, 'shocked');
-  const c = objCam(p.clone().add(V(.06, 0, 0)), .3, .6, { fov: 30, yaw: .5 + T * .35, pitch: .3 });
-  go(c);
-  keyL.intensity = 6; keyL.position.set(p.x - .4, p.y + .7, p.z + .6); keyL.target.position.copy(p);
-});
-shot(S('intact') + .95, (T, t) => { // pull back: drop in front, shocked court behind
-  reset(t); const p = dropAPos(); C.guard.visible = false;
-  for (const k of ['court1', 'court2', 'court3', 'court4', 'court5']) look(k, 'shocked');
-  const k = easeOut(prog(T, 0, .9));
-  camAt(V(p.x + .55 + k * .2, p.y + .12, p.z + lerp(.45, .9, k)), V(p.x - .6, p.y + .1, p.z - .9), 38);
-});
-
-// ---------------- AGAIN ----------------
-const hitsAgain = seg('again').words.filter(w => w.w.toLowerCase().startsWith('again')).map(w => w.start + .1);
-shot(S('again'), (T, t) => { // top-down hit 1
-  reset(t); const p = dropAPos();
-  hammer.visible = true; hammerAngle(hammerSwing(t, hitsAgain[0], .25)); look('guard', 'angry', t < hitsAgain[0] ? 'raise' : 'strike');
-  camAt(V(p.x + .35, p.y + 1.6 - T * .15, p.z + .35), p, 40, T * .1);
-  hitFX(t, hitsAgain[0], p);
-});
-shot((hitsAgain[1] || S('again') + 1.2) - .35, (T, t) => { // sweating guard, hit 2
-  reset(t); const p = dropAPos(); const h2 = hitsAgain[1] || S('again') + 1.2;
-  hammer.visible = true; hammerAngle(hammerSwing(t, h2, .25)); look('guard', 'worried', t < h2 ? 'raise' : 'strike');
-  const c = faceCam('guard', { w: .36, eye: .32, fov: 36, yaw: -.7, dx: -.15 });
-  go(push(c, T * .1)); hitFX(t, h2, p);
-}, true);
-
-// ---------------- SCIENTISTS ----------------
-shot(S('sci'), (T, t) => {
-  reset(t);
-  look('sci', 'happy', 'hold'); look('sci2', 'smug', 'hips');
-  const k = easeOut(prog(T, 0, .35)); // whip-pan in
-  const mid = V(6.5, 1.0, 6.25);
-  camAt(V(6.5 + lerp(-2.5, 0, k) + T * .05, 1.5, 10.6 - T * .25), mid.clone().add(V(lerp(-3, 0, k), .1, 0)), 42);
-});
-
-// ---------------- TESTS ----------------
-const testWords = seg('tests').words;
-const tHam1 = word('tests', 'a', 'hammered') + .15;
-const tHam2 = (testWords.filter(w => w.w.toLowerCase().startsWith('one')).pop() || testWords[testWords.length - 1]).start + .1;
-function benchHammer(t, hit) { // the 3D hammer striking the bench drop
-  const p = wpos(dropB);
-  hammer.visible = true; hammer.rotation.order = 'YXZ';
-  hammer.position.set(p.x, p.y + .05 + .385, p.z + 1.03); hammerAngle(hammerSwing(t, hit, .25), 0);
-  return p;
+// 4) HALL: crane down onto Rupert walking up the carpet; fly into his open palm on "handful".
+{
+  const t0 = K.rupert - PRE, tw1 = K.handful - .05, H = C.prince.hgt;
+  const zA = -2.3, pEnd = HALL.rupert;
+  const A = R.state([3.2, 4.4, -.2], [.6, 1.0, -5.2], 80);
+  const Bm = fc(pEnd, H, { size: 'ms', yaw: .6, x: .45, fov: 74 });
+  const yawB = Math.atan2(Bm.pos[0] - pEnd.x, Bm.pos[2] - pEnd.z);
+  const [hx, hy] = CA.handLocal('hold_out', 'r', H);
+  const palmW = V(pEnd.x + hx * Math.cos(yawB), hy + .04, pEnd.z - hx * Math.sin(yawB));
+  const Cp = R.frameAt(palmW, { size: .22, frac: .8, fov: 58, yaw: yawB - .25, dy: .16, screen: [.5, .52] });
+  const rig = R.chain([
+    { at: 0, rig: R.flyTo(A, Bm, { dur: tw1 - t0 + .1, ease: R.ease.inOutSine, drift: .04 }) },
+    { at: K.handful - t0 - .08, rig: R.flyTo(Bm, Cp, { dur: .5, ease: R.ease.fly, drift: .06 }) },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t);
+    place('prince', V(pEnd.x, 0, zA));
+    act('prince', t, { expr: 'happy', pose: 'hold_out', walk: { from: [pEnd.x, zA], to: [pEnd.x, pEnd.z], t0: t0 - .3, t1: tw1, face: false }, blinkMode: 'lite' });
+    handful.visible = true; handful.position.set(hx, hy + .038, .04);
+    place('king', HALL.king); act('king', t, { expr: 'happy', pose: 'idle', blinkMode: 'lite' });
+    runCam(rig, T); post(t, 'walk');
+    if (T > K.handful - t0 - .2) keyOn(palmW, { k: 4, rim: 2 });
+    return T > K.handful - t0 ? { focus: palmW } : { focus: C.prince.position.clone().add(V(0, 1.2, 0)) };
+  }, { name: 'walk' });
 }
-shot(S('tests'), (T, t) => { // more drops are made: bench overview, scientists at work
-  reset(t); const b = wpos(bench);
-  look('sci', 'smug', 'hold'); look('sci2', 'happy', 'point');
-  camAt(V(b.x + .6 - T * .2, 1.75, b.z + 3.0 - T * .3), V(b.x - .4, 1.05, b.z), 40);
-});
-shot(tHam1 - .3, (T, t) => { // hammer blow 1
-  reset(t); const p = benchHammer(t, tHam1);
-  look('sci', 'angry', 'strike');
-  const c = objCam(p.clone().add(V(.05, .1, 0)), .6, .8, { fov: 36, yaw: 1.2 + T * .1, pitch: .2 });
-  go(c); hitFX(t, tHam1, p, 120, 1.0);
-}, true);
-shot(tHam2 - .3, (T, t) => { // hammer blow 2, top-down
-  reset(t); const p = benchHammer(t, tHam2);
-  look('sci', 'angry', 'strike');
-  camAt(V(p.x + .25, p.y + 1.2 - T * .15, p.z + .3), p, 40, -.1 + T * .1);
-  hitFX(t, tHam2, p, 120, 1.0);
-}, true);
-shot(S('tests', 'b'), (T, t) => { // gleaming drop in front, worried scientists behind
-  reset(t); const p = wpos(dropB);
-  look('sci', 'worried', 'shrug'); look('sci2', 'worried', 'idle');
-  const k = ease(prog(T, 0, 1.4));
-  press.visible = false;
-  camAt(V(p.x + .5, p.y + .25 + k * .1, p.z + lerp(2.2, 2.8, k)), V(p.x + .45, p.y + .3, p.z - .8), 44);
-  keyL.intensity = 4; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
-});
-
-// ---------------- DIVE + MAKE ----------------
-shot(S('dive'), (T, t) => {
-  reset(t); const p = dropAPos(); hideCourt();
-  const k = easeIn(prog(T, 0, 1.15));
-  const c = objCam(p.clone().add(V(-.02, 0, 0)), .2, .55, { fov: 32, yaw: .6, pitch: .15 });
-  go(push(c, k * .85));
-  keyL.intensity = 6; keyL.position.set(p.x + .3, p.y + .6, p.z + .5); keyL.target.position.copy(p);
-  bloom.strength = BLOOM + k * .2;
-});
-const tDrip = word('make', 'a', 'dripp') + .2;
-shot(S('make'), (T, t) => { // wide furnace with the glassmaker
-  reset(t); const f = wpos(furn);
-  C.sci2.position.set(f.x + .4, 0, f.z + 1.1); look('sci2', 'smug', 'hold');
-  camAt(V(f.x + 2.6 - T * .15, 1.6, f.z + 4.2 - T * .25), V(f.x + .7, 1.0, f.z + .4), 40);
-  furnL.intensity = 25 + Math.sin(t * 17) * 3;
-});
-shot(tDrip - .55, (T, t) => { // tilt down with the gob into the water
-  reset(t); const f = wpos(furn);
-  C.sci2.position.set(f.x + .4, 0, f.z + 1.1); look('sci2', 'smug', 'hold');
-  const st = prog(t, tDrip - .6, .6);
-  gob.scale.set(1 - st * .3, 1 + st * 1.5, 1 - st * .3);
-  let gy = 1.2 - st * .08; if (t > tDrip) { const d = t - tDrip; gy = 1.12 - 4.9 * d * d; }
-  const hitW = tDrip + Math.sqrt((1.12 - .5) / 4.9);
-  gob.position.y = Math.max(.5, gy); gob.visible = t < hitW;
-  gobL.position.copy(gob.position); gobL.intensity = t < hitW ? 5 : 3 * Math.exp(-(t - hitW) * 3);
-  const w0 = wpos(water);
-  const gw = wpos(gob);
-  camAt(V(w0.x + .6, Math.max(.95, gw.y + .35), w0.z + 1.3), V(w0.x, Math.max(.45, gw.y - .1), w0.z), 40);
-  if (t > hitW) {
-    steam.visible = true;
-    steam.update(i => { const d = t - hitW - hash(i) * .5; if (d < 0) return null; return [w0.x + (hash(i + 1) - .5) * .4 * (1 + d), w0.y + d * (.4 + hash(i + 2) * .8), w0.z + (hash(i + 3) - .5) * .4 * (1 + d)]; });
-    burst(sparks, t, hitW, w0, 40, .7, 2.5, .5);
-  }
-  furnL.intensity = 25 + Math.sin(t * 17) * 3;
-});
-
-// ---------------- INSIDE (x-ray, drop vertical, tail up) ----------------
-const tShrink = S('inside', 'b'), tSqueeze = S('inside', 'c'), tSpring = S('inside', 'd');
-const tCrackNot = word('inside', 'c', 'cracks');
-const VP = V(0, 100, 0);
-function xray(t, { freeze = 1, shrink = 0, arrowsOn = false, springOn = false } = {}) {
-  hall.visible = false; voidG.visible = true; motes.visible = false; for (const k in C) C[k].visible = false;
-  xr.rotation.z = Math.PI / 2;
-  xrShellM.color.set('#FFB070').lerp(new THREE.Color('#9FD3FF'), freeze); xrShellM.opacity = 1;
-  xrCore.scale.setScalar(1 - .12 * shrink); coreM.color.set('#FFB347').lerp(new THREE.Color('#FF3B1F'), shrink);
-  if (arrowsOn) arrows.forEach((g, i) => {
-    const ak = arrowsOn === true ? 1 : arrowsOn; g.visible = true;
-    const r = 2.9 + (1 - ak) * 2 + Math.sin(t * 6 + i) * .08;
-    g.position.set(Math.cos(g.dir) * r * .9 - .2, Math.sin(g.dir) * r, 0); g.rotation.set(0, 0, g.dir - Math.PI / 2); g.scale.setScalar(Math.max(.01, ak));
-  });
-  if (springOn) { spring.visible = true; const tr = Math.sin(t * 60) * .015; spring.scale.set(.7 + Math.sin(t * 3) * .05, 1, 1); spring.position.set(-.2 + tr, tr, 0); xrL.intensity = 25 + Math.sin(t * 20) * 8; }
+// 5) KING on the throne (low angle, push), "his cousin, England's brand-new king" + crown glint.
+{
+  const t0 = K.cousin - PRE, H = C.king.hgt;
+  const A = fc(HALL.king, H, { size: 'ms', height: 'low', yaw: -1.0, fov: 80, x: .58 });
+  const B = fc(HALL.king, H, { size: .38, height: 'chest', yaw: -.55, fov: 74, x: .55 });
+  const rig = R.flyTo(A, B, { dur: K.courtiers - t0 + .3, ease: R.ease.inOutSine, drift: .06 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('king', HALL.king); act('king', t, { expr: t < K.brandnew ? 'happy' : 'smug', pose: t < K.brandnew ? 'idle' : 'hips', blinkAt: [K.brandnew] });
+    place('prince', HALL.rupert); act('prince', t, { expr: 'happy', pose: 'hold_out', blink: false });
+    handful.visible = true; { const [hx, hy] = CA.handLocal('hold_out', 'r', C.prince.hgt); handful.position.set(hx, hy + .038, .04); }
+    runCam(rig, T); post(t, 'king');
+  }, { name: 'king' });
 }
-// whole drop, shell freezing
-shot(S('inside'), (T, t) => {
-  reset(t); xray(t, { freeze: prog(t, S('inside') + .2, 1.6) });
-  const a = -.4 + T * .1;
-  camAt(V(Math.sin(a) * 17, 100 + 4.5, Math.cos(a) * 17), V(0, 100 + 3.6, 0), 40);
-});
-shot(S('inside') + 1.7, (T, t) => { // bulb close, crust thickening, from above
-  reset(t); xray(t, { freeze: 1 });
-  camAt(V(3.5 - T * .3, 100 + 6 - T * .4, 6.5), V(0, 100 + .3, 0), 40, -.05);
-});
-shot(tShrink, (T, t) => { // core shrinking (side, push in)
-  reset(t); xray(t, { shrink: ease(prog(t, tShrink + 1.0, 2.2)) });
-  camAt(V(-1 + T * .3, 100 + 1.0, lerp(12, 9.5, ease(prog(T, 0, 1.9)))), V(0, 100 + .6, 0), 40);
-});
-shot(tShrink + 1.9, (T, t) => { // low orbit, core turning red
-  reset(t); xray(t, { shrink: ease(prog(t, tShrink + 1.0, 2.2)) });
-  const a = .9 - T * .25;
-  camAt(V(Math.sin(a) * 9, 100 - 2.5 + T * .3, Math.cos(a) * 9), V(0, 100 + .5, 0), 40);
-});
-shot(tSqueeze, (T, t) => { // arrows squeezing
-  reset(t); xray(t, { shrink: 1, arrowsOn: easeOut(prog(t, tSqueeze, .5)) });
-  const a = -.3 + T * .12;
-  camAt(V(Math.sin(a) * 13, 100 + 1.5, Math.cos(a) * 13), V(0, 100 + .4, 0), 40);
-});
-shot(tCrackNot - .7, (T, t) => { // giant hammer bounces off
-  reset(t); xray(t, { shrink: 1, arrowsOn: true });
-  xrHammer.visible = true;
-  const h = tCrackNot - .1;
-  const ang = t < h ? lerp(-Math.PI / 2 + 1.3, -Math.PI / 2, easeIn(prog(t, h - .45, .45))) : -Math.PI / 2 + Math.min(1.3, (t - h) * 3.5);
-  xrHammer.position.set(-5.6, 100 + .2, 0); xrHammer.rotation.set(0, 0, ang);
-  camAt(V(-1.5 + T * .2, 100 + 1.6, 14 - T * .3), V(-1.6, 100 + .6, 0), 40);
-  if (t > h) { burst(sparks, t, h, V(-2.3, 100 + .2, 0), 160, 4, 4, .7); if (t - h < .2) shakeCam(.1, t); }
-}, true);
-shot(tSpring, (T, t) => { // spring macro, loaded
-  reset(t); xray(t, { shrink: 1, springOn: true });
-  camAt(V(1.6 - T * .2, 100 + 1.8, 5.2 - T * .3), V(0, 100, 0), 40, .05);
-});
-shot(tSpring + 1.55, (T, t) => { // worried scientist reaction (back in the hall)
-  reset(t); look('sci', 'worried', 'idle');
-  const c = faceCam('sci', { w: .42, eye: .3, fov: 34, yaw: .3 - T * .1 });
-  go(push(c, T * .1));
-});
-
-// ---------------- TAIL ----------------
-shot(S('tail'), (T, t) => { // dolly up the drop to the tail
-  reset(t); xray(t, { shrink: 1 });
-  const k = ease(prog(T, 0, 1.6));
-  camAt(V(2.5, 100 + lerp(.5, 7.2, k), 7), V(0, 100 + lerp(1, 8.2, k), 0), 40);
-});
-shot(S('tail', 'b') - .1, (T, t) => { // ECU on the tail tip with the red ring
-  reset(t); xray(t, { shrink: 1 });
-  tailRing.visible = true; tailRing.position.set(8.2, 0, 0); tailRing.scale.setScalar(1.6 + Math.sin(t * 10) * .15);
-  camAt(V(1.3 - T * .2, 100 + 10.2, 3.0 - T * .3), V(0, 100 + 8.0, 0), 40);
-  bloom.strength = .3;
-});
-
-// ---------------- SNAP ----------------
-const tSnap = word('snap', 'a', 'snapped') + .15;
-const pliers = new THREE.Group(); scene.add(pliers); pliers.visible = false;
-for (const sd of [-1, 1]) { const j = box(.012, .006, .14, M('#3A3D44', { metalness: .8, roughness: .4 }), 0, sd * .006, -.06, .002, pliers); j.rotation.x = sd * .12; box(.014, .012, .09, M('#B3262B'), 0, sd * .016, -.17, .004, pliers).rotation.x = sd * .3; }
-function holdDrop(b) {
-  const p = V(b.x - .35, 1.2, b.z + .35);
-  scene.attach(dropB); dropB.position.copy(p); dropB.rotation.set(0, .2, .25);
-  shots._restoreB = () => { bench.attach(dropB); };
-  press.visible = false;
-  C.sci.position.set(p.x - .15, 0, p.z - 1.3);
-  return p;
+// 6) COURTIERS snicker (crowd FG, Rupert small in BG); expression flips on "snicker".
+{
+  const t0 = K.courtiers;
+  const A = R.state([4.9, 1.5, .4], [1.2, 1.15, -6.0], 76), B = R.state([4.3, 1.42, -.3], [.9, 1.15, -6.2], 72);
+  const rig = R.flyTo(A, B, { dur: K.glass - t0 + .3, ease: R.ease.inOutSine, drift: .06 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('court', HALL.court); act('court', t, { expr: t < K.snicker ? 'smug' : 'laugh', pose: t < K.snicker ? 'hips' : 'laugh', laugh: t >= K.snicker ? { t0: K.snicker } : false, blink: false });
+    place('prince', HALL.rupert); act('prince', t, { expr: t < K.snicker ? 'happy' : 'worried', pose: 'hold_out', blink: false });
+    handful.visible = true; { const [hx, hy] = CA.handLocal('hold_out', 'r', C.prince.hgt); handful.position.set(hx, hy + .038, .04); }
+    place('king', HALL.king); act('king', t, { expr: t < K.snicker ? 'neutral' : 'laugh', pose: t < K.snicker ? 'idle' : 'laugh', laugh: t >= K.snicker ? { t0: K.snicker } : false, blink: false });
+    runCam(rig, T); post(t, 'laugh');
+  }, { cut: true, name: 'laugh' });
 }
-shot(S('snap'), (T, t) => { // MCU: scientist holds the drop at eye level
-  reset(t); const p = holdDrop(wpos(bench));
-  look('sci', 'smug', 'hold'); look('sci2', 'worried');
-  const c = faceCam('sci', { w: .4, eye: .28, fov: 34, yaw: .45 - T * .08, dx: .05 });
-  go(push(c, T * .08));
-  keyL.intensity = 4; keyL.position.set(p.x + .5, p.y + .8, p.z + .6); keyL.target.position.copy(p);
-});
-shot(tSnap - .9, (T, t) => { // pliers insert, snap
-  reset(t); const p = holdDrop(wpos(bench));
-  look('sci', t > tSnap ? 'shocked' : 'neutral', 'hold');
-  const tip = dropB.localToWorld(V(DROP_TAIL - .02, 0, 0));
-  pliers.visible = true; pliers.position.copy(tip).add(V(0, 0, .01)); pliers.rotation.set(0, .2, t > tSnap ? .5 : lerp(.0, .1, prog(t, tSnap - .3, .3)));
-  if (t > tSnap) { tailTip.visible = true; const d = t - tSnap; tailTip.position.set(tip.x + .02 + d * .1, tip.y - 4.9 * d * d, tip.z); tailTip.rotation.z = d * 8; burst(sparks, t, tSnap, tip, 30, .3, .5, .3); }
-  const c = objCam(p.clone().add(V(.08, .02, 0)), .3, .8, { fov: 32, yaw: .25 + T * .05, pitch: .12 });
-  go(push(c, T * .05));
-  keyL.intensity = 5; keyL.position.set(p.x + .5, p.y + .8, p.z + .6); keyL.target.position.copy(p);
-});
-
-// ---------------- BOOM ----------------
-const tBoom = word('boom', 'a', 'burst') + .05;
-function shardsAt(p, d, slow = 1) {
-  shards.visible = true;
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-  for (let i = 0; i < 700; i++) {
-    const a = hash(i) * Math.PI * 2, bb = (hash(i + 1) - .5) * Math.PI, v = .3 + hash(i + 2) * .9;
-    const dir = V(Math.cos(a) * Math.cos(bb), Math.sin(bb), Math.sin(a) * Math.cos(bb));
-    const pos = p.clone().add(V(hash(i + 3) * .2 - .05, 0, 0)).addScaledVector(dir, v * d).add(V(0, -2 * d * d * slow, 0));
-    q.setFromEuler(new THREE.Euler(d * 20 * hash(i + 4), d * 15 * hash(i + 5), 0)); sc.setScalar(.5 + hash(i + 6) * 1.5);
-    m4.compose(pos, q, sc); shards.setMatrixAt(i, m4);
-  }
-  shards.instanceMatrix.needsUpdate = true;
+// 7) "Glass breaks." — the courtier says it (MCU, talks); rack to the King who points on "King".
+{
+  const t0 = K.glass, H = C.court.hgt;
+  const A = fc(HALL.court, H, { size: 'mcu', yaw: .45, x: .33, fov: 72 });
+  const kingFace = headOf('king', HALL.king).add(V(0, -.15, 0));
+  const B = R.state(R.mix(A, A, 0).pos.map((v, i) => v + [.25, .05, -.35][i]), kingFace.toArray(), 60);
+  const rig = R.chain([
+    { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.1, dur: 1.2, ...R.leadIn() }) },
+    { at: K.king2 - t0 - .15, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.1, dur: 1.2, ...R.leadIn() })(K.king2 - t0 - .15), B, { dur: .6, ease: R.ease.move, drift: .07 }) },
+  ]);
+  const talk = [[K.glass, wend('laugh.b', 'breaks')]];
+  shot(t0, (T, t) => {
+    reset(t);
+    place('court', HALL.court); act('court', t, { expr: 'smug', pose: t < K.breaks ? 'hips' : 'point', talk, blinkMode: 'lite' });
+    place('king', HALL.king); act('king', t, { expr: t < K.king2 ? 'laugh' : 'smug', pose: t < K.king2 ? 'laugh' : 'point', laugh: t < K.king2 ? true : false, lean: t >= K.king2 ? { deg: -6, t0: K.king2, dur: .25 } : null, blink: false });
+    place('prince', HALL.rupert); act('prince', t, { expr: 'worried', pose: 'hold_out', blink: false });
+    runCam(rig, T); post(t, 'glass');
+    const dC = cam.position.distanceTo(headOf('court', HALL.court)), dK = cam.position.distanceTo(kingFace);
+    return { focus: lerp(dC, dK, ease(clamp((t - K.king2 + .05) / .35))) };
+  }, { cut: true, name: 'glassBreaks' });
 }
-shot(S('boom'), (T, t) => { // crack front races to the bulb, then explosion with shocked face
-  reset(t); const p = holdDrop(wpos(bench));
-  look('sci', 'shocked', 'hold');
-  const c = objCam(p.clone().add(V(.06, .06, 0)), .45, .75, { fov: 34, yaw: .3, pitch: .1 });
-  go(push(c, T * .04));
-  if (t < tBoom - .3) { /* calm before */ } else if (t < tBoom) {
-    crack.visible = true; dropB.add(crack);
-    const xw = lerp(DROP_TAIL, -.05, ease(prog(t, tBoom - .3, .3)));
-    const pw = dropB.localToWorld(V(xw, 0, 0));
-    const nrm = V(1, 0, 0).applyQuaternion(dropB.getWorldQuaternion(new THREE.Quaternion()));
-    crackM.clippingPlanes[0].setFromNormalAndCoplanarPoint(nrm, pw);
-    flashL.position.copy(pw).add(V(0, .08, .1)); flashL.intensity = 1.5;
-  } else {
-    dropB.visible = false; const d = t - tBoom;
-    shardsAt(p, d); burst(dust, t, tBoom, p, 700, .5, .3, 3, 1);
-    flashL.position.copy(p).add(V(0, .1, .15)); flashL.intensity = 6 * Math.exp(-d * 6);
-    bloom.strength = BLOOM + .25 * Math.exp(-d * 4);
-    if (d < .35) shakeCam(.02, t);
-  }
-}, true);
-shot(S('boom', 'b'), (T, t) => { // slow-motion race: shards beat the bullet
-  reset(t); const p = holdDrop(wpos(bench)); dropB.visible = false;
-  const d = (t - tBoom) * .25 + .55;
-  shardsAt(p, d, 0); dust.visible = true; burst(dust, tBoom + d, tBoom, p, 700, .5, 0, 3, 1);
-  bullet.visible = true; bullet.position.set(p.x - .36 + T * .14, p.y + .1, p.z + .2); bullet.rotation.set(T * 6, 0, 0);
-  look('sci', 'shocked', 'shrug');
-  camAt(V(p.x - .2 + T * .08, p.y + .15, p.z + .9), V(p.x - .2 + T * .1, p.y + .08, p.z), 34, -.05);
-  flashL.position.copy(p).add(V(0, .1, .2)); flashL.intensity = 2;
-});
-shot(seg('boom', 'b').end + .05, (T, t) => { // hard cut: the king, shocked (callback to his laugh)
-  reset(t); look('king', 'shocked', 'shrug');
-  const c = faceCam('king', { w: .5, eye: .3, fov: 34, yaw: -.1 });
-  go(push(c, .1 + T * .2));
-  motes.visible = true;
-}, true);
+// 8) GUARD strides in with the hammer on his shoulder (low angle), raises it on "brings".
+{
+  const t0 = K.hammer2, from = [GUARD_POS.x + 2.3, GUARD_POS.z + .7], tw1 = K.brings - .1;
+  const A = R.state([GUARD_POS.x + 1.5, .5, GUARD_POS.z + 2.3], [GUARD_POS.x + 1.9, 1.45, GUARD_POS.z + .3], 80);
+  const B = R.state([GUARD_POS.x + .7, .55, GUARD_POS.z + 2.3], [GUARD_POS.x + .25, 1.6, GUARD_POS.z], 76);
+  const rig = R.flyTo(A, B, { dur: K.down - t0, ease: R.ease.inOutSine, drift: .06, ...R.leadIn() });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('guard', V(from[0], 0, from[1]));
+    const st = swingState(t, HIT.big, { ready: K.brings });
+    act('guard', t, { expr: 'angry', pose: st.pose, walk: { from, to: [GUARD_POS.x, GUARD_POS.z], t0: t0 - .3, t1: tw1, face: false }, blinkMode: 'lite' });
+    placeHammer(bigHammer, C.guard, st);
+    place('prince', HALL.rupert); act('prince', t, { expr: 'worried', pose: 'hold_out', blink: false });
+    runCam(rig, T); post(t, 'enter');
+    return { focus: C.guard.position.clone().add(V(0, 1.3, 0)) };
+  }, { cut: true, name: 'guardEnter' });
+}
+// 9) THE BIG SWING: anticipation through "everything he's got", contact on "Clang" (bounce, glint, shake, zoom punch).
+{
+  const t0 = K.down;
+  const mid = HIT_HALL.clone().lerp(V(GUARD_POS.x, 1.3, GUARD_POS.z), .5);
+  const A = R.frameAt(mid, { size: 2.5, frac: .95, fov: 78, yaw: GY + .55, dy: -.55, screen: [.5, .44] });
+  const rig = R.orbit({ center: mid.toArray(), radius: Math.hypot(A.pos[0] - mid.x, A.pos[2] - mid.z), height: A.pos[1] - mid.y, a0: GY + .62, a1: GY + .42, lookOffset: [0, A.look[1] - mid.y, 0], fov: 78, fov1: 72, dur: K.not - t0, ease: R.ease.inOutSine, drift: .07 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('guard', GUARD_POS); C.guard.fixedYaw = GY;
+    const st = swingState(t, HIT.big, { wind: .2, up: 1.8 });
+    act('guard', t, { expr: t < HIT.big ? 'angry' : 'shocked', pose: st.pose, shake: { t0: t0, t1: HIT.big - .22, amp: .006 }, blinkMode: 'lite' });
+    placeHammer(bigHammer, C.guard, st);
+    place('prince', HALL.rupert); act('prince', t, { expr: t < HIT.big ? 'worried' : 'smug', pose: 'hips', blink: false });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: HIT.big, amp: 1.3 }]), VFX.zoomPunch(t, HIT.big, { amount: .18, hold: .25, release: .3 }));
+    flashExp(t, [HIT.big], .35); post(t, 'strike');
+    keyOn(HIT_HALL, { k: 4, rim: 2 });
+  }, { cut: true, name: 'strike' });
+}
+// 10) "Not a crack." low macro, intact drop glints, court shocked in BG; crane up high as the hammer comes again on "harder".
+{
+  const t0 = K.not, bulb = HIT_HALL.clone().add(V(.01, -.008, 0));
+  const B0 = R.frameAt(bulb, { size: .17, frac: .55, fov: 56, yaw: GY + .4, dy: .045, screen: [.5, .6] });
+  const B1 = R.frameAt(bulb.clone().add(V(-.12, 0, 0)), { size: 1.0, frac: .9, fov: 70, yaw: GY + .3, dy: .78, screen: [.5, .55] });
+  const rig = R.chain([
+    { at: 0, rig: R.dolly({ from: B0.pos, look: B0.look, fov0: B0.fov, scale: 1.15, dur: K.again - t0, ...R.leadIn() }) },
+    { at: K.again - t0 - .25, rig: R.flyTo(R.dolly({ from: B0.pos, look: B0.look, fov0: B0.fov, scale: 1.15, dur: K.again - t0, ...R.leadIn() })(K.again - t0 - .25), B1, { dur: .55, ease: R.ease.fly, drift: .05 }) },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t);
+    place('guard', GUARD_POS); C.guard.fixedYaw = GY;
+    const st = t < HIT.again - .5 ? { pose: t < t0 + .2 ? 'swing_down' : 'swing_up', angle: lerp(.35, 1.7, ease(clamp((t - t0) / .35))) } : swingState(t, HIT.again, { wind: .17, up: 1.7, ready: HIT.again - .48 });
+    act('guard', t, { expr: t < HIT.again ? 'angry' : 'shocked', pose: st.pose, blinkMode: 'lite' }); placeHammer(bigHammer, C.guard, st);
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [HIT.again]), VFX.zoomPunch(t, HIT.again, { amount: .1, hold: .15, release: .25 }));
+    flashExp(t, [HIT.again], .25); post(t, 'again');
+    keyOn(bulb, { k: 2.5, rim: 1.5 });
+    return { focus: t < K.again ? bulb : HIT_HALL.distanceTo(cam.position) };
+  }, { cut: true, name: 'again' });
+}
+// 11) "now nobody's laughing": courtier hops in shock (FG), King leans forward (BG), whip out to the lab.
+{
+  const t0 = K.nobody, H = C.court.hgt, t1 = K.ships - PRE;
+  const A = fc(HALL.court, H, { size: 'ms', yaw: .5, x: .32, fov: 74 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 74, fov1: 68, scale: 1.18, dur: t1 - t0 + .3, ease: R.ease.inOutSine, drift: .06 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('court', HALL.court); act('court', t, { expr: 'shocked', pose: 'cheeks', hop: { t0: t0 + .02 }, blinkMode: 'lite' });
+    place('king', HALL.king); act('king', t, { expr: 'shocked', pose: 'idle', lean: { deg: -9, t0: t0 + .2, dur: .3 }, blinkMode: 'lite' });
+    place('prince', HALL.rupert); act('prince', t, { expr: 'smug', pose: 'hips', blink: false });
+    place('guard', GUARD_POS); C.guard.fixedYaw = GY; act('guard', t, { expr: 'worried', pose: 'swing_down', blink: false }); placeHammer(bigHammer, C.guard, { pose: 'swing_down', angle: -.8 });
+    runCam(rig, T, R.whip(T, { at: t1 - t0 + .35, dur: .35, yaw: -.6, mode: 'out' })); post(t, 'nobody');
+  }, { cut: true, name: 'nobody' });
+}
+// 12) LAB (whip in): the royal box is set on the Royal Society's table, lid opens on "Royal", scholars lean in.
+{
+  const t0 = K.ships - PRE;
+  const A = R.state([T0.x + 1.1, 2.15, T0.z + 3.7], [T0.x - .3, 1.0, T0.z - .4], 80);
+  const B = R.state([T0.x - .05, 1.55, T0.z + 1.75], [T0.x - .45, .98, T0.z - .1], 70);
+  const rig = R.flyTo(A, B, { dur: K.s1661 - t0, ease: R.ease.inOutSine, drift: .05 });
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    royalBox.visible = true; const kd = clamp((T - .1) / .25); royalBox.position.y = TABLE_TOP + .12 * (1 - easeIn(kd)); royalBox.scale.set(1, 1 - .12 * Math.exp(-(T - .35) * 18) * (T > .35 ? 1 : 0), 1);
+    lidPivot.rotation.x = -1.95 * R.ease.outCubic(clamp((t - K.royal + .05) / .4));
+    place('sci', SCI_POS); act('sci', t, { expr: t < K.royal ? 'neutral' : 'happy', pose: 'idle', lean: { deg: -8, t0: K.society - .2, dur: .3 }, gaze: 'D', blinkAt: [K.royal] });
+    place('fellow', V(BLOCK.x + .55, 0, CARD_Z)); act('fellow', t, { expr: t < K.royal ? 'neutral' : 'happy', pose: 'hips', lean: { deg: 7, t0: K.society - .1, dur: .3 }, gaze: 'D' });
+    runCam(rig, T, R.whip(T, { at: 0, dur: .35, yaw: -.6, mode: 'in' })); post(t, 'box');
+    return { focus: V(T0.x - .4, 1.0, T0.z) };
+  }, { name: 'box' });
+}
+// 13) "more made in 1661": ledger FG, the row of drops grows; pan to the scholar hammering them "one by one".
+const tapHits = [HIT.t1, HIT.t2, HIT.t3];
+const U_SMALL = 1.05;
+function tapAngle(t) {
+  for (const h of tapHits) { const d = t - h; if (d >= -.13 && d < 0) return lerp(U_SMALL, A_SMALL, easeIn((d + .13) / .13)); }
+  let best = null; for (const h of tapHits) { const d = t - h; if (d >= 0 && d < .34) best = d; }
+  if (best == null) return U_SMALL;
+  const b = A_SMALL + .28 * Math.abs(Math.sin(Math.min(best, .22) * PI / .11)) * Math.exp(-best * 9);
+  return lerp(b, U_SMALL, ease(clamp((best - .12) / .2)));
+}
+{
+  const t0 = K.s1661 - PRE;
+  const A = R.frameAt(LEDGER.clone().add(V(-.05, 0, 0)), { size: .5, frac: .9, fov: 66, yaw: .3, dy: .34, screen: [.5, .64] });
+  const B = R.frameAt(V(BLOCK.x - .22, 1.15, BLOCK.z), { size: 1.6, frac: .95, fov: 72, yaw: .22, dy: .2, screen: [.5, .42] });
+  const rig = R.chain([
+    { at: 0, rig: R.push({ from: A.pos, to: A.pos.map((v, i) => v + [-.15, 0, -.06][i]), look: A.look, lookTo: A.look.map((v, i) => v + [-.2, 0, 0][i]), fov0: A.fov, dur: 1.6, ease: R.ease.inOutSine, drift: .05 }) },
+    { at: K.hammerT - t0 - .4, rig: R.flyTo(R.push({ from: A.pos, to: A.pos.map((v, i) => v + [-.15, 0, -.06][i]), look: A.look, lookTo: A.look.map((v, i) => v + [-.2, 0, 0][i]), fov0: A.fov, dur: 1.6, ease: R.ease.inOutSine, drift: .05 })(K.hammerT - t0 - .4), B, { dur: .5, ease: R.ease.fly, drift: .07 }) },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    const n = clamp(2 + Math.floor((t - t0) / Math.max(.2, (K.hammerT - t0) / 4.5)), 2, ROWN); row.forEach((d, i) => d.visible = i < n);
+    place('sci', SCI_POS); C.sci.fixedYaw = AY; act('sci', t, { expr: 'smug', pose: 'pinch', blinkMode: 'lite' });
+    placeHammer(smallHammer, C.sci, { pose: 'pinch', angle: tapAngle(t) });
+    place('fellow', V(BLOCK.x + .55, 0, CARD_Z)); act('fellow', t, { expr: 'neutral', pose: 'think', blinkMode: 'lite' });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, tapHits.map(h => ({ t: h, amp: .35 }))), VFX.zoomPunch(t, HIT.t3, { amount: .08, hold: .2, release: .3 }));
+    post(t, 'tests'); keyOn(HIT_LAB, { k: 3, rim: 1.5 });
+    return T < K.hammerT - t0 - .3 ? { focus: LEDGER } : null;
+  }, { name: 'tests' });
+}
+// 14) "The fat ends won't break, and nobody can say why." two puzzled scholars, the drop between them in FG.
+{
+  const t0 = K.fat - PRE;
+  const mid = V(BLOCK.x - .05, 1.22, CARD_Z);
+  const A = R.frameAt(mid, { size: 1.9, frac: .95, fov: 72, yaw: -.18, dy: -.1, screen: [.5, .36] });
+  const B = R.frameAt(mid, { size: 1.55, frac: .95, fov: 70, yaw: .12, dy: -.05, screen: [.5, .36] });
+  const rig = R.flyTo(A, B, { dur: K.yousee - t0, ease: R.ease.inOutSine, drift: .06 });
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    place('sci', SCI_POS); act('sci', t, { expr: t < K.wont ? 'neutral' : 'worried', pose: t < K.why ? 'think' : 'shrug', hop: { t0: K.why, h: .05 }, blinkAt: [K.wont] });
+    place('fellow', V(BLOCK.x + .55, 0, CARD_Z)); act('fellow', t, { expr: t < K.nobodyB ? 'smug' : 'worried', pose: t < K.why ? 'hips' : 'shrug', blinkAt: [K.nobodyB] });
+    runCam(rig, T); post(t, 'puzzle');
+    keyOn(HIT_LAB, { k: 2.5, rim: 1.5 });
+  }, { name: 'puzzle' });
+}
+// 15) "You see, it's all in how they're made." accelerating push into the drop; the bulb glows orange (match to the furnace).
+{
+  const t0 = K.yousee - PRE, t1 = K.made2 - PRE;
+  const bulb = dropLab.position.clone();
+  const A = R.frameAt(bulb, { size: .2, frac: .6, fov: 58, yaw: .45, dy: .05, screen: [.5, .5] });
+  const rig = R.pushThrough({ mode: 'out', from: A, through: bulb.toArray(), at: t1 - t0 + .3, dur: 1.0, overshoot: .01, fovKick: 10, drift: .08 });
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    place('sci', SCI_POS); act('sci', t, { expr: 'worried', pose: 'think', blink: false });
+    place('fellow', V(BLOCK.x + .55, 0, CARD_Z)); act('fellow', t, { expr: 'worried', pose: 'shrug', blink: false });
+    const g = ease(clamp((t - (K.made2 - .9)) / .9));
+    glowSpr.visible = g > 0; glowSpr.position.copy(bulb); glowSpr.scale.setScalar(.01 + .1 * g); glowSpr.material.opacity = g;
+    runCam(rig, T); post(t, 'dive'); keyOn(bulb, { k: 4, rim: 2 });
+    return { focus: bulb };
+  }, { name: 'dive' });
+}
+// 16) GLASSHOUSE: from the furnace mouth, pull out to the glassmaker lifting a glowing gob on his rod over the trough.
+const HAND_PINCH = CA.handLocal('pinch', 'r', C.blower.hgt);
+const BLOWER_POS = V(ROD_END.x - HAND_PINCH[0], 0, DRIP_W.z - .03);
+{
+  const t0 = K.made2 - PRE;
+  const mouth = SETS.anchors.glassFurnaceMouth.clone();
+  const A = R.state(mouth.clone().add(V(.15, .05, .55)).toArray(), mouth.toArray(), 64);
+  const B = R.frameAt(V(DRIP_W.x - .55, 1.15, DRIP_W.z), { size: 1.7, frac: .95, fov: 74, yaw: .5, dy: .3, screen: [.5, .45] });
+  const rig = R.flyTo(A, B, { dur: K.dripped - t0 + .2, ease: R.ease.move, drift: .05 });
+  shot(t0, (T, t) => {
+    reset(t); use('glass');
+    drip.visible = true; drip.update(Math.max(0, t - T_DRIP0 - .3) * .3);
+    place('blower', BLOWER_POS); C.blower.fixedYaw = 0; act('blower', t, { expr: 'happy', pose: 'pinch', blinkMode: 'lite' });
+    runCam(rig, T); post(t, 'glass');
+  }, { name: 'furnace' });
+}
+// 17) DRIP macro: the gob stretches, the thread snaps, the drop falls into the cold water ON "water" (splash, steam), the skin freezes.
+{
+  const t0 = K.dripped;
+  const A = R.frameAt(DRIP_W.clone().add(V(0, -.04, 0)), { size: .2, frac: .75, fov: 60, yaw: .35, dy: .02, screen: [.5, .42] });
+  const B = R.frameAt(TROUGH_W.clone().add(V(0, -.01, 0)), { size: .2, frac: .7, fov: 58, yaw: .35, dy: .13, screen: [.5, .5] });
+  const rig = R.chain([
+    { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.1, dur: 1.2, ...R.leadIn() }) },
+    { at: K.water - t0 - .3, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.1, dur: 1.2, ...R.leadIn() })(K.water - t0 - .3), B, { dur: .45, ease: R.ease.fly, drift: .08 }) },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t); use('glass');
+    drip.visible = true; drip.update(t - T_DRIP0);
+    place('blower', BLOWER_POS); C.blower.fixedYaw = 0; act('blower', t, { expr: t < K.water ? 'happy' : 'smug', pose: 'pinch', blink: false });
+    runCam(rig, T); post(t, 'drip');
+    return { focus: t < K.water - .1 ? DRIP_W.clone().add(V(0, -.05, 0)) : TROUGH_W };
+  }, { cut: true, name: 'drip' });
+}
+// 18) POLARISCOPE (lab): "hard shell ... still glowing hot" -> "core cools, shrinks, pulls the shell inward" (fringes + inward arrows).
+const POL_C = POL.clone().add(V(0, -.0, -.05));
+function stressAt(t) {
+  const heat = t < K.shell ? .95 : t < K.cools ? lerp(.95, .5, ease(clamp((t - K.shell) / .35))) : lerp(.5, 0, ease(clamp((t - K.cools) / (K.inward - K.cools))));
+  const str = t < K.cools ? 0 : ease(clamp((t - K.cools) / (K.inward - K.cools + .2)));
+  stress.set({ heat, stress: str, crack: 0, opacity: 1 });
+}
+function arrowsAt(t, t0, amp = 1) {
+  const k = ease(clamp((t - t0) / .25)); arrows.forEach((g, i) => { g.visible = k > 0; const [x, y, a] = g.userData.base; const pull = (.6 + .35 * Math.sin(t * 9 + i)) * amp; g.position.set(x + Math.cos(a) * (1.9 + pull) * k, y + Math.sin(a) * (1.9 + pull) * k, .5); g.scale.setScalar(k); });
+}
+const HOOKE_POS = V(POL.x - .66, 0, POL.z + .1);
+{
+  const t0 = K.shell - PRE, t1 = K.squeezing - PRE;
+  const A = R.frameAt(POL_C, { size: .52, frac: .95, fov: 62, yaw: .05, dy: 0, screen: [.5, .47] });
+  const B = R.frameAt(POL_C.clone().add(V(-.25, -.05, 0)), { size: 1.3, frac: .95, fov: 72, yaw: .35, dy: .05, screen: [.5, .42] });
+  const Cc = R.frameAt(POL_C, { size: .7, frac: .95, fov: 66, yaw: .15, dy: 0, screen: [.5, .47] });
+  const rig = R.chain([
+    { at: 0, rig: R.flyTo(A, B, { dur: K.core - t0, ease: R.ease.inOutSine, drift: -.03 }) },
+    { at: K.core - t0, rig: R.flyTo(B, Cc, { dur: t1 - K.core + .3, ease: R.ease.inOutSine, drift: .06 }), blend: .3 },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    stressAt(t); arrowsAt(t, K.inward - .1);
+    place('sci', HOOKE_POS); act('sci', t, { expr: t < K.cools ? 'happy' : 'smug', pose: 'point', blinkMode: 'lite' });
+    runCam(rig, T); post(t, 'polar');
+    return { focus: POL_C };
+  }, { name: 'polar' });
+}
+// 19) "squeezing the surface so hard that cracks can't grow": low lab macro, the scholar's hammer bounces off the head.
+{
+  const t0 = K.squeezing - PRE, bulb = dropLab.position.clone();
+  const A = R.frameAt(bulb, { size: .3, frac: .7, fov: 58, yaw: .6, dy: .03, screen: [.48, .55] });
+  const rig = R.orbit({ center: bulb.toArray(), radius: Math.hypot(A.pos[0] - bulb.x, A.pos[2] - bulb.z), height: A.pos[1] - bulb.y, a0: .62, a1: .3, lookOffset: [0, A.look[1] - bulb.y, 0], fov: 58, fov1: 54, dur: K.robert - t0, ease: R.ease.inOutSine, drift: .07 });
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    place('sci', SCI_POS); C.sci.fixedYaw = AY; act('sci', t, { expr: t < HIT.squeeze ? 'smug' : 'happy', pose: 'pinch', blinkMode: 'lite' });
+    const d = t - HIT.squeeze;
+    const ang = d < -.15 ? U_SMALL : d < 0 ? lerp(U_SMALL, A_SMALL, easeIn((d + .15) / .15)) : lerp(A_SMALL + .32 * Math.abs(Math.sin(Math.min(d, .24) * PI / .12)) * Math.exp(-d * 8), U_SMALL, ease(clamp((d - .3) / .4)));
+    placeHammer(smallHammer, C.sci, { pose: 'pinch', angle: ang });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: HIT.squeeze, amp: .6 }]));
+    flashExp(t, [HIT.squeeze], .2); post(t, 'squeeze'); keyOn(bulb, { k: 5, rim: 3 });
+    return { focus: bulb };
+  }, { name: 'squeeze' });
+}
+// 20) ROBERT HOOKE at the polariscope figures it out; push through the lens: the drop is loaded like a spring.
+{
+  const t0 = K.robert - PRE, t1 = K.oneW - PRE, H = C.sci.hgt;
+  const A = fc(HOOKE_POS, H, { size: 'mcu', yaw: .35, x: .42, fov: 72 });
+  const B = R.frameAt(POL_C, { size: .62, frac: .95, fov: 64, yaw: .12, dy: 0, screen: [.5, .47] });
+  const Cc = R.frameAt(POL_C.clone().add(V(0, -.03, 0)), { size: .42, frac: .95, fov: 62, yaw: .05, dy: 0, screen: [.5, .47] });
+  const rig = R.chain([
+    { at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.15, dur: K.whole - t0, ease: R.ease.inOutSine, drift: .06 }) },
+    { at: K.whole - t0 - .45, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: A.fov, scale: 1.15, dur: K.whole - t0, ease: R.ease.inOutSine, drift: .06 })(K.whole - t0 - .45), B, { dur: .6, ease: R.ease.fly, drift: .05 }) },
+    { at: K.whole - t0 + .15, rig: R.flyTo(B, Cc, { dur: t1 - K.whole + .2, ease: R.ease.inOutSine, drift: .06 }), blend: .2 },
+  ]);
+  shot(t0, (T, t) => {
+    reset(t); use('lab');
+    stress.set({ heat: 0, stress: 1, crack: 0 });
+    spring.visible = t > K.whole - .1;
+    const tr = t > K.loaded ? 1 : 0; spring.scale.set(1 - .12 * ease(clamp((t - K.spring) / .25)) + .03 * Math.sin(t * 60) * tr, 1 + .02 * Math.sin(t * 47) * tr, 1);
+    spring.position.y = .03 * Math.sin(t * 71) * tr;
+    place('sci', HOOKE_POS); act('sci', t, { expr: t < K.figured ? 'neutral' : 'happy', pose: t < K.figured ? 'think' : 'point', blinkAt: [K.figured], hop: { t0: K.figured, h: .04 } });
+    runCam(rig, T); post(t, 'hooke');
+    return t < K.whole - .2 ? null : { focus: POL_C };
+  }, { name: 'hooke' });
+}
+// 21) "But it has one weak spot. The tail." back at court, your hand holds the drop up to the King; travel from the head to the tail tip; red pulse ring.
+{
+  const t0 = K.oneW - PRE;
+  dropFull.updateMatrixWorld(true); const tip = dropFull.tailTip().clone(), bulb = SNAP_P.clone();
+  const A = R.frameAt(bulb.clone().add(V(.015, 0, 0)), { size: .13, frac: .9, fov: 55, yaw: .32, dy: .03, screen: [.5, .5] });
+  const B = R.frameAt(bulb.clone().lerp(tip, .62), { size: .1, frac: .95, fov: 55, yaw: .18, dy: .015, screen: [.5, .5] });
+  const rig = R.flyTo(A, B, { dur: K.tail - t0 + .1, ease: R.ease.inOutSine, drift: .07 });
+  shot(t0, (T, t) => {
+    reset(t);
+    dropHall.visible = false; dropFull.visible = true;
+    mittL.visible = true; mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058, -.001, .003)).add(V(-RDR * .2, 0, 0));
+    place('king', HALL.king); act('king', t, { expr: 'neutral', pose: 'idle', gaze: 'D', blinkMode: 'lite' });
+    renderer.toneMappingExposure = BASE.exposure * lerp(1, .85, ease(clamp((t - K.weak) / .6)));
+    if (t > K.tail - .1) { const k = (t - K.tail + .1) % .55 / .55; tailRing.visible = true; tailRing.position.copy(tip); tailRing.rotation.set(0, PI / 2, 0); tailRing.scale.setScalar(.6 + 1.2 * k); tailRing.material.opacity = 1 - k; }
+    runCam(rig, T); post(t, 'weak'); keyOn(tip, { k: 4, rim: 3 });
+    return { focus: t < K.tail - .3 ? bulb.clone().lerp(tip, clamp((t - t0) / (K.tail - t0))) : tip };
+  }, { name: 'weak' });
+}
+// 22) SNAP (back at court, "your" hands): fingers pinch the tail on "Snap", the thread breaks off.
+function handsAt(t, broken) {
+  mittL.visible = true; mittL.setPinch(.52); mittL.rotation.set(0, 0, .12); mittL.position.copy(SNAP_P).sub(V(.058, -.001, .003)).add(V(-RDR * .2, 0, 0));
+  const pinchX = SNAP_P.x + BREAK_X + .006;
+  const kClose = ease(clamp((t - (K.snap - .12)) / .17));
+  const away = ease(clamp((t - SNAP_T) / .35));
+  mittR.visible = true; mittR.setPinch(kClose); mittR.rotation.set(0, PI, -.35 * away);
+  mittR.position.set(pinchX + .058 + .05 * (1 - kClose) + .07 * away, SNAP_P.y + .001 + .05 * away, SNAP_P.z - .003);
+  if (broken) { tailPiece.visible = true; tailPiece.position.copy(mittR.localToWorld(mittR.pinchLocal.clone())).add(V((9 - BROKEN_TAIL) * RDR * .5 - .003, 0, 0)); tailPiece.rotation.set(0, 0, -PI / 2 - .35 * away); }
+}
+{
+  const t0 = K.snap;
+  const brk = SNAP_P.clone().add(V(BREAK_X * .75, 0, 0));
+  const A = R.frameAt(brk, { size: .15, frac: .95, fov: 55, yaw: .28, dy: .03, screen: [.5, .5] });
+  const B = R.frameAt(SNAP_P.clone().add(V(BREAK_X, 0, 0)), { size: .085, frac: .95, fov: 55, yaw: .2, dy: .02, screen: [.5, .5] });
+  const rig = R.flyTo(A, B, { dur: K.crack2 - t0 + .2, ease: R.ease.inOutSine, drift: .06, ...R.leadIn() });
+  shot(t0, (T, t) => {
+    reset(t);
+    dropHall.visible = false;
+    const broken = t >= SNAP_T;
+    dropFull.visible = !broken; dropBroken.visible = broken;
+    handsAt(t, broken);
+    place('king', HALL.king); act('king', t, { expr: 'neutral', pose: 'idle', blink: false });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [{ t: SNAP_T, amp: .4 }])); post(t, 'snap');
+    keyOn(SNAP_P, { k: 5, rim: 3 });
+    return { focus: brk };
+  }, { cut: true, name: 'snap' });
+}
+// 23) THE RACE: the crack front leaves the broken end and races to the head; a rifle bullet flies alongside and loses; the drop turns to powder.
+const crackTc = (t) => t < CRACK_T ? -1 : t < HEAD_T ? dropBroken.crackDur * Math.pow(clamp((t - CRACK_T) / (HEAD_T - CRACK_T)), 1.35) : dropBroken.crackDur + (t - HEAD_T) * .3;
+const fd = dropBroken.geometry.userData;
+const frontX = (t) => { const tc = Math.max(0, crackTc(t)); const fr = Math.max(0, 1 - tc / dropBroken.crackDur); return fd.yMin + fr * (fd.yMax - fd.yMin); };
+const BUL_X0 = frontX(K.racing) + .03, BUL_V = .6 * (frontX(K.racing - .05) - frontX(K.racing + .05)) / .1;
+{
+  const t0 = K.crack2;
+  shot(t0, (T, t) => {
+    reset(t);
+    dropHall.visible = false; dropBroken.visible = true;
+    handsAt(Math.max(t, SNAP_T + .4), true); mittR.position.x += .05; tailPiece.visible = false;
+    const tc = crackTc(t); dropBroken.explode(tc);
+    if (t >= HEAD_T) { mittL.setPinch(lerp(.52, .85, ease(clamp((t - HEAD_T) / .2)))); }
+    const fx = SNAP_P.x + frontX(t);
+    if (t > K.racing - .05) { bullet.visible = true; bullet.position.set(SNAP_P.x + BUL_X0 - BUL_V * (t - K.racing), SNAP_P.y + .013, SNAP_P.z + .024); bullet.rotation.x = t * 40; }
+    place('king', HALL.king); act('king', t, { expr: t < HEAD_T ? 'neutral' : 'shocked', pose: 'idle', blink: false });
+    // camera: track the front side-on, then pull out to the powder cloud
+    const look = V(lerp(fx, SNAP_P.x, ease(clamp((t - HEAD_T) / .6))), SNAP_P.y, SNAP_P.z);
+    const size = t < HEAD_T ? lerp(.075, .11, clamp((t - t0) / (HEAD_T - t0))) : lerp(.11, .24, ease(clamp((t - HEAD_T) / 1.0)));
+    const st = R.frameAt(look, { size, frac: .95, fov: 55, yaw: .22 - .1 * clamp((t - t0) / 4), dy: .03 + .02 * clamp((t - HEAD_T)), screen: [.5, .5] });
+    R.run(cam, st, 0, R.handheld(t, .002)); VFX.applyCam(cam, VFX.screenShake(t, [{ t: HEAD_T, amp: .8 }]), VFX.zoomPunch(t, HEAD_T, { amount: .1, hold: .1, release: .3 }));
+    flashExp(t, [HEAD_T], .3); bloom.strength = .22 + .3 * Math.exp(-Math.max(0, t - HEAD_T) * 5) * (t > HEAD_T ? 1 : 0);
+    post(t, 'race'); keyOn(SNAP_P, { k: 5, rim: 3 });
+    return { focus: look };
+  }, { cut: true, name: 'race' });
+}
+// 24) "the drop that beat a royal hammer": the guard, useless hammer in hand, powder drifting past.
+{
+  const t0 = K.royalH - PRE, H = C.guard.hgt;
+  const A = fc(GUARD_POS, H, { size: 'ms', yaw: GY - .3, x: .45, fov: 74 });
+  const B = fc(GUARD_POS, H, { size: 'mcu', yaw: GY - .05, x: .45, fov: 72 });
+  const rig = R.flyTo(A, B, { dur: K.pinch - t0 + .3, ease: R.ease.inOutSine, drift: .07 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('guard', GUARD_POS); act('guard', t, { expr: 'shocked', pose: 'swing_down', blinkMode: 'lite' }); placeHammer(bigHammer, C.guard, { pose: 'swing_down', angle: -1.15 });
+    place('court', HALL.court); act('court', t, { expr: 'shocked', pose: 'cheeks', blink: false });
+    runCam(rig, T); post(t, 'guardEnd');
+  }, { name: 'guardEnd' });
+}
+// 25) HARD CUT on "pinch": the shocked King (hop, shock lines), powder drifting, camera still pushing.
+{
+  const t0 = K.pinch, H = C.king.hgt;
+  const A = fc(HALL.king, H, { size: 'ms', yaw: .95, fov: 76, x: .42 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 72, scale: 1.25, dur: DUR - t0 + .5, ease: R.ease.outCubic, drift: .08, roll: .03 });
+  shot(t0, (T, t) => {
+    reset(t);
+    place('king', HALL.king); act('king', t, { expr: 'shocked', pose: 'cheeks', hop: { t0: t0 + .02, h: .08 }, blink: false });
+    runCam(rig, T, R.dutch(t, .1, t0, .5)); post(t, 'kingEnd');
+  }, { cut: true, name: 'kingEnd' });
+}
 
-for (const s of shots) { const f = s.fn; s.fn = (T, t) => { f(T, t); for (const k in C) if (C[k].visible) billboard(C[k]); }; }
 shots.sort((a, b) => a.start - b.start);
 export const SHOTS = shots;
+window.SHOTLIST = shots.map(s => ({ start: +s.start.toFixed(3), cut: s.cut, name: s.name }));

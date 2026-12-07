@@ -40,6 +40,9 @@ onsets on the residual; levels = 10 ms-frame peak of the residual relative to me
     location ambience only when the story is about it (sea/storm swells that grow with tension).
   * No silence anywhere; start: voice + bed at t=0; end: hard cut 0.2-0.6 s after the last word
     onset with a ~0.15 s fade - no end sting/button.
+VERIFIED (s01 test shot list -> audio.py -> MDX -> same detector): SFX peaks p50/p75/p90 =
+  -15.3/-8.6/-6.2 dB re speech, 2.1 prominent + 3.0 audible events per 10 s
+  (refs: p75 -8.3..-10.2, p90 -4.3..-8.2, 1.1-3.3 and 2.2-7.3 per 10 s; v2 was -15.6 / -11.7, 0.2 and 0.9).
 """
 import argparse, json, math, os, sys
 
@@ -254,7 +257,7 @@ def build(TL, shots, music="room", laughs=False, manual=None, music_gain=None):
         # light, NOT sad bed (G-major pentatonic, 100 bpm) via the SFX bus; refs' bed sits ~-20 LU under voice
         seg0 = sorted(TL["segments"], key=lambda s: s["start"])[0]
         out.insert(0, {"at": f'{seg0["scene"]}.{seg0["beat"]}', "off": round(-seg0["start"], 3), "sfx": "bed_curious",
-                       "dur": round(dur + 0.2, 2), "gain": music_gain or 0.55, "_why": "bed: refs have a continuous music bed"})
+                       "dur": round(dur + 0.2, 2), "gain": music_gain or 0.42, "_why": "bed: refs have a continuous music bed"})
         beds = [{"from": "START", "to": "END", "mood": "room", "gain": 0.06}]
     return {"duck": 0.0 if music == "curious" else 0.5, "music": beds, "sfx": out}
 

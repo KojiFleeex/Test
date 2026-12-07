@@ -178,17 +178,22 @@ export function captionSVG(chunks, t) {
   return `${CAP_DEFS}<text x="540" y="${Math.round(H * .717)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="76" letter-spacing="-1" word-spacing="3" fill="#fff" stroke="#000" stroke-width="8" stroke-linejoin="round" paint-order="stroke" filter="url(#capShadow)">${txt}</text>`;
 }
 
-// ---------- frame compositor with crossfade ----------
-// shots: [{start, fn(T, t)}] sorted; fn sets world state + camera for time t
+// ---------- frame compositor with dissolve ----------
+// shots: [{start, fn(T, t), cut}] sorted; fn sets world state + camera for time t.
+// Dissolve = refs' measured curve: smootherstep over 13 frames (camrig.dissolveAlpha); 50 % point 0.217 s after start.
+export const DISSOLVE_FRAMES = 13;
+export const dissolveAlpha = T => { const x = Math.min(1, Math.max(0, T * 30 / DISSOLVE_FRAMES)); return x * x * x * (x * (x * 6 - 15) + 10); };
+export let onShot = null;                    // optional hook (page.html): (shot, T, t) => void, called before render
+export function setOnShot(f) { onShot = f; }
 export function renderShot(shot, t) { shot.fn(t - shot.start, t); composer.render(); }
-export function composite(shots, t, overlaySVG, fade = 6 / 30) {
+export function composite(shots, t, overlaySVG, fade = DISSOLVE_FRAMES / 30) {
   let i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start));
   if (i < 0) i = 0;
   const cur = shots[i];
   const T = t - cur.start;
   if (i > 0 && T < fade && !cur.cut) {
     renderShot(shots[i - 1], t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0);
-    renderShot(cur, t); out.globalAlpha = ease(T / fade); out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1;
+    renderShot(cur, t); out.globalAlpha = dissolveAlpha(T); out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1;
   } else { renderShot(cur, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
   document.getElementById('ov').innerHTML = overlaySVG;
 }

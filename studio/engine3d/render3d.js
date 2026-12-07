@@ -23,7 +23,11 @@ const grab = async (page, t) => { await page.evaluate(t => window.renderAt(t), t
   const still = opt('still');
   if (still) {
     const page = await openPage(browser); fs.mkdirSync(path.join(epDir, 'stills'), { recursive: true });
-    for (const t of still.split(',').map(Number)) { fs.writeFileSync(path.join(epDir, 'stills', `t${t.toFixed(2)}.jpg`), await grab(page, t)); console.log('still', t); }
+    const info = await page.evaluate(() => ({ n: window.NCARDS, shots: window.SHOTLIST || [], dur: window.DUR }));
+    console.log('cards', info.n); if (args.includes('--list')) console.log(JSON.stringify(info.shots));
+    let ts = still.split(',');
+    if (still === 'shots') { ts = []; const S = info.shots; S.forEach((s, i) => { const e = i + 1 < S.length ? S[i + 1].start : info.dur; ts.push(s.start + .05, (s.start + e) / 2, e - .05); }); }
+    for (const t of ts.map(Number)) { const c0 = Date.now(); fs.writeFileSync(path.join(epDir, 'stills', `t${t.toFixed(2)}.jpg`), await grab(page, t)); console.log('still', t.toFixed(2), (Date.now() - c0) + 'ms'); }
     await browser.close(); return;
   }
   const page0 = await openPage(browser); const dur = +(opt('dur') || await page0.evaluate(() => window.DUR)); const t0 = +(opt('from') || 0); await page0.close();
