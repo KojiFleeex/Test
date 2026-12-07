@@ -2,7 +2,8 @@
 // Sets (sets.js): rococo palace hall with the cabinet automaton + crowd, country road (tour), Poe's study.
 // EVERY time below is derived from timeline.json word times via word()/wend(): never hardcode seconds.
 import * as core from '../../engine3d/core.js';
-import { svgForKey } from '../../engine3d/cast.js';
+import { svgForKey, setCastStyle } from '../../engine3d/cast.js';
+setCastStyle('lowpoly');
 import * as CA from '../../engine3d/charanim.js';
 import * as P from '../../engine3d/props.js';
 import * as VFX from '../../engine3d/vfx.js';

@@ -11,6 +11,13 @@
 //   expr : neutral laugh happy shocked smug angry worried (+ sad sleepy)
 //   pose : idle raise strike hold laugh shrug point hips carry (+ wave think)
 
+import { lpSVG } from './lowpoly.js';
+
+// cast style: 'bean' (S01/S02 original) or 'lowpoly' (our own look from S02 v2 on)
+let CAST_STYLE = 'bean';
+export function setCastStyle(st) { CAST_STYLE = st; }
+export function castStyle() { return CAST_STYLE; }
+
 const INK = '#191919';
 const SKIN = '#FFFFFF';
 const SKIN_SH = '#D9D6D2';
@@ -453,6 +460,7 @@ export function charSVG(role, expr = 'neutral', pose = 'idle', o = {}) {
   // walking with an idle pose: arms swing opposite to the lifted leg
   if ((!pose || pose === 'idle') && (legs === 'w2' || legs === 'w3')) pose = legs === 'w2' ? 'swingA' : 'swingB';
   const P = POSES[pose] || POSES.idle;
+  if (CAST_STYLE === 'lowpoly') return lpSVG(r, role, expr, pose, P, o);
   const { cx, cy, rx, ry } = HEAD;
   const purple = expr === 'angry';
   const skin = purple ? ANGRY : SKIN, skinSh = purple ? ANGRY_SH : SKIN_SH;
