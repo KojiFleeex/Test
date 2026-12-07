@@ -166,3 +166,22 @@ leveller .75.
 - 2026-12-07: delivered S02 v2 low-poly (clean full render, no single-frame spikes, −14.0 LUFS after mux at −2.6 dB,
   CRF 16 slow, 4K lanczos): out/s02_chess_turk_SHORT_v2_lowpoly(.mp4|_4K.mp4) (not committed). Round 5 was cut short by
   the usage limit (only story-pacing scored: 7). Next: resume the loop in a new chat after the user's go-ahead.
+
+## NEXT CHAT – user brief (2026-12-07, verbatim intent, German original summarised)
+Continue the review loop until EVERY topic is ≥ 9/10, in a new chat, with as little usage as possible but the best output.
+The user's new demands:
+1. **Change the music** (replace "Investigations"; its 2-4 kHz is empty, so it is inaudible on phones). Playful/curious,
+   NOT sad, pizzicato liked, CC0/CC-BY only via Openverse (api.openverse.org), update ATTRIBUTION.md + credits.txt.
+2. **Really study the ref channel's world building and animation**: which animation/gesture it uses on which words, how the
+   characters move (acting beats per word, anticipation, holds), how the camera travels. Sources:
+   `~/.claude/skills/cartoon-3d-short/references/{sheets,frames,reports}` (sheets = consecutive frames, motion.md,
+   characters.md) + `studio/STYLE_BIBLE.md`. Derive general rules, never copy specific shots/characters.
+3. **Fewer cuts / dissolves; the camera keeps moving to reach the next place** (continuous travelling moves through the
+   same world between beats instead of shot changes; e.g. chain/flyTo rigs across several beats, whip-pans only as accents).
+4. Animation currently looks "stumpf"/cheap: make it alive (word-synced gestures, anticipation/overshoot, secondary motion,
+   weight shifts, walk-ins, reactions rippling through the crowd, props reacting), world richer.
+5. Keep and refine our **low-poly character style**; whole look should feel like a 100-person studio made it, far above the ref.
+Plan for the new chat: read this HANDOFF + STYLE_BIBLE + ref reports, pick the new music, restructure world.js into fewer,
+longer travelling camera moves with word-keyed acting beats, re-render only stills/short clips while iterating, re-run the
+11 Sonnet review agents (topics + CONTEXT.md in studio/review/; rebuild scratchpad review/ material), loop to ≥ 9/10,
+then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczos, send both files, commit + push.
