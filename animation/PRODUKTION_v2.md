@@ -36,7 +36,7 @@ Hook (0-4 s, 10-16 w) → Reaktion (5-8 w) → Setting (25-40 w) → Eskalation 
 - [ ] Pausen <= 0,6 s, Summe (> 0,25 s) <= 5 s.
 - [ ] Jeder Satz hat einen Bildwechsel und ein sichtbares Verb; Zahlen ausschreiben; keine Figurennamen.
 - [ ] Kein Moral-/Frage-/CTA-Ende. Titel nennt das Objekt, nicht die Auflösung.
-- [ ] Nutzer einmal fragen: Musik "+3 dB" (alte Regel) oder v2 (~-14 LU unter Stimme)?
+- [ ] Musik wie im Referenzvideo: beatloses Bett, etwa -14 LU unter der Stimme (Entscheidung vom 07.12.2026).
 
 ### 2.3 Stimme und words.json
 - [ ] `voice.wav` erzeugen (Skill `free-voice` oder eigene TTS), ein gleichbleibender Ton, Start bei ~0,1 s.

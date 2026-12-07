@@ -65,15 +65,14 @@ a new style bible. The v2 baseline for comparisons is reference **v05** (12 gold
   Use TypeScript 5.x: TS 6 breaks the Remotion bundler. Missing Kenney GLBs only log 404s; the scene still renders.
 - **Gold frames:** 12 frames from v05 in the repo, `animation/analysis/shots_v05/gold/` (local only, not committed).
   Run side-by-sides against them with `scripts/sbs_sheet.py`.
-- **User rule conflict:** "music +3 dB" is still a listed user rule. The v2 measurement says the bed should be
-  quieter (~-14 LU under the voice). Ask the user once which rule to use.
+- **Music level (user decision 2026-12-07):** mix it like the reference: beatless bed about -14 LU under the voice. The old "+3 dB" rule no longer applies.
 
 User rules that apply:
 - No captions or labels in the video.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
+- Standard mix: music like the reference (bed about -14 LU under the voice, duck -1.5 dB), SFX -6 dB, voice unchanged. Decided 2026-12-07; replaces the old "+3 dB" rule.
 - Final export 2K vertical: 1440x2560, `--scale 1.3333`.
 - Opus max verifies every check.
 - Save after every step.
