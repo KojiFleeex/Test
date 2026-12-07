@@ -109,7 +109,7 @@
   - `cues.json` has 68 synthesized SFX cues: median about −13 dB re speech, the reveal on "right" about −6 dB, and the sweep hits about −8 dB.
   - Music bed: "Investigations" by Kevin MacLeod (CC BY 3.0, credit in `credits.txt`).
   - Wikimedia rate-limits downloads (429): wait a minute and retry. incompetech.com is not reachable from the cloud container.
-- **Render:** one clean full render with 4 workers takes about 60 min on 4 CPUs (the hall is heavier than S01).
+- **Render:** one clean full render with 4 workers takes about 60 min on 4 CPUs (the hall is heavier than S01). The first render had a brightness pop at 47.9 s because the camera flew through the candle-flame glow in the magnets shot. The candle was moved, and the second full render scans clean.
 - **Delivery:**
   - `out/s02_chess_turk_SHORT.mp4`: 1080×1920, x264 CRF 16 slow, no cap, −14 LUFS.
   - `out/s02_chess_turk_SHORT_4K.mp4`: 2160×3840 lanczos, for upload.
