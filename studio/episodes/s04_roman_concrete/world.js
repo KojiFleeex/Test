@@ -294,7 +294,7 @@ const lumpArc = (t, i, tA) => { const d = t - tA; if (d < 0 || d > .9) return nu
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.08, dur: K.lumps2 - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t, 'lab');
-    act(SCI, t, { expr: t < K.looked ? 'happy' : 'think', pose: t < K.looked ? 'gesture' : 'pinch', lean: t > K.looked ? 12 : 0, talk: t < K.looked ? TALK : null, gaze: t > K.looked ? 'L' : '' });
+    act(SCI, t, { expr: t < K.looked ? 'happy' : 'think', pose: t < K.looked ? 'gesture' : 'pinch', lean: t > K.looked ? 5 : 0, talk: t < K.looked ? TALK : null, gaze: t > K.looked ? 'L' : '' });
     keyOn(headOf(SCI), { from: V(.6, .6, .9), k: 2.5, color: '#E8F2FF' });
     runCam(rig, T); post(t, 'lab3');
     return { focus: headOf(SCI), fx: LAB_FX };
@@ -481,7 +481,7 @@ const tapRun = (t, s, leak) => { s.water.visible = true; s.drops.forEach((d, i) 
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.stronger, K.day], { amp: .008 }));
     post(t, 'harb2');
     return { focus: HA.splashP, fx: HARB_FX };
-  }, { name: 'harb2', fx: 'exteriorDay' });
+  }, { cut: true, name: 'harb2', fx: 'exteriorDay' });
 }
 // 24) "He was right. The Romans built stone that quietly patches itself,": back in the Pantheon; the engineer from the
 //     bridge stands in the sunbeam beside the tourist, looking up, delighted.
@@ -504,7 +504,7 @@ const tapRun = (t, s, leak) => { s.water.visible = true; s.drops.forEach((d, i) 
   const B = R.state([-.6, 21, -1.2], [0, 40, 0], 58);
   const rig = R.flyTo(A, B, { dur: DUR - t0 + .2, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'panth'); panthLight(t, 1.2);
+    reset(t, 'panth'); panthLight(t, 1.2); PA.beam.material.opacity *= 1 - clamp((t - K.andE) / .4);
     act(ENGP, t, { expr: 'happy', pose: 'wave', gaze: 'U' }); act(TOUR, t, { expr: 'happy', pose: 'wave', gaze: 'U' });
     runCam(rig, T); post(t, 'end2');
     return { focus: 24, fx: PANTH_FX };
