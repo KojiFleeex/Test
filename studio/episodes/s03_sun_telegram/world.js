@@ -332,7 +332,7 @@ const tapeFlame = P.addFlame(OA.reg, .78, .06, .08, .001, { glow: .8 }); const t
   const t0 = K.they - .1;
   const batP = V(.85, .95, -1.95);
   const A = R.frameAt(batP, { size: .6, frac: .9, fov: 42, yaw: -.25, dy: .25, screen: [.5, .5] });
-  const B = R.frameAt(keyP, { size: .55, frac: .9, fov: 44, yaw: .2, dy: .2, screen: [.5, .55] });
+  const B = R.frameAt(keyP, { size: .55, frac: .9, fov: 44, yaw: 1.15, dy: .2, screen: [.5, .55] });
   const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.06, dur: 1.3, ease: R.ease.inOutSine }) },
     { at: K.chatting - t0 - .35, rig: R.flyTo(A, B, { dur: .7, ease: R.ease.inOutSine, drift: .03 }) }]);
   shot(t0, (T, t) => {
@@ -359,7 +359,7 @@ const tapeFlame = P.addFlame(OA.reg, .78, .06, .08, .001, { glow: .8 }); const t
     act(OP2, t, { expr: t > K.sky ? 'shocked' : 'happy', pose: t > K.sky ? 'point' : 'idle', gaze: 'U' });
     runCam(rig, T); post(t, 'boston3');
     return { focus: T < K.powered - t0 ? headOf(OP) : 3.4, fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'boston3' });
+  }, { cut: true, fx: 'interiorWarm', name: 'boston3' });
 }
 // 15) "Here's how. The Sun had thrown a giant cloud of charged gas at Earth.": space wide; the CME launches and flies to Earth.
 const sunP = spaceA.sun.getWorldPosition(V(0, 0, 0)), earthP = spaceA.earth.getWorldPosition(V(0, 0, 0));
