@@ -208,3 +208,11 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   user's WAV (upload) or a regenerated take (free-voice skill runs on the user's PC) + new ASR timeline. Visual work
   is word-keyed, so it adapts to a new timeline automatically.
 - Next: review round (stills + clips), fix, full render, glitch scan, mix (`pip install soundfile scipy pyloudnorm`), mux.
+- 2026-12-08: voice regenerated (Gemini Algenib, raw tempo slower -> `--tempo 1.135`, 3.53 w/s, padded to 58.64 s = 0.4 s
+  after "player"); voice.wav now force-committed. Key is user-supplied per session (never commit; kept in scratchpad).
+  Review round v3-r1 (3 bundled Sonnet agents): chars 7, integration 7, animation 6, lighting 7, world 7, composition 7,
+  vfx 7, camera 7, story 7, captions 8, sound 7. Applied: stronger idle/anticipation, road set (blue sky, clouds, lower cam,
+  card rotation accumulation bug fixed = lying-down cart cards), sat 1.34/1.36, bloom thr .95, cheat3 MCU, travel length
+  scaled to shot length, fx_gain 1.0 and ticks/clinks -3 dB. Open (from reports): mitt hands/thicker outline on low-poly
+  cards, hall upper walls (portraits/sconces), per-beat palette variety, merge sub-1.15 s shots at 28.9-33 s, ghosting on
+  location dissolves.

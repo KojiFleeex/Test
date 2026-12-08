@@ -34,35 +34,35 @@
    "word": "hook.a:swept",
    "off": 0.04,
    "sfx": "clink",
-   "gain": 0.63,
+   "gain": 0.441,
    "_why": "pieces scatter"
   },
   {
    "word": "hook.a:swept",
    "off": 0.16,
    "sfx": "clink",
-   "gain": 0.56,
+   "gain": 0.392,
    "_why": "pieces scatter"
   },
   {
    "word": "hook.a:swept",
    "off": 0.27,
    "sfx": "clink",
-   "gain": 0.49,
+   "gain": 0.343,
    "_why": "pieces scatter"
   },
   {
    "word": "hook.a:swept",
    "off": 0.4,
    "sfx": "clink",
-   "gain": 0.42,
+   "gain": 0.294,
    "_why": "pieces scatter"
   },
   {
    "word": "hook.a:swept",
    "off": 0.55,
    "sfx": "clink",
-   "gain": 0.35,
+   "gain": 0.245,
    "_why": "pieces scatter"
   },
   {
@@ -104,7 +104,7 @@
    "word": "meet.b:play",
    "off": 0.25,
    "sfx": "clink",
-   "gain": 0.7,
+   "gain": 0.49,
    "_why": "Turk sets a piece"
   },
   {
@@ -158,7 +158,7 @@
    "word": "doors.a:wheels",
    "off": 0.0,
    "sfx": "tick_loop",
-   "gain": 0.54,
+   "gain": 0.378,
    "_why": "wheels",
    "dur": 0.8
   },
@@ -225,7 +225,7 @@
    "word": "nap.a:back",
    "off": 0.0,
    "sfx": "clink",
-   "gain": 0.77,
+   "gain": 0.539,
    "_why": "piece set back"
   },
   {
@@ -274,42 +274,42 @@
    "word": "nap.c:swept",
    "off": 0.05,
    "sfx": "clink",
-   "gain": 0.7,
+   "gain": 0.49,
    "_why": "pieces rain down"
   },
   {
    "word": "nap.c:swept",
    "off": 0.15,
    "sfx": "clink",
-   "gain": 0.63,
+   "gain": 0.441,
    "_why": "pieces rain down"
   },
   {
    "word": "nap.c:swept",
    "off": 0.24,
    "sfx": "clink",
-   "gain": 0.56,
+   "gain": 0.392,
    "_why": "pieces rain down"
   },
   {
    "word": "nap.c:swept",
    "off": 0.36,
    "sfx": "clink",
-   "gain": 0.49,
+   "gain": 0.343,
    "_why": "pieces rain down"
   },
   {
    "word": "nap.c:swept",
    "off": 0.5,
    "sfx": "clink",
-   "gain": 0.42,
+   "gain": 0.294,
    "_why": "pieces rain down"
   },
   {
    "word": "nap.c:swept",
    "off": 0.66,
    "sfx": "clink",
-   "gain": 0.35,
+   "gain": 0.245,
    "_why": "pieces rain down"
   },
   {
@@ -418,35 +418,35 @@
    "word": "how.a:showed",
    "off": 0.0,
    "sfx": "tick",
-   "gain": 0.81,
+   "gain": 0.567,
    "_why": "magnet disc clicks up"
   },
   {
    "word": "how.a:showed",
    "off": 0.2,
    "sfx": "tick",
-   "gain": 0.81,
+   "gain": 0.567,
    "_why": "magnet disc clicks up"
   },
   {
    "word": "how.a:showed",
    "off": 0.4,
    "sfx": "tick",
-   "gain": 0.81,
+   "gain": 0.567,
    "_why": "magnet disc clicks up"
   },
   {
    "word": "how.a:showed",
    "off": 0.6000000000000001,
    "sfx": "tick",
-   "gain": 0.81,
+   "gain": 0.567,
    "_why": "magnet disc clicks up"
   },
   {
    "word": "how.a:showed",
    "off": 0.8,
    "sfx": "tick",
-   "gain": 0.81,
+   "gain": 0.567,
    "_why": "magnet disc clicks up"
   },
   {
@@ -527,5 +527,5 @@
   "level": 0.35,
   "_why": "S02 v3: 'Short Pizzicato Song' by DanJFilms (CC0, freesound 529008): mischievous pizzicato + glockenspiel (2-4 kHz present -> audible on phones, user rejected 'Investigations'). Re-edited to 57.93 s without its 4.8 s mid-track break (splices 25.55->13.70, 21.08->18.12, 27.09->34.98; spectral corr .98/.97/.75) so the final cadence lands on the cut. ~20 LU under voice, light duck, lift last 5 s."
  },
- "fx_gain": 1.2
+ "fx_gain": 1.008
 }

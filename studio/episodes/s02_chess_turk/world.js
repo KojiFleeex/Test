@@ -701,6 +701,8 @@ shots.sort((a, b) => a.start - b.start);
 // continuous camera: every same-set boundary that is not a deliberate hard cut becomes a camera TRAVEL (no dissolve);
 // dissolves only where the location changes (hall <-> road <-> study).
 const NO_TRAVEL = new Set(['road', 'franklin', 'poe']);
-shots.forEach((s, i) => { if (i > 0 && !s.cut && s.travel == null && !NO_TRAVEL.has(s.name)) s.travel = .7; });
+shots.forEach((s, i) => { if (i > 0 && !s.cut && s.travel == null && !NO_TRAVEL.has(s.name)) {
+  const prevDur = s.start - shots[i - 1].start, curDur = (shots[i + 1]?.start ?? DUR) - s.start, g = Math.min(prevDur, curDur);
+  s.travel = g < 1.3 ? .4 : Math.min(.7, Math.max(.35, .3 * g)); } });   // travel never eats more than ~30 % of a short shot
 export const SHOTS = shots;
 window.SHOTLIST = shots.map(s => ({ start: +s.start.toFixed(3), cut: s.cut, travel: s.travel, name: s.name }));
