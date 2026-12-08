@@ -228,9 +228,9 @@ export function buildSets({ THREE, scene, core, P, TX }) {
     coastA.aur = [aurora(coast, { x: 0, y: 8, z: -90, w: 220, h: 70, bend: 60, alpha: 1.1, seed: 1 }), aurora(coast, { x: 30, y: 14, z: -120, w: 200, h: 80, bend: 50, alpha: .8, seed: 4, green: '#5AFFB0', red: '#FF2A8A', speed: 1.3 })];
     // sea: dark blue with aurora reflection (emissive streak texture)
     const seaT = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#0E1E48'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { const y = R() * h, x = R() * w; g.fillStyle = R() < .5 ? 'rgba(60,255,140,.35)' : 'rgba(255,80,140,.22)'; g.fillRect(x, y, 10 + R() * 40, 2); } });
-    const sea = noInk(mesh(coast, new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ map: seaT, roughness: .25, metalness: .2, emissive: '#FFFFFF', emissiveMap: seaT, emissiveIntensity: .35 }), 0, -.2, -200, false)); sea.rotation.x = -PI / 2;
+    const sea = noInk(mesh(coast, new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ map: seaT, roughness: .25, metalness: .2, emissive: '#FFFFFF', emissiveMap: seaT, emissiveIntensity: .35 }), 0, -.25, -270, false)); sea.rotation.x = -PI / 2;
     // beach + low hills
-    const sand = mesh(coast, new THREE.CircleGeometry(30, 24), M('#C9B48A', { roughness: 1 }), 0, 0, 10); sand.rotation.x = -PI / 2;
+    const sand = mesh(coast, new THREE.CylinderGeometry(30, 30, .6, 32), M('#C9B48A', { roughness: 1 }), 0, -.3, 10); sand.frustumCulled = false;
     for (let i = 0; i < 6; i++) lowHill(coast, 18 + i * 6, -4 - i * 5, 9 + R() * 5, 4 + R() * 4, '#1E3A3A', 40 + i);
     // palms (low-poly): curved trunk + frond fans
     const palm = (x, z, h, lean, seed) => { const g = new THREE.Group(); put(coast, g, x, 0, z, seed);

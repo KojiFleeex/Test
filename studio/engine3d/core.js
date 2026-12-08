@@ -219,7 +219,7 @@ export function composite(shots, t, overlaySVG, fade = DISSOLVE_FRAMES / 30) {
     const d = B.travel, u = Math.min(1, Math.max(0, (t - (B.start - d / 2)) / d)), k = u * u * u * (u * (u * 6 - 15) + 10);
     const a = poseOf(A, t), b = poseOf(B, t);
     const arc = (B.travelArc ?? .25) * Math.sin(Math.PI * k) * a.p.distanceTo(b.p) * .35;
-    const P = a.p.clone().lerp(b.p, k).addScaledVector(B._back, Math.sin(Math.PI * k) * Math.min(1.6, a.p.distanceTo(b.p) * .3)); P.y += arc;
+    const P = a.p.clone().lerp(b.p, k).addScaledVector(B._back, (B.travelBack ?? 1) * Math.sin(Math.PI * k) * Math.min(1.6, a.p.distanceTo(b.p) * .3)); P.y += arc;
     const Q = _q.copy(a.q).slerp(b.q, k).clone(), F = a.f + (b.f - a.f) * k + (B.travelBreath ?? 6) * Math.sin(Math.PI * k);
     const hook = c => { c.position.copy(P); c.quaternion.copy(Q); c.fov = F; c.updateProjectionMatrix(); c.updateMatrixWorld(); };
     const ab = Math.min(1, Math.max(0, (k - .38) / .24)), alpha = ab * ab * (3 - 2 * ab);

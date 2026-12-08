@@ -32,7 +32,7 @@ try {
     if (shots[j + 1]?.travel && t >= shots[j + 1].start - shots[j + 1].travel / 2 - .05) shots[j + 1].fn(t - shots[j + 1].start, t); }
   window.NCARDS = core.missingCards.size;
   await core.preloadCards(world.neededCards());
-  window.renderAt = (t) => { core.composite(shots, t, core.captionSVG(chunks, t)); return true; };
+  window.renderAt = (t) => { const te = t + 1e-4; core.composite(shots, te, core.captionSVG(chunks, te)); return true; };   // +0.1 ms: avoids exact-boundary singular frames (S03 t=17.300 sand dropout)
   window.DUR = dur;
   window.READY = true;
 } catch (e) { window.ERR = String(e.stack || e); }

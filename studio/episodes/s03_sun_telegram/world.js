@@ -73,7 +73,7 @@ const LOOK = {
 };
 const BASE = { exposure: 1 };
 function setLook(name) { const L = LOOK[name]; BASE.exposure = L.exposure; renderer.toneMappingExposure = L.exposure; const u = grade.uniforms; u.contrast.value = L.contrast; u.sat.value = L.sat; u.gain.value = L.gain; u.gamma.value = L.gamma; u.lift.value = L.lift; u.vignette.value = L.vignette; u.tint.value.set(...L.tint); }
-function use(set, look) { SETS.use(set); setLook(look || ({ coast: 'night', camp: 'night' }[set] || set)); }
+function use(set, look) { SETS.use(set); sun.castShadow = !(set === 'coast' || set === 'space'); setLook(look || ({ coast: 'night', camp: 'night' }[set] || set)); }
 
 // ================= state =================
 function reset(t, set) {
@@ -103,7 +103,7 @@ function post(t, group) {
 function runCam(rig, T, ...layers) { R.run(cam, rig, T, R.handheld(T + 3.1), ...layers); if (core.camHook) core.camHook(cam); }
 const fc = (p, h, o) => R.frameChar({ pos: p, height: h }, o);
 const shots = [];
-function shot(start, fn, o = {}) { shots.push({ start, fn, cut: !!o.cut, travel: o.travel ?? null, fx: o.fx || 'interiorWarm', name: o.name || '' }); }
+function shot(start, fn, o = {}) { shots.push({ start, fn, cut: !!o.cut, travel: o.travel ?? null, travelBack: o.travelBack, travelArc: o.travelArc, fx: o.fx || 'interiorWarm', name: o.name || '' }); }
 const flashExp = (t, hits, peak = .3) => { let f = 0; for (const h of hits) f = Math.max(f, R.flash(t, h, { peak })); renderer.toneMappingExposure = BASE.exposure * (1 + 2 * f); };
 const headOf = c => { const w = c.getWorldPosition(V(0, 0, 0)); return V(w.x, w.y + c.hgt * .76, w.z); };
 const W = (set, x, y, z) => V(set[0] + x, set[1] + y, set[2] + z);
@@ -165,7 +165,7 @@ const OP = OA.op, OP2 = OA.op2, CAR = obsA.car, M1 = campA.m1, M2 = campA.m2;
 {
   const t0 = K.on - .25;
   const A = R.state([OBS[0] + .2, 3.3, OBS[2] + 2.6], [OBS[0], 2.6, OBS[2] - 2.4], 50);
-  const B = R.frameAt(W(OBS, .15, 1.35, .6), { size: 1.4, frac: .95, fov: 46, yaw: .55, dy: .15, screen: [.5, .45] });
+  const B = R.frameAt(W(OBS, .15, 1.35, .6), { size: 1.05, frac: .95, fov: 46, yaw: .55, dy: .15, screen: [.5, .45] });
   const rig = R.flyTo(A, B, { dur: K.when - t0 + .2, ease: R.ease.inOutSine, drift: .03 });
   shot(t0, (T, t) => {
     reset(t, 'obs');
@@ -189,7 +189,7 @@ const OP = OA.op, OP2 = OA.op2, CAR = obsA.car, M1 = campA.m1, M2 = campA.m2;
     runCam(rig, T); VFX.applyCam(cam, VFX.zoomPunch(t, K.burst, { amount: .07, hold: .25, release: .4 }));
     flashExp(t, [K.burst], .18); post(t, 'obs2');
     return { focus: scrC };
-  }, { name: 'obs2' });
+  }, { name: 'obs2', travelBack: 0, travelArc: 0 });
 }
 // 4) "Five minutes later, they were gone. ... the first solar flare ever recorded.": he checks his watch, then holds up the sketch.
 {
@@ -203,7 +203,7 @@ const OP = OA.op, OP2 = OA.op2, CAR = obsA.car, M1 = campA.m1, M2 = campA.m2;
     act(CAR, t, { expr: t < K.gone ? 'worried' : t < K.first ? 'neutral' : 'happy', pose: t < K.gone ? 'hold' : t < K.first ? 'think' : 'hold_out', gaze: t < K.gone ? 'D' : '', hop: { t0: K.recorded, h: .05 } });
     runCam(rig, T); post(t, 'obs3');
     return { focus: headOf(CAR) };
-  }, { name: 'obs3' });
+  }, { name: 'obs3', travelBack: 0 });
 }
 // 5) "Seventeen hours later, the night sky caught fire.": tropical coast; tilt up from the sea as the aurora ignites.
 const auroraIgnite = (t, arr) => { const k = easeOut(clamp((t - K.seventeen) / (K.caught - K.seventeen + .5))); arr.forEach(a => a.material.uniforms.alpha.value = a.userData.a0 * (.08 + .92 * k)); return k; };
