@@ -126,8 +126,8 @@ function sweep(t, tS, dir = 1, seed = 1) {   // every piece flies off the board 
 
 // ================= grade per location =================
 const LOOK = {
-  hall: { exposure: 1.02, contrast: 1.12, sat: 1.24, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [.98, .99, 1.01] },
-  road: { exposure: .97, contrast: 1.12, sat: 1.24, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
+  hall: { exposure: 1.02, contrast: 1.12, sat: 1.34, gain: 1.02, gamma: .97, lift: .04, vignette: .26, tint: [.98, .99, 1.01] },
+  road: { exposure: .99, contrast: 1.14, sat: 1.36, gain: 1.0, gamma: 1.0, lift: .05, vignette: .24, tint: [1.0, .98, 1.02] },
   study: { exposure: .86, contrast: 1.2, sat: 1.16, gain: 1.04, gamma: .95, lift: .05, vignette: .34, tint: [.84, .93, 1.18] },
   inside: { exposure: 1.1, contrast: 1.14, sat: 1.16, gain: 1.04, gamma: .92, lift: .05, vignette: .3, tint: [1.03, .99, .94] },
 };
@@ -148,7 +148,8 @@ function reset(t) {
   FIG.setLook('turk|neutral|idle');
   for (const o of [mitt, handCandle, glowSpr]) o.visible = false; handCandleL.intensity = 0;
   POE.visible = false; roadA.turkCard.visible = roadA.driver.visible = false;
-  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .9; bloom.radius = .6; coolFill.intensity = .85;
+  for (const f of [POE, roadA.turkCard, roadA.driver]) { f.rotation.set(0, 0, 0); f.scale.set(Math.sign(f.scale.x) || 1, 1, 1); }
+  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .95; bloom.radius = .6; coolFill.intensity = .85;
 }
 const act = (k, t, spec) => {
   C[k].visible = true;
@@ -363,7 +364,7 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
   const t0 = K.toured - .75;
   const W0 = V(ROAD[0], 0, ROAD[2] + 2), W1 = V(ROAD[0], 0, ROAD[2] - 9);
   const wpAt = t => W0.clone().lerp(W1, clamp((t - t0) / (K.benjamin - t0 + .2)));
-  const rig = T => { const t = t0 + T, w = wpAt(t), k = R.ease.smoother(T / 1.9); return R.state([w.x + 5.6 - 1.2 * k, 2.2 - .4 * k, w.z - 2.5 - 1.5 * k], [w.x - .3, 1.45, w.z - .4], 52); };
+  const rig = T => { const t = t0 + T, w = wpAt(t), k = R.ease.smoother(T / 1.9); return R.state([w.x + 5.2 - 1.2 * k, 1.35 - .2 * k, w.z - 2.2 - 1.5 * k], [w.x - .3, 1.55, w.z - .4], 52); };
   shot(t0, (T, t) => {
     reset(t); use('road');
     const u = clamp((t - t0) / (K.benjamin - t0 + .2)); const wp = W0.clone().lerp(W1, u);
@@ -372,9 +373,9 @@ const doorK = (t, t0) => easeOut(clamp((t - t0) / .35));
     roadA.wagon.position.y = .02 * Math.abs(Math.sin(t * 11));
     roadA.turkCard.visible = true; CA.act(roadA.turkCard, t, { role: 'turk', expr: 'smug', pose: 'wave', blinkMode: 'lite' });
     roadA.driver.visible = true; CA.act(roadA.driver, t, { role: 'showman', expr: 'happy', pose: 'hold', blinkMode: 'lite' });
-    roadA.turkCard.position.set(0, .9 + .01 * Math.sin(t * 11), -.5); roadA.driver.position.set(0, .8, 1.15);
+    roadA.turkCard.position.set(.15, 1.18 + .01 * Math.sin(t * 11), -.5); roadA.driver.position.set(.15, 1.05, 1.15);
     runCam(rig, T); post(t, 'road');
-    return { focus: wp.clone().add(V(0, 1.2, 0)), fx: { fog: { color: '#F2D2B4', density: .004, start: 25, max: .22 }, dof: { farK: .25, maxBlur: 8 } } };
+    return { focus: wp.clone().add(V(0, 1.2, 0)), fx: { fog: { color: '#CFE0F4', density: .004, start: 25, max: .18, skyFog: 0 }, dof: { farK: .25, maxBlur: 8 } } };
   }, { fx: 'exteriorDay', name: 'road' });
 }
 // 10) "took on Benjamin Franklin": Franklin at the board, pondering, then delighted.
@@ -482,7 +483,7 @@ function mittTo(pW, pinch, rotY = -PI / 2 + .3) {   // pinch point at pW, approa
 const NB = pieceAt(2, 5);
 {
   const t0 = K.third - .05;
-  const A = fc(S.nap, C.nap.hgt, { size: 'ms', yaw: PI - .75, x: .58, fov: 40, eyeY: .33, height: 'low' });
+  const A = fc(S.nap, C.nap.hgt, { size: 'mcu', yaw: PI + .3, x: .42, fov: 44, eyeY: .33, height: 'eye' });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 40, scale: 1.12, dur: K.turkC - t0 + .1, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t); Q.visible = false;

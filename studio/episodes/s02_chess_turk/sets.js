@@ -326,8 +326,13 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
   const road = new THREE.Group(); road.name = 'road'; road.position.set(...ROAD); scene.add(road);
   const roadA = {};
   {
-    const skyT = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4F6FC0'); gr.addColorStop(.42, '#9DA9D8'); gr.addColorStop(.62, '#F4B98E'); gr.addColorStop(.8, '#FFDCA0'); gr.addColorStop(1, '#FFF0C8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const skyT = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1F5FD0'); gr.addColorStop(.38, '#4F92EA'); gr.addColorStop(.56, '#9CC8F4'); gr.addColorStop(.7, '#FFD49A'); gr.addColorStop(1, '#FFE7B8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
     const sky = mesh(road, new THREE.SphereGeometry(180, 32, 16), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, toneMapped: false }), 0, 0, 0, false); sky.userData.noOutline = true;
+    // v3: low-poly cumulus clouds (flat-shaded icospheres, ink outlined) so the exterior sky is never an empty gradient
+    { const cm = new THREE.MeshStandardMaterial({ color: '#FFFFFF', flatShading: true, roughness: 1, emissive: '#C8D8F0', emissiveIntensity: .35 });
+      for (let i = 0; i < 9; i++) { const c = new THREE.Group(); const n = 3 + (i % 3);
+        for (let j = 0; j < n; j++) { const r = 2.2 + ((i * 7 + j * 3) % 5) * .5; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), cm); b.position.set((j - n / 2) * r * 1.1, (j % 2) * r * .45, 0); b.scale.y = .72; c.add(b); }
+        const a = -1.2 + i * .32 + ((i * 13) % 5) * .05, d = 70 + (i % 4) * 14; c.position.set(Math.sin(a) * d, 14 + (i % 3) * 5, -Math.cos(a) * d); c.lookAt(0, c.position.y, 0); road.add(c); } }
     const grassT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#7DAF4E'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2200; i++) { g.fillStyle = R() < .5 ? '#6E9F42' : '#8DBE5A'; g.fillRect(R() * w, R() * h, 3, 8); } }, [30, 30]);
     const ground = mesh(road, new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1 })); ground.rotation.x = -PI / 2;
     const dirtT = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#C9A26A'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = R() < .5 ? '#B48D58' : '#D8B67E'; g.beginPath(); g.arc(R() * w, R() * h, 2 + R() * 4, 0, TAU); g.fill(); } g.fillStyle = 'rgba(90,60,30,.25)'; g.fillRect(w * .25, 0, 14, h); g.fillRect(w * .7, 0, 14, h); }, [1, 20]);

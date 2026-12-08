@@ -115,7 +115,7 @@ export function handWorld(THREE, card, pose, side = 'r', aspect = .5) {
 export function idleOffsets(t, seed = 0, H = 1.7) {
   // refs: head drift 1-2% H at 0.5-2 Hz; we keep the card subtle: breath ±0.8% scaleY @0.35 Hz, sway ±0.8° @0.3 Hz
   const ph = hash(seed) * TAU;
-  return { sy: 1 + .014 * Math.sin(TAU * .5 * t + ph), rz: .022 * Math.sin(TAU * .3 * t + ph * 1.7) + .010 * Math.sin(TAU * .83 * t + ph), x: H * .006 * Math.sin(TAU * .4 * t + ph * .7) };
+  return { sy: 1 + .026 * Math.sin(TAU * .5 * t + ph), rz: .04 * Math.sin(TAU * .3 * t + ph * 1.7) + .014 * Math.sin(TAU * .83 * t + ph), x: H * .011 * Math.sin(TAU * .4 * t + ph * .7) };
 }
 export function talkOffsets(t, seed = 0, H = 1.7) {
   // head nods while talking: ±1.5° at ~2 Hz plus 0.5% H bounce on syllables
@@ -173,7 +173,7 @@ function wordBeat(t) {   // narrator word onsets (timeline.json) -> { d: s since
 }
 export function weightShift(t, seed = 0) {   // slow contrapposto: hold ~2.4 s, shift in .45 s, ±1.6-2.6°
   const P = 2.4, i = Math.floor((t + hash(seed) * P) / P), u = ((t + hash(seed) * P) % P) / P * P;
-  const side = j => (hash(j * 3.7 + seed) < .5 ? -1 : 1) * (.028 + .018 * hash(j * 1.3 + seed));
+  const side = j => (hash(j * 3.7 + seed) < .5 ? -1 : 1) * (.048 + .028 * hash(j * 1.3 + seed));
   return side(i - 1) + (side(i) - side(i - 1)) * ease(u / .45);
 }
 
@@ -205,7 +205,7 @@ export function act(card, t, s = {}) {
   // snap-change overshoot on any pose/expression switch (+ blink on the change)
   const tc = s.alive === false ? null : changeTime(card, t, expr + '|' + pose);
   let tcBlink = null;
-  if (tc != null && t - tc < .4) { const u = t - tc, a = .075 * Math.exp(-u * 11) * Math.cos(u * 28); sx *= 1 - a * .8; sy *= 1 + a; dy += H * .018 * Math.exp(-u * 9) * Math.sin(Math.min(Math.PI, u * 18)); rz += (hash(tc * 7.1 + seed) < .5 ? -1 : 1) * .05 * Math.exp(-u * 8) * Math.sin(u * 20); tcBlink = tc; }
+  if (tc != null && t - tc < .4) { const u = t - tc, a = u < .066 ? -.06 * Math.sin(Math.PI * u / .066) : .13 * Math.exp(-(u - .066) * 10) * Math.cos((u - .066) * 26); sx *= 1 - a * .8; sy *= 1 + a; dy += H * .018 * Math.exp(-u * 9) * Math.sin(Math.min(Math.PI, u * 18)); rz += (hash(tc * 7.1 + seed) < .5 ? -1 : 1) * .05 * Math.exp(-u * 8) * Math.sin(u * 20); tcBlink = tc; }
   // pose-switch anticipation: damped squash/stretch for 0.25 s after punch.t0
   if (s.punch && t >= s.punch.t0 && t < s.punch.t0 + .25) { const u = t - s.punch.t0, a = (s.punch.amp ?? .06) * Math.exp(-u * 12) * Math.cos(u * 30); sx *= 1 + a; sy *= 1 - a; }
 
