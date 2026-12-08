@@ -1,0 +1,99 @@
+{
+ "title": "The Day the Sun Sent a Telegram",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 194,
+  "facts": "Carrington Event. 1 Sep 1859 ~11:18 GMT Richard Carrington (private observatory, Redhill, Surrey, ~30 km S of London) projecting the Sun to sketch sunspots saw 'two patches of intensely bright and white light', fading within ~5 min; R. Hodgson saw it too: first recorded solar flare (Carrington, MNRAS 20, 1859). The CME arrived ~17.6 h later; auroras seen as far south as Cuba/Caribbean and Hawaii. Rocky Mountain gold miners got up and began preparing breakfast believing it was morning (contemporary press, cited in Green & Boardsen 2006 / NASA). Telegraph systems failed across Europe/N. America, sparks, operator shocks, telegraph paper set alight (Loomis 1860, Am. J. Sci.). Boston and Portland, Maine operators disconnected their batteries and worked the line on auroral current for ~2 hours (Boston Traveller, 1859). Mechanism: CME compresses/shakes the geomagnetic field; changing B-field induces currents in long conductors (Faraday) = geomagnetically induced currents; bicycle dynamo = magnet turning by a coil. Modern risk to grids/satellites: e.g. Lloyd's 2013, NOAA."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In eighteen fifty-nine, the Sun sent a telegram.",
+   "gap": 0.3,
+   "visual": "Night telegraph office: the key starts clicking by itself, sparks; title beat.",
+   "words": 8
+  },
+  {
+   "scene": "flare",
+   "beat": "a",
+   "text": "On September first, astronomer Richard Carrington was sketching sunspots near London, when two blinding white flashes burst out of the Sun.",
+   "gap": 0.15,
+   "visual": "Carrington's private observatory: telescope projects the Sun onto a white card; he sketches; two white beads flare.",
+   "words": 21
+  },
+  {
+   "scene": "flare",
+   "beat": "b",
+   "text": "Five minutes later, they were gone. It was the first solar flare ever recorded.",
+   "gap": 0.25,
+   "visual": "Flashes fade; he stares at his sketch, then at the clock.",
+   "words": 14
+  },
+  {
+   "scene": "sky",
+   "beat": "a",
+   "text": "Seventeen hours later, the night sky caught fire. Red and green auroras glowed as far south as Cuba.",
+   "gap": 0.15,
+   "visual": "Huge aurora curtains over a night landscape; palm silhouettes.",
+   "words": 18
+  },
+  {
+   "scene": "sky",
+   "beat": "b",
+   "text": "In the Rocky Mountains, gold miners woke up in the middle of the night, saw the glow, and started making breakfast.",
+   "gap": 0.25,
+   "visual": "Miners' camp under the aurora: tent, campfire, a miner cracks an egg in a pan, yawning.",
+   "words": 21
+  },
+  {
+   "scene": "wires",
+   "beat": "a",
+   "text": "Then the telegraphs went crazy. Wires sparked. Operators got shocks. Paper tape caught fire.",
+   "gap": 0.25,
+   "visual": "Telegraph office chaos: sparks on wires, operator jolted, paper tape bursts into flame.",
+   "words": 14
+  },
+  {
+   "scene": "boston",
+   "beat": "a",
+   "text": "And in Boston, operators tried something strange. They unplugged their batteries, and kept chatting with Portland, Maine, for two hours, powered by the sky alone.",
+   "gap": 0.25,
+   "visual": "Operator pulls the battery wires; key still works; the aurora glows in the window.",
+   "words": 25
+  },
+  {
+   "scene": "how",
+   "beat": "a",
+   "text": "Here's how. The Sun had thrown a giant cloud of charged gas at Earth.",
+   "gap": 0.1,
+   "visual": "Space: the Sun belches a glowing cloud toward Earth.",
+   "words": 14
+  },
+  {
+   "scene": "how",
+   "beat": "b",
+   "text": "It shook Earth's magnetic field, and a shaking magnet pushes electricity through any long wire, just like the dynamo on a bicycle.",
+   "gap": 0.25,
+   "visual": "Field lines wobble; a long telegraph line glows with current; bicycle dynamo insert lights a lamp.",
+   "words": 22
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "In eighteen fifty-nine, the worst it could do was burn some paper. Today, it would hit power grids and satellites.",
+   "gap": 0.15,
+   "visual": "Burnt tape; then a modern city grid and satellites flicker.",
+   "words": 20
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "So far, the Sun has only sent one telegram that big. Let's hope it doesn't write again.",
+   "gap": 0,
+   "visual": "Back to the telegraph key: it gives one last click; the operator eyes it nervously.",
+   "words": 17
+  }
+ ]
+}

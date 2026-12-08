@@ -1,0 +1,1110 @@
+{
+ "title": "The Day the Sun Sent a Telegram",
+ "format": "short",
+ "duration": 60.45,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In eighteen fifty-nine, the Sun sent a telegram.",
+   "gap": 0.3,
+   "visual": "Night telegraph office: the key starts clicking by itself, sparks; title beat.",
+   "words": [
+    {
+     "w": "In",
+     "start": 0.24,
+     "end": 0.4
+    },
+    {
+     "w": "eighteen",
+     "start": 0.4,
+     "end": 0.889
+    },
+    {
+     "w": "fifty-nine,",
+     "start": 0.889,
+     "end": 1.44
+    },
+    {
+     "w": "the",
+     "start": 1.44,
+     "end": 1.68
+    },
+    {
+     "w": "Sun",
+     "start": 1.68,
+     "end": 2.08
+    },
+    {
+     "w": "sent",
+     "start": 2.08,
+     "end": 2.4
+    },
+    {
+     "w": "a",
+     "start": 2.4,
+     "end": 2.48
+    },
+    {
+     "w": "telegram.",
+     "start": 2.48,
+     "end": 3.28
+    }
+   ],
+   "i": 0,
+   "start": 0.24,
+   "end": 3.28
+  },
+  {
+   "scene": "flare",
+   "beat": "a",
+   "text": "On September first, astronomer Richard Carrington was sketching sunspots near London, when two blinding white flashes burst out of the Sun.",
+   "gap": 0.15,
+   "visual": "Carrington's private observatory: telescope projects the Sun onto a white card; he sketches; two white beads flare.",
+   "words": [
+    {
+     "w": "On",
+     "start": 3.28,
+     "end": 3.44
+    },
+    {
+     "w": "September",
+     "start": 3.44,
+     "end": 3.92
+    },
+    {
+     "w": "first,",
+     "start": 3.92,
+     "end": 4.32
+    },
+    {
+     "w": "astronomer",
+     "start": 4.32,
+     "end": 4.96
+    },
+    {
+     "w": "Richard",
+     "start": 4.96,
+     "end": 5.28
+    },
+    {
+     "w": "Carrington",
+     "start": 5.28,
+     "end": 5.84
+    },
+    {
+     "w": "was",
+     "start": 5.84,
+     "end": 5.92
+    },
+    {
+     "w": "sketching",
+     "start": 5.92,
+     "end": 6.32
+    },
+    {
+     "w": "sunspots",
+     "start": 6.32,
+     "end": 6.96
+    },
+    {
+     "w": "near",
+     "start": 6.96,
+     "end": 7.2
+    },
+    {
+     "w": "London,",
+     "start": 7.2,
+     "end": 7.68
+    },
+    {
+     "w": "when",
+     "start": 7.68,
+     "end": 7.92
+    },
+    {
+     "w": "two",
+     "start": 7.92,
+     "end": 8.16
+    },
+    {
+     "w": "blinding",
+     "start": 8.16,
+     "end": 8.88
+    },
+    {
+     "w": "white",
+     "start": 8.88,
+     "end": 9.12
+    },
+    {
+     "w": "flashes",
+     "start": 9.12,
+     "end": 9.68
+    },
+    {
+     "w": "burst",
+     "start": 9.68,
+     "end": 10.0
+    },
+    {
+     "w": "out",
+     "start": 10.0,
+     "end": 10.08
+    },
+    {
+     "w": "of",
+     "start": 10.08,
+     "end": 10.24
+    },
+    {
+     "w": "the",
+     "start": 10.24,
+     "end": 10.32
+    },
+    {
+     "w": "Sun.",
+     "start": 10.32,
+     "end": 10.64
+    }
+   ],
+   "i": 1,
+   "start": 3.28,
+   "end": 10.64
+  },
+  {
+   "scene": "flare",
+   "beat": "b",
+   "text": "Five minutes later, they were gone. It was the first solar flare ever recorded.",
+   "gap": 0.25,
+   "visual": "Flashes fade; he stares at his sketch, then at the clock.",
+   "words": [
+    {
+     "w": "Five",
+     "start": 10.64,
+     "end": 10.88
+    },
+    {
+     "w": "minutes",
+     "start": 10.88,
+     "end": 11.2
+    },
+    {
+     "w": "later,",
+     "start": 11.2,
+     "end": 11.52
+    },
+    {
+     "w": "they",
+     "start": 11.52,
+     "end": 11.6
+    },
+    {
+     "w": "were",
+     "start": 11.6,
+     "end": 11.76
+    },
+    {
+     "w": "gone.",
+     "start": 11.76,
+     "end": 12.16
+    },
+    {
+     "w": "It",
+     "start": 12.16,
+     "end": 12.24
+    },
+    {
+     "w": "was",
+     "start": 12.24,
+     "end": 12.32
+    },
+    {
+     "w": "the",
+     "start": 12.32,
+     "end": 12.48
+    },
+    {
+     "w": "first",
+     "start": 12.48,
+     "end": 12.72
+    },
+    {
+     "w": "solar",
+     "start": 12.72,
+     "end": 13.12
+    },
+    {
+     "w": "flare",
+     "start": 13.12,
+     "end": 13.52
+    },
+    {
+     "w": "ever",
+     "start": 13.52,
+     "end": 13.76
+    },
+    {
+     "w": "recorded.",
+     "start": 13.76,
+     "end": 14.48
+    }
+   ],
+   "i": 2,
+   "start": 10.64,
+   "end": 14.48
+  },
+  {
+   "scene": "sky",
+   "beat": "a",
+   "text": "Seventeen hours later, the night sky caught fire. Red and green auroras glowed as far south as Cuba.",
+   "gap": 0.15,
+   "visual": "Huge aurora curtains over a night landscape; palm silhouettes.",
+   "words": [
+    {
+     "w": "Seventeen",
+     "start": 14.48,
+     "end": 15.12
+    },
+    {
+     "w": "hours",
+     "start": 15.12,
+     "end": 15.44
+    },
+    {
+     "w": "later,",
+     "start": 15.44,
+     "end": 15.92
+    },
+    {
+     "w": "the",
+     "start": 15.92,
+     "end": 16.08
+    },
+    {
+     "w": "night",
+     "start": 16.08,
+     "end": 16.4
+    },
+    {
+     "w": "sky",
+     "start": 16.4,
+     "end": 16.8
+    },
+    {
+     "w": "caught",
+     "start": 16.8,
+     "end": 17.2
+    },
+    {
+     "w": "fire.",
+     "start": 17.2,
+     "end": 18.0
+    },
+    {
+     "w": "Red",
+     "start": 18.0,
+     "end": 18.24
+    },
+    {
+     "w": "and",
+     "start": 18.24,
+     "end": 18.32
+    },
+    {
+     "w": "green",
+     "start": 18.32,
+     "end": 18.56
+    },
+    {
+     "w": "auroras",
+     "start": 18.56,
+     "end": 19.04
+    },
+    {
+     "w": "glowed",
+     "start": 19.04,
+     "end": 19.36
+    },
+    {
+     "w": "as",
+     "start": 19.36,
+     "end": 19.52
+    },
+    {
+     "w": "far",
+     "start": 19.52,
+     "end": 19.68
+    },
+    {
+     "w": "south",
+     "start": 19.68,
+     "end": 20.0
+    },
+    {
+     "w": "as",
+     "start": 20.0,
+     "end": 20.16
+    },
+    {
+     "w": "Cuba.",
+     "start": 20.16,
+     "end": 20.88
+    }
+   ],
+   "i": 3,
+   "start": 14.48,
+   "end": 20.88
+  },
+  {
+   "scene": "sky",
+   "beat": "b",
+   "text": "In the Rocky Mountains, gold miners woke up in the middle of the night, saw the glow, and started making breakfast.",
+   "gap": 0.25,
+   "visual": "Miners' camp under the aurora: tent, campfire, a miner cracks an egg in a pan, yawning.",
+   "words": [
+    {
+     "w": "In",
+     "start": 20.88,
+     "end": 21.04
+    },
+    {
+     "w": "the",
+     "start": 21.04,
+     "end": 21.12
+    },
+    {
+     "w": "Rocky",
+     "start": 21.12,
+     "end": 21.44
+    },
+    {
+     "w": "Mountains,",
+     "start": 21.44,
+     "end": 21.92
+    },
+    {
+     "w": "gold",
+     "start": 21.92,
+     "end": 22.16
+    },
+    {
+     "w": "miners",
+     "start": 22.16,
+     "end": 22.48
+    },
+    {
+     "w": "woke",
+     "start": 22.48,
+     "end": 22.72
+    },
+    {
+     "w": "up",
+     "start": 22.72,
+     "end": 22.8
+    },
+    {
+     "w": "in",
+     "start": 22.8,
+     "end": 22.88
+    },
+    {
+     "w": "the",
+     "start": 22.88,
+     "end": 22.96
+    },
+    {
+     "w": "middle",
+     "start": 22.96,
+     "end": 23.16
+    },
+    {
+     "w": "of",
+     "start": 23.16,
+     "end": 23.28
+    },
+    {
+     "w": "the",
+     "start": 23.28,
+     "end": 23.36
+    },
+    {
+     "w": "night,",
+     "start": 23.36,
+     "end": 23.76
+    },
+    {
+     "w": "saw",
+     "start": 23.76,
+     "end": 24.0
+    },
+    {
+     "w": "the",
+     "start": 24.0,
+     "end": 24.08
+    },
+    {
+     "w": "glow,",
+     "start": 24.08,
+     "end": 24.56
+    },
+    {
+     "w": "and",
+     "start": 24.56,
+     "end": 24.72
+    },
+    {
+     "w": "started",
+     "start": 24.72,
+     "end": 25.04
+    },
+    {
+     "w": "making",
+     "start": 25.04,
+     "end": 25.36
+    },
+    {
+     "w": "breakfast.",
+     "start": 25.36,
+     "end": 26.08
+    }
+   ],
+   "i": 4,
+   "start": 20.88,
+   "end": 26.08
+  },
+  {
+   "scene": "wires",
+   "beat": "a",
+   "text": "Then the telegraphs went crazy. Wires sparked. Operators got shocks. Paper tape caught fire.",
+   "gap": 0.25,
+   "visual": "Telegraph office chaos: sparks on wires, operator jolted, paper tape bursts into flame.",
+   "words": [
+    {
+     "w": "Then",
+     "start": 26.08,
+     "end": 26.32
+    },
+    {
+     "w": "the",
+     "start": 26.32,
+     "end": 26.48
+    },
+    {
+     "w": "telegraphs",
+     "start": 26.48,
+     "end": 27.12
+    },
+    {
+     "w": "went",
+     "start": 27.12,
+     "end": 27.36
+    },
+    {
+     "w": "crazy.",
+     "start": 27.36,
+     "end": 28.16
+    },
+    {
+     "w": "Wires",
+     "start": 28.16,
+     "end": 28.64
+    },
+    {
+     "w": "sparked.",
+     "start": 28.64,
+     "end": 29.28
+    },
+    {
+     "w": "Operators",
+     "start": 29.28,
+     "end": 29.76
+    },
+    {
+     "w": "got",
+     "start": 29.76,
+     "end": 29.92
+    },
+    {
+     "w": "shocks.",
+     "start": 29.92,
+     "end": 30.48
+    },
+    {
+     "w": "Paper",
+     "start": 30.48,
+     "end": 30.8
+    },
+    {
+     "w": "tape",
+     "start": 30.8,
+     "end": 31.2
+    },
+    {
+     "w": "caught",
+     "start": 31.2,
+     "end": 31.44
+    },
+    {
+     "w": "fire.",
+     "start": 31.44,
+     "end": 32.08
+    }
+   ],
+   "i": 5,
+   "start": 26.08,
+   "end": 32.08
+  },
+  {
+   "scene": "boston",
+   "beat": "a",
+   "text": "And in Boston, operators tried something strange. They unplugged their batteries, and kept chatting with Portland, Maine, for two hours, powered by the sky alone.",
+   "gap": 0.25,
+   "visual": "Operator pulls the battery wires; key still works; the aurora glows in the window.",
+   "words": [
+    {
+     "w": "And",
+     "start": 32.08,
+     "end": 32.24
+    },
+    {
+     "w": "in",
+     "start": 32.24,
+     "end": 32.4
+    },
+    {
+     "w": "Boston,",
+     "start": 32.4,
+     "end": 32.88
+    },
+    {
+     "w": "operators",
+     "start": 32.88,
+     "end": 33.52
+    },
+    {
+     "w": "tried",
+     "start": 33.52,
+     "end": 33.76
+    },
+    {
+     "w": "something",
+     "start": 33.76,
+     "end": 34.0
+    },
+    {
+     "w": "strange.",
+     "start": 34.0,
+     "end": 34.56
+    },
+    {
+     "w": "They",
+     "start": 34.56,
+     "end": 34.72
+    },
+    {
+     "w": "unplugged",
+     "start": 34.72,
+     "end": 35.28
+    },
+    {
+     "w": "their",
+     "start": 35.28,
+     "end": 35.36
+    },
+    {
+     "w": "batteries,",
+     "start": 35.36,
+     "end": 35.84
+    },
+    {
+     "w": "and",
+     "start": 35.84,
+     "end": 36.08
+    },
+    {
+     "w": "kept",
+     "start": 36.08,
+     "end": 36.32
+    },
+    {
+     "w": "chatting",
+     "start": 36.32,
+     "end": 36.64
+    },
+    {
+     "w": "with",
+     "start": 36.64,
+     "end": 36.88
+    },
+    {
+     "w": "Portland,",
+     "start": 36.88,
+     "end": 37.44
+    },
+    {
+     "w": "Maine,",
+     "start": 37.44,
+     "end": 38.0
+    },
+    {
+     "w": "for",
+     "start": 38.0,
+     "end": 38.24
+    },
+    {
+     "w": "two",
+     "start": 38.24,
+     "end": 38.48
+    },
+    {
+     "w": "hours,",
+     "start": 38.48,
+     "end": 39.12
+    },
+    {
+     "w": "powered",
+     "start": 39.12,
+     "end": 39.6
+    },
+    {
+     "w": "by",
+     "start": 39.6,
+     "end": 39.76
+    },
+    {
+     "w": "the",
+     "start": 39.76,
+     "end": 39.84
+    },
+    {
+     "w": "sky",
+     "start": 39.84,
+     "end": 40.24
+    },
+    {
+     "w": "alone.",
+     "start": 40.24,
+     "end": 40.72
+    }
+   ],
+   "i": 6,
+   "start": 32.08,
+   "end": 40.72
+  },
+  {
+   "scene": "how",
+   "beat": "a",
+   "text": "Here's how. The Sun had thrown a giant cloud of charged gas at Earth.",
+   "gap": 0.1,
+   "visual": "Space: the Sun belches a glowing cloud toward Earth.",
+   "words": [
+    {
+     "w": "Here's",
+     "start": 40.72,
+     "end": 41.08
+    },
+    {
+     "w": "how.",
+     "start": 41.08,
+     "end": 41.52
+    },
+    {
+     "w": "The",
+     "start": 41.52,
+     "end": 41.68
+    },
+    {
+     "w": "Sun",
+     "start": 41.68,
+     "end": 41.92
+    },
+    {
+     "w": "had",
+     "start": 41.92,
+     "end": 42.08
+    },
+    {
+     "w": "thrown",
+     "start": 42.08,
+     "end": 42.4
+    },
+    {
+     "w": "a",
+     "start": 42.4,
+     "end": 42.48
+    },
+    {
+     "w": "giant",
+     "start": 42.48,
+     "end": 42.8
+    },
+    {
+     "w": "cloud",
+     "start": 42.8,
+     "end": 43.04
+    },
+    {
+     "w": "of",
+     "start": 43.04,
+     "end": 43.2
+    },
+    {
+     "w": "charged",
+     "start": 43.2,
+     "end": 43.6
+    },
+    {
+     "w": "gas",
+     "start": 43.6,
+     "end": 43.92
+    },
+    {
+     "w": "at",
+     "start": 43.92,
+     "end": 44.08
+    },
+    {
+     "w": "Earth.",
+     "start": 44.08,
+     "end": 44.64
+    }
+   ],
+   "i": 7,
+   "start": 40.72,
+   "end": 44.64
+  },
+  {
+   "scene": "how",
+   "beat": "b",
+   "text": "It shook Earth's magnetic field, and a shaking magnet pushes electricity through any long wire, just like the dynamo on a bicycle.",
+   "gap": 0.25,
+   "visual": "Field lines wobble; a long telegraph line glows with current; bicycle dynamo insert lights a lamp.",
+   "words": [
+    {
+     "w": "It",
+     "start": 44.64,
+     "end": 44.8
+    },
+    {
+     "w": "shook",
+     "start": 44.8,
+     "end": 44.96
+    },
+    {
+     "w": "Earth's",
+     "start": 45.04,
+     "end": 45.4
+    },
+    {
+     "w": "magnetic",
+     "start": 45.4,
+     "end": 45.84
+    },
+    {
+     "w": "field,",
+     "start": 45.84,
+     "end": 46.16
+    },
+    {
+     "w": "and",
+     "start": 46.16,
+     "end": 46.32
+    },
+    {
+     "w": "a",
+     "start": 46.32,
+     "end": 46.4
+    },
+    {
+     "w": "shaking",
+     "start": 46.4,
+     "end": 46.72
+    },
+    {
+     "w": "magnet",
+     "start": 46.72,
+     "end": 47.12
+    },
+    {
+     "w": "pushes",
+     "start": 47.12,
+     "end": 47.44
+    },
+    {
+     "w": "electricity",
+     "start": 47.44,
+     "end": 48.0
+    },
+    {
+     "w": "through",
+     "start": 48.0,
+     "end": 48.16
+    },
+    {
+     "w": "any",
+     "start": 48.16,
+     "end": 48.32
+    },
+    {
+     "w": "long",
+     "start": 48.32,
+     "end": 48.56
+    },
+    {
+     "w": "wire,",
+     "start": 48.56,
+     "end": 49.04
+    },
+    {
+     "w": "just",
+     "start": 49.04,
+     "end": 49.2
+    },
+    {
+     "w": "like",
+     "start": 49.2,
+     "end": 49.28
+    },
+    {
+     "w": "the",
+     "start": 49.28,
+     "end": 49.36
+    },
+    {
+     "w": "dynamo",
+     "start": 49.36,
+     "end": 49.76
+    },
+    {
+     "w": "on",
+     "start": 49.76,
+     "end": 49.92
+    },
+    {
+     "w": "a",
+     "start": 49.92,
+     "end": 50.0
+    },
+    {
+     "w": "bicycle.",
+     "start": 50.0,
+     "end": 50.56
+    }
+   ],
+   "i": 8,
+   "start": 44.64,
+   "end": 50.56
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "In eighteen fifty-nine, the worst it could do was burn some paper. Today, it would hit power grids and satellites.",
+   "gap": 0.15,
+   "visual": "Burnt tape; then a modern city grid and satellites flicker.",
+   "words": [
+    {
+     "w": "In",
+     "start": 50.56,
+     "end": 50.72
+    },
+    {
+     "w": "eighteen",
+     "start": 50.72,
+     "end": 51.134
+    },
+    {
+     "w": "fifty-nine,",
+     "start": 51.134,
+     "end": 51.6
+    },
+    {
+     "w": "the",
+     "start": 51.6,
+     "end": 51.76
+    },
+    {
+     "w": "worst",
+     "start": 51.76,
+     "end": 52.0
+    },
+    {
+     "w": "it",
+     "start": 52.0,
+     "end": 52.16
+    },
+    {
+     "w": "could",
+     "start": 52.16,
+     "end": 52.24
+    },
+    {
+     "w": "do",
+     "start": 52.24,
+     "end": 52.4
+    },
+    {
+     "w": "was",
+     "start": 52.4,
+     "end": 52.56
+    },
+    {
+     "w": "burn",
+     "start": 52.56,
+     "end": 52.8
+    },
+    {
+     "w": "some",
+     "start": 52.8,
+     "end": 52.96
+    },
+    {
+     "w": "paper.",
+     "start": 52.96,
+     "end": 53.44
+    },
+    {
+     "w": "Today,",
+     "start": 53.44,
+     "end": 53.92
+    },
+    {
+     "w": "it",
+     "start": 53.92,
+     "end": 54.08
+    },
+    {
+     "w": "would",
+     "start": 54.08,
+     "end": 54.16
+    },
+    {
+     "w": "hit",
+     "start": 54.16,
+     "end": 54.4
+    },
+    {
+     "w": "power",
+     "start": 54.4,
+     "end": 54.72
+    },
+    {
+     "w": "grids",
+     "start": 54.72,
+     "end": 55.2
+    },
+    {
+     "w": "and",
+     "start": 55.2,
+     "end": 55.36
+    },
+    {
+     "w": "satellites.",
+     "start": 55.36,
+     "end": 56.32
+    }
+   ],
+   "i": 9,
+   "start": 50.56,
+   "end": 56.32
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "So far, the Sun has only sent one telegram that big. Let's hope it doesn't write again.",
+   "gap": 0,
+   "visual": "Back to the telegraph key: it gives one last click; the operator eyes it nervously.",
+   "words": [
+    {
+     "w": "So",
+     "start": 56.32,
+     "end": 56.56
+    },
+    {
+     "w": "far,",
+     "start": 56.56,
+     "end": 56.8
+    },
+    {
+     "w": "the",
+     "start": 56.8,
+     "end": 56.96
+    },
+    {
+     "w": "Sun",
+     "start": 56.96,
+     "end": 57.28
+    },
+    {
+     "w": "has",
+     "start": 57.28,
+     "end": 57.36
+    },
+    {
+     "w": "only",
+     "start": 57.36,
+     "end": 57.52
+    },
+    {
+     "w": "sent",
+     "start": 57.52,
+     "end": 57.84
+    },
+    {
+     "w": "one",
+     "start": 57.84,
+     "end": 58.0
+    },
+    {
+     "w": "telegram",
+     "start": 58.0,
+     "end": 58.48
+    },
+    {
+     "w": "that",
+     "start": 58.48,
+     "end": 58.64
+    },
+    {
+     "w": "big.",
+     "start": 58.64,
+     "end": 58.96
+    },
+    {
+     "w": "Let's",
+     "start": 58.96,
+     "end": 59.16
+    },
+    {
+     "w": "hope",
+     "start": 59.16,
+     "end": 59.28
+    },
+    {
+     "w": "it",
+     "start": 59.28,
+     "end": 59.36
+    },
+    {
+     "w": "doesn't",
+     "start": 59.36,
+     "end": 59.6
+    },
+    {
+     "w": "write",
+     "start": 59.6,
+     "end": 59.84
+    },
+    {
+     "w": "again.",
+     "start": 59.84,
+     "end": 60.0
+    }
+   ],
+   "i": 10,
+   "start": 56.32,
+   "end": 60.0
+  }
+ ]
+}

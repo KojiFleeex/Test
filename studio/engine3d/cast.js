@@ -57,6 +57,12 @@ const ROLES = {
   showman:  { coat: '#2F8A5A', hw: 108, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'tricorn', hair: '#F4F1EA', wig: true, costume: 'frock', trim: '#F2D27A' },
   master:   { coat: '#D9CDB0', hw: 104, legs: '#4A3A2A', shoe: '#2A1A10', hat: null, hair: '#6A4428', fringe: true, costume: 'apron', stubble: true },
   turk:     { coat: '#B8352E', hw: 118, legs: '#3A2A20', shoe: '#E2B13C', hat: 'turban', hair: '#1E1A1A', beard: true, stache: 'curl', costume: 'kaftan', trim: '#F2C230' },
+  // --- S03 (Carrington Event 1859) ---
+  carrington: { coat: '#3A3550', hw: 104, legs: '#4A4A55', shoe: '#1F1F1F', hat: 'tophat', hair: '#7A4A2A', fringe: true, stache: 'thin', costume: 'frock', trim: '#D9C9A0' },
+  operator:   { coat: '#E9E2CF', hw: 106, legs: '#3A3A44', shoe: '#2A1A10', hat: 'visor', hair: '#5A3A22', fringe: true, costume: 'apron', stache: 'curl' },
+  operator2:  { coat: '#CFE0EA', hw: 102, legs: '#2E2E38', shoe: '#1F1F1F', hat: 'visor', hair: '#C2703A', fringe: true, costume: 'apron' },
+  miner:      { coat: '#B8452E', hw: 116, legs: '#3A4A6A', shoe: '#4A3020', hat: 'slouch', hair: '#3A2A1E', beard: true, costume: 'tabard', stubble: true },
+  miner2:     { coat: '#3F7A9A', hw: 108, legs: '#5A4A3A', shoe: '#4A3020', hat: 'slouch', hair: '#D8B878', fringe: true, costume: 'apron', stubble: true },
   court3: { coat: '#2A9C98', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#5A3A22', queue: true, costume: 'frock', trim: '#F2F2F2', stache: 'thin' },
 };
 

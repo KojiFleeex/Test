@@ -215,6 +215,17 @@ function hat(r) {
     case 'tricorn':
       return gem([[cx - 196, top + 64], [cx - 160, top - 20], [cx - 80, top - 56], [cx, top - 50], [cx + 80, top - 56], [cx + 160, top - 20], [cx + 196, top + 64], [cx + 110, top + 24], [cx, top + 46], [cx - 110, top + 24]], '#2A2A36', { depth: .6, seed: 32, hi: .5, c: [cx, top + 6] }) +
         line([[cx - 170, top + 44], [cx - 110, top + 12], [cx, top + 32], [cx + 110, top + 12], [cx + 170, top + 44]], 8, '#F2D27A') + poly(hexE(cx - 100, top + 10, 18, 18), '#FFFFFF', stroke(5));
+    case 'tophat':   // S03 Victorian stovepipe
+      return gem([[cx - 112, top + 40], [cx - 100, top - 150], [cx - 92, top - 168], [cx + 92, top - 168], [cx + 100, top - 150], [cx + 112, top + 40]], '#2A2630', { depth: .6, seed: 35, hi: .5 }) +
+        line([[cx - 108, top + 6], [cx + 108, top + 6]], 22, '#8A2D3A') +
+        gem([[cx - 200, top + 62], [cx - 120, top + 30], [cx + 120, top + 30], [cx + 200, top + 62], [cx + 120, top + 70], [cx - 120, top + 70]], '#2A2630', { depth: .3, seed: 36, w: 6 });
+    case 'visor':    // S03 telegraph operator's green eyeshade
+      return line([[cx - 170, top + 56], [cx, top + 30], [cx + 170, top + 56]], 26, '#2A2A2A') +
+        gem([[cx - 150, top + 60], [cx - 60, top + 40], [cx + 60, top + 40], [cx + 150, top + 60], [cx + 120, top + 128], [cx, top + 112], [cx - 120, top + 128]], '#3FAF6B', { depth: .4, seed: 37, w: 6 });
+    case 'slouch':   // S03 miner's wide-brim felt hat
+      return gem([[cx - 120, top + 50], [cx - 112, top - 44], [cx - 40, top - 82], [cx, top - 62], [cx + 40, top - 82], [cx + 112, top - 44], [cx + 120, top + 50]], '#8A6A3E', { depth: .6, seed: 38, hi: .45 }) +
+        line([[cx - 118, top + 20], [cx + 118, top + 20]], 16, '#4A3622') +
+        gem([[cx - 236, top + 84], [cx - 130, top + 40], [cx + 130, top + 40], [cx + 236, top + 84], [cx + 140, top + 96], [cx - 140, top + 96]], '#9A7A4A', { depth: .3, seed: 39, w: 6 });
     case 'bicorn':
       return gem([[cx - 210, top + 50], [cx - 120, top - 12], [cx, top - 74], [cx + 120, top - 12], [cx + 210, top + 50], [cx, top + 32]], '#3B2A4A', { depth: .5, seed: 33, hi: .5, c: [cx, top + 4] }) +
         line([[cx - 190, top + 40], [cx, top + 20], [cx + 190, top + 40]], 9, '#F2D27A') +
