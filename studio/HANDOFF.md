@@ -185,3 +185,26 @@ Plan for the new chat: read this HANDOFF + STYLE_BIBLE + ref reports, pick the n
 longer travelling camera moves with word-keyed acting beats, re-render only stills/short clips while iterating, re-run the
 11 Sonnet review agents (topics + CONTEXT.md in studio/review/; rebuild scratchpad review/ material), loop to ≥ 9/10,
 then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczos, send both files, commit + push.
+
+## v3 progress (2026-12-08)
+- **Ref motion study (5 new user-uploaded Ricks Clips videos, 10 fps sheets):** shot change every 2.5-3.5 s (ours was 1.9 s);
+  inside a shot the camera NEVER stops (slow push/drift, fly moves between areas). Acting is pose-to-pose: poses/expressions
+  SNAP in 2-3 frames on the key word (often with a blink), then hold with small life (sway, hat/prop secondary lag,
+  sweat drops); props act on the key word (lid opens on "nothing"); yells = lean-in + big mouth; dissolves ~5-13 frames;
+  over-shoulder shots with a big blurred foreground head are normal.
+- **Continuous camera:** `core.composite` supports shot option `travel` (s): the camera flies from the outgoing shot's
+  live framing to the incoming one (smootherstep, pull-back away from the subjects + arc, fov breath); world state
+  switches mid-move with a same-camera blend. Rejected automatically (-> normal dissolve) when the two view directions
+  oppose (dot < .25) so it never flies through characters. world.js: every same-set non-cut boundary travels (.7 s);
+  dissolves only on location changes (road/franklin/poe). `runCam` calls `core.camHook`.
+- **Alive acting (charanim.js, all episodes):** automatic snap-change overshoot + blink on every pose/expr change
+  (history per shot+card, recorded in page.html's ordered dry pass -> deterministic), weight shifts every ~2.4 s,
+  talkers dip/nod on narrator word onsets (stronger on long words). Crowd (sets.js): staggered snap reactions with
+  squash, hop on shock, bounce on joy, idle 'chatting' leans.
+- **Music:** "Short Pizzicato Song" by DanJFilms (CC0, freesound 529008), mischievous pizzicato + glockenspiel, re-edited
+  seamlessly to 57.93 s (`assets/openverse/music_short_pizzicato_song_danjfilms_bed58.flac`, splice script logic in
+  cues.json `_why`). Wikimedia upload.wikimedia.org returned 429 for >12 h; jamendo is blocked; freesound CDN works.
+- **BLOCKER:** `episodes/s02_chess_turk/voice.wav` (Algenib) is gitignored and was lost with the old container. Need the
+  user's WAV (upload) or a regenerated take (free-voice skill runs on the user's PC) + new ASR timeline. Visual work
+  is word-keyed, so it adapts to a new timeline automatically.
+- Next: review round (stills + clips), fix, full render, glitch scan, mix (`pip install soundfile scipy pyloudnorm`), mux.
