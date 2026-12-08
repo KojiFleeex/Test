@@ -22,8 +22,8 @@ Read `references/LESSONS.md` once per new episode: it has the measured numbers b
 2. Rewrite in this order: script.json → (voice → timeline.json) → sets.js → world.js (K map, shots, **SETOF map at the
    end**) → cues.json (generator) → credits.txt. Reuse helpers/header blocks unchanged.
 3. Phase budget: script ≤1 draft; voice 1-2 TTS requests; stills ≤3 rounds (~3 min each); 10-fps clip only to check
-   motion/travels; ONE full render; ≤2 partial re-render rounds. Don't stop to ask unless the user asked to approve
-   the script; report the idea + script summary in the final message.
+   motion/travels; ONE full render; ≤2 partial re-render rounds. Don't stop to ask (exceptions: a missing TTS key, or the user asked to
+   approve the script); report the idea + script summary in the final message.
 
 ## Pipeline
 ### 1. Topic + facts (pick for VISUAL cause→effect)
@@ -46,9 +46,11 @@ missing, ask the user for a Google AI Studio key (never use another TTS without 
 - ASR model once per container: `curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/
   sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C <scratch>/p2/voice/models/`;
   `pip install sherpa-onnx soundfile scipy pyloudnorm`. free-voice files: `~/.claude/skills/synced/*/free-voice/`.
-- `PARAKEET_DIR=… python3 engine/tts_gemini.py episodes/<ep> raw.wav --maxp 0.15 --tempo T --natural`; run once with
-  T=1.0, read words/s, then T = 3.5 / wps (typ. 1.13). Pad voice.wav to last word end + 0.4-0.45 s and set
-  timeline.json `duration` to it. `git add -f episodes/<ep>/voice.wav` (gitignored, was lost once).
+- `PARAKEET_DIR=<scratch>/p2/voice/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 python3 engine/tts_gemini.py
+  episodes/<ep> raw.wav --maxp 0.15 --tempo T --natural`; run once with T=1.0, read the printed words/s, then
+  T = 1.0 × 3.5 / wps (typ. 1.13). Pad to last word end + 0.45 s:
+  `python3 -c "import json,soundfile as sf,numpy as np;d=json.load(open('timeline.json'));e=[w for g in d['segments'] for w in g['words']][-1]['end']+.45;x,r=sf.read('voice.wav');n=int(e*r);sf.write('voice.wav',np.pad(x,(0,max(0,n-len(x))))[:n],r);d['duration']=round(e,3);json.dump(d,open('timeline.json','w'),indent=1)"`
+  (run inside episodes/<ep>). `git add -f episodes/<ep>/voice.wav` (gitignored, was lost once).
 ### 4. Cast (`engine3d/cast.js` ROLES + `engine3d/lowpoly.js` hats/costumes)
 `setCastStyle('lowpoly')` in world.js. New role = one line in ROLES (coat, hw, legs, shoe, hat, hair, fringe/tufts/
 wig/bun/tall, stache, beard, specs, costume frock|apron|tabard|labcoat|doublet|robe|dress|kaftan, trim). Hats:
@@ -110,7 +112,8 @@ then re-render only the changed times (`--still 12.4,45.4`). 2-3 rounds are norm
   follow the same deterministic pattern as the animation. Synth names (engine/sfx2.py `sfx()`): boom shatter slam whoosh
   whoosh_down riser clang thud crack pop pop_big boing press sizzle rewind fail chime notif clunk reelstop ting tick
   tick_loop desat sparkle steps run_steps bubbles counter reel clockspin laughs impact rubble bloop clink swish
-  waves wind rustle furnace drone crackle_rise murmur (beds like waves/wind take `dur`). `fx_gain` 1.0.
+  waves wind rustle furnace drone crackle_rise murmur (beds like waves/wind take `dur`). Workhorses: tick, whoosh, pop, sparkle, impact, sizzle,
+  crack, boing, chime, riser + one ambience bed per location; ~1-1.6 cues/s, never stack >3 at one word. `fx_gain` 1.0.
 - Music bed (refs: continuous from frame 0, ~20 LU under voice, never sad, pizzicato/marimba/glockenspiel, louder in
   the last 4-5 s): search `https://api.openverse.org/v1/audio/?q=pizzicato&license=cc0,by&page_size=20&source=
   freesound` (freesound CDN downloads work; jamendo blocked; upload.wikimedia.org rate-limits 429 for hours). Prefer

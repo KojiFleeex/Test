@@ -42,11 +42,12 @@
 14. Wikimedia 429 for hours; jamendo blocked; incompetech unreachable → use freesound CC0 via Openverse.
 15. voice.wav is gitignored → force-add it or it is lost with the container.
 16. Gemini raw takes vary in pace (2.9-3.3 w/s) → always measure and set --tempo for 3.5 w/s.
+17. Stop hook: committed `engine/__pycache__/*.pyc` churn → `git checkout -- engine/__pycache__/` before commits.
 18. world.js SETOF map (shot name → set letter) left from the previous episode → travels between different sets or
     none at all. Rewrite it with the shot list.
 19. ES modules are cached per page load only — render3d starts a fresh browser each run, no cache issue; but a
-    syntax error shows only as `Failed to fetch dynamically imported module` → run `node --check` on a .mjs copy.
-17. Stop hook: committed `engine/__pycache__/*.pyc` churn → `git checkout -- engine/__pycache__/` before commits.
+    syntax error shows only as `Failed to fetch dynamically imported module` →
+    `cp world.js /tmp/w.mjs && node --check /tmp/w.mjs` (same for sets.js) shows the line.
 
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
