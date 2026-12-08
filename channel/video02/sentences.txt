@@ -1,0 +1,48 @@
+   0.50-   4.80  [  0- 13] n1   If gravity were ten times stronger, you would weigh as much as a horse.
+   5.43-   6.31  [ 14- 15] n1   Meet Zed.
+   6.96-   9.31  [ 16- 20] n1   He normally weighs seventy kilos.
+   9.96-  12.28  [ 21- 25] n1   Today, he weighs seven hundred.
+  13.06-  14.76  [ 26- 32] n1   And he is about to stand up.
+  15.36-  16.09  [ 33- 34] n2   Bad idea.
+  17.17-  22.31  [ 35- 49] n2   Your brain sits about thirty centimeters above your heart, so your heart pumps blood uphill.
+  22.93-  26.00  [ 50- 58] n2   At ten G, that blood is ten times heavier.
+  26.92-  29.35  [ 59- 65] n2   First, your vision shrinks to a tunnel.
+  29.90-  31.46  [ 66- 70] n2   Then, the lights go out.
+  32.17-  34.10  [ 71- 75] n2   Fighter pilots call it G-LOC.
+  35.02-  39.22  [ 76- 87] n2   Even in special suits, they only handle nine G for short bursts.
+  39.92-  40.30  [ 88- 88] b3   Pump!
+  40.49-  40.82  [ 89- 89] b3   Pump!
+  40.96-  41.65  [ 90- 92] b3   Is he awake?!
+  41.84-  43.10  [ 93- 96] b3   Why is everything uphill?!
+  43.45-  44.88  [ 97-100] n3   That is Zed's heart.
+  45.50-  48.27  [101-108] n3   Every beat now fights ten times the weight.
+  48.98-  50.69  [109-114] n4   Zed wakes up on the floor.
+  51.61-  55.83  [115-126] n4   Falling just one meter now hits you at fifty kilometers per hour.
+  56.77-  59.30  [127-133] n4   Like jumping off with three story building.
+  60.07-  62.99  [134-141] n4   Every step lands with ten times the force.
+  63.73-  65.80  [142-148] n4   His knees were built for one Zed.
+  66.56-  67.38  [149-151] n4   Not a horse.
+  67.98-  69.69  [152-155] n5   He crawls outside anyway.
+  70.61-  74.31  [156-167] n5   One flight of stairs now costs the energy of climbing ten floors.
+  74.95-  78.65  [168-176] n5   By step three, Zed is negotiating with the handrail.
+  79.25-  79.84  [177-177] n6   Lunch.
+  80.45-  85.21  [178-192] n6   A slice of pizza weighs one kilo, a glass of water, two and a half.
+  85.92-  90.04  [193-204] n6   And every breath means lifting a chest that is ten times heavier.
+  90.74-  92.06  [205-209] n7   But here is the twist.
+  92.82-  96.00  [210-218] n7   Lying down, your blood stays level with your brain.
+  96.73-  99.24  [219-224] n7   So humans survive far more G.
+  99.81- 105.94  [225-239] n7   In nineteen fifty four, Colonel John Stapp survived forty six G on a rocket sled.
+ 106.49- 107.89  [240-243] n7   For about one second.
+ 108.79- 110.23  [244-247] n7   So Zed lies down.
+ 110.87- 111.68  [248-248] n7   Forever.
+ 112.38- 114.59  [249-254] n8   Over time, his heart grows bigger.
+ 115.15- 116.51  [255-257] n8   His bones, thicker.
+ 117.13- 121.37  [258-262] n8   Shorter, stronger, and permanently horizontal.
+ 122.37- 123.77  [263-266] n8   A very dense man.
+ 124.47- 125.57  [267-268] u9   Good news!
+ 125.91- 128.00  [269-273] u9   I turned the dial back.
+ 128.45- 130.25  [274-277] n9a  Zed jumps for joy.
+ 131.55- 133.08  [278-282] n9b  Normal gravity is a gift.
+ 134.40- 136.85  [283-289] n9b  Also, this dial goes down to zero.
+ 137.30- 137.73  [290-290] z9   Wait.
+ 138.19- 139.55  [291-294] z9   What happens at zero?
