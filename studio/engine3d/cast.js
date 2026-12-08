@@ -63,6 +63,12 @@ const ROLES = {
   operator2:  { coat: '#CFE0EA', hw: 102, legs: '#2E2E38', shoe: '#1F1F1F', hat: 'visor', hair: '#C2703A', fringe: true, costume: 'apron' },
   miner:      { coat: '#B8452E', hw: 116, legs: '#3A4A6A', shoe: '#4A3020', hat: 'slouch', hair: '#3A2A1E', beard: true, costume: 'tabard', stubble: true },
   miner2:     { coat: '#3F7A9A', hw: 108, legs: '#5A4A3A', shoe: '#4A3020', hat: 'slouch', hair: '#D8B878', fringe: true, costume: 'apron', stubble: true },
+  engineer:   { coat: '#F28C1E', hw: 112, legs: '#2E3A5A', shoe: '#2A1A10', hat: 'hardhat', hair: '#3A2A1E', fringe: true, costume: 'tabard', trim: '#F2F2F2', stubble: true },
+  builder:    { coat: '#C9A46A', hw: 118, legs: '#7A5232', shoe: '#5A3A22', hat: 'cap', hair: '#2A1E14', beard: true, costume: 'apron' },
+  builder2:   { coat: '#8A9A5A', hw: 106, legs: '#7A5232', shoe: '#5A3A22', hat: null, hair: '#5A3A22', fringe: true, stubble: true, costume: 'tabard', trim: '#C9A46A' },
+  labsci:     { coat: '#F2F4F8', hw: 104, legs: '#2E2E38', shoe: '#1F1F1F', hat: null, hair: '#2A1E1A', bun: true, specs: true, costume: 'labcoat' },
+  pliny:      { coat: '#F2ECDC', hw: 114, legs: '#E8E0CC', shoe: '#7A5232', hat: 'wreath', hair: '#BDBDBD', tufts: true, costume: 'robe', trim: '#7A3A9A' },
+  tourist:    { coat: '#E2465A', hw: 108, legs: '#3A6AAA', shoe: '#F2F2F2', hat: null, hair: '#C2703A', fringe: true, costume: 'apron', specs: true },
   court3: { coat: '#2A9C98', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#5A3A22', queue: true, costume: 'frock', trim: '#F2F2F2', stache: 'thin' },
 };
 

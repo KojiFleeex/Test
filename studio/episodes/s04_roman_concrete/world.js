@@ -1,6 +1,6 @@
-// Short S03 — "The Day the Sun Sent a Telegram" (Carrington Event, 1-2 Sep 1859)
-// Sets (sets.js): Boston telegraph office (night), Carrington's observatory (day), tropical coast + Rocky Mountain camp
-// under the aurora, space (Sun / CME / Earth's field), bicycle-dynamo insert.
+// Short S04 — "The Concrete That Heals Itself" (Roman self-healing concrete, Seymour/Masic et al. 2023)
+// Sets (sets.js): Pantheon rotunda, modern overpass, Roman building site, MIT-style lab, micro world inside the
+// concrete, Roman harbour at sunset.
 // EVERY time below is derived from timeline.json word times via word(): never hardcode seconds.
 import * as core from '../../engine3d/core.js';
 import { svgForKey, setCastStyle } from '../../engine3d/cast.js';
@@ -10,7 +10,7 @@ import * as P from '../../engine3d/props.js';
 import * as VFX from '../../engine3d/vfx.js';
 import * as R from '../../engine3d/camrig.js';
 import * as TX from '../../engine3d/textures.js';
-import { buildSets, OBS, COAST, CAMP, SPACE, DYN } from './sets.js';
+import { buildSets, BRG, SITE, HARB, MICRO, LAB } from './sets.js';
 
 const { THREE, scene, cam, bloom, grade, renderer, clamp, lerp, ease, easeOut, easeIn, hash, V, missingCards } = core;
 const PI = Math.PI, TAU = PI * 2;
@@ -23,71 +23,73 @@ const findW = (sb, prefix, n = 1) => { const g = segOf(sb); let k = 0; for (cons
 const word = (sb, prefix, n = 1) => findW(sb, prefix, n).start;
 const DUR = TL.duration;
 const TALK = CA.wordsToTalk(TL.segments.flatMap(g => g.words), 0, DUR);
-const PRE = .2;
 
 const K = {
-  telegram: word('hook.a', 'telegram'),
-  on: word('flare.a', 'on'), carrington: word('flare.a', 'carrington'), sketching: word('flare.a', 'sketching'), when: word('flare.a', 'when'), two: word('flare.a', 'two'), flashes: word('flare.a', 'flashes'), burst: word('flare.a', 'burst'),
-  five: word('flare.b', 'five'), gone: word('flare.b', 'gone'), first: word('flare.b', 'first'), recorded: word('flare.b', 'recorded'),
-  seventeen: word('sky.a', 'seventeen'), caught: word('sky.a', 'caught'), red: word('sky.a', 'red'), cuba: word('sky.a', 'cuba'),
-  inR: word('sky.b', 'in'), woke: word('sky.b', 'woke'), saw: word('sky.b', 'saw'), started: word('sky.b', 'started'), breakfast: word('sky.b', 'breakfast'),
-  then: word('wires.a', 'then'), crazy: word('wires.a', 'crazy'), wires: word('wires.a', 'wires'), sparked: word('wires.a', 'sparked'), operators: word('wires.a', 'operators'), shocks: word('wires.a', 'shocks'), paper: word('wires.a', 'paper'), fire: word('wires.a', 'fire'),
-  andB: word('boston.a', 'and'), strange: word('boston.a', 'strange'), they: word('boston.a', 'they'), unplugged: word('boston.a', 'unplugged'), chatting: word('boston.a', 'chatting'), two2: word('boston.a', 'two'), powered: word('boston.a', 'powered'), sky: word('boston.a', 'sky'), alone: word('boston.a', 'alone'),
-  heres: word('how.a', 'here'), thrown: word('how.a', 'thrown'), cloud: word('how.a', 'cloud'), earth: word('how.a', 'earth'),
-  shook: word('how.b', 'shook'), shaking: word('how.b', 'shaking'), pushes: word('how.b', 'pushes'), wire: word('how.b', 'wire'), just: word('how.b', 'just'), dynamo: word('how.b', 'dynamo'), bicycle: word('how.b', 'bicycle'),
-  inE: word('end.a', 'in'), burn: word('end.a', 'burn'), today: word('end.a', 'today'), hit: word('end.a', 'hit'), grids: word('end.a', 'grids'), satellites: word('end.a', 'satellites'),
-  so: word('end.b', 'so'), telegram2: word('end.b', 'telegram'), big: word('end.b', 'big'), hope: word('end.b', 'hope'), again: word('end.b', 'again'),
+  roof: word('hook.a', 'roof'), collapsed: word('hook.a', 'collapsed'), ago: word('hook.a', 'ago'),
+  pantheon: word('hook.b', 'pantheon'), nineteen: word('hook.b', 'nineteen'), andS: word('hook.b', 'and'), biggest: word('hook.b', 'biggest'), dome: word('hook.b', 'dome'),
+  meanwhile: word('set.a', 'meanwhile'), modern: word('set.a', 'modern'), starts: word('set.a', 'starts'), crumbling: word('set.a', 'crumbling'), decades: word('set.a', 'decades'),
+  so: word('set.b', 'so'), romans: word('set.b', 'romans'), know: word('set.b', 'know'), dont: word('set.b', 'don'),
+  forY: word('clue.a', 'for'), scientists: word('clue.a', 'scientists'), stared: word('clue.a', 'stared'), strange: word('clue.a', 'strange'), tiny: word('clue.a', 'tiny'), lumps: word('clue.a', 'lumps'), scattered: word('clue.a', 'scattered'),
+  everyone: word('clue.b', 'everyone'), sloppy: word('clue.b', 'sloppy'), mixing: word('clue.b', 'mixing'), lazy: word('clue.b', 'lazy'), right: word('clue.b', 'right'),
+  then: word('lab.a', 'then'), team: word('lab.a', 'team'), mit: word('lab.a', 'mit'), looked: word('lab.a', 'looked'), closer: word('lab.a', 'closer'), lumps2: word('lab.a', 'lumps'), mistakes: word('lab.a', 'mistakes'), medicine: word('lab.a', 'medicine'), they: word('lab.a', 'they'),
+  romansH: word('hot.a', 'the'), mixed: word('hot.a', 'mixed'), quicklime: word('hot.a', 'quicklime'), scorching: word('hot.a', 'scorching'), hot: word('hot.a', 'hot'), that: word('hot.a', 'that'), pockets: word('hot.a', 'pockets'), calcium: word('hot.a', 'calcium'), first: word('hot.a', 'first'), kits: word('hot.a', 'kits'),
+  now: word('heal.a', 'now'), watch: word('heal.a', 'watch'), crack: word('heal.a', 'crack'), rainwater: word('heal.a', 'rainwater'), seeps: word('heal.a', 'seeps'), hits: word('heal.a', 'hits'), lump: word('heal.a', 'lump'), dissolves: word('heal.a', 'dissolves'),
+  calcium2: word('heal.b', 'the'), flows: word('heal.b', 'flows'), turns: word('heal.b', 'turns'), stone: word('heal.b', 'stone'), the3: word('heal.b', 'the', 3), seals: word('heal.b', 'seals'), itself: word('heal.b', 'itself'),
+  test: word('test.a', 'the'), cracked: word('test.a', 'cracked'), running: word('test.a', 'running'), two: word('test.a', 'two'), weeks: word('test.a', 'weeks'), later: word('test.a', 'later'), cracks: word('test.a', 'cracks'), closed: word('test.a', 'closed'), normal: word('test.a', 'normal'), still: word('test.a', 'still'), leaking: word('test.a', 'leaking'),
+  sea0: word('sea.a', 'two'), pliny: word('sea.a', 'pliny'), wrote: word('sea.a', 'wrote'), harbour: word('sea.a', 'harbo'), grew: word('sea.a', 'grew'), stronger: word('sea.a', 'stronger'), day: word('sea.a', 'day'), sea: word('sea.a', 'sea'),
+  he: word('end.a', 'he'), right2: word('end.a', 'right'), built: word('end.a', 'built'), stone2: word('end.a', 'stone'), patches: word('end.a', 'patches'), andE: word('end.a', 'and'), catching: word('end.a', 'catching'), up: word('end.a', 'up'),
 };
 
 // ================= lights =================
 const hemi = new THREE.HemisphereLight('#FFF1DC', '#56648C', .5); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#FFE0A8', 2.6);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 90 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
 scene.add(sun); scene.add(sun.target);
-scene.fog = new THREE.Fog('#141A2E', 16, 60);
+scene.fog = new THREE.Fog('#D8C4A0', 30, 90);
 const keyL = new THREE.SpotLight('#FFF1D6', 0, 8, .6, .6, 1.5); scene.add(keyL); scene.add(keyL.target);
-const auroraL = new THREE.PointLight('#4CFF9A', 0, 9, 1.2); scene.add(auroraL);    // green spill from the window/sky
 
 // ================= sets =================
 export const SETS = buildSets({ THREE, scene, core, P, TX });
 SETS.bindLights(sun, hemi);
 scene.updateMatrixWorld(true);   // positions below are taken at module load
-const { officeA: OA, obsA, coastA, campA, spaceA, dynA } = SETS;
+const { panthA: PA, brgA: BA, siteA: SA, labA: LA, microA: MA, harbA: HA } = SETS;
 VFX.init(scene, cam);
 
 // contact blobs
 const blobTex = core.canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(.45, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
 const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, color: '#1A1018', opacity: .7, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
-const CARDS = [OA.op, OA.op2, obsA.car, coastA.p1, coastA.p2, campA.m1, campA.m2];
+const CARDS = [PA.tourist, PA.eng, BA.eng, SA.b1, SA.b2, LA.sci, HA.pliny];
 for (const c of CARDS) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blobMat); b.rotation.x = -PI / 2; b.userData.noOutline = true; b.renderOrder = 1; b.scale.set(c.hgt * .5, c.hgt * .22, 1); b.position.y = .006; c.parent.add(b); c.blob = b; c.home = c.position.clone(); }
 export function neededCards() { return [...missingCards].map(k => [k, svgForKey(k)]); }
 
-// ================= grade per location =================
+// ================= grade per location (palette: gold -> cool -> clean blue -> sunny -> teal -> dusk -> gold) =================
 const LOOK = {
-  office: { exposure: 1.05, contrast: 1.14, sat: 1.28, gain: 1.03, gamma: .95, lift: .05, vignette: .3, tint: [.96, 1.0, 1.04] },
-  obs: { exposure: 1.0, contrast: 1.12, sat: 1.3, gain: 1.02, gamma: .98, lift: .04, vignette: .24, tint: [1.02, 1.0, .96] },
-  night: { exposure: 1.08, contrast: 1.16, sat: 1.35, gain: 1.04, gamma: .94, lift: .05, vignette: .3, tint: [.94, 1.0, 1.06] },
-  space: { exposure: 1.0, contrast: 1.15, sat: 1.3, gain: 1.0, gamma: 1.0, lift: .02, vignette: .32, tint: [1, 1, 1] },
-  dyn: { exposure: 1.0, contrast: 1.1, sat: 1.25, gain: 1.02, gamma: 1.0, lift: .04, vignette: .22, tint: [1, 1, 1] },
+  panth: { exposure: 1.02, contrast: 1.14, sat: 1.3, gain: 1.03, gamma: .97, lift: .04, vignette: .3, tint: [1.04, 1.0, .93] },
+  brg: { exposure: 1.0, contrast: 1.12, sat: 1.28, gain: 1.02, gamma: .98, lift: .04, vignette: .24, tint: [.95, 1.0, 1.05] },
+  site: { exposure: 1.02, contrast: 1.12, sat: 1.34, gain: 1.03, gamma: .98, lift: .04, vignette: .22, tint: [1.03, 1.0, .95] },
+  lab: { exposure: 1.0, contrast: 1.13, sat: 1.3, gain: 1.02, gamma: .98, lift: .04, vignette: .24, tint: [.96, 1.0, 1.04] },
+  micro: { exposure: 1.02, contrast: 1.16, sat: 1.32, gain: 1.02, gamma: .96, lift: .03, vignette: .32, tint: [.96, 1.0, 1.03] },
+  harb: { exposure: 1.04, contrast: 1.14, sat: 1.36, gain: 1.03, gamma: .96, lift: .05, vignette: .3, tint: [1.05, .98, .96] },
 };
 const BASE = { exposure: 1 };
 function setLook(name) { const L = LOOK[name]; BASE.exposure = L.exposure; renderer.toneMappingExposure = L.exposure; const u = grade.uniforms; u.contrast.value = L.contrast; u.sat.value = L.sat; u.gain.value = L.gain; u.gamma.value = L.gamma; u.lift.value = L.lift; u.vignette.value = L.vignette; u.tint.value.set(...L.tint); }
-function use(set, look) { SETS.use(set); sun.castShadow = !(set === 'coast' || set === 'space'); setLook(look || ({ coast: 'night', camp: 'night' }[set] || set)); }
+function use(set) { SETS.use(set); sun.castShadow = !(set === 'panth' || set === 'micro' || set === 'harb'); setLook(set); }
 
 // ================= state =================
+const lumpS0 = MA.lumps.map(l => l.scale.clone());
 function reset(t, set) {
   use(set); SETS.update(t);
   for (const c of CARDS) { c.visible = false; c.position.copy(c.home); c.rotation.set(0, 0, 0); c.scale.set(1, 1, 1); c.fixedYaw = null; }
-  keyL.intensity = 0; auroraL.intensity = 0; bloom.strength = .4; bloom.threshold = .95; bloom.radius = .6;
-  // office props back home
-  OA.key.rotation.z = 0; OA.sounderArm.rotation.z = 0; OA.leadEnd.position.copy(OA.leadHome); OA.burnt.material.opacity = 0; OA.tape.visible = true;
-  for (const b of obsA.beads) b.scale.set(.001, .001, 1);
-  spaceA.cme.visible = false; spaceA.sats.forEach(x => x.visible = false); spaceA.field.scale.set(1, 1, 1); spaceA.earthM.emissiveIntensity = 0;
-  for (const e of campA.eggs) e.scale.setScalar(.001); for (const p of campA.pulses) p.visible = false;
-  for (const a of [...coastA.aur, ...campA.aur]) a.material.uniforms.alpha.value = a.userData.a0 ?? (a.userData.a0 = a.material.uniforms.alpha.value);
-  if (typeof tapeFlame !== 'undefined') { tapeFlame.userData.h = .001; tapeFlame.visible = false; if (tapeFlame.userData.glow) tapeFlame.userData.glow.visible = false; }
-  dynA.lens.material.color.setScalar(0); dynA.lampSpr.material.opacity = 0; dynA.lampL.intensity = 0;
+  keyL.intensity = 0; bloom.strength = .4; bloom.threshold = .95; bloom.radius = .6;
+  PA.pebble.position.set(0, -5, 0);
+  BA.crack.reveal(0); BA.crack2.reveal(0); BA.chunk.position.copy(BA.chunkHome); BA.chunk.rotation.set(0, 0, 0); BA.chunk.visible = true;
+  SA.lumps.forEach(l => l.position.set(0, -3, 0));
+  LA.rings.forEach(r => r.scale.setScalar(.001)); LA.monCross.scale.setScalar(.001); LA.microT.repeat.set(1, 1); LA.microT.offset.set(0, 0);
+  LA.pages.forEach(p => p && (p.rotation.x = 0));
+  LA.samples.forEach(s => { s.drops.forEach(d => d.visible = false); s.pool.scale.set(1, 1, 1); s.water.visible = false; s.cr.visible = true; });
+  MA.crack.reveal(0); MA.lumps.forEach((l, i) => { l.scale.copy(lumpS0[i]); l.visible = true; }); MA.drops.forEach(d => d.visible = false);
+  MA.ions.forEach(s => s.scale.setScalar(.001)); MA.crystals.forEach(c => c.scale.setScalar(.001)); MA.kits.forEach(k => k.scale.setScalar(.001));
 }
 const act = (c, t, spec) => { c.visible = true; return CA.act(c, t, { role: c.role, ...spec }); };
 function post(t, group) {
@@ -108,372 +110,410 @@ const flashExp = (t, hits, peak = .3) => { let f = 0; for (const h of hits) f = 
 const headOf = c => { const w = c.getWorldPosition(V(0, 0, 0)); return V(w.x, w.y + c.hgt * .76, w.z); };
 const W = (set, x, y, z) => V(set[0] + x, set[1] + y, set[2] + z);
 function keyOn(p, { from = V(.6, 1.0, .9), k = 5, color = '#FFF1D6' } = {}) { keyL.color.set(color); keyL.intensity = k; keyL.position.copy(p).add(from); keyL.target.position.copy(p); keyL.target.updateMatrixWorld(); }
-// telegraph key + sounder chatter (Morse-like on/off pattern, deterministic)
-const morse = (t, rate = 1) => { const f = Math.floor(t * 9 * rate); return hash(f * 1.7) < .55 ? 1 : 0; };
-function chatter(t, amt = 1, rate = 1) { const m = morse(t, rate) * amt; OA.key.rotation.z = -.09 * m; OA.sounderArm.rotation.z = .12 * m; return m; }
-function officeLights(t, k = 1) { auroraL.position.set(1.0, 2.0, -1.2); auroraL.color.setHSL(.38 + .05 * Math.sin(t * .7), 1, .55); auroraL.intensity = 3 * k * (1 + .2 * Math.sin(t * 1.9)); }
-const OFFICE_FX = { fog: { color: '#1A2036', density: .02, start: 6, max: .25 } };
-const NIGHT_FX = { fog: { color: '#1A2450', density: .004, start: 30, max: .3, skyFog: 0 }, dof: { farK: .2, maxBlur: 8 } };
+const PANTH_FX = { fog: { color: '#E8D2A8', density: .005, start: 10, max: .18 } };
+const DAY_FX = { fog: { color: '#CFE0F0', density: .004, start: 25, max: .3, skyFog: 0 }, dof: { farK: .25, maxBlur: 8 } };
+const SITE_FX = { fog: { color: '#E8DCC0', density: .004, start: 20, max: .3, skyFog: 0 }, dof: { farK: .25, maxBlur: 8 } };
+const LAB_FX = { fog: { color: '#DDE8F0', density: .01, start: 6, max: .2 } };
+const MICRO_FX = { fog: { enabled: false } };
+const HARB_FX = { fog: { color: '#D8808A', density: .004, start: 25, max: .3, skyFog: 0 }, dof: { farK: .2, maxBlur: 8 } };
 
 // ================= VFX (word-keyed) =================
-const keyP = OA.keyPos();
-VFX.impactBurst(.35, keyP.clone(), { scale: .15, sparks: 14, sparkColor: '#BFEFFF', puffs: 0, flash: false, group: 'hook' });
-VFX.impactBurst(1.4, keyP.clone(), { scale: .15, sparks: 12, sparkColor: '#BFEFFF', puffs: 0, flash: false, group: 'hook' });
-VFX.impactBurst(K.telegram, keyP.clone(), { scale: .2, sparks: 22, sparkColor: '#CFF6FF', puffs: 0, flash: true, group: 'hook' });
-VFX.emphasis(K.telegram + .05, V(-.15, 1.75, -.95), 'exclaim', { size: .25, dur: .6, group: 'hook' });
-const scrC = obsA.screenC();
-VFX.impactBurst(K.flashes, scrC.clone().add(V(.05, 0, .02)), { scale: .2, sparks: 18, sparkColor: '#FFFFFF', puffs: 0, flash: true, normal: V(0, 0, 1), group: 'obs2' });
-VFX.emphasis(K.burst + .05, W(OBS, .45, 1.95, .78), 'shock', { size: .5, dur: .5, group: 'obs2' });
-VFX.emphasis(K.recorded, W(OBS, .45, 1.95, .78), 'exclaim', { size: .28, dur: .7, group: 'obs3' });
-VFX.emphasis(K.woke + .05, W(CAMP, .9, 1.95, .9), 'shock', { size: .5, dur: .5, group: 'camp1' });
-VFX.emphasis(K.crazy, V(1.35, 1.8, -.95), 'shock', { size: .5, dur: .5, group: 'wires1' });
-for (const [i, d] of [[1, 0], [2, .12], [3, .22], [4, .3]]) VFX.impactBurst(K.sparked + d, OA.wirePts[i].clone().add(V(0, 0, .05)), { scale: .22, sparks: 24, sparkColor: '#9FEAFF', puffs: 2, puffColor: '#DDE6F4', flash: true, normal: V(0, 0, 1), group: 'wires2' });
-VFX.emphasis(K.shocks, V(1.35, 1.8, -.95), 'shock', { size: .6, dur: .55, group: 'wires2' });
-const tapeP = OA.tapePos();
-VFX.cartoonSmoke(K.fire, tapeP.clone().add(V(0, .05, 0)), { n: 8, dur: 1.2, size: .08, grow: 1.6, rise: .25, group: 'wires3' });
-VFX.impactBurst(K.unplugged + .1, V(.85 - .38, .83, -1.9 + .0), { scale: .12, sparks: 14, sparkColor: '#FFE08A', puffs: 0, flash: false, group: 'boston2' });
-VFX.emphasis(K.chatting, V(-.15, 1.75, -.95), 'question', { size: .26, dur: .7, group: 'boston2' });
-VFX.cartoonSmoke(K.inE - .2, tapeP.clone().add(V(0, .03, 0)), { n: 6, dur: 2.0, size: .06, grow: 1.5, rise: .3, group: 'endA' });
-VFX.emphasis(K.burn, V(-.15, 1.78, -.95), 'sweat', { size: .16, dur: .9, group: 'endA' });
-VFX.emphasis(K.again + .05, V(-.15, 1.75, -.95), 'sweat', { size: .16, dur: .9, group: 'endC' });
-VFX.impactBurst(K.again, keyP.clone(), { scale: .18, sparks: 18, sparkColor: '#CFF6FF', puffs: 0, flash: true, group: 'endC' });
-VFX.ambient('motes', new THREE.Box3(V(OBS[0] - 1.5, .5, OBS[2] - 3), V(OBS[0] + 1.5, 4, OBS[2] + 1)), { n: 140, color: '#FFE8B8', group: 'obs1' });
-VFX.ambient('embers', new THREE.Box3(V(CAMP[0] - .2, .2, CAMP[2] - .1), V(CAMP[0] + .8, 2.5, CAMP[2] + .3)), { n: 40, group: 'camp1' });
-VFX.ambient('embers', new THREE.Box3(V(CAMP[0] - .2, .2, CAMP[2] - .1), V(CAMP[0] + .8, 2.5, CAMP[2] + .3)), { n: 40, group: 'camp2' });
+const pebbleLand = K.ago + .25, pebbleP = V(-3.8, .08, -4.3);
+VFX.impactBurst(pebbleLand, pebbleP.clone(), { scale: .25, sparks: 0, puffs: 5, puffColor: '#E8DCC0', flash: false, group: 'hook' });
+VFX.emphasis(pebbleLand + .05, headOf(PA.tourist).add(V(.25, .35, 0)), 'exclaim', { size: .3, dur: .6, group: 'hook' });
+const BCR = BA.crackBase.clone().add(V(...BRG));
+VFX.impactBurst(K.crumbling + .35, BCR.clone(), { scale: .4, sparks: 0, puffs: 7, puffColor: '#D8D4CA', puffShade: '#9A968C', debris: 10, debrisColor: '#9A968C', flash: false, normal: V(0, 0, 1), group: 'brg2' });
+VFX.impactBurst(K.crumbling + .95, W(BRG, 1.3, .1, 7.9), { scale: .35, sparks: 0, puffs: 6, puffColor: '#D8D4CA', flash: false, group: 'brg2' });
+VFX.emphasis(K.crumbling + .4, W(BRG, 3.1, 2.05, 9.8), 'shock', { size: .5, dur: .55, group: 'brg2' });
+VFX.emphasis(K.know, W(BRG, 3.1, 1.95, 9.8).add(V(.3, .25, 0)), 'question', { size: .32, dur: 1.2, group: 'brg3' });
+VFX.emphasis(K.lazy + .05, headOf(SA.b2).add(V(.3, .3, 0)), 'sweat', { size: .18, dur: .9, group: 'site2' });
+VFX.emphasis(K.medicine + .05, headOf(LA.sci).add(V(.25, .3, 0)), 'exclaim', { size: .3, dur: .7, group: 'lab4' });
+VFX.steamPuffs(K.romansH - .2, K.that + .2, SA.pitP.clone().add(V(0, .05, 0)), { mode: 'head', width: 1.6, size: .35, period: .18, life: 1.1, group: 'site3' });
+VFX.cartoonSmoke(K.scorching, SA.pitP.clone().add(V(0, .1, 0)), { n: 14, dur: .5, size: .4, grow: 2.2, rise: 1.4, spread: .7, group: 'site3' });
+VFX.impactBurst(K.quicklime + .25, SA.pitP.clone().add(V(-.3, .05, .3)), { scale: .5, sparks: 16, sparkColor: '#FFE6A0', puffs: 4, puffColor: '#FFFFFF', flash: false, group: 'site3' });
+const MK = MA.key.getWorldPosition(V(0, 0, 0));
+const crackTop = MA.crack.pointAt(0).add(V(...MICRO));
+VFX.impactBurst(K.crack, crackTop.clone(), { scale: .6, sparks: 20, sparkColor: '#FFFFFF', puffs: 5, puffColor: '#D8D4CA', debris: 8, debrisColor: '#8A867C', flash: true, normal: V(0, 0, 1), group: 'micro2' });
+VFX.splash(K.hits + .05, MK.clone().add(V(0, .3, .2)), { scale: .35, group: 'micro3' });
+VFX.impactBurst(K.seals + .1, MA.crack.pointAt(.5).add(V(...MICRO)).add(V(0, 0, .2)), { scale: .7, sparks: 30, sparkColor: '#BFF6FF', puffs: 0, flash: true, normal: V(0, 0, 1), group: 'micro5' });
+VFX.impactBurst(K.closed, LA.samples[0].top().add(V(0, -.1, .1)), { scale: .25, sparks: 18, sparkColor: '#BFF6FF', puffs: 0, flash: true, normal: V(0, 0, 1), group: 'lab6' });
+VFX.emphasis(K.leaking + .1, LA.samples[1].top().add(V(.15, .15, .1)), 'sweat', { size: .14, dur: .9, group: 'lab7' });
+VFX.splash(K.stronger, HA.splashP.clone(), { scale: 1.3, group: 'harb2' }); VFX.splash(K.day, HA.splashP.clone().add(V(-.2, 0, -3)), { scale: 1.5, group: 'harb2' });
+VFX.splash(K.wrote + .2, HA.splashP.clone().add(V(0, 0, -6)), { scale: 1.1, group: 'harb1' });
+VFX.impactBurst(K.stronger + .25, HA.splashP.clone().add(V(-.5, .3, 0)), { scale: .6, sparks: 22, sparkColor: '#FFE6A0', puffs: 0, flash: false, normal: V(1, .5, 0), group: 'harb2' });
+VFX.ambient('motes', new THREE.Box3(V(-7, .5, -8), V(-2, 12, -3)), { n: 160, color: '#FFE8B8', group: 'hook' });
+for (const g of ['panth2', 'panth3', 'end1', 'end2']) VFX.ambient('motes', new THREE.Box3(V(-7, .5, -8), V(-2, 12, -3)), { n: 160, color: '#FFE8B8', group: g });
+VFX.ambient('motes', new THREE.Box3(W(MICRO, -4, 0, -.5), W(MICRO, 4, 5, 3)), { n: 90, color: '#BFEFFF', group: 'micro1' });
+for (const g of ['micro2', 'micro3', 'micro4', 'micro5']) VFX.ambient('motes', new THREE.Box3(W(MICRO, -4, 0, -.5), W(MICRO, 4, 5, 3)), { n: 90, color: '#BFEFFF', group: g });
 
 // ======================================================================================
 // SHOTS
 // ======================================================================================
-const OP = OA.op, OP2 = OA.op2, CAR = obsA.car, M1 = campA.m1, M2 = campA.m2;
+const TOUR = PA.tourist, ENGP = PA.eng, ENG = BA.eng, B1 = SA.b1, B2 = SA.b2, SCI = LA.sci, PLI = HA.pliny;
+function pebble(t) { const t0 = K.collapsed + .2; if (t < t0) return; const d = Math.min(t - t0, pebbleLand - t0); const y = 11.5 * (1 - (d / (pebbleLand - t0)) ** 2); PA.pebble.position.set(pebbleP.x, Math.max(.1, y), pebbleP.z); PA.pebble.rotation.set(t * 5, t * 3, 0); }
+const panthLight = (t, k = 1) => { PA.sunSpot.intensity = 3.5 * k; PA.beam.material.opacity = .085 * k * (1 + .06 * Math.sin(t * 1.3)); };
 
-// 1) HOOK "In 1859, the Sun sent a telegram.": CU the key clattering by itself, sparks; pull back -> operator gapes, aurora in the window.
+// 1) HOOK "This roof should have collapsed centuries ago.": worm's-eye up into the coffered dome + oculus, slow spin;
+//    a pebble drops, we tilt down to the startled tourist standing in the sunbeam.
 {
-  const A = R.frameAt(keyP, { size: .55, frac: .9, fov: 42, yaw: .35, dy: .2, screen: [.5, .62] });
-  const B = R.frameAt(V(.3, 1.35, -1.6), { size: 2.0, frac: .95, fov: 46, yaw: -.25, dy: .15, screen: [.5, .45] });
-  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.06, dur: 1.2, ease: R.ease.inOutSine }) },
-    { at: 1.15, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.06, dur: 1.2, ease: R.ease.inOutSine })(1.15), B, { dur: 1.5, ease: R.ease.inOutSine, drift: .03 }) }]);
+  const A = R.state([-1.2, 1.1, 2.4], [-.4, 27, -1.2], 66);
+  const B = R.state([-1.0, 1.2, 2.0], [.6, 27, -.4], 64);
+  const C = fc(V(-4.3, 0, -5.0), 1.66, { size: 'ms', yaw: .55, x: .5, fov: 46, eyeY: .34 });
+  const rig = R.chain([{ at: 0, rig: R.flyTo(A, B, { dur: 2.0, ease: R.ease.inOutSine, drift: .02 }) }, { at: K.ago - .25, rig: R.flyTo(B, C, { dur: .75, ease: R.ease.inOutSine, drift: .02 }) }]);
   shot(0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.2);
-    chatter(t, 1, 1.3);
-    act(OP, t, { expr: t < 1.1 ? 'neutral' : 'shocked', pose: t < 1.1 ? 'idle' : 'cheeks', gaze: 'D', hop: { t0: 1.15, h: .06 } });
-    act(OP2, t, { expr: 'worried', pose: 'idle', gaze: 'L' });
-    runCam(rig, T); post(t, 'hook');
-    return { focus: T < 1.4 ? keyP : headOf(OP), fx: OFFICE_FX };
+    reset(t, 'panth'); panthLight(t); pebble(t);
+    act(TOUR, t, { expr: t < pebbleLand ? 'happy' : 'shocked', pose: t < pebbleLand ? 'idle' : 'cheeks', gaze: 'U', hop: { t0: pebbleLand, h: .08 } });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [pebbleLand], { amp: .01 })); post(t, 'hook');
+    return { focus: T < K.ago ? 26 : headOf(TOUR), fx: PANTH_FX };
   }, { cut: true, name: 'hook' });
 }
-// 2) Observatory: crane down the sunbeam from the roof hatch onto Carrington sketching at the projection board.
+// 2) "The Pantheon in Rome. Nineteen hundred years old,": wide from the doorway — the tiny tourist in the light column.
 {
-  const t0 = K.on - .25;
-  const A = R.state([OBS[0] + .2, 3.3, OBS[2] + 2.6], [OBS[0], 2.6, OBS[2] - 2.4], 50);
-  const B = R.frameAt(W(OBS, .15, 1.35, .6), { size: 1.05, frac: .95, fov: 46, yaw: .55, dy: .15, screen: [.5, .45] });
-  const rig = R.flyTo(A, B, { dur: K.when - t0 + .2, ease: R.ease.inOutSine, drift: .03 });
+  const t0 = K.pantheon - .2;
+  const A = R.state([-.4, 1.3, 2.4], [-4.3, 3.2, -5.2], 56);
+  const B = R.state([-1.2, 1.5, 1.3], [-4.5, 3.6, -5.2], 54);
+  const rig = R.flyTo(A, B, { dur: K.andS - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'obs');
-    act(CAR, t, { expr: t > K.sketching ? 'happy' : 'neutral', pose: t > K.carrington ? 'think' : 'idle', gaze: t > K.sketching ? 'L' : '', talk: null });
-    keyOn(W(OBS, .3, 1.4, .7), { from: V(-.6, 1.6, 1.2), k: 3 });
-    runCam(rig, T); post(t, 'obs1');
-    return { focus: headOf(CAR), fx: { fog: { color: '#E9D9B6', density: .01, start: 6, max: .2 } } };
-  }, { cut: true, name: 'obs1', fx: 'interiorWarm' });
+    reset(t, 'panth'); panthLight(t);
+    act(TOUR, t, { expr: 'happy', pose: t > K.nineteen ? 'wave' : 'cheeks', gaze: 'U' });
+    runCam(rig, T); post(t, 'panth2');
+    return { focus: headOf(TOUR), fx: PANTH_FX };
+  }, { name: 'panth2', fx: 'interiorWarm' });
 }
-// 3) "two blinding white flashes burst out": CU board, the beads swell into white HDR flares; Carrington jolts.
+// 3) "...and still the biggest unreinforced concrete dome on Earth.": MCU tourist in awe, crane up the dome.
 {
-  const t0 = K.when - .05;
-  const A = R.frameAt(scrC, { size: .9, frac: .9, fov: 44, yaw: -.45, dy: .05, screen: [.45, .42] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.22, dur: K.five - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.andS - .15;
+  const A = fc(V(-4.3, 0, -5.0), 1.66, { size: 'mcu', yaw: .35, x: .5, fov: 44, eyeY: .33 });
+  const B = R.state([-2.2, 2.6, -1.2], [-1.2, 24, -5.5], 64);
+  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.06, dur: 1.2, ease: R.ease.inOutSine }) }, { at: K.biggest - t0 - .1, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.06, dur: 1.2, ease: R.ease.inOutSine })(K.biggest - t0 - .1), B, { dur: K.meanwhile - K.biggest, ease: R.ease.inOutSine, drift: .02 }) }]);
   shot(t0, (T, t) => {
-    reset(t, 'obs');
-    const k = easeOut(clamp((t - K.flashes + .1) / .25));
-    obsA.beads.forEach((b, i) => { const s = k * (1 + .15 * Math.sin(t * 30 + i)); b.scale.set(s, s, 1); });
-    bloom.strength = .4 + .9 * k; bloom.threshold = .8;
-    act(CAR, t, { expr: t > K.flashes ? 'shocked' : 'happy', pose: t > K.flashes ? 'cheeks' : 'think', gaze: 'L', hop: { t0: K.burst, h: .07 } });
-    runCam(rig, T); VFX.applyCam(cam, VFX.zoomPunch(t, K.burst, { amount: .07, hold: .25, release: .4 }));
-    flashExp(t, [K.burst], .18); post(t, 'obs2');
-    return { focus: scrC };
-  }, { name: 'obs2', travelBack: 0, travelArc: 0 });
+    reset(t, 'panth'); panthLight(t, 1.1);
+    act(TOUR, t, { expr: t < K.biggest ? 'happy' : 'shocked', pose: t < K.biggest ? 'idle' : 'cheeks', gaze: 'U', hop: { t0: K.biggest, h: .05 } });
+    runCam(rig, T); post(t, 'panth3');
+    return { focus: T < K.biggest - t0 ? headOf(TOUR) : 20, fx: PANTH_FX };
+  }, { name: 'panth3', fx: 'interiorWarm' });
 }
-// 4) "Five minutes later, they were gone. ... the first solar flare ever recorded.": he checks his watch, then holds up the sketch.
+// 4) "Meanwhile, our modern concrete": wide motorway overpass, traffic.
 {
-  const t0 = K.five - .15;
-  const A = fc(W(OBS, .45, 0, .78), CAR.hgt, { size: 'mcu', yaw: 2.2, x: .45, fov: 44, eyeY: .32 });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.14, dur: K.heres - t0, ease: R.ease.inOutSine });
+  const t0 = K.meanwhile - .15;
+  const A = R.state([BRG[0] + 11, 1.7, BRG[2] + 24], [BRG[0] - 1, 4.5, BRG[2] + 3], 52);
+  const B = R.state([BRG[0] + 8.5, 1.9, BRG[2] + 20], [BRG[0] + .4, 4.2, BRG[2] + 5], 50);
+  const rig = R.flyTo(A, B, { dur: K.starts - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'obs');
-    const k = 1 - easeIn(clamp((t - t0) / (K.gone - t0)));
-    obsA.beads.forEach(b => b.scale.set(k + .001, k + .001, 1));
-    act(CAR, t, { expr: t < K.gone ? 'worried' : t < K.first ? 'neutral' : 'happy', pose: t < K.gone ? 'hold' : t < K.first ? 'think' : 'hold_out', gaze: t < K.gone ? 'D' : '', hop: { t0: K.recorded, h: .05 } });
-    runCam(rig, T); post(t, 'obs3');
-    return { focus: headOf(CAR) };
-  }, { name: 'obs3', travelBack: 0 });
+    reset(t, 'brg');
+    act(ENG, t, { expr: 'neutral', pose: 'hips', gaze: 'L' });
+    runCam(rig, T); post(t, 'brg1');
+    return { focus: W(BRG, 1, 3, 7.5), fx: DAY_FX };
+  }, { name: 'brg1', fx: 'exteriorDay' });
 }
-// 5) "Seventeen hours later, the night sky caught fire.": tropical coast; tilt up from the sea as the aurora ignites.
-const auroraIgnite = (t, arr) => { const k = easeOut(clamp((t - K.seventeen) / (K.caught - K.seventeen + .5))); arr.forEach(a => a.material.uniforms.alpha.value = a.userData.a0 * (.08 + .92 * k)); return k; };
+// 5) "starts crumbling after a few decades.": CU pier, the crack races up, a chunk breaks off, rust rebar shows.
 {
-  const t0 = K.seventeen - .3;
-  const A = R.state([COAST[0] + 1, 1.2, COAST[2] + 14], [COAST[0] - 2, 1.4, COAST[2] - 20], 52);
-  const B = R.state([COAST[0] + 1, 1.6, COAST[2] + 13], [COAST[0] - 4, 14, COAST[2] - 30], 60);
-  const rig = R.flyTo(A, B, { dur: K.red - t0, ease: R.ease.inOutSine, drift: .02 });
+  const t0 = K.starts - .15;
+  const A = R.frameAt(W(BRG, 1.2, 3.0, 7.46), { size: 4.6, frac: .95, fov: 46, yaw: .3, dy: .1, screen: [.5, .5] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.12, dur: K.so - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'coast'); auroraIgnite(t, coastA.aur);
-    act(coastA.p1, t, { expr: t > K.caught ? 'shocked' : 'neutral', pose: t > K.caught ? 'cheeks' : 'idle', gaze: 'U', hop: { t0: K.caught + .1, h: .05 } });
-    act(coastA.p2, t, { expr: t > K.caught + .15 ? 'happy' : 'neutral', pose: t > K.caught + .15 ? 'point' : 'idle', gaze: 'U' });
-    runCam(rig, T); post(t, 'coast1');
-    return { focus: 40, fx: NIGHT_FX };
-  }, { fx: 'night', name: 'coast1' });
+    reset(t, 'brg');
+    const k = easeOut(clamp((t - K.crumbling + .05) / .7)); BA.crack.reveal(k, 1 + .6 * k); BA.crack2.reveal(easeOut(clamp((t - K.crumbling - .3) / .5)));
+    const d = t - (K.crumbling + .35); if (d > 0) { const y = BA.chunkHome.y - 4.9 * d * d; BA.chunk.position.set(BA.chunkHome.x + .3 * d, Math.max(.16, y), BA.chunkHome.z + .5 * d); BA.chunk.rotation.set(d * 3, 0, d * 2); }
+    act(ENG, t, { expr: t < K.crumbling + .4 ? 'worried' : 'shocked', pose: t < K.crumbling + .4 ? 'idle' : 'cheeks', hop: { t0: K.crumbling + .4, h: .09 } });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.crumbling + .35, K.crumbling + .95]));
+    post(t, 'brg2');
+    return { focus: W(BRG, 1.2, 3, 7.5), fx: DAY_FX };
+  }, { name: 'brg2', fx: 'exteriorDay', travelBack: 0 });
 }
-// 6) "Red and green auroras glowed as far south as Cuba.": glide along the palms to the fort and lighthouse.
+// 6) "So what on Earth did the Romans know that we don't?": MCU engineer, scratches head, question mark.
 {
-  const t0 = K.red - .2;
-  const A = R.state([COAST[0] + 5, 2.2, COAST[2] + 9], [COAST[0] - 4, 6, COAST[2] - 20], 54);
-  const B = R.state([COAST[0] - 2, 1.4, COAST[2] + 6], [COAST[0] - 14, 6.5, COAST[2] - 26], 48);
-  const rig = R.flyTo(A, B, { dur: K.inR - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
+  const t0 = K.so - .15;
+  const A = fc(W(BRG, 3.1, 0, 9.8), 1.74, { size: 'mcu', yaw: .5, x: .5, fov: 44, eyeY: .33 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.forY - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'coast');
-    coastA.light.material.color.setScalar(2 + 1.5 * Math.max(0, Math.sin(t * 2.4)));
-    act(coastA.p1, t, { expr: 'happy', pose: 'cheeks', gaze: 'U' });
-    act(coastA.p2, t, { expr: 'happy', pose: 'point', gaze: 'U' });
-    runCam(rig, T); post(t, 'coast2');
-    return { focus: 30, fx: NIGHT_FX };
-  }, { fx: 'night', name: 'coast2' });
+    reset(t, 'brg'); BA.crack.reveal(1, 1.6); BA.crack2.reveal(1); BA.chunk.visible = false;
+    act(ENG, t, { expr: t < K.romans ? 'worried' : t < K.dont ? 'neutral' : 'smug', pose: t < K.romans ? 'think' : 'shrug', talk: null, gaze: t > K.know ? 'U' : '' });
+    runCam(rig, T); post(t, 'brg3');
+    return { focus: headOf(ENG), fx: DAY_FX };
+  }, { name: 'brg3', fx: 'exteriorDay' });
 }
-// 7) "In the Rocky Mountains, gold miners woke up in the middle of the night, saw the glow,": wide peaks -> push to camp.
+// 7) "For years, scientists stared at one strange clue:": lab wide, scientist bends to the microscope.
 {
-  const t0 = K.inR - .15;
-  const A = R.state([CAMP[0] + 6, 4.5, CAMP[2] + 10], [CAMP[0] - 3, 6, CAMP[2] - 30], 56);
-  const B = fc(V(CAMP[0] + .9, 0, CAMP[2] + .9), 1.72, { size: 'ms', yaw: .35, x: .55, fov: 46, eyeY: .34, height: 'low' });
-  const rig = R.chain([{ at: 0, rig: R.flyTo(A, B, { dur: K.woke - t0 + .1, ease: R.ease.inOutSine, drift: .03 }) },
-    { at: K.saw - t0, rig: R.flyTo(B, R.state(B.pos.map((v, i) => v + [0, -.15, .3][i]), [CAMP[0] - 1, 4.5, CAMP[2] - 12], 50), { dur: .9, ease: R.ease.inOutSine, drift: .03 }) }]);
+  const t0 = K.forY - .15;
+  const A = R.frameAt(W(LAB, -.7, 1.25, -1.5), { size: 2.6, frac: .95, fov: 48, yaw: .6, dy: .15, screen: [.5, .46] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.14, dur: K.tiny - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'camp');
-    act(M1, t, { expr: t < K.woke ? 'sleepy' : t < K.saw ? 'shocked' : 'happy', pose: t < K.woke ? 'idle' : t < K.saw ? 'cheeks' : 'point', gaze: t > K.saw ? 'U' : '', hop: { t0: K.woke, h: .09 }, blink: t > K.woke });
-    act(M2, t, { expr: t < K.saw + .2 ? 'sleepy' : 'shocked', pose: 'idle', gaze: t > K.saw + .2 ? 'U' : '' });
-    keyOn(W(CAMP, .6, 1.2, .8), { from: V(-.4, .5, .3), k: 2.5, color: '#FF9A40' });
-    runCam(rig, T); post(t, 'camp1');
-    return { focus: headOf(M1), fx: NIGHT_FX };
-  }, { fx: 'night', name: 'camp1' });
+    reset(t, 'lab');
+    act(SCI, t, { expr: t < K.stared ? 'neutral' : t < K.strange ? 'think' : 'worried', pose: t < K.stared ? 'idle' : 'think', lean: t > K.stared ? 10 : 0, gaze: 'D' });
+    runCam(rig, T); post(t, 'lab1');
+    return { focus: headOf(SCI), fx: LAB_FX };
+  }, { name: 'lab1', fx: 'interiorWarm' });
 }
-// 8) "...and started making breakfast.": low CU on the pan; eggs pop in, the miner beams with his coffee.
+// 8) "...tiny white lumps scattered all through the old concrete.": CU monitor, yellow rings pop around the lumps.
+const scrC = LA.screenC();
 {
-  const t0 = K.started - .15;
-  const panP = W(CAMP, .85, .14, .55);
-  const A = R.frameAt(panP, { size: .9, frac: .9, fov: 44, yaw: .2, dy: .45, screen: [.5, .62] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.then - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.tiny - .15;
+  const A = R.frameAt(scrC, { size: 1.05, frac: .95, fov: 42, yaw: .15, dy: .05, screen: [.5, .48] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.14, dur: K.everyone - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'camp');
-    campA.eggs.forEach((e, i) => { const k = clamp((t - K.breakfast - i * .12) / .2); e.scale.setScalar(.001 + (k < 1 ? easeOut(k) * 1.15 : 1)); });
-    act(M1, t, { expr: 'happy', pose: t > K.breakfast ? 'hold_out' : 'hold', gaze: 'D' });
-    act(M2, t, { expr: 'sleepy', pose: 'idle' });
-    keyOn(panP, { from: V(-.3, .5, .2), k: 2.5, color: '#FF9A40' });
-    runCam(rig, T); post(t, 'camp2');
-    return { focus: panP, fx: NIGHT_FX };
-  }, { fx: 'night', name: 'camp2' });
+    reset(t, 'lab');
+    LA.rings.forEach((r, i) => { const k = clamp((t - K.lumps - i * .14) / .18); r.scale.setScalar(.001 + (k < 1 ? easeOut(k) * 1.3 : 1 + .06 * Math.sin(t * 8 + i))); });
+    runCam(rig, T); post(t, 'lab2');
+    return { focus: scrC, fx: LAB_FX };
+  }, { name: 'lab2', fx: 'interiorWarm' });
 }
-// 9) "Then the telegraphs went crazy.": office, everything chatters; push across the desk.
+// 9) "Everyone assumed it was just sloppy mixing.": Roman site, the builder flings lime lumps in carelessly.
+const lumpArc = (t, i, tA) => { const d = t - tA; if (d < 0 || d > .9) return null; const a = W(SITE, -2.2, .5, -.4), b = W(SITE, -1.2 + (i - 3) * .5, 2.9, -3.4); return a.clone().lerp(b, d / .9).add(V(0, 1.6 * Math.sin(PI * d / .9), 0)); };
+{
+  const t0 = K.everyone - .15;
+  const A = R.frameAt(W(SITE, -1.1, 1.0, .3), { size: 3.0, frac: .95, fov: 48, yaw: .25, dy: .1, screen: [.5, .5] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.1, dur: K.lazy - t0 + .3, ease: R.ease.inOutSine });
+  shot(t0, (T, t) => {
+    reset(t, 'site');
+    SA.lumps.forEach((l, i) => { const p = lumpArc(t, i, K.sloppy - .1 + i * .16); if (p) { l.position.copy(p).sub(V(...SITE)); l.rotation.set(t * 6, t * 4, 0); } });
+    const sw = Math.floor((t - t0) * 3.2) % 2; B1.position.set(-.3, 0, .5); B2.position.set(-1.9, 0, .1);
+    act(B1, t, { expr: 'happy', pose: sw ? 'swing_up' : 'swing_down', talk: null });
+    act(B2, t, { expr: 'sleepy', pose: 'idle', lean: -6 });
+    runCam(rig, T); post(t, 'site1');
+    return { focus: headOf(B1), fx: SITE_FX };
+  }, { name: 'site1', fx: 'exteriorDay' });
+}
+// 10) "Lazy Romans, right?": hard cut MCU on the dozing builder leaning on his shovel; he cracks one eye open.
+{
+  const t0 = K.lazy - .12;
+  const A = fc(W(SITE, -1.5, 0, .6), 1.66, { size: 'mcu', yaw: -.35, x: .5, fov: 42, eyeY: .33 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.1, dur: K.then - t0 + .3, ease: R.ease.inOutSine });
+  shot(t0, (T, t) => {
+    reset(t, 'site');
+    act(B2, t, { expr: t < K.right ? 'sleepy' : 'smug', pose: t < K.right ? 'idle' : 'shrug', lean: -10, gaze: t > K.right ? 'R' : '' });
+    runCam(rig, T); VFX.applyCam(cam, VFX.zoomPunch(t, K.right, { amount: .05, hold: .3, release: .4 }));
+    post(t, 'site2');
+    return { focus: headOf(B2), fx: SITE_FX };
+  }, { cut: true, name: 'site2', fx: 'exteriorDay' });
+}
+// 11) "Then, in twenty twenty-three, a team at MIT looked closer.": MCU scientist, she leans into the microscope.
 {
   const t0 = K.then - .15;
-  const A = R.frameAt(V(.2, 1.1, -1.7), { size: 1.6, frac: .95, fov: 48, yaw: .3, dy: .25, screen: [.5, .45] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.12, dur: K.wires - t0 + .3, ease: R.ease.inOutSine });
+  const A = fc(W(LAB, -1.05, 0, -1.05), 1.66, { size: 'mcu', yaw: 1.0, x: .45, fov: 44, eyeY: .33 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.08, dur: K.lumps2 - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.3);
-    chatter(t, 1, t > K.crazy ? 2.2 : 1.2);
-    act(OP, t, { expr: 'worried', pose: 'cheeks', gaze: 'D', shake: { t0: K.crazy, amp: .008 } });
-    act(OP2, t, { expr: t > K.crazy ? 'shocked' : 'worried', pose: t > K.crazy ? 'cheeks' : 'idle', hop: { t0: K.crazy, h: .06 } });
-    runCam(rig, T, R.dutch(t, .07, K.crazy, .4)); VFX.applyCam(cam, VFX.screenShake(t, [K.crazy]));
-    post(t, 'wires1');
-    return { focus: V(.3, 1.2, -1.5), fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'wires1' });
+    reset(t, 'lab');
+    act(SCI, t, { expr: t < K.looked ? 'happy' : 'think', pose: t < K.looked ? 'gesture' : 'pinch', lean: t > K.looked ? 12 : 0, talk: t < K.looked ? TALK : null, gaze: t > K.looked ? 'L' : '' });
+    keyOn(headOf(SCI), { from: V(.6, .6, .9), k: 2.5, color: '#E8F2FF' });
+    runCam(rig, T); post(t, 'lab3');
+    return { focus: headOf(SCI), fx: LAB_FX };
+  }, { name: 'lab3', fx: 'interiorWarm' });
 }
-// 10) "Wires sparked. Operators got shocks.": tilt up the wall along the sparking wire, then down to the jolted operator.
+// 12) "The lumps weren't mistakes. They were medicine.": the screen zooms into one lump; a first-aid cross pops on
+//     "medicine"; quick glide to the scientist's delighted face.
 {
-  const t0 = K.wires - .1;
-  const A = R.state([.9, 1.6, .4], [.5, 2.6, -2.5], 50);
-  const B = fc(V(1.35, 0, -.95), 1.66, { size: 'mcu', yaw: -.3, x: .5, fov: 46, eyeY: .36 });
-  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 50, scale: 1.05, dur: 1.2, ease: R.ease.inOutSine }) },
-    { at: K.operators - t0 - .25, rig: R.flyTo(A, B, { dur: .5, ease: R.ease.inOutSine, drift: .03 }) }]);
+  const t0 = K.lumps2 - .15;
+  const A = R.frameAt(scrC, { size: .9, frac: .95, fov: 42, yaw: -.1, dy: .05, screen: [.5, .48] });
+  const B = fc(W(LAB, -1.05, 0, -1.05), 1.66, { size: 'mcu', yaw: .45, x: .5, fov: 44, eyeY: .33 });
+  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.08, dur: 1.4, ease: R.ease.inOutSine }) }, { at: K.they - t0 - .35, rig: R.flyTo(A, B, { dur: .55, ease: R.ease.inOutSine, drift: .03 }) }]);
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.3); chatter(t, 1, 2);
-    act(OP2, t, { expr: t > K.shocks ? 'shocked' : 'worried', pose: t > K.shocks ? 'cheeks' : 'idle', hop: { t0: K.shocks, h: .1 }, shake: { t0: K.shocks, t1: K.shocks + .6, amp: .02, hz: 18 } });
-    act(OP, t, { expr: 'worried', pose: 'idle' });
-    keyOn(V(1.35, 1.3, -.95), { from: V(.3, .4, .9), k: 3, color: '#BFEFFF' });
-    keyL.intensity *= t > K.shocks && t < K.shocks + .5 ? 1 + 3 * (hash(Math.floor(t * 20)) > .5) : 1;
-    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.sparked, K.shocks]));
-    flashExp(t, [K.sparked, K.shocks], .12); post(t, 'wires2');
-    return { focus: T < K.operators - t0 ? V(.6, 2.7, -2.5) : headOf(OP2), fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'wires2' });
+    reset(t, 'lab');
+    const z = easeOut(clamp((t - t0) / 1.2)), rep = 1 - .72 * z, [u, v] = LA.lumpUV[1]; LA.microT.repeat.set(rep, rep); LA.microT.offset.set(u * (1 - rep), (1 - v) * (1 - rep));
+    const c = clamp((t - K.medicine + .05) / .2); LA.monCross.scale.setScalar(.001 + (c < 1 ? easeOut(c) * 1.2 : 1));
+    act(SCI, t, { expr: t < K.medicine ? 'shocked' : 'laugh', pose: t < K.medicine ? 'cheeks' : 'raise', hop: { t0: K.medicine, h: .07 }, gaze: '' });
+    keyOn(headOf(SCI), { from: V(.6, .6, .9), k: 2.5, color: '#E8F2FF' });
+    runCam(rig, T); post(t, 'lab4');
+    return { focus: T < K.they - t0 ? scrC : headOf(SCI), fx: LAB_FX };
+  }, { name: 'lab4', fx: 'interiorWarm', travelBack: 0 });
 }
-// 11) "Paper tape caught fire.": CU the register; the tape tip catches fire.
-const tapeFlame = P.addFlame(OA.reg, .78, .06, .08, .001, { glow: .8 }); const tapeFlameMax = .07;
+// 13) "The Romans mixed in quicklime while it was scorching hot.": the builder tips quicklime into the pit; steam erupts.
 {
-  const t0 = K.paper - .15;
-  const A = R.frameAt(tapeP, { size: .5, frac: .9, fov: 42, yaw: .5, dy: .12, screen: [.5, .5] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.15, dur: K.andB - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.romansH - .15;
+  const A = R.frameAt(W(SITE, 1.1, .9, .4), { size: 3.0, frac: .95, fov: 48, yaw: .7, dy: .3, screen: [.5, .5] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.12, dur: K.that - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.1); chatter(t, 1, 2);
-    const k = easeOut(clamp((t - K.fire + .1) / .3)); tapeFlame.userData.h = .001 + tapeFlameMax * k; tapeFlame.visible = k > .01; tapeFlame.userData.glow && (tapeFlame.userData.glow.visible = k > .01);
-    keyOn(tapeP, { from: V(.3, .4, .5), k: 2 + 6 * k, color: '#FFB050' });
-    runCam(rig, T); post(t, 'wires3');
-    return { focus: tapeP, fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'wires3' });
+    reset(t, 'site');
+    const h = easeOut(clamp((t - K.scorching) / .3)); SA.slurryM.emissiveIntensity = .35 + .9 * h;
+    act(B1, t, { expr: t < K.scorching ? 'happy' : 'shocked', pose: t < K.quicklime ? 'carry' : t < K.scorching ? 'hold_out' : 'cheeks', hop: { t0: K.scorching, h: .1 }, lean: t > K.scorching ? -10 : 0 });
+    act(B2, t, { expr: t < K.scorching + .1 ? 'sleepy' : 'shocked', pose: t < K.scorching + .1 ? 'idle' : 'cheeks', hop: { t0: K.scorching + .1, h: .08 } });
+    keyOn(SA.pitP, { from: V(0, 1.2, .8), k: 2 + 4 * h, color: '#FFE2B0' });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.scorching]));
+    post(t, 'site3');
+    return { focus: headOf(B1), fx: SITE_FX };
+  }, { name: 'site3', fx: 'exteriorDay' });
 }
-// 12) "And in Boston, operators tried something strange.": MCU the Boston operator, sly idea, finger up.
+// 14) "That left little pockets of calcium, like tiny first-aid kits.": inside the block; lumps glow, first-aid icons pop.
+const kitPop = (t, t0) => MA.kits.forEach((k, i) => { const c = clamp((t - t0 - i * .07) / .18); k.scale.setScalar(.001 + (c < 1 ? easeOut(c) * 1.1 : .9 + .04 * Math.sin(t * 6 + i))); });
 {
-  const t0 = K.andB - .15;
-  const A = fc(V(-.15, 0, -.95), 1.7, { size: 'mcu', yaw: .35, x: .48, fov: 44, eyeY: .34 });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.they - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.that - .15;
+  const A = R.state([MICRO[0] + 1.5, 2.0, MICRO[2] + 8.5], [MICRO[0], 2.3, MICRO[2]], 46);
+  const B = R.state([MICRO[0] - .6, 2.4, MICRO[2] + 7.0], [MICRO[0], 2.3, MICRO[2]], 46);
+  const rig = R.flyTo(A, B, { dur: K.now - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.0); chatter(t, .6, 1.5);
-    act(OP, t, { expr: t > K.strange - .3 ? 'smug' : 'neutral', pose: t > K.strange - .3 ? 'point' : 'think', talk: TALK, gaze: t > K.strange ? 'R' : '' });
-    act(OP2, t, { expr: 'worried', pose: 'idle', gaze: 'L' });
-    runCam(rig, T); post(t, 'boston1');
-    return { focus: headOf(OP), fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'boston1' });
+    reset(t, 'micro');
+    const g = clamp((t - K.pockets) / .4); MA.lumps.forEach((l, i) => l.scale.copy(lumpS0[i]).multiplyScalar(1 + .12 * g * Math.max(0, Math.sin((t - K.pockets) * 6 - i))));
+    if (t > K.first - .05) kitPop(t, K.first - .05);
+    bloom.strength = .5; bloom.threshold = .9;
+    runCam(rig, T); post(t, 'micro1');
+    return { focus: MK, fx: MICRO_FX };
+  }, { name: 'micro1', fx: 'off' });
 }
-// 13) "They unplugged their batteries, and kept chatting with Portland, Maine,": CU the jars, the lead is pulled; glide to the key — it keeps working.
+// 15) "Now watch closely. A crack forms.": push in; the crack shoots down from the top edge.
 {
-  const t0 = K.they - .1;
-  const batP = V(.85, .95, -1.95);
-  const A = R.frameAt(batP, { size: .6, frac: .9, fov: 42, yaw: -.25, dy: .25, screen: [.5, .5] });
-  const B = R.frameAt(keyP, { size: .55, frac: .9, fov: 44, yaw: 1.15, dy: .2, screen: [.5, .55] });
-  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.06, dur: 1.3, ease: R.ease.inOutSine }) },
-    { at: K.chatting - t0 - .35, rig: R.flyTo(A, B, { dur: .7, ease: R.ease.inOutSine, drift: .03 }) }]);
+  const t0 = K.now - .15;
+  const A = R.state([MICRO[0] - .4, 2.8, MICRO[2] + 6.0], [MICRO[0] + .1, 2.8, MICRO[2]], 46);
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.12, dur: K.rainwater - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.2);
-    const u = easeOut(clamp((t - K.unplugged) / .3)); OA.leadEnd.position.copy(OA.leadHome).add(V(-.12 * u, .22 * u, .12 * u)); OA.updateLead();
-    chatter(t, t > K.chatting - .3 ? 1 : .4, 1.4);
-    act(OP, t, { expr: t > K.chatting ? 'laugh' : 'smug', pose: 'idle' });
-    runCam(rig, T); post(t, 'boston2');
-    return { focus: T < K.chatting - t0 - .2 ? batP : keyP, fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'boston2' });
+    reset(t, 'micro');
+    MA.crack.reveal(easeOut(clamp((t - K.crack) / .35)), 1);
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.crack]), VFX.zoomPunch(t, K.crack, { amount: .05, hold: .25, release: .4 }));
+    flashExp(t, [K.crack], .1); post(t, 'micro2');
+    return { focus: MA.crack.pointAt(.3).add(V(...MICRO)), fx: MICRO_FX };
+  }, { name: 'micro2', fx: 'off' });
 }
-// 14) "...for two hours, powered by the sky alone.": wide, the operator leans back tapping happily; tilt up to the aurora window.
+// 16) "Rainwater seeps in. It hits a lump, and dissolves it.": drops fall from the cartoon cloud and run down the crack.
+const dropAt = (t, i, tA) => { const d = t - tA - i * .14; if (d < 0) return null; const top = MA.crack.pointAt(0); if (d < .35) return top.clone().add(V(0, 1.6 * (1 - d / .35), .12)); const u = Math.min(MA.crackU, (d - .35) * .55); return MA.crack.pointAt(u).add(V(0, 0, .12)); };
 {
-  const t0 = K.two2 - .3;
-  const A = R.frameAt(V(.2, 1.2, -1.4), { size: 2.2, frac: .95, fov: 48, yaw: -.35, dy: .1, screen: [.5, .5] });
-  const B = R.state([.7, 1.4, .6], [1.25, 2.2, -2.8], 46);
-  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.05, dur: 1.4, ease: R.ease.inOutSine }) },
-    { at: K.powered - t0 - .1, rig: R.flyTo(R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.05, dur: 1.4, ease: R.ease.inOutSine })(K.powered - t0 - .1), B, { dur: 1.1, ease: R.ease.inOutSine, drift: .03 }) }]);
+  const t0 = K.rainwater - .15;
+  const A = R.state([MICRO[0] + .8, 4.2, MICRO[2] + 5.0], [MICRO[0] - .1, 3.6, MICRO[2]], 46);
+  const B = R.state([MICRO[0] + 1.4, 2.4, MICRO[2] + 4.0], [MICRO[0] + .45, 1.9, MICRO[2]], 44);
+  const rig = R.flyTo(A, B, { dur: K.calcium2 - t0 + .2, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, 1.6);
-    OA.leadEnd.position.copy(OA.leadHome).add(V(-.12, .22, .12)); OA.updateLead();
-    chatter(t, 1, 1);
-    act(OP, t, { expr: 'happy', pose: 'hips', lean: -8, talk: TALK });
-    act(OP2, t, { expr: t > K.sky ? 'shocked' : 'happy', pose: t > K.sky ? 'point' : 'idle', gaze: 'U' });
-    runCam(rig, T); post(t, 'boston3');
-    return { focus: T < K.powered - t0 ? headOf(OP) : 3.4, fx: OFFICE_FX };
-  }, { cut: true, fx: 'interiorWarm', name: 'boston3' });
+    reset(t, 'micro'); MA.crack.reveal(1, 1.15);
+    MA.drops.forEach((d, i) => { const p = dropAt(t, i, K.rainwater - .05); if (p) { d.visible = true; d.position.copy(p); } });
+    const s = 1 - .75 * easeIn(clamp((t - K.dissolves) / .5)); MA.key.scale.copy(lumpS0[0]).multiplyScalar(s);
+    runCam(rig, T); post(t, 'micro3');
+    return { focus: T < 1.2 ? MA.crack.pointAt(.1).add(V(...MICRO)) : MK, fx: MICRO_FX };
+  }, { name: 'micro3', fx: 'off' });
 }
-// 15) "Here's how. The Sun had thrown a giant cloud of charged gas at Earth.": space wide; the CME launches and flies to Earth.
-const sunP = spaceA.sun.getWorldPosition(V(0, 0, 0)), earthP = spaceA.earth.getWorldPosition(V(0, 0, 0));
-const cmeAt = t => { const u = clamp((t - K.thrown) / (K.shook - K.thrown + .05)); return { u, p: sunP.clone().lerp(earthP, easeIn(u * .9 + .1 * u * u)).add(V(0, 0, 0)) }; };
-function cmeUpdate(t) { const c = cmeAt(t); spaceA.cme.visible = t > K.thrown - .05 && c.u < 1; spaceA.cme.position.copy(c.p); spaceA.cme.scale.setScalar(.4 + 1.2 * c.u); spaceA.cme.rotation.x = t * .5; return c; }
+// 17) "The calcium flows into the crack and turns back into stone.": glowing calcium streams along; crystals grow.
 {
-  const t0 = K.heres - .2;
-  const A = R.state([SPACE[0] + 30, 6, SPACE[2] + 60], [SPACE[0] + 8, 15, SPACE[2] - 30], 60);
-  const B = R.state([SPACE[0] + 30, 3, SPACE[2] + 34], [SPACE[0] + 18, 5, SPACE[2] - 6], 54);
-  const rig = R.flyTo(A, B, { dur: K.shook - t0, ease: R.ease.inOutSine, drift: .02 });
+  const t0 = K.calcium2 - .15;
+  const A = R.state([MICRO[0] + 1.8, 2.2, MICRO[2] + 4.4], [MICRO[0] + .3, 2.4, MICRO[2]], 46);
+  const B = R.state([MICRO[0] - 1.2, 2.8, MICRO[2] + 4.8], [MICRO[0] + .1, 2.7, MICRO[2]], 48);
+  const rig = R.flyTo(A, B, { dur: K.the3 - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'space'); cmeUpdate(t);
-    bloom.strength = .7; bloom.threshold = .9;
-    runCam(rig, T); post(t, 'space1');
-    return { focus: 40, fx: { fog: { enabled: false } } };
-  }, { fx: 'off', name: 'space1' });
+    reset(t, 'micro'); MA.crack.reveal(1, 1.15); MA.key.scale.copy(lumpS0[0]).multiplyScalar(.25);
+    MA.ions.forEach((s, i) => { if (t < K.flows - .2) return; const u = (((t - K.flows) * .35 + i / MA.ions.length) % 1 + 1) % 1; const p = MA.crack.pointAt(MA.crackU * (1 - u)).add(V(0, 0, .08)); s.position.copy(p); s.scale.setScalar(.22 + .06 * Math.sin(t * 9 + i)); s.material.opacity = .9; });
+    MA.crystals.forEach(c => { const k = clamp((t - K.turns - (1 - c.userData.u) * .5) / .35); c.scale.setScalar(.001 + easeOut(k)); });
+    bloom.strength = .6; bloom.threshold = .85;
+    runCam(rig, T); post(t, 'micro4');
+    return { focus: MA.crack.pointAt(.4).add(V(...MICRO)), fx: MICRO_FX };
+  }, { name: 'micro4', fx: 'off' });
 }
-// 16) "It shook Earth's magnetic field, and a shaking magnet": close on Earth; the cloud hits, field lines wobble.
+// 18) "The crack seals itself.": the crack closes, sparkle; the lump is a little smaller.
 {
-  const t0 = K.shook - .25;
-  const A = R.state([SPACE[0] + 14, 2.5, SPACE[2] + 17], [SPACE[0] + 22, 0, SPACE[2]], 48);
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.12, dur: K.pushes - t0 + .4, ease: R.ease.inOutSine });
+  const t0 = K.the3 - .15;
+  const A = R.state([MICRO[0] + .3, 2.6, MICRO[2] + 7.2], [MICRO[0] + .2, 2.6, MICRO[2]], 46);
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.08, dur: K.test - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'space'); cmeUpdate(t);
-    const d = t - K.shook, w = d > 0 ? Math.exp(-d * 1.2) * Math.sin(d * 14) : 0;
-    spaceA.field.scale.set(1 - .12 * w - .1 * clamp(d * 3) , 1 + .08 * w, 1 - .05 * w);
-    bloom.strength = .7 + .6 * Math.max(0, w); bloom.threshold = .9;
-    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.shook]));
-    post(t, 'space2');
-    return { focus: earthP, fx: { fog: { enabled: false } } };
-  }, { fx: 'off', name: 'space2' });
+    reset(t, 'micro'); MA.key.scale.copy(lumpS0[0]).multiplyScalar(.6);
+    const c = easeInOut(clamp((t - K.seals + .15) / .35)); MA.crack.reveal(1, 1.15 * (1 - c) + .001);
+    MA.crystals.forEach(x => x.scale.setScalar(.001 + (1 - c * .6)));
+    bloom.strength = .6; bloom.threshold = .85;
+    runCam(rig, T); post(t, 'micro5');
+    return { focus: MA.crack.pointAt(.4).add(V(...MICRO)), fx: MICRO_FX };
+  }, { cut: true, name: 'micro5', fx: 'off' });
 }
-// 17) "...pushes electricity through any long wire,": the telegraph line under the aurora; current pulses race along it.
+function easeInOut(x) { return x * x * (3 - 2 * x); }
+// 19) "The team put it to the test: cracked samples, running water.": the two samples under running taps.
+const tapRun = (t, s, leak) => { s.water.visible = true; s.drops.forEach((d, i) => { if (!leak) return; const u = ((t * 1.6 + i / 3) % 1); d.visible = true; d.position.set(.13, .1 - u * .05, .1); }); s.pool.scale.set(1, 1, 1); };
 {
-  const t0 = K.pushes - .25;
-  const wp = campA.wire;
-  const A = R.state([CAMP[0] + 2, 3.5, CAMP[2] + 7], [CAMP[0] + 14, 5, CAMP[2] - 8], 56);
-  const B = R.state([CAMP[0] + 8, 4.5, CAMP[2] + 3], [CAMP[0] + 30, 5, CAMP[2] - 26], 50);
-  const rig = R.flyTo(A, B, { dur: K.dynamo - t0 + .2, ease: R.ease.inOutSine, drift: .03 });
+  const t0 = K.test - .15;
+  const A = R.frameAt(W(LAB, 1.65, 1.3, -1.85), { size: 1.6, frac: .95, fov: 46, yaw: -.35, dy: .1, screen: [.5, .5] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.12, dur: K.two - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'camp');
-    const L = wp.length;
-    campA.pulses.forEach((p, i) => { const u = (((t - K.pushes) * .55 + i / campA.pulses.length) % 1 + 1) % 1; if (t < K.pushes - .1) return; const f = u * (L - 1), j = Math.floor(f); p.visible = true; p.position.copy(wp[j]).lerp(wp[Math.min(L - 1, j + 1)], f - j).add(V(0, 0, 0)); p.scale.setScalar(1.1 + .3 * Math.sin(t * 20 + i)); });
-    act(M1, t, { expr: 'shocked', pose: 'point', gaze: 'U' }); act(M2, t, { expr: 'happy', pose: 'cheeks', gaze: 'U' });
-    runCam(rig, T); post(t, 'line');
-    return { focus: 14, fx: NIGHT_FX };
-  }, { fx: 'night', name: 'line' });
+    reset(t, 'lab');
+    if (t > K.running - .1) LA.samples.forEach(s => tapRun(t, s, true));
+    SCI.position.set(2.7, 0, -1.25);
+    act(SCI, t, { expr: t < K.cracked ? 'happy' : 'smug', pose: t < K.cracked ? 'gesture' : 'point', talk: TALK, gaze: 'L' });
+    runCam(rig, T); post(t, 'lab5');
+    return { focus: W(LAB, 1.65, 1.2, -1.85), fx: LAB_FX };
+  }, { name: 'lab5', fx: 'interiorWarm' });
 }
-// 18) "...just like the dynamo on a bicycle.": the wheel spins, the dynamo whirs, the lamp lights up.
+// 20) "Two weeks later, the cracks had closed.": the calendar flips 1 -> 14, glide down onto sample A: dry, sealed.
 {
-  const t0 = K.dynamo - .25;
-  const c = V(DYN[0], .5, DYN[2]);
-  const A = R.frameAt(c, { size: .85, frac: .85, fov: 40, yaw: 1.25, dy: .08, screen: [.5, .5] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 40, scale: 1.12, dur: K.inE - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.two - .15;
+  const calC = LA.calC();
+  const A = R.frameAt(calC, { size: .9, frac: .95, fov: 44, yaw: .1, dy: .05, screen: [.5, .45] });
+  const B = R.frameAt(W(LAB, 1.35, 1.2, -1.85), { size: .7, frac: .95, fov: 44, yaw: -.2, dy: .15, screen: [.5, .5] });
+  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.05, dur: 1, ease: R.ease.inOutSine }) }, { at: K.cracks - t0 - .3, rig: R.flyTo(A, B, { dur: .55, ease: R.ease.inOutSine, drift: .03 }) }]);
   shot(t0, (T, t) => {
-    reset(t, 'dyn');
-    const sp = clamp((t - t0) / .5); dynA.spin.rotation.z = -(t - t0) * 9 * sp; dynA.roller.rotation.y = (t - t0) * 60;
-    const k = easeOut(clamp((t - K.bicycle + .25) / .2)); dynA.lens.material.color.setRGB(3 * k, 2.6 * k, 1.8 * k); dynA.lampSpr.material.opacity = .9 * k; dynA.lampL.intensity = 4 * k;
-    bloom.strength = .5 + .4 * k; bloom.threshold = .9;
-    runCam(rig, T); post(t, 'dyn');
-    return { focus: c, fx: { fog: { enabled: false } } };
-  }, { cut: true, fx: 'interiorWarm', name: 'dyn' });
+    reset(t, 'lab');
+    for (let d = 1; d < 14; d++) { const k = clamp((t - K.two - (d - 1) * .055) / .12); LA.pages[d].rotation.x = -k * 2.9; }
+    LA.samples[0].water.visible = true; LA.samples[0].cr.visible = t < K.closed;
+    tapRun(t, LA.samples[1], true);
+    runCam(rig, T); post(t, 'lab6');
+    return { focus: T < K.cracks - t0 ? calC : W(LAB, 1.35, 1.2, -1.85), fx: LAB_FX };
+  }, { name: 'lab6', fx: 'interiorWarm', travelBack: 0 });
 }
-// 19) "In 1859, the worst it could do was burn some paper.": CU the charred, smoking tape; the operator dabs his brow.
+// 21) "Normal concrete? Still leaking.": hard cut, CU sample B dribbling into its tray; the scientist pulls a face.
 {
-  const t0 = K.inE - .15;
-  const A = R.frameAt(tapeP, { size: .7, frac: .9, fov: 42, yaw: .2, dy: .2, screen: [.5, .58] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 42, scale: 1.1, dur: K.today - t0 + .3, ease: R.ease.inOutSine });
+  const t0 = K.normal - .15;
+  const A = R.frameAt(W(LAB, 2.05, 1.25, -1.85), { size: 1.0, frac: .95, fov: 44, yaw: -.55, dy: .1, screen: [.45, .55] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.1, dur: K.sea0 - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, .9);
-    OA.burnt.material.opacity = 1;
-    act(OP, t, { expr: 'worried', pose: 'idle', gaze: 'D' });
-    runCam(rig, T); post(t, 'endA');
-    return { focus: tapeP, fx: OFFICE_FX };
-  }, { cut: true, fx: 'interiorWarm', name: 'endA' });
+    reset(t, 'lab');
+    for (let d = 1; d < 14; d++) LA.pages[d].rotation.x = -2.9;
+    LA.samples[0].water.visible = true; LA.samples[0].cr.visible = false;
+    tapRun(t, LA.samples[1], true); LA.samples[1].pool.scale.set(1.4 + .3 * clamp((t - K.normal) / 1.2), 1, 1.4 + .3 * clamp((t - K.normal) / 1.2));
+    SCI.position.set(2.55, 0, -1.2);
+    act(SCI, t, { expr: t < K.still ? 'neutral' : 'smug', pose: t < K.still ? 'hips' : 'shrug', gaze: 'L' });
+    runCam(rig, T); post(t, 'lab7');
+    return { focus: W(LAB, 2.0, 1.2, -1.85), fx: LAB_FX };
+  }, { cut: true, name: 'lab7', fx: 'interiorWarm' });
 }
-// 20) "Today, it would hit power grids and satellites.": Earth's night side; the city lights stutter out, satellites spark.
+// 22) "Two thousand years ago, Pliny wrote that harbour concrete": sunset harbour, Pliny writing, waves on the mole.
 {
-  const t0 = K.today - .15;
-  const A = R.state([SPACE[0] + 30, 2, SPACE[2] + 7], [SPACE[0] + 22, 0, SPACE[2]], 44);
-  const B = R.state([SPACE[0] + 29, 3, SPACE[2] + 4], [SPACE[0] + 22, .5, SPACE[2]], 46);
-  const rig = R.flyTo(A, B, { dur: K.so - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
-  spaceA.sats.forEach((s, i) => { const a = i * 2.1 + .5; s.position.set(SPACE[0] + 22 + Math.cos(a) * 4.6, -.8 + i * .9, SPACE[2] + Math.sin(a) * 4.6 + 1.5); });
-  spaceA.sats.forEach((s, i) => VFX.impactBurst(K.satellites + i * .12, s.position.clone(), { scale: .5, sparks: 16, sparkColor: '#BFEFFF', puffs: 0, flash: true, group: 'endB' }));
+  const t0 = K.sea0 - .15;
+  const A = fc(W(HARB, .4, 0, 1.4), 1.72, { size: 'ms', yaw: .3, x: .4, fov: 48, eyeY: .32 });
+  const B = fc(W(HARB, .4, 0, 1.4), 1.72, { size: 'mcu', yaw: .15, x: .4, fov: 46, eyeY: .33 });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 48, scale: 1.12, dur: K.grew - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'space'); spaceA.sats.forEach(x => x.visible = true);
-    const off = t > K.hit ? (hash(Math.floor(t * 14)) < .5 ? .2 : 1) * Math.max(0, 1 - (t - K.hit) / 1.2) : 1;
-    spaceA.earthM.emissiveIntensity = 1.6 * off;
-    spaceA.earth.rotation.y = -.4 + t * .03;
-    spaceA.sats.forEach((s, i) => { s.rotation.set(t * .3 + i, t * .2, t > K.satellites + i * .12 ? (t - K.satellites) * 3 : 0); });
-    runCam(rig, T); post(t, 'endB');
-    return { focus: earthP, fx: { fog: { enabled: false } } };
-  }, { fx: 'off', name: 'endB' });
+    reset(t, 'harb');
+    act(PLI, t, { expr: t < K.wrote ? 'neutral' : 'happy', pose: t < K.wrote ? 'think' : 'pinch', talk: null, gaze: 'D' });
+    keyOn(headOf(PLI), { from: V(1.2, .8, .8), k: 3, color: '#FFB070' });
+    runCam(rig, T); post(t, 'harb1');
+    return { focus: headOf(PLI), fx: HARB_FX };
+  }, { name: 'harb1', fx: 'exteriorDay' });
 }
-// 21) "So far, the Sun has only sent one telegram that big. Let's hope it doesn't write again.": the key; one last click.
+// 23) "...grew stronger every day in the sea.": waves crash against the mole, it shrugs them off with a golden glint.
 {
-  const t0 = K.so - .2;
-  const A = R.frameAt(V(-.05, 1.25, -1.5), { size: 1.4, frac: .95, fov: 46, yaw: .15, dy: .1, screen: [.5, .45] });
-  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.25, dur: DUR - t0 + .2, ease: R.ease.inOutSine });
+  const t0 = K.grew - .15;
+  const A = R.state([HARB[0] + 2.2, 1.0, HARB[2] - 4.0], [HARB[0] - 2.2, .6, HARB[2] - 11], 50);
+  const B = R.state([HARB[0] + 2.6, 1.3, HARB[2] - 5.5], [HARB[0] - 2.6, .8, HARB[2] - 13], 48);
+  const rig = R.flyTo(A, B, { dur: K.he - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'office'); officeLights(t, .8);
-    OA.burnt.material.opacity = 1;
-    const click = t > K.again - .03 && t < K.again + .12 ? 1 : 0; OA.key.rotation.z = -.09 * click; OA.sounderArm.rotation.z = .12 * click;
-    act(OP, t, { expr: t < K.hope ? 'neutral' : t < K.again ? 'worried' : 'shocked', pose: t < K.again ? 'idle' : 'cheeks', gaze: 'D', hop: { t0: K.again, h: .07 } });
-    act(OP2, t, { expr: t < K.again ? 'smug' : 'shocked', pose: 'idle', gaze: 'L' });
-    runCam(rig, T); VFX.applyCam(cam, VFX.zoomPunch(t, K.again, { amount: .05, hold: .3, release: .5 }));
-    post(t, 'endC');
-    return { focus: headOf(OP), fx: OFFICE_FX };
-  }, { fx: 'interiorWarm', name: 'endC' });
+    reset(t, 'harb');
+    PLI.position.set(-3.2, .2, -8.5);
+    act(PLI, t, { expr: 'happy', pose: t < K.stronger ? 'gesture2' : 'point', gaze: 'L', hop: { t0: K.stronger + .1, h: .05 } });
+    runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.stronger, K.day], { amp: .008 }));
+    post(t, 'harb2');
+    return { focus: HA.splashP, fx: HARB_FX };
+  }, { name: 'harb2', fx: 'exteriorDay' });
+}
+// 24) "He was right. The Romans built stone that quietly patches itself,": back in the Pantheon; the engineer from the
+//     bridge stands in the sunbeam beside the tourist, looking up, delighted.
+{
+  const t0 = K.he - .15;
+  const A = R.frameAt(V(-4.8, 1.0, -4.8), { size: 2.6, frac: .95, fov: 46, yaw: .5, dy: .1, screen: [.5, .52] });
+  const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.14, dur: K.andE - t0 + .3, ease: R.ease.inOutSine });
+  shot(t0, (T, t) => {
+    reset(t, 'panth'); panthLight(t, 1.15);
+    act(ENGP, t, { expr: t < K.built ? 'smug' : 'happy', pose: t < K.built ? 'hips' : 'point', gaze: 'U', talk: null, hop: { t0: K.patches, h: .05 } });
+    act(TOUR, t, { expr: 'happy', pose: t < K.right2 ? 'idle' : 'cheeks', gaze: 'U' });
+    runCam(rig, T); post(t, 'end1');
+    return { focus: headOf(ENGP), fx: PANTH_FX };
+  }, { name: 'end1', fx: 'interiorWarm' });
+}
+// 25) "...and we're still catching up.": rise straight up the sunbeam toward the oculus and the blue sky.
+{
+  const t0 = K.andE - .15;
+  const A = R.state([-3.6, 2.0, -2.4], [-1.2, 26, -1.0], 62);
+  const B = R.state([-.6, 21, -1.2], [0, 40, 0], 58);
+  const rig = R.flyTo(A, B, { dur: DUR - t0 + .2, ease: R.ease.inOutSine, drift: .02 });
+  shot(t0, (T, t) => {
+    reset(t, 'panth'); panthLight(t, 1.2);
+    act(ENGP, t, { expr: 'happy', pose: 'wave', gaze: 'U' }); act(TOUR, t, { expr: 'happy', pose: 'wave', gaze: 'U' });
+    runCam(rig, T); post(t, 'end2');
+    return { focus: 24, fx: PANTH_FX };
+  }, { name: 'end2', fx: 'interiorWarm' });
 }
 
 shots.sort((a, b) => a.start - b.start);
 // continuous camera: same-set boundaries travel (length scaled to shot length), dissolves on location change.
-const SETOF = n => ({ hook: 'o', wires1: 'o', wires2: 'o', wires3: 'o', boston1: 'o', boston2: 'o', boston3: 'o', endA: 'o', endC: 'o', obs1: 'b', obs2: 'b', obs3: 'b', coast1: 'c', coast2: 'c', camp1: 'm', camp2: 'm', line: 'm', space1: 's', space2: 's', endB: 's', dyn: 'd' }[n]);
+const SETOF = n => ({ hook: 'p', panth2: 'p', panth3: 'p', end1: 'p', end2: 'p', brg1: 'b', brg2: 'b', brg3: 'b', lab1: 'l', lab2: 'l', lab3: 'l', lab4: 'l', lab5: 'l', lab6: 'l', lab7: 'l', site1: 's', site2: 's', site3: 's', micro1: 'm', micro2: 'm', micro3: 'm', micro4: 'm', micro5: 'm', harb1: 'h', harb2: 'h' }[n]);
 shots.forEach((s, i) => { if (i > 0 && !s.cut && s.travel == null && SETOF(s.name) === SETOF(shots[i - 1].name)) {
   const prevDur = s.start - shots[i - 1].start, curDur = (shots[i + 1]?.start ?? DUR) - s.start, g = Math.min(prevDur, curDur);
   s.travel = g < 1.3 ? .4 : Math.min(.7, Math.max(.35, .3 * g)); } });

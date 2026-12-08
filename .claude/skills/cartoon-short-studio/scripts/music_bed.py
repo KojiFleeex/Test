@@ -24,7 +24,7 @@ while i < len(db):
 fr = lambda t: int(t * sr / hop)
 def best(a0, a1, b0, b1, wl=1.5):
     n = int(wl * sr / hop); bs, out = -9, None
-    for ia in range(fr(a0), fr(a1)):
+    for ia in range(max(n, fr(a0)), fr(a1)):   # clamp: a silence near the start has < wl s of history
         ref = F[ia - n:ia].ravel()
         for ib in range(max(n, fr(b0)), fr(b1)):
             c = np.corrcoef(ref, F[ib - n:ib].ravel())[0, 1]

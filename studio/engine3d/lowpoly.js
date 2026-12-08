@@ -215,6 +215,16 @@ function hat(r) {
     case 'tricorn':
       return gem([[cx - 196, top + 64], [cx - 160, top - 20], [cx - 80, top - 56], [cx, top - 50], [cx + 80, top - 56], [cx + 160, top - 20], [cx + 196, top + 64], [cx + 110, top + 24], [cx, top + 46], [cx - 110, top + 24]], '#2A2A36', { depth: .6, seed: 32, hi: .5, c: [cx, top + 6] }) +
         line([[cx - 170, top + 44], [cx - 110, top + 12], [cx, top + 32], [cx + 110, top + 12], [cx + 170, top + 44]], 8, '#F2D27A') + poly(hexE(cx - 100, top + 10, 18, 18), '#FFFFFF', stroke(5));
+    case 'hardhat':  // S04 modern engineer's safety helmet
+      return gem([[cx - 150, top + 50], [cx - 140, top - 30], [cx - 90, top - 92], [cx, top - 112], [cx + 90, top - 92], [cx + 140, top - 30], [cx + 150, top + 50]], '#F2C21E', { depth: .6, seed: 41, hi: .5 }) +
+        line([[cx, top - 108], [cx, top + 40]], 18, '#D9A814') +
+        gem([[cx - 196, top + 70], [cx - 150, top + 40], [cx + 150, top + 40], [cx + 196, top + 70], [cx + 150, top + 88], [cx - 150, top + 88]], '#E8B416', { depth: .3, seed: 42, w: 6 });
+    case 'wreath':   // S04 laurel wreath (Roman)
+      return [-1, 1].map(sd => [0, 1, 2, 3, 4].map(i => { const a = .2 + i * .3, x = cx + sd * (60 + 70 * Math.sin(a)), y = top + 70 - 90 * Math.sin(a) + i * 4;
+        return gem([[x, y - 26], [x + sd * 34, y - 8], [x, y + 12], [x - sd * 10, y - 6]], i % 2 ? '#5E9A3A' : '#4A8A30', { depth: .4, seed: 43 + i, w: 5 }); }).join('')).join('');
+    case 'cap':      // S04 Roman worker's felt cap
+      return gem([[cx - 140, top + 50], [cx - 130, top - 20], [cx - 60, top - 76], [cx + 30, top - 88], [cx + 110, top - 50], [cx + 140, top + 10], [cx + 140, top + 50]], '#B8642E', { depth: .6, seed: 44, hi: .45 }) +
+        line([[cx - 140, top + 40], [cx + 140, top + 40]], 16, '#8A4420');
     case 'tophat':   // S03 Victorian stovepipe
       return gem([[cx - 112, top + 40], [cx - 100, top - 150], [cx - 92, top - 168], [cx + 92, top - 168], [cx + 100, top - 150], [cx + 112, top + 40]], '#2A2630', { depth: .6, seed: 35, hi: .5 }) +
         line([[cx - 108, top + 6], [cx + 108, top + 6]], 22, '#8A2D3A') +
