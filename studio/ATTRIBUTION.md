@@ -26,3 +26,11 @@ Replaced in v5b: "Curious Ambience" by Reg1n0ld (CC0). The user said it did not 
 | Background music v1/v2 (replaced: inaudible on phones) | Investigations | Kevin MacLeod (incompetech.com) | CC BY 3.0 | https://commons.wikimedia.org/w/index.php?curid=64741421 |
 
 All S02 sound effects are synthesized (`engine/sfx2.py`). Credit text for the description: `episodes/s02_chess_turk/credits.txt`.
+
+## S03 "The Day the Sun Sent a Telegram"
+
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–60.5 s, ~20 LU under voice) | Celestial Journey Of Phaethon (Mythology, Pizzicato) – last 60.6 s | younoise | **CC0 1.0** | https://freesound.org/s/636898/ (via Openverse) |
+
+All S03 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s03_sun_telegram/credits.txt`.
