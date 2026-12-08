@@ -1,6 +1,6 @@
 ---
 name: cartoon-short-studio
-description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02 "The Chess Machine That Beat Napoleon" and S03 "The Day the Sun Sent a Telegram". Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02 "The Chess Machine That Beat Napoleon", S03 "The Day the Sun Sent a Telegram" and S04 "The Concrete That Heals Itself". Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
 ---
 
 # Cartoon short studio (repo engine, low-poly cast)
@@ -104,7 +104,7 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
 `cd studio/engine3d && (test -d node_modules || npm i) && NODE_PATH=$(npm root -g) node render3d.js <ep> --still shots`
 (3 stills per shot: start/mid/end → `episodes/<ep>/stills/t12.40.png`; `--still 12.4,45.4` for chosen times;
 `--list` prints SHOTLIST with cut/travel per shot) →
-`scripts/sheet.sh studio/episodes/<ep> sheet.jpg` → read ONE image. Fix by checklist (`references/LESSONS.md` §Traps)
+`scripts/sheet.sh studio/episodes/<ep> sheet.jpg 9 all` (start/mid/end of every shot; omit `9 all` for mids) → read ONE image. Fix by checklist (`references/LESSONS.md` §Traps)
 then re-render only the changed times (`--still 12.4,45.4`). 2-3 rounds are normally enough.
 ### 8. Sound
 - `cues.json`: `sfx` list of `{word:"scene.beat:prefix#n", off, sfx, gain(.25-.6), dur?, _why}`; generate it with a

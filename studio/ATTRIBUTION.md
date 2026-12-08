@@ -34,3 +34,10 @@ All S02 sound effects are synthesized (`engine/sfx2.py`). Credit text for the de
 | Background music (0–60.5 s, ~20 LU under voice) | Celestial Journey Of Phaethon (Mythology, Pizzicato) – last 60.6 s | younoise | **CC0 1.0** | https://freesound.org/s/636898/ (via Openverse) |
 
 All S03 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s03_sun_telegram/credits.txt`.
+
+## S04 "The Concrete That Heals Itself"
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–59.7 s, ~20 LU under voice) | bird on a fence song - 120bpm – intro gap removed, last 60 s | elaineaeris | **CC0 1.0** | https://freesound.org/s/505686/ (via Openverse) |
+
+All S04 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s04_roman_concrete/credits.txt`.

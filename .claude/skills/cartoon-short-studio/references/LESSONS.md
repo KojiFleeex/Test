@@ -48,6 +48,13 @@
 19. ES modules are cached per page load only — render3d starts a fresh browser each run, no cache issue; but a
     syntax error shows only as `Failed to fetch dynamically imported module` →
     `cp world.js /tmp/w.mjs && node --check /tmp/w.mjs` (same for sets.js) shows the line.
+20. `render3d.js <ep> --list` WITHOUT `--still` starts a FULL render (4 workers) — use `--still shots --list`.
+21. Wide interiors went milky white: a SpotLight with decay 0 + an unlit floor spot pushed the floor to HDR >> 1 and
+    bloom veiled the whole lower frame. Keep sunbeam spots ≤ ~3.5 (decay 0) / unlit ≤ .7, beam cylinders opacity ≤ .1,
+    hemi ≤ .4 in big pale rooms, and darken pale stone textures (beige albedo > .8 reads washed out).
+22. A 28 m room makes a 1.7 m card tiny in a "wide": put the wide camera 6-8 m from the subject, not at the door.
+23. Two cards < 1.7 m apart in an MS → both cut by the 9:16 frame; frame the midpoint with frameAt size ≈ 3.
+24. Crack lines from box segments show gaps at the zigzag joints → add a disc at every joint (sets.js crackLine in S04).
 
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
@@ -72,5 +79,6 @@ Full version: `/home/user/test/studio/episodes/s03_sun_telegram/cues.json` was p
 worked: ticks .42-.55, impacts .42-.5, sparkle/whoosh .3-.5, beds (waves/wind) .4-.5 with dur.
 
 ## Episode file sizes (for estimating effort)
+S04 (Roman concrete): sets.js ~400 lines (6 sets), world.js ~520 lines (25 shots), 90 cues; stills rounds: 3 (75 + 24 + 3 stills).
 S03: sets.js ~420 lines (6 locations), world.js ~420 lines (21 shots), cues 96. Stills pass ~3 min, full render
 ~62 min, partial re-render ~1 min per second of video.
