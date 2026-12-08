@@ -216,3 +216,5 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   scaled to shot length, fx_gain 1.0 and ticks/clinks -3 dB. Open (from reports): mitt hands/thicker outline on low-poly
   cards, hall upper walls (portraits/sconces), per-beat palette variety, merge sub-1.15 s shots at 28.9-33 s, ghosting on
   location dissolves.
+- Delivered S02 v3: out/s02_chess_turk_SHORT_v3(.mp4|_4K.mp4) (not committed): clean full render, glitch scan clean
+  (only the intended "swept" flash), -14.1 LUFS, CRF 16 slow, 4K lanczos CRF 18. Fixes after r1 not re-scored yet.
