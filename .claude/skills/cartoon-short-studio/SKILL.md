@@ -1,0 +1,144 @@
+---
+name: cartoon-short-studio
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02 "The Chess Machine That Beat Napoleon" and S03 "The Day the Sun Sent a Telegram". Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+---
+
+# Cartoon short studio (repo engine, low-poly cast)
+
+Everything lives in `studio/`. Reference build = `studio/episodes/s03_sun_telegram/` (copy its structure for a new
+episode). Reply to the user in **German**; video, voice and captions are **English**. Work on the branch the user
+named, commit + push after every step (`git add -f` for voice.wav), never commit mp4s (out/ is gitignored), no PRs.
+Read `references/LESSONS.md` once per new episode: it has the measured numbers behind every rule here.
+
+## Budget (the user wants max quality for minimal usage)
+- Iterate on **stills** (`--still shots`, ~2.5 s/still) and 10-fps clips (`--fps 10 --from A --dur B`), never full
+  renders. One full render (~60 min, 4 CPUs, run in background) at the end, then partial re-renders + `splice.py`.
+- Look at sheets (one image) instead of many single images. Reviews: max 3 bundled Sonnet agents (see Review).
+- Don't re-derive: the APIs/patterns below are final; copy from S03 code.
+
+## Start a new episode (5 min)
+1. `cp -r studio/episodes/s03_sun_telegram studio/episodes/<sNN_slug>` and delete its voice.wav, timeline.json,
+   mix.wav, video_noaudio*.mp4, stills/ (nothing in the engine is hard-wired to an episode name).
+2. Rewrite in this order: script.json → (voice → timeline.json) → sets.js → world.js (K map, shots, **SETOF map at the
+   end**) → cues.json (generator) → credits.txt. Reuse helpers/header blocks unchanged.
+3. Phase budget: script ≤1 draft; voice 1-2 TTS requests; stills ≤3 rounds (~3 min each); 10-fps clip only to check
+   motion/travels; ONE full render; ≤2 partial re-render rounds. Don't stop to ask unless the user asked to approve
+   the script; report the idea + script summary in the final message.
+
+## Pipeline
+### 1. Topic + facts (pick for VISUAL cause→effect)
+One surprising true story with a physical mechanism + an everyday analogy (bridge/swing, dynamo, spring). Needs 4-6
+distinct, drawable places/props. Write facts + sources into `script.json` `meta.facts`; mark legends ("they say").
+### 2. Script (`episodes/<ep>/script.json`)
+~190-205 words → 58-62 s at 3.3-3.6 words/s. Segments `{scene, beat, text, gap, visual, words}`; scene.beat ids are
+the anchors for everything (`word('hook.a','telegram')`). Beat formula: hook (absurd fact, ≤8 words) → setting
+(who/when/where) → 3-4 escalating beats → the twist/joke fact → explanation via analogy → consequence → callback line.
+Numbers as words ("eighteen fifty-nine"). Every line must be showable; never narrate what is on screen.
+### 3. Voice (Gemini TTS, voice "Algenib", user-chosen) → creates voice.wav + timeline.json
+`tts_gemini.py` aligns the ASR words to script.json's segment texts and WRITES `timeline.json` (segments with
+scene/beat/start/end/words[{w,start,end}] + `duration`); world.js and cues.json read only that file. If the key is
+missing, ask the user for a Google AI Studio key (never use another TTS without asking).
+- Key: user supplies per session → save ONLY to scratchpad (`umask 077`), never print/commit. The cloud container
+  CAN reach generativelanguage.googleapis.com with the key (free-voice skill's voice.py; copy voice.py+config.json+
+  key.txt into one scratchpad dir). Quota 10 requests/day/model.
+- `python3 voice.py speak --text-file script.txt --out raw.wav --voice Algenib --style "like a brisk, warm, playful
+  storyteller who can't wait to tell you the twist, lively pace"` (ONE request for the whole script).
+- ASR model once per container: `curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/
+  sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C <scratch>/p2/voice/models/`;
+  `pip install sherpa-onnx soundfile scipy pyloudnorm`. free-voice files: `~/.claude/skills/synced/*/free-voice/`.
+- `PARAKEET_DIR=… python3 engine/tts_gemini.py episodes/<ep> raw.wav --maxp 0.15 --tempo T --natural`; run once with
+  T=1.0, read words/s, then T = 3.5 / wps (typ. 1.13). Pad voice.wav to last word end + 0.4-0.45 s and set
+  timeline.json `duration` to it. `git add -f episodes/<ep>/voice.wav` (gitignored, was lost once).
+### 4. Cast (`engine3d/cast.js` ROLES + `engine3d/lowpoly.js` hats/costumes)
+`setCastStyle('lowpoly')` in world.js. New role = one line in ROLES (coat, hw, legs, shoe, hat, hair, fringe/tufts/
+wig/bun/tall, stache, beard, specs, costume frock|apron|tabard|labcoat|doublet|robe|dress|kaftan, trim). Hats:
+crown beret kettle goggles tricorn bicorn turban tophat visor slouch (add new ones in lowpoly.js `hat()` as gem()
+polygons ~±200 px wide). Poses: idle raise strike hold laugh shrug point hips carry wave think gesture gesture2 fists
+cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worried sad sleepy shocked laugh.
+### 5. Sets (`episodes/<ep>/sets.js`, pattern = S03)
+- Each location is a Group far apart (e.g. origin, [60,0,0], [0,0,200], [0,0,400], [0,0,-700]); `use(name)` toggles
+  visibility + per-set LIGHT table (sun pos/colour/intensity, hemi, fog). Return `{…A objects, use, update, bindLights}`.
+- Build rich: textured floor/walls (TX.woodPlanks, canvasTex wallpaper), 6-10 props per interior (P.bookshelf, chair,
+  globe, candle, curtains …), something glowing/animated in every set (flames, aurora shader, lamps), sky dome
+  (canvas gradient + stars) + layered low-poly hills/peaks (flatShading cones) outside. Signs/screens = MeshBasic.
+- Cards: `card(h)`, `hgt`, `role`, `name` unique, child of its set group; store `home`.
+- Keep cameras INSIDE rooms: interior radius ≥ camera distance (MS at fov 44 ≈ 2.4 m from the face). Octagon walls are
+  boxes → a camera outside sees a beige wall.
+- Use `noOutline` (userData) on sky, glow, shader, decal meshes.
+### 6. World (`episodes/<ep>/world.js`, pattern = S03 — copy the whole header/helpers block)
+- `K = { key: word('scene.beat','prefix', n) }` for every word anything reacts to. Never hardcode seconds.
+- `shot(start, (T,t) => { reset(t,'set'); …acting…; runCam(rig,T,…layers); post(t,'vfxGroup'); return {focus, fx} },
+  {name, cut?, fx?, travelBack?, travelArc?})`. Start = word − 0.1…0.25 s. `scene.updateMatrixWorld(true)` right after
+  buildSets (positions are read at module load).
+- **reset() must restore EVERY card** (position=home, rotation 0, scale ±1) — CA.act ADDS rotation/scale each frame;
+  a card you forget accumulates and ends up lying flat. Also reset every animated prop.
+- **Shot rhythm (measured on refs):** a new framing every 2.5-3.5 s → ~18-22 shots per minute; camera never stops
+  inside a shot (dolly/push/flyTo/chain/orbit, `R.handheld` always on). Same-set boundaries become camera TRAVELS
+  automatically (block at file end: `travel = g<1.3 ? .4 : clamp(.3*g,.35,.7)`; it only fires when `SETOF(name)` of
+  both shots is equal — **edit the SETOF shot-name→set map for every new episode**); location changes dissolve (13 f);
+  hard cuts for inserts/impacts/punchlines (`cut:true`). core.composite rejects a travel when the two views face
+  opposite ways (→dissolve); if a travel still flies through a wall or face, set `travelBack: 0` or make it a cut.
+- **Acting (refs, 10 fps study):** poses/expressions change ON the key word and snap in 2-3 frames (charanim does
+  anticipation + overshoot + blink automatically on every change), then HOLD with life (idle sway + weight shift are
+  automatic). Give every character a reaction on each stressed word: expr change, `hop:{t0,h}`, `shake:{t0,t1}`,
+  `lean`, `talk: TALK` for the "speaker", `gaze` toward the event. Props act on the key word too (door opens, egg
+  pops, lamp lights). Background people react staggered (0.07 s × index).
+- **Camera tools** (`engine3d/camrig.js` as R): `R.frameAt(point,{size,frac,fov,yaw,dy,screen})`,
+  `R.frameChar` via the world.js helper `fc(pos,h,{size:'mcu'|'ms'|'cu'|'fs'|'ws', yaw, x, eyeY, height, fov})`, `dolly({from,look,fov0,scale,dur,ease})`, `flyTo(A,B,{dur,ease,drift})`,
+  `chain([{at,rig}])`, `orbit({center,radius,a0,a1,…})`, `state(pos,look,fov)`, layers `R.dutch(t,ang,t0,dur)`;
+  VFX.applyCam(cam, VFX.screenShake(t,[hits]), VFX.zoomPunch(t,t0,{amount})). yaw = bearing of the camera around
+  the point (0 = +Z side). Composition: subject eyes at ~.3-.36 of height, keep the caption band (y≈.70-.74) clear
+  of faces, foreground prop or OTS head in ~1/3 of shots, no big faces < 1.9 m from the lens unless intended.
+- **VFX** (word-keyed, module level, with `group` = the shot's post() group): VFX.impactBurst(t,pos,{scale,sparks,
+  sparkColor,puffs,flash,normal}), emphasis(t,pos,'shock'|'exclaim'|'question'|'sweat'|'anger'|'stars',{size,dur}),
+  cartoonSmoke, speedLines, screenFlash, ambient('motes'|'embers'|'snow'|'rain',Box3,{n}). Flames: P.addFlame(group,
+  x,y,z,h) (sets.update() flickers them via userData.h).
+- **Look rules (from reviews):** palette shifts per story beat (cool → warm → dusk/night; no two adjacent shots
+  with the same grade+scale), ≥1 rest shot ≥3 s, no shot < 1.15 s, contact blobs on every card (post() helper),
+  saturated skies with clouds/stars, ≥1 light source or glow per frame, faces never in the caption band.
+- Grades per set (LOOK table: exposure, contrast 1.12-1.16, sat 1.28-1.36, vignette .22-.32, tint); bloom .4/thr .95;
+  raise bloom only for HDR emissives (flares, lamps). fx presets: interiorWarm | exteriorDay | night | off.
+### 7. Look-check loop (stills)
+`cd studio/engine3d && (test -d node_modules || npm i) && NODE_PATH=$(npm root -g) node render3d.js <ep> --still shots`
+(3 stills per shot: start/mid/end → `episodes/<ep>/stills/t12.40.png`; `--still 12.4,45.4` for chosen times;
+`--list` prints SHOTLIST with cut/travel per shot) →
+`scripts/sheet.sh studio/episodes/<ep> sheet.jpg` → read ONE image. Fix by checklist (`references/LESSONS.md` §Traps)
+then re-render only the changed times (`--still 12.4,45.4`). 2-3 rounds are normally enough.
+### 8. Sound
+- `cues.json`: `sfx` list of `{word:"scene.beat:prefix#n", off, sfx, gain(.25-.6), dur?, _why}`; generate it with a
+  small Python script (pattern: `references/LESSONS.md` §Cue generator) so repeated sounds (telegraph ticks, steps)
+  follow the same deterministic pattern as the animation. Synth names (engine/sfx2.py `sfx()`): boom shatter slam whoosh
+  whoosh_down riser clang thud crack pop pop_big boing press sizzle rewind fail chime notif clunk reelstop ting tick
+  tick_loop desat sparkle steps run_steps bubbles counter reel clockspin laughs impact rubble bloop clink swish
+  waves wind rustle furnace drone crackle_rise murmur (beds like waves/wind take `dur`). `fx_gain` 1.0.
+- Music bed (refs: continuous from frame 0, ~20 LU under voice, never sad, pizzicato/marimba/glockenspiel, louder in
+  the last 4-5 s): search `https://api.openverse.org/v1/audio/?q=pizzicato&license=cc0,by&page_size=20&source=
+  freesound` (freesound CDN downloads work; jamendo blocked; upload.wikimedia.org rate-limits 429 for hours). Prefer
+  tags playful/mischief/quirky/curious; check 2-4.5 kHz presence ≥ -22 dB rel. full band (phone audibility).
+  `python3 -I scripts/music_bed.py track.mp3 assets/openverse/<name>.flac DUR [--gapless]` → `music_bed` block
+  `{file, lu_re_voice:-19, duck_db:2, tail_s:5, tail_db:4, fade_out:.4, hpf:160, peq:[[2500,3-4,.8]], level:.3}` —
+  all read by engine/audio.py: lu_re_voice = bed loudness vs voice, duck_db = dip under speech, tail_* = lift over the
+  last seconds, level = slow leveller (0-1) that fills quiet gaps of staccato tracks.
+  Credit in `studio/ATTRIBUTION.md` + `episodes/<ep>/credits.txt` (even CC0).
+- `python3 engine/audio.py episodes/<ep>` → mix.wav (bed should report ≈ -20 LU re voice).
+### 9. Render + QA + deliver
+1. Full render in background: `node render3d.js <ep> --workers 4` (~1 min per second of video).
+2. `python3 scripts/qa_scan.py episodes/<ep>/video_noaudio.mp4` → inspect every SPIKE (not steps/cuts) with a 5-frame
+   strip. Fix the cause, re-render only affected ranges (whole shot + its travel window), `scripts/splice.py`.
+3. Mux: `ffmpeg -i video_noaudio.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p
+   -af "volume=-2.4dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 192k -shortest out/<ep>_SHORT.mp4`;
+   check `ebur128` I = -14.0 ±0.3 LUFS (adjust the volume dB). Never cap the bitrate.
+4. 4K: `-vf scale=2160:3840:flags=lanczos -crf 18 -c:a copy`. SendUserFile both (display attach), update
+   `studio/HANDOFF.md`, commit + push. Report in German with the music credit.
+
+## Review (only when asked to polish; cheap version)
+Build `review/` in the scratchpad (stills, sheet, a 8 s clip, mix.wav, script/timeline/cues, a CONTEXT.md like
+`studio/review/CONTEXT.md` + paths to the user's ref videos). Launch 3 Sonnet agents in parallel, each owning topics:
+(a) characters-design/integration/animation, (b) lighting/world/composition/vfx, (c) camera/story/captions/sound.
+Ask each for `topic: SCORE x/10` lines + ≤150-word top-5 fixes. Apply the cheap high-impact fixes, re-check stills.
+Typical first-round scores of this pipeline: 7/10 across topics; the levers that moved scores: card bug fixes,
+stronger idle/anticipation, saturated skies, travel camera, removing occluders.
+
+## Hard rules
+Original characters/stories only; never copy ref shots or name the ref channel; refs are private study material
+(never commit ref frames/videos). Facts must be accurate. Music CC0/CC-BY only. No sad music. Keep the low-poly look.

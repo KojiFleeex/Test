@@ -1,0 +1,75 @@
+# Lessons (measured numbers + every trap that cost a render)
+
+## Reference channel — measured (5 full shorts, 10 fps strips, 2026-12-07)
+- New framing every 2.5-3.5 s (mean 2.2-3.6 s per short; ours was 1.9 s → too choppy). Hard cuts and ~5-13 f
+  dissolves mixed; the camera NEVER stops inside a shot (slow push-ins 0.15-0.35 %/frame, drifts, quick fly moves
+  between areas of the same world).
+- Acting is pose-to-pose: pose/expression changes land ON the stressed word and snap in 2-3 frames, usually with a
+  blink; then a hold with small life (sway, hat/prop lag 2-3 f, sweat drops). Yell = lean-in + biggest mouth.
+  Props perform on the key word (lid opens on "nothing", clock on "ticking"). Over-the-shoulder shots with a big
+  blurred foreground head are normal there.
+- Every short has a continuous music bed from frame 0, ~20 LU under the voice, ±2 dB, 3-7 dB louder in the last 5 s;
+  mood mysterious/curious, never sad (user rejected sad music twice).
+- Captions: one-two words, white, black stroke, at ~70 % height (core.captionSVG already matches).
+- STYLE_BIBLE (studio/STYLE_BIBLE.md) has luma/saturation/cut statistics of 20 refs.
+
+## Scores history (bundled review agents)
+- S02 v2 (before travel camera): 6.5-8.5. S02 v3 round 1: chars 7, integration 7, animation 6, lighting 7, world 7,
+  composition 7, vfx 7, camera 7, story 7, captions 8, sound 7.
+- Biggest wins so far: travel camera instead of dissolves; automatic snap/overshoot/blink + weight shift (charanim.js);
+  crowd snap reactions; fixing accumulating card transforms; saturated blue skies + clouds; PNG frame grabs, no
+  bitrate cap (washed-out complaint); music with 2-4 kHz content (phones).
+- Still open across episodes (do these in a new episode from the start): thicker near-black card outline + flat mitt
+  hands on low-poly cards, contact shadows on all cards, portraits/sconces on empty upper walls, per-beat palette
+  variety (cool → warm → dusk), at least one 3 s "rest" shot, no shots < 1.15 s.
+
+## Traps (each one happened)
+1. Card lying flat / spinning: card not reset → CA.act's rotation.z/scale accumulate. Reset ALL cards + props in reset().
+2. Camera outside the room → frame full of wall colour (MS distance 2.4 m vs room radius 3.2 m; fc 'ms' too far).
+3. Travel flies through a face/wall: views facing each other (auto-rejected now), pull-back pushing through a wall
+   (`travelBack:0`), or a character standing between camera and the CU target (frame the prop from the side).
+4. Furniture between camera and character (chair backs at the operator's spot) → move/remove; check every MS/MCU.
+5. Edge-on loops/planes read as straight white bars (field lines at the camera bearing) → rotate them 30°.
+6. Satellites/small props near the camera become huge blurred bars → hide props outside their shot.
+7. Sun/key object outside a 9:16 frame: horizontal fov is only ~0.56× vertical — stack subjects vertically.
+8. Exact-boundary singular frame (t = 17.300 dropped the beach) → page.html renders at t + 0.1 ms (keep it).
+9. Positions read at module load before `scene.updateMatrixWorld(true)` are local, not world.
+10. Window/backlight + point light right at the glass → blown out; keep fill lights ≥ 0.8 m into the room, aurora/glow
+    alpha ≤ .6 indoors.
+11. Splice seams jump when the camera rig of that shot changed outside the re-rendered range → re-render whole shots.
+12. render3d --from/--dur renders ceil((dur-from)*30) frames: often one extra → count frames (splice.py does).
+13. Negative modulo in JS (`x % 1` < 0 before t0) → NaN positions → crash in dry pass; use `((x % 1) + 1) % 1`.
+14. Wikimedia 429 for hours; jamendo blocked; incompetech unreachable → use freesound CC0 via Openverse.
+15. voice.wav is gitignored → force-add it or it is lost with the container.
+16. Gemini raw takes vary in pace (2.9-3.3 w/s) → always measure and set --tempo for 3.5 w/s.
+18. world.js SETOF map (shot name → set letter) left from the previous episode → travels between different sets or
+    none at all. Rewrite it with the shot list.
+19. ES modules are cached per page load only — render3d starts a fresh browser each run, no cache issue; but a
+    syntax error shows only as `Failed to fetch dynamically imported module` → run `node --check` on a .mjs copy.
+17. Stop hook: committed `engine/__pycache__/*.pyc` churn → `git checkout -- engine/__pycache__/` before commits.
+
+## Cue generator pattern (S03, deterministic ticks synced to the animation)
+```python
+import json, math
+TL = json.load(open(ep + '/timeline.json')); segs = TL['segments']
+alpha = lambda w: ''.join(c for c in w.lower() if c.isalpha())
+def W(sb, pre, n=1):
+    s, b = sb.split('.'); g = next(x for x in segs if x['scene'] == s and x['beat'] == b)
+    return [w['start'] for w in g['words'] if alpha(w['w']).startswith(pre)][n - 1]
+cues = []
+def cue(sb, pre, sfx, gain, off=0., n=1, why='', dur=None): ...   # append {"word": f"{sb}:{pre}#n", ...}
+def at(t, sfx, gain, why=''): ...   # absolute time -> nearest preceding word anchor + off
+h = lambda n: (lambda s: s - math.floor(s))(math.sin(n * 127.1 + 311.7) * 43758.5453)   # == core.hash
+def clicks(t0, t1, rate, gain):     # rising edges of world.js morse(): hash(floor(t*9*rate)*1.7) < .55
+    prev = 0
+    for f in range(math.floor(t0 * 9 * rate), math.floor(t1 * 9 * rate) + 1):
+        on = h(f * 1.7) < .55; t = f / (9 * rate)
+        if on and not prev and t0 <= t < t1: at(t, 'tick', gain)
+        prev = on
+```
+Full version: `/home/user/test/studio/episodes/s03_sun_telegram/cues.json` was produced by it (96 cues). Levels that
+worked: ticks .42-.55, impacts .42-.5, sparkle/whoosh .3-.5, beds (waves/wind) .4-.5 with dur.
+
+## Episode file sizes (for estimating effort)
+S03: sets.js ~420 lines (6 locations), world.js ~420 lines (21 shots), cues 96. Stills pass ~3 min, full render
+~62 min, partial re-render ~1 min per second of video.
