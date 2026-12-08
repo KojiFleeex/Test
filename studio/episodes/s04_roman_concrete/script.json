@@ -1,0 +1,115 @@
+{
+ "title": "The Concrete That Heals Itself",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 194,
+  "facts": "Pantheon, Rome: rebuilt under Hadrian, completed c. 125-128 AD; dome 43.3 m span, still the largest unreinforced concrete dome in the world. Modern reinforced concrete often needs major repair after ~50-100 years, corrosion of steel rebar spalls the concrete ('a few decades' = conservative wording). Lime clasts: mm-scale white calcium-rich inclusions in Roman mortar, long attributed to poor mixing/low-quality raw material. Seymour, Masic et al., 'Hot mixing: Mechanistic insights into the durability of ancient Roman concrete', Science Advances 9, eadd1602 (6 Jan 2023), MIT/Harvard: hot mixing with quicklime (CaO) creates the clasts; they are a reactive calcium reservoir; water entering a crack dissolves calcium which recrystallises as calcium carbonate (or reacts with pozzolans) and seals the crack. Test: cracked hot-mixed samples with water flowing through healed completely within two weeks, control samples without quicklime never healed and water kept flowing. Samples studied: Privernum city wall (generalised to 'the old concrete'). Pliny the Elder, Natural History 35.166: harbour concrete of Puteoli dust 'as soon as it comes into contact with the waves of the sea and is submerged becomes a single stone mass, impregnable to the waves and every day stronger'. (Seawater mechanism, Jackson et al. 2017: aluminous tobermorite/phillipsite growth.)"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "This roof should have collapsed centuries ago.",
+   "gap": 0.35,
+   "visual": "Pantheon interior, camera rises toward the oculus; light beam; huge dome.",
+   "words": 7
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "The Pantheon in Rome. Nineteen hundred years old, and still the biggest unreinforced concrete dome on Earth.",
+   "gap": 0.3,
+   "visual": "Pull back to show the dome size; guide character looks up, tiny.",
+   "words": 17
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "Meanwhile, our modern concrete starts crumbling after a few decades.",
+   "gap": 0.25,
+   "visual": "Modern bridge: crack, rusty rebar, chunk falls, engineer shocked.",
+   "words": 10
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "So what on Earth did the Romans know that we don't?",
+   "gap": 0.4,
+   "visual": "Engineer scratches head; question emphasis; travel back to Roman time.",
+   "words": 11
+  },
+  {
+   "scene": "clue",
+   "beat": "a",
+   "text": "For years, scientists stared at one strange clue: tiny white lumps scattered all through the old concrete.",
+   "gap": 0.25,
+   "visual": "Lab: scientist at microscope; screen shows grey concrete with white lumps.",
+   "words": 17
+  },
+  {
+   "scene": "clue",
+   "beat": "b",
+   "text": "Everyone assumed it was just sloppy mixing. Lazy Romans, right?",
+   "gap": 0.35,
+   "visual": "Roman site: builder yawns, tosses lumps carelessly; joke.",
+   "words": 10
+  },
+  {
+   "scene": "lab",
+   "beat": "a",
+   "text": "Then, in twenty twenty-three, a team at MIT looked closer. The lumps weren't mistakes. They were medicine.",
+   "gap": 0.3,
+   "visual": "Lab: scientist zooms in; lump glows; she snaps to shocked/happy.",
+   "words": 17
+  },
+  {
+   "scene": "hot",
+   "beat": "a",
+   "text": "The Romans mixed in quicklime while it was scorching hot. That left little pockets of calcium, like tiny first-aid kits.",
+   "gap": 0.3,
+   "visual": "Roman site: quicklime pit steams; builder pours; glowing pockets in block.",
+   "words": 20
+  },
+  {
+   "scene": "heal",
+   "beat": "a",
+   "text": "Now watch closely. A crack forms. Rainwater seeps in. It hits a lump, and dissolves it.",
+   "gap": 0.25,
+   "visual": "Micro set: block cracks, rain drops travel down, white lump dissolves.",
+   "words": 16
+  },
+  {
+   "scene": "heal",
+   "beat": "b",
+   "text": "The calcium flows into the crack and turns back into stone. The crack seals itself.",
+   "gap": 0.35,
+   "visual": "Crystals grow in the crack, crack closes, sparkle.",
+   "words": 15
+  },
+  {
+   "scene": "test",
+   "beat": "a",
+   "text": "The team put it to the test: cracked samples, running water. Two weeks later, the cracks had closed. Normal concrete? Still leaking.",
+   "gap": 0.3,
+   "visual": "Lab: two samples under taps; calendar flips; one dry, one dripping.",
+   "words": 22
+  },
+  {
+   "scene": "sea",
+   "beat": "a",
+   "text": "Two thousand years ago, Pliny wrote that harbour concrete grew stronger every day in the sea.",
+   "gap": 0.3,
+   "visual": "Roman harbour at dusk: Pliny with scroll, waves hit the pier.",
+   "words": 16
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "He was right. The Romans built stone that quietly patches itself, and we're still catching up.",
+   "gap": 0.0,
+   "visual": "Back to Pantheon: beam of light, camera rises out through the oculus.",
+   "words": 16
+  }
+ ]
+}
