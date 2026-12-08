@@ -232,3 +232,12 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   re-rendered ranges spliced framewise (3.0-9.0, 14-21, 34.4-40.5, 40.5-47.2, 53.2-56.5 s); scan clean (only cuts and
   intended flashes). out/s03_sun_telegram_SHORT(.mp4|_4K.mp4) (not committed), -14.0 LUFS.
 - Known weak spots (not reviewed by agents yet): dynamo insert is plain; camp "making breakfast" framing is tight.
+
+## S04 "The Concrete That Heals Itself" (delivered 2026-12-08, made with the cartoon-short-studio skill)
+- Story: Pantheon (largest unreinforced concrete dome) → modern concrete crumbles → white lime clasts thought sloppy →
+  MIT 2023 (Seymour/Masic, Sci. Adv.): hot-mixed quicklime = calcium reservoirs; rain dissolves them, calcite seals
+  cracks (2-week test) → Pliny NH 35.166 harbour concrete → callback in the Pantheon. Facts in script.json meta.facts.
+- 6 sets (Pantheon, overpass, Roman site, lab, micro, harbour), 25 shots, 90 cues, music "bird on a fence" (CC0).
+- Output (not committed): studio/out/s04_roman_concrete_SHORT(.mp4|_4K.mp4), -14.0 LUFS.
+- QA fixes after the full render: harb1->harb2 travel went through the mole (now a cut), beam cylinder popped when
+  the camera entered it (fade in end2), lean snap in lab3 (lean 5). Not reviewed by agents (usage).
