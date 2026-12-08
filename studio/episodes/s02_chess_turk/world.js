@@ -170,10 +170,10 @@ function post(t, group) {
   if (SETS.hall.visible) { for (const m of crowd.userData.list) { const dx = m.position.x - cam.position.x, dz = m.position.z - cam.position.z; const d = Math.hypot(dx, dz); m.visible = d > 1.9; if (m.visible && d < 3.4) { const q = V(m.position.x, m.position.y + m.hgt * .75, m.position.z).project(cam); if (q.z < 1 && Math.abs(q.x) < .9 && q.y > -.62 && q.y < -.12) m.visible = false; } } crowd.face(cam.position); }   // near blurred faces kept out of the caption band
   VFX.update(t, group);
 }
-function runCam(rig, T, ...layers) { R.run(cam, rig, T, R.handheld(T + 3.1), ...layers); }
+function runCam(rig, T, ...layers) { R.run(cam, rig, T, R.handheld(T + 3.1), ...layers); if (core.camHook) core.camHook(cam); }
 const fc = (p, h, o) => R.frameChar({ pos: p, height: h }, o);
 const shots = [];
-function shot(start, fn, o = {}) { shots.push({ start, fn, cut: !!o.cut, fx: o.fx || 'interiorWarm', name: o.name || '' }); }
+function shot(start, fn, o = {}) { shots.push({ start, fn, cut: !!o.cut, travel: o.travel ?? null, fx: o.fx || 'interiorWarm', name: o.name || '' }); }
 const flashExp = (t, hits, peak = .3) => { let f = 0; for (const h of hits) f = Math.max(f, R.flash(t, h, { peak })); renderer.toneMappingExposure = BASE.exposure * (1 + 2 * f); };
 const HALL_FX = { fog: { color: '#E6D6C0', density: .012, start: 8, max: .3 } };
 const headOf = (k, p) => V(p.x, p.y + C[k].hgt * .76, p.z);
@@ -562,7 +562,7 @@ const NB = pieceAt(2, 5);
     studyA.lampL.intensity = 3.2 * (1 + .06 * Math.sin(t * 19));
     runCam(rig, T); post(t, 'sketch');
     return { focus: pp, fx: { fog: { enabled: false } } };
-  }, { fx: 'night', cut: true, name: 'sketch' });
+  }, { fx: 'night', name: 'sketch' });
 }
 // 22) "He was right. A chess master sat in there on a sliding seat,": the front vanishes on "right" -> the hidden player.
 {
@@ -697,5 +697,9 @@ const MAG_SEQ = [[3, 1], [5, 6], [4, 3], [2, 5], [6, 1]];
 }
 
 shots.sort((a, b) => a.start - b.start);
+// continuous camera: every same-set boundary that is not a deliberate hard cut becomes a camera TRAVEL (no dissolve);
+// dissolves only where the location changes (hall <-> road <-> study).
+const NO_TRAVEL = new Set(['road', 'franklin', 'poe']);
+shots.forEach((s, i) => { if (i > 0 && !s.cut && s.travel == null && !NO_TRAVEL.has(s.name)) s.travel = .7; });
 export const SHOTS = shots;
-window.SHOTLIST = shots.map(s => ({ start: +s.start.toFixed(3), cut: s.cut, name: s.name }));
+window.SHOTLIST = shots.map(s => ({ start: +s.start.toFixed(3), cut: s.cut, travel: s.travel, name: s.name }));

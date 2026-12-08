@@ -152,6 +152,31 @@ export function arc(t, t0, dur, from, to, h = 1.0) {
   return { x: from[0] + (to[0] - from[0]) * u, y: (from[1] || 0) + ((to[1] || 0) - (from[1] || 0)) * u + 4 * h * u * (1 - u), z: from[2] + (to[2] - from[2]) * u, rz: Math.sin(u * Math.PI * 2) * .35 * (1 - u), done: u >= 1 };
 }
 
+// ---------- automatic acting beats (v3: "alive" pass) ----------
+// Refs (10 fps study of 5 shorts): pose/expression changes SNAP in 2-3 frames with a squash -> stretch overshoot and
+// a blink; holds in between are never dead (weight shift every 2-3 s); talkers dip/nod on word onsets, harder on
+// long (stressed) words. Change times are recorded per (shot, card) while frames are evaluated in time order
+// (page.html dry pass runs 0..dur first, so every worker sees the same history -> deterministic).
+const HIST = new Map();
+function changeTime(card, t, sig) {
+  const k = (globalThis.__shotId ?? '') + '|' + (card.name || card.role || card.uuid);
+  let h = HIST.get(k); if (!h) { h = { sig, tl: t, ch: [] }; HIST.set(k, h); return null; }
+  if (t > h.tl + 1e-4) { if (sig !== h.sig) { h.ch.push(t); h.sig = sig; } h.tl = t; }
+  let tc = null; for (const c of h.ch) if (c <= t + 1e-6) tc = c; else break;
+  return tc;
+}
+function wordBeat(t) {   // narrator word onsets (timeline.json) -> { d: s since onset, w: word index, strong }
+  const W = globalThis.__WORDS; if (!W) return null;
+  let lo = 0, hi = W.length - 1, i = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (W[m].start <= t) { i = m; lo = m + 1; } else hi = m - 1; }
+  if (i < 0) return null; const d = t - W[i].start; if (d > .32) return null;
+  return { d, w: i, strong: (W[i].w || '').replace(/[^a-z]/gi, '').length >= 6 };
+}
+export function weightShift(t, seed = 0) {   // slow contrapposto: hold ~2.4 s, shift in .45 s, ±1.6-2.6°
+  const P = 2.4, i = Math.floor((t + hash(seed) * P) / P), u = ((t + hash(seed) * P) % P) / P * P;
+  const side = j => (hash(j * 3.7 + seed) < .5 ? -1 : 1) * (.028 + .018 * hash(j * 1.3 + seed));
+  return side(i - 1) + (side(i) - side(i - 1)) * ease(u / .45);
+}
+
 // ---------- the all-in-one driver ----------
 export function act(card, t, s = {}) {
   const H = card.hgt || 1.7;
@@ -176,16 +201,21 @@ export function act(card, t, s = {}) {
     }
     if (w.face !== false && (w.to[0] - w.from[0]) < 0) flip = -1;
   }
-  if (s.idle !== false) { const o = idleOffsets(t, seed, H); sy *= o.sy; rz += o.rz; dx += o.x; }
+  if (s.idle !== false) { const o = idleOffsets(t, seed, H); sy *= o.sy; rz += o.rz; dx += o.x; if (!s.walk) rz += weightShift(t, seed); }
+  // snap-change overshoot on any pose/expression switch (+ blink on the change)
+  const tc = s.alive === false ? null : changeTime(card, t, expr + '|' + pose);
+  let tcBlink = null;
+  if (tc != null && t - tc < .4) { const u = t - tc, a = .075 * Math.exp(-u * 11) * Math.cos(u * 28); sx *= 1 - a * .8; sy *= 1 + a; dy += H * .018 * Math.exp(-u * 9) * Math.sin(Math.min(Math.PI, u * 18)); rz += (hash(tc * 7.1 + seed) < .5 ? -1 : 1) * .05 * Math.exp(-u * 8) * Math.sin(u * 20); tcBlink = tc; }
   // pose-switch anticipation: damped squash/stretch for 0.25 s after punch.t0
   if (s.punch && t >= s.punch.t0 && t < s.punch.t0 + .25) { const u = t - s.punch.t0, a = (s.punch.amp ?? .06) * Math.exp(-u * 12) * Math.cos(u * 30); sx *= 1 + a; sy *= 1 - a; }
 
   // talking
   const tStart = talkingAt(t, s.talk);
-  if (tStart != null) { mouth = mouthAt(t, seed, tStart, s.mouths || null); const o = talkOffsets(t, seed, H); rz += o.rz; dy += o.y; }
+  if (tStart != null) { mouth = mouthAt(t, seed, tStart, s.mouths || null); const o = talkOffsets(t, seed, H); rz += o.rz * .5; dy += o.y * .5;
+    const b = wordBeat(t); if (b) { const k = Math.sin(Math.PI * Math.min(1, b.d / .3)) * (b.strong ? 1.6 : 1); dy -= H * .010 * k; sy *= 1 - .012 * k; rz += (b.w % 2 ? 1 : -1) * .035 * k; } }
 
   // blink (overrides gaze)
-  if (s.blink !== false && expr !== 'laugh' && expr !== 'sleepy') { const b = blinkAt(t, seed, s.blinkMode || 'full', s.blinkAt || []); if (b) eyes = b; }
+  if (s.blink !== false && expr !== 'laugh' && expr !== 'sleepy') { const b = blinkAt(t, seed, s.blinkMode || 'full', tcBlink != null ? [...(s.blinkAt || []), tcBlink] : (s.blinkAt || [])); if (b) eyes = b; }
   if (eyes && mouth && (eyes === 'half' || eyes === 'closed')) mouth = 'S'; // fewer combos while blinking
 
   if (s.lean != null) { const L = typeof s.lean === 'number' ? { deg: s.lean } : s.lean; const k = L.t0 != null ? ease((t - L.t0) / (L.dur || .2)) : 1; rz -= k * L.deg * Math.PI / 180; }

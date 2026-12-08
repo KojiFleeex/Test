@@ -145,13 +145,22 @@ export function buildSets({ THREE, scene, core, P, TX, makeShaft }) {
       let mode = crowd.userData.mode; if (!mode) { mode = 'idle'; for (const [t0, m] of crowd.userData.schedule) if (t >= t0) mode = m; }
       for (const m of crowd.userData.list) {
         // staggered reactions: each courtier reacts up to ~.45 s late; plus sparse blinks
-        let pm = crowd.userData.mode; if (!pm) { const tl = t - m.userData.ph * .07; pm = 'idle'; for (const [t0, mm] of crowd.userData.schedule) if (tl >= t0) pm = mm; }
+        let pm = crowd.userData.mode, tcd = 9; if (!pm) { const tl = t - m.userData.ph * .07; pm = 'idle'; for (const [t0, mm] of crowd.userData.schedule) if (tl >= t0) { if (mm !== pm) tcd = tl - t0; pm = mm; } }
         const lk = (m.userData.looks[pm] || m.userData.looks.idle).slice(); const blink = pm !== 'laugh' && ((t + m.userData.ph * 1.7) % 3.1) < .1;
         if (blink) { while (lk.length < 5) lk.push(''); lk[4] = 'closed'; } m.setLook(lk.join('|'));
         const b = m.userData.base, ph = m.userData.ph, H = m.hgt;
-        const bob = mode === 'laugh' || mode === 'clap' ? Math.abs(Math.sin(t * 9 + ph)) * .03 * H : Math.sin(t * 1.7 + ph) * .006 * H;
-        m.position.set(b.x, b.y + bob, b.z); m.rotation.z = (mode === 'shocked' ? .04 : .015) * Math.sin(t * 2.3 + ph);
-        const sy = 1 + .012 * Math.sin(t * 2.1 + ph * 2); m.scale.y = sy;
+        // v3 alive pass: snap reaction with squash/overshoot on each (staggered) mood change, hop on shock,
+        // bounce on joy, slow weight shifts + 'chatting' lean toward the neighbour while idle
+        let bob = pm === 'laugh' || pm === 'clap' ? Math.abs(Math.sin(t * 9 + ph)) * .03 * H : Math.sin(t * 1.7 + ph) * .01 * H;
+        let rz = (pm === 'shocked' ? .04 : .02) * Math.sin(t * 2.3 + ph) + .03 * Math.sin(t * .42 + ph * 3.1);
+        let sx = 1, sy = 1 + .014 * Math.sin(t * 2.1 + ph * 2);
+        if (tcd < .5) { const a = .09 * Math.exp(-tcd * 10) * Math.cos(tcd * 26); sy *= 1 + a; sx *= 1 - a * .8;
+          if (pm === 'shocked' && tcd < .3) bob += H * .07 * 4 * (tcd / .3) * (1 - tcd / .3);
+          if (pm === 'happy') bob += H * .025 * Math.exp(-tcd * 6) * Math.abs(Math.sin(tcd * 14));
+          rz += (ph % 2 > 1 ? 1 : -1) * .07 * Math.exp(-tcd * 7) * Math.sin(tcd * 18); }
+        if (pm === 'idle') rz += .05 * Math.max(0, Math.sin(t * .55 + ph * 4.3)) ** 3 * (b.x > 0 ? 1 : -1);
+        m.position.set(b.x, b.y + bob, b.z); m.rotation.z = rz;
+        m.scale.y = sy; m.scale.x = Math.sign(m.scale.x || 1) * Math.abs(m.userData.sx0 ?? (m.userData.sx0 = Math.abs(m.scale.x))) * sx;
       }
     };
   }

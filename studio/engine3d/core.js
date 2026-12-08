@@ -197,12 +197,40 @@ export const dissolveAlpha = T => { const x = Math.min(1, Math.max(0, T * 30 / D
 export let onShot = null;                    // optional hook (page.html): (shot, T, t) => void, called before render
 export function setOnShot(f) { onShot = f; }
 export function renderShot(shot, t) { shot.fn(t - shot.start, t); composer.render(); }
+// Travel transition (shot option travel: seconds): instead of a dissolve the CAMERA flies continuously from the
+// outgoing shot's live framing to the incoming one's (smootherstep, small arc); the world state switches in the
+// fastest middle third with a short same-camera blend, so props/actors never pop on a still frame.
+export let camHook = null;                   // world runCam() calls it after setting the camera (travel override)
+const _q = new THREE.Quaternion();
+function poseOf(shot, t) { camHook = null; shot.fn(t - shot.start, t); return { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov, up: cam.up.clone() }; }
 export function composite(shots, t, overlaySVG, fade = DISSOLVE_FRAMES / 30) {
   let i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start));
   if (i < 0) i = 0;
+  let A = null, B = null;
+  if (shots[i + 1]?.travel && t >= shots[i + 1].start - shots[i + 1].travel / 2) { A = shots[i]; B = shots[i + 1]; }
+  else if (i > 0 && shots[i].travel && t < shots[i].start + shots[i].travel / 2) { A = shots[i - 1]; B = shots[i]; }
+  if (A && B._trOK == null) {   // decide once per boundary: travel only if both views look roughly the same way
+    const a = poseOf(A, B.start), b = poseOf(B, B.start + .01);
+    const fa = new THREE.Vector3(0, 0, -1).applyQuaternion(a.q), fb = new THREE.Vector3(0, 0, -1).applyQuaternion(b.q);
+    B._trOK = fa.dot(fb) > .25; B._back = fa.add(fb).normalize().multiplyScalar(-1);
+  }
+  if (A && !B._trOK) { A = null; }
+  if (A) {
+    const d = B.travel, u = Math.min(1, Math.max(0, (t - (B.start - d / 2)) / d)), k = u * u * u * (u * (u * 6 - 15) + 10);
+    const a = poseOf(A, t), b = poseOf(B, t);
+    const arc = (B.travelArc ?? .25) * Math.sin(Math.PI * k) * a.p.distanceTo(b.p) * .35;
+    const P = a.p.clone().lerp(b.p, k).addScaledVector(B._back, Math.sin(Math.PI * k) * Math.min(1.6, a.p.distanceTo(b.p) * .3)); P.y += arc;
+    const Q = _q.copy(a.q).slerp(b.q, k).clone(), F = a.f + (b.f - a.f) * k + (B.travelBreath ?? 6) * Math.sin(Math.PI * k);
+    const hook = c => { c.position.copy(P); c.quaternion.copy(Q); c.fov = F; c.updateProjectionMatrix(); c.updateMatrixWorld(); };
+    const ab = Math.min(1, Math.max(0, (k - .38) / .24)), alpha = ab * ab * (3 - 2 * ab);
+    if (alpha < 1) { camHook = hook; renderShot(A, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
+    if (alpha > 0) { camHook = hook; renderShot(B, t); out.globalAlpha = alpha < 1 ? alpha : 1; out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1; }
+    camHook = null;
+    document.getElementById('ov').innerHTML = overlaySVG; return;
+  }
   const cur = shots[i];
   const T = t - cur.start;
-  if (i > 0 && T < fade && !cur.cut) {
+  if (i > 0 && T < fade && !cur.cut && !(cur.travel && cur._trOK)) {
     renderShot(shots[i - 1], t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0);
     renderShot(cur, t); out.globalAlpha = dissolveAlpha(T); out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1;
   } else { renderShot(cur, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
