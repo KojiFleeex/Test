@@ -1,7 +1,7 @@
 {
  "title": "The Chess Machine That Beat Napoleon",
  "format": "short",
- "duration": 58.0,
+ "duration": 58.64,
  "voice": "gemini",
  "segments": [
   {
@@ -14,92 +14,92 @@
     {
      "w": "Napoleon",
      "start": 0.24,
-     "end": 0.88
-    },
-    {
-     "w": "once",
-     "start": 0.88,
      "end": 1.04
     },
     {
-     "w": "cheated",
+     "w": "once",
      "start": 1.04,
-     "end": 1.44
+     "end": 1.28
+    },
+    {
+     "w": "cheated",
+     "start": 1.28,
+     "end": 1.76
     },
     {
      "w": "at",
-     "start": 1.44,
-     "end": 1.6
-    },
-    {
-     "w": "chess",
-     "start": 1.6,
+     "start": 1.76,
      "end": 1.92
     },
     {
-     "w": "against",
+     "w": "chess",
      "start": 1.92,
-     "end": 2.16
+     "end": 2.32
+    },
+    {
+     "w": "against",
+     "start": 2.32,
+     "end": 2.64
     },
     {
      "w": "a",
-     "start": 2.16,
-     "end": 2.24
+     "start": 2.64,
+     "end": 2.8
     },
     {
      "w": "machine,",
-     "start": 2.24,
-     "end": 2.88
+     "start": 2.8,
+     "end": 3.52
     },
     {
      "w": "and",
-     "start": 2.88,
-     "end": 3.04
-    },
-    {
-     "w": "the",
-     "start": 3.04,
-     "end": 3.12
-    },
-    {
-     "w": "machine",
-     "start": 3.12,
+     "start": 3.52,
      "end": 3.6
     },
     {
-     "w": "swept",
+     "w": "the",
      "start": 3.6,
-     "end": 4.08
+     "end": 3.76
+    },
+    {
+     "w": "machine",
+     "start": 3.76,
+     "end": 4.16
+    },
+    {
+     "w": "swept",
+     "start": 4.16,
+     "end": 4.64
     },
     {
      "w": "every",
-     "start": 4.08,
-     "end": 4.32
-    },
-    {
-     "w": "piece",
-     "start": 4.32,
-     "end": 4.56
-    },
-    {
-     "w": "off",
-     "start": 4.56,
-     "end": 4.8
-    },
-    {
-     "w": "the",
-     "start": 4.8,
+     "start": 4.64,
      "end": 4.88
     },
     {
-     "w": "board.",
+     "w": "piece",
      "start": 4.88,
+     "end": 5.2
+    },
+    {
+     "w": "off",
+     "start": 5.2,
+     "end": 5.44
+    },
+    {
+     "w": "the",
+     "start": 5.44,
      "end": 5.52
+    },
+    {
+     "w": "board.",
+     "start": 5.52,
+     "end": 6.0
     }
    ],
    "i": 0,
    "start": 0.24,
-   "end": 5.52
+   "end": 6.0
   },
   {
    "scene": "meet",
@@ -110,123 +110,123 @@
    "words": [
     {
      "w": "Meet",
-     "start": 5.52,
-     "end": 5.92
+     "start": 6.0,
+     "end": 6.4
     },
     {
      "w": "the",
-     "start": 5.92,
-     "end": 6.16
+     "start": 6.4,
+     "end": 6.56
     },
     {
      "w": "Turk:",
-     "start": 6.16,
-     "end": 6.8
-    },
-    {
-     "w": "a",
-     "start": 6.8,
-     "end": 6.88
-    },
-    {
-     "w": "wooden",
-     "start": 6.88,
+     "start": 6.56,
      "end": 7.2
     },
     {
-     "w": "cabinet",
+     "w": "a",
      "start": 7.2,
+     "end": 7.36
+    },
+    {
+     "w": "wooden",
+     "start": 7.36,
      "end": 7.6
     },
     {
-     "w": "with",
+     "w": "cabinet",
      "start": 7.6,
-     "end": 7.68
+     "end": 8.0
+    },
+    {
+     "w": "with",
+     "start": 8.0,
+     "end": 8.08
     },
     {
      "w": "a",
-     "start": 7.68,
-     "end": 7.76
-    },
-    {
-     "w": "robed",
-     "start": 7.76,
+     "start": 8.08,
      "end": 8.16
     },
     {
-     "w": "figure",
+     "w": "robed",
      "start": 8.16,
-     "end": 8.48
+     "end": 8.56
+    },
+    {
+     "w": "figure",
+     "start": 8.56,
+     "end": 8.88
     },
     {
      "w": "on",
-     "start": 8.48,
-     "end": 8.64
+     "start": 8.88,
+     "end": 9.04
     },
     {
      "w": "top,",
-     "start": 8.64,
-     "end": 8.96
+     "start": 9.04,
+     "end": 9.44
     },
     {
      "w": "built",
-     "start": 8.96,
-     "end": 9.2
+     "start": 9.44,
+     "end": 9.68
     },
     {
      "w": "in",
-     "start": 9.2,
-     "end": 9.36
+     "start": 9.68,
+     "end": 9.84
     },
     {
      "w": "seventeen",
-     "start": 9.36,
-     "end": 9.765
+     "start": 9.84,
+     "end": 10.335
     },
     {
      "w": "seventy",
-     "start": 9.765,
-     "end": 10.08
+     "start": 10.335,
+     "end": 10.72
     },
     {
      "w": "to",
-     "start": 10.08,
-     "end": 10.16
-    },
-    {
-     "w": "dazzle",
-     "start": 10.16,
-     "end": 10.56
-    },
-    {
-     "w": "Empress",
-     "start": 10.56,
+     "start": 10.72,
      "end": 10.88
     },
     {
-     "w": "Maria",
+     "w": "dazzle",
      "start": 10.88,
      "end": 11.28
     },
     {
-     "w": "Theresa",
+     "w": "Empress",
      "start": 11.28,
      "end": 11.68
     },
     {
-     "w": "in",
+     "w": "Maria",
      "start": 11.68,
-     "end": 11.76
+     "end": 12.0
+    },
+    {
+     "w": "Theresa",
+     "start": 12.0,
+     "end": 12.48
+    },
+    {
+     "w": "in",
+     "start": 12.48,
+     "end": 12.56
     },
     {
      "w": "Vienna.",
-     "start": 11.76,
-     "end": 12.16
+     "start": 12.56,
+     "end": 13.12
     }
    ],
    "i": 1,
-   "start": 5.52,
-   "end": 12.16
+   "start": 6.0,
+   "end": 13.12
   },
   {
    "scene": "meet",
@@ -237,53 +237,53 @@
    "words": [
     {
      "w": "And",
-     "start": 12.16,
-     "end": 12.32
+     "start": 13.12,
+     "end": 13.28
     },
     {
      "w": "it",
-     "start": 12.32,
-     "end": 12.48
+     "start": 13.28,
+     "end": 13.44
     },
     {
      "w": "didn't",
-     "start": 12.48,
-     "end": 12.76
+     "start": 13.44,
+     "end": 13.72
     },
     {
      "w": "just",
-     "start": 12.76,
-     "end": 12.88
+     "start": 13.72,
+     "end": 13.84
     },
     {
      "w": "play",
-     "start": 12.88,
-     "end": 13.12
+     "start": 13.84,
+     "end": 14.08
     },
     {
      "w": "chess.",
-     "start": 13.12,
-     "end": 13.6
+     "start": 14.08,
+     "end": 14.48
     },
     {
      "w": "It",
-     "start": 13.6,
-     "end": 13.76
+     "start": 14.48,
+     "end": 14.64
     },
     {
      "w": "usually",
-     "start": 13.76,
-     "end": 14.24
+     "start": 14.64,
+     "end": 14.96
     },
     {
      "w": "won.",
-     "start": 14.24,
-     "end": 14.96
+     "start": 14.96,
+     "end": 15.6
     }
    ],
    "i": 2,
-   "start": 12.16,
-   "end": 14.96
+   "start": 13.12,
+   "end": 15.6
   },
   {
    "scene": "doors",
@@ -294,98 +294,98 @@
    "words": [
     {
      "w": "Before",
-     "start": 14.96,
-     "end": 15.2
-    },
-    {
-     "w": "each",
-     "start": 15.2,
-     "end": 15.36
-    },
-    {
-     "w": "game,",
-     "start": 15.36,
-     "end": 15.68
-    },
-    {
-     "w": "its",
-     "start": 15.68,
+     "start": 15.6,
      "end": 15.84
     },
     {
-     "w": "showman",
+     "w": "each",
      "start": 15.84,
-     "end": 16.32
+     "end": 16.08
     },
     {
-     "w": "opened",
-     "start": 16.32,
+     "w": "game,",
+     "start": 16.08,
+     "end": 16.4
+    },
+    {
+     "w": "its",
+     "start": 16.4,
      "end": 16.56
     },
     {
-     "w": "the",
+     "w": "showman",
      "start": 16.56,
-     "end": 16.64
+     "end": 17.04
     },
     {
-     "w": "doors",
-     "start": 16.64,
-     "end": 16.96
+     "w": "opened",
+     "start": 17.04,
+     "end": 17.28
     },
     {
-     "w": "one",
-     "start": 16.96,
-     "end": 17.2
-    },
-    {
-     "w": "by",
-     "start": 17.2,
+     "w": "the",
+     "start": 17.28,
      "end": 17.36
     },
     {
-     "w": "one:",
+     "w": "doors",
      "start": 17.36,
      "end": 17.76
     },
     {
-     "w": "gears,",
+     "w": "one",
      "start": 17.76,
-     "end": 18.24
+     "end": 18.0
+    },
+    {
+     "w": "by",
+     "start": 18.0,
+     "end": 18.16
+    },
+    {
+     "w": "one:",
+     "start": 18.16,
+     "end": 18.56
+    },
+    {
+     "w": "gears,",
+     "start": 18.56,
+     "end": 19.12
     },
     {
      "w": "wheels,",
-     "start": 18.24,
-     "end": 18.72
+     "start": 19.12,
+     "end": 19.68
     },
     {
      "w": "a",
-     "start": 18.72,
-     "end": 18.88
-    },
-    {
-     "w": "candle",
-     "start": 18.88,
-     "end": 19.28
-    },
-    {
-     "w": "shining",
-     "start": 19.28,
-     "end": 19.6
-    },
-    {
-     "w": "right",
-     "start": 19.6,
+     "start": 19.68,
      "end": 19.76
     },
     {
-     "w": "through.",
+     "w": "candle",
      "start": 19.76,
      "end": 20.16
+    },
+    {
+     "w": "shining",
+     "start": 20.16,
+     "end": 20.56
+    },
+    {
+     "w": "right",
+     "start": 20.56,
+     "end": 20.72
+    },
+    {
+     "w": "through.",
+     "start": 20.72,
+     "end": 21.12
     }
    ],
    "i": 3,
-   "start": 14.96,
-   "end": 20.16
+   "start": 15.6,
+   "end": 21.12
   },
   {
    "scene": "doors",
@@ -396,33 +396,33 @@
    "words": [
     {
      "w": "Nothing",
-     "start": 20.16,
-     "end": 20.48
+     "start": 21.12,
+     "end": 21.36
     },
     {
      "w": "in",
-     "start": 20.48,
-     "end": 20.56
+     "start": 21.36,
+     "end": 21.52
     },
     {
      "w": "there",
-     "start": 20.56,
-     "end": 20.72
+     "start": 21.52,
+     "end": 21.68
     },
     {
      "w": "but",
-     "start": 20.72,
-     "end": 20.88
+     "start": 21.68,
+     "end": 21.84
     },
     {
      "w": "clockwork.",
-     "start": 20.88,
-     "end": 21.44
+     "start": 21.84,
+     "end": 22.4
     }
    ],
    "i": 4,
-   "start": 20.16,
-   "end": 21.44
+   "start": 21.12,
+   "end": 22.4
   },
   {
    "scene": "tour",
@@ -433,83 +433,83 @@
    "words": [
     {
      "w": "For",
-     "start": 21.44,
-     "end": 21.6
+     "start": 22.4,
+     "end": 22.56
     },
     {
      "w": "decades",
-     "start": 21.6,
-     "end": 22.0
-    },
-    {
-     "w": "it",
-     "start": 22.0,
-     "end": 22.16
-    },
-    {
-     "w": "toured",
-     "start": 22.16,
-     "end": 22.48
-    },
-    {
-     "w": "Europe,",
-     "start": 22.48,
-     "end": 22.88
-    },
-    {
-     "w": "took",
-     "start": 22.88,
+     "start": 22.56,
      "end": 23.04
     },
     {
-     "w": "on",
+     "w": "it",
      "start": 23.04,
      "end": 23.2
     },
     {
-     "w": "Benjamin",
+     "w": "toured",
      "start": 23.2,
-     "end": 23.68
+     "end": 23.52
     },
     {
-     "w": "Franklin,",
-     "start": 23.68,
-     "end": 24.16
+     "w": "Europe,",
+     "start": 23.52,
+     "end": 24.0
     },
     {
-     "w": "and",
-     "start": 24.16,
+     "w": "took",
+     "start": 24.0,
+     "end": 24.24
+    },
+    {
+     "w": "on",
+     "start": 24.24,
      "end": 24.32
     },
     {
-     "w": "in",
+     "w": "Benjamin",
      "start": 24.32,
-     "end": 24.48
+     "end": 24.8
+    },
+    {
+     "w": "Franklin,",
+     "start": 24.8,
+     "end": 25.36
+    },
+    {
+     "w": "and",
+     "start": 25.36,
+     "end": 25.52
+    },
+    {
+     "w": "in",
+     "start": 25.52,
+     "end": 25.68
     },
     {
      "w": "eighteen-oh-nine,",
-     "start": 24.48,
-     "end": 25.04
+     "start": 25.68,
+     "end": 26.24
     },
     {
      "w": "faced",
-     "start": 25.2,
-     "end": 25.44
+     "start": 26.4,
+     "end": 26.72
     },
     {
      "w": "Napoleon",
-     "start": 25.44,
-     "end": 26.16
+     "start": 26.72,
+     "end": 27.36
     },
     {
      "w": "himself.",
-     "start": 26.16,
-     "end": 26.72
+     "start": 27.36,
+     "end": 27.92
     }
    ],
    "i": 5,
-   "start": 21.44,
-   "end": 26.72
+   "start": 22.4,
+   "end": 27.92
   },
   {
    "scene": "nap",
@@ -520,63 +520,63 @@
    "words": [
     {
      "w": "He",
-     "start": 26.72,
-     "end": 26.88
+     "start": 27.92,
+     "end": 28.0
     },
     {
      "w": "tried",
-     "start": 26.88,
-     "end": 27.2
-    },
-    {
-     "w": "an",
-     "start": 27.2,
-     "end": 27.36
-    },
-    {
-     "w": "illegal",
-     "start": 27.36,
-     "end": 27.76
-    },
-    {
-     "w": "move.",
-     "start": 27.76,
-     "end": 28.08
-    },
-    {
-     "w": "The",
-     "start": 28.08,
+     "start": 28.0,
      "end": 28.16
     },
     {
-     "w": "Turk",
+     "w": "an",
      "start": 28.16,
-     "end": 28.48
+     "end": 28.32
     },
     {
-     "w": "put",
-     "start": 28.48,
-     "end": 28.56
-    },
-    {
-     "w": "the",
-     "start": 28.56,
+     "w": "illegal",
+     "start": 28.32,
      "end": 28.64
     },
     {
-     "w": "piece",
+     "w": "move.",
      "start": 28.64,
-     "end": 28.88
+     "end": 28.96
+    },
+    {
+     "w": "The",
+     "start": 28.96,
+     "end": 29.04
+    },
+    {
+     "w": "Turk",
+     "start": 29.04,
+     "end": 29.36
+    },
+    {
+     "w": "put",
+     "start": 29.36,
+     "end": 29.52
+    },
+    {
+     "w": "the",
+     "start": 29.52,
+     "end": 29.6
+    },
+    {
+     "w": "piece",
+     "start": 29.6,
+     "end": 29.84
     },
     {
      "w": "back.",
-     "start": 28.88,
-     "end": 29.28
+     "start": 29.84,
+     "end": 30.16
     }
    ],
    "i": 6,
-   "start": 26.72,
-   "end": 29.28
+   "start": 27.92,
+   "end": 30.16
   },
   {
    "scene": "nap",
@@ -587,48 +587,48 @@
    "words": [
     {
      "w": "He",
-     "start": 29.28,
-     "end": 29.44
+     "start": 30.16,
+     "end": 30.32
     },
     {
      "w": "tried",
-     "start": 29.44,
-     "end": 29.68
-    },
-    {
-     "w": "again.",
-     "start": 29.68,
-     "end": 30.24
-    },
-    {
-     "w": "It",
-     "start": 30.24,
-     "end": 30.4
-    },
-    {
-     "w": "took",
-     "start": 30.4,
+     "start": 30.32,
      "end": 30.56
     },
     {
-     "w": "his",
+     "w": "again.",
      "start": 30.56,
-     "end": 30.72
-    },
-    {
-     "w": "piece",
-     "start": 30.72,
      "end": 30.96
     },
     {
-     "w": "away.",
+     "w": "It",
      "start": 30.96,
-     "end": 31.36
+     "end": 31.12
+    },
+    {
+     "w": "took",
+     "start": 31.12,
+     "end": 31.28
+    },
+    {
+     "w": "his",
+     "start": 31.28,
+     "end": 31.44
+    },
+    {
+     "w": "piece",
+     "start": 31.44,
+     "end": 31.76
+    },
+    {
+     "w": "away.",
+     "start": 31.76,
+     "end": 32.32
     }
    ],
    "i": 7,
-   "start": 29.28,
-   "end": 31.36
+   "start": 30.16,
+   "end": 32.32
   },
   {
    "scene": "nap",
@@ -639,63 +639,63 @@
    "words": [
     {
      "w": "A",
-     "start": 31.36,
-     "end": 31.52
+     "start": 32.32,
+     "end": 32.48
     },
     {
      "w": "third",
-     "start": 31.52,
-     "end": 31.76
+     "start": 32.48,
+     "end": 32.72
     },
     {
      "w": "time,",
-     "start": 31.76,
-     "end": 32.0
-    },
-    {
-     "w": "and",
-     "start": 32.0,
-     "end": 32.16
-    },
-    {
-     "w": "the",
-     "start": 32.16,
-     "end": 32.24
-    },
-    {
-     "w": "Turk",
-     "start": 32.24,
-     "end": 32.56
-    },
-    {
-     "w": "swept",
-     "start": 32.56,
-     "end": 32.88
-    },
-    {
-     "w": "the",
-     "start": 32.88,
+     "start": 32.72,
      "end": 33.04
     },
     {
-     "w": "whole",
+     "w": "and",
      "start": 33.04,
+     "end": 33.2
+    },
+    {
+     "w": "the",
+     "start": 33.2,
      "end": 33.28
     },
     {
-     "w": "board",
+     "w": "Turk",
      "start": 33.28,
-     "end": 33.52
+     "end": 33.68
+    },
+    {
+     "w": "swept",
+     "start": 33.68,
+     "end": 34.0
+    },
+    {
+     "w": "the",
+     "start": 34.0,
+     "end": 34.16
+    },
+    {
+     "w": "whole",
+     "start": 34.16,
+     "end": 34.4
+    },
+    {
+     "w": "board",
+     "start": 34.4,
+     "end": 34.64
     },
     {
      "w": "clean.",
-     "start": 33.52,
-     "end": 34.08
+     "start": 34.64,
+     "end": 35.04
     }
    ],
    "i": 8,
-   "start": 31.36,
-   "end": 34.08
+   "start": 32.32,
+   "end": 35.04
   },
   {
    "scene": "nap",
@@ -706,33 +706,33 @@
    "words": [
     {
      "w": "Napoleon,",
-     "start": 34.08,
-     "end": 34.72
+     "start": 35.04,
+     "end": 35.6
     },
     {
      "w": "they",
-     "start": 34.72,
-     "end": 34.88
+     "start": 35.6,
+     "end": 35.68
     },
     {
      "w": "say,",
-     "start": 34.88,
-     "end": 35.12
+     "start": 35.68,
+     "end": 35.92
     },
     {
      "w": "was",
-     "start": 35.12,
-     "end": 35.36
+     "start": 35.92,
+     "end": 36.08
     },
     {
      "w": "amused.",
-     "start": 35.36,
-     "end": 36.16
+     "start": 36.08,
+     "end": 36.64
     }
    ],
    "i": 9,
-   "start": 34.08,
-   "end": 36.16
+   "start": 35.04,
+   "end": 36.64
   },
   {
    "scene": "doubt",
@@ -743,92 +743,92 @@
    "words": [
     {
      "w": "But",
-     "start": 36.16,
-     "end": 36.4
-    },
-    {
-     "w": "how",
-     "start": 36.4,
-     "end": 36.56
-    },
-    {
-     "w": "can",
-     "start": 36.56,
+     "start": 36.64,
      "end": 36.8
     },
     {
-     "w": "gears",
+     "w": "how",
      "start": 36.8,
-     "end": 37.28
+     "end": 36.88
+    },
+    {
+     "w": "can",
+     "start": 36.88,
+     "end": 37.04
+    },
+    {
+     "w": "gears",
+     "start": 37.04,
+     "end": 37.52
     },
     {
      "w": "think?",
-     "start": 37.28,
-     "end": 37.76
+     "start": 37.52,
+     "end": 38.0
     },
     {
      "w": "Edgar",
-     "start": 37.76,
-     "end": 38.16
-    },
-    {
-     "w": "Allan",
-     "start": 38.16,
+     "start": 38.0,
      "end": 38.4
     },
     {
-     "w": "Poe",
+     "w": "Allan",
      "start": 38.4,
-     "end": 38.72
+     "end": 38.64
+    },
+    {
+     "w": "Poe",
+     "start": 38.64,
+     "end": 38.88
     },
     {
      "w": "argued",
-     "start": 38.72,
-     "end": 39.04
+     "start": 38.88,
+     "end": 39.2
     },
     {
      "w": "that",
-     "start": 39.04,
-     "end": 39.12
-    },
-    {
-     "w": "a",
-     "start": 39.12,
+     "start": 39.2,
      "end": 39.28
     },
     {
-     "w": "man",
+     "w": "a",
      "start": 39.28,
-     "end": 39.44
+     "end": 39.36
     },
     {
-     "w": "had",
-     "start": 39.44,
+     "w": "man",
+     "start": 39.36,
      "end": 39.6
     },
     {
-     "w": "to",
+     "w": "had",
      "start": 39.6,
      "end": 39.76
     },
     {
-     "w": "be",
+     "w": "to",
      "start": 39.76,
      "end": 39.84
     },
     {
-     "w": "hiding",
+     "w": "be",
      "start": 39.84,
-     "end": 40.16
+     "end": 40.0
+    },
+    {
+     "w": "hiding",
+     "start": 40.0,
+     "end": 40.32
     },
     {
      "w": "inside.",
-     "start": 40.16,
+     "start": 40.32,
      "end": 40.72
     }
    ],
    "i": 10,
-   "start": 36.16,
+   "start": 36.64,
    "end": 40.72
   },
   {
@@ -841,22 +841,22 @@
     {
      "w": "He",
      "start": 40.72,
-     "end": 40.8
+     "end": 40.88
     },
     {
      "w": "was",
-     "start": 40.8,
-     "end": 40.96
+     "start": 40.88,
+     "end": 41.04
     },
     {
      "w": "right.",
-     "start": 40.96,
-     "end": 41.28
+     "start": 41.04,
+     "end": 41.52
     }
    ],
    "i": 11,
    "start": 40.72,
-   "end": 41.28
+   "end": 41.52
   },
   {
    "scene": "twist",
@@ -867,57 +867,57 @@
    "words": [
     {
      "w": "A",
-     "start": 41.28,
-     "end": 41.44
+     "start": 41.52,
+     "end": 41.68
     },
     {
      "w": "chess",
-     "start": 41.44,
-     "end": 41.76
+     "start": 41.68,
+     "end": 42.0
     },
     {
      "w": "master",
-     "start": 41.76,
-     "end": 42.08
-    },
-    {
-     "w": "sat",
-     "start": 42.08,
+     "start": 42.0,
      "end": 42.32
     },
     {
-     "w": "in",
+     "w": "sat",
      "start": 42.32,
-     "end": 42.48
+     "end": 42.56
     },
     {
-     "w": "there",
-     "start": 42.48,
+     "w": "in",
+     "start": 42.56,
      "end": 42.64
     },
     {
-     "w": "on",
+     "w": "there",
      "start": 42.64,
-     "end": 42.72
+     "end": 42.8
+    },
+    {
+     "w": "on",
+     "start": 42.8,
+     "end": 42.96
     },
     {
      "w": "a",
-     "start": 42.72,
-     "end": 42.88
+     "start": 42.96,
+     "end": 43.04
     },
     {
      "w": "sliding",
-     "start": 42.88,
-     "end": 43.2
+     "start": 43.04,
+     "end": 43.44
     },
     {
      "w": "seat,",
-     "start": 43.2,
-     "end": 43.76
+     "start": 43.44,
+     "end": 43.84
     },
     {
      "w": "shifting",
-     "start": 43.76,
+     "start": 43.84,
      "end": 44.24
     },
     {
@@ -928,67 +928,67 @@
     {
      "w": "to",
      "start": 44.48,
-     "end": 44.56
+     "end": 44.64
     },
     {
      "w": "side",
-     "start": 44.56,
-     "end": 44.8
-    },
-    {
-     "w": "as",
-     "start": 44.8,
+     "start": 44.64,
      "end": 44.96
     },
     {
-     "w": "each",
+     "w": "as",
      "start": 44.96,
      "end": 45.12
     },
     {
-     "w": "door",
+     "w": "each",
      "start": 45.12,
-     "end": 45.36
+     "end": 45.28
+    },
+    {
+     "w": "door",
+     "start": 45.28,
+     "end": 45.52
     },
     {
      "w": "opened,",
-     "start": 45.36,
-     "end": 45.76
-    },
-    {
-     "w": "so",
-     "start": 45.76,
+     "start": 45.52,
      "end": 45.92
     },
     {
-     "w": "the",
+     "w": "so",
      "start": 45.92,
-     "end": 46.0
+     "end": 46.08
+    },
+    {
+     "w": "the",
+     "start": 46.08,
+     "end": 46.16
     },
     {
      "w": "crowd",
-     "start": 46.0,
-     "end": 46.24
+     "start": 46.16,
+     "end": 46.48
     },
     {
      "w": "never",
-     "start": 46.24,
-     "end": 46.4
-    },
-    {
-     "w": "saw",
-     "start": 46.4,
+     "start": 46.48,
      "end": 46.64
     },
     {
-     "w": "him.",
+     "w": "saw",
      "start": 46.64,
      "end": 46.88
+    },
+    {
+     "w": "him.",
+     "start": 46.88,
+     "end": 47.36
     }
    ],
    "i": 12,
-   "start": 41.28,
-   "end": 46.88
+   "start": 41.52,
+   "end": 47.36
   },
   {
    "scene": "how",
@@ -999,113 +999,113 @@
    "words": [
     {
      "w": "Magnets",
-     "start": 46.88,
-     "end": 47.36
+     "start": 47.36,
+     "end": 47.714
     },
     {
      "w": "under",
-     "start": 47.36,
-     "end": 47.52
+     "start": 47.714,
+     "end": 47.966
     },
     {
      "w": "the",
-     "start": 47.52,
-     "end": 47.6
+     "start": 47.966,
+     "end": 48.118
     },
     {
      "w": "board",
-     "start": 47.6,
-     "end": 47.92
+     "start": 48.118,
+     "end": 48.371
     },
     {
      "w": "showed",
-     "start": 47.92,
-     "end": 48.16
+     "start": 48.371,
+     "end": 48.674
     },
     {
      "w": "him",
-     "start": 48.16,
-     "end": 48.32
+     "start": 48.674,
+     "end": 48.825
     },
     {
      "w": "every",
-     "start": 48.32,
-     "end": 48.48
+     "start": 48.825,
+     "end": 49.078
     },
     {
      "w": "move,",
-     "start": 48.48,
-     "end": 48.88
+     "start": 49.078,
+     "end": 49.28
     },
     {
      "w": "a",
-     "start": 48.88,
-     "end": 49.04
+     "start": 49.28,
+     "end": 49.44
     },
     {
      "w": "lever",
-     "start": 49.04,
-     "end": 49.36
+     "start": 49.44,
+     "end": 49.76
     },
     {
      "w": "worked",
-     "start": 49.36,
-     "end": 49.6
+     "start": 49.76,
+     "end": 50.0
     },
     {
      "w": "the",
-     "start": 49.6,
-     "end": 49.68
+     "start": 50.0,
+     "end": 50.08
     },
     {
      "w": "Turk's",
-     "start": 49.68,
-     "end": 50.16
+     "start": 50.08,
+     "end": 50.48
     },
     {
      "w": "arm,",
-     "start": 50.16,
-     "end": 50.32
-    },
-    {
-     "w": "and",
-     "start": 50.4,
-     "end": 50.56
-    },
-    {
-     "w": "one",
-     "start": 50.56,
+     "start": 50.48,
      "end": 50.72
     },
     {
-     "w": "candle",
+     "w": "and",
      "start": 50.72,
+     "end": 50.88
+    },
+    {
+     "w": "one",
+     "start": 50.88,
      "end": 51.12
     },
     {
-     "w": "lit",
+     "w": "candle",
      "start": 51.12,
-     "end": 51.36
+     "end": 51.52
+    },
+    {
+     "w": "lit",
+     "start": 51.52,
+     "end": 51.84
     },
     {
      "w": "his",
-     "start": 51.36,
-     "end": 51.44
+     "start": 51.84,
+     "end": 52.0
     },
     {
      "w": "tiny",
-     "start": 51.44,
-     "end": 51.68
+     "start": 52.0,
+     "end": 52.32
     },
     {
      "w": "hideout.",
-     "start": 51.68,
-     "end": 52.24
+     "start": 52.32,
+     "end": 52.96
     }
    ],
    "i": 13,
-   "start": 46.88,
-   "end": 52.24
+   "start": 47.36,
+   "end": 52.96
   },
   {
    "scene": "end",
@@ -1116,98 +1116,98 @@
    "words": [
     {
      "w": "So",
-     "start": 52.24,
-     "end": 52.4
+     "start": 52.96,
+     "end": 53.2
     },
     {
      "w": "for",
-     "start": 52.48,
-     "end": 52.56
-    },
-    {
-     "w": "eighty-four",
-     "start": 52.56,
-     "end": 53.04
-    },
-    {
-     "w": "years,",
-     "start": 53.04,
+     "start": 53.2,
      "end": 53.36
     },
     {
-     "w": "the",
+     "w": "eighty-four",
      "start": 53.36,
-     "end": 53.52
-    },
-    {
-     "w": "world's",
-     "start": 53.52,
      "end": 53.84
     },
     {
-     "w": "most",
+     "w": "years,",
      "start": 53.84,
-     "end": 54.0
+     "end": 54.24
+    },
+    {
+     "w": "the",
+     "start": 54.24,
+     "end": 54.32
+    },
+    {
+     "w": "world's",
+     "start": 54.32,
+     "end": 54.64
+    },
+    {
+     "w": "most",
+     "start": 54.64,
+     "end": 54.8
     },
     {
      "w": "famous",
-     "start": 54.0,
-     "end": 54.4
+     "start": 54.8,
+     "end": 55.2
     },
     {
      "w": "thinking",
-     "start": 54.4,
-     "end": 54.72
+     "start": 55.2,
+     "end": 55.52
     },
     {
      "w": "machine",
-     "start": 54.72,
-     "end": 55.28
+     "start": 55.52,
+     "end": 56.0
     },
     {
      "w": "was",
-     "start": 55.28,
-     "end": 55.6
-    },
-    {
-     "w": "really",
-     "start": 55.6,
-     "end": 55.84
-    },
-    {
-     "w": "just",
      "start": 56.0,
      "end": 56.24
     },
     {
-     "w": "a",
+     "w": "really",
      "start": 56.24,
-     "end": 56.4
+     "end": 56.56
+    },
+    {
+     "w": "just",
+     "start": 56.56,
+     "end": 56.8
+    },
+    {
+     "w": "a",
+     "start": 56.8,
+     "end": 56.96
     },
     {
      "w": "very",
-     "start": 56.4,
-     "end": 56.72
+     "start": 56.96,
+     "end": 57.28
     },
     {
      "w": "cramped",
-     "start": 56.72,
-     "end": 57.12
+     "start": 57.28,
+     "end": 57.76
     },
     {
      "w": "chess",
-     "start": 57.12,
-     "end": 57.36
+     "start": 57.76,
+     "end": 58.0
     },
     {
      "w": "player.",
-     "start": 57.36,
-     "end": 57.6
+     "start": 58.0,
+     "end": 58.24
     }
    ],
    "i": 14,
-   "start": 52.24,
-   "end": 57.6
+   "start": 52.96,
+   "end": 58.24
   }
  ]
 }
