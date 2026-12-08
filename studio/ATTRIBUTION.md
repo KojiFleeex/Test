@@ -22,6 +22,7 @@ Replaced in v5b: "Curious Ambience" by Reg1n0ld (CC0). The user said it did not 
 
 | Use | Title | Author | License | Source |
 |---|---|---|---|---|
-| Background music (0–58 s, ~20 LU under voice) | Investigations | Kevin MacLeod (incompetech.com) | **CC BY 3.0 – credit required** | https://commons.wikimedia.org/w/index.php?curid=64741421 |
+| Background music (0–58 s, ~20 LU under voice), from v3 | Short Pizzicato Song (edited to 57.9 s, mid-break removed) | DanJFilms | **CC0 1.0** (no credit required; credited anyway) | https://freesound.org/s/529008/ (via Openverse) |
+| Background music v1/v2 (replaced: inaudible on phones) | Investigations | Kevin MacLeod (incompetech.com) | CC BY 3.0 | https://commons.wikimedia.org/w/index.php?curid=64741421 |
 
 All S02 sound effects are synthesized (`engine/sfx2.py`). Credit text for the description: `episodes/s02_chess_turk/credits.txt`.

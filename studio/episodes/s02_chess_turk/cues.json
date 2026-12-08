@@ -509,28 +509,23 @@
   }
  ],
  "music_bed": {
-  "file": "assets/openverse/music_investigations_kevin_macleod.mp3",
+  "file": "assets/openverse/music_short_pizzicato_song_danjfilms_bed58.flac",
   "trim": 0.0,
   "lu_re_voice": -19,
   "duck_db": 2,
   "tail_s": 5,
-  "tail_db": 5,
-  "fade_out": 1.0,
-  "hpf": 230,
-  "_why": "S02: continuous playful pizzicato mystery bed from frame 0 (user likes pizzicato, no sad music); ~20 LU under voice, +4 dB last 4 s. CC BY 3.0 - credit required, see studio/ATTRIBUTION.md",
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 160,
   "peq": [
    [
-    1800,
-    10,
+    2500,
+    3,
     0.8
-   ],
-   [
-    4000,
-    7,
-    0.9
    ]
   ],
-  "level": 0.75
+  "level": 0.35,
+  "_why": "S02 v3: 'Short Pizzicato Song' by DanJFilms (CC0, freesound 529008): mischievous pizzicato + glockenspiel (2-4 kHz present -> audible on phones, user rejected 'Investigations'). Re-edited to 57.93 s without its 4.8 s mid-track break (splices 25.55->13.70, 21.08->18.12, 27.09->34.98; spectral corr .98/.97/.75) so the final cadence lands on the cut. ~20 LU under voice, light duck, lift last 5 s."
  },
  "fx_gain": 1.2
 }
