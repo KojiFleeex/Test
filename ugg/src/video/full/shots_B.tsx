@@ -275,9 +275,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 					const oy = 900 - 560;
 					return (
 						<g key={x}>
-							<path d={`M${ox + 68 * k},${oy + 128 * k} l18,-8 M${ox + 132 * k},${oy + 128 * k} l-18,-8`} stroke={INK} strokeWidth={7} />
 							<Dagger x={ox + 160 * k} y={oy + 230 * k} len={170} rot={-60} />
-							<Spark x={ox + 230 * k} y={oy + 70 * k} s={0.8} />
+							<Spark x={ox + 160 * k + 75} y={oy + 230 * k - 110} s={0.8} />
 						</g>
 					);
 				})}
@@ -522,14 +521,14 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Krog x={720} y={1040} h={700} p={{...EMP, right: 'shrug', mouth: 'grin'}} />
 				<Layer>
 					{/* bucket tipped on the palm */}
-					<g transform={`translate(${px + 50} ${py - 100}) rotate(30)`}>
+					<g transform={`translate(${px + 50} ${py - 100}) rotate(45)`}>
 						<path d="M-125,-110 L125,-110 L100,110 L-100,110 Z" fill="#C9C9C9" stroke={INK} strokeWidth={LW} />
 						<text x={0} y={-14} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>cheap</text>
 						<text x={0} y={52} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>metal</text>
 					</g>
 					{/* grey stream */}
-					<path d={`M${px + 200},${py - 190} C${px + 300},${py - 190} ${px + 340},${py - 40} ${px + 340},${py + 140}`} fill="none" stroke={INK} strokeWidth={44} />
-					<path d={`M${px + 200},${py - 190} C${px + 300},${py - 190} ${px + 340},${py - 40} ${px + 340},${py + 140}`} fill="none" stroke="#7E7A73" strokeWidth={28} />
+					<path d={`M${px + 140},${py - 175} C${px + 270},${py - 190} ${px + 340},${py - 60} ${px + 340},${py + 140}`} fill="none" stroke={INK} strokeWidth={44} />
+					<path d={`M${px + 140},${py - 175} C${px + 270},${py - 190} ${px + 340},${py - 60} ${px + 340},${py + 140}`} fill="none" stroke="#7E7A73" strokeWidth={28} />
 					{/* melting pot */}
 					<g transform={`translate(${px + 340} 1045)`}>
 						<path d="M-120,-20 L-150,30 M120,-20 L150,30" stroke={INK} strokeWidth={14} />
