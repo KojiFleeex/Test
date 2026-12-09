@@ -1,0 +1,724 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:in",
+   "off": -0.1,
+   "sfx": "wind",
+   "gain": 0.3,
+   "_why": "countryside bed",
+   "dur": 5.4
+  },
+  {
+   "word": "hook.a:in",
+   "off": 0.0,
+   "sfx": "rustle",
+   "gain": 0.25,
+   "_why": "grass at the lens",
+   "dur": 1.2
+  },
+  {
+   "word": "hook.a:two",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.45,
+   "_why": "bikes pass the lens"
+  },
+  {
+   "word": "hook.a:nineteen",
+   "off": 0.1,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "1944 label"
+  },
+  {
+   "word": "hook.a:bicycles",
+   "off": 0.0,
+   "sfx": "tick_loop",
+   "gain": 0.25,
+   "_why": "freewheel",
+   "dur": 1.4
+  },
+  {
+   "word": "hook.a:saw",
+   "off": 0.0,
+   "sfx": "reelstop",
+   "gain": 0.4,
+   "_why": "brakes squeal"
+  },
+  {
+   "word": "hook.a:saw",
+   "off": -0.1,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "swing behind"
+  },
+  {
+   "word": "hook.a:lift",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.35,
+   "_why": "tank bobs"
+  },
+  {
+   "word": "hook.a:forty",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.5,
+   "_why": "40 TONS?!"
+  },
+  {
+   "word": "hook.a:forty",
+   "off": 0.05,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "label"
+  },
+  {
+   "word": "hook.b:guard",
+   "off": -0.15,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "cut"
+  },
+  {
+   "word": "hook.b:shrugged",
+   "off": 0.0,
+   "sfx": "bloop",
+   "gain": 0.35,
+   "_why": "shrug ?"
+  },
+  {
+   "word": "hook.b:strong",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.4,
+   "_why": "flex stars"
+  },
+  {
+   "word": "hook.b:strong",
+   "off": 0.05,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "reveal.a:tank",
+   "off": -0.12,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "cut"
+  },
+  {
+   "word": "reveal.a:rubber",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.55,
+   "_why": "poke: jelly wobble"
+  },
+  {
+   "word": "reveal.a:rubber",
+   "off": 0.05,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "RUBBER label"
+  },
+  {
+   "word": "reveal.a:weighed",
+   "off": -0.12,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "to paper"
+  },
+  {
+   "word": "reveal.a:weighed",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.25,
+   "_why": "pen on paper",
+   "dur": 0.6
+  },
+  {
+   "word": "reveal.a:ninety",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "93 LB"
+  },
+  {
+   "word": "reveal.a:pounds",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": "kg"
+  },
+  {
+   "word": "unit.a:these",
+   "off": -0.15,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "aerial"
+  },
+  {
+   "word": "unit.a:these",
+   "off": 0.0,
+   "sfx": "wind",
+   "gain": 0.25,
+   "_why": "aerial wind",
+   "dur": 3.2
+  },
+  {
+   "word": "unit.a:ghost",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.45,
+   "_why": "GHOST ARMY"
+  },
+  {
+   "word": "unit.a:eleven",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "1,100",
+   "dur": 0.6
+  },
+  {
+   "word": "unit.a:artists",
+   "off": -0.25,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "macro easel"
+  },
+  {
+   "word": "unit.a:painters",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": "heart"
+  },
+  {
+   "word": "unit.a:designers",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "label"
+  },
+  {
+   "word": "unit.b:their",
+   "off": -0.1,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "behind the sarge"
+  },
+  {
+   "word": "unit.b:enemy",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": "!"
+  },
+  {
+   "word": "unit.b:wasn't",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "tanks wobble"
+  },
+  {
+   "word": "unit.b:there",
+   "off": 0.0,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "gear.a:overnight",
+   "off": -0.1,
+   "sfx": "drone",
+   "gain": 0.25,
+   "_why": "dusk bed",
+   "dur": 2.8
+  },
+  {
+   "word": "gear.a:pumped",
+   "off": 0.0,
+   "sfx": "sizzle",
+   "gain": 0.45,
+   "_why": "compressor hiss",
+   "dur": 1.6
+  },
+  {
+   "word": "gear.a:tanks",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.35,
+   "_why": "inflates"
+  },
+  {
+   "word": "gear.a:trucks",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "+trucks"
+  },
+  {
+   "word": "gear.a:cannons",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "+cannons"
+  },
+  {
+   "word": "gear.a:cannons",
+   "off": 0.15,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": "GIs cheer"
+  },
+  {
+   "word": "gear.a:then",
+   "off": -0.12,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "aerial"
+  },
+  {
+   "word": "gear.a:bulldozer",
+   "off": 0.0,
+   "sfx": "reel",
+   "gain": 0.4,
+   "_why": "dozer engine",
+   "dur": 1.8
+  },
+  {
+   "word": "gear.a:fake",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.3,
+   "_why": "tread marks"
+  },
+  {
+   "word": "gear.a:tracks",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "sound.a:after",
+   "off": -0.12,
+   "sfx": "whoosh_down",
+   "gain": 0.35,
+   "_why": "night"
+  },
+  {
+   "word": "sound.a:after",
+   "off": 0.0,
+   "sfx": "drone",
+   "gain": 0.3,
+   "_why": "night bed",
+   "dur": 7.2
+  },
+  {
+   "word": "sound.a:giant",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.35,
+   "_why": "lever"
+  },
+  {
+   "word": "sound.a:blasted",
+   "off": 0.0,
+   "sfx": "boom",
+   "gain": 0.45,
+   "_why": "speakers blast"
+  },
+  {
+   "word": "sound.a:blasted",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "sound.a:engines",
+   "off": 0.0,
+   "sfx": "reel",
+   "gain": 0.45,
+   "_why": "tank engines",
+   "dur": 1.2
+  },
+  {
+   "word": "sound.a:bridge",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.4,
+   "_why": "bridge building"
+  },
+  {
+   "word": "sound.a:building",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "sound.a:loud",
+   "off": -0.12,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "far away"
+  },
+  {
+   "word": "sound.a:fifteen",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "15 MILES",
+   "dur": 0.6
+  },
+  {
+   "word": "sound.a:away",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.25,
+   "_why": "scout scared"
+  },
+  {
+   "word": "radio.a:radio",
+   "off": -0.1,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": "tent"
+  },
+  {
+   "word": "radio.a:radio",
+   "off": 0.0,
+   "sfx": "tick_loop",
+   "gain": 0.3,
+   "_why": "morse/static",
+   "dur": 1.4
+  },
+  {
+   "word": "radio.a:chatter",
+   "off": 0.0,
+   "sfx": "notif",
+   "gain": 0.3,
+   "_why": "fake message"
+  },
+  {
+   "word": "radio.a:actors",
+   "off": -0.12,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "village"
+  },
+  {
+   "word": "radio.a:actors",
+   "off": 0.0,
+   "sfx": "murmur",
+   "gain": 0.35,
+   "_why": "caf\u00e9 crowd",
+   "dur": 3.6
+  },
+  {
+   "word": "radio.a:generals",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "stars"
+  },
+  {
+   "word": "radio.a:loudly",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.35,
+   "_why": "general laughs"
+  },
+  {
+   "word": "radio.a:cafes",
+   "off": 0.0,
+   "sfx": "clink",
+   "gain": 0.35,
+   "_why": "glasses"
+  },
+  {
+   "word": "count.a:from",
+   "off": -0.12,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "paper"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.25,
+   "_why": "pen draws route",
+   "dur": 2.2
+  },
+  {
+   "word": "count.a:normandy",
+   "off": -0.2,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 0.16,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 0.52,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 0.88,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 1.24,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 1.6,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:normandy",
+   "off": 1.96,
+   "sfx": "pop",
+   "gain": 0.2,
+   "_why": "pins"
+  },
+  {
+   "word": "count.a:twenty",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "20+ SHOWS"
+  },
+  {
+   "word": "rhine.a:their",
+   "off": -0.15,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "aerial"
+  },
+  {
+   "word": "rhine.a:their",
+   "off": 0.0,
+   "sfx": "waves",
+   "gain": 0.3,
+   "_why": "river bed",
+   "dur": 4.4
+  },
+  {
+   "word": "rhine.a:march",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "label"
+  },
+  {
+   "word": "rhine.a:rhine",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "rhine.a:two",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.35,
+   "_why": "dummies wobble"
+  },
+  {
+   "word": "rhine.a:divisions",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "2 DIVISIONS"
+  },
+  {
+   "word": "rhine.b:germans",
+   "off": -0.12,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "binoculars"
+  },
+  {
+   "word": "rhine.b:germans",
+   "off": 0.0,
+   "sfx": "desat",
+   "gain": 0.2,
+   "_why": "POV"
+  },
+  {
+   "word": "rhine.b:defenses",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.4,
+   "_why": "guns turn"
+  },
+  {
+   "word": "rhine.b:defenses",
+   "off": 0.1,
+   "sfx": "reel",
+   "gain": 0.3,
+   "_why": "traverse",
+   "dur": 0.8
+  },
+  {
+   "word": "rhine.b:balloons",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "balloons!"
+  },
+  {
+   "word": "rhine.c:while",
+   "off": -0.15,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "upstream"
+  },
+  {
+   "word": "rhine.c:while",
+   "off": 0.0,
+   "sfx": "waves",
+   "gain": 0.35,
+   "_why": "paddling",
+   "dur": 3.0
+  },
+  {
+   "word": "rhine.c:light",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "check"
+  },
+  {
+   "word": "saved.a:their",
+   "off": -0.1,
+   "sfx": "laughs",
+   "gain": 0.4,
+   "_why": "cheer"
+  },
+  {
+   "word": "saved.a:saved",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.45,
+   "_why": "confetti"
+  },
+  {
+   "word": "saved.a:thousands",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "hearts"
+  },
+  {
+   "word": "secret.a:and",
+   "off": -0.12,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "office"
+  },
+  {
+   "word": "secret.a:secret",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.55,
+   "_why": "TOP SECRET stamp"
+  },
+  {
+   "word": "secret.a:nineteen",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "1996"
+  },
+  {
+   "word": "end.a:turns",
+   "off": -0.12,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "back to the road"
+  },
+  {
+   "word": "end.a:strong",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.45,
+   "_why": "stars"
+  },
+  {
+   "word": "end.a:really",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "cyclists shocked"
+  },
+  {
+   "word": "end.a:not",
+   "off": 0.0,
+   "sfx": "sizzle",
+   "gain": 0.55,
+   "_why": "PSSSH deflate",
+   "dur": 1.2
+  },
+  {
+   "word": "end.a:not",
+   "off": 0.3,
+   "sfx": "fail",
+   "gain": 0.35,
+   "_why": "flop"
+  },
+  {
+   "word": "end.a:tanks",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.45,
+   "_why": "cyclists laugh"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_bigband_theoter_bed.flac",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 5,
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 160,
+  "peq": [
+   [
+    2500,
+    3,
+    0.8
+   ]
+  ],
+  "level": 0.3,
+  "_why": "S08: 'Big Band Jazz' by TheoTer (CC0, freesound 510802) \u2014 1940s swing for the WWII story."
+ }
+}
