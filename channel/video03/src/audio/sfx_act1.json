@@ -1,0 +1,297 @@
+[
+{
+"t": 0.0,
+"name": "riser",
+"gain_db": -6
+},
+{
+"t": 0.4,
+"name": "mattress_creak",
+"gain_db": -8
+},
+{
+"t": 2.6,
+"name": "mattress_creak",
+"gain_db": -10
+},
+{
+"t": 4.27,
+"name": "wood_creak",
+"gain_db": -4
+},
+{
+"t": 5.38,
+"name": "sigh",
+"gain_db": -10
+},
+{
+"t": 7.07,
+"name": "mattress_creak",
+"gain_db": -6
+},
+{
+"t": 8.06,
+"name": "thud_heavy",
+"gain_db": -12
+},
+{
+"t": 11.29,
+"name": "whoosh",
+"gain_db": -6
+},
+{
+"t": 11.32,
+"name": "bass_hit",
+"gain_db": 0
+},
+{
+"t": 11.33,
+"name": "mattress_creak",
+"gain_db": -2
+},
+{
+"t": 11.36,
+"name": "wood_creak",
+"gain_db": -3
+},
+{
+"t": 13.95,
+"name": "whoosh",
+"gain_db": -4
+},
+{
+"t": 14.0,
+"name": "bass_hit",
+"gain_db": -3
+},
+{
+"t": 15.3,
+"name": "mattress_creak",
+"gain_db": -5
+},
+{
+"t": 15.4,
+"name": "strain",
+"gain_db": -4
+},
+{
+"t": 16.2,
+"name": "joint_crack",
+"gain_db": -6
+},
+{
+"t": 16.6,
+"name": "groan",
+"gain_db": -6
+},
+{
+"t": 17.2,
+"name": "ui_blip",
+"gain_db": -8
+},
+{
+"t": 17.5,
+"name": "heartbeat",
+"gain_db": -6
+},
+{
+"t": 18.6,
+"name": "heartbeat",
+"gain_db": -6
+},
+{
+"t": 19.7,
+"name": "heartbeat",
+"gain_db": -4
+},
+{
+"t": 20.8,
+"name": "heartbeat",
+"gain_db": -4
+},
+{
+"t": 21.9,
+"name": "heartbeat",
+"gain_db": -4
+},
+{
+"t": 23.05,
+"name": "joint_crack",
+"gain_db": -4
+},
+{
+"t": 23.1,
+"name": "groan",
+"gain_db": -5
+},
+{
+"t": 24.55,
+"name": "drop_plop",
+"gain_db": -8
+},
+{
+"t": 24.75,
+"name": "drop_plop",
+"gain_db": -10
+},
+{
+"t": 24.9,
+"name": "drop_plop",
+"gain_db": -10
+},
+{
+"t": 26.9,
+"name": "heartbeat_fast",
+"gain_db": -3
+},
+{
+"t": 28.3,
+"name": "tinnitus",
+"gain_db": -12
+},
+{
+"t": 29.95,
+"name": "whoosh",
+"gain_db": -8
+},
+{
+"t": 30.55,
+"name": "body_fall",
+"gain_db": 0
+},
+{
+"t": 30.55,
+"name": "thud_heavy",
+"gain_db": 0
+},
+{
+"t": 30.56,
+"name": "impact_boom",
+"gain_db": -4
+},
+{
+"t": 32.3,
+"name": "tinnitus",
+"gain_db": -16
+},
+{
+"t": 34.6,
+"name": "whoosh_big",
+"gain_db": -6
+},
+{
+"t": 35.6,
+"name": "whoosh",
+"gain_db": -8
+},
+{
+"t": 36.6,
+"name": "whoosh",
+"gain_db": -8
+},
+{
+"t": 37.25,
+"name": "dial_click",
+"gain_db": -2
+},
+{
+"t": 39.7,
+"name": "heartbeat",
+"gain_db": -6
+},
+{
+"t": 39.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 40.4,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 40.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 41.4,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 41.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 42.4,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 42.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 43.4,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 43.45,
+"name": "heartbeat_fast",
+"gain_db": -8
+},
+{
+"t": 43.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 44.4,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 44.9,
+"name": "counter_click",
+"gain_db": -8
+},
+{
+"t": 45.45,
+"name": "strain",
+"gain_db": -3
+},
+{
+"t": 45.9,
+"name": "heartbeat",
+"gain_db": -2
+},
+{
+"t": 46.3,
+"name": "crawl_scrape",
+"gain_db": -8
+},
+{
+"t": 46.9,
+"name": "heartbeat",
+"gain_db": -2
+},
+{
+"t": 47.3,
+"name": "strain",
+"gain_db": -5
+},
+{
+"t": 47.9,
+"name": "heartbeat",
+"gain_db": -2
+},
+{
+"t": 48.0,
+"name": "groan",
+"gain_db": -8
+}
+]

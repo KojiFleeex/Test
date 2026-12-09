@@ -1,0 +1,197 @@
+[
+ {
+  "t": 90.45,
+  "name": "whoosh",
+  "gain_db": -8
+ },
+ {
+  "t": 91.5,
+  "name": "ui_blip",
+  "gain_db": -4
+ },
+ {
+  "t": 92.95,
+  "name": "chalk",
+  "gain_db": 0
+ },
+ {
+  "t": 94.2,
+  "name": "chalk",
+  "gain_db": -3
+ },
+ {
+  "t": 99.85,
+  "name": "chalk",
+  "gain_db": 0
+ },
+ {
+  "t": 100.9,
+  "name": "chalk",
+  "gain_db": -3
+ },
+ {
+  "t": 102.15,
+  "name": "rocket_rumble",
+  "gain_db": 0
+ },
+ {
+  "t": 104.24,
+  "name": "whoosh_big",
+  "gain_db": 0
+ },
+ {
+  "t": 105.65,
+  "name": "sigh",
+  "gain_db": -8
+ },
+ {
+  "t": 109.4,
+  "name": "mattress_creak",
+  "gain_db": 0
+ },
+ {
+  "t": 109.75,
+  "name": "sigh",
+  "gain_db": -4
+ },
+ {
+  "t": 110.85,
+  "name": "clock_tick_fast",
+  "gain_db": -4
+ },
+ {
+  "t": 112.35,
+  "name": "clock_tick_fast",
+  "gain_db": -6
+ },
+ {
+  "t": 113.6,
+  "name": "swoosh_up",
+  "gain_db": -4
+ },
+ {
+  "t": 114.0,
+  "name": "metal_ping",
+  "gain_db": -4
+ },
+ {
+  "t": 114.05,
+  "name": "sting_brass",
+  "gain_db": -2
+ },
+ {
+  "t": 115.1,
+  "name": "ui_blip",
+  "gain_db": -4
+ },
+ {
+  "t": 115.85,
+  "name": "joint_crack",
+  "gain_db": -2
+ },
+ {
+  "t": 117.1,
+  "name": "wood_creak",
+  "gain_db": -6
+ },
+ {
+  "t": 118.3,
+  "name": "mattress_creak",
+  "gain_db": -6
+ },
+ {
+  "t": 119.5,
+  "name": "clock_tick_fast",
+  "gain_db": -6
+ },
+ {
+  "t": 126.1,
+  "name": "dial_spin",
+  "gain_db": 0
+ },
+ {
+  "t": 126.3,
+  "name": "centrifuge_down",
+  "gain_db": 0
+ },
+ {
+  "t": 127.6,
+  "name": "dial_click",
+  "gain_db": 0
+ },
+ {
+  "t": 128.62,
+  "name": "mattress_creak",
+  "gain_db": -4
+ },
+ {
+  "t": 129.04,
+  "name": "mattress_creak",
+  "gain_db": -5
+ },
+ {
+  "t": 129.3,
+  "name": "mattress_creak",
+  "gain_db": -4
+ },
+ {
+  "t": 129.78,
+  "name": "mattress_creak",
+  "gain_db": -5
+ },
+ {
+  "t": 130.25,
+  "name": "mattress_creak",
+  "gain_db": -2
+ },
+ {
+  "t": 130.625,
+  "name": "bonk",
+  "gain_db": 0
+ },
+ {
+  "t": 130.625,
+  "name": "bass_hit",
+  "gain_db": -6
+ },
+ {
+  "t": 130.65,
+  "name": "plaster_fall",
+  "gain_db": -2
+ },
+ {
+  "t": 131.0,
+  "name": "body_fall",
+  "gain_db": -6
+ },
+ {
+  "t": 131.02,
+  "name": "mattress_creak",
+  "gain_db": -4
+ },
+ {
+  "t": 134.6,
+  "name": "dial_click",
+  "gain_db": -2
+ },
+ {
+  "t": 135.3,
+  "name": "dial_click",
+  "gain_db": -4
+ },
+ {
+  "t": 135.95,
+  "name": "dial_click",
+  "gain_db": -4
+ },
+ {
+  "t": 136.6,
+  "name": "dial_click",
+  "gain_db": -4
+ },
+ {
+  "t": 137.8,
+  "name": "riser",
+  "gain_db": -2
+ }
+]
