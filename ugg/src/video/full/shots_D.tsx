@@ -161,7 +161,7 @@ const Clover: React.FC<{s?: number}> = ({s = 1}) => (
 		<path d="M100,110 C110,150 120,180 150,210" fill="none" stroke={INK} strokeWidth={18} />
 		<path d="M100,110 C110,150 120,180 150,210" fill="none" stroke="#3E8E3E" strokeWidth={8} />
 		{[0, 90, 180, 270].map((a) => (
-			<path key={a} transform={`rotate(${a + 45} 100 100)`} d="M100,100 C80,80 60,40 90,30 C100,28 104,36 100,46 C96,36 100,28 110,30 C140,40 120,80 100,100 Z" transform-origin="100 100" fill="#4CAF50" stroke={INK} strokeWidth={6} />
+			<path key={a} transform={`rotate(${a + 45} 100 100)`} d="M100,100 C80,80 60,40 90,30 C100,28 104,36 100,46 C96,36 100,28 110,30 C140,40 120,80 100,100 Z" fill="#4CAF50" stroke={INK} strokeWidth={6} />
 		))}
 	</Svg>
 );
@@ -328,11 +328,11 @@ export const SHOTS_D: Record<string, React.FC> = {
 	),
 	e03_3: () => (
 		<BG>
-			<At x={1320} y={470}><Dust w={1000} h={260} /></At>
-			{[1000, 1220, 1440, 1660].map((x, i) => (
-				<At key={x} x={x} y={560 + (i % 2) * 20} anchor="bottom"><HunRider h={190} /></At>
+			<At x={1360} y={470}><Dust w={1100} h={300} /></At>
+			{[1000, 1240, 1480, 1720].map((x, i) => (
+				<At key={x} x={x} y={580 + (i % 2) * 24} anchor="bottom"><HunRider h={230} /></At>
 			))}
-			<At x={480} y={1380}><KrogBack w={1100} /></At>
+			<At x={480} y={1150}><KrogBack w={1100} /></At>
 		</BG>
 	),
 	// Krog: "Krog see Huns."
@@ -346,8 +346,10 @@ export const SHOTS_D: Record<string, React.FC> = {
 	// Krog: "Krog run. Krog run very fast."
 	e04_2: () => (
 		<BG>
-			<At x={950} y={680}><Motion w={300} /></At>
-			<K x={560} y={1060} h={640} flip talk p={{eyes: 'wide', brow: 'worried', mouth: 'open', lean: 14}} />
+			<At x={930} y={700}><Motion w={320} /></At>
+			<At x={860} y={1030}><Dust w={260} h={80} /></At>
+			<K x={580} y={1060} h={700} flip talk p={{eyes: 'wide', brow: 'worried', mouth: 'open', lean: 24, left: 'fistUp'}} />
+			<At x={790} y={330}><Sym kind="sweat" s={0.6} /></At>
 			<At x={1380} y={1060} anchor="bottom"><HunRider h={430} /></At>
 			<At x={1730} y={1060} anchor="bottom"><HunRider h={430} /></At>
 			<At x={1880} y={1000}><Dust w={360} h={110} /></At>
@@ -357,8 +359,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 	e04_3: () => (
 		<BG>
 			<K x={560} y={1110} h={860} talk p={{right: 'point', eyes: 'wide', brow: 'worried', mouth: 'o'}} />
-			<At x={1640} y={1040} anchor="bottom"><Rock s={0.9} /></At>
-			<At x={1640} y={1050} anchor="bottom"><Dust w={300} h={70} /></At>
+			<At x={1640} y={1050} anchor="bottom"><Dust w={340} h={80} /></At>
+			<At x={1640} y={1040} anchor="bottom"><Rock s={1.2} /></At>
 			<T text="ROCK!!" x={1300} y={150} size={140} />
 		</BG>
 	),
@@ -368,7 +370,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 			<At x={1500} y={1080} anchor="bottom">
 				<PostSign w={640} h={330} post={450}>
 					<div style={{fontSize: 130}}>WELCOME!</div>
-					<div style={{fontSize: 30, marginTop: 14}}>*no food. pay extra. go away.</div>
+					<div style={{fontSize: 36, marginTop: 14}}>*no food. pay extra.</div>
 				</PostSign>
 			</At>
 		</BG>
@@ -377,10 +379,10 @@ export const SHOTS_D: Record<string, React.FC> = {
 		<BG>
 			<At x={360} y={1070} anchor="bottom"><Roman kind="barbarian" h={620} mouth="scream" eyes="angry" arm="up" /></At>
 			<At x={760} y={1070} anchor="bottom"><Roman kind="barbarian" h={720} mouth="scream" eyes="angry" arm="up" /></At>
-			<At x={760} y={300}><Sym kind="steam" s={1.1} /></At>
-			<At x={420} y={420}><Sym kind="vein" s={0.9} /></At>
+			<At x={790} y={410}><Sym kind="steam" s={1.0} /></At>
+			<At x={450} y={610}><Sym kind="vein" s={0.8} /></At>
 			<Label text="hungry + angry" x={560} y={110} size={84} />
-			<At x={1440} y={1330}><KrogBack w={940} armsUp /></At>
+			<At x={1440} y={1110}><KrogBack w={900} armsUp /></At>
 		</BG>
 	),
 	e06_1: () => (
@@ -403,7 +405,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 						<path d="M226,236 L250,250 L256,226 Z" fill="#2D6CC0" stroke={INK} strokeWidth={6} />
 						<path d="M204,456 L232,470 L206,486 Z" fill="#7B3FA0" stroke={INK} strokeWidth={6} />
 					</svg>
-					<div style={{position: 'absolute', left: 560, top: 30, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>goths</div>
+					<div style={{position: 'absolute', left: 880, top: 70, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>goths</div>
 					<div style={{position: 'absolute', left: 30, top: 140, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>vandals</div>
 				</div>
 			</At>
@@ -498,6 +500,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 			<K x={800} y={1110} h={860} p={{mouth: 'o', eyes: 'wide', costume: 'emperor', brow: 'raised'}} />
 			<At x={1380} y={1070} anchor="bottom"><Roman kind="general" h={880} mouth="smile" arm="up" /></At>
 			<At x={1160} y={470} anchor="bottom" rot={-12}><Crown w={200} /></At>
+			<At x={960} y={360}><Svg w={180} h={90}><path d="M10,80 C40,10 120,0 170,30" fill="none" stroke={INK} strokeWidth={7} strokeDasharray="16 14" strokeLinecap="round" /></Svg></At>
 			<Label text="odoacer" x={1480} y={120} size={80} />
 		</BG>
 	),
@@ -525,11 +528,11 @@ export const SHOTS_D: Record<string, React.FC> = {
 	),
 	e11_2: () => (
 		<BG>
-			<At x={815} y={1060} anchor="bottom"><div style={{transform: 'rotate(12deg)', transformOrigin: '0% 100%'}}><Books n={7} w={260} seed={1} /></div></At>
-			<At x={1105} y={1060} anchor="bottom"><div style={{transform: 'rotate(-12deg)', transformOrigin: '100% 100%'}}><Books n={7} w={260} seed={4} /></div></At>
-			<Label text="outside" x={560} y={760} size={70} />
-			<Label text="inside" x={1370} y={760} size={70} />
-			<K x={960} y={545} h={460} p={{right: 'thumb', mouth: 'grin', glasses: true}} />
+			<At x={700} y={1060} anchor="bottom"><div style={{transform: 'rotate(12deg)', transformOrigin: '0% 100%'}}><Books n={7} w={260} seed={1} /></div></At>
+			<At x={1220} y={1060} anchor="bottom"><div style={{transform: 'rotate(-12deg)', transformOrigin: '100% 100%'}}><Books n={7} w={260} seed={4} /></div></At>
+			<Label text="outside" x={420} y={760} size={76} />
+			<Label text="inside" x={1500} y={760} size={76} />
+			<K x={960} y={520} h={460} p={{right: 'thumb', mouth: 'grin', glasses: true}} />
 		</BG>
 	),
 	x01_1: () => (
@@ -563,8 +566,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 	x01_3: () => (
 		<BG>
 			<K x={1250} y={1110} h={860} p={{right: 'chin', mouth: 'grin', eyes: 'squint', brow: 'angry'}} />
-			<At x={1342} y={660}>
-				<Svg w={130} h={130} vb="0 0 130 130">
+			<At x={1345} y={650}>
+				<Svg w={170} h={170} vb="0 0 130 130">
 					<path d="M65,5 A60,60 0 1 0 125,65 L108,58 L118,44 L100,38 L106,22 L88,22 Z" fill="#D8D8D8" stroke={INK} strokeWidth={7} />
 					<path d="M40,40 L60,70 L48,95" fill="none" stroke={INK} strokeWidth={5} />
 				</Svg>
@@ -595,7 +598,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 	x01_6: () => (
 		<BG>
 			<At x={1230} y={600}><Motion w={260} /></At>
-			<K x={760} y={1110} h={860} flip p={{eyes: 'wide', brow: 'worried', mouth: 'open', lean: 12}} />
+			<K x={760} y={1110} h={860} flip p={{eyes: 'wide', brow: 'worried', mouth: 'open', lean: 24, left: 'fistUp'}} />
+			<At x={1060} y={1020}><Dust w={300} h={90} /></At>
 			<At x={1700} y={1080} anchor="bottom"><HunRider h={560} /></At>
 			<CheckT text="5: huns" x={960} y={110} size={100} />
 		</BG>
@@ -611,8 +615,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 	x02_2: () => (
 		<BG>
 			{/* balance: left pan (habits) heavy and down, right pan (rome) up */}
-			<At x={1470} y={1060} anchor="bottom">
-				<Svg w={700} h={560} vb="0 0 700 560">
+			<At x={1500} y={1060} anchor="bottom">
+				<Svg w={800} h={640} vb="0 0 700 560">
 					<path d="M260,560 L350,500 L440,560 Z" fill={F.club} stroke={INK} strokeWidth={LW} />
 					<rect x={336} y={60} width={28} height={450} fill={F.club} stroke={INK} strokeWidth={6} />
 					<g transform="rotate(-14 350 60)">
@@ -626,16 +630,16 @@ export const SHOTS_D: Record<string, React.FC> = {
 					{[[30, 290], [70, 285], [110, 290], [150, 290], [50, 262], [92, 255], [132, 262], [72, 232], [112, 230], [92, 205]].map(([x, y], i) => (
 						<ellipse key={i} cx={x} cy={y} rx={22} ry={16} fill={F.rock} stroke={INK} strokeWidth={5} />
 					))}
-					<text x={88} y={395} textAnchor="middle" fontFamily={HAND} fontSize={52} fill={INK}>habits</text>
+					<text x={88} y={395} textAnchor="middle" fontFamily={HAND} fontSize={60} fill={INK}>habits</text>
 					<g transform="translate(588 100)">
 						<rect x={10} y={20} width={44} height={50} fill={F.bone} stroke={INK} strokeWidth={5} />
 						<rect x={2} y={8} width={60} height={14} fill={F.bone} stroke={INK} strokeWidth={5} />
 					</g>
-					<text x={612} y={265} textAnchor="middle" fontFamily={HAND} fontSize={52} fill={INK}>rome</text>
+					<text x={612} y={265} textAnchor="middle" fontFamily={HAND} fontSize={60} fill={INK}>rome</text>
 				</Svg>
 			</At>
-			<K x={520} y={1560} h={1300} p={{right: 'shrug', mouth: 'smirk', brow: 'raised', eyes: 'side'}} />
-			<At x={1175} y={865}><Pebble s={1.1} /></At>
+			<K x={430} y={1560} h={1300} p={{right: 'shrug', mouth: 'smirk', brow: 'raised', eyes: 'side'}} />
+			<At x={1085} y={862}><Pebble s={1.2} /></At>
 			<T text="small habits" x={1300} y={130} size={110} />
 		</BG>
 	),
@@ -670,7 +674,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 		const k: KP = {x: 420, y: 1110, h: 860};
 		const curls: [number, number][] = [];
 		const [cx] = kp(k, 356, 0);
-		[[254, 300], [244, 240], [250, 180], [272, 132], [312, 104], [356, 96], [400, 104], [440, 132], [462, 180], [468, 240], [458, 300]].forEach(([vx, vy]) => curls.push(kp(k, vx, vy)));
+		[[250, 310], [240, 250], [246, 190], [270, 140], [312, 104], [356, 94], [400, 104], [446, 130], [478, 172], [492, 228], [490, 290]].forEach(([vx, vy]) => curls.push(kp(k, vx, vy)));
 		return (
 			<BG>
 				<K {...k} p={{right: 'point', mouth: 'smirk', brow: 'raised'}} />

@@ -304,7 +304,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 			<BG>
 				<Krog x={400} y={1110} h={820} p={{...EMP, right: 'point', mouth: 'grin'}} />
 				{kinds.map((k, i) => {
-					const x = 1140 + i * 300;
+					const x = 1110 + i * 290;
 					const h = [640, 560, 700][i];
 					const s = h / 300;
 					const flip = i === 2;
@@ -446,6 +446,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 	c08_2: () => (
 		<BG>
 			<At x={960} y={-150}><MedMap w={2300} fill={1} /></At>
+			<Word text="rome" x={1560} y={300} size={110} />
 			<Close x={960} p={{eyes: 'up', mouth: 'o', brow: 'raised'}} />
 		</BG>
 	),
@@ -463,7 +464,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 				<At x={mx} y={my}><MedMap w={mw} fill={1} /></At>
 				<At x={bx} y={by} anchor="bottom"><Pin /></At>
 				<At x={sx} y={sy} anchor="bottom"><Pin /></At>
-				<Label text="britain" x={bx + 150} y={by - 50} size={70} />
+				<Label text="britain" x={bx} y={by + 50} size={70} />
 				<Label text="syria" x={sx - 130} y={sy - 60} size={70} />
 				<Krog x={960} y={1100} h={620} p={{right: 'point', left: 'shrug', mouth: 'open', brow: 'raised'}} />
 			</BG>
@@ -681,10 +682,9 @@ export const SHOTS_C: Record<string, React.FC> = {
 		return (
 			<BG>
 				<At x={1560} y={1000}><TableTop w={900} legs={[400, 400]} rot={-7} leg={70} /></At>
-				<At x={fx + 150} y={fy + 34} anchor="bottom" rot={-7}><Berries s={1.2} /></At>
+				<At x={fx + 170} y={fy + 62} anchor="bottom" rot={-7}><Berries s={1.2} /></At>
 				<Krog x={600} y={1500} h={1200} p={{right: 'point', eyes: 'squint', mouth: 'flat', brow: 'worried'}} />
-				<At x={1000} y={380}><Sym kind="sweat" s={0.8} /></At>
-				<At x={1880} y={700}><Sym kind="motion" s={0.4} /></At>
+				<At x={940} y={560}><Sym kind="sweat" s={0.8} /></At>
 			</BG>
 		);
 	},

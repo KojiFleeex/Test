@@ -71,10 +71,12 @@ const BackKrog: React.FC<{x: number; y: number; s?: number; hat?: boolean; tilt?
 		<path d="M60,900 C60,560 220,440 500,440 C780,440 940,560 940,900 Z" fill="#7B3FA0" stroke={INK} strokeWidth={LW} />
 		<path d="M190,500 C330,620 520,760 640,900" fill="none" stroke={GOLD} strokeWidth={34} />
 		<g transform={`rotate(${tilt} 500 320)`}>
-			<ellipse cx={295} cy={330} rx={45} ry={60} fill={F.skin} stroke={INK} strokeWidth={LW} />
-			<ellipse cx={705} cy={330} rx={45} ry={60} fill={F.skin} stroke={INK} strokeWidth={LW} />
+			<ellipse cx={268} cy={320} rx={58} ry={74} fill={F.skin} stroke={INK} strokeWidth={LW} />
+			<ellipse cx={732} cy={320} rx={58} ry={74} fill={F.skin} stroke={INK} strokeWidth={LW} />
+			<path d="M262,300 q18,20 0,44 M738,300 q-18,20 0,44" fill="none" stroke={INK} strokeWidth={6} />
 			<circle cx={500} cy={300} r={210} fill={F.skin} stroke={INK} strokeWidth={LW} />
-			<path d="M330,420 C420,470 580,470 670,420" fill="none" stroke={F.brow} strokeWidth={6} opacity={0.5} />
+			<path d="M340,430 C420,470 580,470 660,430 L640,470 C560,500 440,500 360,470 Z" fill={F.brow} stroke={INK} strokeWidth={6} />
+			<path d="M440,520 q30,-14 60,0 q30,-14 60,0" fill="none" stroke={INK} strokeWidth={6} />
 			{hat ? (
 				<path d="M370,120 L360,20 L415,70 L450,-10 L500,60 L550,-10 L585,70 L640,20 L630,120 C560,100 440,100 370,120 Z" fill={GOLD} stroke={INK} strokeWidth={LW} />
 			) : (
@@ -195,7 +197,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Dagger x={640} y={630} len={260} />
 			</Layer>
 			<Close x={1250} p={{...EMP, eyes: 'side', mouth: 'flat', brow: 'worried'}} />
-			<At x={1560} y={520}><Sym kind="sweat" s={0.8} /></At>
+			<At x={1530} y={640}><Sym kind="sweat" s={0.8} /></At>
 			<T text="one small problem" x={960} y={110} />
 		</BG>
 	),
@@ -241,10 +243,10 @@ export const SHOTS_B: Record<string, React.FC> = {
 
 	a03_1: () => (
 		<BG>
-			<Close x={1060} p={{...EMP, left: 'scratch', mouth: 'open', eyes: 'side', brow: 'worried'}} />
-			<At x={1420} y={330}><Sym kind="steam" s={1.2} /></At>
-			<Word text={'1, 2, 3...'} x={420} y={400} size={130} />
-			<Word text={'26??'} x={420} y={600} size={170} color={RED} />
+			<Close x={1220} p={{...EMP, left: 'scratch', mouth: 'open', eyes: 'side', brow: 'worried'}} />
+			<At x={1600} y={300}><Sym kind="steam" s={1.2} /></At>
+			<Word text={'1, 2, 3...'} x={330} y={380} size={130} />
+			<Word text={'26??'} x={330} y={600} size={190} color={RED} />
 		</BG>
 	),
 
@@ -263,15 +265,24 @@ export const SHOTS_B: Record<string, React.FC> = {
 
 	a04_2: () => (
 		<BG>
-			{[1080, 1360, 1640].map((x, i) => (
-				<At key={x} x={x} y={880} anchor="bottom"><Roman kind="guard" h={520} arm="stab" eyes="angry" mouth="smile" flip={false} /></At>
+			{[1060, 1340, 1620].map((x) => (
+				<At key={x} x={x} y={900} anchor="bottom"><Roman kind="guard" h={560} arm="down" mouth="smile" /></At>
 			))}
 			<Layer>
-				{[1080, 1360, 1640].map((x) => (
-					<Spark key={x} x={x + 175} y={560} s={0.9} />
-				))}
+				{[1060, 1340, 1620].map((x) => {
+					const k = 560 / 300;
+					const ox = x - 100 * k;
+					const oy = 900 - 560;
+					return (
+						<g key={x}>
+							<path d={`M${ox + 68 * k},${oy + 128 * k} l18,-8 M${ox + 132 * k},${oy + 128 * k} l-18,-8`} stroke={INK} strokeWidth={7} />
+							<Dagger x={ox + 160 * k} y={oy + 230 * k} len={170} rot={-60} />
+							<Spark x={ox + 230 * k} y={oy + 70 * k} s={0.8} />
+						</g>
+					);
+				})}
 			</Layer>
-			<BackKrog x={-160} y={470} s={1.05} />
+			<BackKrog x={-180} y={450} s={1.1} />
 		</BG>
 	),
 
@@ -307,7 +318,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<Berries x={bx} y={by - 70} n={6} r={24} />
 					<path d={`M${bx - 115},${by - 50} C${bx - 105},${by + 40} ${bx + 105},${by + 40} ${bx + 115},${by - 50} Z`} fill="#B07A45" stroke={INK} strokeWidth={LW} />
 				</Layer>
-				<Label text="berries" x={bx} y={by + 80} size={60} />
+				<Label text="berries" x={bx + 20} y={by - 200} size={70} />
 			</BG>
 		);
 	},
@@ -333,8 +344,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<MiniCrown x={720} y={828} w={150} />
 					<path d="M560,700 l-40,-30 M560,760 l-60,0 M880,700 l40,-30 M880,760 l60,0" stroke={INK} strokeWidth={8} />
 				</Layer>
-				<At x={300} y={400}><Sym kind="vein" s={0.9} /></At>
-				<At x={1150} y={400}><Sym kind="vein" s={0.9} /></At>
+				<At x={330} y={560}><Sym kind="vein" s={0.7} /></At>
+				<At x={1110} y={560}><Sym kind="vein" s={0.7} /></At>
 				<Krog x={1620} y={1040} h={560} p={{sit: true, right: 'shrug', mouth: 'smirk', eyes: 'side', flip: true}} />
 				<Layer>
 					<Berries x={bx} y={by - 22} n={3} r={18} />
@@ -344,13 +355,11 @@ export const SHOTS_B: Record<string, React.FC> = {
 	},
 
 	a07_1: () => {
-		const [rx, ry] = kp(960, 1050, 620, 310, -30);
 		return (
 			<BG>
 				<Krog x={430} y={1050} h={430} p={{right: 'thumb', mouth: 'grin', eyes: 'closed'}} />
 				<Krog x={1490} y={1050} h={430} p={{right: 'thumb', mouth: 'grin', eyes: 'closed', flip: true}} />
 				<Krog x={960} y={1050} h={620} p={{right: 'fistUp', left: 'fistUp', hold: 'bigRock', mouth: 'grin', brow: 'raised'}} />
-				<Word text="boss" x={rx} y={ry} size={90} />
 				<T text="biggest rock = boss" x={960} y={110} />
 			</BG>
 		);
@@ -360,7 +369,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		const rows = [[470, 7], [630, 7], [800, 6], [980, 6]] as const;
 		const rocks: [number, number][] = [];
 		rows.forEach(([y, n], r) => {
-			for (let i = 0; i < n; i++) rocks.push([110 + (r % 2) * 75 + i * 160, y]);
+			for (let i = 0; i < n; i++) rocks.push([90 + (r % 2) * 70 + i * 140, y]);
 		});
 		return (
 			<BG>
@@ -372,8 +381,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 						<MiniCrown key={i} x={x} y={y - 98} w={44} rot={(i % 3) * 6 - 6} />
 					))}
 				</Layer>
-				<Med x={1480} p={{right: 'shrug', left: 'shrug', mouth: 'o', eyes: 'wide', brow: 'worried'}} />
-				<T text="26 biggest rocks" x={620} y={120} />
+				<Med x={1530} p={{right: 'shrug', left: 'shrug', mouth: 'o', eyes: 'wide', brow: 'worried'}} />
+				<T text="26 biggest rocks" x={560} y={120} />
 			</BG>
 		);
 	},
@@ -381,10 +390,10 @@ export const SHOTS_B: Record<string, React.FC> = {
 	a08_1: () => (
 		<BG>
 			<Layer>
-				<Gauge x={1540} y={560} w={600} v={0.07} label="stability" />
+				<Gauge x={1610} y={800} w={540} v={0.07} label="stability" />
 			</Layer>
-			<Close x={560} p={{...EMP, right: 'point', mouth: 'open', brow: 'angry'}} />
-			<At x={820} y={330}><Sym kind="vein" s={0.9} /></At>
+			<Krog x={520} y={1500} h={1300} p={{...EMP, right: 'point', mouth: 'open', brow: 'angry'}} />
+			<At x={860} y={420}><Sym kind="vein" s={0.8} /></At>
 		</BG>
 	),
 
@@ -513,16 +522,16 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Krog x={720} y={1040} h={700} p={{...EMP, right: 'shrug', mouth: 'grin'}} />
 				<Layer>
 					{/* bucket tipped on the palm */}
-					<g transform={`translate(${px + 40} ${py - 70}) rotate(35)`}>
-						<path d="M-90,-80 L90,-80 L70,80 L-70,80 Z" fill="#9C9C9C" stroke={INK} strokeWidth={LW} />
-						<text x={0} y={-12} textAnchor="middle" fontFamily={HAND} fontSize={44} fill={INK}>cheap</text>
-						<text x={0} y={36} textAnchor="middle" fontFamily={HAND} fontSize={44} fill={INK}>metal</text>
+					<g transform={`translate(${px + 50} ${py - 100}) rotate(30)`}>
+						<path d="M-125,-110 L125,-110 L100,110 L-100,110 Z" fill="#C9C9C9" stroke={INK} strokeWidth={LW} />
+						<text x={0} y={-14} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>cheap</text>
+						<text x={0} y={52} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>metal</text>
 					</g>
 					{/* grey stream */}
-					<path d={`M${px + 150},${py - 110} C${px + 260},${py - 120} ${px + 330},${py - 20} ${px + 330},${py + 140}`} fill="none" stroke={INK} strokeWidth={44} />
-					<path d={`M${px + 150},${py - 110} C${px + 260},${py - 120} ${px + 330},${py - 20} ${px + 330},${py + 140}`} fill="none" stroke="#7E7A73" strokeWidth={28} />
+					<path d={`M${px + 200},${py - 190} C${px + 300},${py - 190} ${px + 340},${py - 40} ${px + 340},${py + 140}`} fill="none" stroke={INK} strokeWidth={44} />
+					<path d={`M${px + 200},${py - 190} C${px + 300},${py - 190} ${px + 340},${py - 40} ${px + 340},${py + 140}`} fill="none" stroke="#7E7A73" strokeWidth={28} />
 					{/* melting pot */}
-					<g transform={`translate(${px + 330} 1045)`}>
+					<g transform={`translate(${px + 340} 1045)`}>
 						<path d="M-120,-20 L-150,30 M120,-20 L150,30" stroke={INK} strokeWidth={14} />
 						<path d="M-190,-210 C-200,-40 -110,0 0,0 C110,0 200,-40 190,-210 Z" fill="#3A3A3A" stroke={INK} strokeWidth={LW} />
 						<ellipse cx={0} cy={-210} rx={200} ry={44} fill="#F28C28" stroke={INK} strokeWidth={LW} />
@@ -540,27 +549,28 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Close x={700} p={{...EMP, right: 'shrug', hold: 'coin', eyes: 'squint', mouth: 'flat', brow: 'worried'}} />
 				<Layer>
 					<CoinS x={cx} y={cy} r={80} dull />
-					<Gauge x={1580} y={380} w={500} v={0.04} label="silver: ~5%" />
+					<Gauge x={1500} y={430} w={640} v={0.04} label="silver: ~5%" />
 				</Layer>
 			</BG>
 		);
 	},
 
 	b03_1: () => {
-		const [mx, my] = kp(960, 1040, 640, 356, 278);
+		const [mx, my] = kp(760, 1080, 900, 392, 292);
 		return (
 			<BG>
-				<Krog x={960} y={1040} h={640} p={{...EMP, right: 'chin', eyes: 'squint', mouth: 'o', brow: 'worried'}} />
+				<Krog x={760} y={1080} h={900} p={{...EMP, right: 'chin', eyes: 'squint', mouth: 'o', brow: 'worried'}} />
 				<Layer>
-					<g transform={`translate(${mx + 34} ${my}) rotate(-15)`}>
-						<circle r={48} fill="#D8D8D8" stroke={INK} strokeWidth={6} />
-						<path d="M-30,-38 a10,10 0 0 0 18,0 a10,10 0 0 0 18,0 a10,10 0 0 0 18,0" fill={F.bg} stroke={INK} strokeWidth={5} />
+					<g transform={`translate(${mx} ${my}) rotate(-15)`}>
+						<circle r={44} fill="#D8D8D8" stroke={INK} strokeWidth={6} />
+						<circle r={28} fill="none" stroke="#9C9C9C" strokeWidth={4} />
+						<path d="M-30,-36 a10,10 0 0 0 20,0 a10,10 0 0 0 20,0 a10,10 0 0 0 20,0" fill={F.bg} stroke={INK} strokeWidth={5} />
 					</g>
-					<path d={`M${mx + 110},${my - 60} l40,-30 M${mx + 120},${my} l50,0 M${mx + 110},${my + 60} l40,30`} stroke={INK} strokeWidth={8} />
+					<path d={`M${mx + 80},${my - 60} l40,-30 M${mx + 90},${my} l50,0 M${mx + 80},${my + 60} l40,30`} stroke={INK} strokeWidth={8} />
 				</Layer>
-				<Label text="taste: sad" x={1500} y={420} size={90} />
+				<Label text="taste: sad" x={1500} y={420} size={100} />
 				<Layer>
-					<g transform="translate(1500 560)">
+					<g transform="translate(1500 580)">
 						<circle r={60} fill="#FFD23F" stroke={INK} strokeWidth={LW} />
 						<circle cx={-20} cy={-14} r={8} fill={INK} />
 						<circle cx={20} cy={-14} r={8} fill={INK} />
@@ -589,12 +599,12 @@ export const SHOTS_B: Record<string, React.FC> = {
 			<Layer>
 				{[[200, 160], [470, 380], [290, 640], [600, 120], [140, 900], [1420, 140], [1700, 360], [1520, 620], [1780, 820], [1180, 90], [760, 300], [520, 860]].map(([x, y], i) => (
 					<g key={i}>
-						<path d={`M${x - 14},${y - 60} v-40 M${x + 14},${y - 60} v-30`} stroke={INK} strokeWidth={6} />
-						<CoinS x={x} y={y} r={44} rot={i * 23} />
+						<path d={`M${x - 18},${y - 76} v-44 M${x + 18},${y - 76} v-32`} stroke={INK} strokeWidth={6} />
+						<CoinS x={x} y={y} r={58} rot={i * 23} />
 					</g>
 				))}
 			</Layer>
-			<Close x={1000} p={{...EMP, eyes: 'closed', mouth: 'grin', brow: 'raised'}} />
+			<Close x={1000} p={{...EMP, eyes: 'squint', mouth: 'grin', brow: 'raised'}} />
 		</BG>
 	),
 
@@ -648,6 +658,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 					{/* swap arrows */}
 					<path d="M620,640 C680,520 840,520 900,620" fill="none" stroke={INK} strokeWidth={9} />
 					<path d="M870,590 L904,628 L912,580" fill="none" stroke={INK} strokeWidth={9} />
+					<path d="M900,950 C840,1040 680,1040 620,960" fill="none" stroke={INK} strokeWidth={9} />
+					<path d="M650,990 L618,956 L608,1002" fill="none" stroke={INK} strokeWidth={9} />
 				</Layer>
 				<Krog x={1700} y={1060} h={600} p={{right: 'shrug', mouth: 'smirk', eyes: 'side', flip: true}} />
 				<Layer>
@@ -695,8 +707,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 		return (
 			<BG>
 				<Layer>
-					<Sack x={330} y={1110} w={360} label="berries" size={60} />
-					<Berries x={330} y={835} n={3} r={22} />
+					<Sack x={270} y={1110} w={360} label="berries" size={60} />
+					<Berries x={270} y={835} n={3} r={22} />
 				</Layer>
 				<Med x={860} p={{right: 'shrug', mouth: 'open', eyes: 'normal', brow: 'raised'}} />
 				<Layer>
@@ -744,14 +756,14 @@ export const SHOTS_B: Record<string, React.FC> = {
 	},
 
 	b07_1: () => {
-		const [lx, ly] = kp(960, 1110, 860, 205, 520);
-		const [rx, ry] = kp(960, 1110, 860, 425, 520);
+		const [lx, ly] = kp(960, 1050, 820, 215, 500);
+		const [rx, ry] = kp(960, 1050, 820, 420, 500);
 		return (
 			<BG>
-				<Med x={960} p={{...EMP, right: 'shrug', left: 'shrug', mouth: 'frown', brow: 'worried'}} />
+				<Krog x={960} y={1050} h={820} p={{...EMP, right: 'shrug', left: 'shrug', mouth: 'frown', brow: 'worried'}} />
 				<Layer>
 					{[[lx, ly], [rx, ry]].map(([x, y], i) => (
-						<path key={i} d={`M${x - 55},${y - 10} L${x + 55},${y - 10} C${x + 60},${y + 70} ${x + 20},${y + 100} ${x},${y + 100} C${x - 20},${y + 100} ${x - 60},${y + 70} ${x - 55},${y - 10} Z`} fill="white" stroke={INK} strokeWidth={LW} />
+						<path key={i} d={`M${x - 65},${y - 10} L${x + 65},${y - 10} C${x + 70},${y + 80} ${x + 24},${y + 120} ${x},${y + 120} C${x - 24},${y + 120} ${x - 70},${y + 80} ${x - 65},${y - 10} Z`} fill="white" stroke={INK} strokeWidth={LW} />
 					))}
 					{/* moth */}
 					<g transform="translate(1520 420)">
@@ -768,15 +780,15 @@ export const SHOTS_B: Record<string, React.FC> = {
 	b07_2: () => (
 		<BG>
 			<Layer>
-				<rect x={925} y={300} width={70} height={460} fill="#D9D9D9" stroke={INK} strokeWidth={LW} />
-				<path d="M960,320 V740" stroke="#B0B0B0" strokeWidth={10} />
-				<rect x={820} y={270} width={280} height={44} rx={12} fill="#8A4F27" stroke={INK} strokeWidth={LW} />
-				<rect x={935} y={150} width={50} height={124} rx={10} fill="#8A4F27" stroke={INK} strokeWidth={LW} />
-				<circle cx={960} cy={140} r={32} fill={GOLD} stroke={INK} strokeWidth={LW} />
+				<rect x={925} y={400} width={70} height={420} fill="#D9D9D9" stroke={INK} strokeWidth={LW} />
+				<path d="M960,420 V800" stroke="#B0B0B0" strokeWidth={10} />
+				<rect x={820} y={370} width={280} height={44} rx={12} fill="#8A4F27" stroke={INK} strokeWidth={LW} />
+				<rect x={935} y={250} width={50} height={124} rx={10} fill="#8A4F27" stroke={INK} strokeWidth={LW} />
+				<circle cx={960} cy={240} r={32} fill={GOLD} stroke={INK} strokeWidth={LW} />
 			</Layer>
-			<At x={960} y={1050} anchor="bottom"><Rock s={4} /></At>
-			<Word text="?" x={1200} y={200} size={240} color={RED} />
-			<Label text="who holds the sword?" x={960} y={900} size={84} />
+			<At x={960} y={1100} anchor="bottom"><Rock s={4} /></At>
+			<Word text="?" x={1180} y={300} size={260} color={RED} />
+			<T text="who holds the sword?" />
 		</BG>
 	),
 };
