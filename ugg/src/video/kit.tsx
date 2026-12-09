@@ -1,0 +1,306 @@
+import React from 'react';
+import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {KrogFlat, KrogFlatProps, F} from '../KrogFlat';
+import {HAND, BIG} from '../fonts';
+
+export const INK = F.ink;
+export const LW = 8;
+
+// ---------- motion helpers (limited animation: stepped, poppy) ----------
+export const usePop = (start = 0, damping = 11) => {
+	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	return spring({frame: f - start, fps, config: {damping, stiffness: 200, mass: 0.6}});
+};
+// stepped jitter like hand-drawn boil, 8 updates/sec
+export const boil = (f: number, amp = 1.2, seed = 0) => Math.sin(Math.floor(f / 4) * 2.3 + seed) * amp;
+
+export const Pop: React.FC<{at?: number; x: number; y: number; children: React.ReactNode; rot?: number; wiggle?: number; origin?: string}> = ({at = 0, x, y, children, rot = 0, wiggle = 0, origin = '50% 100%'}) => {
+	const f = useCurrentFrame();
+	const s = usePop(at);
+	if (f < at) return null;
+	return (
+		<div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-100%) scale(${s}) rotate(${rot + boil(f, wiggle, x)}deg)`, transformOrigin: origin}}>
+			{children}
+		</div>
+	);
+};
+
+// ---------- Krog placed by feet ----------
+export const Krog: React.FC<{x: number; y: number; h: number; talk?: boolean; at?: number; p?: KrogFlatProps}> = ({x, y, h, talk, at = 0, p = {}}) => {
+	const f = useCurrentFrame();
+	const s = usePop(at, 13);
+	const w = (h * 600) / 700;
+	const blink = f % 96 < 4 ? 1 : 0;
+	const mouth = talk && Math.floor(f / 4) % 2 === 0 ? 'open' : p.mouth;
+	if (f < at) return null;
+	return (
+		<div style={{position: 'absolute', left: x - w / 2, top: y - (h * 665) / 700, width: w, height: h, transform: `scale(${0.6 + 0.4 * s})`, transformOrigin: '50% 95%'}}>
+			<KrogFlat {...p} mouth={mouth} bob={(f % 50) / 50} blink={blink} />
+		</div>
+	);
+};
+
+// ---------- handwritten keyword text ----------
+export const Word: React.FC<{text: string; x?: number; y: number; at?: number; size?: number; color?: string; rot?: number; big?: boolean}> = ({text, x = 960, y, at = 0, size = 96, color = INK, rot = -2, big}) => {
+	const f = useCurrentFrame();
+	const s = usePop(at, 10);
+	if (f < at) return null;
+	return (
+		<div
+			style={{
+				position: 'absolute',
+				left: x,
+				top: y,
+				transform: `translate(-50%,-50%) scale(${s}) rotate(${rot + boil(f, 0.6, y)}deg)`,
+				fontFamily: big ? BIG : HAND,
+				fontSize: size,
+				color,
+				whiteSpace: 'pre',
+				textAlign: 'center',
+				lineHeight: 1,
+				...(big ? {WebkitTextStroke: `${size / 14}px ${INK}`, paintOrder: 'stroke fill', letterSpacing: 2} : {}),
+			}}
+		>
+			{text}
+		</div>
+	);
+};
+
+export const Ground: React.FC<{y?: number}> = ({y = 1000}) => (
+	<div style={{position: 'absolute', left: -20, right: -20, top: y, bottom: -20, background: '#EFE6B8', borderTop: `${LW}px solid ${INK}`}} />
+);
+
+// ---------- props (all drawn in their own little svg, origin = bottom centre) ----------
+const S: React.FC<{w: number; h: number; vb?: string; children: React.ReactNode}> = ({w, h, vb, children}) => (
+	<svg width={w} height={h} viewBox={vb ?? `0 0 ${w} ${h}`} style={{overflow: 'visible', display: 'block'}} strokeLinejoin="round" strokeLinecap="round">
+		{children}
+	</svg>
+);
+
+export const Column: React.FC<{h?: number; broken?: boolean}> = ({h = 420, broken}) => (
+	<S w={130} h={h}>
+		<rect x={5} y={h - 30} width={120} height={26} rx={4} fill={F.bone} stroke={INK} strokeWidth={LW} />
+		<rect x={22} y={broken ? 90 : 50} width={86} height={h - (broken ? 120 : 80)} fill={F.bone} stroke={INK} strokeWidth={LW} />
+		{[45, 65, 85].map((x) => (
+			<line key={x} x1={x} y1={(broken ? 100 : 62)} x2={x} y2={h - 40} stroke={INK} strokeWidth={4} />
+		))}
+		{broken ? (
+			<path d="M22,90 L45,70 L60,95 L80,62 L108,88" fill="none" stroke={INK} strokeWidth={LW} />
+		) : (
+			<>
+				<rect x={5} y={26} width={120} height={28} rx={4} fill={F.bone} stroke={INK} strokeWidth={LW} />
+				<path d="M8,26 C8,0 40,6 40,22 M122,26 C122,0 90,6 90,22" fill={F.bone} stroke={INK} strokeWidth={LW} />
+			</>
+		)}
+	</S>
+);
+
+export const Fire: React.FC<{s?: number}> = ({s = 1}) => {
+	const f = useCurrentFrame();
+	const k = Math.floor(f / 3) % 3;
+	const d = [
+		'M60,150 C10,150 5,100 30,70 C30,95 45,100 48,85 C40,55 60,30 62,5 C80,40 110,60 100,100 C112,95 115,80 112,70 C130,100 120,150 60,150 Z',
+		'M60,150 C8,150 10,95 35,65 C33,92 47,96 50,80 C46,50 70,30 58,2 C88,38 112,62 98,102 C114,92 118,78 110,66 C134,104 118,150 60,150 Z',
+		'M60,150 C12,150 0,104 28,74 C34,98 44,96 46,84 C36,52 64,34 66,8 C78,44 108,56 104,96 C110,94 116,84 116,72 C126,104 122,150 60,150 Z',
+	][k];
+	return (
+		<S w={120 * s} h={150 * s} vb="0 0 120 150">
+			<path d={d} fill="#F28C28" stroke={INK} strokeWidth={6} />
+			<path d="M60,148 C35,148 32,120 45,105 C48,118 55,118 56,108 C56,95 66,88 68,80 C78,100 90,112 82,130 C80,145 70,148 60,148 Z" fill="#FFD23F" />
+		</S>
+	);
+};
+
+export const Rock: React.FC<{s?: number; label?: string}> = ({s = 1, label}) => (
+	<S w={150 * s} h={110 * s} vb="0 0 150 110">
+		<path d="M15,100 C0,70 20,30 55,18 C90,5 135,25 142,60 C150,95 120,104 80,104 C50,106 25,106 15,100 Z" fill={F.rock} stroke={INK} strokeWidth={7} />
+		<path d="M40,45 l20,-8 M100,40 l15,10" stroke="#7E7A73" strokeWidth={6} />
+		{label && (
+			<text x={75} y={80} textAnchor="middle" fontFamily={BIG} fontSize={44} fill={F.bone} stroke={INK} strokeWidth={3} paintOrder="stroke">
+				{label}
+			</text>
+		)}
+	</S>
+);
+
+// generic Roman: bean body, round head. kind changes outfit.
+export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier';
+export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down'}) => {
+	const toga = kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
+	const s = h / 300;
+	const ex = (x: number) => {
+		if (eyes === 'x') return <path d={`M${x - 9},104 l18,18 M${x + 9},104 l-18,18`} stroke={INK} strokeWidth={6} />;
+		if (eyes === 'wide') return <><circle cx={x} cy={112} r={13} fill="white" stroke={INK} strokeWidth={5} /><circle cx={x} cy={112} r={5} fill={INK} /></>;
+		return <circle cx={x} cy={114} r={7} fill={INK} />;
+	};
+	const mth = {
+		o: <ellipse cx={100} cy={150} rx={10} ry={13} fill={F.mouth} stroke={INK} strokeWidth={5} />,
+		scream: <path d="M78,140 Q100,185 122,140 Z" fill={F.mouth} stroke={INK} strokeWidth={5} />,
+		flat: <path d="M86,150 L114,150" stroke={INK} strokeWidth={6} />,
+		smile: <path d="M84,146 Q100,162 116,146" fill="none" stroke={INK} strokeWidth={6} />,
+		x: <path d="M86,152 Q100,144 114,152" fill="none" stroke={INK} strokeWidth={6} />,
+	}[mouth];
+	const armPath = {
+		down: 'M58,200 C40,230 40,250 46,268',
+		up: 'M58,195 C35,160 30,130 40,100',
+		out: 'M142,200 C170,200 190,195 205,190',
+		stab: 'M142,200 C165,185 180,170 190,150',
+	}[arm];
+	return (
+		<S w={200 * s} h={300 * s} vb="0 0 200 300">
+			<g transform={flip ? 'translate(200 0) scale(-1 1)' : undefined}>
+				{/* legs */}
+				<path d="M80,260 L78,292 M120,260 L122,292" stroke={INK} strokeWidth={10} />
+				<ellipse cx={72} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+				<ellipse cx={128} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+				{/* body */}
+				<path d="M60,180 C50,230 50,268 100,270 C150,268 150,230 140,180 C130,165 70,165 60,180 Z" fill={toga} stroke={INK} strokeWidth={LW} />
+				{(kind === 'senator' || kind === 'emperor' || kind === 'historian') && <path d="M66,182 C95,210 120,240 136,262" fill="none" stroke={kind === 'senator' ? '#C8202A' : F.ink} strokeWidth={kind === 'senator' ? 10 : 4} />}
+				{(kind === 'guard' || kind === 'soldier' || kind === 'general' || kind === 'general2') && <rect x={66} y={186} width={68} height={50} rx={10} fill="#C9A13B" stroke={INK} strokeWidth={5} />}
+				{/* arm */}
+				<path d={armPath} fill="none" stroke={INK} strokeWidth={22} />
+				<path d={armPath} fill="none" stroke={F.skin} strokeWidth={10} />
+				{arm === 'stab' && <path d="M186,152 L206,96 L196,94 Z" fill="#C9C9C9" stroke={INK} strokeWidth={5} />}
+				{/* head */}
+				<circle cx={100} cy={120} r={58} fill={F.skin} stroke={INK} strokeWidth={LW} />
+				{ex(80)}
+				{ex(120)}
+				{eyes === 'angry' && <path d="M68,96 L92,106 M132,96 L108,106" stroke={INK} strokeWidth={7} />}
+				<path d="M100,118 C92,132 98,140 108,136" fill="none" stroke={INK} strokeWidth={5} />
+				{mth}
+				{(kind === 'emperor' || kind === 'general' || kind === 'general2') && (
+					<g>
+						{[-1, 1].map((d) => (
+							<path key={d} d={`M${100 + d * 6},66 C${100 + d * 40},62 ${100 + d * 58},78 ${100 + d * 60},100`} fill="none" stroke="#3E8E3E" strokeWidth={14} strokeDasharray="14 6" />
+						))}
+					</g>
+				)}
+				{(kind === 'guard' || kind === 'soldier' || kind === 'general' || kind === 'general2') && (
+					<g>
+						<path d="M44,112 C44,50 156,50 156,112 Z" fill="#C9A13B" stroke={INK} strokeWidth={LW} />
+						<path d="M60,62 C70,20 130,20 140,62" fill={kind === 'general2' ? '#2D6CC0' : '#C8202A'} stroke={INK} strokeWidth={6} />
+					</g>
+				)}
+				{kind === 'historian' && <path d="M50,80 C60,40 140,40 150,80" fill="#E8E8E8" stroke={INK} strokeWidth={6} />}
+			</g>
+		</S>
+	);
+};
+
+export const Bubble: React.FC<{text: string; w?: number; size?: number; tail?: 'left' | 'right'; think?: boolean; big?: boolean; children?: React.ReactNode}> = ({text, w = 360, size = 64, tail = 'left', think, big, children}) => {
+	const h = w * 0.55;
+	return (
+		<div style={{position: 'relative', width: w, height: h + 50}}>
+			<svg width={w} height={h + 50} style={{position: 'absolute', overflow: 'visible'}}>
+				{think ? (
+					<>
+						<path d={`M${w * 0.12},${h * 0.6} C${-10},${h * 0.2} ${w * 0.25},${-10} ${w * 0.45},${h * 0.12} C${w * 0.6},${-20} ${w * 1.02},${h * 0.05} ${w * 0.9},${h * 0.45} C${w * 1.05},${h * 0.8} ${w * 0.7},${h * 1.02} ${w * 0.5},${h * 0.9} C${w * 0.3},${h * 1.05} ${0},${h * 0.95} ${w * 0.12},${h * 0.6} Z`} fill="white" stroke={INK} strokeWidth={LW} />
+						<circle cx={tail === 'left' ? w * 0.2 : w * 0.8} cy={h + 12} r={14} fill="white" stroke={INK} strokeWidth={6} />
+						<circle cx={tail === 'left' ? w * 0.12 : w * 0.88} cy={h + 40} r={8} fill="white" stroke={INK} strokeWidth={5} />
+					</>
+				) : (
+					<path d={`M30,4 H${w - 30} Q${w - 4},4 ${w - 4},30 V${h - 30} Q${w - 4},${h - 4} ${w - 30},${h - 4} H${tail === 'left' ? 110 : w - 70} L${tail === 'left' ? 50 : w - 50},${h + 44} L${tail === 'left' ? 70 : w - 110},${h - 4} H30 Q4,${h - 4} 4,${h - 30} V30 Q4,4 30,4 Z`} fill="white" stroke={INK} strokeWidth={LW} />
+				)}
+			</svg>
+			<div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: big ? BIG : HAND, fontSize: size, color: big ? '#C8202A' : INK, ...(big ? {WebkitTextStroke: `4px ${INK}`, paintOrder: 'stroke fill'} : {})}}>
+				{children ?? text}
+			</div>
+		</div>
+	);
+};
+
+// Mediterranean as a cartoon map. `fill` 0..1 = how much is Roman red. split: west grey / east gold.
+export const MedMap: React.FC<{w?: number; fill?: number; split?: number; crack?: number}> = ({w = 1100, fill = 1, split = 0, crack = 0}) => {
+	const land = '#CDB57A';
+	return (
+		<S w={w} h={w * 0.55} vb="0 0 1100 605">
+			<rect x={4} y={4} width={1092} height={597} rx={20} fill="#7EC8E3" stroke={INK} strokeWidth={LW} />
+			{/* Europe top */}
+			<path d="M4,60 L4,4 H1096 V220 C1020,230 980,190 930,210 C880,240 850,200 800,215 C760,180 720,200 690,230 C660,300 640,330 620,320 C600,290 590,250 560,230 C520,260 470,240 440,250 C420,230 380,240 360,270 C330,250 300,270 260,260 C220,280 160,250 130,270 C100,240 60,230 4,240 Z" fill={land} stroke={INK} strokeWidth={6} />
+			{/* Africa bottom */}
+			<path d="M4,601 V440 C60,420 120,430 200,415 C280,400 360,430 440,420 C520,440 600,460 680,470 C760,480 820,450 900,430 C960,420 1020,430 1096,400 V601 Z" fill={land} stroke={INK} strokeWidth={6} />
+			{/* Italy boot */}
+			<path d="M560,230 C590,260 600,300 640,330 C660,345 670,360 650,370 C630,360 610,345 590,330 C570,300 550,270 545,245 Z" fill={land} stroke={INK} strokeWidth={6} />
+			{/* Roman red overlay, clipped as a circle growing from Rome */}
+			<defs>
+				<clipPath id="mapc"><circle cx={600} cy={300} r={720 * fill} /></clipPath>
+			</defs>
+			<g clipPath="url(#mapc)" opacity={0.85}>
+				<path d="M60,240 C150,250 300,265 440,250 C520,240 600,230 690,230 C760,190 880,230 1040,220 L1040,420 C900,440 760,480 680,470 C520,440 300,410 60,440 Z" fill="#C8202A" stroke={INK} strokeWidth={5} />
+			</g>
+			{split > 0 && (
+				<g>
+					<path d="M60,240 C150,250 300,265 440,250 C520,240 600,230 690,230 L690,470 C520,440 300,410 60,440 Z" fill="#9A958C" opacity={split} stroke={INK} strokeWidth={5} />
+					<path d="M690,230 C760,190 880,230 1040,220 L1040,420 C900,440 760,480 690,470 Z" fill="#E8B923" opacity={split} stroke={INK} strokeWidth={5} />
+					<path d="M690,180 L690,520" stroke={INK} strokeWidth={10} strokeDasharray="24 14" />
+				</g>
+			)}
+			{crack > 0 && <path d={`M600,300 L${600 - 150 * crack},${300 - 70 * crack} M600,300 L${600 + 200 * crack},${300 + 60 * crack} M600,300 L${600 - 60 * crack},${300 + 140 * crack} M600,300 L${600 + 90 * crack},${300 - 150 * crack}`} stroke={INK} strokeWidth={9} />}
+			<circle cx={600} cy={300} r={12} fill={INK} />
+		</S>
+	);
+};
+
+export const Laurel: React.FC<{s?: number}> = ({s = 1}) => (
+	<S w={160 * s} h={90 * s} vb="0 0 160 90">
+		{[-1, 1].map((d) => (
+			<g key={d}>
+				<path d={`M80,80 C${80 + d * 60},78 ${80 + d * 75},40 ${80 + d * 62},10`} fill="none" stroke={INK} strokeWidth={6} />
+				{[0, 1, 2, 3].map((i) => (
+					<ellipse key={i} cx={80 + d * (30 + i * 11)} cy={70 - i * 18} rx={14} ry={7} fill="#3E8E3E" stroke={INK} strokeWidth={4} transform={`rotate(${d * (-30 - i * 15)} ${80 + d * (30 + i * 11)} ${70 - i * 18})`} />
+				))}
+			</g>
+		))}
+	</S>
+);
+
+export const Tomb: React.FC<{label?: string; s?: number}> = ({label = 'RIP', s = 1}) => (
+	<S w={130 * s} h={170 * s} vb="0 0 130 170">
+		<path d="M10,166 V60 C10,5 120,5 120,60 V166 Z" fill={F.rock} stroke={INK} strokeWidth={7} />
+		<text x={65} y={92} textAnchor="middle" fontFamily={HAND} fontSize={36} fill={INK}>{label}</text>
+	</S>
+);
+
+export const Throne: React.FC<{s?: number}> = ({s = 1}) => (
+	<S w={240 * s} h={320 * s} vb="0 0 240 320">
+		<path d="M40,316 V30 C40,8 200,8 200,30 V316" fill="#E8B923" stroke={INK} strokeWidth={LW} />
+		<rect x={20} y={170} width={200} height={50} rx={10} fill="#C8202A" stroke={INK} strokeWidth={LW} />
+		<path d="M30,220 V316 M210,220 V316" stroke={INK} strokeWidth={14} />
+		<circle cx={120} cy={70} r={22} fill="#C8202A" stroke={INK} strokeWidth={6} />
+	</S>
+);
+
+export const Coin: React.FC<{s?: number}> = ({s = 1}) => (
+	<S w={90 * s} h={90 * s} vb="0 0 90 90">
+		<circle cx={45} cy={45} r={40} fill="#D8D8D8" stroke={INK} strokeWidth={6} />
+		<circle cx={45} cy={45} r={27} fill="none" stroke="#9C9C9C" strokeWidth={4} />
+		<text x={45} y={57} textAnchor="middle" fontFamily={BIG} fontSize={34} fill="#9C9C9C">D</text>
+	</S>
+);
+
+export const Calendar: React.FC<{text: string; s?: number}> = ({text, s = 1}) => (
+	<S w={200 * s} h={220 * s} vb="0 0 200 220">
+		<rect x={6} y={20} width={188} height={194} rx={12} fill="white" stroke={INK} strokeWidth={LW} />
+		<rect x={6} y={20} width={188} height={55} rx={12} fill="#C8202A" stroke={INK} strokeWidth={LW} />
+		<path d="M55,8 V40 M145,8 V40" stroke={INK} strokeWidth={10} />
+		<text x={100} y={160} textAnchor="middle" fontFamily={BIG} fontSize={70} fill={INK}>{text}</text>
+	</S>
+);
+
+export const Boom: React.FC<{s?: number; text?: string}> = ({s = 1, text = 'BOOM'}) => (
+	<S w={520 * s} h={380 * s} vb="0 0 520 380">
+		<path d="M260,10 L300,110 L410,40 L380,150 L510,170 L390,230 L460,350 L320,280 L260,375 L210,280 L70,350 L130,230 L10,170 L140,150 L110,40 L220,110 Z" fill="#FFD23F" stroke={INK} strokeWidth={LW} />
+		<path d="M260,80 L285,150 L350,115 L330,180 L410,190 L330,225 L370,290 L290,255 L260,310 L230,255 L150,290 L190,225 L110,190 L190,180 L170,115 L235,150 Z" fill="#F28C28" />
+		<text x={260} y={225} textAnchor="middle" fontFamily={BIG} fontSize={100} fill="white" stroke={INK} strokeWidth={8} paintOrder="stroke">{text}</text>
+	</S>
+);
+
+export const Board: React.FC<{w?: number; h?: number; children?: React.ReactNode}> = ({w = 900, h = 520, children}) => (
+	<div style={{position: 'relative', width: w, height: h}}>
+		<svg width={w} height={h} style={{position: 'absolute', overflow: 'visible'}}>
+			<path d={`M30,20 C20,5 ${w / 2},8 ${w - 30},12 C${w - 6},14 ${w - 10},40 ${w - 12},${h / 2} C${w - 6},${h - 20} ${w - 20},${h - 6} ${w / 2},${h - 10} C30,${h - 4} 8,${h - 14} 10,${h / 2} C8,60 10,30 30,20 Z`} fill="#B9B3AA" stroke={INK} strokeWidth={10} />
+		</svg>
+		<div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>{children}</div>
+	</div>
+);
