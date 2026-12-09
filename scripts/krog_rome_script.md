@@ -1,29 +1,29 @@
 # Why Rome Actually Fell (explained to a caveman)
 
-**Thumbnail text options:** 1) UGG vs ROME  2) ROME: 5 FAILS  3) DUMBEST EMPIRE?
+**Thumbnail text options:** 1) KROG vs ROME  2) ROME: 5 FAILS  3) DUMBEST EMPIRE?
 **Target length:** ~6:00 (about 950 words of narration at ~160 wpm)
-**Style:** flat cartoon, thick outlines, cream background, few objects per frame. Ugg in most shots.
+**Style:** flat cartoon, thick outlines, cream background, few objects per frame. Krog in most shots.
 
 ---
 
 ## [00:00] HOOK
 
-Ugg is standing in the middle of ancient Rome. He is holding a rock. Everything around him is on fire.
-🎨 VISUAL: Ugg center frame, holding a rock, cream background, tiny Roman columns behind him with cartoon flames. Ugg blank-faced.
+Krog is standing in the middle of ancient Rome. He is holding a rock. Everything around him is on fire.
+🎨 VISUAL: Krog center frame, holding a rock, cream background, tiny Roman columns behind him with cartoon flames. Krog blank-faced.
 
 A Roman senator runs past, screaming that the empire is "totally fine."
 🎨 VISUAL: Senator in a toga sprinting across frame, speech bubble: "FINE!!", a tiny flame on his toga hem.
 
-Ugg looks at the biggest empire in the world. Ugg looks at his rock. Ugg thinks: "Ugg confused. Why big city on fire? Big city have roads. Roads good. Ugg just walk."
-🎨 VISUAL: Close-up of Ugg scratching his head, thought bubble with a road and a rock.
-📝 TEXT: "UGG CONFUSED"
+Krog looks at the biggest empire in the world. Krog looks at his rock. Krog thinks: "Krog confused. Why big city on fire? Big city have roads. Roads good. Krog just walk."
+🎨 VISUAL: Close-up of Krog scratching his head, thought bubble with a road and a rock.
+📝 TEXT: "KROG CONFUSED"
 
 Rome lasted over a thousand years and ruled the whole Mediterranean. Then it collapsed, and people have argued about why ever since.
 🎨 VISUAL: Map of the empire, full size, glowing in gold.
 📝 TEXT: "1,000+ YEARS"
 
 Today, the oldest, dumbest human alive judges the smartest empire ever built.
-🎨 VISUAL: Ugg in tiny judge wig behind a stone desk, Roman column on the other side in the "defendant" box.
+🎨 VISUAL: Krog in tiny judge wig behind a stone desk, Roman column on the other side in the "defendant" box.
 
 Rome had five problems. Each one alone was survivable. Together: boom.
 🎨 VISUAL: Five little cracks appear on a Roman column, one by one, then it tips over with a "boom" burst.
@@ -39,11 +39,11 @@ And only the Western half fell. The Eastern half, the Byzantine Empire, lasted u
 🎨 VISUAL: Map splits in two; the west half crumbles, the east half stays shiny with "1453" over it.
 📝 TEXT: "WEST FELL / EAST: 1453"
 
-So Rome did not die in one hit. It died the way Ugg's cave roof fell: one small rock at a time.
-🎨 VISUAL: Ugg inside a cave, small pebbles dropping on his head, one by one.
+So Rome did not die in one hit. It died the way Krog's cave roof fell: one small rock at a time.
+🎨 VISUAL: Krog inside a cave, small pebbles dropping on his head, one by one.
 
 ## [01:00] CHAPTER CARD #1 — "Emperor Roulette"
-🎨 VISUAL: Whiteboard chapter card, Ugg in sunglasses pointing at "#1 EMPEROR ROULETTE".
+🎨 VISUAL: Whiteboard chapter card, Krog in sunglasses pointing at "#1 EMPEROR ROULETTE".
 
 Imagine a job where your boss changes every two years. And "changes" means "murdered by his own bodyguards."
 🎨 VISUAL: Emperor on throne, a hand with a dagger enters from the side, emperor's crown pops off.
@@ -53,25 +53,25 @@ Welcome to Rome in the 200s. Between 235 and 284, by most counts, around twenty-
 📝 TEXT: "~26 EMPERORS" / "~50 YEARS"
 
 Historians call this the Crisis of the Third Century. Generals kept proclaiming themselves emperor, and fighting each other instead of enemies.
-🎨 VISUAL: Professor Ugg with a pointer at the words "THIRD-CENTURY CRISIS". Two generals fighting over one crown.
+🎨 VISUAL: Professor Krog with a pointer at the words "THIRD-CENTURY CRISIS". Two generals fighting over one crown.
 
-Ugg tribe have one leader. Leader is biggest rock holder. Simple. Nobody fight.
-🎨 VISUAL: Ugg tribe of three, leader holding a huge rock, others nodding.
+Krog tribe have one leader. Leader is biggest rock holder. Simple. Nobody fight.
+🎨 VISUAL: Krog tribe of three, leader holding a huge rock, others nodding.
 
-Ugg verdict: "Too many boss. Nobody do job."
+Krog verdict: "Too many boss. Nobody do job."
 🎨 VISUAL: Gauge meter labelled "STABILITY" dropping to red.
 
 But a messy throne is only half the problem. Somebody had to pay for all those soldiers.
 🎨 VISUAL: Emperor looks nervously into an empty coin bag.
 
 ## [01:50] CHAPTER CARD #2 — "Fake Gold"
-🎨 VISUAL: Whiteboard card, Ugg in sunglasses: "#2 FAKE GOLD".
+🎨 VISUAL: Whiteboard card, Krog in sunglasses: "#2 FAKE GOLD".
 
 Rome had a money problem. The solution: make more coins out of less silver. Which is how money works, if you are an idiot.
 🎨 VISUAL: Emperor at a coin press, stamping coins and stacking them in a mountain, grinning.
 
 Rome's silver coins, like the denarius, started out as almost pure silver. Over the 200s, emperors kept adding cheaper metal to pay the army, and by the 260s it was only a few percent silver.
-🎨 VISUAL: Professor Ugg holds up a coin; gauge meter labelled "SILVER" goes from full to nearly empty.
+🎨 VISUAL: Professor Krog holds up a coin; gauge meter labelled "SILVER" goes from full to nearly empty.
 📝 TEXT: "SILVER: ~90% → ~5%"
 
 Printing more money to pay the bills. Today we call that inflation. In Rome, they called it Tuesday.
@@ -80,20 +80,20 @@ Printing more money to pay the bills. Today we call that inflation. In Rome, the
 Prices rose, trust in the coin fell, and in some places people went back to bartering. Later emperors, like Diocletian around 301, tried to fix prices by law. It mostly did not work.
 🎨 VISUAL: Roman merchant swapping a chicken for a jug of wine, shrugging, a stamped "PRICE LIMIT" sign being ignored behind him.
 
-Ugg verdict: "Shiny circle not shiny. Ugg keep rock."
-🎨 VISUAL: Ugg holds a rock and refuses a coin offered by a smiling Roman.
+Krog verdict: "Shiny circle not shiny. Krog keep rock."
+🎨 VISUAL: Krog holds a rock and refuses a coin offered by a smiling Roman.
 
 But the money was only half the problem. The other half: who was holding the sword.
 🎨 VISUAL: A giant sword on screen, hand unknown, gauge meter turning to "?".
 
 ## [02:50] CHAPTER CARD #3 — "Rent-a-Army"
-🎨 VISUAL: Whiteboard card, Ugg in sunglasses: "#3 RENT-A-ARMY".
+🎨 VISUAL: Whiteboard card, Krog in sunglasses: "#3 RENT-A-ARMY".
 
 Roman citizens used to fight for Rome. Eventually, many preferred not to. So Rome did what any tired empire does: it outsourced.
 🎨 VISUAL: Roman legionary hangs a "GONE FISHING" sign on a barracks door.
 
 Over time, more and more of the army was made of non-Roman soldiers and whole allied groups, called foederati, who fought for pay and promises, not for Rome.
-🎨 VISUAL: Professor Ugg with the word "FOEDERATI" on a card; a row of soldiers in mismatched armor holding coins.
+🎨 VISUAL: Professor Krog with the word "FOEDERATI" on a card; a row of soldiers in mismatched armor holding coins.
 📝 TEXT: "FOEDERATI = ALLIED TROOPS"
 
 This was not automatically a disaster. Many served loyally. But loyalty depended on getting paid, and Rome's money, as we just learned, was a mess.
@@ -106,14 +106,14 @@ At the Battle of Adrianople in 378, Gothic forces crushed a Roman army and kille
 It's like hiring your rival's bodyguard, and being surprised when he asks for a raise.
 🎨 VISUAL: Emperor handing a giant bag of coins to a very large bodyguard, who looks at the bag and then at the throne.
 
-Ugg verdict: "Ugg not pay friend to hit Ugg's enemy. Ugg hit enemy with Ugg."
-🎨 VISUAL: Ugg swinging his own rock, proud.
+Krog verdict: "Krog not pay friend to hit Krog's enemy. Krog hit enemy with Krog."
+🎨 VISUAL: Krog swinging his own rock, proud.
 
 But even a good army cannot be everywhere at once, and Rome was very, very big.
 🎨 VISUAL: Zoomed-out map, tiny soldiers scattered thin across the whole empire.
 
 ## [03:50] CHAPTER CARD #4 — "Too Big to Fix"
-🎨 VISUAL: Whiteboard card, Ugg in sunglasses: "#4 TOO BIG TO FIX".
+🎨 VISUAL: Whiteboard card, Krog in sunglasses: "#4 TOO BIG TO FIX".
 
 At its peak, the empire stretched from Britain to Syria and Egypt. Sending one message across it took weeks.
 🎨 VISUAL: Courier on a horse, a calendar flipping its pages, the letter getting dusty.
@@ -129,17 +129,17 @@ Emperors tried to fix it by splitting the job. Diocletian shared power with co-r
 The East was richer, with big cities and stronger trade. The West was poorer and more exposed to attack, and when trouble came, each half often looked after itself first.
 🎨 VISUAL: Two bags of coins, East's bag fat, West's bag flat, a shrinking-empire map behind them.
 
-Ugg verdict: "Cave too big. Ugg lose sock. Ugg lose tribe."
-🎨 VISUAL: Ugg in an enormous cave, tiny, holding one sock.
+Krog verdict: "Cave too big. Krog lose sock. Krog lose tribe."
+🎨 VISUAL: Krog in an enormous cave, tiny, holding one sock.
 
 Four problems. Weak throne, weak money, weak army, weak borders. Rome was a wobbly table. And then something very big leaned on it.
 🎨 VISUAL: Wobbly table with four short legs labelled with the four causes, a hand about to press down.
 
 ## [04:40] CHAPTER CARD #5 — "The Huns Domino"
-🎨 VISUAL: Whiteboard card, Ugg in sunglasses: "#5 THE DOMINO". Ugg points at the card with "LAST ONE MOST IMPORTANT".
+🎨 VISUAL: Whiteboard card, Krog in sunglasses: "#5 THE DOMINO". Krog points at the card with "LAST ONE MOST IMPORTANT".
 
 Last one most important. And it was not Rome's fault. Not directly.
-🎨 VISUAL: Ugg raises one finger dramatically; the cream background darkens slightly.
+🎨 VISUAL: Krog raises one finger dramatically; the cream background darkens slightly.
 
 Around 376, groups of Goths showed up at Rome's border, begging to get in. Many historians think they were running from the Huns, a fast-moving force from the steppe.
 🎨 VISUAL: A line of dominoes: Huns → Goths → Rome's border, first one tipping.
@@ -155,15 +155,15 @@ In 410, the Visigoth leader Alaric took Rome itself. It was the first time in ab
 🎨 VISUAL: Roman city gate, tiny Alaric figure walking in, a "CLOSED" sign falling off.
 📝 TEXT: "410 AD: ROME SACKED"
 
-Ugg verdict: "If big city can be walked into, city was never safe. City was just lucky."
-🎨 VISUAL: Ugg shrugs, holding a tiny city model that he pokes with one finger.
+Krog verdict: "If big city can be walked into, city was never safe. City was just lucky."
+🎨 VISUAL: Krog shrugs, holding a tiny city model that he pokes with one finger.
 
 By 476, the last western emperor, a teenager named Romulus Augustulus, was deposed by a Germanic general named Odoacer. Rome's western throne just quietly went away.
 🎨 VISUAL: Small teenage emperor with an oversized crown, a general gently lifting the crown off his head.
 📝 TEXT: "476 AD: THE END"
 
 Historians still argue about what mattered most. Some stress the invasions, others the internal rot. Most agree it was both, and that each fed the other.
-🎨 VISUAL: Professor Ugg between two stacks of books labelled "OUTSIDE" and "INSIDE", shrugging at the camera.
+🎨 VISUAL: Professor Krog between two stacks of books labelled "OUTSIDE" and "INSIDE", shrugging at the camera.
 
 ## [05:30] RECAP + LESSON
 
@@ -171,32 +171,32 @@ Quick checklist. One: too many emperors. Two: broken money. Three: rented army. 
 🎨 VISUAL: Checklist whiteboard, five checkmarks appear one by one, each with a small icon.
 
 None of these was a single killing blow. Rome fell from small bad habits, repeated for years.
-🎨 VISUAL: Ugg holds a single tiny pebble, then a pile of pebbles on a scale, which tips.
+🎨 VISUAL: Krog holds a single tiny pebble, then a pile of pebbles on a scale, which tips.
 
 Empire not fall from one hit. Fall from small bad habits every day. Same for you.
-🎨 VISUAL: Ugg points straight at the camera, a snooze button and a pile of laundry on either side of him.
+🎨 VISUAL: Krog points straight at the camera, a snooze button and a pile of laundry on either side of him.
 📝 TEXT: "SMALL HABITS"
 
 ## [05:50] CTA + OUTRO
 
-If you liked this, subscribe. Next time Ugg judges another smart civilization that did something very dumb. Pick which one in the comments.
-🎨 VISUAL: Ugg points at a subscribe button, three civilizations in the background (pyramid, Viking ship, castle) with question marks.
+If you liked this, subscribe. Next time Krog judges another smart civilization that did something very dumb. Pick which one in the comments.
+🎨 VISUAL: Krog points at a subscribe button, three civilizations in the background (pyramid, Viking ship, castle) with question marks.
 
-And remember the scene from the start. Ugg is still standing in Rome, holding his rock. The fire is still going. Ugg looks at it and says: "Ugg walk to next city. Roads good."
-🎨 VISUAL: Callback to opening frame: Ugg in the burning ruins, rock in hand, walking off along a Roman road.
+And remember the scene from the start. Krog is still standing in Rome, holding his rock. The fire is still going. Krog looks at it and says: "Krog walk to next city. Roads good."
+🎨 VISUAL: Callback to opening frame: Krog in the burning ruins, rock in hand, walking off along a Roman road.
 
-Stay Ugg.
-🎨 VISUAL: Ugg's face fills the screen, thumbs up, end card with logo.
+Stay Krog.
+🎨 VISUAL: Krog's face fills the screen, thumbs up, end card with logo.
 
 ---
 
 ## Recurring assets and poses
 
-- Whiteboard chapter card with Ugg in sunglasses (5 variants, #1 to #5)
-- Professor Ugg (glasses, pointer) for terms: Crisis of the Third Century, foederati, denarius
+- Whiteboard chapter card with Krog in sunglasses (5 variants, #1 to #5)
+- Professor Krog (glasses, pointer) for terms: Crisis of the Third Century, foederati, denarius
 - Gauge meter (stability, silver content, question mark)
 - Map of the empire: full, split in two, shrinking, with arrows
-- Ugg poses: confused head-scratch, holding rock, judge wig, pointing at camera, shrugging, thumbs up, walking away
+- Krog poses: confused head-scratch, holding rock, judge wig, pointing at camera, shrugging, thumbs up, walking away
 - Emperor figure (crown that pops off), generic Roman soldier, senator, Goth, courier
 - Coin (full silver vs. nearly empty), wobbly table, domino row, checklist whiteboard
 
