@@ -16,7 +16,7 @@ export const LIFT = [-1, 0, -9.5], CAMP = [26, 0, -22], ARMY = [-36, 0, -32];
 
 export function buildSets({ THREE, scene, core, P, TX, K }) {
   const { canvasTex, card } = core;
-  const PI = Math.PI, TAU = PI * 2;
+  const PI = Math.PI, TAU = PI * 2; const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const N = makeNature(808), C = makeCity(THREE, core, 81), MI = makeMil(THREE, core, TX, 82);
   const MF = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o });
   const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
@@ -35,19 +35,19 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(70,90,40,.35)'; g.beginPath(); g.ellipse(r() * w, r() < .5 ? r() * 18 : h - r() * 18, 12 + r() * 20, 5 + r() * 6, 0, 0, TAU); g.fill(); } }, rep), roughness: 1 });
   function skyDome(g, kind) {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const c = cv.getContext('2d'), w = 1024, h = 512;
-    const P_ = { day: ['#1E5FD0', '#4F92E6', '#A6D0F4', '#B8C8A8'], dusk: ['#3A3C86', '#B86A9A', '#FFB070', '#7A5A6A'], night: ['#060A22', '#16204E', '#2A3A6E', '#141A30'], dawn: ['#2E66C0', '#8FB8E8', '#FFD8A0', '#8A8A7A'] }[kind];
+    const P_ = { day: ['#1E5FD0', '#4F92E6', '#A6D0F4', '#B8C8A8'], dusk: ['#3A3C86', '#B86A9A', '#FFB070', '#7A5A6A'], night: ['#060A22', '#16204E', '#2A3A6E', '#141A30'], dawn: ['#2A5EB8', '#6FA4E0', '#F8D49A', '#8A8A7A'] }[kind];
     const gr = c.createLinearGradient(0, 0, 0, h * .5); gr.addColorStop(0, P_[0]); gr.addColorStop(.55, P_[1]); gr.addColorStop(1, P_[2]); c.fillStyle = gr; c.fillRect(0, 0, w, h * .5); c.fillStyle = P_[3]; c.fillRect(0, h * .5, w, h * .5);
     let s = kind.length * 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     if (kind === 'night') { for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(255,255,${220 + r() * 35},${.3 + r() * .7})`; const y = r() * h * .46; c.fillRect(r() * w, y, r() < .1 ? 2.4 : 1.3, r() < .1 ? 2.4 : 1.3); }
       const mx = w * .62, my = h * .2; const mg = c.createRadialGradient(mx, my, 4, mx, my, 90); mg.addColorStop(0, 'rgba(230,235,255,.9)'); mg.addColorStop(.2, 'rgba(180,200,255,.35)'); mg.addColorStop(1, 'rgba(120,140,220,0)'); c.fillStyle = mg; c.fillRect(mx - 100, my - 100, 200, 200);
       c.fillStyle = '#F4F2E4'; c.beginPath(); c.arc(mx, my, 16, 0, TAU); c.fill(); c.fillStyle = 'rgba(180,180,170,.5)'; c.beginPath(); c.arc(mx - 5, my - 3, 4, 0, TAU); c.arc(mx + 6, my + 5, 3, 0, TAU); c.fill(); }
-    else { const sx = kind === 'day' ? w * .3 : kind === 'dusk' ? w * .82 : w * .12, sy = kind === 'day' ? h * .14 : h * .43; const sg = c.createRadialGradient(sx, sy, 2, sx, sy, kind === 'day' ? 160 : 260); sg.addColorStop(0, 'rgba(255,248,220,1)'); sg.addColorStop(.07, 'rgba(255,240,200,.95)'); sg.addColorStop(.3, 'rgba(255,200,140,.35)'); sg.addColorStop(1, 'rgba(255,190,130,0)'); c.fillStyle = sg; c.fillRect(0, 0, w, h * .5);
+    else { const sx = kind === 'day' ? w * .3 : kind === 'dusk' ? w * .82 : w * .12, sy = kind === 'day' ? h * .14 : h * .43; const sg = c.createRadialGradient(sx, sy, 2, sx, sy, kind === 'day' ? 90 : 220); sg.addColorStop(0, 'rgba(255,248,220,1)'); sg.addColorStop(.07, 'rgba(255,240,200,.8)'); sg.addColorStop(.3, 'rgba(255,200,140,.35)'); sg.addColorStop(1, 'rgba(255,190,130,0)'); c.fillStyle = sg; c.fillRect(0, 0, w, h * .5);
       // painted cumulus (refs: big readable cloud forms, lit top / shaded base)
-      for (let i = 0; i < (kind === 'day' ? 16 : 10); i++) { const cx = r() * w, cy = h * (.12 + r() * .3), cw = 50 + r() * 90; for (let k = 0; k < 6; k++) { const px = cx + (k - 3) * cw * .3 + r() * 20, py = cy - Math.sin(k / 5 * PI) * cw * .25, pr = cw * (.25 + r() * .2);
+      for (let i = 0; i < (kind === 'day' ? 9 : 7); i++) { const cx = r() * w, cy = h * (.22 + r() * .2), cw = 26 + r() * 46; for (let k = 0; k < 6; k++) { const px = cx + (k - 3) * cw * .3 + r() * 20, py = cy - Math.sin(k / 5 * PI) * cw * .25, pr = cw * (.25 + r() * .2);
         c.fillStyle = kind === 'day' ? 'rgba(255,255,255,.92)' : kind === 'dusk' ? 'rgba(255,190,170,.8)' : 'rgba(255,220,210,.85)'; c.beginPath(); c.arc(px, py, pr, 0, TAU); c.fill(); }
         c.fillStyle = kind === 'day' ? 'rgba(170,190,220,.55)' : 'rgba(120,90,140,.45)'; c.beginPath(); c.ellipse(cx, cy + cw * .12, cw * 1.1, cw * .12, 0, 0, TAU); c.fill(); } }
     const T = new THREE.CanvasTexture(cv); T.colorSpace = THREE.SRGBColorSpace;
-    const m = noInk(new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), new THREE.MeshBasicMaterial({ map: T, side: THREE.BackSide, fog: false, toneMapped: false }))); g.add(m); return m;
+    const m = noInk(new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), new THREE.MeshBasicMaterial({ map: T, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }))); m.renderOrder = -10; g.add(m); return m;   // depthWrite off: lookfx treats it as sky (no haze)
   }
 
   // ======================================================================== COUNTRY
@@ -94,6 +94,17 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   CO.half = put(country, MI.halftrack({ speakers: true }), -8, 0, -15, .35);
   CO.lanterns = [[-10.6, -12.4], [19, -16], [33, -20], [24, -27]].map(([x, z]) => put(country, MI.lantern({ intensity: 3.5, dist: 9 }), x, 1.0, z));
   CO.lanterns.forEach(l => { const post = Cy(l, .04, .05, 1.0, MF('#5A4A34'), 0, -.5, 0, 5); });
+  // patchwork fields (refs: aerials show a quilt of crops), worn earth around the camp, telegraph line along the road
+  const fieldTex = (kind) => MI.ctex('field' + kind, 256, 256, (g, w, h) => { const P_ = { wheat: ['#D8B85A', '#C8A44A'], plough: ['#8A6440', '#6E4E30'], meadow: ['#7EAE4A', '#6E9E40'], cabbage: ['#5E8E4A', '#3E6E3A'] }[kind];
+    g.fillStyle = P_[0]; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { g.fillStyle = P_[1]; g.fillRect(0, y, w, 3); } let s0 = kind.length; const r = () => ((s0 = (s0 * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '255,255,220'},${.05 + r() * .08})`; g.fillRect(r() * w, r() * h, 2 + r() * 6, 2); } });
+  const patch = (x, z, w, d, ry, kind, par = country, yy = .015) => { const t = fieldTex(kind).clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 8, d / 8);
+    const m = noInk(mesh(par, new THREE.PlaneGeometry(w, d), MS('#ffffff', { map: t, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }), x, yy, z)); m.rotation.set(-PI / 2, 0, ry); m.castShadow = false; return m; };
+  [[-110, 30, 60, 40, .1, 'wheat'], [-40, 55, 50, 30, -.05, 'plough'], [40, 60, 70, 40, .08, 'cabbage'], [100, 25, 50, 50, -.1, 'wheat'], [-120, -40, 50, 70, .05, 'plough'], [110, -40, 60, 60, .12, 'wheat'],
+   [0, -95, 120, 50, 0, 'wheat'], [-60, -110, 50, 50, .2, 'plough']].forEach(([x, z, w, d, ry, k]) => patch(x, z, w, d, ry, k, country, Y(x, z) + .05));
+  for (const [x, z, r0] of [[CAMP[0] - 4, CAMP[2] - 2, 7], [CAMP[0] + 8, CAMP[2] - 4, 6], [ARMY[0], ARMY[2] + 4, 9]]) { const d = noInk(mesh(country, new THREE.CircleGeometry(r0, 18), MS('#ffffff', { map: MI.ctex('worn', 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(140,105,65,.85)'); gr.addColorStop(.7, 'rgba(140,110,70,.45)'); gr.addColorStop(1, 'rgba(140,110,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let i = 0; i < 200; i++) { g.fillStyle = 'rgba(90,70,40,.3)'; g.fillRect((i * 37) % w, (i * 71) % h, 4, 2); } }), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), x, .03, z)); d.rotation.x = -PI / 2; }
+  const poles = []; for (let x = -140; x <= 140; x += 22) { const p = new THREE.Group(); p.position.set(x, 0, 4.9); country.add(p); Cy(p, .1, .13, 7, MF('#6A5034'), 0, 3.5, 0, 6); Bx(p, 1.6, .12, .12, MF('#5A4028'), 0, 6.6, 0); for (const k of [-.6, .6]) Cy(p, .05, .05, .14, MS('#E8E8E0', { roughness: .3 }), k, 6.75, 0, 6); poles.push(x); }
+  for (let i = 0; i < poles.length - 1; i++) for (const k of [-.6, .6]) { const a = V3(poles[i] + k, 6.8, 4.9), b = V3(poles[i + 1] + k, 6.8, 4.9); const pts = []; for (let j = 0; j <= 10; j++) { const u = j / 10; pts.push(a.clone().lerp(b, u).add(V3(0, -.7 * 4 * u * (1 - u), 0))); } noInk(mesh(country, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, .015, 3), MF('#2A2A26'))); }
   // nature dressing
   const busy = (x, z) => onRoad(x, z) || Math.abs(z) < 4.2 || (x > CAMP[0] - 16 && x < CAMP[0] + 22 && z < CAMP[2] + 10 && z > CAMP[2] - 18);
   function onRoad(x, z) { return Math.abs(z) < 2.6; }
@@ -107,7 +118,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   N.trees(country, { area: [-200, -200, 200, 140], n: 80, kind: 'round', h: [6, 11], y: Y, exclude: (x, z) => z > -70 && z < 40 && x > -90 && x < 90 });
   N.trees(country, { area: [-90, 30, 90, 60], n: 14, kind: 'round', h: [5, 8], y: Y, exclude: (x, z) => x > 10 && x < 50 && z < 30 });
   N.ridges(country, { center: [0, -15], haze: '#C8DCEC', layers: [{ r: 220, n: 18, h: [14, 30], color: '#5E8A4A' }, { r: 320, n: 22, h: [30, 60], color: '#6A8AA0', hazeK: .55 }] });
-  N.clouds(country, { n: 12, center: [0, -15], r: [140, 300], y: [70, 120], size: [10, 20] });
+  N.clouds(country, { n: 9, center: [0, -15], r: [180, 320], y: [95, 150], size: [7, 13] });
   N.birds(country, { n: 7, c: [10, 18, -30], r: 30 });
   // dense foreground clutter near the road: stones, a helmet, a ration tin, wheel ruts
   const clutter = new THREE.Group(); country.add(clutter);
@@ -157,15 +168,17 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const rhine = grp('rhine', RHINE); const RH = { skies: { dawn: skyDome(rhine, 'dawn') } };
   const RY = (x, z) => z < -66 ? 1.4 + Math.min(3, (-66 - z) * .08) : z > -12 ? .2 + .15 * Math.sin(x * .1) : -1.2;
   const rt = N.terrain(rhine, { size: 420, seg: 100, height: (x, z) => RY(x, z) + (Math.abs(z + 40) < 30 ? 0 : .3 * Math.sin(x * .07) * Math.cos(z * .05)), colors: ['#5E8A44', '#6E9A4A', '#7EA452', '#8AAA5A'] });
-  const water = N.ocean(rhine, { size: 420, seg: 60, center: [0, -39], y: -.35, color: '#4A7A8A', deep: '#2A5A6E', amp: .12 }); water.mesh.material.roughness = .7; water.mesh.receiveShadow = false; water.mesh.material.metalness = 0;
+  const water = N.ocean(rhine, { size: 420, seg: 60, center: [0, -39], y: -.35, color: '#4A7A8A', deep: '#2A5A6E', amp: .12 }); water.mesh.material.roughness = .5; water.mesh.material.color && 0; water.mesh.receiveShadow = false; water.mesh.material.metalness = 0;
   water.mesh.scale.z = 54 / 420;
   for (const z of [-11.5, -66.5]) { const sh = noInk(mesh(rhine, new THREE.PlaneGeometry(420, 3), MF('#8A7A5A'), 0, -.1, z)); sh.rotation.x = -PI / 2; }
   RH.dummies = [];
   for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) { const kind = (i + j) % 4 === 2 ? 'truck' : (i + j * 2) % 5 === 4 ? 'cannon' : 'tank';
     const o = kind === 'tank' ? MI.sherman({ inflatable: true, num: (j % 2 ? '79' : '30') + '-' + (i + 1) }) : kind === 'truck' ? MI.truck() : MI.cannon({ inflatable: true });
     put(rhine, o, -40 + i * 13 + (j % 2) * 5, .2, -2 + j * 9, PI * .5 + (i % 2 ? .06 : -.05) + PI); o.userData.kind = kind; RH.dummies.push(o); }
+  for (let i = 0; i < 12; i++) { const o = MI.sherman({ inflatable: true, num: (i % 2 ? '79' : '30') + '-' + (i + 9) }); put(rhine, o, -56 + i * 10 + (i % 2) * 3, .2, 26 + (i % 3) * 7, PI * 1.5 + (i % 2 ? .08 : -.06)); o.userData.kind = 'tank'; RH.dummies.push(o); }
   RH.pen = [put(rhine, MI.pennant('30', '#2A5AA8'), -22, .2, -8.5), put(rhine, MI.pennant('79', '#B8352E'), 18, .2, -8.5)];
   MI.sandbags(rhine, { len: 10, rows: 2, x: -6, z: -9.6, ry: 0, curve: .01 });
+  [[-90, 40, 60, 40, .05, 'wheat'], [60, 45, 70, 40, -.08, 'plough'], [130, 20, 40, 40, .1, 'cabbage']].forEach(([x, z, w, d, ry, k]) => patch(x, z, w, d, ry, k, rhine, RY(x, z) + .06));
   N.grass(rhine, { area: [-120, -10, 120, 60], n: 9000, y: (x, z) => RY(x, z), h: [.25, .5] });
   MI.poppies(rhine, { area: [-80, -10, 80, 30], n: 400, y: (x, z) => RY(x, z), sd: 13 });
   // east bank: bunkers, guns, wire, pines, scouts
@@ -232,7 +245,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     g.fillStyle = 'rgba(90,150,200,.35)'; g.fillRect(0, 0, W, 420); g.beginPath(); g.moveTo(0, 420); g.bezierCurveTo(200, 470, 260, 380, 420, 440); g.bezierCurveTo(560, 500, 700, 330, 1024, 300); g.lineTo(1024, 0); g.lineTo(0, 0); g.fill();
     inkLine(g, [[0, 420], [140, 455], [260, 400], [420, 440], [560, 480], [700, 340], [880, 310], [1024, 300]], 1, { w: 6, col: '#3A5A7A' });
     inkLine(g, [[880, 310], [860, 520], [900, 760], [870, 980], [920, 1240], [900, 1500], [940, 1820]], 1, { w: 14, col: '#4A8AC8' });
-    inkText(g, 'NORMANDY', 220, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 800, 1300, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 380, 1250, { size: 64, col: 'rgba(80,60,40,.5)' });
+    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 800, 1300, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 380, 1250, { size: 64, col: 'rgba(80,60,40,.5)' });
     const route = [[220, 500], [300, 700], [260, 900], [420, 1000], [560, 880], [620, 1120], [760, 1050], [700, 760], [820, 640], [860, 900]];
     inkLine(g, route, kk(t, k0, 2.6), { w: 9, col: '#C8202A', dash: [26, 18] });
     const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [490, 940], [560, 880], [590, 1000], [620, 1120], [690, 1090], [760, 1050], [730, 900], [700, 760], [760, 700], [820, 640], [840, 760], [850, 840], [860, 900], [880, 980]];
@@ -250,7 +263,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     dusk: { off: [-60, 9, -36], i: 2.6, c: '#FF9A58', hemi: .55, hc: ['#B890C8', '#4A3A5A'], fog: ['#C89A9A', 120, 700], sky: 'dusk', tint: [1, .9, .86] },
     night: { off: [30, 40, -24], i: .5, c: '#8AA0FF', hemi: .26, hc: ['#2A3A7A', '#0E1220'], fog: ['#141C3A', 60, 400], sky: 'night', tint: [.58, .62, .82] },
     village: { off: [-60, 8, -10], i: 1.9, c: '#FF9A58', hemi: .5, hc: ['#A890C8', '#4A3A3A'], fog: ['#7A6A8A', 60, 260], tint: [.92, .84, .82] },
-    rhine: { off: [70, 18, -110], i: 2.6, c: '#FFD098', hemi: .7, hc: ['#CFE0F4', '#5A5A4A'], fog: ['#E8D8B8', 160, 800], tint: [1, .97, .92] },
+    rhine: { off: [70, 11, -110], i: 3.0, c: '#FFC070', hemi: .7, hc: ['#CFE0F4', '#5A5A4A'], fog: ['#E8D8B8', 160, 800], tint: [1, .97, .92] },
     inside: { off: [3, 8, 4], i: .5, c: '#FFE0B0', hemi: .45, hc: ['#FFE8C8', '#5A4A3A'], fog: ['#3A2E24', 20, 60], tint: [1, .9, .8] },
     paper: { off: [0, 10, 10], i: 1, c: '#FFFFFF', hemi: 1, hc: ['#FFFFFF', '#FFFFFF'], fog: ['#F2EAD6', 200, 900], tint: [1, 1, 1] },
   };
