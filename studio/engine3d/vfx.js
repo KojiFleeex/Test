@@ -622,3 +622,104 @@ export function applyCam(cam, ...fxs) {
 export const slowmo = (t0, rate = .25, t1 = Infinity) => t => t < t0 ? t : t < t1 ? t0 + (t - t0) * rate : t0 + (t1 - t0) * rate + (t - t1);
 /** freeze(t0, dur): holds time at t0 for dur seconds, then continues (shifted) */
 export const freeze = (t0, dur) => t => t < t0 ? t : t < t0 + dur ? t0 : t - dur;
+
+// ============================================================================================
+// 9) S06 "word details": small pops that land ON the narrator's words (icons, labels, rings, confetti, dust trails)
+//    iconPop(t0, pos, kind)   kind: coin bolt heart drop clock bulb check cross fire apple sun medal flag car dog skull note
+//    label(t0, pos, text, { count: [from, to], suffix, color })   pop-in 3D text (numbers count up), floats, pops out
+//    ringPulse(t0, pos, { color, size })   expanding ring (camera-facing)
+//    confetti(t0, pos, { n, spread })      coloured paper burst with gravity + flutter
+//    dustTrail(t0, t1, getPos, { rate })   puffs emitted behind a moving thing (getPos(t) -> Vector3), deterministic
+// ============================================================================================
+const BADGE = {};
+function badgeTex(kind) {
+  if (BADGE[kind]) return BADGE[kind];
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const ink = '#1E1A24';
+  g.lineJoin = g.lineCap = 'round';
+  const disc = (fill) => { g.fillStyle = fill; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 104, 0, Math.PI * 2); g.fill(); g.stroke(); };
+  const shape = (pts, fill, w = 12) => { g.fillStyle = fill; g.strokeStyle = ink; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); g.stroke(); };
+  const T = (txt, col = ink, sz = 120, y = 170) => { g.fillStyle = col; g.font = `900 ${sz}px Arial Black, Arial`; g.textAlign = 'center'; g.fillText(txt, 128, y); };
+  switch (kind) {
+    case 'coin': disc('#F2C230'); g.strokeStyle = '#C8961A'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 76, 0, Math.PI * 2); g.stroke(); T('$', '#8A5A10'); break;
+    case 'bolt': shape([[150, 20], [60, 140], [118, 140], [96, 236], [196, 104], [136, 104]], '#FFE14A'); break;
+    case 'heart': g.fillStyle = '#F2405A'; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 220); g.bezierCurveTo(20, 140, 30, 40, 128, 84); g.bezierCurveTo(226, 40, 236, 140, 128, 220); g.fill(); g.stroke(); break;
+    case 'drop': g.fillStyle = '#5AB8FF'; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 24); g.bezierCurveTo(200, 120, 210, 160, 190, 196); g.arc(128, 170, 66, .4, Math.PI - .4); g.bezierCurveTo(46, 160, 56, 120, 128, 24); g.fill(); g.stroke(); break;
+    case 'clock': disc('#FFFFFF'); g.lineWidth = 14; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 62); g.moveTo(128, 128); g.lineTo(176, 150); g.stroke(); break;
+    case 'bulb': disc('#FFE97A'); shape([[100, 196], [156, 196], [150, 226], [106, 226]], '#B8B8C0', 10); g.lineWidth = 8; g.beginPath(); g.moveTo(110, 150); g.lineTo(128, 120); g.lineTo(146, 150); g.stroke(); break;
+    case 'check': disc('#3FBF6A'); g.strokeStyle = '#FFFFFF'; g.lineWidth = 30; g.beginPath(); g.moveTo(74, 132); g.lineTo(112, 172); g.lineTo(184, 92); g.stroke(); break;
+    case 'cross': disc('#E0283A'); g.strokeStyle = '#FFFFFF'; g.lineWidth = 30; g.beginPath(); g.moveTo(84, 84); g.lineTo(172, 172); g.moveTo(172, 84); g.lineTo(84, 172); g.stroke(); break;
+    case 'fire': g.fillStyle = '#FF7A1A'; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 230); g.bezierCurveTo(40, 220, 40, 120, 110, 30); g.bezierCurveTo(120, 100, 160, 90, 150, 60); g.bezierCurveTo(230, 130, 220, 220, 128, 230); g.fill(); g.stroke(); g.fillStyle = '#FFE14A'; g.beginPath(); g.ellipse(128, 180, 34, 44, 0, 0, Math.PI * 2); g.fill(); break;
+    case 'apple': g.fillStyle = '#D7263D'; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.arc(98, 140, 70, 0, Math.PI * 2); g.arc(158, 140, 70, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = '#D7263D'; g.fillRect(90, 100, 76, 90); shape([[128, 72], [138, 28], [146, 30], [136, 74]], '#6A4428', 8); shape([[140, 50], [196, 34], [170, 70]], '#4AAF4A', 8); break;
+    case 'sun': for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; shape([[128 + Math.cos(a - .14) * 80, 128 + Math.sin(a - .14) * 80], [128 + Math.cos(a) * 124, 128 + Math.sin(a) * 124], [128 + Math.cos(a + .14) * 80, 128 + Math.sin(a + .14) * 80]], '#FFB020', 8); } disc('#FFD84A'); g.beginPath(); g.arc(128, 128, 70, 0, Math.PI * 2); g.fill(); break;
+    case 'medal': shape([[80, 10], [120, 10], [140, 110], [100, 110]], '#2E6FD0', 10); shape([[136, 10], [176, 10], [156, 110], [116, 110]], '#D7263D', 10); g.fillStyle = '#F2C230'; g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.arc(128, 166, 72, 0, Math.PI * 2); g.fill(); g.stroke(); T('1', '#8A5A10', 96, 200); break;
+    case 'flag': g.fillStyle = ink; g.fillRect(56, 20, 16, 220); shape([[72, 24], [220, 24], [190, 80], [220, 136], [72, 136]], '#FFFFFF', 12); g.fillStyle = '#1E1A24'; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2) g.fillRect(76 + i * 34, 30 + j * 34, 34, 34); break;
+    case 'car': shape([[20, 170], [40, 120], [96, 110], [130, 70], [190, 70], [216, 120], [236, 130], [236, 170]], '#D7263D'); for (const x of [70, 190]) { g.fillStyle = ink; g.beginPath(); g.arc(x, 176, 30, 0, Math.PI * 2); g.fill(); g.fillStyle = '#B8B8C0'; g.beginPath(); g.arc(x, 176, 12, 0, Math.PI * 2); g.fill(); } break;
+    case 'dog': shape([[40, 200], [56, 120], [150, 116], [176, 70], [210, 60], [236, 90], [214, 112], [196, 112], [190, 200], [168, 200], [160, 150], [80, 150], [70, 200]], '#8A5A3A'); g.fillStyle = ink; g.beginPath(); g.arc(206, 80, 7, 0, Math.PI * 2); g.fill(); break;
+    case 'skull': disc('#F4F1E6'); g.fillStyle = ink; for (const x of [96, 160]) { g.beginPath(); g.arc(x, 118, 24, 0, Math.PI * 2); g.fill(); } shape([[128, 150], [116, 176], [140, 176]], ink, 4); break;
+    case 'note': g.fillStyle = ink; g.beginPath(); g.ellipse(90, 190, 42, 32, -.4, 0, Math.PI * 2); g.fill(); g.fillRect(118, 40, 18, 152); shape([[136, 40], [210, 70], [210, 110], [136, 84]], ink, 4); break;
+    default: disc('#FFFFFF'); T('?');
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (BADGE[kind] = t);
+}
+export function iconPop(t0, pos, kind = 'check', opts = {}) {
+  const o = { dur: .9, size: .4, rise: .12, spin: 0, seed: ++SEED, ...opts };
+  const pool = spritePool(1, badgeTex(kind), { additive: false, depthTest: o.depthTest ?? true, order: 6 });
+  return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide();
+      const pop = easeOutBack(clamp(d / .16), 2.6), out = d > o.dur - .14 ? Math.max(0, 1 - (d - (o.dur - .14)) / .14) : 1;
+      const p = pos.clone(); p.y += o.rise * easeOut(clamp(d / o.dur)) + .02 * Math.sin(d * 9);
+      pool.set(0, p, o.size * pop * (.6 + .4 * out), null, o.spin * d + Math.sin(d * 12) * .06 * (1 - clamp(d / .4)), out); },
+    hide() { pool.hide(); } }, o);
+}
+const LBL = {};
+function labelTex(text, color, ink) {
+  const k = text + color + ink; if (LBL[k]) return LBL[k];
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+  g.font = '900 150px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = 34; g.strokeStyle = ink; g.strokeText(text, 512, 134); g.fillStyle = color; g.fillText(text, 512, 134);
+  g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.5)'; g.strokeText(text, 512, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (LBL[k] = t);
+}
+export function label(t0, pos, text, opts = {}) {
+  const o = { dur: 1.3, size: .5, color: '#FFE14A', ink: '#1E1A24', count: null, countDur: .7, suffix: '', prefix: '', seed: ++SEED, ...opts };
+  const steps = o.count ? 12 : 1;
+  const texAt = i => labelTex(o.count ? o.prefix + Math.round(o.count[0] + (o.count[1] - o.count[0]) * (i / (steps - 1))).toLocaleString('en-US') + o.suffix : text, o.color, o.ink);
+  const texs = [...Array(steps)].map((_, i) => texAt(i));
+  const pool = spritePool(1, texs[steps - 1], { additive: false, depthTest: false, order: 7 });
+  return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide();
+      pool.arr[0].material.map = texs[Math.min(steps - 1, Math.floor(easeOut(clamp(d / o.countDur)) * (steps - 1) + .001))];
+      const pop = easeOutBack(clamp(d / .18), 2.2), out = d > o.dur - .15 ? Math.max(0, 1 - (d - (o.dur - .15)) / .15) : 1;
+      const p = pos.clone(); p.y += .06 * easeOut(clamp(d / o.dur));
+      pool.set(0, p, o.size * 4 * pop, o.size * pop, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
+    hide() { pool.hide(); } }, o);
+}
+let RING_T = null;
+export function ringPulse(t0, pos, opts = {}) {
+  const o = { dur: .5, size: 1.2, color: '#FFFFFF', seed: ++SEED, ...opts };
+  if (!RING_T) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.strokeStyle = '#FFFFFF'; g.lineWidth = 18; g.beginPath(); g.arc(128, 128, 110, 0, Math.PI * 2); g.stroke(); RING_T = new THREE.CanvasTexture(c); }
+  const pool = spritePool(1, RING_T, { additive: true, order: 5 }); const C = col(o.color);
+  return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide(); const k = d / o.dur;
+      pool.set(0, pos, o.size * (.2 + easeOut(k)), null, 0, (1 - k) * .9, C); }, hide() { pool.hide(); } }, o);
+}
+let CONF_T = null;
+export function confetti(t0, pos, opts = {}) {
+  const o = { n: 40, dur: 1.8, spread: 1.6, up: 3.2, size: .07, colors: ['#FFE14A', '#F2405A', '#3FBF6A', '#2E8BFF', '#FF8A1A', '#FFFFFF'], seed: ++SEED, ...opts };
+  if (!CONF_T) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 3, 16, 10); CONF_T = new THREE.CanvasTexture(c); }
+  const R = rnd(o.seed), pool = spritePool(o.n, CONF_T, { additive: false, order: 4 });
+  const P = [...Array(o.n)].map(() => ({ v: V3((R() - .5) * o.spread * 2, o.up * (.6 + R() * .6), (R() - .5) * o.spread * 2), c: col(o.colors[Math.floor(R() * o.colors.length)]), ph: R() * 6, w: R() * .5 + .75 }));
+  return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide();
+      P.forEach((q, i) => { const dd = Math.min(d, .35), slow = Math.max(0, d - .35); const p = pos.clone().addScaledVector(q.v, dd).add(V3(q.v.x * slow * .25 + Math.sin(d * 6 + q.ph) * .12, q.v.y * .35 - 4.9 * dd * dd - .7 * slow, q.v.z * slow * .25));
+        pool.set(i, p, o.size * q.w, o.size * q.w * Math.abs(Math.cos(d * 8 + q.ph)) + .005, d * 5 + q.ph, d > o.dur - .3 ? (o.dur - d) / .3 : 1, q.c); }); },
+    hide() { pool.hide(); } }, o);
+}
+export function dustTrail(t0, t1, getPos, opts = {}) {
+  const o = { rate: 8, life: 1.4, size: .55, grow: 2.2, rise: .5, fill: '#E8D4B0', shade: '#B89A70', ink: '#4A3A2A', seed: ++SEED, ...opts };
+  const tex = [0, 1, 2].map(v => puffTex({ fill: o.fill, shade: o.shade, ink: o.ink, variant: v }));
+  const n = Math.ceil(o.life * o.rate) + 2, R = rnd(o.seed), pool = spritePool(n, tex, { order: 3 });
+  const jit = [...Array(4096)].map(() => [R() - .5, R() - .5, R()]);
+  return register({ update(tt) { const t = this.clock(tt); pool.hide(); if (t < t0 || t > t1 + o.life) return;
+      const k1 = Math.floor(Math.min(t, t1) * o.rate), k0 = Math.max(Math.ceil(t0 * o.rate), Math.floor((t - o.life) * o.rate) + 1); let slot = 0;
+      for (let k = k0; k <= k1 && slot < n; k++) { const te = k / o.rate, age = t - te; if (age < 0 || age > o.life) continue; const j = jit[((k % 4096) + 4096) % 4096];
+        const p = getPos(te).clone().add(V3(j[0] * .5, o.rise * easeOut(age / o.life) + .1, j[1] * .5)); const s = o.size * (.5 + o.grow * easeOut(age / o.life)) * (.7 + j[2] * .6);
+        pool.set(slot++, p, s, null, j[2] * 6, .85 * (1 - age / o.life)); } },
+    hide() { pool.hide(); } }, o);
+}

@@ -1,0 +1,1169 @@
+{
+ "title": "The Craziest Race in Olympic History",
+ "format": "short",
+ "duration": 60.85,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen-oh-four, the first man to finish the Olympic marathon had ridden in a car.",
+   "gap": 0.3,
+   "visual": "Stadium: Lorz jogs in fresh, crowd cheers; reveal a car behind the gate.",
+   "words": [
+    {
+     "w": "In",
+     "start": 0.16,
+     "end": 0.32
+    },
+    {
+     "w": "nineteen-oh-four,",
+     "start": 0.32,
+     "end": 1.12
+    },
+    {
+     "w": "the",
+     "start": 1.12,
+     "end": 1.2
+    },
+    {
+     "w": "first",
+     "start": 1.2,
+     "end": 1.44
+    },
+    {
+     "w": "man",
+     "start": 1.44,
+     "end": 1.6
+    },
+    {
+     "w": "to",
+     "start": 1.6,
+     "end": 1.68
+    },
+    {
+     "w": "finish",
+     "start": 1.68,
+     "end": 1.92
+    },
+    {
+     "w": "the",
+     "start": 1.92,
+     "end": 2.0
+    },
+    {
+     "w": "Olympic",
+     "start": 2.0,
+     "end": 2.4
+    },
+    {
+     "w": "marathon",
+     "start": 2.4,
+     "end": 2.96
+    },
+    {
+     "w": "had",
+     "start": 2.96,
+     "end": 3.2
+    },
+    {
+     "w": "ridden",
+     "start": 3.2,
+     "end": 3.6
+    },
+    {
+     "w": "in",
+     "start": 3.6,
+     "end": 3.84
+    },
+    {
+     "w": "a",
+     "start": 3.84,
+     "end": 4.16
+    },
+    {
+     "w": "car.",
+     "start": 4.16,
+     "end": 4.8
+    }
+   ],
+   "i": 0,
+   "start": 0.16,
+   "end": 4.8
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "And that wasn't even the weirdest part.",
+   "gap": 0.35,
+   "visual": "Close on a bewildered official; record scratch.",
+   "words": [
+    {
+     "w": "And",
+     "start": 4.8,
+     "end": 4.96
+    },
+    {
+     "w": "that",
+     "start": 4.96,
+     "end": 5.2
+    },
+    {
+     "w": "wasn't",
+     "start": 5.2,
+     "end": 5.56
+    },
+    {
+     "w": "even",
+     "start": 5.56,
+     "end": 5.68
+    },
+    {
+     "w": "the",
+     "start": 5.68,
+     "end": 5.76
+    },
+    {
+     "w": "weirdest",
+     "start": 5.76,
+     "end": 6.08
+    },
+    {
+     "w": "part.",
+     "start": 6.08,
+     "end": 6.4
+    }
+   ],
+   "i": 1,
+   "start": 4.8,
+   "end": 6.4
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "Saint Louis, August. Over ninety degrees, dusty roads, and one water stop in nearly twenty-five miles.",
+   "gap": 0.25,
+   "visual": "Start line with 32 runners, heat shimmer, map/label 90\u00b0F, one well.",
+   "words": [
+    {
+     "w": "Saint",
+     "start": 6.4,
+     "end": 6.72
+    },
+    {
+     "w": "Louis,",
+     "start": 6.72,
+     "end": 7.2
+    },
+    {
+     "w": "August.",
+     "start": 7.2,
+     "end": 7.68
+    },
+    {
+     "w": "Over",
+     "start": 7.68,
+     "end": 7.92
+    },
+    {
+     "w": "ninety",
+     "start": 7.92,
+     "end": 8.32
+    },
+    {
+     "w": "degrees,",
+     "start": 8.32,
+     "end": 8.8
+    },
+    {
+     "w": "dusty",
+     "start": 8.8,
+     "end": 9.28
+    },
+    {
+     "w": "roads,",
+     "start": 9.28,
+     "end": 9.68
+    },
+    {
+     "w": "and",
+     "start": 9.68,
+     "end": 9.92
+    },
+    {
+     "w": "one",
+     "start": 9.92,
+     "end": 10.16
+    },
+    {
+     "w": "water",
+     "start": 10.32,
+     "end": 10.64
+    },
+    {
+     "w": "stop",
+     "start": 10.64,
+     "end": 10.96
+    },
+    {
+     "w": "in",
+     "start": 10.96,
+     "end": 11.2
+    },
+    {
+     "w": "nearly",
+     "start": 11.2,
+     "end": 11.44
+    },
+    {
+     "w": "twenty-five",
+     "start": 11.44,
+     "end": 11.76
+    },
+    {
+     "w": "miles.",
+     "start": 11.76,
+     "end": 12.32
+    }
+   ],
+   "i": 2,
+   "start": 6.4,
+   "end": 12.32
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "On purpose. The organizer wanted to study dehydration.",
+   "gap": 0.3,
+   "visual": "Organizer with clipboard at the well, smug.",
+   "words": [
+    {
+     "w": "On",
+     "start": 12.32,
+     "end": 12.56
+    },
+    {
+     "w": "purpose.",
+     "start": 12.56,
+     "end": 13.12
+    },
+    {
+     "w": "The",
+     "start": 13.12,
+     "end": 13.28
+    },
+    {
+     "w": "organizer",
+     "start": 13.28,
+     "end": 13.84
+    },
+    {
+     "w": "wanted",
+     "start": 13.84,
+     "end": 14.08
+    },
+    {
+     "w": "to",
+     "start": 14.08,
+     "end": 14.16
+    },
+    {
+     "w": "study",
+     "start": 14.16,
+     "end": 14.4
+    },
+    {
+     "w": "dehydration.",
+     "start": 14.4,
+     "end": 15.36
+    }
+   ],
+   "i": 3,
+   "start": 12.32,
+   "end": 15.36
+  },
+  {
+   "scene": "dust",
+   "beat": "a",
+   "text": "Cars drove ahead of the runners, kicking up so much dust, one man nearly died breathing it.",
+   "gap": 0.3,
+   "visual": "Follow cam: cars, dust trail, runners coughing; one collapses.",
+   "words": [
+    {
+     "w": "Cars",
+     "start": 15.36,
+     "end": 15.68
+    },
+    {
+     "w": "drove",
+     "start": 15.68,
+     "end": 15.92
+    },
+    {
+     "w": "ahead",
+     "start": 15.92,
+     "end": 16.12
+    },
+    {
+     "w": "of",
+     "start": 16.12,
+     "end": 16.16
+    },
+    {
+     "w": "the",
+     "start": 16.16,
+     "end": 16.24
+    },
+    {
+     "w": "runners,",
+     "start": 16.24,
+     "end": 16.64
+    },
+    {
+     "w": "kicking",
+     "start": 16.64,
+     "end": 16.96
+    },
+    {
+     "w": "up",
+     "start": 16.96,
+     "end": 17.2
+    },
+    {
+     "w": "so",
+     "start": 17.2,
+     "end": 17.36
+    },
+    {
+     "w": "much",
+     "start": 17.36,
+     "end": 17.6
+    },
+    {
+     "w": "dust,",
+     "start": 17.6,
+     "end": 18.16
+    },
+    {
+     "w": "one",
+     "start": 18.16,
+     "end": 18.32
+    },
+    {
+     "w": "man",
+     "start": 18.32,
+     "end": 18.56
+    },
+    {
+     "w": "nearly",
+     "start": 18.56,
+     "end": 18.88
+    },
+    {
+     "w": "died",
+     "start": 18.88,
+     "end": 19.2
+    },
+    {
+     "w": "breathing",
+     "start": 19.2,
+     "end": 19.6
+    },
+    {
+     "w": "it.",
+     "start": 19.6,
+     "end": 19.84
+    }
+   ],
+   "i": 4,
+   "start": 15.36,
+   "end": 19.84
+  },
+  {
+   "scene": "lorz",
+   "beat": "a",
+   "text": "Fred Lorz got cramps after nine miles, so he climbed into a car and rode for eleven miles.",
+   "gap": 0.25,
+   "visual": "Lorz cramps, hops in the car, relaxes, waves.",
+   "words": [
+    {
+     "w": "Fred",
+     "start": 19.84,
+     "end": 20.16
+    },
+    {
+     "w": "Lorz",
+     "start": 20.16,
+     "end": 20.56
+    },
+    {
+     "w": "got",
+     "start": 20.56,
+     "end": 20.64
+    },
+    {
+     "w": "cramps",
+     "start": 20.64,
+     "end": 20.96
+    },
+    {
+     "w": "after",
+     "start": 20.96,
+     "end": 21.12
+    },
+    {
+     "w": "nine",
+     "start": 21.12,
+     "end": 21.36
+    },
+    {
+     "w": "miles,",
+     "start": 21.36,
+     "end": 21.68
+    },
+    {
+     "w": "so",
+     "start": 21.68,
+     "end": 21.84
+    },
+    {
+     "w": "he",
+     "start": 21.84,
+     "end": 21.92
+    },
+    {
+     "w": "climbed",
+     "start": 21.92,
+     "end": 22.24
+    },
+    {
+     "w": "into",
+     "start": 22.24,
+     "end": 22.4
+    },
+    {
+     "w": "a",
+     "start": 22.4,
+     "end": 22.48
+    },
+    {
+     "w": "car",
+     "start": 22.48,
+     "end": 22.64
+    },
+    {
+     "w": "and",
+     "start": 22.64,
+     "end": 22.8
+    },
+    {
+     "w": "rode",
+     "start": 22.8,
+     "end": 23.12
+    },
+    {
+     "w": "for",
+     "start": 23.12,
+     "end": 23.28
+    },
+    {
+     "w": "eleven",
+     "start": 23.28,
+     "end": 23.76
+    },
+    {
+     "w": "miles.",
+     "start": 23.76,
+     "end": 24.4
+    }
+   ],
+   "i": 5,
+   "start": 19.84,
+   "end": 24.4
+  },
+  {
+   "scene": "lorz",
+   "beat": "b",
+   "text": "He jogged into the stadium, the crowd cheered, and he almost got the gold medal. Then someone spotted the car.",
+   "gap": 0.35,
+   "visual": "Stadium cheering; medal; finger points; busted.",
+   "words": [
+    {
+     "w": "He",
+     "start": 24.4,
+     "end": 24.56
+    },
+    {
+     "w": "jogged",
+     "start": 24.56,
+     "end": 24.92
+    },
+    {
+     "w": "into",
+     "start": 24.92,
+     "end": 25.04
+    },
+    {
+     "w": "the",
+     "start": 25.04,
+     "end": 25.12
+    },
+    {
+     "w": "stadium,",
+     "start": 25.12,
+     "end": 25.6
+    },
+    {
+     "w": "the",
+     "start": 25.6,
+     "end": 25.76
+    },
+    {
+     "w": "crowd",
+     "start": 25.76,
+     "end": 26.0
+    },
+    {
+     "w": "cheered,",
+     "start": 26.0,
+     "end": 26.48
+    },
+    {
+     "w": "and",
+     "start": 26.48,
+     "end": 26.56
+    },
+    {
+     "w": "he",
+     "start": 26.56,
+     "end": 26.72
+    },
+    {
+     "w": "almost",
+     "start": 26.72,
+     "end": 27.2
+    },
+    {
+     "w": "got",
+     "start": 27.2,
+     "end": 27.36
+    },
+    {
+     "w": "the",
+     "start": 27.36,
+     "end": 27.52
+    },
+    {
+     "w": "gold",
+     "start": 27.52,
+     "end": 27.76
+    },
+    {
+     "w": "medal.",
+     "start": 27.76,
+     "end": 28.4
+    },
+    {
+     "w": "Then",
+     "start": 28.4,
+     "end": 28.56
+    },
+    {
+     "w": "someone",
+     "start": 28.64,
+     "end": 29.04
+    },
+    {
+     "w": "spotted",
+     "start": 29.04,
+     "end": 29.36
+    },
+    {
+     "w": "the",
+     "start": 29.36,
+     "end": 29.44
+    },
+    {
+     "w": "car.",
+     "start": 29.44,
+     "end": 29.76
+    }
+   ],
+   "i": 6,
+   "start": 24.4,
+   "end": 29.76
+  },
+  {
+   "scene": "hicks",
+   "beat": "a",
+   "text": "The real leader, Thomas Hicks, was fading. His trainers' fix? Egg whites, brandy, and rat poison.",
+   "gap": 0.25,
+   "visual": "Hicks wobbling; trainers from the car with three items.",
+   "words": [
+    {
+     "w": "The",
+     "start": 29.76,
+     "end": 29.92
+    },
+    {
+     "w": "real",
+     "start": 29.92,
+     "end": 30.08
+    },
+    {
+     "w": "leader,",
+     "start": 30.08,
+     "end": 30.4
+    },
+    {
+     "w": "Thomas",
+     "start": 30.4,
+     "end": 30.72
+    },
+    {
+     "w": "Hicks,",
+     "start": 30.72,
+     "end": 31.2
+    },
+    {
+     "w": "was",
+     "start": 31.2,
+     "end": 31.36
+    },
+    {
+     "w": "fading.",
+     "start": 31.36,
+     "end": 31.92
+    },
+    {
+     "w": "His",
+     "start": 31.92,
+     "end": 32.08
+    },
+    {
+     "w": "trainers'",
+     "start": 32.08,
+     "end": 32.662
+    },
+    {
+     "w": "fix?",
+     "start": 32.662,
+     "end": 32.88
+    },
+    {
+     "w": "Egg",
+     "start": 32.88,
+     "end": 33.12
+    },
+    {
+     "w": "whites,",
+     "start": 33.12,
+     "end": 33.6
+    },
+    {
+     "w": "brandy,",
+     "start": 33.6,
+     "end": 34.16
+    },
+    {
+     "w": "and",
+     "start": 34.16,
+     "end": 34.32
+    },
+    {
+     "w": "rat",
+     "start": 34.32,
+     "end": 34.72
+    },
+    {
+     "w": "poison.",
+     "start": 34.72,
+     "end": 35.2
+    }
+   ],
+   "i": 7,
+   "start": 29.76,
+   "end": 35.2
+  },
+  {
+   "scene": "hicks",
+   "beat": "b",
+   "text": "Strychnine was a stimulant back then. He hallucinated, staggered, and was half carried over the line. Gold.",
+   "gap": 0.35,
+   "visual": "Hicks staggering, trippy wobble; carried over the finish; medal.",
+   "words": [
+    {
+     "w": "Strychnine",
+     "start": 35.2,
+     "end": 35.76
+    },
+    {
+     "w": "was",
+     "start": 35.76,
+     "end": 35.84
+    },
+    {
+     "w": "a",
+     "start": 35.84,
+     "end": 35.92
+    },
+    {
+     "w": "stimulant",
+     "start": 35.92,
+     "end": 36.32
+    },
+    {
+     "w": "back",
+     "start": 36.32,
+     "end": 36.48
+    },
+    {
+     "w": "then.",
+     "start": 36.48,
+     "end": 36.8
+    },
+    {
+     "w": "He",
+     "start": 36.8,
+     "end": 36.96
+    },
+    {
+     "w": "hallucinated,",
+     "start": 36.96,
+     "end": 37.76
+    },
+    {
+     "w": "staggered,",
+     "start": 37.76,
+     "end": 38.24
+    },
+    {
+     "w": "and",
+     "start": 38.24,
+     "end": 38.4
+    },
+    {
+     "w": "was",
+     "start": 38.4,
+     "end": 38.48
+    },
+    {
+     "w": "half",
+     "start": 38.48,
+     "end": 38.72
+    },
+    {
+     "w": "carried",
+     "start": 38.8,
+     "end": 39.2
+    },
+    {
+     "w": "over",
+     "start": 39.2,
+     "end": 39.36
+    },
+    {
+     "w": "the",
+     "start": 39.36,
+     "end": 39.44
+    },
+    {
+     "w": "line.",
+     "start": 39.44,
+     "end": 39.84
+    },
+    {
+     "w": "Gold.",
+     "start": 39.84,
+     "end": 40.4
+    }
+   ],
+   "i": 8,
+   "start": 35.2,
+   "end": 40.4
+  },
+  {
+   "scene": "carv",
+   "beat": "a",
+   "text": "Cuban mailman Andar\u00edn Carvajal lost his money gambling, hitchhiked to Saint Louis, and ran in cut-off trousers.",
+   "gap": 0.25,
+   "visual": "Carvajal: coins fly away, thumb out, wagon; trousers snip.",
+   "words": [
+    {
+     "w": "Cuban",
+     "start": 40.4,
+     "end": 40.72
+    },
+    {
+     "w": "mailman",
+     "start": 40.72,
+     "end": 41.12
+    },
+    {
+     "w": "Andar\u00edn",
+     "start": 41.12,
+     "end": 41.52
+    },
+    {
+     "w": "Carvajal",
+     "start": 41.52,
+     "end": 42.08
+    },
+    {
+     "w": "lost",
+     "start": 42.16,
+     "end": 42.32
+    },
+    {
+     "w": "his",
+     "start": 42.32,
+     "end": 42.4
+    },
+    {
+     "w": "money",
+     "start": 42.4,
+     "end": 42.64
+    },
+    {
+     "w": "gambling,",
+     "start": 42.64,
+     "end": 43.2
+    },
+    {
+     "w": "hitchhiked",
+     "start": 43.2,
+     "end": 43.76
+    },
+    {
+     "w": "to",
+     "start": 43.76,
+     "end": 43.84
+    },
+    {
+     "w": "Saint",
+     "start": 43.84,
+     "end": 44.08
+    },
+    {
+     "w": "Louis,",
+     "start": 44.08,
+     "end": 44.48
+    },
+    {
+     "w": "and",
+     "start": 44.48,
+     "end": 44.64
+    },
+    {
+     "w": "ran",
+     "start": 44.64,
+     "end": 44.88
+    },
+    {
+     "w": "in",
+     "start": 44.88,
+     "end": 45.04
+    },
+    {
+     "w": "cut-off",
+     "start": 45.04,
+     "end": 45.52
+    },
+    {
+     "w": "trousers.",
+     "start": 45.52,
+     "end": 46.08
+    }
+   ],
+   "i": 9,
+   "start": 40.4,
+   "end": 46.08
+  },
+  {
+   "scene": "carv",
+   "beat": "b",
+   "text": "Halfway, he ate rotten apples from an orchard, got cramps, took a nap, and still finished fourth.",
+   "gap": 0.3,
+   "visual": "Orchard: apples, nap, Zzz, then runs, label 4th.",
+   "words": [
+    {
+     "w": "Halfway,",
+     "start": 46.08,
+     "end": 46.56
+    },
+    {
+     "w": "he",
+     "start": 46.56,
+     "end": 46.64
+    },
+    {
+     "w": "ate",
+     "start": 46.64,
+     "end": 46.8
+    },
+    {
+     "w": "rotten",
+     "start": 46.8,
+     "end": 47.12
+    },
+    {
+     "w": "apples",
+     "start": 47.12,
+     "end": 47.36
+    },
+    {
+     "w": "from",
+     "start": 47.36,
+     "end": 47.52
+    },
+    {
+     "w": "an",
+     "start": 47.52,
+     "end": 47.6
+    },
+    {
+     "w": "orchard,",
+     "start": 47.6,
+     "end": 48.0
+    },
+    {
+     "w": "got",
+     "start": 48.0,
+     "end": 48.16
+    },
+    {
+     "w": "cramps,",
+     "start": 48.16,
+     "end": 48.56
+    },
+    {
+     "w": "took",
+     "start": 48.56,
+     "end": 48.72
+    },
+    {
+     "w": "a",
+     "start": 48.72,
+     "end": 48.8
+    },
+    {
+     "w": "nap,",
+     "start": 48.8,
+     "end": 49.2
+    },
+    {
+     "w": "and",
+     "start": 49.2,
+     "end": 49.44
+    },
+    {
+     "w": "still",
+     "start": 49.44,
+     "end": 49.76
+    },
+    {
+     "w": "finished",
+     "start": 49.76,
+     "end": 50.32
+    },
+    {
+     "w": "fourth.",
+     "start": 50.32,
+     "end": 51.04
+    }
+   ],
+   "i": 10,
+   "start": 46.08,
+   "end": 51.04
+  },
+  {
+   "scene": "dogs",
+   "beat": "a",
+   "text": "And Len Taunyane, one of the first Africans at the Olympics, was chased a mile off course by wild dogs.",
+   "gap": 0.35,
+   "visual": "Field: dogs chase Taunyane across the field, follow cam.",
+   "words": [
+    {
+     "w": "And",
+     "start": 51.04,
+     "end": 51.2
+    },
+    {
+     "w": "Len",
+     "start": 51.2,
+     "end": 51.44
+    },
+    {
+     "w": "Taunyane,",
+     "start": 51.44,
+     "end": 52.08
+    },
+    {
+     "w": "one",
+     "start": 52.08,
+     "end": 52.16
+    },
+    {
+     "w": "of",
+     "start": 52.16,
+     "end": 52.24
+    },
+    {
+     "w": "the",
+     "start": 52.24,
+     "end": 52.32
+    },
+    {
+     "w": "first",
+     "start": 52.32,
+     "end": 52.48
+    },
+    {
+     "w": "Africans",
+     "start": 52.48,
+     "end": 52.88
+    },
+    {
+     "w": "at",
+     "start": 52.88,
+     "end": 52.96
+    },
+    {
+     "w": "the",
+     "start": 52.96,
+     "end": 53.04
+    },
+    {
+     "w": "Olympics,",
+     "start": 53.04,
+     "end": 53.6
+    },
+    {
+     "w": "was",
+     "start": 53.6,
+     "end": 53.76
+    },
+    {
+     "w": "chased",
+     "start": 53.76,
+     "end": 54.08
+    },
+    {
+     "w": "a",
+     "start": 54.08,
+     "end": 54.24
+    },
+    {
+     "w": "mile",
+     "start": 54.24,
+     "end": 54.56
+    },
+    {
+     "w": "off",
+     "start": 54.56,
+     "end": 54.72
+    },
+    {
+     "w": "course",
+     "start": 54.8,
+     "end": 55.04
+    },
+    {
+     "w": "by",
+     "start": 55.12,
+     "end": 55.28
+    },
+    {
+     "w": "wild",
+     "start": 55.28,
+     "end": 55.6
+    },
+    {
+     "w": "dogs.",
+     "start": 55.6,
+     "end": 56.08
+    }
+   ],
+   "i": 11,
+   "start": 51.04,
+   "end": 56.08
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Only fourteen of thirty-two runners finished. It's still the slowest Olympic marathon ever.",
+   "gap": 0.0,
+   "visual": "Stadium at dusk; counter 14/32; crane up.",
+   "words": [
+    {
+     "w": "Only",
+     "start": 56.08,
+     "end": 56.32
+    },
+    {
+     "w": "fourteen",
+     "start": 56.32,
+     "end": 56.72
+    },
+    {
+     "w": "of",
+     "start": 56.72,
+     "end": 56.96
+    },
+    {
+     "w": "thirty-two",
+     "start": 56.96,
+     "end": 57.44
+    },
+    {
+     "w": "runners",
+     "start": 57.44,
+     "end": 57.76
+    },
+    {
+     "w": "finished.",
+     "start": 57.76,
+     "end": 58.24
+    },
+    {
+     "w": "It's",
+     "start": 58.24,
+     "end": 58.52
+    },
+    {
+     "w": "still",
+     "start": 58.52,
+     "end": 58.72
+    },
+    {
+     "w": "the",
+     "start": 58.72,
+     "end": 58.96
+    },
+    {
+     "w": "slowest",
+     "start": 58.96,
+     "end": 59.36
+    },
+    {
+     "w": "Olympic",
+     "start": 59.36,
+     "end": 59.76
+    },
+    {
+     "w": "marathon",
+     "start": 59.76,
+     "end": 60.16
+    },
+    {
+     "w": "ever.",
+     "start": 60.16,
+     "end": 60.4
+    }
+   ],
+   "i": 12,
+   "start": 56.08,
+   "end": 60.4
+  }
+ ]
+}

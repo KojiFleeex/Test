@@ -1,0 +1,115 @@
+{
+ "title": "The Craziest Race in Olympic History",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 201,
+  "facts": "1904 Olympic marathon, St. Louis, 30 Aug 1904: ~32 starters, 14 finished; temperature ~90\u00b0F (32\u00b0C); dusty dirt roads, course ~24.85 mi (40 km); a single water source (a well) at ~mile 12 \u2014 chief organizer James E. Sullivan wanted to study 'purposeful dehydration'. Officials' cars and doctors' cars drove ahead and kicked up dust; William Garcia was found collapsed, dust had torn his stomach lining (near-fatal hemorrhage). Fred Lorz: cramps after ~9 miles, rode ~11 miles in his manager's car, car broke down, he ran the rest, entered the stadium first (~3:13), was cheered and nearly received the gold (photographed with Alice Roosevelt) before officials learned of the car; banned, later reinstated (claimed a joke). Thomas Hicks: trainers gave him strychnine sulfate mixed with egg whites (twice) and brandy; strychnine in small doses was used as a stimulant then; he hallucinated, had to be supported/carried by trainers, won in 3:28:53 \u2014 slowest Olympic marathon winning time ever. Andar\u00edn (F\u00e9lix) Carvajal, Cuban postman: lost his money gambling in New Orleans, hitchhiked to St. Louis, ran in long trousers cut into shorts; ate (rotten) apples from an orchard, got cramps, lay down to sleep, still finished 4th. Len Taunyane (and Jan Mashiani), Tswana runners from South Africa, among the first Africans to compete at the Olympics; Taunyane was chased about a mile off course by wild/stray dogs and finished 9th. Sources: Smithsonian Magazine (2012), Olympics.com, Abbott 'The Olympic Marathon' accounts."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen-oh-four, the first man to finish the Olympic marathon had ridden in a car.",
+   "gap": 0.3,
+   "visual": "Stadium: Lorz jogs in fresh, crowd cheers; reveal a car behind the gate.",
+   "words": 15
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "And that wasn't even the weirdest part.",
+   "gap": 0.35,
+   "visual": "Close on a bewildered official; record scratch.",
+   "words": 7
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "Saint Louis, August. Over ninety degrees, dusty roads, and one water stop in nearly twenty-five miles.",
+   "gap": 0.25,
+   "visual": "Start line with 32 runners, heat shimmer, map/label 90\u00b0F, one well.",
+   "words": 16
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "On purpose. The organizer wanted to study dehydration.",
+   "gap": 0.3,
+   "visual": "Organizer with clipboard at the well, smug.",
+   "words": 8
+  },
+  {
+   "scene": "dust",
+   "beat": "a",
+   "text": "Cars drove ahead of the runners, kicking up so much dust, one man nearly died breathing it.",
+   "gap": 0.3,
+   "visual": "Follow cam: cars, dust trail, runners coughing; one collapses.",
+   "words": 17
+  },
+  {
+   "scene": "lorz",
+   "beat": "a",
+   "text": "Fred Lorz got cramps after nine miles, so he climbed into a car and rode for eleven miles.",
+   "gap": 0.25,
+   "visual": "Lorz cramps, hops in the car, relaxes, waves.",
+   "words": 18
+  },
+  {
+   "scene": "lorz",
+   "beat": "b",
+   "text": "He jogged into the stadium, the crowd cheered, and he almost got the gold medal. Then someone spotted the car.",
+   "gap": 0.35,
+   "visual": "Stadium cheering; medal; finger points; busted.",
+   "words": 20
+  },
+  {
+   "scene": "hicks",
+   "beat": "a",
+   "text": "The real leader, Thomas Hicks, was fading. His trainers' fix? Egg whites, brandy, and rat poison.",
+   "gap": 0.25,
+   "visual": "Hicks wobbling; trainers from the car with three items.",
+   "words": 16
+  },
+  {
+   "scene": "hicks",
+   "beat": "b",
+   "text": "Strychnine was a stimulant back then. He hallucinated, staggered, and was half carried over the line. Gold.",
+   "gap": 0.35,
+   "visual": "Hicks staggering, trippy wobble; carried over the finish; medal.",
+   "words": 17
+  },
+  {
+   "scene": "carv",
+   "beat": "a",
+   "text": "Cuban mailman Andar\u00edn Carvajal lost his money gambling, hitchhiked to Saint Louis, and ran in cut-off trousers.",
+   "gap": 0.25,
+   "visual": "Carvajal: coins fly away, thumb out, wagon; trousers snip.",
+   "words": 17
+  },
+  {
+   "scene": "carv",
+   "beat": "b",
+   "text": "Halfway, he ate rotten apples from an orchard, got cramps, took a nap, and still finished fourth.",
+   "gap": 0.3,
+   "visual": "Orchard: apples, nap, Zzz, then runs, label 4th.",
+   "words": 17
+  },
+  {
+   "scene": "dogs",
+   "beat": "a",
+   "text": "And Len Taunyane, one of the first Africans at the Olympics, was chased a mile off course by wild dogs.",
+   "gap": 0.35,
+   "visual": "Field: dogs chase Taunyane across the field, follow cam.",
+   "words": 20
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Only fourteen of thirty-two runners finished. It's still the slowest Olympic marathon ever.",
+   "gap": 0.0,
+   "visual": "Stadium at dusk; counter 14/32; crane up.",
+   "words": 13
+  }
+ ]
+}

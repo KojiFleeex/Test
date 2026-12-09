@@ -1,0 +1,585 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:nobody",
+   "off": -0.2,
+   "sfx": "wind",
+   "gain": 0.4,
+   "_why": "dawn slope bed",
+   "dur": 3.0
+  },
+  {
+   "word": "hook.a:walked",
+   "off": -0.4,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "statue gathers"
+  },
+  {
+   "word": "hook.a:walked",
+   "off": 0.35,
+   "sfx": "impact",
+   "gain": 0.5,
+   "_why": "STEP"
+  },
+  {
+   "word": "hook.a:walked",
+   "off": 0.38,
+   "sfx": "rubble",
+   "gain": 0.3,
+   "_why": "dust"
+  },
+  {
+   "word": "hook.b:easter",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "fly up"
+  },
+  {
+   "word": "hook.b:easter",
+   "off": -0.1,
+   "sfx": "waves",
+   "gain": 0.45,
+   "_why": "ocean bed",
+   "dur": 2.3
+  },
+  {
+   "word": "hook.b:nearly",
+   "off": -0.15,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "glide along heads"
+  },
+  {
+   "word": "hook.b:statues",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "hook.b:some",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to quarry"
+  },
+  {
+   "word": "hook.b:house",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "scale"
+  },
+  {
+   "word": "hook.b:truck",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.5,
+   "_why": "weight"
+  },
+  {
+   "word": "q.a:they",
+   "off": -0.1,
+   "sfx": "wind",
+   "gain": 0.35,
+   "_why": "crater bed",
+   "dur": 3.0
+  },
+  {
+   "word": "q.a:carved",
+   "off": 0,
+   "sfx": "clink",
+   "gain": 0.4,
+   "_why": "chisel"
+  },
+  {
+   "word": "q.a:carved",
+   "off": 0.5,
+   "sfx": "clink",
+   "gain": 0.4,
+   "_why": "chisel"
+  },
+  {
+   "word": "q.a:quarry",
+   "off": 0.3,
+   "sfx": "clink",
+   "gain": 0.38,
+   "_why": "chisel"
+  },
+  {
+   "word": "q.a:volcano",
+   "off": 0.0,
+   "sfx": "clink",
+   "gain": 0.38,
+   "_why": "chisel"
+  },
+  {
+   "word": "q.a:then",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "up to the map"
+  },
+  {
+   "word": "q.a:moved",
+   "off": -0.05,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "route draws"
+  },
+  {
+   "word": "q.a:kilometers",
+   "off": 0.3,
+   "sfx": "ting",
+   "gain": 0.4,
+   "_why": "route arrives"
+  },
+  {
+   "word": "q.a:no",
+   "off": -0.1,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": "hard cut"
+  },
+  {
+   "word": "q.a:wheels",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.32,
+   "_why": "red X"
+  },
+  {
+   "word": "q.a:cranes",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.32,
+   "_why": "red X"
+  },
+  {
+   "word": "q.a:animals",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.32,
+   "_why": "red X"
+  },
+  {
+   "word": "q.b:how",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "zoom punch"
+  },
+  {
+   "word": "q.b:how",
+   "off": 0.05,
+   "sfx": "boing",
+   "gain": 0.25,
+   "_why": "?"
+  },
+  {
+   "word": "legend.a:islanders",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to village"
+  },
+  {
+   "word": "legend.a:islanders",
+   "off": -0.1,
+   "sfx": "waves",
+   "gain": 0.5,
+   "_why": "surf bed",
+   "dur": 4.6
+  },
+  {
+   "word": "legend.a:walked",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.45,
+   "_why": "the answer"
+  },
+  {
+   "word": "doubt.a:visitors",
+   "off": -0.1,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": "hard cut"
+  },
+  {
+   "word": "doubt.a:laughed",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.45,
+   "_why": "explorer laughs"
+  },
+  {
+   "word": "doubt.a:surely",
+   "off": -0.2,
+   "sfx": "desat",
+   "gain": 0.3,
+   "_why": "sepia theory"
+  },
+  {
+   "word": "doubt.a:dragged",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.35,
+   "_why": "sledge scrapes"
+  },
+  {
+   "word": "doubt.a:logs",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": "logs roll"
+  },
+  {
+   "word": "test.a:then",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "2012"
+  },
+  {
+   "word": "test.a:then",
+   "off": -0.1,
+   "sfx": "wind",
+   "gain": 0.35,
+   "_why": "plain bed",
+   "dur": 17
+  },
+  {
+   "word": "test.a:copy",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.4,
+   "_why": "copy reveal"
+  },
+  {
+   "word": "test.a:tonnes",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.5,
+   "_why": "heavy"
+  },
+  {
+   "word": "test.b:ropes",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "rope 1"
+  },
+  {
+   "word": "test.b:ropes",
+   "off": 0.15,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "rope 2"
+  },
+  {
+   "word": "test.b:ropes",
+   "off": 0.3,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "rope 3"
+  },
+  {
+   "word": "test.b:left",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "team L hop"
+  },
+  {
+   "word": "test.b:right",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "team R hop"
+  },
+  {
+   "word": "test.b:behind",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "team B hop"
+  },
+  {
+   "word": "walk.a:pull",
+   "off": 0.22,
+   "sfx": "impact",
+   "gain": 0.48,
+   "_why": "step 1"
+  },
+  {
+   "word": "walk.a:pull#2",
+   "off": 0.22,
+   "sfx": "impact",
+   "gain": 0.48,
+   "_why": "step 2"
+  },
+  {
+   "word": "walk.a:step",
+   "off": 0.12,
+   "sfx": "impact",
+   "gain": 0.48,
+   "_why": "step 3"
+  },
+  {
+   "word": "walk.a:step#2",
+   "off": 0.12,
+   "sfx": "impact",
+   "gain": 0.48,
+   "_why": "step 4"
+  },
+  {
+   "word": "walk.a:step#3",
+   "off": 0.12,
+   "sfx": "impact",
+   "gain": 0.48,
+   "_why": "step 5"
+  },
+  {
+   "word": "walk.b:just",
+   "off": 0.22,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 6"
+  },
+  {
+   "word": "walk.b:eighteen",
+   "off": 0.32,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 7"
+  },
+  {
+   "word": "walk.b:people",
+   "off": 0.27,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 8"
+  },
+  {
+   "word": "walk.b:statue",
+   "off": 0.22,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 9"
+  },
+  {
+   "word": "walk.b:strolled",
+   "off": 0.22,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 10"
+  },
+  {
+   "word": "walk.b:down",
+   "off": 0.12,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 11"
+  },
+  {
+   "word": "walk.b:road",
+   "off": 0.42,
+   "sfx": "impact",
+   "gain": 0.36,
+   "_why": "step 12"
+  },
+  {
+   "word": "walk.a:twists",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "twist"
+  },
+  {
+   "word": "walk.a:swings",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "swing"
+  },
+  {
+   "word": "walk.b:people",
+   "off": 0.1,
+   "sfx": "laughs",
+   "gain": 0.35,
+   "_why": "crowd cheers"
+  },
+  {
+   "word": "walk.b:road",
+   "off": 0.3,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "fridge.a:it",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to kitchen"
+  },
+  {
+   "word": "fridge.a:heavy",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "fridge.a:tilt",
+   "off": 0.08,
+   "sfx": "clunk",
+   "gain": 0.4,
+   "_why": "fridge step"
+  },
+  {
+   "word": "fridge.a:side",
+   "off": 0.08,
+   "sfx": "clunk",
+   "gain": 0.4,
+   "_why": "fridge step"
+  },
+  {
+   "word": "fridge.a:side#2",
+   "off": 0.08,
+   "sfx": "clunk",
+   "gain": 0.4,
+   "_why": "fridge step"
+  },
+  {
+   "word": "fridge.a:waddles",
+   "off": 0.08,
+   "sfx": "clunk",
+   "gain": 0.4,
+   "_why": "fridge step"
+  },
+  {
+   "word": "fridge.a:waddles",
+   "off": 0.1,
+   "sfx": "boing",
+   "gain": 0.35,
+   "_why": "joke"
+  },
+  {
+   "word": "clue.a:and",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to slope"
+  },
+  {
+   "word": "clue.a:fit",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "clue.a:d",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.45,
+   "_why": "D outline"
+  },
+  {
+   "word": "clue.a:forward",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "lean"
+  },
+  {
+   "word": "clue.a:lean",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "clue.a:broken",
+   "off": -0.3,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "to the road"
+  },
+  {
+   "word": "clue.a:broken",
+   "off": -0.1,
+   "sfx": "wind",
+   "gain": 0.35,
+   "_why": "bed",
+   "dur": 4.2
+  },
+  {
+   "word": "clue.a:fell",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.4,
+   "_why": "where they fell"
+  },
+  {
+   "word": "end.a:the",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "village"
+  },
+  {
+   "word": "end.a:right",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "kids cheer"
+  },
+  {
+   "word": "end.a:right",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "end.a:walked",
+   "off": 0.35,
+   "sfx": "impact",
+   "gain": 0.5,
+   "_why": "final STEP"
+  },
+  {
+   "word": "end.a:walked",
+   "off": 0.38,
+   "sfx": "rubble",
+   "gain": 0.3,
+   "_why": "dust"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_curious_loop_bloodpixelhero_bed60.flac",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 5,
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 160,
+  "peq": [
+   [
+    2500,
+    3,
+    0.8
+   ]
+  ],
+  "level": 0.3,
+  "_why": "S05: 'Curious loop' by BloodPixelHero (CC BY 4.0, freesound 573129), last 60 s (from 106.4 s) so its ending lands on the cut."
+ }
+}
