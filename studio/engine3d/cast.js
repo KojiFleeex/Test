@@ -117,6 +117,23 @@ const ROLES = {
   flapper:   { coat: '#2E8A8A', hw: 100, legs: '#E8D8C8', shoe: '#B8352E', hat: 'cloche', hatC: '#B8352E', hair: '#1E1A1A', bun: true, costume: 'dress', trim: '#F2D27A' },
   flapper2:  { coat: '#E8C04A', hw: 104, legs: '#E8D8C8', shoe: '#2A1A10', hat: 'cloche', hatC: '#3A5A8A', hair: '#C2703A', bun: true, costume: 'dress', trim: '#FFFFFF' },
   artist:    { coat: '#C87A4A', hw: 106, legs: '#3A3A44', shoe: '#2A1A10', hat: 'beret', hair: '#1E1A1A', beard: true, costume: 'apron', trim: '#F2ECDC' },
+  // --- S08 (1944-45 Ghost Army: inflatable tanks, sound trucks, Rhine deception) ---
+  guard:     { coat: '#6B7044', hw: 118, legs: '#6B6A48', shoe: '#4A3220', hat: 'm1', hatC: '#5A6636', net: true, hair: '#5A3A22', fringe: true, stubble: true, costume: 'fatigues', stripes: 2 },
+  gi1:       { coat: '#6B7044', hw: 112, legs: '#6B6A48', shoe: '#4A3220', hat: 'm1', hatC: '#5E6B3A', hair: '#C2703A', fringe: true, costume: 'fatigues' },
+  gi2:       { coat: '#727648', hw: 120, legs: '#6B6A48', shoe: '#4A3220', hat: 'm1', hatC: '#56633A', hair: '#1E1A1A', stache: 'thin', costume: 'fatigues' },
+  gi3:       { coat: '#686C40', hw: 108, legs: '#6B6A48', shoe: '#4A3220', hat: 'garrison', hair: '#D8B878', fringe: true, specs: true, costume: 'fatigues' },
+  gi4:       { coat: '#6E7246', hw: 124, legs: '#6B6A48', shoe: '#4A3220', hat: 'm1', hatC: '#5A6636', net: true, hair: '#3A2A1E', stubble: true, costume: 'fatigues' },
+  sarge:     { coat: '#6B7044', hw: 126, legs: '#6B6A48', shoe: '#4A3220', hat: 'm1', hatC: '#4E5A30', hair: '#6A6A6A', stache: 'curl', costume: 'fatigues', stripes: 3 },
+  painter:   { coat: '#6B7044', hw: 106, legs: '#6B6A48', shoe: '#4A3220', hat: 'beret', hair: '#1E1A1A', beard: true, costume: 'fatigues' },
+  designer:  { coat: '#727648', hw: 104, legs: '#6B6A48', shoe: '#4A3220', hat: 'garrison', hair: '#3A2A1E', fringe: true, stache: 'thin', costume: 'fatigues' },
+  radioman:  { coat: '#6B7044', hw: 110, legs: '#6B6A48', shoe: '#4A3220', hat: 'headset', hair: '#5A3A22', fringe: true, specs: true, costume: 'fatigues' },
+  general:   { coat: '#5A5E3A', hw: 130, legs: '#7A6A50', shoe: '#2A1A10', hat: 'm1gen', hatC: '#4E5A30', hair: '#BDBDBD', stache: 'curl', costume: 'fatigues', medals: 9 },
+  cyclist1:  { coat: '#2E4A8A', hw: 112, legs: '#4A4038', shoe: '#2A1A10', hat: 'beret', hair: '#3A2A1E', stache: 'curl', costume: 'apron', trim: '#F2ECDC' },
+  cyclist2:  { coat: '#B8633A', hw: 118, legs: '#3A3A44', shoe: '#2A1A10', hat: 'flatcap', hatC: '#6A5A44', hair: '#6A6A6A', beard: true, costume: 'frock', trim: '#E8D9B0' },
+  scout:     { coat: '#6A7068', hw: 114, legs: '#5A5E58', shoe: '#1A1A1A', hat: 'stahl', hatC: '#626862', hair: '#D8B878', costume: 'fatigues', belt: '#2A2A26' },
+  scout2:    { coat: '#646A62', hw: 122, legs: '#5A5E58', shoe: '#1A1A1A', hat: 'stahl', hatC: '#5A605A', hair: '#3A2A1E', stache: 'thin', costume: 'fatigues', belt: '#2A2A26' },
+  villager:  { coat: '#8A3A4A', hw: 106, legs: '#2E2E38', shoe: '#2A1A10', hat: null, hair: '#7A4A2A', bun: true, costume: 'dress', trim: '#FFFFFF' },
+  spy:       { coat: '#6A5A44', hw: 110, legs: '#3A3A44', shoe: '#1A1A1A', hat: 'fedora', hatC: '#3A3A36', hair: '#1E1A1A', stache: 'thin', costume: 'frock', trim: '#C9C9C9' },
   court3: { coat: '#2A9C98', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#5A3A22', queue: true, costume: 'frock', trim: '#F2F2F2', stache: 'thin' },
 };
 

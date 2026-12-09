@@ -148,6 +148,16 @@ function costume(r, bot) {
       for (let i = 0; i < 4; i++) s += dia(CX - 56, T + 130 + i * 48, 8, r.trim) + dia(CX + 56, T + 130 + i * 48, 8, r.trim);
       s += line([[CX - hw + 14, B - 150], [CX - hw + 42, B - 160], [CX - hw + 68, B - 144]], 6) + line([[CX + hw - 14, B - 150], [CX + hw - 42, B - 160], [CX + hw - 68, B - 144]], 6);
       break;
+    case 'fatigues': { // S08 1940s field uniform: open collar, 4 patch pockets, belt with buckle, buttons, rank stripes
+      s += poly([[CX - 40, T + 4], [CX, T + 46], [CX + 40, T + 4], [CX + 26, T + 4], [CX, T + 26], [CX - 26, T + 4]], '#E8DEC0');
+      s += line([[CX - 46, T + 4], [CX, T + 52], [CX + 46, T + 4]], 8, dk);
+      for (const sd of [-1, 1]) { s += poly([[CX + sd * 30, T + 96], [CX + sd * 86, T + 96], [CX + sd * 86, T + 150], [CX + sd * 30, T + 150]], shade(c, 1.08), stroke(4)) + line([[CX + sd * 26, T + 96], [CX + sd * 90, T + 96]], 10, dk);
+        s += poly([[CX + sd * 34, B - 130], [CX + sd * 92, B - 130], [CX + sd * 92, B - 60], [CX + sd * 34, B - 60]], shade(c, 1.08), stroke(4)) + line([[CX + sd * 30, B - 130], [CX + sd * 96, B - 130]], 10, dk); }
+      s += line([[CX, T + 50], [CX, B - 6]], 4, dk); for (let i = 0; i < 4; i++) s += dia(CX, T + 80 + i * 56, 6, '#3A3220');
+      s += poly([[CX - hw - 8, B - 176], [CX + hw + 8, B - 176], [CX + hw + 8, B - 150], [CX - hw - 8, B - 150]], r.belt || '#B8A878', stroke(4)) + poly([[CX - 18, B - 180], [CX + 18, B - 180], [CX + 18, B - 146], [CX - 18, B - 146]], '#C9B05A', stroke(4));
+      if (r.stripes) for (let i = 0; i < r.stripes; i++) s += line([[CX - hw + 6, T + 70 + i * 14], [CX - hw + 26, T + 58 + i * 14], [CX - hw + 46, T + 70 + i * 14]], 6, '#E8C04A');
+      if (r.medals) for (let i = 0; i < r.medals; i++) s += poly([[CX + 34 + (i % 3) * 18, T + 70 + Math.floor(i / 3) * 14], [CX + 50 + (i % 3) * 18, T + 70 + Math.floor(i / 3) * 14], [CX + 50 + (i % 3) * 18, T + 80 + Math.floor(i / 3) * 14], [CX + 34 + (i % 3) * 18, T + 80 + Math.floor(i / 3) * 14]], ['#C8202A', '#2A6AC8', '#E8C04A', '#2A8A4A'][i % 4], stroke(2));
+      break; }
     case 'dress':
       s += line([[CX - 56, T + 14], [CX - 24, T + 44], [CX + 24, T + 44], [CX + 56, T + 14]], 16, r.trim);
       for (let i = 0; i < 7; i++) { const t = (i + .5) / 7, x = CX - 50 + 100 * t, y = T + 16 + 46 * (1 - Math.pow(2 * t - 1, 2)); s += dia(x, y + 14, 8, '#FFFFFF'); }
@@ -256,6 +266,25 @@ function hat(r) {
     case 'chauffeur': // S07 peaked cap (porter / driver / conductor), hatC colour
       return gem([[cx - 130, top + 50], [cx - 140, top - 30], [cx + 140, top - 30], [cx + 130, top + 50]], r.hatC || '#2A2A33', { depth: .5, seed: 67 }) + line([[cx - 128, top + 30], [cx + 128, top + 30]], 12, '#C9A24A') +
         gem([[cx - 130, top + 50], [cx + 130, top + 50], [cx + 160, top + 82], [cx - 150, top + 80]], '#16161A', { depth: .3, seed: 68, w: 6 });
+    case 'm1': case 'm1gen': {  // S08 US M1 helmet (olive dome, rim, chin strap; m1gen = general's stars)
+      const c = r.hatC || '#5E6B3A';
+      let h = gem([[cx - 150, top + 66], [cx - 146, top - 10], [cx - 104, top - 70], [cx - 40, top - 96], [cx + 40, top - 96], [cx + 104, top - 70], [cx + 146, top - 10], [cx + 150, top + 66]], c, { depth: .7, seed: 71, hi: .55 }) +
+        gem([[cx - 176, top + 84], [cx - 150, top + 54], [cx + 150, top + 54], [cx + 176, top + 84], [cx + 150, top + 98], [cx - 150, top + 98]], shade(c, .82), { depth: .3, seed: 72, w: 6 }) +
+        line([[cx - 150, top + 96], [cx - 160, cy + 90]], 7, '#3A3A22') + line([[cx + 150, top + 96], [cx + 160, cy + 90]], 7, '#3A3A22');
+      if (r.net) for (let i = -3; i <= 3; i++) h += line([[cx + i * 40, top - 90 + Math.abs(i) * 12], [cx + i * 44, top + 52]], 3, shade(c, .7));
+      if (r.hat === 'm1gen') for (let i = -1; i <= 1; i++) h += poly(ring(cx + i * 54, top - 18, 22, 22, 5, -Math.PI / 2).flatMap((pp, k, a) => [pp, [cx + i * 54 + ((pp[0] - cx - i * 54) + (a[(k + 1) % 5][0] - cx - i * 54)) * .22, top - 18 + ((pp[1] - top + 18) + (a[(k + 1) % 5][1] - top + 18)) * .22]]), '#F2F0E4', stroke(4));
+      return h; }
+    case 'stahl':     // S08 grey steel helmet (flared neck guard), no insignia
+      return gem([[cx - 140, top + 60], [cx - 138, top - 20], [cx - 90, top - 82], [cx, top - 98], [cx + 90, top - 82], [cx + 138, top - 20], [cx + 140, top + 60]], r.hatC || '#6A7068', { depth: .7, seed: 73, hi: .55 }) +
+        gem([[cx - 196, top + 112], [cx - 140, top + 50], [cx + 140, top + 50], [cx + 196, top + 112], [cx + 150, top + 100], [cx - 150, top + 100]], shade(r.hatC || '#6A7068', .8), { depth: .3, seed: 74, w: 6 });
+    case 'garrison':  // S08 side cap (folded)
+      return gem([[cx - 120, top + 52], [cx - 104, top - 18], [cx + 70, top - 40], [cx + 122, top + 30], [cx + 120, top + 52]], r.hatC || '#6A6A44', { depth: .5, seed: 75 }) + line([[cx - 116, top + 36], [cx + 118, top + 36]], 8, shade(r.hatC || '#6A6A44', .7));
+    case 'headset':   // S08 radio headphones over the hair
+      return line([[cx - 182, cy - 10], [cx - 150, top - 30], [cx, top - 70], [cx + 150, top - 30], [cx + 182, cy - 10]], 16, '#2A2A26') +
+        gem(hexE(cx - 186, cy + 10, 34, 50), '#3A3A34', { depth: .6, seed: 76, w: 6 }) + gem(hexE(cx + 186, cy + 10, 34, 50), '#3A3A34', { depth: .6, seed: 77, w: 6 }) +
+        line([[cx - 190, cy + 50], [cx - 150, cy + 150], [cx - 60, cy + 196]], 8, '#2A2A26') + poly(hexE(cx - 52, cy + 198, 16, 16), '#2A2A26');
+    case 'flatcap':   // S08 cloth flat cap
+      return gem([[cx - 140, top + 56], [cx - 130, top - 10], [cx - 40, top - 50], [cx + 120, top - 40], [cx + 150, top + 30], [cx + 210, top + 70], [cx + 140, top + 80], [cx - 140, top + 76]], r.hatC || '#7A6A54', { depth: .6, seed: 78 });
     case 'bowler':   // S06 bowler / derby hat
       return gem([[cx - 118, top + 50], [cx - 112, top - 20], [cx - 70, top - 76], [cx, top - 88], [cx + 70, top - 76], [cx + 112, top - 20], [cx + 118, top + 50]], '#2A2630', { depth: .6, seed: 57, hi: .5 }) +
         line([[cx - 114, top + 22], [cx + 114, top + 22]], 14, '#5A4A3A') +
