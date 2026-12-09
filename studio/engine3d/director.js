@@ -46,7 +46,7 @@ export function revolve(center, { r = 6, r1 = null, h = 1.6, h1 = null, a0 = 0, 
 // S07 (user: "camera moves that go BEHIND the person so something new in front of him appears"):
 // start in front of the subject (face visible, the target is behind the lens), swing round the subject on radius r
 // and end over its shoulder looking past it at the target, which is revealed. subj/target: Vector3 or fn(absT)->Vector3.
-export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 = null, side = 1, a0 = .35, a1 = null, dur = 2.4, fov = 40, fov1 = null, lookH = 1.35, shoulder = .55, ease = io } = {}) {
+export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 = null, side = 1, a0 = .35, a1 = null, dur = 2.4, fov = 40, fov1 = null, lookH = 1.35, shoulder = .3, lookMix = .82, ease = io } = {}) {
   const P = x => typeof x === 'function' ? x : () => v3(x);
   const S = P(subj), X = P(target);
   return T => { const t = t0 + T, s = S(t), x = X(t), k = ease(clamp(T / dur));
@@ -55,7 +55,7 @@ export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 
     const pos = new THREE.Vector3(s.x + Math.sin(ang) * rr, s.y + lerp(h, h1 ?? h + .25, k), s.z + Math.cos(ang) * rr);
     const sideV = new THREE.Vector3(d.z, 0, -d.x).multiplyScalar(side * shoulder * k); pos.add(sideV);   // settle off the shoulder
     const head = s.clone(); head.y += lookH;
-    const lk = head.lerp(x, Math.pow(k, 1.6));
+    const lk = head.lerp(x, lookMix * Math.pow(k, 1.6));   // lookMix < 1 keeps the subject's shoulder in frame
     return R.state(pos.toArray(), lk.toArray(), lerp(fov, fov1 ?? fov, k)); };
 }
 // S07 (user: "characters are sometimes not properly in the shot"): after the rig has placed the camera, nudge its

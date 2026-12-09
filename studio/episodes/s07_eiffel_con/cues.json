@@ -1,0 +1,774 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:in",
+   "off": -0.1,
+   "sfx": "murmur",
+   "gain": 0.4,
+   "_why": "street bed",
+   "dur": 5.0
+  },
+  {
+   "word": "hook.a:in",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "Lustig strolls",
+   "dur": 2.4
+  },
+  {
+   "word": "hook.a:man",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.4,
+   "_why": "swing behind him"
+  },
+  {
+   "word": "hook.a:sold",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.5,
+   "_why": "SOLD stamp"
+  },
+  {
+   "word": "hook.a:eiffel",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": "tower reveal"
+  },
+  {
+   "word": "hook.b:then",
+   "off": -0.15,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "cut in"
+  },
+  {
+   "word": "hook.b:tried",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "?"
+  },
+  {
+   "word": "hook.b:again",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "SOLD x2"
+  },
+  {
+   "word": "hook.b:again",
+   "off": 0.1,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "set.a:victor",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "stroll",
+   "dur": 3.0
+  },
+  {
+   "word": "set.a:victor",
+   "off": 0.1,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "name label"
+  },
+  {
+   "word": "set.a:con",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "!"
+  },
+  {
+   "word": "set.a:count",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "\"COUNT\""
+  },
+  {
+   "word": "set.b:read",
+   "off": -0.1,
+   "sfx": "rustle",
+   "gain": 0.35,
+   "_why": "newspaper"
+  },
+  {
+   "word": "set.b:rusting",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "over the shoulder"
+  },
+  {
+   "word": "set.b:rusting",
+   "off": 0.0,
+   "sfx": "crack",
+   "gain": 0.3,
+   "_why": "RUST"
+  },
+  {
+   "word": "set.b:fortune",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.3,
+   "_why": "coins",
+   "dur": 0.6
+  },
+  {
+   "word": "set.b:fortune",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "coin 1"
+  },
+  {
+   "word": "set.b:fortune",
+   "off": 0.1,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "coin 2"
+  },
+  {
+   "word": "set.b:fortune",
+   "off": 0.2,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "coin 3"
+  },
+  {
+   "word": "set.b:fortune",
+   "off": 0.3,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "coin 4"
+  },
+  {
+   "word": "plan.a:so",
+   "off": -0.1,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": "desk"
+  },
+  {
+   "word": "plan.a:forged",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.45,
+   "_why": "STAMP"
+  },
+  {
+   "word": "plan.a:letterhead",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.4,
+   "_why": "STAMP 2"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "letters fly"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 1"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.1,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 2"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.2,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 3"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.3,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 4"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.4,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 5"
+  },
+  {
+   "word": "plan.a:invited",
+   "off": 0.5,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "letter 6"
+  },
+  {
+   "word": "plan.a:six",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.3,
+   "_why": "6 dealers",
+   "dur": 0.5
+  },
+  {
+   "word": "plan.a:fanciest",
+   "off": -0.1,
+   "sfx": "murmur",
+   "gain": 0.35,
+   "_why": "street",
+   "dur": 1.6
+  },
+  {
+   "word": "plan.a:hotel",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "five stars"
+  },
+  {
+   "word": "plan.b:the",
+   "off": -0.15,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "into the salon"
+  },
+  {
+   "word": "plan.b:secret",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "shh"
+  },
+  {
+   "word": "plan.b:tear",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.35,
+   "_why": "model shakes"
+  },
+  {
+   "word": "plan.b:down",
+   "off": 0.0,
+   "sfx": "shatter",
+   "gain": 0.4,
+   "_why": "model collapses"
+  },
+  {
+   "word": "plan.b:scrap",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.35,
+   "_why": "scrap"
+  },
+  {
+   "word": "plan.b:seven",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "7000 tons",
+   "dur": 0.8
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "dealers cheer"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.08,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.16,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.24,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.32,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "plan.b:iron",
+   "off": 0.4,
+   "sfx": "ting",
+   "gain": 0.22,
+   "_why": "coins"
+  },
+  {
+   "word": "fish.a:one",
+   "off": -0.1,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "swing behind Lustig"
+  },
+  {
+   "word": "fish.a:bit",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "Poisson jumps"
+  },
+  {
+   "word": "fish.a:fish",
+   "off": 0.0,
+   "sfx": "bloop",
+   "gain": 0.45,
+   "_why": "fish icon"
+  },
+  {
+   "word": "fish.a:yes",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "fish.b:but",
+   "off": -0.1,
+   "sfx": "desat",
+   "gain": 0.25,
+   "_why": "mood"
+  },
+  {
+   "word": "fish.b:suspicious",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": "?"
+  },
+  {
+   "word": "fish.b:bribe",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.4,
+   "_why": "coin"
+  },
+  {
+   "word": "fish.b:bribe",
+   "off": 0.05,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "fish.c:that",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.4,
+   "_why": "Poisson laughs"
+  },
+  {
+   "word": "fish.c:real",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "check"
+  },
+  {
+   "word": "fish.c:bribe",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "fish.c:bribe",
+   "off": 0.08,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "fish.c:bribe",
+   "off": 0.16,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "fish.c:bribe",
+   "off": 0.24,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "fish.c:bribe",
+   "off": 0.32,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "cash.a:poisson",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "to the station"
+  },
+  {
+   "word": "cash.a:poisson",
+   "off": 0.0,
+   "sfx": "drone",
+   "gain": 0.3,
+   "_why": "station bed (steam)",
+   "dur": 3.4
+  },
+  {
+   "word": "cash.a:paid",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.3,
+   "_why": "PAID",
+   "dur": 0.4
+  },
+  {
+   "word": "cash.a:fled",
+   "off": 0.0,
+   "sfx": "run_steps",
+   "gain": 0.35,
+   "_why": "hurry",
+   "dur": 1.6
+  },
+  {
+   "word": "cash.a:vienna",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "label"
+  },
+  {
+   "word": "cash.a:suitcase",
+   "off": 0.0,
+   "sfx": "reel",
+   "gain": 0.35,
+   "_why": "train starts",
+   "dur": 1.6
+  },
+  {
+   "word": "cash.a:cash",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "twist.a:the",
+   "off": -0.1,
+   "sfx": "murmur",
+   "gain": 0.35,
+   "_why": "street",
+   "dur": 3.0
+  },
+  {
+   "word": "twist.a:best",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "Poisson walks",
+   "dur": 1.4
+  },
+  {
+   "word": "twist.a:embarrassed",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.35,
+   "_why": "shame"
+  },
+  {
+   "word": "twist.a:police",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "!"
+  },
+  {
+   "word": "again.a:so",
+   "off": -0.15,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "salon again"
+  },
+  {
+   "word": "again.a:again",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "AGAIN"
+  },
+  {
+   "word": "again.a:again",
+   "off": 0.1,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "again.a:dealer",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "slips out",
+   "dur": 1.2
+  },
+  {
+   "word": "again.a:cops",
+   "off": -0.15,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "cut to street"
+  },
+  {
+   "word": "again.a:cops",
+   "off": 0.0,
+   "sfx": "run_steps",
+   "gain": 0.45,
+   "_why": "gendarmes run",
+   "dur": 1.6
+  },
+  {
+   "word": "again.a:escaped",
+   "off": 0.4,
+   "sfx": "slam",
+   "gain": 0.4,
+   "_why": "car door"
+  },
+  {
+   "word": "again.a:escaped",
+   "off": 0.5,
+   "sfx": "reel",
+   "gain": 0.4,
+   "_why": "engine",
+   "dur": 1.5
+  },
+  {
+   "word": "again.a:america",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "ship"
+  },
+  {
+   "word": "capone.a:there",
+   "off": -0.15,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "night office"
+  },
+  {
+   "word": "capone.a:there",
+   "off": 0.0,
+   "sfx": "drone",
+   "gain": 0.25,
+   "_why": "night bed",
+   "dur": 7.6
+  },
+  {
+   "word": "capone.a:capone",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.35,
+   "_why": "reveal"
+  },
+  {
+   "word": "capone.a:fifty",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.4,
+   "_why": "$50,000",
+   "dur": 0.7
+  },
+  {
+   "word": "capone.a:returned",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "money back"
+  },
+  {
+   "word": "capone.a:untouched",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "check"
+  },
+  {
+   "word": "capone.a:impressed",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": "stars"
+  },
+  {
+   "word": "capone.a:impressed",
+   "off": 0.1,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "goons"
+  },
+  {
+   "word": "capone.a:gave",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "capone.a:gave",
+   "off": 0.1,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "capone.a:gave",
+   "off": 0.2,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "capone.a:gave",
+   "off": 0.3,
+   "sfx": "ting",
+   "gain": 0.25,
+   "_why": "money"
+  },
+  {
+   "word": "capone.a:five",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "$5,000"
+  },
+  {
+   "word": "end.a:counterfeiting",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.45,
+   "_why": "cell bars"
+  },
+  {
+   "word": "end.a:counterfeiting",
+   "off": 0.3,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "end.a:alcatraz",
+   "off": -0.1,
+   "sfx": "waves",
+   "gain": 0.4,
+   "_why": "bay",
+   "dur": 1.8
+  },
+  {
+   "word": "end.b:and",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "to Paris"
+  },
+  {
+   "word": "end.b:and",
+   "off": 0.0,
+   "sfx": "murmur",
+   "gain": 0.35,
+   "_why": "crowd",
+   "dur": 4.0
+  },
+  {
+   "word": "end.b:standing",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.45,
+   "_why": "confetti"
+  },
+  {
+   "word": "end.b:not",
+   "off": -0.3,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "end.b:not",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.5,
+   "_why": "NOT FOR SALE"
+  },
+  {
+   "word": "end.b:sale",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.35,
+   "_why": "cheer"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_accordion_eyenorth_bed.flac",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 5,
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 160,
+  "peq": [
+   [
+    2500,
+    3,
+    0.8
+   ]
+  ],
+  "level": 0.3,
+  "_why": "S07: 'Accordion-music-clean.wav' by eyenorth (CC BY 4.0, freesound 482213) \u2014 Paris caf\u00e9 accordion."
+ }
+}

@@ -85,6 +85,16 @@
     with lazy + LRU textures (page memory grows per frame). Render in sequential 20 s chunks (`--from A --dur B`,
     move video_noaudio.mp4 away after each, concat with ffmpeg -f concat -c copy); each worker then sees ≤150 frames.
 
+39. Render speed (S07 profile): WebGL ~1.6-1.9 s/frame/worker (MSAA ×4 ≈ 40 %, outline/look/bloom/finish passes
+    ~0.1-0.4 s each), PNG grab 0.14 s. The 2-3 h renders were page bloat, not the GPU: fresh pages every 150 frames
+    (render3d BLOCK) + veryfast intermediate encode → ~20 min per minute of video.
+40. Vertical frames are narrow: an over-the-shoulder offset > 0.4 m at 3 m pushes the subject out of frame, and
+    looking UP at a tall landmark drops a nearby subject out of the bottom. Keep both with keepInFrame.
+41. Camera far plane: core cam.far is 400 — a sky dome / landmark further away renders BLACK. Set cam.far (S07: 1600).
+42. Props carried by a card: add them as children of the card at CA.handLocal(pose, side, H) (+z .05) — they billboard
+    with it (newspaper, envelope); world-space props (suitcase) follow CA.handWorld each frame.
+43. Seated meetings: put everyone on the FAR side of the table (camera side free); near-side cards fill the lens.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

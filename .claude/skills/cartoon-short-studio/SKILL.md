@@ -96,6 +96,24 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   automatic). Give every character a reaction on each stressed word: expr change, `hop:{t0,h}`, `shake:{t0,t1}`,
   `lean`, `talk: TALK` for the "speaker", `gaze` toward the event. Props act on the key word too (door opens, egg
   pops, lamp lights). Background people react staggered (0.07 s × index).
+- **Towns + framing (user S07: "backgrounds often empty, little texture on buildings, few details; characters not
+  properly in the shot; camera should go BEHIND the person so something new appears in front of him")**:
+  - Streets: `engine3d/city.js` (`const C = makeCity(THREE, core, seed)`, `C.update(t)` in sets.update):
+    `C.row(g,{x0,x1,z,side,floors,styles,gaps})` lines a street with joined, textured buildings (facade texture with
+    framed windows, reflections, curtains, shutters, rails + 3D cornices, iron balconies, mansard roof + dormers +
+    chimneys, lit shopfront with sign + striped awning); `C.building` for hero facades (hotel, police); `C.street`
+    cobbles + paving + kerbs; furniture `lamp tree kiosk morris cafe bench flowerBox sign`; `C.car` (1920s), `C.pigeons`,
+    `C.eiffel({H})` lattice tower. Fill the vista END of every street (a landmark, a park, a ring of background
+    buildings) — never sky at the end of a street. Walkers on both sidewalks (deterministic wrap in x), cars on lanes.
+  - `DR.passBehind(subj, target, t0, {r, h, h1, side, dur, fov, fov1, shoulder, lookMix})`: start on the face, swing
+    round to over the shoulder and reveal the target (tower, Poisson, Capone, police door). Pick `side` so the arc
+    passes the OPEN side (street, room centre), never through a wall. Use it in ≥4 shots per episode.
+  - `runCam(rig, T, keep, opts)` → `DR.keepInFrame(cam, keep, {x, y, maxFov})` re-aims/widens the camera so the listed
+    cards (and Vector3 targets) stay inside the safe box (heads above the caption band). For reveals keep
+    `[subject, V(target top)]` after the reveal word, `[subject]` before it. Every shot gets a keep list.
+  - `node render3d.js <ep> --framecheck` (no images, ~2 min): lists every big card whose head is cut, at the frame edge,
+    in the caption band, or hidden behind geometry (raycast). Run it after every stills round; extras at the edge are
+    OK, principals are not.
 - **Body + face motion (user S07: "better leg/arm movement, more and smoother, more facial expressions")** — the
   engine does most of it; the episode must USE it:
   - Legs: any `walk:{..}` now drives an 8-phase gait (`g0-g7` walk, `r0-r7` run with knee lift, toe tilt and a flight
@@ -180,7 +198,8 @@ then re-render only the changed times (`--still 12.4,45.4`). 2-3 rounds are norm
   Credit in `studio/ATTRIBUTION.md` + `episodes/<ep>/credits.txt` (even CC0).
 - `python3 engine/audio.py episodes/<ep>` → mix.wav (bed should report ≈ -20 LU re voice).
 ### 9. Render + QA + deliver
-1. Full render in background: `node render3d.js <ep> --workers 4` (~1 min per second of video).
+1. Full render in background: `node render3d.js <ep> --workers 4` (pages are recycled every 150 frames: ~20 min for
+   60 s since S07; before that pages bloated and the same render took 2-3 h or crashed).
 2. `python3 scripts/qa_scan.py episodes/<ep>/video_noaudio.mp4` → inspect every SPIKE (not steps/cuts) with a 5-frame
    strip. Fix the cause, re-render only affected ranges (whole shot + its travel window), `scripts/splice.py`.
 3. Mux: `ffmpeg -i video_noaudio.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p
