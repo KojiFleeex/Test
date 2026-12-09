@@ -681,7 +681,8 @@ const LBL = {};
 function labelTex(text, color, ink) {
   const k = text + color + ink; if (LBL[k]) return LBL[k];
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
-  g.font = '900 150px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  let fs = 150; g.font = `900 ${fs}px Arial Black, Arial`; const tw = g.measureText(text).width; if (tw > 930) { fs = Math.floor(fs * 930 / tw); g.font = `900 ${fs}px Arial Black, Arial`; }   // S08: long labels were clipped by the canvas
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.lineWidth = 34; g.strokeStyle = ink; g.strokeText(text, 512, 134); g.fillStyle = color; g.fillText(text, 512, 134);
   g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.5)'; g.strokeText(text, 512, 128);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (LBL[k] = t);
@@ -696,7 +697,14 @@ export function label(t0, pos, text, opts = {}) {
       pool.arr[0].material.map = texs[Math.min(steps - 1, Math.floor(easeOut(clamp(d / o.countDur)) * (steps - 1) + .001))];
       const pop = easeOutBack(clamp(d / .18), 2.2), out = d > o.dur - .15 ? Math.max(0, 1 - (d - (o.dur - .15)) / .15) : 1;
       const p = pos.clone(); p.y += .06 * easeOut(clamp(d / o.dur));
-      const ss = o.ss && CAM ? CAM.position.distanceTo(p) / o.ss : 1; pool.set(0, p, o.size * ss * 4 * pop, o.size * ss * pop, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
+      const ss = o.ss && CAM ? CAM.position.distanceTo(p) / o.ss : 1; let sc = o.size * ss * pop;
+      if (CAM && o.clamp !== false) {   // S08 review: labels were cut by the frame edge -> keep them inside a 90 % title-safe box
+        CAM.updateMatrixWorld(); const q = p.clone().project(CAM);
+        if (q.z < 1) { const dist = Math.max(.01, p.clone().applyMatrix4(CAM.matrixWorldInverse).z * -1), th = Math.tan(CAM.fov * Math.PI / 360);
+          let hw = sc * 4 * .44 / (dist * th * CAM.aspect), hh = sc * .3 / (dist * th);
+          if (hw > .88) { const k = .88 / hw; sc *= k; hw *= k; hh *= k; }
+          q.x = clamp(q.x, -.92 + hw, .92 - hw); q.y = clamp(q.y, -.86 + hh, .9 - hh); p.copy(q.unproject(CAM)); } }
+      pool.set(0, p, sc * 4, sc, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
     hide() { pool.hide(); } }, o);
 }
 let RING_T = null;

@@ -138,7 +138,8 @@ export function makeMil(THREE, core, TX, seed = 41) {
   function bulldozer({ color = OD } = {}) {
     const g = new THREE.Group(), m = steelM(color, { mud: 1, seams: 2 });
     Bx(g, 2.6, 1.1, 1.6, m, 0, 1.15, 0); Bx(g, 1.0, .9, 1.4, m, -.8, 2.1, 0); Cy(g, .07, .07, 1.0, dark, .7, 2.1, .4, 6);
-    const blade = mesh(g, ext([[0, 0], [.25, 0], [.4, 1.4], [.15, 1.5], [-.05, 1.2]], 2.8, .03), MF('#7A7A68', { metalness: .3 }), 1.9, 0, 0);
+    const blade = mesh(g, ext([[0, 0], [.3, 0], [.5, 1.7], [.2, 1.85], [-.05, 1.5]], 3.4, .03), MF('#B8A04A', { metalness: .3, roughness: .5 }), 1.9, 0, 0);
+    Bx(g, .5, .9, .5, MF('#2A2A26'), -1.3, 2.9, .5); Cy(g, .09, .09, .9, MF('#1E1E1C'), .9, 2.1, -.5, 6);   // seat + exhaust
     for (const s of [-1, 1]) { const a = Bx(g, 1.4, .12, .12, m, 1.25, .75, s * 1.1); a.rotation.z = -.2; }
     const wl = [...trackRun(g, 2.8, .8, .5, .95), ...trackRun(g, 2.8, .8, .5, -.95)];
     g.userData = { wheels: wl, blade }; return g;
