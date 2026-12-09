@@ -1,6 +1,6 @@
 ---
 name: cartoon-short-studio
-description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S05 (chess Turk, Carrington telegram, Roman concrete, walking moai). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S06 (chess Turk, Carrington telegram, Roman concrete, walking moai, 1904 marathon). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
 ---
 
 # Cartoon short studio (repo engine, low-poly cast)
@@ -106,6 +106,28 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   sparkColor,puffs,flash,normal}), emphasis(t,pos,'shock'|'exclaim'|'question'|'sweat'|'anger'|'stars',{size,dur}),
   cartoonSmoke, speedLines, screenFlash, ambient('motes'|'embers'|'snow'|'rain',Box3,{n}). Flames: P.addFlame(group,
   x,y,z,h) (sets.update() flickers them via userData.h).
+- **Camera with intent (user S06: "camera moves can still get better")** — `engine3d/director.js` as DR:
+  `DR.follow(getPos, t0, {offset, offset1, look, lead, dur})` tracks anything that moves (runner, car, dog, statue;
+  getPos(absT) → world Vector3; offset→offset1 swings the camera round the subject while tracking),
+  `DR.arcMove(A, B, {arc, rise})` curved glide (parallax instead of a straight slide), `DR.revolve(center, {r, r1, h,
+  h1, a0, a1})` spiral orbit (reveals, two-shots, finales), `DR.speedRamp(rig, {at, dur, factor})` whoosh-in then
+  glide. Per episode aim for ≥4 follow shots on moving subjects, ≥4 arcs/revolves, ≤1/3 plain dollies, 1 speed-ramped
+  reveal, 1 whip (chain + 0.3 s flyTo) on a "spotted/look!" beat, 1 big crane/revolve finale. Keep follow cameras
+  INSIDE fences/corridors (fence between lens and subject = blocked shot) and never path a camera through a vehicle
+  (arc from ahead to behind at ≥4 m lateral). post() hides cards < 1.2 m from the lens (no giant face pops).
+- **Word details (user S06: "small details when the narrator says something, more VFX")** — every noun/number/verb
+  the narrator stresses gets a 0.6-1.4 s pop at its world position (module level, group = shot): `VFX.iconPop(t, pos,
+  'coin'|'bolt'|'heart'|'drop'|'clock'|'bulb'|'check'|'cross'|'fire'|'apple'|'sun'|'medal'|'flag'|'car'|'dog'|'skull'|
+  'note', {size, ss})`, `VFX.label(t, pos, 'TEXT' | '', {count:[0, 25], suffix:' MILES', ss})` (numbers count up),
+  `VFX.ringPulse`, `VFX.confetti`, `VFX.dustTrail(t0, t1, getPos)` behind anything moving on dirt. Pass `ss: 10`
+  (constant screen size) so labels stay readable at any distance; label width = 4×size — keep size ≤ .9.
+  Density target: ~1 word-detail per 1.5-2 s of narration, plus emphasis icons on reactions. Grade tricks for
+  states (S06 "hallucinated": tint/sat wobble per frame in that shot).
+- **Crowds (user S06: "more figures so it isn't lifeless")** — `DR.crowd(core, parent, {n, area|ring|line, roles,
+  h, y, seed, prefix})` makes varied cards (add them to CARDS); `DR.crowdAct(act, cards, t, {expr:[..], cheer, hopAt,
+  pose})` gives staggered reactions / periodic cheering hops. Fill distant stands with instanced body+head blobs that
+  bounce when `cheer` (S06 sets.js stadium). Every exterior shot should show ≥3 people or animals unless it is a
+  deliberate lonely beat; background people react to the beat word (stagger .07 s).
 - **Look rules (from reviews):** palette shifts per story beat (cool → warm → dusk/night; no two adjacent shots
   with the same grade+scale), ≥1 rest shot ≥3 s, no shot < 1.15 s, contact blobs on every card (post() helper),
   saturated skies with clouds/stars, ≥1 light source or glow per frame, faces never in the caption band.

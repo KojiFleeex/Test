@@ -64,6 +64,14 @@
 28. Walking objects (statue, fridge): world.js `walker(obj, t, beats)` — rock onto alternate base edges on word beats,
     twist, advance; inner group carries roll/yaw/lift, outer group moves. Ropes = 3 thin cylinders per rope with sag.
 
+29. Sheets of start/mid/END stills: the end still of a shot is often inside the next shot's travel window → it shows
+    the NEXT shot's state (cards "vanish"). Check with a single still mid-shot before chasing a bug.
+30. Debug without guessing: a temporary `console.error('DBG', ...)` in post() for chosen t prints in render3d's output
+    (positions, visibility, map); remove it afterwards.
+31. follow(): look at the subject (look [0, 1.2, 0]); a sideways look offset loses a fast runner out of 9:16 frame.
+32. Dust/smoke the colour of the ground disappears: darker fill + ink, size ≥ 1.2 m, rise ≥ 1 m (vfx.dustTrail default).
+33. Hitch-hiker / bystander must stand between the lane and the camera, never behind the vehicle that stops.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
@@ -87,6 +95,7 @@ Full version: `/home/user/test/studio/episodes/s03_sun_telegram/cues.json` was p
 worked: ticks .42-.55, impacts .42-.5, sparkle/whoosh .3-.5, beds (waves/wind) .4-.5 with dur.
 
 ## Episode file sizes (for estimating effort)
+S06 (1904 marathon): sets.js ~300 lines (3 big sets, 512 card looks), world.js ~520 lines (26 shots), 85 cues; 3 still rounds.
 S05 (walking moai): sets.js ~330 lines (6 sets, mostly nature.js calls), world.js ~470 lines (26 shots), 79 cues.
 S04 (Roman concrete): sets.js ~400 lines (6 sets), world.js ~520 lines (25 shots), 90 cues; stills rounds: 3 (75 + 24 + 3 stills).
 S03: sets.js ~420 lines (6 locations), world.js ~420 lines (21 shots), cues 96. Stills pass ~3 min, full render
