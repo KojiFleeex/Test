@@ -101,6 +101,8 @@ const props = {};
 // ---------- maths helpers ----------
 const A3 = (a) => V(a[0], a[1], a[2]);
 const qz = (t, f = 12) => Math.floor(t * f + 1e-6) / f;
+// P2: hand-driven k (0..1) gets ease-in/out with a little anticipation + overshoot; parts lag slightly (overlap). p.kLinear = off
+const easeIOB = (x, lag = 0) => { x = Math.max(0, Math.min(1, (x - lag * 1.5) / (1 - lag * 1.5))); const c = 1.25 * 1.2; return x < .5 ? (Math.pow(2 * x, 2) * ((c + 1) * 2 * x - c)) / 2 : (Math.pow(2 * x - 2, 2) * ((c + 1) * (x * 2 - 2) + c) + 2) / 2; };
 function springK(u, bounce = .12) {                 // step response 0 -> 1, peak (1 + bounce) at u = .5, settled ~1.2
   if (u <= 0) return 0; const lb = Math.log(Math.max(1e-3, bounce)), z = -lb / Math.sqrt(PI * PI + lb * lb);
   const wd = PI / .5, w = wd / Math.sqrt(1 - z * z), e = Math.exp(-z * w * u);
@@ -223,7 +225,7 @@ const PARTS = { body: 0, torso: .04, arms: .06, head: .09 };
 function weights(p, t, part) {
   if (p.from || p.to) {
     const a = p.from || 'stand', b = p.to || a; let k;
-    if (p.k != null) k = p.k; else if (p.t0 != null) k = springK((t - p.t0 - PARTS[part]) / (p.dur || .6), p.bounce ?? .12); else k = 1;
+    if (p.k != null) k = p.kLinear ? p.k : easeIOB(p.k, PARTS[part]); else if (p.t0 != null) k = springK((t - p.t0 - PARTS[part]) / (p.dur || .6), p.bounce ?? .12); else k = 1;
     return a === b ? [[a, 1]] : [[a, 1 - k], [b, k]];
   }
   const ps = p.pose || 'stand';
@@ -269,6 +271,10 @@ function setFace(p, t, F, sag) {
   let mk = p.mouth || F.mouth;
   if (typeof mk === 'string' && mk.startsWith('talk')) { const seed = +(mk.split(':')[1] || 0); mk = MOUTHS[Math.floor(hash(Math.floor(t * 12 + 1e-6) * .731 + seed) * MOUTHS.length)]; }
   mouth.material.map = MT[mk] || MT.X;
+  { // P3: live voice amplitude (vo_env.json) stretches the mouth patch open/closed while Zed speaks (shape = viseme texture)
+    const a = CUE && p.mouth !== 'X' && mk !== 'X' && p.lipAmp !== false ? CUE.amp(t, 'zed') : -1, sy = a >= 0 ? .78 + .62 * Math.min(1, a) : 1;
+    if (MCY == null) { mouth.geometry.computeBoundingBox(); MCY = (mouth.geometry.boundingBox.min.y + mouth.geometry.boundingBox.max.y) / 2; }
+    mouth.scale.set(1 + .08 * Math.max(0, a), sy, 1); mouth.position.y = MCY * (1 - sy); }
   Object.assign(expr, { tired: (ey === 'half' || sag > .3) && !closed ? 1 : 0, shock: (ey === 'wide' || xn === 'panic') && !closed ? 1 : 0, crazy: p.crazy ?? 0,
     sweat: p.sweat ?? Math.max(F.sweat || 0, ex.sweat || 0), veins: glaze ? .95 : .45, bags: Math.min(1, .85 + .15 * sag), blush: p.blush ?? (ex.blush || 0),
     shake: Math.floor(t * 12 + 1e-6), squeeze, droop: sag, sweatY: (Math.floor(t * 12 + 1e-6) / 12 * .55) % 1 });   // R2: sweat runs down
@@ -397,5 +403,6 @@ function pose(p = {}, t = 0) {
   setFace(p, q, C[dom].face, sag);
   return out;
 }
-return { root, pose, info: { height: 1.55, headY: 1.39 }, anchors: { handL: grips[0], handR: grips[1], hold }, props, rig, face, presets: Object.keys(P) };
+let CUE = null, MCY = null;
+return { setCue: c => { CUE = c; }, root, pose, info: { height: 1.55, headY: 1.39 }, anchors: { handL: grips[0], handR: grips[1], hold }, props, rig, face, presets: Object.keys(P) };
 }

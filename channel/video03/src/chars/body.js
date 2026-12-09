@@ -136,10 +136,14 @@ function pose(p = {}, t = 0) {
   if (p.pump) { const per = 60 / (p.bpm || 90), ph = (tq % per) / per; beat = Math.max(beat, Math.exp(-(((ph - .05) / .06) ** 2)), .6 * Math.exp(-(((ph - .25) / .06) ** 2))); }
   const ph = tq * PI * 2 / 1.2, b0 = Math.sin(ph), b1 = Math.sin(ph - .9);
   const jit = panic || push ? (hash(Math.floor(t * 12) * 3.1) - .5) : 0, jit2 = panic || push ? (hash(Math.floor(t * 12) * 7.7) - .5) : 0;
-  // body
-  const lean = (p.lean || 0) + (push ? .42 * gk : 0) + (flex ? -.06 : 0);
-  bodyG.position.set(jit * (panic ? .012 : .014), HIPY - (push ? .03 : 0) + .008 * bob * b0 - (flex ? .01 : 0), push ? -.06 * gk : 0);
-  bodyG.rotation.set(lean + .02 * bob * b1, 0, jit2 * (panic ? .06 : .02) + (flex ? 0 : .02 * bob * b1));
+  // body. P4: each shove = eased wind-up (sink + lean back) -> explosive spring forward with overshoot -> eased release
+  let ant = 0, pulse = 0;
+  if (push) { const k = p.pushT != null ? (p.pushT % 1.4) / 1.4 : (tq % 1.4) / 1.4;
+    ant = (k > .42 && k < .74) ? (x => x * x * (3 - 2 * x))(Math.min(1, (k - .42) / .26)) * (k < .68 ? 1 : 1 - (k - .68) / .06) : 0;
+    pulse = k > .68 ? K.spring((k - .68) * 1.4, 18, 7) * (1 - (x => x * x * (3 - 2 * x))(Math.max(0, Math.min(1, (k - .86) / .14)))) : 0; }
+  const lean = (p.lean || 0) + (push ? (.42 - .12 * ant + .13 * pulse) * gk : 0) + (flex ? -.06 : 0);
+  bodyG.position.set(jit * (panic ? .012 : .014), HIPY - (push ? .03 + .025 * ant : 0) + .008 * bob * b0 - (flex ? .01 : 0), push ? (-.06 - .03 * ant + .035 * pulse) * gk : 0);
+  bodyG.rotation.set(lean + .02 * bob * b1, 0, jit2 * (panic ? .06 : .02) + (flex ? 0 : .02 * bob * b1) + (push ? .05 * Math.sin(tq * 2.3) * gk : 0));
   const sy = 1 - .14 * beat + .015 * bob * b0, sxz = (1 + .1 * beat - .01 * bob * b0);
   heartS.scale.set(sxz * (1 + .16 * mus), sy, sxz * (1 + .08 * mus));
   bodyG.updateMatrix(); root.updateMatrixWorld(true);
@@ -147,14 +151,14 @@ function pose(p = {}, t = 0) {
   const cy = CEN + TIP + (-TIP + .02) * sy, sw = (.17 + .01 * beat) * (1 + .14 * mus);
   let blockShift = 0;
   if (push && p.pushT != null) { const k = (p.pushT % 1.4) / 1.4; blockShift = .03 * Math.floor(p.pushT / 1.4) + .03 * K.spring(Math.max(0, k - .7) * 1.4, 18, 9); }
-  block.visible = push; block.position.set(0, 0, .36 + blockShift);
+  block.visible = push; block.position.set(0, 0, .36 + blockShift); block.scale.setScalar(.66); bodyG.scale.set(1, 1, 1);   // P1: shots may swell the drop / squash the body per frame
   _inv.copy(bodyG.matrix).invert();
   for (let i = 0; i < 2; i++) {
     const a = arms[i], sx = a.sx, Sh = V(sx * sw, cy, 0);
     let tgt = V(sx * .22, CEN - .13 + .01 * bob * b1, .04), pole = V(sx * .4, -.2, -1), grip = false, ball = false;
     let gt = null, gpole = pole;
     if (flex) { gt = V(sx * (.27 + .05 * mus), cy + .14, .03); gpole = V(sx, -1, -.1); ball = true; }
-    else if (push) { const w = V(sx * .1, .2 + .015 * jit, .36 + blockShift - .2); gt = w.applyMatrix4(_inv); gpole = V(sx, -.6, -.3); }
+    else if (push) { const w = V(sx * .1, .2 + .015 * jit - .015 * ant, .36 + blockShift - .2 - .035 * ant + .02 * pulse); gt = w.applyMatrix4(_inv); gpole = V(sx, -.6, -.3); }
     else if (panic) { const f = Math.sin(tq * PI * 2 * 2.6 + i * PI); gt = V(sx * (.25 + .03 * f), cy + .15 + .05 * f, .07); gpole = V(sx, -1, 0); }
     else if (count && i === 0) { gt = V(-.21, CEN - .05, .15); gpole = V(-1, -1, -.3); grip = true; }
     if (gt) { tgt.lerp(gt, gk); pole = pole.clone().lerp(gpole, gk); }
@@ -174,7 +178,7 @@ function pose(p = {}, t = 0) {
   const hipW = (s) => V(s * .055, CEN + TIP + .045, 0).applyMatrix4(bodyG.matrix);
   for (let i = 0; i < 2; i++) {
     const L = legs[i], sx = L.sx; let fp = V(sx * .075, .03, .02), fr = sx * .2;
-    if (push) fp = i === 0 ? V(-.07, .03, -.24) : V(.075, .03, -.02);
+    if (push) fp = i === 0 ? V(-.07, .03, -.17) : V(.075, .03, -.0);   // P4: back foot within leg reach (stays planted)
     if (panic) fp.y += .03 * Math.max(0, Math.sin(tq * PI * 2 * 2.6 + i * PI));
     if (flex) fp.x = sx * .1;
     const fpk = V(sx * .075, .03, .02).lerp(fp, gk);

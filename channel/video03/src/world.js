@@ -34,8 +34,8 @@ import buildFx from './fxlib.js'; import makeCamkit from './camkit.js'; import m
 import shotFiles from './shots/index.js';
 export const TL = window.TL;
 const load = async f => (await fetch(new URL(f, import.meta.url))).json();
-const [WORDS, VO] = await Promise.all([load('./words.json'), load('./vo_lines.json')]);
-TL.duration = Math.max(TL.duration || 0, VO.total + 1.6);   // video length follows the VO (page reads it after this import)
+const [WORDS, VO, VOENV] = await Promise.all([load('./words.json'), load('./vo_lines.json'), load('./vo_env.json').catch(() => null)]);   // P3: vo_env = audio lip-sync envelope
+TL.duration = Math.max(TL.duration || 0, VO.total + 0.4);   // video length follows the VO (page reads it after this import)
 const ctx = { core, R, DUR: TL.duration };
 const lights = buildLights(ctx);
 
@@ -74,7 +74,12 @@ const sets = { H, T, V: buildVoid(ctx) };
 const chars = { zed: buildZed(ctx), body: buildBody(ctx), mom: buildMom(ctx), pete: buildPete(ctx), brock: buildBrock(ctx), plum: buildPlum(ctx),
   biscuit: buildBiscuit(ctx), crowd: buildCrowd(ctx) };
 const fx = buildFx(ctx);
-const cue = makeCues(WORDS, VO);
+const cue = makeCues(WORDS, VO, VOENV);
+chars.zed.setCue(cue);   // P3: Zed's mouth patch scales with the live voice amplitude
+// P3: while a character's own voice is playing (vo_env spk), its mouth ALWAYS follows the audio envelope (any shot, any pose);
+// p.lipAmp === false opts out (e.g. mouth covered). Silent frames keep whatever mouth the shot asked for.
+for (const k of ['zed', 'body', 'mom', 'pete', 'brock', 'plum']) { const c = chars[k], p0 = c.pose;
+  c.pose = (p = {}, t = 0) => (p.lipAmp !== false && cue.amp(t, k) >= 0 ? p0(Object.assign({}, p, { mouth: cue.mouth(t, k) }), t) : p0(p, t)); }
 const kit = makeCamkit(ctx, lights);
 // use(setKey, t, opts): show only that set (its linked partner is shown by its update), hide all characters, reset fx,
 // update the set, apply its mood (opts.mood overrides keys). Call set.set({...}) BEFORE use().

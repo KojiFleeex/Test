@@ -1,4 +1,4 @@
-"""fetch_cc0.py -- download the CC0 source clips used by sfxlib.py (run once; results are kept in src/).
+"""fetch_cc0.py -- download the CC0 source clips used by sfxlib.py (run once; results are kept in src/; existing wavs are skipped).
 
     python3 fetch_cc0.py        -> dl/<id>.mp3 (raw previews), src/<name>.wav (48 kHz stereo 16 bit), src/manifest.json
 
@@ -30,6 +30,18 @@ CLIPS = {
     "debris":     (569739, "569/569739_3248005", "Gravel Stone Dirt Debris Falling Small 1 6", "Sheyvan"),
     "street":     (384474, "384/384474_627541", "Cologne City, Street traffic and people talking", "Pfannkuchn"),
     "pour":       (151895, "151/151895_2094213", "Water pouring into glass.aif", "carroll27"),
+    # --- added for W05 "10x Gravity II"
+    "splash":     (243519, "243/243519_1146698", "water splash", "audiosmedia"),
+    "pigeons":    (528250, "528/528250_1147184", "pigeons_fly away_ wing flaps_CsG", "csaszi"),
+    "birds_a":    (182503, "182/182503_854782", "Birds Chirping 01 - Down small park lane", "swiftoid"),
+    "birds_b":    (154824, "154/154824_2592501", "Bird Chirp City Park.wav", "pawsound"),
+    "wind_gust":  (146932, "146/146932_1274078", "Wind Gust", "crashoverride6"),
+    "wind_gust2": (471854, "471/471854_9930452", "Wind gust", "wintuh"),
+    "scratch":    (431777, "431/431777_817038", "Record Scratch #4", "musicvision31"),
+    "sip":        (360475, "360/360475_1738686", "Coffee sip", "giddster"),
+    "fridge":     (458403, "458/458403_9159316", "Fridge Humming", "Breviceps"),
+    "squeak_toy": (483922, "483/483922_9159316", "Squeaky Toy #4", "Breviceps"),
+    "crowd":      (32260, "32/32260_43834", "smallcrowd.wav", "sagetyrtle"),
 }
 W03 = {"heartbeat": "heartbeat-120bpm.wav by loudernoises - https://freesound.org/people/loudernoises/sounds/332806",
        "gulp_a": "Gulp (2) by OwlStorm - https://freesound.org/people/OwlStorm/sounds/151233",
@@ -41,17 +53,19 @@ def main():
     man = {}
     for name, (fid, pv, title, author) in CLIPS.items():
         mp3 = os.path.join(DL, f"{fid}.mp3"); wav = os.path.join(SRC, name + ".wav")
-        if not os.path.exists(mp3):
+        if os.path.exists(wav) and not os.path.exists(mp3):      # already converted (e.g. copied from W04)
+            pass
+        elif not os.path.exists(mp3):
             url = f"https://cdn.freesound.org/previews/{pv}-hq.mp3"
             for _ in range(4):
-                if subprocess.run(["curl", "-sSfL", "-m", "120", "-o", mp3, url]).returncode == 0: break
+                if subprocess.run(["curl", "-sSfL", "-m", "400", "-o", mp3, url]).returncode == 0: break
                 time.sleep(5)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "48000", "-ac", "2", "-sample_fmt", "s16", wav], check=True)
+        if not os.path.exists(wav): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "48000", "-ac", "2", "-sample_fmt", "s16", wav], check=True)
         man[name] = {"title": title, "author": author, "license": "CC0 1.0",
                      "url": f"https://freesound.org/s/{fid}/", "file": f"src/{name}.wav"}
     w03 = os.path.abspath(os.path.join(HERE, "../../w03_sound/audio/src"))
     for name, cred in W03.items():
-        shutil.copy(os.path.join(w03, name + ".wav"), os.path.join(SRC, name + ".wav"))
+        if not os.path.exists(os.path.join(SRC, name + ".wav")): shutil.copy(os.path.join(w03, name + ".wav"), os.path.join(SRC, name + ".wav"))
         man[name] = {"title": cred, "author": "", "license": "CC0 1.0", "url": "", "file": f"src/{name}.wav"}
     with open(os.path.join(SRC, "manifest.json"), "w") as f:
         json.dump(man, f, indent=1)

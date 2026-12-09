@@ -1,9 +1,11 @@
+import upgradeVoid from '../sets/inside.js';   // P1: real inside-Zed set for Body cutaways
 // ACT 1 — S01..S08 (VO lines 1-18) — OWNER: ACT1. Contract: build(S) -> [ { start, name, fx, fn(T, t) } ].
 // All times from S.Ls / S.Le / S.W / S.gap (vo_lines.json + words.json). Act 1 ends at S.gap(18) = ACT2's first cut.
 // Continuity out (S08 end): kitchen, morning, kitchenSag .6, Zed crawling on the kitchen floor at the waffle (WEEK 1),
 // Mom at the stove. Extras owned here: a glowing shockwave ring (S02) parented to the town group, hidden every frame by
 // wrapping S.fx.reset (so it never leaks into other shots).
 export default function build(S) {
+  upgradeVoid(S);
   const { V, sets: { H, T, V: VS }, chars: { zed, body, mom, pete }, fx, cue, THREE } = S;
   const TX = fx.text, MG = fx.mg, PI = Math.PI;
   const { Ls, Le, W, gap, seg, SS, L } = S;
@@ -11,6 +13,13 @@ export default function build(S) {
   const tw = (x, y, z) => [600 + x, y, z];                                                   // town-local -> world
   const FU = 3.4, FG = .45;
   const ease = S.ease;
+  // P2 strain bump: 0 -> 1 eased (ease-out rise with ~10 % overshoot), trembling hold, ease-in fall with a small rebound
+  const strainBump = (a, dur) => { const u = a / dur; if (u <= 0 || u >= 1.25) return 0;
+    if (u < .35) { const x = u / .35; return 1 - Math.exp(-5 * x) * Math.cos(7.5 * x); }
+    if (u < .7) return 1 + .035 * Math.sin(a * 55) - .08 * (u - .35);
+    if (u < 1) { const x = (u - .7) / .3; return (1 - .08 * .35) * (1 - x * x * x); }
+    const x = (u - 1) / .25; return .12 * Math.sin(PI * x) * (1 - x); };
+  const crawlPh = (dist, dense = 0, sag = 0) => dist / (.42 * .85 * (1 + .38 * dense + .05 * sag));   // P1: zed crawl stride (R3 gait) in world m
   const out = x => 1 - Math.pow(1 - S.clamp(x), 3);
 
   // ---------- shockwave ring (S02): glowing wall + flat ground ring, radius = damage front ----------
@@ -30,7 +39,7 @@ export default function build(S) {
   const add = (start, name, fxp, make) => shots.push({ start, name, fx: fxp, make });
   const zshadow = (p, s = 1, o) => fx.contactShadow(p, s, o);
   const bedTopAt = z => H.mattTop(2, z);
-  const lieBed = (t, p = {}) => zed.pose(Object.assign({ pos: h(2, bedTopAt(-2.7) - .04, -1.95), pose: 'lie_back', rotY: 0 }, p), t);
+  const lieBed = (t, p = {}) => zed.pose(Object.assign({ pos: h(2, bedTopAt(-2.1) - .02, -1.95), pose: 'lie_back', rotY: 0 }, p), t);
   const bodyAt = VS.anchors.centre, bpos = [bodyAt.x, 0, bodyAt.z];
 
   // ===================== S01 (line 1) bedroom, night: crane down onto sleeping Zed =====================
@@ -45,11 +54,11 @@ export default function build(S) {
       const r = lieBed(t, { eyes: nerv > 0 ? (nerv < 1 ? 'half' : 'wide') : 'closed', expr: nerv > 0 ? 'panic' : 'neutral', mouth: nerv > 0 ? 'W' : (snore > .6 ? 'O' : 'S'),
         sweat: nerv, gaze: [.4, .3], blink: false });
       const head = r.head.clone();
-      if (nerv > 0) fx.sweatDrops(head, t, W(1, 'Okay') + .1, false, { r: .3, count: 3 });
+      if (nerv > 0) fx.sweatDrops(head, t, W(1, 'Okay') + .1, false, { r: .3, count: 3, floorY: bedTopAt(-2.4) });
       TX.callout('ZED  {y:70 kg}', t - W(1, 'Seventy'), Le(1) - W(1, 'Seventy') + .3, { anchor: head.clone().add(V(0, .25, 0)), style: 'tag', size: 62, offset: [300, -150], out: 'fade' });
-      if (t > W(1, 'mostly')) TX.callout('mostly {r:nerves}', t - W(1, 'mostly'), Le(1) - W(1, 'mostly') + .4, { style: 'white', size: 70, at: [.72, .82], in: 'wiggle', tilt: [0, 0, -4] });
+      if (t > W(1, 'mostly')) TX.callout('mostly {r:nerves}', t - W(1, 'mostly'), Le(1) - W(1, 'mostly') + .4, { style: 'white', size: 70, at: [.72, .74], in: 'drop', hold: 'wiggle', tilt: [0, 0, -4] });
       if (nerv <= 0) TX.callout('Z Z Z', t, gap(1), { style: 'cyan', size: 56, anchor: head.clone().add(V(0, .4 + .08 * Math.sin(t * 2.6), 0)), offset: [-120, -110], leader: false, hold: 'wiggle', in: 'pop' });
-      S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
+      S.lights.focus(head); S.cam(rig, Tm); return { focus: head, fx: { dof: { farK: .28, nearK: .8, maxBlur: 8 } } };   // P1: softer DOF on the opener
     };
   });
 
@@ -85,7 +94,7 @@ export default function build(S) {
       fx.speedLines([0, -1], t, 1 - seg(Tm, .2, .6));
       MG.whip(Tm, { dir: 1 });
       TX.callout('# kg', t - (tK - .2), s02c - tK + .3, { in: 'count', count: { from: 70, to: 700, dur: 1.2 }, style: 'white', size: 190, at: [.73, .22], hold: 'shake' });
-      S.sfx('mattress_creak', s02b + .25); S.sfx('counter_click', tK - .2);
+      S.sfx('mattress_creak', s02b + .25); for (let i = 0; i < 6; i++) S.sfx('counter_click', tK - .2 + .12 + i * .19, -6 + i * 1.2);   // P2: tick per roll
       S.lights.focus(head); S.cam(rig, Tm, S.impact(t, s02b + .3, .012)); return { focus: head };
     };
   });
@@ -104,11 +113,11 @@ export default function build(S) {
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1 });
       S.use('H', t);
-      const r = lieBed(t, { eyes: 'wide', expr: 'pain', sag: 1, dense: .5, mouth: cue.mouth(t, 'zed', 'X'), tremble: .6, sweat: .8, gaze: [0, .6] });
+      const r = lieBed(t, { eyes: 'wide', expr: 'pain', sag: .8, dense: .28, mouth: cue.mouth(t, 'zed', 'X'), tremble: .6, sweat: .8, gaze: [0, .6] });
       const head = r.head.clone();
       fx.sweatDrops(head, t, Ls(3) - .2, true, { floorY: H.mattTop(2, -3), r: .3, count: 4 });
       if (Tm < d * .5) fx.weightArrows(head.clone().add(V(0, .5, .3)), 1, { t, count: 2, size: .8 });
-      TX.callout('DAY 1', Tm - .15, d, { in: 'type', at: [.05, .12], align: 'left', size: 120 });
+      TX.callout('DAY 1', Tm - .45, d, { in: 'type', at: [.05, .12], align: 'left', size: 120 });
       S.sfx('mattress_creak', Ls(3) + .1);
       S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
     };
@@ -120,8 +129,8 @@ export default function build(S) {
     const rig = S.move({ pos: h(3.2, 4.4, -.9), look: h(2, 3.95, -2.6), fov: 44 }, { pos: h(2.15, 4.35, -2.35), look: h(2, 3.95, -2.75), fov: 40 }, 0, d + .1, ease.inCubic);
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1 }); S.use('H', t);
-      lieBed(t, { eyes: 'squeeze', expr: 'pain', sag: 1, dense: .5, tremble: .5, sweat: .8 });
-      fx.xray(zed, .2 + Tm / d * 1.2, { t, screen: .7 });
+      lieBed(t, { eyes: 'squeeze', expr: 'pain', sag: .8, dense: .28, tremble: .5, sweat: .8 });
+      fx.xray(zed, .2 + 1.05 * S.SS(S.clamp(Tm / (d * .85))), { t, screen: .7 * S.SS(S.clamp(Tm / .5)) });   // P2: eased scan-in
       const chest = zed.rig.upper.getWorldPosition(V(0, 0, 0));
       fx.speedLines(chest, t, seg(Tm, d * .5, d), { mode: 'radial', center: chest, clear: .2 });
       S.sfx('heartbeat_fast', gap(3));
@@ -132,12 +141,13 @@ export default function build(S) {
     const c = bpos;
     const rig = S.orbit({ c, r: [2.3, 2.0], a0: -.55, a1: -.2, h0: .55, h1: .4, t0: 0, t1: d + .3, fov: 40, look: [.35, .3, 0] });
     return (Tm, t) => {
-      S.use('V', t);
-      body.pose({ pos: c, rotY: .5, push: true, pushT: t - s04b, sweat: 1, eyes: 'wide', brow: 'worried', mouth: cue.mouth(t, 'body', 'W'), gT: Tm }, t);
+      S.use('V', t); VS.chute(1.15, 1);
+      body.pose({ pos: c, rotY: 1.15, push: true, pushT: t - s04b, sweat: 1, eyes: 'wide', brow: 'worried', mouth: cue.mouth(t, 'body', 'W'), gT: Tm }, t);
       const hd = V(c[0], .45, c[2]);
-      fx.sweatDrops(hd, t, s04b + .2, false, { r: .2, count: 3 });
+      fx.sweatDrops(hd, t, s04b + .2, false, { r: .2, count: 3, floorY: 0 });
       MG.gMeter(Tm - .3, d - .2, { layout: 'pip', corner: 'tr', from: 1, to: 10, a: W(4, 'Ten') - s04b - .3, b: W(4, 'Ten') - s04b + .9, title: 'BLOOD WEIGHT', unit: 'G' });
       TX.callout('{r:10x} PRESSURE', t - W(4, 'Ten'), s04c - W(4, 'Ten') + .2, { in: 'slam', size: 130, at: [.3, .82], hold: 'shake' });
+      if (t > W(4, 'Ten')) VS.alarm(.6, t);
       S.lights.focus(hd); S.cam(rig, Tm, S.impact(t, W(4, 'heavier'), .008)); return { focus: hd };
     };
   });
@@ -147,37 +157,79 @@ export default function build(S) {
     return (Tm, t) => {
       S.use('V', t);
       const panic = t > Ls(5);
+      if (!panic) VS.chute(1.1, 1);
+      const al = VS.alarm(panic ? 1 : .6, t);
       body.pose({ pos: c, rotY: panic ? 0 : 1.1, panic, push: !panic, pushT: t - s04b, sweat: 1, eyes: 'wide', brow: panic ? 'angry' : 'worried', mouth: cue.mouth(t, 'body', 'W'), gT: t - Ls(5) }, t);
       const hd = V(c[0], .35, c[2]);
-      if (t > tM - .1) TX.callout('MANAGER!', t - (tM - .1), d - (tM - .1 - s04c), { in: 'slam', style: 'red', size: 170, at: [.5, .2], hold: 'shake' });
-      S.lights.focus(hd); S.cam(rig, Tm, t > tM ? S.R.punch(t, tM, -5, .18) : null); return { focus: hd };
+      let hit = 0;
+      if (t > tM - .1) hit = TX.callout('MANAGER!', t - (tM - .1), d - (tM - .1 - s04c), { in: 'slam', style: 'red', size: 170, at: [.5, .24], hold: 'shake' }).hit || 0;
+      const tHit = tM - .1 + hit;
+      if (t > tM - .1) { S.flash(t, [tHit]); fx.shockLines(V(c[0], 0, c[2]), t, tHit, { size: .6, burst: true, rays: true, color: '#ffe060' }); }
+      S.sfx('bass_hit', tHit); S.sfx('ui_blip', Ls(5));
+      S.lights.focus(hd); S.cam(rig, Tm, t > tM - .1 ? S.impact(t, tHit, .03) : null);
+      return { focus: hd, fx: { tint: [1, 1 - .25 * al, 1 - .25 * al] } };
     };
   });
 
-  // ===================== S05 (lines 6-7) MG: blood column, lights out, pilots + Stapp, Zed adapts =====================
-  const s05b = W(6, 'lights') - .1, s05c = W(6, 'Pilots') - .15, s05d = W(7, 'Zed') - .15;
-  add(gap(5), 'S05a blood column', 'interiorWarm', d => (Tm, t) => {
-    S.use('V', t); body.pose({ pos: bpos, panic: true, sweat: 1 }, t);
-    S.cam(S.glide({ p: [bpos[0], .3, bpos[2]], dist: 1.3, yaw: 0, dy: .1, screen: [.5, .5], fov: 38 }, { dist: 1.1 }, 0, d), Tm);
-    MG.bloodColumn(Tm, d + .3, { g0: 1, g1: 10, a: W(6, 'Ten') - gap(5) - .3, b: W(6, 'blood') - gap(5), trans: 'whip' });
-    TX.callout('30 cm', t - W(6, 'thirty'), W(6, 'Ten') - W(6, 'thirty') + .2, { style: 'tag', size: 70, at: [.5, .88], z: 30 });
-    return { focus: V(bpos[0], .3, bpos[2]) };
-  });
-  add(s05b, 'S05b lights out', 'interiorWarm', d => {
-    const rig = S.move({ pos: h(2.4, 4.7, -1.2), look: h(2, 3.95, -2.9), fov: 38 }, { pos: h(2.25, 4.45, -1.75), look: h(2, 3.95, -2.95), fov: 36 }, 0, d);
+  // ===================== S05 (lines 6-7) P1: short MGs with constant motion, split with acting =====================
+  // a  split: Body heaves the drop up the chute (3D, left) | blood-column MG (right), ≤3 s
+  // a2 3D: TEN G — the drop swells x10 and flattens Body, alarms
+  // b  Zed blacks out (tunnel) -> split: Zed dazed in bed (left) | pilot card with flying jet (right)
+  // c  Stapp card full, zooming + sled racing across (≤4 s)
+  const s05a2 = W(6, 'times') - .1, s05b = W(6, 'lights') - .1, s05c = W(6, 'Pilots') - .15, s05c2 = W(6, 'Stapp') - .15, s05d = W(7, 'Real') - .1;
+  add(gap(5), 'S05a blood column split', 'interiorWarm', d => {
+    const rig = S.glide({ p: [bpos[0], .35, bpos[2]], dist: 2.6, yaw: -.9, dy: .35, screen: [.25, .55], fov: 40 }, { dist: 2.1, yaw: -.55, dy: .25 }, 0, d + .3);
     return (Tm, t) => {
-      H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1 }); S.use('H', t);
-      const k = seg(Tm, .1, d - .15);
-      const r = lieBed(t, { eyes: k > .5 ? 'glazed' : 'tunnel', sag: 1, dense: .5, mouth: 'O', tremble: .3 });
-      fx.tunnelVision(ease.inCubic(k));
-      TX.callout('LIGHTS OUT', Tm - .05, d, { in: 'slam', style: 'red', size: 150, at: [.5, .78], z: 30 });
-      S.sfx('tinnitus', s05b);
-      const head = r.head.clone(); S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
+      S.use('V', t); VS.chute(.7, 1);
+      body.pose({ pos: bpos, rotY: .7, push: true, pushT: t - gap(5) + 2, sweat: 1, eyes: 'half', brow: 'angry', gT: 1 }, t);
+      const hd = V(bpos[0], .4, bpos[2]);
+      MG.bloodColumn(Tm, d + .25, { layout: 'split', side: 'right', g0: 1, g1: 10, a: W(6, 'Ten') - gap(5) - .15, b: d - .05, trans: 'pop' });   // P2: ramp across 'Ten G, ten times'
+      TX.callout('30 cm', t - W(6, 'thirty'), W(6, 'Ten') - W(6, 'thirty') + .2, { style: 'tag', size: 64, at: [.25, .86], z: 30 });
+      S.sfx('heartbeat_fast', gap(5));
+      S.lights.focus(hd); S.cam(rig, Tm); return { focus: hd };
     };
   });
-  add(s05c, 'S05c pilots + Stapp', 'interiorWarm', d => (Tm, t) => {
+  add(s05a2, 'S05a2 ten g drop', 'interiorWarm', d => {
+    const tX = W(6, 'times');
+    const rig = S.keys([[0, { pos: [bpos[0] + 1.6, .9, bpos[2] + 2.2], look: [bpos[0], .35, bpos[2]], fov: 40 }], [d + .3, { pos: [bpos[0] + .7, .55, bpos[2] + 1.45], look: [bpos[0], .4, bpos[2]], fov: 40 }]]);
+    return (Tm, t) => {
+      S.use('V', t); VS.chute(-.95, 1);
+      const sw = S.clamp((t - tX + .1) / .35), grow = sw <= 0 ? 0 : 1 - Math.exp(-6 * sw) * Math.cos(11 * sw);
+      body.pose({ pos: bpos, rotY: -.95, push: true, pushT: t - gap(5) + 2, sweat: 1, eyes: grow > .3 ? 'wide' : 'half', brow: 'worried', mouth: grow > .3 ? 'W' : 'O', gT: 1, lean: .25 * grow }, t);
+      const blk = body.rig.block, sc = .66 * (1 + 1.1 * grow); blk.scale.setScalar(sc); blk.position.z += .2 * grow;
+      body.rig.body.scale.set(1 + .18 * grow, 1 - .22 * grow, 1 + .18 * grow);
+      const al = VS.alarm(S.clamp(sw * 2), t), hd = V(bpos[0], .35, bpos[2]);
+      fx.speedLines([0, -1], t, .8 * grow * (1 - S.clamp((t - tX - .4) / .4)));
+      fx.dustPuff([bpos[0] + .2, 0, bpos[2] + .3], t, tX + .05, .5);
+      const hit = TX.callout('BLOOD {r:x10}', t - (tX - .1), d - (tX - .1 - s05a2) + .1, { in: 'slam', size: 170, at: [.66, .2], hold: 'shake' }).hit || 0;
+      TX.callout('10G', Tm - .02, d, { style: 'red', size: 120, at: [.12, .14], in: 'pop', hold: 'shake' });
+      S.flash(t, [tX - .1 + hit]); S.sfx('thud_heavy', tX - .1 + hit); S.sfx('ui_blip', s05a2);
+      S.lights.focus(hd); S.cam(rig, Tm, S.impact(t, tX - .1 + hit, .02));
+      body.rig.body.updateMatrixWorld(true);
+      return { focus: hd, fx: { tint: [1, 1 - .3 * al, 1 - .3 * al] } };
+    };
+  });
+  add(s05b, 'S05b lights out + pilots', 'interiorWarm', d => {
+    const rig = S.keys([[0, { pos: h(2.45, 4.75, -1.15), look: h(2, 3.95, -2.9), fov: 38 }], [s05c - s05b + .1, { pos: h(2.3, 4.5, -1.7), look: h(2, 3.95, -2.95), fov: 36 }],
+      [d + .3, { pos: h(3.3, 4.55, -1.9), look: h(2.55, 3.95, -2.75), fov: 40 }]]);
+    const tP = s05c - s05b;
+    return (Tm, t) => {
+      H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1 }); S.use('H', t);
+      const k = seg(Tm, .05, tP), rec = seg(Tm, tP, tP + .6);
+      const r = lieBed(t, { eyes: k > .5 && rec < .5 ? 'glazed' : rec > .5 ? 'half' : 'tunnel', sag: 1, dense: .5, mouth: rec > .5 ? 'O' : 'O', tremble: .3 + .2 * rec, gaze: [Math.sin(t * 5) * .6, Math.cos(t * 5) * .4] });
+      const head = r.head.clone();
+      fx.tunnelVision(.86 * ease.inCubic(k) * (1 - .55 * rec) + (rec > 0 ? .12 * Math.sin(t * 4) ** 2 : 0));
+      if (Tm < tP + .1) TX.callout('LIGHTS OUT', Tm - .05, tP + .2, { in: 'slam', style: 'red', size: 150, at: [.5, .78], z: 30 });
+      if (rec > 0) { TX.callout('@  @', t - s05c - .3, d - tP, { style: 'yellow', size: 54, anchor: head.clone().add(V(0, .35, 0)), offset: [-40, -90], leader: false, hold: 'wiggle', in: 'pop' });
+        fx.sweatDrops(head, t, s05c + .3, false, { r: .3, count: 3, floorY: bedTopAt(-2.4) }); }
+      MG.factCard(Tm - tP, d - tP + .2, { kind: 'pilot', layout: 'split', side: 'right', trans: 'pop', zoom: 1.02 + .06 * S.clamp((Tm - tP) / 3) });
+      S.sfx('tinnitus', s05b); S.sfx('whoosh', s05c + .3);
+      S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
+    };
+  });
+  add(s05c2, 'S05c stapp', 'interiorWarm', d => (Tm, t) => {
     S.use(null, t);
-    MG.gFacts(Tm, d + .2, { t2: W(6, 'Stapp') - s05c, t3: W(7, 'Real') - s05c, t4: 999, trans: 'wipe' });
+    MG.factCard(Tm, d + .2, { kind: 'stapp', trans: 'wipe', zoom: 1.0 + .14 * S.clamp(Tm / d), focus: [960 - 60 * S.clamp(Tm / d), 540 + 30 * S.clamp(Tm / d)], race: true });
     S.sfx('rocket_rumble', W(6, 'Stapp'));
     return {};
   });
@@ -190,9 +242,9 @@ export default function build(S) {
       const r = lieBed(t, toast ? { eyes: 'glazed', sag: 1, dense: .5, mouth: 'O' } :
         { pose: 'thumbs_up', eyes: k > .5 ? 'open' : 'half', expr: k > .5 ? 'happy' : 'neutral', mouth: k > .5 ? 'W' : 'S', sag: 1 - .4 * k, dense: .5, thumb: 1 });
       const head = r.head.clone();
-      if (toast) { fx.tunnelVision(.55 * (1 - seg(t, tC - .3, tC))); TX.callout('ZED = {o:TOAST}', t - W(7, 'toast') + .1, tC - W(7, 'toast') + .2, { style: 'white', size: 120, at: [.5, .2] }); }
+      if (toast) { /* P2: eased tunnel, no ring jump */ fx.tunnelVision(.55 * S.SS(seg(Tm, 0, .35)) * (1 - S.SS(seg(t, tC - .3, tC)))); TX.callout('ZED = {o:TOAST}', t - W(7, 'toast') + .1, tC - W(7, 'toast') + .2, { style: 'white', size: 120, at: [.5, .2] }); }
       else {
-        const hit = TX.callout('FANTASY', t - tC, d - (tC - s05d), { style: 'stamp', in: 'stamp', size: 150, at: [.24, .2], tilt: [0, 0, -8] }).hit || 0;
+        const hit = TX.callout('FANTASY', t - tC, d - (tC - s05d), { style: 'stamp', in: 'stamp', size: 104, at: [.16, .07], tilt: [0, 0, -10] }).hit || 0;
         TX.callout('OUR FANTASY: {g:ZED ADAPTS}', t - (tA - .1), d - (tA - .1 - s05d), { style: 'white', size: 80, at: [.5, .86], in: 'pop' });
         S.flash(t, [tC + hit]); S.sfx('thud_heavy', tC + hit); S.sfx('sparkle', tA);
         fx.shockLines(head, t, tA, { size: .5, burst: true, rays: true, color: '#ffe060' });
@@ -218,7 +270,7 @@ export default function build(S) {
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1 }); S.use('H', t);
       const ws = ["Can't", 'lift', 'head'].map(w => W(9, w));
-      let up = 0; for (const w of ws) up = Math.max(up, Math.sin(PI * S.clamp((t - w + .1) / .8)) * .22);
+      let up = 0; for (const w of ws) up = Math.max(up, strainBump(t - w + .15, .85) * .22);   // P2: eased rise + overshoot, quivering hold, gravity drop + bounce
       const r = lieBed(t, { pose: 'strain_up', strainMode: 'bed', up, eyes: 'squeeze', expr: 'pain', sag: .9, dense: .4, mouth: cue.mouth(t, 'zed', 'X'), tremble: .8, sweat: 1 });
       const head = r.head.clone();
       fx.sweatDrops(head, t, Ls(9), true, { floorY: H.mattTop(2, -3), r: .3, count: 4, seed: 2 });
@@ -227,7 +279,7 @@ export default function build(S) {
       S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
     };
   });
-  const tSnap = gap(9) + .25, tLand = tSnap + .42;
+  const tSnap = gap(9) + .25, tLand = tSnap + .5;
   add(gap(9), 'S06c bed snaps', 'interiorWarm', d => {
     const rig = S.keys([[0, { pos: h(4.6, 5.2, 1.6), look: h(2.0, 3.8, -1.9), fov: 46 }], [d + .3, { pos: h(4.0, 4.9, .9), look: h(2.0, 3.75, -1.6), fov: 44 }]]);
     return (Tm, t) => {
@@ -235,26 +287,30 @@ export default function build(S) {
       H.set({ time: 'morning', view: 'cutaway+roof', bedSag: 1, bedBreak: brk, floorCrack: seg(t, tLand, tLand + .15) });
       S.use('H', t);
       // Zed lies on the bed, the bed snaps, he slides off the foot end and lands flat on the floor (head over the crack)
-      const k = seg(t, tSnap + .1, tLand), fallen = t >= tLand;
+      // P1: anticipation (bed dips, Zed tips toward the foot end + 'uh-oh' beat) -> accelerating fall (gravity) with a roll arc -> impact
+      const k = seg(t, tSnap + .1, tLand), fallen = t >= tLand, ant = seg(t, gap(9), tSnap + .1);
       const pBed = [2, bedTopAt(-2.7) - .04, -1.95], pFloor = [2, FU, -.2];
-      const zz = L(pBed[2], pFloor[2], k), yy = L(pBed[1], pFloor[1], k * k) + (k < 1 ? Math.sin(PI * k) * .25 : 0);
+      const zz = L(pBed[2], pFloor[2], 1 - Math.pow(1 - k, 1.6)) + .12 * Math.sin(PI * .5 * ant) * (1 - k), yy = L(pBed[1], pFloor[1], Math.pow(k, 3.2)) - .05 * Math.sin(PI * ant) * (1 - k);   // P3: steep 10G ease-in
       const r = zed.pose({ pos: h(2, yy, zz), pose: 'lie_back', eyes: fallen ? 'squeeze' : 'wide', expr: fallen ? 'pain' : 'panic', sag: 1, dense: .6, mouth: fallen ? 'X' : 'O',
         hit: [tLand], hitAmp: 1.4, ones: t < tLand + .3 }, t);
+      if (!fallen) { zed.root.rotation.x = -.12 * Math.sin(PI * .5 * ant) * (1 - k) + .45 * Math.sin(PI * k) * (1 - k * .3); zed.root.updateMatrixWorld(true); }
       const head = r.head.clone();
       if (fallen) zshadow(h(2, FU, -.95), 1.3, { sz: 2.2 });
       const g = hv(2, FU, -1.1);
       fx.dustPuff(g, t, tLand, 1.6); fx.shockLines(g, t, tLand, { size: 1.2 }); fx.floorCracks(g, t, tLand, { size: 1.3 });
       fx.plasterFall(hv(2.4, 6.05, -1), t, tLand + .05, { floorY: FU, count: 6 });
       if (!fallen) fx.speedLines([0, -1], t, seg(t, tSnap + .1, tLand));
+      fx.dustPuff(hv(2, FU, -2.2), t, tLand + .03, .9); fx.dustPuff(hv(2.7, FU, -1.0), t, tLand + .06, .7); /* P4: no dust before body contact */ fx.plasterFall(hv(2.2, bedTopAt(-2) - .2, -1.6), t, tSnap, { floorY: FU, count: 6, spread: .5, size: .7, color: '#c08a4a' });   // P2: splinters + dust at the collapse
       if (t > tLand) TX.callout('1 m = {r:10 m} FALL', t - tLand, d - (tLand - gap(9)), { in: 'slam', size: 110, at: [.26, .86] });
       MG.fallRuler(t - (tLand + .5), d - (tLand + .5 - gap(9)) + .1, { layout: 'split', side: 'right' });
-      if (t > W(10, 'Ouch')) TX.callout('OUCH', t - W(10, 'Ouch'), Le(10) - W(10, 'Ouch') + .5, { style: 'red', size: 110, at: [.22, .2], in: 'pop', hold: 'shake' });
+      if (t > W(10, 'Ouch')) TX.callout('OUCH', t - W(10, 'Ouch'), Le(10) - W(10, 'Ouch') + .5, { style: 'red', size: 110, at: [.3, .62], in: 'pop', hold: 'shake' });
+      fx.shockLines(g, t, tLand + .02, { size: 2.0, up: .15, burst: false, rays: false }); S.sfx('thud_heavy', tLand);
       S.flash(t, [tLand]); S.sfx('wood_creak', tSnap - .1); S.sfx('floor_break', tSnap); S.sfx('body_fall', tLand); S.sfx('impact_boom', tLand);
-      S.lights.focus(head); S.cam(rig, Tm, S.impact(t, tLand, .02)); return { focus: head };
+      S.lights.focus(head); S.cam(rig, Tm, S.impact(t, tLand, .032)); return { focus: head };
     };
   });
   add(gap(10), 'S06d valves', 'interiorWarm', d => {
-    const c = bpos, rig = S.orbit({ c, r: [1.9, 1.6], a0: .5, a1: .1, h0: .5, h1: .35, t0: 0, t1: d + .3, fov: 40, look: [0, .3, 0] });
+    const c = bpos, rig = S.orbit({ c, r: [2.0, 1.5], a0: .65, a1: -.15, h0: .55, h1: .32, t0: 0, t1: d + .3, fov: 40, look: [0, .3, 0] });
     return (Tm, t) => {
       S.use('V', t);
       body.pose({ pos: c, rotY: .3, panic: t < W(11, 'felt'), sweat: 1, eyes: 'wide', brow: 'angry', mouth: cue.mouth(t, 'body', 'W'), hit: gap(10) + .1, gT: Tm }, t);
@@ -272,9 +328,11 @@ export default function build(S) {
     const rig = S.keys([[0, { pos: h(-.9, FU + 1.7, 3.0), look: h(-1.1, FU + .2, -3.0), fov: 48 }], [d + .3, { pos: h(-1.2, FU + 1.2, 1.6), look: h(-2.6, FU - .6, -3.0), fov: 50 }]]);
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'cutaway' }); S.use('H', t);
-      const ph = (t - gap(11)) * .7;
-      const x = Math.max(-1.2, -0.2 - ph * .35);
-      const r = zed.pose({ pos: h(x, FU, -3.2), rotY: -PI / 2, pose: 'crawl', phase: ph, eyes: 'squeeze', expr: 'determined', sag: .6, dense: .4, tremble: .4, sweat: .7 }, t);
+      // P4: Zed stops (eased) before the stairwell edge -> hands stay on the landing, head clear of the newel post
+      const xEdge = H.stepAt(13.6).x - 600 + .95, dMax = -0.2 - xEdge, dRaw = (t - gap(11)) * .27;
+      const dist = dRaw < dMax - .25 ? dRaw : dMax - .25 * Math.exp(-(dRaw - (dMax - .25)) / .25), ph = crawlPh(dist, .4, .6);   // P1: phase locked to distance
+      const x = -0.2 - dist;
+      const r = zed.pose({ pos: h(x, FU, -3.2), rotY: -PI / 2, pose: 'crawl', phase: ph, eyes: 'squeeze', expr: 'determined', sag: .6, dense: .4, tremble: .1, sweat: .7 }, t);
       zshadow(h(x - .3, FU, -3.2), 1, { sx: 1.5 });
       const head = r.head.clone();
       TX.callout('14 STEPS = {r:10 STOREYS}', t - W(12, 'now'), s07b - W(12, 'now') + .2, { style: 'white', size: 86, at: [.5, .86], in: 'pop' });
@@ -284,8 +342,9 @@ export default function build(S) {
   add(s07b, 'S07b bump bump bump', 'interiorWarm', d => {
     // seat positions: top -> tread 9 -> 5 -> 0 (bottom), one hop per "Bump"
     const idx = [13.6, 9, 5, 0], ts = [s07b, ...bumps];
-    const at = t => { let i = 0; while (i < 2 && t > ts[i + 1]) i++; const u = seg(t, ts[i] + (i ? .12 : .25), ts[i + 1]); const f = L(idx[i], idx[i + 1], u * u);
-      return { p: H.stepAt(f), lift: Math.sin(PI * u) * .25, u }; };
+    const at = t => { let i = 0; while (i < 2 && t > ts[i + 1]) i++; const u = seg(t, ts[i] + (i ? .12 : .25), ts[i + 1]); const f = L(idx[i], idx[i + 1], u * u * u);   // P3: steep ease-in drop per hop
+      return { p: H.stepAt(f), lift: Math.sin(PI * Math.pow(u, .7)) * .14 * (1 - u * u), u }; };
+    const recoil = t => bumps.reduce((a, b) => a + (t > b ? Math.exp(-(t - b) * 11) * Math.sin((t - b) * 34) : 0), 0);   // P3: head/chest recoil per step
     // dollhouse from the -x side (left walls hidden): Zed slides down the stairs head-on toward the lens
     const rig = T => { const f = L(13.6, 0, SS(seg(T, -.2, d + .2))), p = H.stepAt(f);
       return S.R.state([600 - 9.6, p.y + .55, p.z + .9], [p.x, p.y + .45, p.z], L(30, 38, SS(seg(T, 0, d)))); };
@@ -293,43 +352,45 @@ export default function build(S) {
       const nh = bumps.filter(b => t >= b).length;
       H.set({ time: 'morning', view: 'cutaway', hide: ['leftG', 'leftU'], stairHits: [0, 5, 9, 14][nh] }); S.use('H', t);
       const a = at(t), p = a.p;
-      const r = zed.pose({ pos: [p.x, p.y + a.lift, p.z], rotY: -PI / 2, pose: 'sit', seatH: 0, eyes: 'squeeze', expr: 'pain', sag: .5, dense: .3, mouth: t > bumps[2] + .3 ? 'X' : 'O', hit: bumps, hitAmp: 1.3, ones: true }, t);
+      const r = zed.pose({ pos: [p.x + .12, p.y + a.lift, p.z], rotY: -PI / 2, pose: 'sit', seatH: 0, eyes: 'squeeze', expr: 'pain', sag: .5, dense: .3, mouth: t > bumps[2] + .3 ? 'X' : 'O', hit: bumps, hitAmp: 1.6, ones: true, lean: .32 * recoil(t), look: [0, -.45 * recoil(t)] }, t);
       zshadow([p.x, p.y, p.z], .9, { lift: a.lift });
       const head = r.head.clone();
       bumps.forEach((b, n) => { const g = H.stepAt(idx[n + 1]); fx.dustPuff(g, t, b, .7); fx.shockLines(g, t, b, { size: .5 });
         TX.callout('BUMP!', t - b, (n < 2 ? bumps[n + 1] : b + 1.2) - b, { style: ['yellow', 'orange', 'red'][n], size: 110 + 20 * n, at: [.3 + .2 * n, .2 + .05 * n], in: 'pop', out: 'fade' });
-        S.sfx('thud_heavy', b); });
+        fx.shockLines(g, t, b + .02, { size: .9, up: .1, burst: false, rays: false }); S.sfx('thud_heavy', b); S.sfx('bass_hit', b, -4); });
       fx.speedLines([-.8, -.6], t, a.u > .05 && a.u < .95 ? .8 : 0);
       const last = bumps.filter(b => t >= b).pop();
-      S.lights.focus(head); S.cam(rig, Tm, last != null ? S.impact(t, last, .012) : null); return { focus: head };
+      S.lights.focus(head); S.cam(rig, Tm, last != null ? S.impact(t, last, .022) : null); return { focus: head };
     };
   });
-  const zHall = { pos: h(-3.8, FG, 1.55), rotY: 0, pose: 'lie_front' };
+  const zHall = { pos: h(-3.8, FG, 1.05), rotY: 0, pose: 'lie_front' };
   const pPorch = h(-3.75, FG, 4.75);
   add(gap(12), 'S07c package for zed', 'interiorWarm', d => {
     const rig = S.keys([[0, { pos: h(-3.1, FG + .45, -.6), look: h(-3.8, FG + 1.0, 4.4), fov: 44 }], [d + .3, { pos: h(-3.0, FG + .7, .4), look: h(-3.8, FG + 1.15, 4.4), fov: 44 }]]);
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'auto', door: SS(seg(t, gap(12) + .1, gap(12) + .8)), stairHits: 14 }); S.use('H', t);
-      zed.pose(Object.assign({}, zHall, { eyes: 'half', expr: 'pain', sag: .8, dense: .5 }), t);
+      const rzH = zed.pose(Object.assign({}, zHall, { eyes: 'half', expr: 'pain', sag: .8, dense: .5 }), t);
       zshadow(h(-3.8, FG, 2.2), 1, { sz: 2 });
-      pete.pose({ pos: pPorch, rotY: PI, pose: 'offer', mouth: cue.mouth(t, 'pete', 'W'), expr: 'happy', sag: .35, tremble: .5, sweat: .6, boxDamage: 0 }, t);
-      if (t > W(13, 'Sign')) TX.callout('SIGN HERE', t - W(13, 'Sign'), Le(13) - W(13, 'Sign') + .6, { style: 'tag', size: 60, anchor: pete.anchors.hold.getWorldPosition(V(0, 0, 0)), offset: [260, -120] });
+      pete.pose({ pos: pPorch, rotY: PI, pose: 'offer', mouth: cue.mouth(t, 'pete', 'W'), expr: 'happy', sag: .35, tremble: .5, sweat: .6, boxDamage: 0, lookAt: rzH.head.clone() }, t);
+      if (t > W(13, 'Sign')) TX.callout('SIGN HERE', t - W(13, 'Sign'), Le(13) - W(13, 'Sign') + .6, { style: 'tag', size: 60, anchor: pete.anchors.hold.getWorldPosition(V(0, 0, 0)).add(V(0, -.12, .12)), offset: [300, -60] });
+      MG.whip(t - gap(13), { dir: -1 });
       S.sfx('door_open', gap(12) + .1);
       const c = hv(-3.8, FG + 1.2, 3.8); S.lights.focus(c); S.cam(rig, Tm); return { focus: c };
     };
   });
   add(gap(13), "S07d can't lift pen", 'interiorWarm', d => {
     const rig = S.keys([[0, { pos: h(-2.2, FG + .35, 3.4), look: h(-3.8, FG + .35, 2.6), fov: 42 }], [d * .5, { pos: h(-2.4, FG + .55, 3.9), look: h(-3.8, FG + .5, 2.9), fov: 44 }],
-      [d + .3, { pos: h(-3.1, FG + 1.0, .1), look: h(-3.8, FG + .9, 4.4), fov: 44 }]]);
+      [d * .78, { pos: h(-2.15, FG + 1.25, 2.1), look: h(-3.7, FG + .8, 4.2), fov: 44 }], [d + .3, { pos: h(-2.7, FG + 1.35, .1), look: h(-3.8, FG + .9, 4.4), fov: 44 }]]);   // P2: arc above/right of Zed (camera went through his tuft)
     const ws = ["Can't", 'lift', 'pen'].map(w => W(14, w));
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'auto', door: 1, stairHits: 14 }); S.use('H', t);
+      MG.whip(Tm, { dir: -1 });   // P2: directional whip into the floor close-up
       let up = 0; for (const w of ws) up = Math.max(up, Math.sin(PI * S.clamp((t - w + .1) / .9)));
       const r = zed.pose(Object.assign({}, zHall, { eyes: 'squeeze', expr: 'pain', sag: .8, dense: .5, mouth: cue.mouth(t, 'zed', 'X'), tremble: .5 + .5 * up, sweat: 1,
         handR: { p: [.28, .06 + .1 * up, .5 + .12 * up], f: 'g', k: 1 } }), t);
       zshadow(h(-3.8, FG, 2.2), 1, { sz: 2 });
       const head = r.head.clone();
-      pete.pose({ pos: pPorch, rotY: PI, pose: 'offer', mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy', sag: .35, tremble: .5, sweat: .6, gaze: [0, -.6] }, t);
+      pete.pose({ pos: pPorch, rotY: PI, pose: 'offer', mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy', sag: .35, tremble: .5, sweat: .6, lookAt: head.clone() }, t);
       fx.sweatDrops(head, t, Ls(14), true, { floorY: FG, r: .3, count: 3 });
       if (t > W(14, 'pen')) TX.callout('PEN = {r:200 g}', t - W(14, 'pen'), Le(14) - W(14, 'pen') + .5, { style: 'tag', size: 62, at: [.72, .18] });
       S.lights.focus(head); S.cam(rig, Tm); return { focus: head };
@@ -343,7 +404,7 @@ export default function build(S) {
       const hole = seg(t, tCrash, tCrash + .12);
       H.set({ time: 'morning', view: 'exterior', door: 1, porchHole: hole }); S.use('H', t);
       const dropped = t >= tDrop;
-      pete.pose({ pos: pPorch, rotY: PI - .5, pose: dropped ? 'shrug' : 'offer', mouth: cue.mouth(t, 'pete', 'W'), expr: t > tCrash + .1 ? 'surprised' : 'happy', sag: .35, tremble: .4,
+      pete.pose({ pos: pPorch, rotY: PI - .5, from: 'offer', to: 'shrug', t0: tDrop, dur: .35,   /* P4: spring, no pose pop */ mouth: cue.mouth(t, 'pete', 'W'), expr: t > tCrash + .1 ? 'surprised' : 'happy', sag: .35, tremble: .4,
         box: dropped ? 'free' : 'auto', hit: tCrash }, t);
       if (dropped) { // box falls at 10 g from the hands into the porch, then through it
         const ph = H.anchors.porchHole, k = t - tDrop, y = FG + .95 - .5 * 98 * k * k;
@@ -353,8 +414,8 @@ export default function build(S) {
       }
       fx.dustPuff(H.anchors.porchHole, t, tCrash, 1.1); fx.shockLines(H.anchors.porchHole, t, tCrash, { size: .7 });
       if (t > tCrash) TX.callout('FRAGILE', t - tCrash, d - (tCrash - gap(14)), { style: 'stamp', in: 'stamp', size: 140, at: [.27, .25], tilt: [0, 0, 10] });
-      S.sfx('floor_break', tCrash); S.sfx('plate_crack', tCrash + .05);
-      const c = hv(-3.8, 1.2, 4.6); S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tCrash, .014)); return { focus: c };
+      S.sfx('floor_break', tCrash); S.sfx('plate_crack', tCrash + .05); S.sfx('thud_heavy', tCrash); fx.shockLines(H.anchors.porchHole, t, tCrash + .02, { size: 1.5, up: .1, burst: false, rays: false }); fx.floorCracks(H.anchors.porchHole, t, tCrash, { size: .8, seed: 1 });
+      const c = hv(-3.8, 1.2, 4.6); S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tCrash, .026)); return { focus: c };
     };
   });
 
@@ -365,9 +426,9 @@ export default function build(S) {
     const rig = S.move({ pos: h(-.8, FG + 1.7, 3.7), look: h(1.6, FG + .4, 1.0), fov: 46 }, { pos: h(-.4, FG + 1.0, 3.2), look: h(1.4, FG + .45, 1.3), fov: 44 }, 0, d + .3);
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'auto', kitchenSag: .6 }); S.use('H', t);
-      const ph = (t - gap(15)) * .55, x = zK.pos[0] + .9 - Math.min(.9, ph * .35);
-      const r = zed.pose({ pos: [x, FG, zK.pos[2]], rotY: zK.rotY, pose: 'crawl', phase: ph, eyes: 'half', expr: 'determined', sag: .5, dense: .4, tremble: .3, sweat: .6 }, t);
-      zshadow([x - .3, FG, zK.pos[2]], 1, { sx: 1.6 });
+      const dist = .9 * SS(seg(t, gap(15), s08b + .2)), ph = crawlPh(dist, .4, .5), x = zK.pos[0] + .9 - dist;
+      const r = zed.pose({ pos: [x, FG, zK.pos[2]], rotY: zK.rotY, pose: 'crawl', phase: ph, eyes: 'half', expr: 'determined', sag: .5, dense: .4, tremble: .08, sweat: .6 }, t);
+      zshadow([x - .3, FG, zK.pos[2]], 1.2, { sx: 1.8 });   // P4: bigger contact shadow masks floor contact
       const sf = H.anchors.stoveFront;
       mom.pose({ pos: [sf.x, sf.y, sf.z + .1], rotY: PI, pose: 'cook', sag: .25, expr: 'happy' }, t);
       TX.callout('WEEK 1', Tm - .1, d, { in: 'type', at: [.05, .12], align: 'left', size: 120 });
@@ -377,7 +438,7 @@ export default function build(S) {
   });
   add(s08b, 'S08b pizza + glass', 'interiorWarm', d => {
     const tG = W(16, 'Glass') - .1;
-    const rig = S.glide({ p: [zK.pos[0], FG + .55, zK.pos[2]], dist: 2.5, yaw: .7, dy: .3, screen: [.28, .55], fov: 40 }, { dist: 2.2, yaw: .35 }, 0, d + .3);
+    const rig = S.glide({ p: [zK.pos[0], FG + .55, zK.pos[2]], dist: 2.7, yaw: .7, dy: .3, screen: [.2, .55], fov: 40 }, { dist: 2.5, yaw: .35 }, 0, d + .3);
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'auto', kitchenSag: .6 }); S.use('H', t);
       const glass = t > tG, k = seg(t, tG + .2, tG + 1.4);
@@ -393,9 +454,9 @@ export default function build(S) {
     };
   });
   add(gap(16), 'S08c union', 'interiorWarm', d => {
-    const c = bpos, rig = S.glide({ p: [c[0], .3, c[2]], dist: 2.2, yaw: .3, dy: .3, screen: [.45, .55], fov: 38 }, { dist: 1.7, yaw: .05, dy: .2 }, 0, d + .3);
+    const c = bpos, rig = S.glide({ p: [c[0], .3, c[2]], dist: 2.4, yaw: .45, dy: .35, screen: [.45, .55], fov: 38 }, { dist: 1.6, yaw: -.1, dy: .2 }, 0, d + .3);
     return (Tm, t) => {
-      S.use('V', t);
+      S.use('V', t); VS.chute(1.15, 1); VS.alarm(t > W(17, 'union') ? 1 : 0, t);
       body.pose({ pos: c, rotY: 1.15, push: true, pushT: t - gap(16), sweat: 1, eyes: 'half', brow: 'worried', mouth: cue.mouth(t, 'body', 'O'), bob: .2 }, t);
       const hd = V(c[0], .35, c[2]);
       TX.callout('WAFFLE = {r:1.5 kg}', t - W(17, 'waffle'), W(17, 'union') - W(17, 'waffle'), { style: 'tag', size: 64, at: [.24, .18], in: 'pop' });
@@ -405,7 +466,7 @@ export default function build(S) {
   });
   add(gap(17), 'S08d mom flips', 'interiorWarm', d => {
     const f1 = W(18, 'Eat') - .1, f2 = W(18, 'Some') - .05;
-    const rig = S.keys([[0, { pos: h(.5, FG + 1.9, 4.4), look: h(1.8, FG + .8, -1.8), fov: 44 }], [d + .3, { pos: h(1.1, FG + 1.6, 4.3), look: h(1.9, FG + .9, -2.0), fov: 40 }]]);
+    const rig = S.keys([[0, { pos: h(.5, FG + 1.9, 4.4), look: h(1.8, FG + .8, -1.8), fov: 44 }], [d + .3, { pos: h(1.5, FG + 1.75, 5.0), look: h(1.9, FG + .85, -2.0), fov: 40 }]]);   // P1: more travel (was near-static)
     return (Tm, t) => {
       H.set({ time: 'morning', view: 'auto', kitchenSag: .6 }); S.use('H', t);
       const sf = H.anchors.stoveFront, second = t > f2 - .05;

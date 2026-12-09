@@ -1,24 +1,25 @@
-"""build_mix.py -- final soundtrack for W04 "10x Gravity" (score + SFX + ambience + VO, mastered).
+"""build_mix.py -- complete soundtrack for W05 "10x Gravity II" (score + SFX + ambience + VO, mastered).
 
-    python3 build_mix.py [CUE_DIR] [--cues a.json b.json] [--sets sets.json] [--out mix.wav] [--stems DIR]
+    python3 audio/build_mix.py [--cues a.json ...] [--out mix.wav] [--stems DIR]     (one command, ~1-2 min)
 
-Inputs
-  vo.wav                 next to this script (mono 48 kHz, 141.35 s); padded to 141.4 s
-  CUE_DIR/sfx_act*.json  (default: this folder) [{"t": s, "name": "<sfx name>", "gain_db": 0}, ...]
-                         --cues overrides the glob with explicit files (e.g. sfx_test.json)
-  sets.json              optional [{"t0": s, "t1": s, "set": "A|B|C"}] (looked up in CUE_DIR, then here);
-                         default timeline = sfxlib.DEFAULT_SETS
+Inputs (re-read on every run, so new VO / new shot cues just need a re-run)
+  ../vo_lines.json       "total" + 0.4 s = video length (snapped to the 15 fps grid); line/word anchors
+  ../words.json          word times (stale lines are re-aligned to vo_lines, see design.py)
+  vo.wav                 mono 48 kHz voice, padded / trimmed to the video length
+  sfx_cues_all.json      shot cues [{"t", "name", "gain_db"}] (--cues overrides)
+  design.py              extra sound design cues + location/ambience timeline (anchored to lines/words/cues)
+  score.py               music, sections + hard stops anchored the same way
 Outputs
-  mix.wav                48 kHz, stereo, 24 bit, exactly 141.4 s (6 787 200 frames)
+  mix.wav                48 kHz, stereo, 24 bit, exactly the video length
                          -14 LUFS integrated, true peak <= -1 dBTP (BS.1770 K-weighting, 4x oversampled TP limiter)
   stems/{vo,music,sfx,amb}.wav  32-bit float, same master gain, PRE-limiter (sum ~= mix)
+  stems/sections.json    music sections + stops (for verify.py)
   credits.txt            CC0 sample credits
-Mix rules (REF_TARGETS.md SOUND): music ~14 dB under the voice while it speaks (sidechain ducking on the VO
-envelope), hits ~ voice level, foley -12..-18 dB, hard music stops at the blackout / bonk (score.py).
-Needs numpy + scipy, helpers from studio/engine/sfx2.py. Render time ~1-2 min.
+Mix rules: music ~13 dB under the voice while it speaks (sidechain ducking on the VO envelope), hits ~ voice
+level, foley -12..-18 dB, hard music stops for the gags (score.py).
+Needs numpy + scipy, helpers from studio/engine/sfx2.py.
 """
 import argparse
-import glob
 import json
 import os
 import struct
@@ -33,14 +34,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "../../../engine")))
 from sfx2 import SR, _N, hp, _K1, _K2  # noqa: E402
+import design  # noqa: E402
 import score  # noqa: E402
 import sfxlib  # noqa: E402
 
-DUR = 141.4
-N = _N(DUR)
-MUSIC_UNDER_VO = 14.0     # dB
+N = design.Timeline().N   # video length in samples (from vo_lines.json)
+MUSIC_UNDER_VO = 13.0     # dB
 DUCK_DB = 5.0             # extra sidechain depth while the VO speaks
 AMB_DUCK_DB = 3.0
+TRIM = {"rocket_rumble": -6, "reverse_whoosh": -5, "wind_rush": -3, "sting_brass": -4, "bass_hit": -2}   # dB, cues that sit under speech
 TARGET_LUFS = -14.0
 TP_CEIL = -1.3            # dBTP limiter ceiling (spec <= -1.0)
 
@@ -158,28 +160,10 @@ def level_music(mus, vo, env):
     return ducked * db(gain), gain
 
 
-def load_cues(cue_dir, files):
-    if not files:
-        files = sorted(glob.glob(os.path.join(cue_dir, "sfx_act*.json")))
-    cues = []
-    for f in files:
-        for c in json.load(open(f)):
-            cues.append((float(c["t"]), str(c["name"]), float(c.get("gain_db", 0)), os.path.basename(f)))
-    return sorted(cues), files
-
-
-def load_sets(cue_dir, path):
-    cand = [path] if path else [os.path.join(cue_dir, "sets.json"), os.path.join(HERE, "sets.json")]
-    for p in cand:
-        if p and os.path.exists(p):
-            return [(float(s["t0"]), float(s["t1"]), s["set"]) for s in json.load(open(p))], p
-    return list(sfxlib.DEFAULT_SETS), "default"
-
-
 def sfx_bus(cues, ref):
     bus = np.zeros((2, N)); seen = {}; cache = {}; bad = []
-    for t, name, g, src in cues:
-        if name not in sfxlib.SFX: bad.append((t, name, src)); continue
+    for t, name, g in cues:
+        if name not in sfxlib.SFX: bad.append((t, name)); continue
         k = seen.get(name, 0); seen[name] = k + 1
         key = (name, k % 3)                      # 3 seeded variations per name
         if key not in cache: cache[key] = sfxlib.render_sfx(name, ref, seed=k % 3)
@@ -187,13 +171,13 @@ def sfx_bus(cues, ref):
         p = _N(t - sync)
         if p < 0: x = x[:, -p:]; p = 0
         m = min(x.shape[1], N - p)
-        if m > 0: bus[:, p:p + m] += db(g) * x[:, :m]
+        if m > 0: bus[:, p:p + m] += db(g + TRIM.get(name, 0)) * x[:, :m]
     return bus, bad, seen
 
 
 def write_credits(path):
     man = json.load(open(os.path.join(HERE, "src", "manifest.json")))
-    lines = ["Sound credits - W04 '10x Gravity'",
+    lines = ["Sound credits - W05 'What If Gravity Was 10x Stronger... But You Got Stronger Every Day?'",
              "Music: original score, fully synthesised in score.py (no samples).",
              "SFX: synthesised in sfxlib.py unless listed below. All recordings below are CC0 1.0 (public domain)",
              "via Freesound / Openverse; attribution not required but given for transparency.", ""]
@@ -201,31 +185,34 @@ def write_credits(path):
         lines.append(f"src/{k}.wav  \"{v['title']}\"" + (f" by {v['author']}" if v['author'] else "")
                      + f"  - {v['license']}" + (f" - {v['url']}" if v['url'] else ""))
     lines += ["", "Synthesised SFX: " + ", ".join(sorted(sfxlib.SYNTHETIC)),
-              "Ambience: bedroom room tone + hum (synth) with distant street (CC0 street clip, low-passed);",
-              "street = CC0 Cologne street recording + synth wind; lab = synth mains hum + air handling."]
+              "Sample-based SFX: " + ", ".join(f"{k} ({v}.wav)" for k, v in sorted(sfxlib.SAMPLED.items())),
+              "Ambience: synth room tone / crickets / wind / body pulse, layered with the CC0 street, birds, fridge,",
+              "wind-gust and pigeon recordings above (bedroom, kitchen, street, yard, park, town, sky, rooftop)."]
     open(path, "w").write("\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- main
-def build(cue_dir, cue_files=None, sets_path=None, out=None, stems_dir=None):
+def build(cue_files=None, out=None, stems_dir=None):
+    T = design.Timeline(cue_files)
+    assert T.N == N
     vo = read_wav(os.path.join(HERE, "vo.wav")).mean(axis=0)
+    if len(vo) > N: print(f"WARNING vo.wav is {len(vo) / SR - N / SR:.3f} s longer than the video -> trimmed")
     vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
     vo = np.vstack([vo, vo])
     ref = lufs_integrated(vo)
     env = vo_envelope(vo)
 
-    mus, mgain = level_music(score.build_score(N), vo, env)
+    raw, stops, sections = score.build_score(N, T)
+    mus, mgain = level_music(raw, vo, env)
 
-    cues, files = load_cues(cue_dir, cue_files)
+    cues = sorted(T.cues + T.design_cues())
     fx, bad, seen = sfx_bus(cues, ref)
 
-    sets, sets_src = load_sets(cue_dir, sets_path)
+    sets = T.amb_sets()
     beds = sfxlib.ambience(N, sets, ref, lufs_integrated)
     amb = sum(beds.values()) * db(-AMB_DUCK_DB * env)[None, :]
-    t = np.arange(N) / SR                                   # blackout: the world goes dull
-    bo = np.clip(np.minimum((t - score.STOP_BLACKOUT) / .05, (score.STOP_BLACKOUT + score.SILENCE_AFTER_BLACKOUT - t) / .4), 0, 1)
-    amb *= (1 - .85 * bo)[None, :]
-    amb *= np.clip((score.CUT_END + .01 - t) / .01, 0, 1)[None, :]    # hard cut with the picture
+    t = np.arange(N) / SR
+    amb *= np.clip((t - .02) / .3, 0, 1)[None, :]                     # soft start
 
     stems = {"vo": vo, "music": mus, "sfx": fx, "amb": amb}
     mix = vo + mus + fx + amb
@@ -235,7 +222,7 @@ def build(cue_dir, cue_files=None, sets_path=None, out=None, stems_dir=None):
         g = db(TARGET_LUFS - lufs_integrated(mix)); g_total *= g
         mix = limiter(mix * g)
     mix = limiter(mix, TP_CEIL - .1)
-    fades = np.ones(N); k = _N(.005); fades[:k] = np.linspace(0, 1, k); fades[-_N(.05):] = np.linspace(1, 0, _N(.05))
+    fades = np.ones(N); k = _N(.005); fades[:k] = np.linspace(0, 1, k); fades[-_N(.08):] = np.linspace(1, 0, _N(.08))
     mix *= fades[None, :]
     assert mix.shape == (2, N)
 
@@ -245,12 +232,19 @@ def build(cue_dir, cue_files=None, sets_path=None, out=None, stems_dir=None):
     os.makedirs(stems_dir, exist_ok=True)
     for k, v in stems.items():
         write_wav_f32(os.path.join(stems_dir, k + ".wav"), np.vstack([hp(c, 25) for c in v]) * g_total)
+    json.dump({"dur": N / SR, "sections": sections, "stops": stops, "amb": sets},
+              open(os.path.join(stems_dir, "sections.json"), "w"), indent=1)
     write_credits(os.path.join(HERE, "credits.txt"))
     I, TP = lufs_integrated(mix), true_peak_db(mix)
-    print(f"cues: {len(cues)} from {[os.path.basename(f) for f in files]}  sets: {sets_src}")
+    n_design = len(T.design_cues())
+    print(f"cues: {len(T.cues)} shot cues from {[os.path.basename(f) for f in T.cue_files]} + {n_design} design cues")
     if bad: print("UNKNOWN sfx names skipped:", bad)
-    missing = sorted(set(sfxlib.SFX) - set(seen))
-    if missing: print("names not cued:", missing)
+    vid = os.path.join(design.EP, "video_noaudio.mp4")
+    if os.path.exists(vid):
+        import subprocess
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid],
+                           capture_output=True, text=True).stdout.strip()
+        if r: print(f"video_noaudio.mp4 = {float(r):.3f} s, mix = {N / SR:.3f} s" + ("" if abs(float(r) - N / SR) < .034 else "  <-- MISMATCH"))
     print(f"music gain {mgain:+.1f} dB, master gain {20 * np.log10(g_total):+.1f} dB")
     print(f"wrote {out}: {N} frames = {N / SR:.3f} s, I={I:.2f} LUFS, TP={TP:.2f} dBTP, "
           f"sample peak={20 * np.log10(np.abs(mix).max()):.2f} dBFS")
@@ -259,10 +253,8 @@ def build(cue_dir, cue_files=None, sets_path=None, out=None, stems_dir=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cue_dir", nargs="?", default=HERE)
     ap.add_argument("--cues", nargs="*")
-    ap.add_argument("--sets")
     ap.add_argument("--out")
     ap.add_argument("--stems")
     a = ap.parse_args()
-    build(os.path.abspath(a.cue_dir), a.cues, a.sets, a.out, a.stems)
+    build([os.path.abspath(f) for f in a.cues] if a.cues else None, a.out, a.stems)

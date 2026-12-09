@@ -125,6 +125,8 @@ const h = { SW, SHY, SHZ, LW, L1, L2, LL, AL, AH, HIPH, HX: cfg.hangX || 0, ches
   step: cfg.step || .26, cstep: cfg.crawlStep || .18 };
 const A3 = (a) => V(a[0], a[1], a[2]);
 const qz = (t, f = 12) => Math.floor(t * f + 1e-6) / f;
+// P2: hand-driven k (0..1) gets ease-in/out with a little anticipation + overshoot; parts lag slightly (overlap). p.kLinear = off
+const easeIOB = (x, lag = 0) => { x = Math.max(0, Math.min(1, (x - lag * 1.5) / (1 - lag * 1.5))); const c = 1.25 * 1.2; return x < .5 ? (Math.pow(2 * x, 2) * ((c + 1) * 2 * x - c)) / 2 : (Math.pow(2 * x - 2, 2) * ((c + 1) * (x * 2 - 2) + c) + 2) / 2; };
 function springK(u, bounce = .12) { if (u <= 0) return 0; const lb = Math.log(Math.max(1e-3, bounce)), z = -lb / Math.sqrt(PI * PI + lb * lb);
   const wd = PI / .5, w = wd / Math.sqrt(1 - z * z), e = Math.exp(-z * w * u); return 1 - e * (Math.cos(wd * u) + (z * w / wd) * Math.sin(wd * u)); }
 const tsign = (t) => (Math.floor(t * 12 + 1e-6) % 2 ? 1 : -1), tamp = (t) => .75 + .5 * hash(Math.floor(t * 12 + 1e-6) * 1.37);
@@ -175,7 +177,7 @@ if (cfg.presets) Object.assign(P, cfg.presets({ P, base, hang, planted, gait, h,
 const PARTS = { body: 0, torso: .04, arms: .06, head: .09 };
 function weights(p, t, part) {
   if (p.from || p.to) { const a = p.from || 'stand', b = p.to || a; let k;
-    if (p.k != null) k = p.k; else if (p.t0 != null) k = springK((t - p.t0 - PARTS[part]) / (p.dur || .6), p.bounce ?? .12); else k = 1;
+    if (p.k != null) k = p.kLinear ? p.k : easeIOB(p.k, PARTS[part]); else if (p.t0 != null) k = springK((t - p.t0 - PARTS[part]) / (p.dur || .6), p.bounce ?? .12); else k = 1;
     return a === b ? [[a, 1]] : [[a, 1 - k], [b, k]]; }
   const ps = p.pose || 'stand'; if (typeof ps === 'string') return [[ps, 1]];
   const e = Object.entries(ps).filter(([k, w]) => P[k] && w), s = e.reduce((a, [, w]) => a + w, 0) || 1;
@@ -300,6 +302,16 @@ function pose(p = {}, t = 0) {
     blob.visible = (p.shadow ?? 1) > 0; blob.material.opacity = .7 * (p.shadow ?? 1);
     blob.position.set(cx, .014, cz); blob.rotation.set(-PI / 2, 0, Math.atan2(hdw.x - hw.x, hdw.z - hw.z) * lyingK); blob.scale.set(wd, Math.max(wd * .8, len + HIPH * .9 * lyingK + .2 * lyingK), 1); }
   arms[0].grip.getWorldPosition(out.handL); arms[1].grip.getWorldPosition(out.handR); hold.getWorldPosition(out.hold); head.getWorldPosition(out.head); mouthPt.getWorldPosition(out.mouth);
+  // P2 eye life: p.lookAt (world [x,y,z] | V3) -> gaze tracks it; plus idle saccades (darts every ~.6-1.4 s, quick 2-frame snap)
+  // layered on any gaze, so eyes are never frozen. p.saccade 0 = off (default .22 amplitude; .1 while talking).
+  { let gz = p.gaze ? [p.gaze[0], p.gaze[1]] : [0, 0];
+    if (p.lookAt) { const tg = Array.isArray(p.lookAt) ? V(...p.lookAt) : p.lookAt.clone(); head.worldToLocal(tg);
+      gz = [clamp(Math.atan2(tg.x, Math.max(.05, tg.z)) / .7, -1, 1), clamp(Math.atan2(tg.y, Math.hypot(tg.x, tg.z)) / .5, -1, 1)]; }
+    const amp = p.saccade ?? (typeof p.mouth === 'string' && p.mouth.startsWith('talk') ? .1 : .22), sd = (cfg.blinkOff || 0) * 7.3 + 1.1;
+    if (amp > 0) { let tt = 0, n = 0; while (n < 40) { const dt = .6 + .8 * hash(n * 2.7 + sd); if (tt + dt > q % 60) break; tt += dt; n++; }
+      const a0 = [hash(n * 3.1 + sd) - .5, hash(n * 5.3 + sd) - .5], a1 = [hash((n - 1) * 3.1 + sd) - .5, hash((n - 1) * 5.3 + sd) - .5], k = clamp(((q % 60) - tt) / .07);
+      gz = [gz[0] + 2 * amp * lerp(a1[0], a0[0], k), gz[1] + 1.2 * amp * lerp(a1[1], a0[1], k)]; }
+    p = Object.assign({}, p, { gaze: gz }); }
   FS = faceState(p, q, F, sag);
   return out;
 }

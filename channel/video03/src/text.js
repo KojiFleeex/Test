@@ -14,21 +14,23 @@
 //             box, distressed, no extrusion) | 'tag' (dark rounded label plate, white text — small info labels)
 //     o.size  cap size in px at 1080p (default 150; labels ~70-90)
 //     o.at    [u,v] screen fraction of the text centre (default [.5,.2])  |  o.px [x,y] in px
+//     o.pinAt [u,v] with o.anchor: text sits at that screen spot, leader line runs to the 3D anchor
 //     o.align 'center' (default) | 'left' | 'right': o.at/o.px is then the left / right edge of the text
-//     o.clamp default true: the callout is pushed inside the frame (28 px + 4 % margin); false = off
+//     o.clamp default true: TITLE-SAFE (P2) — scaled to fit + pushed inside a 5 % margin (entrance scale/tilt included); false = off
 //     o.anchor world point (V3 or [x,y,z]) -> label anchored in 3D: placed at the projection + o.offset [dx,dy] px
 //             (default [260,-170]) with an inked leader line + dot pointing at the anchor. o.leader false = no line.
 //     o.in    'pop' (default: scale with overshoot) | 'slam' (falls from the camera, 3D tilt flattens, impact frame:
 //             squash, shock ring, dust) | 'stamp' (rubber stamp thud, ink specks) | 'type' (typewriter on twos with
 //             caret) | 'count' (number counter, see o.count) | 'drop' (falls in at 10 g, bounces) | 'whip' (smears in
 //             from the side) | 'wiggle' (pop + permanent wiggle hold)
-//     o.count {from, to, dur=1.1, delay=.12, dec=0} — every '#' in str is replaced by the running value
+//     o.count {from, to, dur=1.1, delay=.12, dec=0, steps:[milestones] (stalls on each, hold frac .45)} — every '#' in str is replaced by the running value
 //             (e.g. callout('# kg', lt, 3, {in:'count', count:{from:70, to:700}})). Ticks on twos, ends with a punch.
 //     o.hold  'float' (default: slow bob + breathe) | 'wiggle' | 'shake' (on twos; danger) | 'pulse' | 'none'
 //     o.out   'pop' (default) | 'drop' (falls out at 10 g, tumbles) | 'whip' | 'fade' | 'shrink' | 'none'
 //     o.outDur default .28     o.tilt [rx, ry, rz] degrees (default [6,-12,-3]; [0,0,0] = flat)
 //     o.sub   small second line under the main text (white, 42 % size), e.g. 'FANTASY'
 //     o.cps   typewriter chars per second (default 16)     o.delay start delay (s) inside lt (default 0)
+//     o.outline ink outline width multiplier (default 1; e.g. 1.6 for busy backgrounds)
 //     o.plate plate colour for style 'tag'     o.seed speck pattern for style 'stamp'
 //   TX.paint(g, str, x, y, px, style='yellow', {align:'center'|'left'|'right', depth=1, shadow=1, plate}) -> {w, h}
 //        draws a flat (no tilt) callout on any 2D canvas context (mg.js uses it for every label so both match).
@@ -196,7 +198,9 @@ export default function build(ctx) {
       const b = a - .2; if (b > 0) r.sx *= 1 - .12 * Math.exp(-b * 12) * Math.cos(b * 28);
     }
     // ---- counter ----
-    if (o.count) { const c = o.count, cd = c.dur ?? 1.1, cdl = c.delay ?? .12; const k = clamp((twos(a) - cdl) / cd); const e = 1 - Math.pow(1 - k, 2.2);
+    if (o.count) { const c = o.count, cd = c.dur ?? 1.1, cdl = c.delay ?? .12; const k = clamp((twos(a) - cdl) / cd); let e = 1 - Math.pow(1 - k, 2.2);
+      if (c.steps) { const st = c.steps, n = st.length - 1, u = k * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, hold = c.hold ?? .45;   // P1: stall on milestones
+        const ff = f < hold ? 0 : (f - hold) / (1 - hold), ee = ff * ff * (3 - 2 * ff), v = k >= 1 ? st[n] : st[i] + (st[i + 1] - st[i]) * ee; e = (v - c.from) / ((c.to - c.from) || 1); }
       r.value = (c.from + (c.to - c.from) * e).toFixed(c.dec || 0);
       const b = a - cdl - cd; if (k > 0 && k < 1) r.s *= 1 + .035 * (Math.floor(a * 12) % 2 ? 1 : -1);
       if (b > 0) { r.s *= 1 + .22 * Math.exp(-b * 9) * Math.cos(b * 24); }
@@ -261,7 +265,7 @@ export default function build(ctx) {
     hud.add(20, (g) => {
       // screen position
       let x, y, tx = null, ty = null;
-      if (o.anchor) { const [ax, ay, front] = hud.project(o.anchor); if (!front) return 'plane'; const off = o.offset || [260, -170]; tx = ax; ty = ay; x = ax + off[0]; y = ay + off[1];
+      if (o.anchor) { const [ax, ay, front] = hud.project(o.anchor); if (!front) return 'plane'; const off = o.offset || [260, -170]; tx = ax; ty = ay; x = ax + off[0]; y = ay + off[1]; if (o.pinAt) { x = o.pinAt[0] * W; y = o.pinAt[1] * H; }   // P2: o.pinAt [u,v] = fixed screen spot, leader still hits the anchor
       }
       else if (o.px) { x = o.px[0]; y = o.px[1]; } else { const at = o.at || [.5, .2]; x = at[0] * W; y = at[1] * H; }
       // texture
@@ -271,17 +275,27 @@ export default function build(ctx) {
       else if (style === 'tag') { const L = layout(tg, text, fpx, 'white'); bw = L.w + fpx * 1.4; bh = L.h + fpx * 1.0; drawFn = () => paintTag(tg, text, bw / 2, bh / 2, fpx, { reveal: A.reveal, plate: o.plate }); }
       else { const L = layout(tg, text, fpx, style); const sub = o.sub ? layout(tg, o.sub, fpx * .42, 'white') : null;
         bw = Math.max(L.w, sub ? sub.w : 0) + fpx * .75; bh = L.h + (sub ? sub.h + fpx * .12 : 0) + fpx * .55;
-        drawFn = () => { const cy = fpx * .2 + L.h / 2; paintBlock(tg, L, fpx, bw / 2 - fpx * .06, cy, { reveal: A.reveal, caret: A.caret && o.in === 'type' });
+        drawFn = () => { const cy = fpx * .2 + L.h / 2; paintBlock(tg, L, fpx, bw / 2 - fpx * .06, cy, { reveal: A.reveal, caret: A.caret && o.in === 'type', outline: o.outline });
           if (sub) paintBlock(tg, sub, fpx * .42, bw / 2 - fpx * .06, cy + L.h / 2 + fpx * .08 + sub.h / 2, { depth: .8 }); }; }
-      const key = [text, style, fpx, A.reveal, A.caret, o.sub, o.seed].join('|');
+      const key = [text, style, fpx, A.reveal, A.caret, o.sub, o.seed, o.outline, o.plate].join('|');
       if (hud.prep(p, key, bw, bh)) drawFn();
       const w = bw / res, h = bh / res;
       // o.align: 'at' is the left / right edge of the text; keep the whole callout inside the frame (o.clamp false = off)
       const padX = px * .3, padY = px * .22;
       if (o.align === 'left') x += w / 2 - padX; else if (o.align === 'right') x -= w / 2 - padX;
-      if (o.clamp !== false) { const m = 28 + w * .04; if (w - 2 * padX < W - 2 * m) x = clamp(x, w / 2 - padX + m, W - w / 2 + padX - m); if (h - 2 * padY < H - 2 * m) y = clamp(y, h / 2 - padY + m, H - h / 2 + padY - m); }
+      // P2 TITLE-SAFE: every callout (incl. entrance scale/squash + tilt) stays inside a 5 % margin. Too big -> scaled down to
+      // fit, then the centre is clamped. o.clamp false = off (full-frame gags only).
+      let fit = 1;
+      if (o.clamp !== false) {
+        const mX = W * .05, mY = H * .05, rz = Math.min(.6, Math.abs(A.rz || 0) * Math.PI / 180);
+        const tw0 = Math.max(1, w - 2 * padX), th0 = Math.max(1, h - 2 * padY);
+        const ex = s0 => (tw0 * Math.cos(rz) + th0 * Math.sin(rz)) * s0 * A.sx / 2, ey = s0 => (th0 * Math.cos(rz) + tw0 * Math.sin(rz)) * s0 * A.sy / 2;
+        fit = Math.min(1, (W / 2 - mX) / Math.max(1e-3, ex(A.s)), (H / 2 - mY) / Math.max(1e-3, ey(A.s)));
+        const hx = ex(A.s * fit), hy = ey(A.s * fit);
+        x = clamp(x, mX + hx, W - mX - hx); y = clamp(y, mY + hy + Math.max(0, -A.dy) * 0, H - mY - hy);   // dx/dy = entrance slides, not clamped
+      }
       x += A.dx; y += A.dy;
-      hud.placePlane(p, x, y + (o.sub ? 0 : 0), bw, bh, { rx: A.rx, ry: A.ry, rz: A.rz, s: A.s / res, sx: A.sx, sy: A.sy, opacity: A.op });
+      hud.placePlane(p, x, y + (o.sub ? 0 : 0), bw, bh, { rx: A.rx, ry: A.ry, rz: A.rz, s: A.s * fit / res, sx: A.sx, sy: A.sy, opacity: A.op });
       // HUD extras (under the planes): impact fx + leader
       let drew = false;
       if (A.fx && A.fx.age <= .45) { impactFX(g, x, y, w * A.s, h * A.s, A.fx, style); drew = true; }

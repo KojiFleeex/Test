@@ -13,10 +13,12 @@
 //                                      'O' round (o/u/w); null when silent. Feed it to pose({ mouth }).
 //               cue.mouth(t, who, rest='S')  viseme over ALL lines of speaker `who` (char key zed|body|mom|pete|brock|plum
 //                                      or the vo_lines spk name), else `rest`. => lips only move on the char's OWN lines.
+//               cue.amp(t, who) -> 0..1 opening from vo_env.json while `who` speaks, else -1 (P3: cue.mouth uses it:
+//                                      X closed < .08 < S small < .26 < word viseme W/O)
 //               cue.speaking(t, who) -> bool     cue.linesOf(who) -> [i, ...]
 // LEGACY        cue.w(k)/cue.e(k) start/end of global word index k; cue.find(phrase, from) start of first match anywhere.
 export const SPK = { zed: 'ZED', body: 'BODY', mom: 'MOM', pete: 'PETE', brock: 'BROCK', plum: 'MRS. PLUM', narrator: 'NARRATOR' };
-export default function makeCues(W, VO) {
+export default function makeCues(W, VO, ENV = null) {
   const norm = s => s.toLowerCase().replace(/[^a-z0-9' ]/g, '').replace(/'/g, '');
   const toks = W.map(w => norm(w.w));
   const LINES = {}; for (const l of VO.lines) LINES[l.i] = l;
@@ -35,6 +37,13 @@ export default function makeCues(W, VO) {
     if (sh(L[i])) return sh(L[i]); for (let k = i + 1; k < L.length; k++) if ('aeiyouw'.includes(L[k])) return sh(L[k]);
     for (let k = i - 1; k >= 0; k--) if ('aeiyouw'.includes(L[k])) return sh(L[k]); return 'O'; };
   const Ls = i => line(i).start, Le = i => line(i).end;
+  // P3 LIP SYNC FROM AUDIO: vo_env.json {fps, speakers[], spk[] (speaker index per frame | -1), amp[] (0..1 mouth opening)}
+  const EI = ENV ? Object.fromEntries(ENV.speakers.map((n, k) => [n, k])) : null;
+  const envAt = t => { const f = Math.round(t * ENV.fps); return f < 0 || f >= ENV.spk.length ? [-1, 0] : [ENV.spk[f], ENV.amp[f] || 0]; };
+  const amp = (t, x) => { if (!ENV) return wordAt(t, linesOf(x)) ? .6 : -1; const [k, a] = envAt(t); return k === EI[who(x)] ? a : -1; };
+  const envMouth = (t, x, rest) => { const a = amp(t, x); if (a < 0) return rest;
+    if (a < .08) return 'X'; if (a < .26) return 'S';
+    const v = viseme(t, linesOf(x)); return v && v !== 'X' ? v : a > .5 ? 'W' : 'O'; };
   return {
     words: W, lines: VO.lines, total: VO.total, line, Ls, Le,
     W: (i, word, nth = 0) => W[findIn(i, word, nth)[0]].s,
@@ -43,7 +52,8 @@ export default function makeCues(W, VO) {
     talking: (t, ls) => !!wordAt(t, ls),
     viseme, linesOf,
     speaking: (t, x) => !!wordAt(t, linesOf(x)),
-    mouth: (t, x, rest = 'S') => viseme(t, linesOf(x)) || rest,
+    mouth: (t, x, rest = 'S') => ENV ? envMouth(t, x, rest) : (viseme(t, linesOf(x)) || rest),   // P3: opens with the real voice envelope
+    amp,   // amp(t, who) -> 0..1 mouth opening while `who` speaks (from vo_env.json), else -1
     w: k => W[k].s, e: k => W[k].e,
     find(ph, from = 0) { const p = norm(ph).split(' ').filter(Boolean);
       for (let i = from; i < toks.length; i++) if (p.every((x, k) => toks[i + k] === x)) return W[i].s;

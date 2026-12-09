@@ -111,7 +111,7 @@ const P = {
     c.legs = [0, 1, 2, 3].map(i => { const s = Math.sin(a + (i % 2) * PI + (i > 1 ? PI / 2 : 0)); return [i < 2 ? -1.1 + .35 * s : 1.2 + .3 * s, (i % 2 ? -1 : 1) * .7, .0]; });
     c.ears = [.2, .9]; c.head = [-.05, .06 * Math.sin(a), 0]; c.tail = [-.4, .2, 2]; c.tremble = .4; c.face = { eyes: 'open', expr: 'determined', mouth: 'pant' }; return c; },
   lie_flat(p, t) { const c = base(); c.body = [0, .05, 0]; c.flat = 1; c.sq = [1.45, .36];
-    c.legs = [[-1.1, 1.25, 0], [-1.1, -1.25, 0], [1.2, 1.25, 0], [1.2, -1.25, 0]]; c.ears = [.3, 1.4]; c.head = [.15, 0, 0]; c.tail = [-1, .05, 1];
+    c.legs = [[-1.1, 1.25, 0], [-1.1, -1.25, 0], [1.2, 1.25, 0], [1.2, -1.25, 0]]; c.ears = [.3, 1.4]; c.head = [.15, 0, 0]; c.tail = [-.25, .3, 1.6];   // P4: tail curls over the back (no road clipping)
     c.face = { eyes: 'squeeze', expr: 'pain', mouth: 'pant' }; return c; },
   carried(p, t) { const c = base(), sw = Math.sin(TAU * t * .9); c.body = [0, 0, 0]; c.bodyR = [.05, 0, .04 * sw];
     c.legs = [[.25 + .12 * sw, .1, 0], [.25 - .12 * sw, -.1, 0], [.15 - .1 * sw, .1, 0], [.15 + .1 * sw, -.1, 0]]; c.head = [-.1, 0, .1]; c.tail = [.3, .6, 4];

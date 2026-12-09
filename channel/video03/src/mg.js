@@ -241,6 +241,8 @@ function backdrop(g, R, lt, bg) {
 function frame(g, R) {
   if (R.kind === 'full') return;
   const p = regionPath(R); g.lineJoin = 'round';
+  g.save(); g.shadowColor = 'rgba(8,4,20,.75)'; g.shadowBlur = 46; g.shadowOffsetX = R.kind === 'split' ? (R.right ? -14 : 14) : 10; g.shadowOffsetY = 12;   // P2: drop shadow isolates the card from the 3D half
+  g.lineWidth = 30; g.strokeStyle = C.ink; g.stroke(p); g.restore();
   g.lineWidth = 26; g.strokeStyle = C.ink; g.stroke(p); g.lineWidth = 10; g.strokeStyle = '#fff'; g.stroke(p);
 }
 // insert(lt, dur, o, bg, draw(g, lt, kout)) — shared build-in / hold / build-out machinery
@@ -251,7 +253,7 @@ function insert(lt, dur, o, bg, draw, view = {}) {
   hud.add(o.z ?? 10, (g) => {
     pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, W, H);
     pg.save(); pg.clip(regionPath(R)); backdrop(pg, R, lt, o.bg || bg);
-    const zm = o.zoom ?? view[R.kind] ?? (R.kind === 'pip' ? 1.15 : 1), fx = R.kind === 'full' ? 960 : (o.focus || view.focus || [960, 540])[0], fy = R.kind === 'full' ? 540 : (o.focus || view.focus || [960, 540])[1];
+    const zm = o.zoom ?? view[R.kind] ?? (R.kind === 'pip' ? 1.15 : 1), fx = R.kind === 'full' ? (o.focus || [960, 540])[0] : (o.focus || view.focus || [960, 540])[0], fy = R.kind === 'full' ? (o.focus || [960, 540])[1] : (o.focus || view.focus || [960, 540])[1];   // P1: full inserts can pan via o.focus
     pg.save(); pg.translate(R.cx, R.cy); pg.scale(R.s * zm, R.s * zm); pg.translate(-fx, -fy); draw(pg, lt, kout); pg.restore();
     pg.restore(); frame(pg, R);
     if (tr === 'whip') {
@@ -362,7 +364,7 @@ function kgScale(lt, dur, o = {}) {
     title(g, o.title ?? false, lt);
     const k = clamp((lt - a) / (b - a)), v = from + (to - from) * (1 - Math.pow(1 - k, 2.2));
     const hasR = o.right !== null, bal = hasR ? (v - rk) / Math.max(rk, v) : 0;
-    const settle = lt > b ? Math.exp(-(lt - b) * 5) * Math.sin((lt - b) * 16) * .06 : 0;
+    const settle = lt > b ? Math.exp(-(lt - b) * 3.2) * Math.sin((lt - b) * 11) * .17 * (hasR ? 1 : .5) : 0;   // P1: momentum overshoot, ~2 decaying periods
     const th = clamp(bal, -1, 1) * .22 + settle;   // th < 0: right pan lower
     const sIn = pop(lt, 0, .4); if (sIn <= 0) return;
     const PX = 960, PY = 560, ARM = 560;
@@ -406,7 +408,9 @@ function bloodColumn(lt, dur, o = {}) {
       const tubeP = polyP([[10, 210], [14, 60], [0, -60], [4, -170]], false);
       g.lineCap = g.lineJoin = 'round'; g.lineWidth = 64; g.strokeStyle = C.ink; g.stroke(tubeP); g.lineWidth = 44; g.strokeStyle = '#2a1030'; g.stroke(tubeP);
       const yTop = 210 - 380 * fill;
-      g.save(); g.beginPath(); g.rect(-100, yTop, 200, 420); g.clip(); g.lineWidth = 40; g.strokeStyle = C.red; g.stroke(tubeP); g.lineWidth = 12; g.strokeStyle = '#ff8a7a'; g.translate(-8, 0); g.stroke(tubeP); g.restore();
+      g.save(); g.beginPath(); g.rect(-100, yTop, 200, 420); g.clip(); g.lineWidth = 40; g.strokeStyle = C.red; g.stroke(tubeP);
+        g.setLineDash([46, 110]); g.lineDashOffset = -lt * lerp(520, 160, gk); g.lineWidth = 30; g.strokeStyle = 'rgba(255,214,200,.75)'; g.stroke(tubeP); g.setLineDash([]);   // P1: pulsing wave climbing the vessel
+        g.lineWidth = 12; g.strokeStyle = '#ff8a7a'; g.translate(-8, 0); g.stroke(tubeP); g.restore();
       for (let i = 0; i < 6; i++) { const ph = (lt * lerp(.9, .25, gk) + i / 6) % 1, y = 200 - ph * (200 - yTop); if (y < yTop + 12) continue;
         const x = y > 60 ? lerp(10, 14, (210 - y) / 150) : y > -60 ? lerp(14, 0, (60 - y) / 120) : 2, r = lerp(8, 15, gk);
         cel(g, ellP(x, y, r * .8, r), '#ff9a8a', C.red, { lw: 3, off: 2, shadow: false }); }
@@ -418,7 +422,7 @@ function bloodColumn(lt, dur, o = {}) {
       line(g, [[dx - 24, 256], [-50, 256]], 3, C.white, 2); line(g, [[dx - 24, -236], [-70, -236]], 3, C.white, 2);
       withT(g, dx - 62, 10, 1, -PI / 2, () => tag(g, '30 cm', 0, 0, 46));
     });
-    const gk2 = pop(lt, .25, .35); if (gk2 > 0) { withT(g, 1380, 360, gk2 * .55, 0, () => gauge(g, 0, 0, 300, lerp(2, 9.6, gk) + (gk > .6 ? (hash(Math.floor(lt * 12)) - .5) * .2 : 0), 10, { step: 2 }));
+    const gk2 = pop(lt, .25, .35); if (gk2 > 0) { withT(g, 1380, 360, gk2 * .55, 0, () => gauge(g, 0, 0, 300, lerp(2, 9.6, (() => { const kk = clamp((lt - a) / (b - a)); return kk <= 0 ? 0 : spring(kk * 1.4, 12, 4); })()) + Math.sin(lt * TAU * 1.6) * .25 + (gk > .6 ? (hash(Math.floor(lt * 12)) - .5) * .2 : 0), 10, { step: 2 }));
       withT(g, 1380, 570, gk2, 0, () => label(g, 'PRESSURE', 0, 0, 54, 'white', { depth: .6 })); }
     const wk = pop(lt, .45, .35); if (wk > 0) withT(g, 1380, 820, wk, 0, () => {
       const n = 1 + Math.round(9 * gk), dp = P2(); dp.moveTo(-120, -150); dp.bezierCurveTo(-80, -90, -60, -60, -60, -30); dp.arc(-120, -30, 60, 0, PI); dp.bezierCurveTo(-180, -60, -160, -90, -120, -150); dp.closePath();
@@ -448,13 +452,14 @@ function factCardDraw(g, lt, o, t0 = 0) {
   if ((o.kind || 'pilot') === 'pilot') cardBody(g, lt, o.cx ?? 960, C.blue, o.head || 'FIGHTER PILOT', () => {
       g.fillStyle = '#8fd4ff'; g.fillRect(-340, -240, 680, 270);
       for (let i = 0; i < 6; i++) { const xx = 340 - ((lt2 * 1400 + i * 237) % 900); line(g, [[xx, -220 + i * 42], [xx + 160, -220 + i * 42]], 6, '#ffffff', 0); }
-      jetIcon(g, 20 + Math.sin(lt * 3) * 8, -105 + Math.sin(lt * 2.3) * 6, .95);
+      { const u = sm(lt2 / 3.2), jx = lerp(-150, 150, u) + Math.sin(lt * 3) * 10, jy = -105 + Math.sin(lt * 2.3) * 14;   // P1: jet flies across + banks
+        withT(g, jx, jy, 1, Math.sin(lt * 1.9) * .1, () => jetIcon(g, 0, 0, .95)); }
       const tv = .5 + .5 * Math.sin(lt * 2.4); g.save(); g.beginPath(); g.rect(-360, -260, 720, 300); g.ellipse(0, -105, 340 - 90 * tv, 150 - 40 * tv, 0, 0, TAU); g.fillStyle = 'rgba(10,6,20,.6)'; g.fill('evenodd'); g.restore();
     }, o.big || '9G', 'red', o.line || '= SECONDS', o.note || 'with G-suit + training, then blackout', t0);
   else cardBody(g, lt, o.cx ?? 960, C.ora, o.head || 'JOHN STAPP, 1954', () => {
       g.fillStyle = '#ffd9a0'; g.fillRect(-360, -260, 720, 300); g.fillStyle = '#e9b06a'; g.fillRect(-360, -70, 720, 140);
       for (let i = 0; i < 4; i++) { const xx = 340 - ((lt2 * 1800 + i * 300) % 900); line(g, [[xx, -200 + i * 36], [xx + 200, -200 + i * 36]], 6, '#ffffff', 0); }
-      sledIcon(g, -10 + Math.sin(twos(lt) * 30) * 4, -110, .9, lt);
+      sledIcon(g, (o.race ? lerp(-330, 170, easeOut(clamp(lt2 / 2.6))) : -10) + Math.sin(twos(lt) * 30) * 4, -110 + Math.sin(twos(lt) * 47) * 3, .9, lt);   // P1: o.race = sled races in
     }, o.big || '46G', 'yellow', o.line || '= 1 SECOND', o.note || 'rocket sled peak (1.4 s), not sustained', t0);
 }
 function factCard(lt, dur, o = {}) { insert(lt, dur, o, o.kind === 'stapp' ? ['#8a3414', '#a04018'] : [C.navy, '#232d86'], (g, lt) => factCardDraw(g, lt, o)); }

@@ -392,6 +392,18 @@ const CRACKS = [[0, 0, 7], [-3.8, -4.7, 3], [8, -1.5, 5], [-20, .5, 6], [20, 1.5
   const m = noOL(new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, alphaTest: .99, color: '#241a20', depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })));
   m.rotation.x = -PI / 2; m.rotation.z = H(i) * PI; const onRoad = Math.abs(z) < 3.5, inPark = z > 6; m.position.set(x, onRoad ? -.108 : inPark ? .02 : .035, z); m.renderOrder = 2; G.add(m); return { m, x, z }; });
 
+// P1: 3D rubble around every crack (mixed asphalt chunks + tilted broken plates), revealed with the crack (k > .25)
+const RUB_N = 16, RUB_P = 4, rubM = new THREE.MeshToonMaterial({ color: '#4c4852' }), rubM2 = new THREE.MeshToonMaterial({ color: '#6c6670' });
+const rubChunks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rubM, CRACKS.length * RUB_N), rubPlates = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), rubM2, CRACKS.length * RUB_P);
+rubChunks.castShadow = rubPlates.castShadow = true; rubChunks.receiveShadow = rubPlates.receiveShadow = true; G.add(rubChunks, rubPlates);
+const _rm = new THREE.Matrix4(), _rq = new THREE.Quaternion(), _re = new THREE.Euler(), _rp = new THREE.Vector3(), _rs = new THREE.Vector3();
+function rubble(kOfC) { CRACKS.forEach((c, i) => { const k = kOfC(c.x, c.z), u = sstep(.25, .75, k), sz = c.m.geometry.parameters.width, y0 = c.m.position.y + .01;
+  for (let j = 0; j < RUB_N; j++) { const n = i * 31 + j, a = H(n) * PI * 2, r = sz * (.08 + .34 * Math.sqrt(H(n + 7))), big = j < 4, s = u * (big ? .1 + .08 * H(n + 3) : .025 + .045 * H(n + 3)) * Math.min(1.4, sz / 5);
+    _rp.set(c.x + Math.cos(a) * r, y0 + s * .45, c.z + Math.sin(a) * r); _re.set(H(n + 1) * 3, H(n + 2) * 3, H(n + 4) * 3); _rq.setFromEuler(_re); _rs.set(s * 1.3, s * (.6 + .5 * H(n + 5)), s); _rm.compose(_rp, _rq, _rs); rubChunks.setMatrixAt(i * RUB_N + j, _rm); }
+  for (let j = 0; j < RUB_P; j++) { const n = i * 17 + j + 500, a = j / RUB_P * PI * 2 + H(n) * .8, r = sz * (.1 + .12 * H(n + 1)), w = u * sz * .1;
+    _rp.set(c.x + Math.cos(a) * r, y0 + .02 * u + .04 * u * H(n + 2), c.z + Math.sin(a) * r); _re.set((H(n + 3) - .5) * .7, a, (H(n + 4) - .5) * .6); _rq.setFromEuler(_re); _rs.set(w, .05 * u, w * .8); _rm.compose(_rp, _rq, _rs); rubPlates.setMatrixAt(i * RUB_P + j, _rm); } });
+  rubChunks.instanceMatrix.needsUpdate = rubPlates.instanceMatrix.needsUpdate = true; rubChunks.computeBoundingSphere(); rubPlates.computeBoundingSphere(); }
+
 // ======================= PARK =======================
 const park = new THREE.Group(); G.add(park);
 plane(-6, 26, 6, 34, .008, SM('#ffffff', { map: lawnTex, roughness: 1 }), park).material.map.repeat.set(1 / 32, 1 / 28);
@@ -462,7 +474,7 @@ const offM = new THREE.MeshStandardMaterial({ color: '#ffffff', map: officeTex, 
 const MOODS = {
   morning: { L: { keyDir: [9, 4.5, 6], keyCol: '#ffc890', keyI: 3.0, hemiSky: '#b0b8f0', hemiGround: '#4a4a3a', hemi: .5, rimA: '#ffb36b', rimAI: 1.0, rimB: '#8fb6ff', rimBI: .9, exp: 1.02, con: 1.18, sat: 1.18, tint: [1.03, 1, .97], vig: .28, env: .2, shadowR: 18, bloomS: .3 },
     I: { sky: 'morning', sun: [130, 40, 60], sunC: '#ffd0a0', win: .1, lamp: 0, stars: 0 } },
-  day: { L: { keyDir: [-6, 9, 6], keyCol: '#fff2dc', keyI: 3.1, hemiSky: '#c6d8ff', hemiGround: '#5a6a4a', hemi: .55, rimA: '#ffd0a0', rimAI: .9, rimB: '#9fd0ff', rimBI: .9, exp: 1.02, con: 1.16, sat: 1.18, tint: [1, 1, 1], vig: .24, env: .3, shadowR: 18, bloomS: .22 },
+  day: { L: { keyDir: [-8.5, 5.2, 5.5], keyCol: '#fff0d4', keyI: 3.5, hemiSky: '#b8ccff', hemiGround: '#46543a', hemi: .36, rimA: '#ffc890', rimAI: 1.7, rimB: '#8fc4ff', rimBI: 1.5, rimDirA: [-4.5, 2.2, -8], rimDirB: [4.5, 2.6, -8], exp: 1.0, con: 1.26, sat: 1.2, tint: [1.02, 1, .98], vig: .32, env: .22, shadowR: 18, bloomS: .22 },   // P2: lower sun (long shadows), less fill, stronger rims
     I: { sky: 'day', sun: [-70, 110, 80], sunC: '#fff6dc', win: 0, lamp: 0, stars: 0 } },
   golden: { L: { keyDir: [-10, 3.2, 4], keyCol: '#ff9a4a', keyI: 3.3, hemiSky: '#b898e0', hemiGround: '#4a2a2a', hemi: .36, rimA: '#ff8a4a', rimAI: 1.5, rimB: '#9a7bff', rimBI: 1.3, exp: 1.0, con: 1.22, sat: 1.25, tint: [1.06, .97, .92], vig: .34, env: .15, shadowR: 18, bloomS: .42 },
     I: { sky: 'golden', sun: [-150, 30, 60], sunC: '#ffb060', win: .5, lamp: .5, stars: 0 } },
@@ -518,7 +530,7 @@ api.update = (t, fromLink = false) => {
   const kOf = (ov) => (x, z) => clamp(ov ?? g10) * mask(x, z);
   const key = [g10, fr, fa, p.lean, p.crack, p.lampBend, p.roofSag, p.binFlat, p.carCrush, p.busCrush, p.wireSag, p.treeDroop, p.mailBend, p.fenceLean];
   if (changed('dmg', key)) {
-    const kc = kOf(p.crack); for (const c of CRACKS) { const k = kc(c.x, c.z); c.m.visible = k > .01; c.m.material.alphaTest = 1 - Math.min(.98, k * .98 + .01); }
+    const kc = kOf(p.crack); for (const c of CRACKS) { const k = kc(c.x, c.z); c.m.visible = k > .01; c.m.material.alphaTest = 1 - Math.min(.98, k * .98 + .01); } rubble(kc);
     for (const s of SLABS) { const k = kc(s.x, s.z); s.s.visible = k > .3; const u = sstep(.3, .8, k); s.s.rotation.set((H(s.i) - .5) * .5 * u, H(s.i + 1) * .4, (H(s.i + 2) - .5) * .4 * u); s.s.position.y = u * .06; }
     const kl = kOf(p.lampBend); for (const l of LAMPS) { const k = kl(l.x, l.z); l.piv.rotation.set(-l.s * k * 1.25 * (.8 + H(l.x) * .3), 0, (H(l.x + 1) - .5) * k * .6); l.piv.scale.y = 1 - k * .15; l.pool.visible = k < .5; }
     const kr = kOf(p.roofSag); for (const L of DAMAGEABLE) { if (!L.roof) continue; const k = kr(L.x, L.zc), g = L.roof.geometry.attributes.position, b = L.base, { L: len, ph } = L.roof.userData.dims;

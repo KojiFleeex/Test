@@ -241,7 +241,7 @@ const crackP = P_(3, () => FX(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new 
   transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })), 2));
 function floorCracks(pos, t, t0, o = {}) { const a = t - t0; if (a < 0) return; const m = crackP.get(); if (!m) return; const p = P(pos), s = o.size || 1;
   m.rotation.set(-PI / 2, 0, (o.seed || 0) * 1.7); m.position.set(p.x, p.y + .013, p.z); m.scale.set(2.2 * s, 2.2 * s, 1); const u = m.material.uniforms;
-  u.map.value = crackTexes[(o.seed || 0) % 2]; u.uR.value = 1.1 * easeOut(clamp(Math.floor(a * 30) / 30 / .18)); u.uA.value = o.opacity ?? 1; m.visible = true;   // R3: grows outward over ~6 frames
+  u.map.value = crackTexes[(o.seed || 0) % 2]; u.uR.value = 1.1 * easeOut(clamp(Math.floor(a * 30) / 30 / .26)); u.uA.value = o.opacity ?? 1; m.visible = true;   // R3: grows outward over ~6 frames
   if (o.burst !== false && a < 1.2) dustPuff(pos, t, t0, .45 * s, { chips: true, life: .8 }); }   // R3: splinter/dust burst at the contact point
 
 // ---------- 5) drops: teardrops (inked, from the approved clip), crown droplets, splat decals ----------
@@ -277,8 +277,12 @@ function sweatDrops(headPos, t, t0, heavy = true, o = {}) {
       if (fa < th) { const d = dropP.get(); if (!d) continue; const v = g * fa; d.position.set(p0.x, p0.y - .5 * g * fa * fa, p0.z); d.rotation.set(0, 0, 0); const st = 1 + Math.min(2.6, v * .12); d.scale.set(sz / Math.sqrt(st), sz * st, sz / Math.sqrt(st)); d.visible = true;
         if (v > 3) strokes.add([d.position.clone().add(V(0, sz * 2, 0)), d.position.clone().add(V(0, sz * 2 + Math.min(.35, v * .02), 0))], sz * .35, SPLASH, .55); }
       else splash(V(p0.x, fy, p0.z), fa - th, sz, seed + i * 7, o.decal !== false);
-    } else { const life = .62, g = -4.2; if (a > life) continue; const d = dropP.get(); if (!d) continue;
+    } else { const hasF = o.floorY != null, life = hasF ? 1.4 : .62, g = o.g ? -o.g / 7.8 : -12.6; if (a > life) continue;   // P3: 10G fly-off drops fall 3x faster
       const p0 = W(side * r * .86, r * (.25 + .35 * h2), r * .35), v0 = V(side * (.8 + .2 * h) * cs + .3 * sn, .5 + .35 * h2, -side * .8 * sn + .3 * cs).multiplyScalar(.85);
+      if (hasF) { const A2 = .5 * g, B = v0.y, Cc = p0.y - fy, disc = B * B - 4 * A2 * Cc, ta = disc > 0 ? (-B - Math.sqrt(disc)) / (2 * A2) : 1e9;   // hits the floor -> flat splat
+        if (a >= ta) { splash(V(p0.x + v0.x * ta, fy, p0.z + v0.z * ta), a - ta, .045 * r / .33, seed + i * 7, o.decal !== false); continue; } }
+      else if (a > .62) continue;
+      const d = dropP.get(); if (!d) continue;
       d.position.copy(p0).addScaledVector(v0, a); d.position.y += .5 * g * a * a; const vel = v0.clone(); vel.y += g * a; d.quaternion.setFromUnitVectors(V(0, 1, 0), vel.normalize().negate());
       const k = sm(a / .06) * (1 - sm((a - (life - .2)) / .2)), sz = .04 * k * r / .33; d.scale.set(sz, sz * (1 + .25 * Math.min(1, a * 3)), sz); d.visible = k > .01; }
   }

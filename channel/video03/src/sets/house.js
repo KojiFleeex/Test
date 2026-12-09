@@ -226,7 +226,7 @@ WB(-6, CU + .18, -4, 6, CU + .2, 4, edgeM, gCeilU).visible = false;
 const ZS = [[-.28, 0], [-.08, 0], [-.06, .35], [.06, .35], [.08, 0], [.28, 0], [.24, .55], [.3, .75], [.32, .95], [.62, 1.45], [.72, 1.62], [.58, 1.74], [.46, 1.6], [.32, 1.18], [.34, 1.4], [.3, 1.62], [.18, 1.75],
   [.08, 1.78], [.18, 1.98], [.02, 1.9], [.07, 2.1], [-.12, 1.86], [-.04, 1.84], [-.12, 1.78], [-.26, 1.7], [-.34, 1.5], [-.32, 1.18], [-.46, 1.6], [-.58, 1.74], [-.72, 1.62], [-.62, 1.45], [-.32, .95], [-.3, .75], [-.24, .55]].map(([x, y]) => [x, y - 1.05]);
 const holePts = (k, rag, seed) => ZS.map(([x, y], i) => { const j = 1 + rag * (H(seed + i) - .3); return [x * k * j, y * k * j]; });   // plan coords: +y of the silhouette -> -z
-const DEF = { time: 'day', view: 'auto', hide: [], show: [], town: true, door: 0, backDoor: 0, bedSag: 0, sagAt: [2, -2.8], bedBreak: 0, floorCrack: 0, crackAt: [2, -1.5],
+const DEF = { time: 'day', view: 'auto', hide: [], show: [], town: true, door: 0, backDoor: 0, bedSag: 0, sagAt: [2, -2.1], bedBreak: 0, floorCrack: 0, crackAt: [2, -1.5],
   ceilHole: 0, holeAt: [3, .8], roofHole: null, burst: 0, porchHole: 0, stairHits: 0, kitchenSag: 0, flip: 0, stove: 1, lamps: null };
 let P = { ...DEF };
 function rebuildCeil(k, hx, hz) {
@@ -423,7 +423,7 @@ const blGeo = new THREE.BoxGeometry(1.32, .05, 1.35, 8, 1, 16); const blBase = b
 const blanket = add(new THREE.Mesh(blGeo, SM('#ffffff', { map: blTex, side: THREE.DoubleSide })), bedG);
 const pillow = rbox(.7, .14, .38, SM('#fff6e6'), 0, 0, 0, .07, bedG);
 const SAGW = { k: 0, x: 2, z: -2.8, v: 0 };
-const dropAt = (x, z) => { const s = SAGW.k * .25 * Math.exp(-((x - SAGW.x) ** 2) / .5 - ((z - SAGW.z) ** 2) / .6); const v = SAGW.v * Math.max(0, 1 - Math.abs(z - BZm) / (BL / 2)); return s + v; };
+const dropAt = (x, z) => { const s = SAGW.k * .25 * Math.exp(-((x - SAGW.x) ** 2) / .5 - ((z - SAGW.z) ** 2) / 2.2);   /* P4: wide trough under the whole body */ const v = SAGW.v * Math.max(0, 1 - Math.abs(z - BZm) / (BL / 2)); return s + v; };
 const mTopLocal = (x, z) => FU + LEG + .12 + MTH - dropAt(x, z);
 function applyBed(sag, brk, sx, sz) {
   SAGW.k = clamp(sag) * (1 - sstep(.4, .6, brk) * .5); SAGW.x = sx; SAGW.z = sz; const snap = sstep(.35, .55, brk); SAGW.v = snap * .3 + sstep(.3, .45, brk) * .04;

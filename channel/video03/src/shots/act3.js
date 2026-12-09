@@ -1,3 +1,4 @@
+import upgradeVoid from '../sets/inside.js';   // P1: real inside-Zed set for Body cutaways
 // ACT 3 — S16..S22 (VO lines 34-51 + ~1 s end beat) — OWNER: ACT3. Contract: build(S) -> [ { start, name, fx, fn(T, t) } ].
 // All times from S.Ls / S.Le / S.W / S.gap (vo_lines.json + words.json). Act 3 starts at S.gap(33) (= ACT2's last cut).
 // Continuity in: park / outdoor gym, YEAR 1, 10G still on (g10 1). Gravity returns at line 38 (reverse shockwave) -> golden
@@ -9,6 +10,7 @@
 //   ladder         very tall ladder against N3's facade (S20-S22)   chute   parachute + note popping out of the box (S21-S22)
 //   floaters       floating debris when gravity switches off (S22)
 export default function build(S) {
+  upgradeVoid(S);
   const { V, sets: { H, T, V: VS }, chars: { zed, body, mom, pete, brock, plum, biscuit, crowd }, fx, cue, THREE, core } = S;
   const TX = fx.text, MG = fx.mg, PI = Math.PI;
   const { Ls, Le, W, gap, seg, SS, L } = S;
@@ -93,7 +95,7 @@ export default function build(S) {
     pigeons.forEach((p, i) => { const a = hsh(i + 1) * PI * 2, el = .25 + hsh(i + 2) * .6, sp = 4 + hsh(i + 3) * 3, dd = age > 0 ? sp * age + .9 * age * age : 0;
       const x = cc[0] + Math.cos(a) * (.6 + hsh(i + 4) * 1.4 + dd), z = cc[2] + Math.sin(a) * (.6 + hsh(i + 4) * 1.4 + dd), y = cc[1] + (age > 0 ? dd * el : 0);
       p.g.visible = true; p.g.position.set(x, y, z); p.g.rotation.set(age > 0 ? -.3 : 0, PI / 2 - a, 0); p.g.scale.setScalar(o.scale || 1.3);
-      const fl = age > 0 ? Math.sin(Math.floor(t * 12) * 2.1 + i) * 1.0 : .05; p.wings.forEach((w, s) => { w.rotation.z = (s ? -1 : 1) * fl; }); }); };
+      const fl = age > 0 ? Math.sin(Math.floor(t * 24) / 24 * PI * 2 * 7.5 + i * 1.7) * 1.05 : .05; /* P4: real 7.5 Hz flap cycle */ p.wings.forEach((w, s) => { w.rotation.z = (s ? -1 : 1) * fl; }); }); };
 
   // ---------- ladder (leans on N3's facade; N3 front wall z -11, deck y 6.2, parapet top 7.15) ----------
   const ladder = own(new THREE.Group()); T.group.add(ladder);
@@ -126,14 +128,28 @@ export default function build(S) {
     note.visible = o.note !== false; const nk = clamp(k * 2.5); note.position.set(.05 + .25 * nk, .2 + .55 * out3(nk), .12); note.rotation.set(-.3 + .1 * Math.sin(t * 7), .4 * Math.sin(t * 3), .15 * Math.sin(t * 5)); };
 
   // ---------- floaters: debris drifting up when gravity switches off ----------
-  const NFL = 26, floaters = own(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), TM('#ffffff', { flatShading: true }), NFL)); floaters.castShadow = true; floaters.frustumCulled = false; core.scene.add(floaters);
-  { const cols = ['#c86a4a', '#8a8090', '#e8d8b0', '#6a5a7a', '#ffcf6a', '#4ab04a']; for (let i = 0; i < NFL; i++) floaters.setColorAt(i, new THREE.Color(cols[i % cols.length])); floaters.instanceColor.needsUpdate = true; }
+  const NFL = 34, floaters = own(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), TM('#ffffff', { flatShading: true }), NFL)); floaters.castShadow = true; floaters.frustumCulled = false; core.scene.add(floaters);
+  { const cols = ['#b8503a', '#8a8090', '#e8d8b0', '#6a5a7a', '#ffcf6a', '#4ab04a', '#d0644a']; for (let i = 0; i < NFL; i++) floaters.setColorAt(i, new THREE.Color(cols[i % cols.length])); floaters.instanceColor.needsUpdate = true; }
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), p4 = V(0, 0, 0), s4 = V(1, 1, 1);
   const floatUp = (c, t, t0, o = {}) => { const cc = A(c), age = Math.max(0, t - t0), r = o.r || 4; floaters.visible = true;
     for (let i = 0; i < NFL; i++) { const a = hsh(i + 7) * PI * 2, rr = r * (.2 + .8 * hsh(i + 8)), del = hsh(i + 9) * .8, ag = Math.max(0, age - del);
       p4.set(cc[0] + Math.cos(a) * rr + Math.sin(t * .7 + i) * .1, cc[1] + .05 + ag * ag * .35 + ag * .3, cc[2] + Math.sin(a) * rr);
-      e4.set(ag * (1 + hsh(i)), ag * 1.3 * hsh(i + 1), i); q4.setFromEuler(e4); const sz = .05 + .09 * hsh(i + 3); s4.set(sz * 1.6, sz * .5, sz); m4.compose(p4, q4, s4); floaters.setMatrixAt(i, m4); }
+      if (o.avoid) { const dx = p4.x - o.avoid[0], dz = p4.z - o.avoid[2], dd = Math.hypot(dx, dz), R0 = .6;   // P2: keep debris out of Zed's body
+        if (dd < R0 && p4.y > o.avoid[1] - .2 && p4.y < o.avoid[1] + 2.0) { const f = R0 / Math.max(dd, 1e-3); p4.x = o.avoid[0] + dx * f + (dd < 1e-3 ? R0 : 0); p4.z = o.avoid[2] + dz * f; } }
+      e4.set(ag * (1 + hsh(i)), ag * 1.3 * hsh(i + 1), i); q4.setFromEuler(e4);
+      const big = i % 5 === 0, sz = big ? .17 + .12 * hsh(i + 3) : .025 + .08 * hsh(i + 3) ** 1.5, sh = hsh(i + 4);   // P1: mixed sizes/shapes (big brick chunks, small bits, flat slivers)
+      if (big) s4.set(sz * 1.5, sz * .75, sz * .85); else if (sh < .4) s4.set(sz * 2.2, sz * .3, sz * .9); else s4.set(sz * 1.2, sz * .9, sz); m4.compose(p4, q4, s4); floaters.setMatrixAt(i, m4); }
     floaters.instanceMatrix.needsUpdate = true; };
+
+  // ---------- P1 shards: roof shingles + wood splinters flying out ballistically (pure fn of t) ----------
+  const NSH = 26, shards = own(new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), TM('#ffffff'), NSH)); shards.castShadow = true; shards.frustumCulled = false; core.scene.add(shards);
+  { const cols = ['#b04a3a', '#7a2e2e', '#c86a4a', '#d8a868', '#a8743a', '#5a3a2a']; for (let i = 0; i < NSH; i++) shards.setColorAt(i, new THREE.Color(cols[i % cols.length])); shards.instanceColor.needsUpdate = true; }
+  const shardBurst = (c, t, t0, o = {}) => { const cc = A(c), age = t - t0; if (age < 0 || age > (o.life || 2.6)) return; shards.visible = true; const g = o.g ?? 9.8, sp = o.speed ?? 6;
+    for (let i = 0; i < NSH; i++) { const a = hsh(i + 61) * PI * 2, up = .5 + hsh(i + 62) * 1.0, v = sp * (.5 + .7 * hsh(i + 63)), ag = Math.max(0, age - hsh(i + 64) * .08);
+      p4.set(cc[0] + Math.cos(a) * v * .6 * ag, cc[1] + up * v * ag - .5 * g * ag * ag, cc[2] + Math.sin(a) * v * .6 * ag);
+      e4.set(ag * 7 * (hsh(i) - .5), ag * 9 * hsh(i + 1), ag * 6 * (hsh(i + 2) - .5)); q4.setFromEuler(e4);
+      const wood = i % 6 >= 3, sz = (o.size || 1) * (.12 + .16 * hsh(i + 65)); if (wood) s4.set(sz * 2.6, sz * .22, sz * .4); else s4.set(sz * 1.4, sz * .12, sz); m4.compose(p4, q4, s4); shards.setMatrixAt(i, m4); }
+    shards.instanceMatrix.needsUpdate = true; };
 
   const reset0 = fx.reset; fx.reset = (...a) => { for (const o of hidden) o.visible = false; spN = 0; gu.fxImp.value = 0; return reset0(...a); };
 
@@ -168,7 +184,7 @@ export default function build(S) {
     return { b, r, grip: g };
   };
   const parkWatch = (t, o = {}) => {
-    crowd.pose({ people: watchers.map((w, i) => Object.assign({}, w, { phase: i * .7, eyes: o.eyes })) }, t);
+    crowd.pose({ people: watchers.map((w, i) => Object.assign({}, w, { phase: (i * 1.618) % 1 * 2.3, speed: .85 + .3 * ((i * .618) % 1), eyes: o.eyes })) }, t);
     plum.pose({ pos: tw(TBx + 2.2, 0, TBz - 3.2), rotY: -.6, pose: 'polite_flat', sag: 1, mouth: 'S' }, t);
     biscuit.pose({ pos: tw(TBx + 1.4, 0, TBz - 3.6), rotY: -.4, pose: 'lie_flat', sag: 1 }, t);
   };
@@ -208,11 +224,11 @@ export default function build(S) {
     return (Tm, t) => {
       T.set({ time: 'day', g10: 1 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const strain = seg(t, gap(34), gap(34) + .4), sip = Math.sin(PI * seg(t, Ls(35) + .55, Le(35) + .05));
-      const { r } = wrestle(t, .06 * Math.sin(t * 20) * strain, { sweat: 1, bexpr: 'determined', beyes: 'squeeze', btrem: 1, sip: t > Ls(35) + .5 ? sip : 0, zexpr: 'skeptical' });
+      const { r } = wrestle(t, .045 * Math.sin(t * 11) * strain, { sweat: 1, bexpr: 'determined', beyes: 'squeeze', btrem: 1, sip: t > Ls(35) + .5 ? sip : 0, zexpr: 'skeptical' });
       parkWatch(t);
       const bh = brock.anchors.head.getWorldPosition(V(0, 0, 0));
       fx.sweatDrops(bh, t, gap(34) + .1, false, { r: .22, count: 4 });
-      TX.callout('BROCK: {r:110%}', Tm - .1, d, { style: 'tag', size: 54, anchor: bh, offset: [240, -60], in: 'pop' });
+      TX.callout('BROCK: {r:#%}', Tm - .1, d, { style: 'tag', size: 54, anchor: bh, offset: [240, -60], in: 'count', count: { from: 60, to: 110, dur: .9, delay: .1 }, hold: 'shake', plate: Math.floor(t * 8) % 2 ? '#a0141e' : '#3a1418' });   // P2: counts up, red stress flash + jitter
       if (t > Ls(35)) TX.callout('ZED: {c:HYDRATING}', t - Ls(35), d - (Ls(35) - gap(34)), { style: 'tag', size: 54, anchor: r.head.clone(), offset: [-260, -200], in: 'pop' });
       S.sfx('strain', gap(34) + .1); S.sfx('sip', Ls(35) + .6);
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c };
@@ -222,15 +238,16 @@ export default function build(S) {
     const c = twv(TBx + .05, .85, TBz - .1);
     const rig = S.keys([[0, { pos: tw(TBx + 1.6, .62, TBz + .2), look: tw(TBx, .9, TBz - .1), fov: 34 }], [d + .2, { pos: tw(TBx + 2.1, .5, TBz + .5), look: tw(TBx, 1.0, TBz - .1), fov: 44 }]]);
     return (Tm, t) => {
-      const brk = seg(t, tSlam, tSlam + 1.1);
+      const brk = seg(t, tSlam - .04, tSlam + 1.06);
       T.set({ time: 'day', g10: 1, tableBreak: brk }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const gone = t > tSlam + .03;
-      if (!gone) wrestle(t, t < tSlam ? -.2 * seg(t, s16c, tSlam) : -1, { sweat: 1, bexpr: 'panic', beyes: 'wide' });
+      if (!gone) wrestle(t, -.2 * seg(t, s16c, tSlam - .1) - .8 * SS(seg(t, tSlam - .1, tSlam + .02)), { sweat: 1, bexpr: 'panic', beyes: 'wide' });   // P1: 3 breakdown frames, no pop
       else { poseBrockFly(t); zed.pose({ pos: zedSeat, rotY: PI, pose: 'sit', seatH: .45, prop: 'glass', propHand: 'L', eyes: 'half', expr: 'happy', mouth: 'S',
         handR: { p: [0, .82, .55], f: 'g', pole: [1, -1, -.3] }, hit: tSlam, hitAmp: .5 }, t); zshadow(zedSeat, .9); }
       parkWatch(t);
       const g = twv(TBx, .79, TBz);
       fx.shockLines(g, t, tSlam, { size: 1.6, color: '#fff2a0' }); fx.dustPuff(twv(TBx, 0, TBz), t, tSlam, 1.8);
+      shardBurst(g, t, tSlam, { speed: 6, size: 1.0 }); S.sfx('bass_hit', tSlam);   // P4: splinters ON the contact frame
       fx.speedLines(g, t, 1 - seg(t, tSlam + .05, tSlam + .35), { mode: 'radial', center: g, clear: .18 });
       if (t >= tSlam) TX.callout('SLAM!', t - tSlam, d, { in: 'slam', style: 'red', size: 230, at: [.5, .2], hold: 'shake' });
       impactFrame(t, tSlam); S.flash(t, [tSlam], .35);
@@ -243,7 +260,7 @@ export default function build(S) {
     const rig = S.keys([[0, { pos: tw(TBx - 1.5, 2.2, TBz - 1.5), look: tw(TBx + 1.0, 3.0, TBz + 4.0), fov: 48 }],
       [tSplash - s16d, { pos: tw(TBx - .5, 2.4, TBz + 2.5), look: tw(px - .3, .8, pond.z - 1.0), fov: 44 }], [d + .3, { pos: tw(TBx + .5, 2.0, TBz + 4.5), look: tw(px - .6, .4, pond.z - .4), fov: 38 }]]);
     return (Tm, t) => {
-      T.set({ time: 'day', g10: 1, tableBreak: seg(t, tSlam, tSlam + 1.1) }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
+      T.set({ time: 'day', g10: 1, tableBreak: seg(t, tSlam - .04, tSlam + 1.06) }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const bp = poseBrockFly(t, 'O');
       zed.pose({ pos: zedSeat, rotY: PI - .5, pose: 'sit', seatH: .45, prop: 'glass', propHand: 'L', eyes: 'half', expr: 'happy', mouth: 'S',
         handR: { p: [.25, .5, .3], f: 'g', pole: [1, -1, -.3] } }, t); zshadow(zedSeat, .9);
@@ -344,7 +361,7 @@ export default function build(S) {
       if (t > tL) fx.speedLines([0, 1], t, 1 - seg(t, tL + .5, tL + .9), { density: 1.3 });
       if (t > W(40, 'hop')) TX.callout('ONE JUMP', t - W(40, 'hop'), tL - W(40, 'hop') + .4, { style: 'white', size: 110, at: [.27, .17], in: 'type', out: 'whip' });
       impactFrame(t, tCeil, 2);
-      S.sfx('boing', tL); S.sfx('crash', tCeil);
+      S.sfx('boing', tL); S.sfx('crash', tCeil); S.sfx('bass_hit', tCeil); S.sfx('wood_crack', tRoof);
       const fc = t < tL ? head : hwv(3, 5.5, .8);
       S.lights.focus(fc); S.cam(rig, Tm, S.impact(t, tCeil, .025)); return { focus: fc };
     };
@@ -359,6 +376,8 @@ export default function build(S) {
       zed.pose({ pos: [rug[0], zedUpY(t), rug[2]], rotY: .35, pose: 'jump', jumpH: 0, eyes: 'wide', expr: 'panic', mouth: cue.mouth(t, 'zed', 'O'), ones: true }, t);
       fx.plasterFall(hr, t, tRoof, { floorY: 0, count: 10, size: 1.8, color: '#7a4a5a', g: 9.8 });
       fx.dustPuff(hr, t, tRoof, 2.2, { chips: true });
+      shardBurst(hr, t, tRoof, { speed: 7, size: 1.3 });   // P1: shingles + splinters
+      for (let i = 0; i < 4; i++) fx.dustPuff(hr.clone().add(V(Math.cos(i * 1.7) * 1.1, .2 + .3 * i, Math.sin(i * 1.7) * 1.1)), t, tRoof + .05 + .06 * i, 1.1 + .3 * (i % 2), { chips: false, color: i % 2 ? '#f4e6d8' : '#e8d0c0' });
       fx.speedLines([0, 1], t, .9, { density: 1.2, center: p, clear: .12 });
       S.cam(rig, Tm, S.impact(t, s18b + .02, .018));
       trailAt(path, t, .35, 1.0); sparkle(p, t, { n: 10, r: [.8, 1.5, .8], size: .35, seed: 9 });
@@ -468,6 +487,10 @@ export default function build(S) {
   const DK = T.anchors.roofDeck, DY = DK.y;                 // deck centre (636.5, 6.2, -15)
   const petePos = [DK.x - .2, DY, DK.z + 2.4], zDeck = [DK.x - 1.4, DY, DK.z - .6];
   const chimTop = A(P2);
+  // P3 rooftop acting: Pete never stands still - slow weight shift (hips + lean) and curious head tilts
+  const peteLife = (t, k = 1) => ({ hipY: -.03 * k * (.5 + .5 * Math.sin(t * 1.25)), lean: .06 * k * Math.sin(t * 1.25 + .6),
+    look: [.16 * k * Math.sin(t * .83 + 1.1), -.05 + .07 * k * Math.sin(t * 1.9)] });
+  const zHead = (p, h = 1.2) => [p[0], p[1] + h, p[2]];
   const deckState = (o = {}) => { H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: o.shadowR || 22 }); };
   add(gap(42), 'S20a landing + package', 'exteriorDay', d => {
     const c = V(DK.x - .4, DY + 1.6, DK.z - 1.2);
@@ -478,7 +501,7 @@ export default function build(S) {
       if (t < tLand) p = poseFly(t, { upright: .7 });
       else { const r = zed.pose({ pos: chimTop, rotY: .9, from: 'jump', to: 'stand', t0: tLand, dur: .5, hit: tLand, hitAmp: 1.4, eyes: 'open', expr: 'happy', mouth: cue.mouth(t, 'zed', 'S') }, t); p = r.head.clone(); zshadow(chimTop, .9); }
       showLadder();
-      pete.pose({ pos: petePos, rotY: -2.3, pose: t > Ls(43) ? 'offer' : 'carry', boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy', eyes: t > Ls(43) ? 'happy' : 'open' }, t);
+      pete.pose({ pos: petePos, rotY: -2.3, from: 'carry', to: 'offer', t0: Ls(43) - .1, dur: .45, boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy', eyes: t > Ls(43) ? 'happy' : 'open' }, t);
       fx.dustPuff(P2, t, tLand, 1.0); fx.shockLines(P2, t, tLand, { size: 1.0 }); impactFrame(t, tLand, 2); S.flash(t, [tLand], .2);
       if (t < tLand) fx.speedLines(flyVel(t), t, .6, { center: p, clear: .2 });
       if (t > Ls(43)) TX.callout('"Package for {y:Zed!}"', t - Ls(43), Le(43) - Ls(43) + .4, { style: 'white', size: 70, anchor: pete.anchors.head.getWorldPosition(V(0, 0, 0)), offset: [240, -150], in: 'pop' });
@@ -495,29 +518,67 @@ export default function build(S) {
       deckState(); S.use('T', t);
       zed.pose({ pos: chimTop, rotY: .9, pose: 'stand', eyes: 'open', expr: 'skeptical', mouth: 'S', gaze: [.4, -.4] }, t); zshadow(chimTop, .9);
       showLadder();
-      pete.pose({ pos: petePos, rotY: -2.75, pose: 'offer', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, t);
+      pete.pose(Object.assign({ pos: petePos, rotY: -2.75, pose: 'offer', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
       const hd = pete.anchors.head.getWorldPosition(V(0, 0, 0));
       sparkle(hd.clone().add(V(0, .2, 0)), t, { n: 10, r: [.6, .5, .6], size: .2, seed: 29 });
       TX.callout('PETE  {y:DELIVERY #5}', t - Ls(44), d, { style: 'tag', size: 56, anchor: hd, offset: [-320, -140] });
-      if (t > tF) TX.callout('ALWAYS FINDS {y:A WAY}', t - tF, d - (tF - gap(43)), { style: 'white', size: 92, at: [.5, .85], in: 'pop' });
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c, fx: T.fxWide };
+    };
+  });
+  // P3 reaction: Zed side-eyes Pete on "always finds a way" (line-relative)
+  add(W(44, 'always') - .1, 'S20b2 zed reaction', 'exteriorDay', d => {
+    const t0 = W(44, 'always') - .1, tF = W(44, 'always'), hz = zHead(chimTop);
+    const rig = S.glide({ p: hz, dist: 2.6, yaw: .9 + .5, dy: .1, screen: [.4, .52], fov: 36 }, { dist: 2.0, yaw: .9 + .3, dy: .2 }, 0, d + .3);
+    return (Tm, t) => {
+      deckState(); S.use('T', t);
+      const r = zed.pose({ pos: chimTop, rotY: .9, pose: 'stand', eyes: t > tF + .5 ? 'half' : 'open', expr: 'skeptical', mouth: t > tF + .9 ? 'L' : 'S', gaze: [.7, -.3],
+        look: [.25 * S.SS(seg(t, t0 + .15, t0 + .6)), -.08 * S.SS(seg(t, tF + .5, tF + .9))] }, t); zshadow(chimTop, .9);
+      showLadder(); pete.pose(Object.assign({ pos: petePos, rotY: -2.75, pose: 'offer', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
+      TX.callout('ALWAYS FINDS {y:A WAY}', t - tF, d - (tF - t0), { style: 'white', size: 92, at: [.5, .85], in: 'pop' });
+      S.lights.focus(r.head); S.cam(rig, Tm); return { focus: r.head.clone(), fx: T.fxWide };
     };
   });
   const tHop = gap(44) + .15, tHopL = tHop + .55;
   add(gap(44), 'S20c how did you get up here', 'exteriorDay', d => {
     const c = V((chimTop[0] + petePos[0]) / 2, DY + 1.1, (chimTop[2] + petePos[2]) / 2 + .3);
-    const rig = S.keys([[0, { pos: [c.x - 1.5, c.y + .6, c.z + 6.5], look: A(c), fov: 42 }], [d + .3, { pos: [c.x + .8, c.y + .2, c.z + 5.4], look: A(c), fov: 42 }]]);
+    const rig = S.keys([[0, { pos: [c.x - 1.5, c.y + 1.4, c.z + 6.8], look: A(c), fov: 42 }], [(tHopL - gap(44)) + .2, { pos: [c.x - .6, c.y + .5, c.z + 5.6], look: [c.x - .3, c.y - .1, c.z], fov: 40 }],
+      [d + .3, { pos: [c.x - .7, c.y + .5, c.z + 5.6], look: [c.x - .2, c.y, c.z], fov: 38 }]]);   // P3: crane down onto the landing, then push
     return (Tm, t) => {
       deckState(); S.use('T', t);
-      const k = seg(t, tHop, tHopL), zp = L3a(chimTop, zDeck, k); zp[1] += Math.sin(PI * k) * .7;
+      const k = S.SS(seg(t, tHop, tHopL)), zp = L3a(chimTop, zDeck, k); zp[1] += Math.sin(PI * seg(t, tHop, tHopL)) * .7;   /* P4: eased hop */
       const landed = t >= tHopL;
-      const r = zed.pose({ pos: zp, rotY: .6, pose: !landed && t > tHop ? 'jump' : 'stand', jumpH: 0, hit: tHopL, eyes: 'open', expr: 'skeptical', mouth: cue.mouth(t, 'zed', 'S'), gaze: [.5, 0] }, t);
+      const r = zed.pose({ pos: zp, rotY: .6, ...(landed ? { from: 'jump', to: 'stand', t0: tHopL, dur: .4 } : { from: 'stand', to: 'jump', t0: tHop - .06, dur: .22 }), hipY: -.09 * S.SS(seg(t, tHop - .25, tHop)) * (1 - seg(t, tHop, tHop + .08)), jumpH: 0, hit: tHopL, eyes: 'open', expr: 'skeptical', mouth: cue.mouth(t, 'zed', 'S'), gaze: [.5, 0] }, t);
       zshadow(landed ? zDeck : [zp[0], k > .5 ? DY : chimTop[1], zp[2]], .9, { lift: landed ? 0 : .3 });
       showLadder();
-      pete.pose({ pos: petePos, rotY: -1.3, pose: 'carry', boxDamage: 3, mouth: 'S', expr: 'happy' }, t);
-      fx.dustPuff(zDeck, t, tHopL, .6);
+      pete.pose(Object.assign({ pos: petePos, rotY: -1.3, pose: 'carry', boxDamage: 3, mouth: 'S', expr: 'happy', hit: tHopL, hitAmp: .4 }, peteLife(t)), t);
+      fx.dustPuff(zDeck, t, tHopL, .6); S.sfx('thud_heavy', tHopL, -8);
       if (t > Ls(45)) TX.callout('"How did you get {c:up here?}"', t - Ls(45), Le(45) - Ls(45) + .4, { style: 'white', size: 64, anchor: r.head.clone(), offset: [-260, -180], in: 'pop' });
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c, fx: T.fxWide };
+    };
+  });
+  // P3 reactions inside the slow line 45: Pete grins + tilts his head, then push in on Zed for "get up here?"
+  add(W(45, 'you') - .12, 'S20c2 pete grin', 'exteriorDay', d => {
+    const t0 = W(45, 'you') - .12, hp = [petePos[0], DY + 1.55, petePos[2]];
+    const rig = S.glide({ p: hp, dist: 2.9, yaw: -1.3 - .25, dy: -.05, screen: [.58, .5], fov: 36 }, { dist: 2.3, yaw: -1.3 - .05, dy: .05 }, 0, d + .3);
+    return (Tm, t) => {
+      deckState(); S.use('T', t);
+      zed.pose({ pos: zDeck, rotY: .6, pose: 'stand', eyes: 'open', expr: 'skeptical', mouth: cue.mouth(t, 'zed', 'S'), gaze: [.5, 0] }, t); zshadow(zDeck, .9);
+      showLadder();
+      const lf = peteLife(t, 1.4), tilt = S.SS(seg(t, t0 + .2, t0 + .55)) - S.SS(seg(t, t0 + .75, t0 + 1.0)) * .4;
+      const r = pete.pose(Object.assign({ pos: petePos, rotY: -1.3, pose: 'carry', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: tilt > .5 ? 'happy' : 'open' }, lf,
+        { look: [lf.look[0] + .3 * tilt, lf.look[1] - .12 * tilt] }), t);
+      S.lights.focus(r.head); S.cam(rig, Tm); return { focus: r.head.clone(), fx: T.fxWide };
+    };
+  });
+  add(W(45, 'get') - .12, 'S20c3 zed up here', 'exteriorDay', d => {
+    const hz = zHead(zDeck);
+    const rig = S.glide({ p: hz, dist: 2.7, yaw: .6 + .45, dy: .2, screen: [.42, .5], fov: 36 }, { dist: 1.9, yaw: .6 + .25, dy: .1 }, 0, d + .3);
+    return (Tm, t) => {
+      deckState(); S.use('T', t);
+      const r = zed.pose({ pos: zDeck, rotY: .6, pose: 'stand', eyes: 'open', expr: 'skeptical', mouth: cue.mouth(t, 'zed', 'S'), gaze: [.6, .05], look: [.12, .06 * Math.sin(t * 3)] }, t); zshadow(zDeck, .9);
+      showLadder(); pete.pose(Object.assign({ pos: petePos, rotY: -1.3, pose: 'carry', boxDamage: 3, mouth: 'S', expr: 'happy' }, peteLife(t)), t);
+      if (t < Le(45) + .4) TX.callout('"How did you get {c:up here?}"', t - Ls(45), Le(45) - Ls(45) + .4, { style: 'white', size: 64, anchor: r.head.clone(), offset: [-260, -180], in: 'pop' });
+      S.lights.focus(r.head); S.cam(rig, Tm); return { focus: r.head.clone(), fx: T.fxWide };
     };
   });
   const LX = 34, peteLadder = [600 + LX + .3, DY, -12.0];
@@ -530,10 +591,10 @@ export default function build(S) {
       deckState({ shadowR: 26 }); S.use('T', t);
       zed.pose({ pos: zDeck, rotY: .8, pose: 'stand', eyes: 'half', expr: 'skeptical', mouth: 'S' }, t); zshadow(zDeck, .9);
       showLadder(0, 0, 0, 0, .03 * Math.sin(t * 9) * (1 - seg(t, gap(45), gap(45) + 1.5)));
-      pete.pose({ pos: peteLadder, rotY: .25, pose: t > tF - .1 ? 'shrug' : 'carry', boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy' }, t);
-      if (t > Ls(46)) TX.callout('LADDER', t - Ls(46), d - (Ls(46) - gap(45)), { style: 'tag', size: 64, anchor: twv(LX, 3.2, -9.7), offset: [260, -60] });
-      if (t > tF) TX.callout('FRAGILE', t - tF, d - (tF - gap(45)), { style: 'stamp', in: 'stamp', size: 120, at: [.72, .2], tilt: [0, 0, 9] });
-      if (Tm > d * .45) TX.callout('7 m', Tm - d * .45, d * .55, { style: 'yellow', size: 70, anchor: twv(LX + .3, 2.0, -9.3), offset: [-240, 40] });
+      pete.pose(Object.assign({ pos: peteLadder, rotY: .25, from: 'carry', to: 'shrug', t0: tF - .2, dur: .4, boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy' }, peteLife(t)), t);
+      if (t > Ls(46)) TX.callout('LADDER', t - Ls(46), d - (Ls(46) - gap(45)), { style: 'tag', size: 64, anchor: twv(LX, 3.2, -9.7), offset: [260, -60], in: 'pop' });
+      if (t > tF) TX.callout('FRAGILE', t - tF, d - (tF - gap(45)), { style: 'stamp', in: 'stamp', size: 96, at: [.85, .1], tilt: [0, 0, 9] });
+      if (Tm > d * .45) TX.callout('7 m', Tm - d * .45, d * .55, { style: 'yellow', size: 70, anchor: twv(LX + .3, 2.0, -9.3), offset: [-240, 40], in: 'pop' });
       S.sfx('ladder_creak', gap(45) + .2); S.sfx('stamp', tF);
       S.lights.focus(top); S.cam(rig, Tm); return { focus: top, fx: T.fxWide };
     };
@@ -555,15 +616,28 @@ export default function build(S) {
       const wow = t > tOpen + .2;
       zed.pose({ pos: [b.x - .9, DY, b.z - .5], rotY: 1.0, pose: 'kneel', eyes: wow ? 'wide' : 'open', expr: wow ? 'panic' : 'skeptical', mouth: wow ? 'O' : 'S',
         handR: { p: [.1, .5, .5], f: 'g', pole: [1, -.5, 0] } }, t); zshadow([b.x - .9, DY, b.z - .5], .9);
-      pete.pose({ pos: [b.x + 1.0, DY, b.z - .7], rotY: -1.0, pose: 'stand', box: 'free', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, t);
+      pete.pose(Object.assign({ pos: [b.x + 1.0, DY, b.z - .7], rotY: -1.0, pose: 'stand', box: 'free', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
       placeBox();
       showChute([b.x, DY + .02, b.z], seg(t, tOpen, tOpen + 1.2), t, { rotY: .3 });
       showLadder();
       fx.dustPuff(b, t, tOpen, .5, { chips: false }); sparkle(b.clone().add(V(0, .6, 0)), t, { n: 12, r: [.5, .5, .5], size: .15, seed: 31 });
       if (t > tOpen + .4) TX.callout('"For when gravity is {r:OFF}"', t - (tOpen + .4), d - (tOpen + .4 - gap(46)), { style: 'white', size: 66, anchor: b.clone().add(V(.3, .8, .1)), offset: [-300, -140], in: 'pop' });
-      if (t > W(47, 'coming')) TX.callout('...?', t - W(47, 'coming'), 1.2, { style: 'yellow', size: 110, at: [.8, .2], in: 'pop', out: 'fade' });
-      S.sfx('parachute_flutter', tOpen); S.sfx('drumroll', gap(46));
+      S.sfx('parachute_flutter', tOpen); S.sfx('drumroll', gap(46)); S.sfx('sparkle', tOpen + .35, -4); S.sfx('reverse_whoosh', tOpen + .3, -12);   // P4: magic float under the hovering note
       const c = b.clone().add(V(0, .5, 0)); S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tOpen, .008)); return { focus: c, fx: T.fxWide };
+    };
+  });
+  // P3 reaction: Zed (kneeling at the box) looks from the parachute up to Pete - '...?'
+  add(W(47, 'coming') - .05, 'S21a2 zed ...?', 'exteriorDay', d => {
+    const tq = W(47, 'coming'), zp = [boxPos[0] - .9, DY, boxPos[2] - .5], hz = zHead(zp, .85);
+    const rig = S.glide({ p: hz, dist: 2.4, yaw: .25, dy: .25, screen: [.4, .55], fov: 36 }, { dist: 1.8, yaw: .45, dy: .3 }, 0, d + .3);
+    return (Tm, t) => {
+      deckState(); S.use('T', t); const b = V(...boxPos), up = S.SS(seg(t, tq + .1, tq + .5));
+      const r = zed.pose({ pos: zp, rotY: 1.0, pose: 'kneel', eyes: up > .5 ? 'half' : 'wide', expr: 'skeptical', mouth: up > .5 ? 'L' : 'O', gaze: [.6, .3 * up], look: [.2 * up, .25 * up],
+        handR: { p: [.1, .5, .5], f: 'g', pole: [1, -.5, 0] } }, t); zshadow(zp, .9);
+      pete.pose(Object.assign({ pos: [b.x + 1.0, DY, b.z - .7], rotY: -1.0, pose: 'stand', box: 'free', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
+      placeBox(); showChute([b.x, DY + .02, b.z], 1, t, { rotY: .3 }); showLadder();
+      TX.callout('...?', t - tq, 1.2, { style: 'yellow', size: 110, at: [.8, .2], in: 'pop', out: 'fade' });
+      S.lights.focus(r.head); S.cam(rig, Tm); return { focus: r.head.clone(), fx: T.fxWide };
     };
   });
   add(gap(47), 'S21b terms apply', 'exteriorDay', d => {
@@ -574,13 +648,26 @@ export default function build(S) {
       deckState(); S.use('T', t);
       zed.pose({ pos: [b.x - .9, DY, b.z - .5], rotY: 1.0, from: 'kneel', to: 'stand', t0: gap(47) + .1, dur: .6, eyes: 'half', expr: 'skeptical', mouth: 'S', gaze: [.6, .1] }, t);
       zshadow([b.x - .9, DY, b.z - .5], .9);
-      const r = pete.pose({ pos: pp, rotY: -.5, pose: 'thumbs_up', box: 'free', boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy' }, t);
+      const r = pete.pose(Object.assign({ pos: pp, rotY: -.5, pose: 'thumbs_up', box: 'free', boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy' }, peteLife(t, .7)), t);
       placeBox(); showChute([b.x, DY + .02, b.z], 1, t, { rotY: .3 }); showLadder();
       sparkle(r.handR.clone(), t, { n: 6, r: [.15, .15, .15], size: .2, seed: 37 });
       TX.callout('FREE WITH EVERY DELIVERY', t - Ls(48), tT - Ls(48), { style: 'green', size: 76, at: [.36, .16], in: 'pop' });
-      if (t > tT) TX.callout('*TERMS APPLY', t - tT, d - (tT - gap(47)), { style: 'tag', size: 46, at: [.3, .88], in: 'type' });
       S.sfx('ding', W(48, 'Free'));
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c, fx: T.fxWide };
+    };
+  });
+  // P3 reaction: hard cut to Zed's squint on "Terms apply"
+  add(W(48, 'Terms') - .08, 'S21b2 zed terms squint', 'exteriorDay', d => {
+    const tT = W(48, 'Terms'), zp = [boxPos[0] - .9, DY, boxPos[2] - .5], hz = zHead(zp);
+    const rig = S.glide({ p: hz, dist: 1.9, yaw: .35, dy: .05, screen: [.45, .5], fov: 34 }, { dist: 1.5, yaw: .5, dy: .02 }, 0, d + .3);
+    return (Tm, t) => {
+      deckState(); S.use('T', t); const b = V(...boxPos), sq = S.SS(seg(t, tT + .1, tT + .45));
+      const r = zed.pose({ pos: zp, rotY: 1.0, pose: 'stand', eyes: 'half', expr: 'skeptical', mouth: sq > .5 ? 'L' : 'S', gaze: [.6, .1], look: [.1 - .1 * sq, -.1 * sq] }, t); zshadow(zp, .9);
+      pete.pose(Object.assign({ pos: [b.x + 1.0, DY, b.z - .7], rotY: -.5, pose: 'thumbs_up', box: 'free', boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy' }, peteLife(t, .7)), t);
+      placeBox(); showChute([b.x, DY + .02, b.z], 1, t, { rotY: .3 }); showLadder();
+      TX.callout('*TERMS APPLY', t - tT, d - .08, { style: 'tag', size: 46, at: [.3, .88], in: 'type' });
+      S.sfx('record_scratch', tT, -10);
+      S.lights.focus(r.head); S.cam(rig, Tm); return { focus: r.head.clone(), fx: T.fxWide };
     };
   });
   const brockStreet = tw(37.5, -.12, -1.5);
@@ -595,7 +682,7 @@ export default function build(S) {
       showLadder();
       brock.pose({ pos: brockStreet, rotY: PI - .2, pose: 'wave', waveHz: 3, mouth: cue.mouth(t, 'brock', 'S'), expr: 'happy', sweat: .5, look: [0, .5] }, t);
       const bh = brock.anchors.head.getWorldPosition(V(0, 0, 0));
-      fx.sweatDrops(bh, t, gap(48) + .2, false, { r: .2, count: 2 });
+      fx.sweatDrops(bh, t, gap(48) + .2, false, { r: .2, g: 32.8, count: 2 });
       if (t > Ls(49)) TX.callout('"Respect, {y:noodle!}"', t - Ls(49), d - (Ls(49) - gap(48)), { style: 'white', size: 70, anchor: bh, offset: [250, -120], in: 'pop' });
       TX.callout('(still wet)', Tm - .2, d, { style: 'tag', size: 42, anchor: bh.clone().add(V(0, -.6, 0)), offset: [-230, 80] });
       const c = V(brockStreet[0], 1, brockStreet[2]);
@@ -631,10 +718,11 @@ export default function build(S) {
       const hd = poseZ22(t);
       tuftFloat(t, seg(t, W(50, 'gravity'), tOff));   // the tuft floats before his feet do
       const pl = ease.inCubic(seg(t, tOff + .2, tGrab + .6));
-      pete.pose({ pos: [P2.x + 3.3, DY + .9 * pl, P2.z + 2.8], rotY: -.9, pose: t > tOff + .2 ? 'react' : 'stand', box: 'none', mouth: 'S', expr: t > tOff + .2 ? 'surprised' : 'happy', shadow: 1 - seg(t, tOff, tOff + .5) }, t);
+      pete.pose({ pos: [P2.x + 3.3, DY + .9 * pl, P2.z + 2.8], rotY: -.9, from: 'stand', to: 'react', t0: tOff + .1, dur: .3, box: 'none', mouth: 'S', expr: t > tOff + .2 ? 'surprised' : 'happy', shadow: 1 - seg(t, tOff, tOff + .5) }, t);
       showChute([boxPos[0] + 2.4, DY + .02 + 1.2 * ease.inCubic(seg(t, tOff, tOff + 1.6)), boxPos[2] + .4], 1, t, { rotY: .3, note: false });
       showLadder();
-      if (t > tOff - .2) floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4 });
+      if (t > tOff - .2) floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4, avoid: A(zed.root.getWorldPosition(V(0, 0, 0))) });
+      for (let i = 0; i < 3; i++) fx.dustPuff(V(P2.x + .5 + i * 1.1, DY, P2.z + 1.4 + (i % 2) * .9), t, tOff - .1 + .07 * i, .9 + .4 * (i % 2), { chips: true });   // P1: dust under the lift-off
       sparkle(hd, t, { n: 16, r: [1.6, 1.2, 1.6], size: .25, seed: 41, rise: .8 });
       if (t > W(50, 'Next')) TX.callout('NEXT TIME...', t - W(50, 'Next'), tOff - W(50, 'Next'), { style: 'white', size: 90, at: [.05, .12], align: 'left', in: 'type' });
       if (t > tOff) { TX.callout('0G?!', t - tOff, d - (tOff - gap(49)), { style: 'cyan', size: 190, at: [.75, .2], in: 'slam', hold: 'wiggle' }); fx.speedLines([0, 1], t, .35 * (1 - seg(t, tOff, tOff + 1.2))); }
@@ -656,9 +744,9 @@ export default function build(S) {
       orientAt(pete, pete.rig.torso || pete.root, V(P2.x + 3.0, DY + 2.0 + 1.4 * pf, P2.z + 2.6), V(Math.sin(t * .9) * .5, 1, .3), -.7);
       const lk = seg(t, tLad, tLad + 4); showLadder(-1.5 * lk, 2.5 * lk * lk + 6 * lk * lk, 2 * lk, -.4 * lk, .8 * lk);   // the ladder drifts away
       showChute([boxPos[0] + 2.8, DY + 1.4 + 1.8 * pf, boxPos[2] + .8], 1, t, { rotY: .3 + t * .2, note: false });
-      floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4 });
+      floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4, avoid: A(zed.root.getWorldPosition(V(0, 0, 0))) });
       sparkle(hd, t, { n: 16, r: [1.6, 1.2, 1.6], size: .25, seed: 43, rise: .8 });
-      fx.sweatDrops(hd, t, Ls(51), false, { r: .3, count: 3 });
+      fx.sweatDrops(hd, t, Ls(51), false, { r: .3, g: 32.8, count: 3 });
       if (t > W(51, 'ladder')) TX.callout('LADDER?', t - W(51, 'ladder'), tCard - W(51, 'ladder') + .3, { style: 'tag', size: 56, anchor: ladder.getWorldPosition(V(0, 0, 0)).add(V(0, 5, 0)), offset: [-200, -80], out: 'fade' });
       if (t > tCard) { const hit = TX.callout('NEXT:\n{c:GRAVITY OFF?}', t - tCard, 99, { in: 'slam', size: 125, at: [.5, .4], hold: 'pulse', sub: 'HOLD ON, ZED' }).hit || 0;
         S.flash(t, [tCard + hit], .3); impactFrame(t, tCard + hit, 2); S.sfx('end_sting', tCard + hit); }

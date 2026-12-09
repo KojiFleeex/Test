@@ -1,4 +1,4 @@
-"""sfxlib.py -- SFX library for W04 (cinematic-realistic, no cartoon sounds) + ambience beds.
+"""sfxlib.py -- SFX library (W04 realistic set + W05 cartoon/comedy accents) + per-location ambience beds.
 
     from sfxlib import render_sfx, SFX, ambience
     x, sync = render_sfx("bonk", seed=0)       # (2, n) float, loudness-normalised to its class (see LEVEL)
@@ -17,6 +17,12 @@ heartbeat / heartbeat_fast are ONE lub-dub each (cue them repeatedly for a pulse
 Loudness classes (max momentary loudness relative to the VO's integrated loudness, before cue gain_db):
   big +2, hit +1, med -6, vocal -8, foley -13, soft -17   (REF_TARGETS: hits ~ voice level, foley -12..-18)
 Samples: src/*.wav (CC0 1.0, see src/manifest.json, written to credits.txt by build_mix.py).
+W05 additions (bottom of the file): every cue name of sfx_cues_all.json (boing, wind_rush, stamp, sip, splash,
+crash, pigeon_flap, ladder_creak, parachute_flutter, ding, record_scratch, drumroll[_short], end_sting,
+crowd_murmur, squeak, grab, reverse_whoosh, reverse_suction, wood_crack, tiny_footsteps) + the design accents
+used by design.py (text_slam/text_pop/swish, xylo_bump, splat, ...). Sync points: end_sting = the downbeat
+(0.16 s after its pickup), reverse_whoosh peaks ~1 s after t, text_slam = the landing thump, swish = pass-by.
+Ambience: ambience(N, [(t0, t1, kind)], ...) with kinds AMB_LEVEL (bed_night, kitchen, street, park, rooftop, ...).
 """
 import os
 import wave
@@ -456,6 +462,408 @@ def s_riser(rng):
 
 
 # ---------------------------------------------------------------- registry
+
+
+# ================================================================ W05 additions: cartoon / comedy accents
+_SEED = [0]          # occurrence variant of the cue being rendered (set by render_sfx)
+
+
+def bell(f, n, rng, tau=1.0, ratios=(1, 2.0, 2.76, 4.07, 5.4), amps=(1, .5, .35, .2, .1)):
+    return modal([f * r for r in ratios], list(amps), [tau, tau * .6, tau * .45, tau * .3, tau * .2], n, rng,
+                 strike=.0002, detune=.002)
+
+
+def s_boing(rng):
+    n = .7; t = _t(n)
+    f = 150 * (1 + .08 * t / n) * (1 + .35 * np.exp(-t / .18) * np.sin(2 * np.pi * 11 * t))
+    x = (chirp(f) + .3 * chirp(2 * f) + .1 * chirp(3.01 * f)) * adsr(n, .003, .25)
+    zip_ = chirp(2400 * np.exp(-t / .02) + 300) * adsr(n, .001, .03) * .2
+    th = _thump(rng, n, 140, 90, .03, noise_lp=600) * .4
+    return space(st(lp(x, 3000) + zip_ + th), .08, .3), 0.0
+
+
+def s_wind_rush(rng):
+    n = 2.6; t = _t(n); u = t / n
+    fc = np.where(u < .2, 400 + 1400 * u / .2, 1800 * (600 / 1800) ** ((u - .2) / .8))
+    gust = 1 + .35 * lp(rng.standard_normal(len(t)), 4) / .02
+    air = tv_bandpass(pink(len(t), rng), fc, 1.6) * gust
+    low = lp(brown(len(t), rng), 250)
+    e = np.minimum(1, t / .2) ** 1.5 * np.exp(-np.maximum(0, t - .5) / .8)
+    x = (nk(air) + .5 * nk(low)) * e
+    return np.vstack([x * (1 + .3 * np.sin(2 * np.pi * .7 * t)), np.roll(x, 61) * (1 - .3 * np.sin(2 * np.pi * .7 * t))]), .15
+
+
+def s_stamp(rng):
+    n = .5; t = _t(n)
+    th = _thump(rng, n, 170, 80, .04, noise_lp=1200, sweep_tau=.008)
+    slap = bp(white(len(t), rng), 700, 5000) * adsr(n, .0003, .012)
+    ink = bp(white(len(t), rng), 2500, 8000) * adsr(n, .002, .03) * .15
+    return space(st(nk(th) + .7 * nk(slap) + ink), .1, .3), 0.0
+
+
+def s_sip(rng):
+    x = seg(load("sip"), .25, 1.35, fi=.02, fo=.1)
+    x = ch(x, lambda c: peq(hp(c, 250), 2500, 3, 1))
+    return x, .05
+
+
+def s_splash(rng):
+    x = seg(load("splash"), .95, 3.3, fi=.005, fo=.4)
+    x = ch(x, lambda c: hp(c, 60))
+    n = 1.2
+    plunge = _thump(rng, n, 120, 50, .15, noise_lp=500)
+    bub = np.zeros(_N(n))
+    for i in range(14):
+        tt = .15 + rng.exponential(.25)
+        if tt > n - .1: continue
+        k = _t(.05); f0 = rng.uniform(400, 1200)
+        b = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 2 * k / .05)) / SR) * adsr(.05, .002, .015)
+        p = _N(tt); bub[p:p + len(b)] += b[:len(bub) - p] * rng.uniform(.2, .6)
+    out = mix_into(2.4, [(0, nk(x), 1), (0, st(nk(plunge)), .6), (0, st(nk(bub), .2, .5), .2)])
+    p = int(np.argmax(np.abs(out).sum(0)[:_N(.6)]))
+    return out, p / SR
+
+
+def s_crash(rng):
+    """ceiling/roof bursts: splinter + boom + plaster + debris rain."""
+    n = 3.0
+    sp = st(nk(splinter(rng, .9, 70)), width=.8)
+    boom = sub_hit(rng, 2.0, 130, 40, .35)
+    th, _ = s_thud_heavy(rng)
+    pl, _ = s_plaster(rng)
+    x = mix_into(n, [(0, sp, 1.0), (0, st(nk(boom)), .8), (0, th, .7), (.1, pl, .9)])
+    return space(x, .18, 1.0, 3000), .01
+
+
+def s_pigeon_flap(rng):
+    x = seg(load("pigeons"), 0, 3.0, fi=.02, fo=.5)
+    x = ch(x, lambda c: hp(c, 150))
+    return x, .1
+
+
+def s_ladder_creak(rng):
+    a = pitch(seg(load("wood_creak"), 0, .9, fo=.1), 3)
+    b = pitch(seg(load("wood_creak"), .05, .8, fo=.1), 5)
+    knock = st(_thump(rng, .2, 300, 180, .02, noise_lp=2000))
+    x = mix_into(1.5, [(0, a, .9), (.02, knock, .4), (.5, b, .7), (.52, knock, .3)])
+    return space(ch(x, lambda c: hp(c, 120)), .1, .35), .02
+
+
+def s_parachute(rng):
+    n = 1.8; t = _t(n)
+    rate = 9 + 14 * np.exp(-t / .5)
+    flut = .5 + .5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    cloth = bp(pink(len(t), rng), 250, 3500) * (.3 + .7 * flut) * np.minimum(1, t / .05) * np.exp(-t / .8)
+    whump = _thump(rng, n, 110, 55, .18, noise_lp=400) * (t > 0)
+    snap = bp(white(len(t), rng), 600, 4000) * adsr(n, .001, .02)
+    x = nk(cloth) + .6 * nk(whump) + .4 * nk(snap)
+    return space(st(x, width=.6), .12, .5), 0.0
+
+
+def s_ding(rng):
+    n = 2.2
+    x = bell(1760, n, rng, 1.1) + .3 * bell(1760 * 2.01, n, rng, .5)
+    x += _thump(rng, n, 900, 700, .004, noise_lp=4000) * .2
+    return space(st(x, .1), .15, 1.0, 8000), 0.0
+
+
+def s_record_scratch(rng):
+    x = seg(load("scratch"), .66, 1.3, fi=.002, fo=.08)
+    x = ch(x, lambda c: hp(c, 120))
+    return x, .02
+
+
+def s_drumroll(rng, dur=2.7, end=False):
+    x = score.snare_roll(dur, .08, .7)
+    if end:
+        x = mix_into(dur + 1.5, [(0, x, 1), (dur, score.snare(.9), 1.0), (dur, score.kick(.8), 1), (dur, score.crash(.8, .1, 1.5), .9)])
+    return space(x, .12, .5), 0.0
+
+
+def s_end_sting(rng):
+    M = score.M
+    hit = .16
+    x = mix_into(2.2, [
+        (0, score.brass([M("A3")], .13, vel=.8, att=.005, rel=.04), 1), (0, score.pizz(M("A3"), .9), .8),
+        (hit, score.brass([M("D3"), M("A3"), M("D4"), M("Fs4"), M("A4")], 1.2, vel=1.0, att=.01, rel=.7), 1.2),
+        (hit, score.timpani(M("D2"), 1.0), 1), (hit, score.crash(.9, 0, 2.0), .9), (hit, score.kick(.9), .8),
+        (hit, score.pizz(M("D2"), 1.0), 1), (hit, score.mallet(M("D6"), .6, "glock"), 1),
+        (hit + .05, score.mallet(M("A6"), .4, "glock"), 1)])
+    return space(x, .25, 1.4, 5000), hit
+
+
+def s_crowd_murmur(rng):
+    x = seg(load("crowd"), .5, 3.8, fi=.3, fo=.6)
+    x = ch(x, lambda c: lp(hp(c, 150), 5000))
+    return space(x, .15, .8), .3
+
+
+def s_squeak(rng):
+    x = seg(load("squeak_toy"), .38, .78, fi=.003, fo=.05)
+    return pitch(x, 3), .03
+
+
+def s_grab(rng):
+    n = .4; t = _t(n)
+    slap = bp(white(len(t), rng), 900, 6000) * adsr(n, .0005, .01)
+    th = _thump(rng, n, 220, 140, .025, noise_lp=1500)
+    cloth = bp(pink(len(t), rng), 1000, 5000) * np.exp(-((t - .05) / .04) ** 2) * .5
+    grit = bp(white(len(t), rng), 2000, 7000) * adsr(n, .01, .05) * .15     # brick grit
+    return space(st(nk(slap) + .8 * nk(th) + .4 * nk(cloth) + grit), .1, .3), 0.0
+
+
+def s_reverse_whoosh(rng):
+    w = nk(_whoosh(rng, 1.4))[::-1]
+    t = _t(len(w) / SR)
+    cym = hp(white(len(t), rng), 3000) * np.exp(-t / .5)
+    cym = cym[::-1]
+    low = lp(brown(len(t), rng), 200) * (t / t[-1]) ** 3
+    x = nk(w) + .5 * nk(cym) + .5 * nk(low)
+    x[-_N(.01):] *= np.linspace(1, 0, _N(.01))
+    return space(st(x, width=.7), .15, .8), .4
+
+
+def s_reverse_suction(rng):
+    n = 1.3; t = _t(n); u = t / n
+    f = 180 * (1100 / 180) ** (u ** 1.4)
+    tone = chirp(f) * u ** 1.5 * .5 + chirp(f * 1.5) * u ** 2 * .2
+    air = tv_bandpass(pink(len(t), rng), 300 + 5000 * u ** 1.6, 1.2) * u ** 2
+    x = nk(tone) * .6 + nk(air)
+    x[-_N(.006):] *= np.linspace(1, 0, _N(.006))
+    pop = np.zeros(_N(1.5)); pk = _thump(rng, .15, 500, 900, .02, noise_lp=3000)
+    out = np.zeros(_N(1.5)); out[:len(x)] += x; out[len(x) - _N(.01):len(x) - _N(.01) + len(pk)] += .6 * nk(pk)
+    return space(st(out, width=.6), .15, .7), 0.0
+
+
+def s_wood_crack(rng):
+    n = 2.5
+    sp = st(nk(splinter(rng, .7, 60)), width=.7)
+    th = _thump(rng, n, 160, 55, .12, noise_lp=800)
+    crack = bp(white(_N(n), rng), 1500, 9000) * adsr(n, .0003, .01)
+    x = mix_into(n, [(0, sp, 1), (0, st(nk(th)), .9), (0, st(nk(crack)), .6)])
+    return space(x, .15, .8, 3000), 0.0
+
+
+def s_tiny_footsteps(rng):
+    out = np.zeros(_N(1.0))
+    for i in range(7):
+        f = pitch(_footstep(rng, .3), -5) * (.8 if i % 2 else 1)
+        p = _N(i * .11 + rng.uniform(-.008, .008)); out[p:p + len(f)] += f[:len(out) - p]
+    return space(st(lp(out, 7000), .1), .1, .35), 0.0
+
+
+# ---------------------------------------------------------------- design accents (design.py)
+def s_snore(rng):
+    n = 2.0; t = _t(n)
+    inh = bp(pink(len(t), rng), 200, 1800) * np.clip(t / .9, 0, 1) ** 1.5 * (t < .95)
+    rattle = 1 + .8 * np.sin(2 * np.pi * 28 * t)
+    inh *= rattle
+    k = np.clip((t - 1.05) / .7, 0, 1)
+    whistle = np.sin(2 * np.pi * np.cumsum(1700 - 500 * k) / SR) * np.sin(np.pi * k) ** 1.5 * (t > 1.05)
+    x = nk(inh) + .35 * whistle
+    return space(st(lp(x, 5000)), .12, .4), 0.0
+
+
+def s_text_slam(rng):
+    n = .6; w = nk(_whoosh(rng, .28)) * .6
+    th = _thump(rng, n, 180, 70, .05, noise_lp=1500, sweep_tau=.01)
+    slap = bp(white(_N(n), rng), 1200, 6000) * adsr(n, .0005, .01) * .5
+    x = mix_into(.9, [(0, st(w, width=.5), 1), (.17, st(nk(th) + slap), 1)])
+    return space(x, .1, .35), .17
+
+
+def s_text_pop(rng):
+    n = .25; t = _t(n)
+    f = 320 + 900 * np.clip(t / .035, 0, 1)
+    x = chirp(f) * adsr(n, .001, .03) + bp(white(len(t), rng), 2000, 8000) * adsr(n, .0003, .002) * .3
+    return space(st(x, .15), .08, .25), 0.0
+
+
+def s_swish(rng):
+    w = _whoosh(rng, .32)
+    t = np.arange(len(w)) / len(w)
+    return np.vstack([w * (1.2 - .4 * t), w * (.8 + .4 * t)]), .2
+
+
+def s_xray_zap(rng):
+    n = 1.0; t = _t(n)
+    ph = 2 * np.pi * 110 * t
+    buzz = np.sign(np.sin(ph)) * .3 + np.sin(3 * ph) * .3
+    buzz = bp(buzz, 150, 4000) * (.6 + .4 * (rng.random(len(t)) < .02).astype(float).cumsum() % 2)
+    zap = chirp(300 + 2500 * t / n) * .3
+    crackle = bp((rng.random(len(t)) < .01) * rng.standard_normal(len(t)), 2000, 9000)
+    e = np.minimum(1, t / .02) * np.exp(-t / .5)
+    return space(st((nk(buzz) + nk(zap) * .5 + nk(crackle) * .4) * e, width=.5), .1, .3), 0.0
+
+
+def s_alarm(rng):
+    n = 2.0; t = _t(n)
+    f = np.where((t * 4).astype(int) % 2 == 0, 880, 660)
+    x = lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 3000) * np.minimum(1, t / .01) * np.clip((n - t) / .2, 0, 1)
+    return space(st(x * .5), .12, .4), 0.0
+
+
+def s_pump_wheeze(rng):
+    n = 2.4; out = np.zeros(_N(n))
+    for i in range(3):
+        k = _t(.55); u = k / .55
+        air = bp(pink(len(k), rng), 700, 4000) * np.sin(np.pi * u) ** 1.5
+        sq = np.sin(2 * np.pi * np.cumsum(900 + 500 * u) / SR) * np.sin(np.pi * u) ** 3 * .25
+        y = nk(air) + sq
+        p = _N(i * .78); out[p:p + len(y)] += y[:len(out) - p]
+    return space(st(out, .1), .1, .3), 0.0
+
+
+def s_lights_out(rng):
+    n = 1.4; t = _t(n)
+    clk = click(rng, 2400, .006, 500)
+    down = chirp(40 + 380 * np.exp(-t / .2)) * adsr(n, .002, .5) * .7
+    th = _thump(rng, n, 120, 45, .2, noise_lp=300)
+    x = mix_into(n, [(0, st(clk), .8), (.02, st(nk(down)), .6), (.02, st(nk(th)), .6)])
+    return space(x, .15, .6), 0.0
+
+
+def s_glock_up(rng):
+    M = score.M
+    x = mix_into(1.6, [(i * .07, score.mallet(M(m), .5, "glock", pan=.3 - .2 * i), 1) for i, m in enumerate(["D5", "Fs5", "A5", "D6"])])
+    return space(x, .2, .9, 8000), 0.0
+
+
+def s_cartoon_hit(rng):
+    n = .6; t = _t(n)
+    wb = np.sin(2 * np.pi * 820 * t) * np.exp(-t / .03) + .4 * np.sin(2 * np.pi * 1890 * t) * np.exp(-t / .015)
+    th = _thump(rng, n, 160, 90, .04, noise_lp=900)
+    spring = chirp(300 * (1 + .25 * np.sin(2 * np.pi * 14 * t))) * adsr(n, .005, .12) * .3
+    return space(st(nk(wb) + .7 * nk(th) + spring), .08, .3), 0.0
+
+
+def s_xylo_bump(rng):
+    M = score.M
+    k = _SEED[0] % 3
+    a, b = [("G5", "D5"), ("E5", "B4"), ("C5", "G4")][k]
+    x = mix_into(.9, [(0, score.xylo(M(a), .7), 1), (.07, score.xylo(M(b), .6), 1)])
+    return space(x, .1, .4), 0.0
+
+
+def s_doorbell(rng):
+    n = 2.0
+    x = mix_into(n, [(0, st(bell(659.3, 1.4, rng, .9)), 1), (.45, st(bell(523.3, 1.5, rng, 1.0)), 1)])
+    return space(x, .2, .6), 0.0
+
+
+def s_fork_clank(rng):
+    n = .9
+    m = modal([620, 1450, 2870, 4100], [1, .6, .4, .2], [.25, .15, .1, .06], n, rng, strike=.0003, detune=.004)
+    th = _thump(rng, n, 200, 110, .03, noise_lp=1500)
+    return space(st(nk(m) + .6 * nk(th), .1), .1, .4), 0.0
+
+
+def s_pan_flip(rng):
+    n = 1.0; t = _t(n)
+    sw = np.zeros(len(t)); w = _whoosh(rng, .22); sw[:len(w)] = nk(w) * .5
+    slap = _thump(rng, n, 260, 150, .02, noise_lp=2500)
+    sizz = bp(white(len(t), rng), 3000, 10000) * (1 + 3 * (rng.random(len(t)) < .004)) * adsr(n, .02, .35) * (t > .2)
+    x = sw + mix_into(n, [(.2, st(nk(slap)), .6)])[0] + .35 * nk(sizz)
+    return space(st(x, .2), .1, .3), .2
+
+
+def s_splat(rng):
+    n = .8; t = _t(n)
+    wet = lp(white(len(t), rng), 2200) * adsr(n, .0008, .04)
+    squelch = bp(pink(len(t), rng), 300, 2000) * (.5 + .5 * np.sin(2 * np.pi * (60 - 40 * t) * t)) * adsr(n, .01, .15)
+    th = _thump(rng, n, 140, 60, .06, noise_lp=600)
+    return space(st(nk(wet) + .6 * nk(squelch) + .8 * nk(th), width=.4), .08, .3), 0.0
+
+
+def s_bone_grow(rng):
+    n = 1.5; out = np.zeros(_N(n))
+    for i in range(18):
+        tt = i * .075 + rng.uniform(0, .03)
+        c = modal([rng.uniform(900, 2500)], [1], [.012], .05, rng, strike=.0002)
+        p = _N(tt); out[p:p + len(c)] += c[:len(out) - p] * rng.uniform(.4, 1)
+    t = _t(n)
+    creak = bp(pink(len(t), rng), 300, 1200) * (.5 + .5 * np.sin(2 * np.pi * (30 + 20 * t) * t)) * np.sin(np.pi * t / n) * .4
+    tone = chirp(200 + 300 * t / n) * np.sin(np.pi * t / n) * .15
+    return space(st(nk(out) + creak + tone, width=.4), .1, .4), 0.0
+
+
+def s_rec_beep(rng):
+    out = np.zeros(_N(.5)); k = _t(.09)
+    b = np.sin(2 * np.pi * 2000 * k) * np.sin(np.pi * k / .09) ** .3
+    out[:len(b)] += b; out[_N(.16):_N(.16) + len(b)] += b
+    return space(st(out), .05, .2), 0.0
+
+
+def s_birds_land(rng):
+    x = seg(load("birds_a"), 2.0, 4.2, fi=.05, fo=.3)
+    flaps = np.zeros(_N(2.2))
+    for i in range(6):
+        k = _t(.06); f = bp(pink(len(k), rng), 400, 3000) * np.sin(np.pi * k / .06)
+        p = _N(.05 + i * .07); flaps[p:p + len(f)] += f
+    return mix_into(2.3, [(0, ch(x, lambda c: hp(c, 1500)), 1), (0, st(nk(flaps), .2), .3)]), 0.0
+
+
+def s_car_lift(rng):
+    n = 1.8; t = _t(n)
+    groan = modal([95, 210, 330], [1, .6, .3], [.6, .4, .3], n, rng, strike=.002)
+    creak = bp(pink(len(t), rng), 500, 2500) * (.5 + .5 * np.sin(2 * np.pi * (18 + 10 * t) * t)) * np.sin(np.pi * t / n) * .5
+    springs = chirp(700 * (1 + .1 * np.sin(2 * np.pi * 7 * t))) * adsr(n, .2, .4) * .08
+    return space(st(nk(groan) * .6 + creak + springs, width=.4), .12, .5), 0.0
+
+
+def s_pigeon_coo(rng):
+    n = 1.3; out = np.zeros(_N(n))
+    for tt, d, f0 in ((0, .25, 360), (.32, .5, 400)):
+        k = _t(d); u = k / d
+        f = f0 * (1 + .12 * np.sin(np.pi * u))
+        y = (np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * u) ** 1.5
+        y *= 1 + .4 * np.sin(2 * np.pi * 32 * k)
+        p = _N(tt); out[p:p + len(y)] += y
+    return space(st(lp(out, 2500), .25), .1, .3), 0.0
+
+
+def s_gym_clang(rng):
+    n = 1.6
+    m = modal([380, 1020, 2240, 3450], [1, .7, .45, .25], [.5, .35, .2, .12], n, rng, strike=.0002, detune=.003)
+    th = _thump(rng, n, 150, 70, .06, noise_lp=900)
+    return space(st(nk(m) + .7 * nk(th), -.1), .15, .6), 0.0
+
+
+def s_water_drip(rng):
+    out = np.zeros(_N(1.6))
+    for i, tt in enumerate((0, .35, .55, 1.0)):
+        k = _t(.06); f0 = rng.uniform(700, 1400)
+        b = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 1.5 * k / .06)) / SR) * adsr(.06, .001, .015)
+        p = _N(tt); out[p:p + len(b)] += b * rng.uniform(.5, 1)
+    return space(st(out, .2), .15, .5), 0.0
+
+
+def s_shimmer(rng):
+    M = score.M
+    n = 2.0; t = _t(n)
+    sw = hp(white(len(t), rng), 4000) * (t / n) ** 2
+    x = mix_into(n + .8, [(0, st(nk(sw) * .4, width=.8), 1)] +
+                 [(.25 + i * .13, score.mallet(M(m), .35, "celesta", pan=(-1) ** i * .4), 1)
+                  for i, m in enumerate(["A5", "D6", "E6", "A6", "Cs7", "E7"])])
+    return space(x, .25, 1.2, 9000), 0.0
+
+
+def s_paper_rustle(rng):
+    n = .9; t = _t(n)
+    env = np.zeros(len(t))
+    for i in range(12):
+        p = _N(rng.uniform(0, .7)); k = _N(rng.uniform(.01, .05)); env[p:p + k] += rng.uniform(.3, 1)
+    env = lp(env, 120)
+    x = bp(white(len(t), rng), 1500, 9000) * env
+    return space(st(x, .1), .08, .3), 0.0
+
+
+def s_crowd_cheer_far(rng):
+    x = seg(load("crowd"), 1.0, 3.0, fi=.1, fo=.5)
+    x = ch(x, lambda c: lp(hp(c, 300), 1800))
+    return space(x, .4, 1.2, 1500), .1
+
+
 SFX = {
     "heartbeat": (lambda r: s_heartbeat(r), "med"),
     "heartbeat_fast": (lambda r: s_heartbeat(r, True), "med"),
@@ -506,12 +914,45 @@ SYNTHETIC = {"bass_hit", "whoosh", "whoosh_big", "thud_heavy", "body_fall", "dro
              "tinnitus", "swoosh_up", "sparkle"}
 
 
+SFX.update({
+    # W05 shot cues
+    "boing": (s_boing, "med"), "wind_rush": (s_wind_rush, "hit"), "stamp": (s_stamp, "med"),
+    "sip": (s_sip, "foley"), "splash": (s_splash, "hit"), "crash": (s_crash, "big"),
+    "pigeon_flap": (s_pigeon_flap, "med"), "ladder_creak": (s_ladder_creak, "foley"),
+    "parachute_flutter": (s_parachute, "med"), "ding": (s_ding, "med"), "record_scratch": (s_record_scratch, "hit"),
+    "drumroll": (lambda r: s_drumroll(r, 2.7), "med"), "drumroll_short": (lambda r: s_drumroll(r, .85, True), "med"),
+    "end_sting": (s_end_sting, "hit"), "crowd_murmur": (s_crowd_murmur, "foley"), "squeak": (s_squeak, "med"),
+    "grab": (s_grab, "foley"), "reverse_whoosh": (s_reverse_whoosh, "hit"), "reverse_suction": (s_reverse_suction, "med"),
+    "wood_crack": (s_wood_crack, "big"), "tiny_footsteps": (s_tiny_footsteps, "foley"),
+    # W05 design accents (design.py)
+    "snore": (s_snore, "vocal"), "text_slam": (s_text_slam, "med"), "text_pop": (s_text_pop, "soft"),
+    "swish": (s_swish, "med"), "xray_zap": (s_xray_zap, "med"), "alarm": (s_alarm, "soft"),
+    "pump_wheeze": (s_pump_wheeze, "foley"), "lights_out": (s_lights_out, "med"), "glock_up": (s_glock_up, "soft"),
+    "cartoon_hit": (s_cartoon_hit, "med"), "xylo_bump": (s_xylo_bump, "med"), "doorbell": (s_doorbell, "med"),
+    "fork_clank": (s_fork_clank, "foley"), "pan_flip": (s_pan_flip, "foley"), "splat": (s_splat, "med"),
+    "bone_grow": (s_bone_grow, "foley"), "rec_beep": (s_rec_beep, "soft"), "birds_land": (s_birds_land, "soft"),
+    "car_lift": (s_car_lift, "foley"), "pigeon_coo": (s_pigeon_coo, "soft"), "gym_clang": (s_gym_clang, "med"),
+    "water_drip": (s_water_drip, "soft"), "shimmer": (s_shimmer, "soft"), "paper_rustle": (s_paper_rustle, "foley"),
+    "crowd_cheer_far": (s_crowd_cheer_far, "soft"),
+})
+SYNTHETIC |= {"boing", "wind_rush", "stamp", "crash", "parachute_flutter", "ding", "drumroll", "drumroll_short",
+              "end_sting", "grab", "reverse_whoosh", "reverse_suction", "wood_crack", "tiny_footsteps", "snore",
+              "text_slam", "text_pop", "swish", "xray_zap", "alarm", "pump_wheeze", "lights_out", "glock_up",
+              "cartoon_hit", "xylo_bump", "doorbell", "fork_clank", "pan_flip", "splat", "bone_grow", "rec_beep",
+              "car_lift", "pigeon_coo", "gym_clang", "water_drip", "shimmer", "paper_rustle"}
+SAMPLED = {"sip": "sip", "splash": "splash", "pigeon_flap": "pigeons", "ladder_creak": "wood_creak",
+           "record_scratch": "scratch", "crowd_murmur": "crowd", "squeak": "squeak_toy", "birds_land": "birds_a",
+           "crowd_cheer_far": "crowd"}
+
+
 def render_sfx(name, ref_lufs, seed=0):
     """-> ((2,n) clip, sync seconds), max momentary loudness = ref_lufs + LEVEL[class]."""
     fn, cls = SFX[name]
     rng = np.random.default_rng((zlib.crc32(name.encode()) + 7919 * seed) & 0xFFFFFFFF)
+    _SEED[0] = seed
     x, sync = fn(rng)
     x = np.asarray(x, float)
+    if x.ndim == 1: x = st(x)
     x = ch(x, lambda c: hp(c, 25))
     x -= x.mean(axis=1, keepdims=True)
     x = fade_tail(x, .02)
@@ -524,12 +965,7 @@ def render_sfx(name, ref_lufs, seed=0):
     return x, sync
 
 
-# ---------------------------------------------------------------- ambience beds
-DEFAULT_SETS = [(0, 39.9, "A"), (39.9, 48.6, "C"), (48.6, 68, "A"), (68, 79.2, "B"), (79.2, 90.7, "A"),
-                (90.7, 108.7, "C"), (108.7, 112.4, "A"), (112.4, 124.4, "A"), (124.4, 128.4, "C"),
-                (128.4, 131.5, "A"), (131.5, 141.4, "C")]
-
-
+# ---------------------------------------------------------------- ambience beds (one generator per location kind)
 def _loop(x, N, xf=1.0):
     """loop a (2,k) clip with equal-power crossfades to length N."""
     k = x.shape[1]; f = _N(xf); out = np.zeros((2, N)); p = 0
@@ -540,48 +976,108 @@ def _loop(x, N, xf=1.0):
     return out
 
 
-def amb_bedroom(N, rng):
+def _clip(name, a, b, N, f=None, xf=1.0):
+    x = load(name)[:, _N(a):_N(b)]
+    if f: x = ch(x, f)
+    return _loop(nk(x), N, xf)
+
+
+def room_tone(N, rng, lpf=180):
+    return st(lp(brown(N, rng), lpf) * .5 + lp(pink(N, rng), 1500) * .08, width=.5)
+
+
+def crickets(N, rng, count=4):
+    t = np.arange(N) / SR; out = np.zeros((2, N))
+    for c in range(count):
+        f = rng.uniform(4200, 5200); period = rng.uniform(.45, .9); ph0 = rng.uniform(0, period)
+        pulses = (np.mod(t + ph0, period) < .12) * (.5 + .5 * np.sin(2 * np.pi * 32 * t)) ** 2
+        y = np.sin(2 * np.pi * f * t) * lp(pulses, 300) * rng.uniform(.4, 1)
+        out += st(y, rng.uniform(-.8, .8))
+    return out
+
+
+def wind(N, rng, lo=150, hi=1200, gust_rate=.25, whistle=.0):
     t = np.arange(N) / SR
-    tone = lp(brown(N, rng), 180) * .5 + lp(pink(N, rng), 1500) * .08
-    ph = 2 * np.pi * 50 * t                                     # fridge / mains hum, very low
-    hum = bp(sum(np.sin(k * ph) / k for k in range(1, 8)), 45, 500) * .05
-    city = ch(load("street")[:, _N(5):_N(65)], lambda c: lp(c, 450))   # far away through the window
-    city = _loop(nk(city), N, 2.0) * .08
-    return st(tone + hum, width=.5) + city
+    g = lp(rng.standard_normal(N), gust_rate); g = 1 + .6 * g / (np.std(g) + 1e-9)
+    w = bp(pink(N, rng), lo, hi) * np.clip(g, .2, 3)
+    out = st(w, width=.8)
+    if whistle:
+        fc = 900 + 300 * np.sin(2 * np.pi * .05 * t)
+        out += st(tv_bandpass(pink(N, rng), fc, .15) * np.clip(g - .8, 0, 2) * whistle, .3)
+    return out
 
 
-def amb_street(N, rng):
-    x = ch(load("street")[:, _N(12):_N(98)], lambda c: hp(c, 50))
-    x = _loop(nk(x), N, 2.0)
-    wind = bp(pink(N, rng), 150, 1200) * (1 + .4 * np.sin(2 * np.pi * .13 * np.arange(N) / SR))
-    return x + st(wind, width=.6) * .03
+def clock_ticks(N, rng, rate=1.0):
+    out = np.zeros(N); c = click(rng, 3000, .003, 1200) * .5
+    for i in range(int(N / SR * rate)):
+        p = _N(i / rate); out[p:p + len(c)] += c[:N - p] * (1 if i % 2 else .7)
+    return st(lp(out, 6000), .4)
 
 
-def amb_lab(N, rng):
+def body_bed(N, rng):
     t = np.arange(N) / SR
-    ph = 2 * np.pi * 60 * t
-    buzz = sum(np.sin(k * ph + .7 * k) / k ** 1.2 for k in range(1, 24))
-    buzz = bp(buzz, 55, 2500) * (1 + .05 * np.sin(2 * np.pi * .3 * t))
-    air = bp(pink(N, rng), 120, 2200) * .9                       # air handling
-    fans = bp(pink(N, rng), 600, 900) * .15 * (1 + .2 * np.sin(2 * np.pi * 1.3 * t))
-    return st(.25 * nk(buzz) + nk(air) * .6 + nk(fans) * .2, width=.6)
+    pulse = np.mod(t, .8) / .8
+    swell = np.exp(-pulse / .18) + .6 * np.exp(-np.maximum(0, pulse - .2) / .12) * (pulse > .2)
+    flow = bp(pink(N, rng), 80, 500) * (.4 + .6 * lp(swell, 20))
+    lub = lp(np.sin(2 * np.pi * 50 * t) * (np.exp(-pulse / .05) + .7 * np.exp(-np.maximum(0, pulse - .2) / .05) * (pulse > .2)), 150)
+    gurgle = bp((rng.random(N) < .0006) * rng.standard_normal(N), 300, 1500) * 3
+    return st(nk(flow) + .5 * nk(lub) + .1 * gurgle, width=.6)
 
 
-def ambience(N, sets, ref_lufs, lufs_integrated, xfade=.6):
-    """sets: [(t0, t1, 'A'|'B'|'C')] -> dict set -> (2,N) masked bed, levels relative to ref_lufs."""
-    rng = np.random.default_rng(77)
-    gens = {"A": (amb_bedroom, -30), "B": (amb_street, -21), "C": (amb_lab, -26)}
+def amb_kind(kind, N, rng):
+    near_city = lambda: _clip("street", 5, 65, N, lambda c: lp(c, 450), 2.0)
+    birds = lambda name="birds_a", lpf=None: _clip(name, 0, 13.8 if name == "birds_a" else 20.5, N,
+                                                   (lambda c: lp(hp(c, 1200), lpf)) if lpf else (lambda c: hp(c, 1200)), 1.5)
+    if kind == "bed_night": return room_tone(N, rng) + .15 * crickets(N, rng) + .06 * near_city()
+    if kind == "town_night": return .6 * crickets(N, rng, 7) + .2 * wind(N, rng) + .3 * near_city()
+    if kind in ("bed_day", "bed_golden"): return room_tone(N, rng) + .08 * birds(lpf=4000) + .05 * near_city()
+    if kind == "house": return room_tone(N, rng, 220) + .05 * birds(lpf=3000) + .05 * clock_ticks(N, rng)
+    if kind == "kitchen":
+        fr = _clip("fridge", .2, 8.8, N, lambda c: hp(c, 60), 1.0)
+        sz = bp(white(N, rng), 3000, 10000) * (1 + 4 * (rng.random(N) < .003)) * .02
+        return room_tone(N, rng) + .35 * fr + .12 * clock_ticks(N, rng) + st(sz, .3) + .04 * birds(lpf=3500)
+    if kind == "porch": return .5 * _clip("street", 12, 98, N, lambda c: lp(hp(c, 60), 2500), 2.0) + .25 * birds() + .1 * wind(N, rng)
+    if kind == "street":
+        return _clip("street", 12, 98, N, lambda c: hp(c, 50), 2.0) + .22 * birds("birds_b") + .15 * birds() + .05 * wind(N, rng)
+    if kind == "yard": return .45 * birds() + .35 * birds("birds_b") + .25 * wind(N, rng, 200, 2000, .3) + .1 * near_city()
+    if kind == "park":
+        lap = bp(pink(N, rng), 300, 1500) * (1 + lp(rng.standard_normal(N), 2) * 20) * .3
+        return .4 * birds("birds_b") + .3 * birds() + .2 * wind(N, rng, 200, 2000, .3) + .2 * near_city() + st(lap * .15, -.4)
+    if kind == "town_golden": return .6 * wind(N, rng, 150, 1500, .3, .4) + .2 * birds(lpf=5000) + .3 * near_city()
+    if kind == "sky":
+        gust = _clip("wind_gust", .9, 4.5, N, lambda c: hp(c, 80), 1.0)
+        return wind(N, rng, 200, 2500, .6, .8) + .5 * gust
+    if kind == "rooftop":
+        gust = _clip("wind_gust2", .3, 5.0, N, lambda c: hp(c, 100), 1.2)
+        return (.55 * wind(N, rng, 150, 1400, .2, .5) + .35 * gust + .25 * near_city() + .15 * birds(lpf=5000)
+                + .2 * _clip("pigeons", .2, 2.9, N, lambda c: lp(hp(c, 300), 3000), 1.0) * .3)
+    if kind == "body": return body_bed(N, rng)
+    return np.zeros((2, N))
+
+
+AMB_LEVEL = {"bed_night": -32, "town_night": -27, "bed_day": -31, "bed_golden": -31, "house": -32, "kitchen": -29,
+             "porch": -27, "street": -25, "yard": -26, "park": -25, "town_golden": -25, "sky": -19, "rooftop": -25,
+             "body": -28, "mg": None}
+AMB = set(AMB_LEVEL)
+
+
+def ambience(N, sets, ref_lufs, lufs_integrated, xfade=.25):
+    """sets: [(t0, t1, kind)] -> dict kind -> (2,N) masked bed, levels relative to ref_lufs (AMB_LEVEL)."""
     t = np.arange(N) / SR
     out = {}
-    for key, (g, rel) in gens.items():
+    for kind in sorted({s for _, _, s in sets}):
+        rel = AMB_LEVEL.get(kind)
+        if rel is None: continue
         mask = np.zeros(N)
         for a, b, s in sets:
-            if s != key: continue
+            if s != kind: continue
             m = np.clip(np.minimum((t - a) / xfade + .5, (b - t) / xfade + .5), 0, 1)
             mask = np.maximum(mask, m)
-        if not mask.any(): out[key] = np.zeros((2, N)); continue
-        bed = g(N, rng)
-        # level: integrated loudness of the bed itself -> ref + rel
-        bed *= 10 ** ((ref_lufs + rel - lufs_integrated(bed[:, :_N(30)])) / 20)
-        out[key] = bed * np.sin(.5 * np.pi * mask)[None, :]
+        if not mask.any(): continue
+        rng = np.random.default_rng(zlib.crc32(kind.encode()))
+        lo = max(0, int(np.nonzero(mask)[0][0]) - _N(1)); hi = min(N, int(np.nonzero(mask)[0][-1]) + _N(1))
+        bed = amb_kind(kind, hi - lo, rng)
+        bed *= 10 ** ((ref_lufs + rel - lufs_integrated(bed[:, :min(bed.shape[1], _N(30))])) / 20)
+        full = np.zeros((2, N)); full[:, lo:hi] = bed
+        out[kind] = full * np.sin(.5 * np.pi * mask)[None, :]
     return out
