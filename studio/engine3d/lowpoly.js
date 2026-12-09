@@ -225,6 +225,18 @@ function hat(r) {
     case 'cap':      // S04 Roman worker's felt cap
       return gem([[cx - 140, top + 50], [cx - 130, top - 20], [cx - 60, top - 76], [cx + 30, top - 88], [cx + 110, top - 50], [cx + 140, top + 10], [cx + 140, top + 50]], '#B8642E', { depth: .6, seed: 44, hi: .45 }) +
         line([[cx - 140, top + 40], [cx + 140, top + 40]], 16, '#8A4420');
+    case 'feathers': // S05 Rapa Nui feather headband (hau)
+      return line([[cx - 150, top + 56], [cx, top + 34], [cx + 150, top + 56]], 26, '#C9342F') +
+        [-3, -2, -1, 0, 1, 2, 3].map(i => { const x = cx + i * 40, y = top + 40 - (3 - Math.abs(i)) * 8; const c = ['#F4EEDC', '#2A2A33', '#F2C230', '#F4EEDC', '#F2C230', '#2A2A33', '#F4EEDC'][i + 3];
+          return gem([[x - 16, y], [x - 8 + i * 6, y - 110 + Math.abs(i) * 14], [x + 4 + i * 8, y - 128 + Math.abs(i) * 14], [x + 16, y]], c, { depth: .4, seed: 50 + i, w: 5 }); }).join('');
+    case 'sunhat':   // S05 archaeologist's wide sun hat
+      return gem([[cx - 118, top + 50], [cx - 104, top - 52], [cx, top - 74], [cx + 104, top - 52], [cx + 118, top + 50]], '#D8C08A', { depth: .6, seed: 51, hi: .45 }) +
+        line([[cx - 116, top + 18], [cx + 116, top + 18]], 18, '#6A4A2A') +
+        gem([[cx - 250, top + 86], [cx - 130, top + 40], [cx + 130, top + 40], [cx + 250, top + 86], [cx + 150, top + 100], [cx - 150, top + 100]], '#E6D09A', { depth: .3, seed: 52, w: 6 });
+    case 'pith':     // S05 explorer's pith helmet
+      return gem([[cx - 140, top + 52], [cx - 130, top - 40], [cx - 70, top - 96], [cx, top - 110], [cx + 70, top - 96], [cx + 130, top - 40], [cx + 140, top + 52]], '#EDE4CC', { depth: .6, seed: 53, hi: .5 }) +
+        line([[cx - 138, top + 22], [cx + 138, top + 22]], 16, '#8A6A3E') +
+        gem([[cx - 200, top + 76], [cx - 140, top + 44], [cx + 140, top + 44], [cx + 200, top + 76], [cx + 140, top + 92], [cx - 140, top + 92]], '#E0D6B8', { depth: .3, seed: 54, w: 6 });
     case 'tophat':   // S03 Victorian stovepipe
       return gem([[cx - 112, top + 40], [cx - 100, top - 150], [cx - 92, top - 168], [cx + 92, top - 168], [cx + 100, top - 150], [cx + 112, top + 40]], '#2A2630', { depth: .6, seed: 35, hi: .5 }) +
         line([[cx - 108, top + 6], [cx + 108, top + 6]], 22, '#8A2D3A') +
