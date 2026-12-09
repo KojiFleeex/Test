@@ -43,6 +43,7 @@ export type KrogFlatProps = {
 	bob?: number; // 0..1 idle phase
 	blink?: number; // 0..1
 	lean?: number; // degrees, body tilt
+	hold?: 'rock' | 'bigRock'; // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
 let _n = 0;
@@ -308,6 +309,7 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 	bob = 0,
 	blink = 0,
 	lean = 0,
+	hold,
 }) => {
 	const clip = useId();
 	const RA = rightArm(right, sit);
@@ -355,6 +357,18 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} />
 			</g>
 			{left === 'scratch' && <ArmDraw a={LA} />}
+			{hold === 'rock' && (
+				<g transform="translate(646 300)">
+					<P d="M-62,30 C-72,0 -50,-38 -8,-44 C34,-48 66,-22 64,10 C62,34 40,40 0,40 C-30,40 -56,40 -62,30 Z" fill={F.rock} />
+					<Line d="M-30,-14 l18,-8 M24,-20 l14,10" w={4} c="#7E7A73" />
+				</g>
+			)}
+			{hold === 'bigRock' && (
+				<g transform="translate(310 -40)">
+					<P d="M-300,110 C-320,20 -220,-110 -40,-120 C140,-128 300,-60 300,60 C300,120 220,128 0,128 C-180,128 -290,128 -300,110 Z" fill={F.rock} />
+					<Line d="M-160,-30 l50,-20 M120,-60 l40,30 M-20,60 l60,-10" w={5} c="#7E7A73" />
+				</g>
+			)}
 		</g>
 	);
 	return (
