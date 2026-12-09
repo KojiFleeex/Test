@@ -8,6 +8,8 @@
 //                                                   offset is world-relative; lead = look ahead along velocity (s)
 //   revolve(center, { r, h, a0, a1, fov, dur, lookY, r1, h1 })  orbit with radius/height change (spiral in/out)
 //   speedRamp(rig, { at, dur, factor })            time-remap a rig: fast push then slow-mo glide (ramped T)
+//   passBehind(subj, target, t0, { r, h, side, dur, fov, fov1 })  front of the subject -> over its shoulder: reveal
+//                                                   what it is looking at (a person, the tower, a door)
 // CROWDS
 //   crowd(core, parent, { n, area | ring | line, roles, h, y, seed, exclude, prefix }) -> cards (with .home)
 //   crowdAct(act, cards, t, { expr, pose, poses, hopAt, stagger, gaze, cheer, wave })  varied, staggered reactions
@@ -40,6 +42,46 @@ export function revolve(center, { r = 6, r1 = null, h = 1.6, h1 = null, a0 = 0, 
   const c = v3(center);
   return T => { const k = ease(clamp(T / dur)), a = lerp(a0, a1, k), rr = lerp(r, r1 ?? r, k), hh = lerp(h, h1 ?? h, k);
     return R.state([c.x + Math.sin(a) * rr, c.y + hh, c.z + Math.cos(a) * rr], [c.x, c.y + lookY, c.z], lerp(fov, fov1 ?? fov, k)); };
+}
+// S07 (user: "camera moves that go BEHIND the person so something new in front of him appears"):
+// start in front of the subject (face visible, the target is behind the lens), swing round the subject on radius r
+// and end over its shoulder looking past it at the target, which is revealed. subj/target: Vector3 or fn(absT)->Vector3.
+export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 = null, side = 1, a0 = .35, a1 = null, dur = 2.4, fov = 40, fov1 = null, lookH = 1.35, shoulder = .55, ease = io } = {}) {
+  const P = x => typeof x === 'function' ? x : () => v3(x);
+  const S = P(subj), X = P(target);
+  return T => { const t = t0 + T, s = S(t), x = X(t), k = ease(clamp(T / dur));
+    const d = x.clone().sub(s); d.y = 0; d.normalize();
+    const base = Math.atan2(d.x, d.z), ang = base + side * lerp(a0, a1 ?? (Math.PI - .18), k), rr = lerp(r, r1 ?? r * 1.15, k);
+    const pos = new THREE.Vector3(s.x + Math.sin(ang) * rr, s.y + lerp(h, h1 ?? h + .25, k), s.z + Math.cos(ang) * rr);
+    const sideV = new THREE.Vector3(d.z, 0, -d.x).multiplyScalar(side * shoulder * k); pos.add(sideV);   // settle off the shoulder
+    const head = s.clone(); head.y += lookH;
+    const lk = head.lerp(x, Math.pow(k, 1.6));
+    return R.state(pos.toArray(), lk.toArray(), lerp(fov, fov1 ?? fov, k)); };
+}
+// S07 (user: "characters are sometimes not properly in the shot"): after the rig has placed the camera, nudge its
+// aim (yaw/pitch) and, if needed, widen the fov so every listed subject (cards or Vector3) sits inside the safe box
+// (default x .12-.88, heads y .12-.62 = above the caption band). Deterministic, no smoothing needed because subjects
+// and rigs are continuous. Call: DR.keepInFrame(cam, [card, card, V(...)], { x, y, maxFov, weight })
+export function keepInFrame(cam, subjects, { x = [.12, .88], y = [.12, .62], maxFov = 62, weight = 1, feet = false } = {}) {
+  if (!subjects || !subjects.length) return;
+  const pts = []; for (const s of subjects) { if (!s) continue; if (s.isVector3) { pts.push(s.clone()); continue; } if (!s.visible) continue;
+    const w = s.getWorldPosition(new THREE.Vector3()), H = s.hgt || 1.7; pts.push(w.clone().add(new THREE.Vector3(0, H * .9, 0)), w.clone().add(new THREE.Vector3(0, H * (feet ? .05 : .45), 0))); }
+  if (!pts.length) return;
+  for (let pass = 0; pass < 3; pass++) {
+    cam.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, any = false;
+    for (const p of pts) { const q = p.clone().project(cam); if (q.z > 1) continue; any = true; const sx = (q.x + 1) / 2, sy = (1 - q.y) / 2; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+    if (!any) return;
+    // horizontal: shift so the bbox centre moves inside the box (only as much as needed)
+    let dx = 0, dy = 0; if (x0 < x[0]) dx = x0 - x[0]; if (x1 > x[1]) dx = (x1 - x[1]) + (dx < 0 ? dx : 0); if (x0 < x[0] && x1 > x[1]) dx = (x0 + x1) / 2 - .5;
+    if (y0 < y[0]) dy = y0 - y[0]; if (y1 > y[1]) dy = y1 - y[1]; if (y0 < y[0] && y1 > y[1]) dy = (y0 + y1) / 2 - (y[0] + y[1]) / 2;
+    const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect;
+    const yaw = -Math.atan(dx * 2 * th) * weight, pitch = -Math.atan(dy * 2 * tv) * weight;
+    if (Math.abs(yaw) > 1e-4) cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), yaw);
+    if (Math.abs(pitch) > 1e-4) cam.rotateX(pitch);
+    // widen if the subjects simply don't fit
+    const needX = (x1 - x0) / (x[1] - x[0]), needY = (y1 - y0) / (y[1] - y[0]), need = Math.max(needX, needY);
+    if (need > 1 && cam.fov < maxFov) { const f = Math.min(maxFov, 2 * Math.atan(tv * need) * 180 / Math.PI); cam.fov = f; cam.updateProjectionMatrix(); }
+  }
 }
 export function speedRamp(rig, { at = .3, dur = .5, factor = 3 } = {}) {
   // T' advances `factor`x faster inside [at, at+dur], then normal: a punchy whoosh into a slow glide

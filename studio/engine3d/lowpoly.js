@@ -241,6 +241,21 @@ function hat(r) {
       return gem([[cx - 120, top + 46], [cx - 112, top - 30], [cx + 112, top - 30], [cx + 120, top + 46]], '#E8CC7A', { depth: .5, seed: 55, hi: .45 }) +
         line([[cx - 116, top + 16], [cx + 116, top + 16]], 22, '#2A3A6A') +
         gem([[cx - 220, top + 66], [cx - 120, top + 40], [cx + 120, top + 40], [cx + 220, top + 66], [cx + 130, top + 84], [cx - 130, top + 84]], '#F0D88A', { depth: .3, seed: 56, w: 6 });
+    case 'fedora': {  // S07 1920s fedora (hatC overrides the felt colour), pinched crown + band
+      const c = r.hatC || '#4A4A52';
+      return gem([[cx - 120, top + 50], [cx - 116, top - 30], [cx - 60, top - 70], [cx - 14, top - 50], [cx + 14, top - 50], [cx + 60, top - 70], [cx + 116, top - 30], [cx + 120, top + 50]], c, { depth: .6, seed: 61, hi: .5 }) +
+        line([[cx - 118, top + 20], [cx + 118, top + 20]], 18, r.bandC || '#1E1A1A') +
+        gem([[cx - 200, top + 74], [cx - 120, top + 42], [cx + 120, top + 42], [cx + 200, top + 60], [cx + 130, top + 86], [cx - 130, top + 90]], c, { depth: .3, seed: 62, w: 6 }); }
+    case 'kepi':      // S07 French gendarme kepi: navy, flat top, red band, black peak
+      return gem([[cx - 110, top + 50], [cx - 100, top - 60], [cx + 100, top - 60], [cx + 110, top + 50]], '#1E2A5A', { depth: .5, seed: 63, hi: .45 }) +
+        line([[cx - 108, top + 26], [cx + 108, top + 26]], 22, '#B8352E') + poly(hexE(cx, top - 10, 16, 16), '#F2D27A', stroke(5)) +
+        gem([[cx - 120, top + 50], [cx + 120, top + 50], [cx + 150, top + 84], [cx - 150, top + 84]], '#16161A', { depth: .3, seed: 64, w: 6 });
+    case 'cloche':    // S07 1920s bell-shaped cloche + ribbon flower
+      return gem([[cx - 162, top + 96], [cx - 156, top - 10], [cx - 96, top - 70], [cx, top - 82], [cx + 96, top - 70], [cx + 156, top - 10], [cx + 162, top + 96], [cx + 100, top + 70], [cx - 100, top + 70]], r.hatC || '#8A3A5A', { depth: .7, seed: 65, hi: .5 }) +
+        line([[cx - 156, top + 40], [cx + 156, top + 40]], 16, '#F2ECDC') + gem(ring(cx + 110, top + 36, 26, 26, 6, 0), '#F2C230', { depth: .8, seed: 66, w: 5 });
+    case 'chauffeur': // S07 peaked cap (porter / driver / conductor), hatC colour
+      return gem([[cx - 130, top + 50], [cx - 140, top - 30], [cx + 140, top - 30], [cx + 130, top + 50]], r.hatC || '#2A2A33', { depth: .5, seed: 67 }) + line([[cx - 128, top + 30], [cx + 128, top + 30]], 12, '#C9A24A') +
+        gem([[cx - 130, top + 50], [cx + 130, top + 50], [cx + 160, top + 82], [cx - 150, top + 80]], '#16161A', { depth: .3, seed: 68, w: 6 });
     case 'bowler':   // S06 bowler / derby hat
       return gem([[cx - 118, top + 50], [cx - 112, top - 20], [cx - 70, top - 76], [cx, top - 88], [cx + 70, top - 76], [cx + 112, top - 20], [cx + 118, top + 50]], '#2A2630', { depth: .6, seed: 57, hi: .5 }) +
         line([[cx - 114, top + 22], [cx + 114, top + 22]], 14, '#5A4A3A') +
@@ -478,6 +493,7 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   s += poly(headP, skin) + facets(headP, { depth: .95, seed, hi: .38, lo: .22, inner: .5, shift: .16, loCol: '#8A3A2A' }) + `<polygon points="${pts(headP)}" fill="none" ${stroke(11, inkOf(skin))}/>`;
   s += hairFront(r);
   s += face(expr, r, { ...o, smile: seed % 3 === 0 }, skin);
+  if (r.monocle) s += `<g>${poly(ring(CX + 62, HEAD.cy + 14, 36, 36, 10, 0), '#FFFFFF', 'fill-opacity=".2" ' + stroke(6))}${line([[CX + 96, HEAD.cy + 26], [CX + 120, HEAD.cy + 120], [CX + 110, HEAD.cy + 220]], 3, '#C9A24A')}</g>`;
   s += hat(r);
   if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up')
     s += (pose === 'cheeks' || pose === 'fists' ? hand(P.L[0], P.L[1], skin) : '') + hand(P.R[0], P.R[1], skin);

@@ -247,3 +247,25 @@ export function composite(shots, t, overlaySVG, fade = DISSOLVE_FRAMES / 30) {
   } else { renderShot(cur, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
   document.getElementById('ov').innerHTML = overlaySVG;
 }
+
+// ---------- S07 framing check (render3d --framecheck): after renderAt(t), report every character card that is big
+// enough to matter but badly framed: head cut by the frame edge, face in the caption band, or hidden behind geometry.
+export function frameReport({ minH = .1, capBand = [.66, .77] } = {}) {
+  const out = [], rc = new THREE.Raycaster(); cam.updateMatrixWorld();
+  const blockers = []; scene.traverseVisible(o => { if (o.isMesh && !o.isInstancedMesh && !(o.material && o.material.isMeshBasicMaterial && o.material.map && o.material.alphaTest > 0) && !o.userData.noOutline && !(o.material && o.material.transparent)) blockers.push(o); });
+  scene.traverseVisible(o => {
+    if (!o.isMesh || !o.setLook) return;
+    const H = o.hgt || 1.7, w = o.getWorldPosition(new THREE.Vector3()), top = w.clone(); top.y += H * .98; const head = w.clone(); head.y += H * .74;
+    const pf = w.clone().project(cam), pt = top.clone().project(cam), ph = head.clone().project(cam);
+    if (pf.z > 1 || ph.z > 1) return;
+    const sy = y => (1 - y) / 2, sx = x => (x + 1) / 2, hFrac = sy(pf.y) - sy(pt.y);
+    if (hFrac < minH) return;
+    const hx = sx(ph.x), hy = sy(ph.y), ty = sy(pt.y), issues = [];
+    if (hx < -.02 || hx > 1.02 || hy < 0 || hy > 1) { if (sx(pf.x) > 0 && sx(pf.x) < 1 && hFrac > .2) issues.push('HEAD_OUT'); else return; }
+    else { if (ty < -.02) issues.push('HEAD_CUT_TOP'); if (hx < .06 || hx > .94) issues.push('HEAD_AT_EDGE'); if (hy > capBand[0] && hy < capBand[1] && hFrac > .16) issues.push('FACE_IN_CAPTIONS'); }
+    const dir = head.clone().sub(cam.position), dist = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = dist - .25;
+    const hit = rc.intersectObjects(blockers, false)[0]; if (hit && hFrac > .14) issues.push('HIDDEN_BY:' + (hit.object.name || hit.object.parent?.name || hit.object.geometry.type));
+    if (issues.length) out.push({ card: o.name || o.role, h: +hFrac.toFixed(2), head: [+hx.toFixed(2), +hy.toFixed(2)], issues });
+  });
+  return out;
+}

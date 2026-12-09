@@ -1,0 +1,131 @@
+{
+ "title": "The Man Who Sold the Eiffel Tower",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 196,
+  "facts": "Victor Lustig (1890-1947), con man styling himself 'Count'. In 1925 a newspaper piece on the Eiffel Tower's costly upkeep/repairs inspired him. Posing as a deputy director-general of the Ministry of Posts and Telegraphs with forged government stationery, he invited (most often reported) six scrap-metal dealers to a confidential meeting at the Hotel de Crillon, saying the city would scrap the tower (built for the 1889 Exposition, originally on a 20-year permit). Andre Poisson was chosen; when he grew suspicious Lustig 'confessed' he wanted a bribe, which convinced Poisson the official was real. Poisson paid (sum + bribe); Lustig fled to Austria (Vienna) with the money. Poisson was too humiliated to report it. Lustig returned (one to six months later by different accounts) and tried the scheme again; this time a dealer went to the police and Lustig escaped to the USA. There he conned Al Capone: took $50,000 promising to double it, kept it in a safe deposit box, returned it saying the deal failed; Capone rewarded his 'honesty' with $5,000. Arrested 1935 for counterfeiting, sent to Alcatraz. Tower metal structure ~7,300 tonnes. Sources: Wikipedia 'Victor Lustig'; Smithsonian Magazine 'The Smoothest Con Man That Ever Lived'; ISRI 'Selling the Eiffel Tower'; toureiffel.paris 'Who sold the Eiffel Tower?'."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen twenty-five, a man sold the Eiffel Tower.",
+   "gap": 0.3,
+   "visual": "Paris boulevard, tower beyond; a dapper count strolls up; camera swings behind him to reveal the tower, SOLD stamp.",
+   "words": 9
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "Then he tried to sell it again.",
+   "gap": 0.3,
+   "visual": "He winks, two fingers; a second SOLD stamp.",
+   "words": 7
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "Victor Lustig was a con man who called himself a count.",
+   "gap": 0.3,
+   "visual": "Follow him along a busy boulevard, cafe crowd, tips hat.",
+   "words": 11
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "He'd read that the tower was rusting, and repairs would cost a fortune.",
+   "gap": 0.3,
+   "visual": "Cafe table, newspaper headline; over-shoulder reveal of the rusty tower; coins.",
+   "words": 13
+  },
+  {
+   "scene": "plan",
+   "beat": "a",
+   "text": "So he forged government letterhead and invited six scrap-metal dealers to the fanciest hotel in Paris.",
+   "gap": 0.3,
+   "visual": "Stamping letterhead; six letters fly; grand hotel facade, dealers arrive.",
+   "words": 16
+  },
+  {
+   "scene": "plan",
+   "beat": "b",
+   "text": "The secret: the city would tear the tower down and sell it for scrap. Seven thousand tons of iron.",
+   "gap": 0.3,
+   "visual": "Salon meeting around a tower model; count-up label; dealers' eyes light up.",
+   "words": 19
+  },
+  {
+   "scene": "fish",
+   "beat": "a",
+   "text": "One dealer, Andre Poisson, bit. Yes, his name means fish.",
+   "gap": 0.3,
+   "visual": "Close on eager Poisson; fish icon.",
+   "words": 10
+  },
+  {
+   "scene": "fish",
+   "beat": "b",
+   "text": "But he got suspicious, so Lustig confessed: a poorly paid official could really use a bribe.",
+   "gap": 0.3,
+   "visual": "Poisson squints; Lustig whispers, palm out.",
+   "words": 16
+  },
+  {
+   "scene": "fish",
+   "beat": "c",
+   "text": "That did it. Only a real official would ask for a bribe!",
+   "gap": 0.3,
+   "visual": "Poisson laughs, hands over the money.",
+   "words": 12
+  },
+  {
+   "scene": "cash",
+   "beat": "a",
+   "text": "Poisson paid, and Lustig fled to Vienna with a suitcase of cash.",
+   "gap": 0.3,
+   "visual": "Train platform, steam, Lustig boards with a suitcase; train pulls out.",
+   "words": 12
+  },
+  {
+   "scene": "twist",
+   "beat": "a",
+   "text": "The best part? Poisson was too embarrassed to tell the police.",
+   "gap": 0.3,
+   "visual": "Poisson sneaks past the police station, hat over face.",
+   "words": 11
+  },
+  {
+   "scene": "again",
+   "beat": "a",
+   "text": "So Lustig came back and tried it again! This time a dealer went to the cops, and Lustig escaped to America.",
+   "gap": 0.3,
+   "visual": "New dealers in the salon; gendarmes rush in; chase down the boulevard; ship icon AMERICA.",
+   "words": 21
+  },
+  {
+   "scene": "capone",
+   "beat": "a",
+   "text": "There he even conned Al Capone: borrowed fifty thousand dollars, then returned it untouched. Capone was so impressed, he gave him five thousand.",
+   "gap": 0.3,
+   "visual": "Chicago office: money stack counts up, returned; Capone beams, hands back a stack.",
+   "words": 23
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Counterfeiting finally landed him on Alcatraz.",
+   "gap": 0.3,
+   "visual": "Island prison at dusk, Lustig behind bars.",
+   "words": 6
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "And the Eiffel Tower? Still standing. Still not for sale.",
+   "gap": 0.3,
+   "visual": "Paris at sunset, crane around the tower, NOT FOR SALE sign.",
+   "words": 10
+  }
+ ]
+}

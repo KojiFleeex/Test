@@ -100,6 +100,23 @@ const ROLES = {
   gent:       { coat: '#5A6A3A', hw: 112, legs: '#3A3A44', shoe: '#2A1A10', hat: 'bowler', hair: '#3A2A1E', stache: 'curl', costume: 'frock', trim: '#E8D9B0' },
   gent2:      { coat: '#C9A46A', hw: 110, legs: '#4A3A2A', shoe: '#2A1A10', hat: 'boater', hair: '#1E1A1A', fringe: true, costume: 'frock', trim: '#7A3A2A' },
   boy:        { coat: '#C8643A', hw: 94, legs: '#4A4A55', shoe: '#2A1A10', hat: 'cap', hair: '#C2703A', fringe: true, costume: 'apron' },
+  // --- S07 (1925 Paris con: the Eiffel Tower sale) ---
+  lustig:    { coat: '#23232E', hw: 104, legs: '#2E2E38', shoe: '#1A1A1A', hat: 'tophat', hair: '#3A2A1E', fringe: true, stache: 'thin', monocle: true, costume: 'frock', trim: '#B8352E' },
+  poisson:   { coat: '#7A5A3A', hw: 128, legs: '#5A4632', shoe: '#2A1A10', hat: 'bowler', hair: '#5A3A22', tufts: true, beard: true, costume: 'frock', trim: '#E8D9B0' },
+  dealer1:   { coat: '#4A5A6A', hw: 116, legs: '#3A3A44', shoe: '#1F1F1F', hat: 'fedora', hatC: '#6A5A4A', hair: '#2A1E14', stache: 'curl', costume: 'frock', trim: '#D9C9A0' },
+  dealer2:   { coat: '#6A3A3A', hw: 110, legs: '#2E2E38', shoe: '#1F1F1F', hat: 'bowler', hair: '#BDBDBD', tufts: true, specs: true, costume: 'frock', trim: '#E8D9B0' },
+  dealer3:   { coat: '#3A5A3A', hw: 120, legs: '#4A3A2A', shoe: '#2A1A10', hat: 'cap', hair: '#C2703A', stubble: true, costume: 'tabard', trim: '#C9A46A' },
+  dealer4:   { coat: '#5A4A6A', hw: 108, legs: '#3A3A44', shoe: '#1F1F1F', hat: 'fedora', hatC: '#2E2E38', hair: '#1E1A1A', fringe: true, costume: 'frock', trim: '#C9C9C9' },
+  dealer5:   { coat: '#8A7A5A', hw: 114, legs: '#5A4A3A', shoe: '#2A1A10', hat: 'boater', hair: '#7A4A2A', stache: 'thin', costume: 'frock', trim: '#5A3A22' },
+  gendarme:  { coat: '#1E2A5A', hw: 112, legs: '#B8352E', shoe: '#1A1A1A', hat: 'kepi', hair: '#3A2A1E', stache: 'curl', costume: 'tabard', trim: '#F2D27A' },
+  gendarme2: { coat: '#1E2A5A', hw: 106, legs: '#B8352E', shoe: '#1A1A1A', hat: 'kepi', hair: '#C2703A', fringe: true, costume: 'tabard', trim: '#F2D27A' },
+  capone:    { coat: '#2E2E3A', hw: 126, legs: '#2E2E3A', shoe: '#E8E0CC', hat: 'fedora', hatC: '#E8E0CC', bandC: '#2A2A33', hair: '#1E1A1A', fringe: true, costume: 'frock', trim: '#F2ECDC' },
+  goon:      { coat: '#3A3A44', hw: 130, legs: '#2E2E38', shoe: '#1A1A1A', hat: 'fedora', hatC: '#2A2A30', hair: '#1E1A1A', stubble: true, costume: 'frock', trim: '#8A8A8A' },
+  waiter:    { coat: '#F4F4F4', hw: 102, legs: '#1E1E26', shoe: '#1A1A1A', hat: null, hair: '#1E1A1A', fringe: true, stache: 'curl', costume: 'apron', trim: '#1E1E26' },
+  porter:    { coat: '#8A2A2A', hw: 112, legs: '#2E2E38', shoe: '#1A1A1A', hat: 'chauffeur', hatC: '#8A2A2A', hair: '#5A3A22', stubble: true, costume: 'tabard', trim: '#F2D27A' },
+  flapper:   { coat: '#2E8A8A', hw: 100, legs: '#E8D8C8', shoe: '#B8352E', hat: 'cloche', hatC: '#B8352E', hair: '#1E1A1A', bun: true, costume: 'dress', trim: '#F2D27A' },
+  flapper2:  { coat: '#E8C04A', hw: 104, legs: '#E8D8C8', shoe: '#2A1A10', hat: 'cloche', hatC: '#3A5A8A', hair: '#C2703A', bun: true, costume: 'dress', trim: '#FFFFFF' },
+  artist:    { coat: '#C87A4A', hw: 106, legs: '#3A3A44', shoe: '#2A1A10', hat: 'beret', hair: '#1E1A1A', beard: true, costume: 'apron', trim: '#F2ECDC' },
   court3: { coat: '#2A9C98', hw: 110, legs: '#F2F2F2', shoe: '#1F1F1F', hat: 'bicorn', hair: '#5A3A22', queue: true, costume: 'frock', trim: '#F2F2F2', stache: 'thin' },
 };
 
