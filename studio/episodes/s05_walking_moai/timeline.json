@@ -1,0 +1,1109 @@
+{
+ "title": "The Statues That Walked",
+ "format": "short",
+ "duration": 59.97,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "Nobody carried these giants. They walked.",
+   "gap": 0.4,
+   "visual": "Moai on a grassy slope at dawn; one rocks, takes a 'step'. Title beat.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0.24,
+     "end": 0.72
+    },
+    {
+     "w": "carried",
+     "start": 0.72,
+     "end": 1.28
+    },
+    {
+     "w": "these",
+     "start": 1.28,
+     "end": 1.52
+    },
+    {
+     "w": "giants.",
+     "start": 1.52,
+     "end": 2.08
+    },
+    {
+     "w": "They",
+     "start": 2.08,
+     "end": 2.24
+    },
+    {
+     "w": "walked.",
+     "start": 2.24,
+     "end": 3.04
+    }
+   ],
+   "i": 0,
+   "start": 0.24,
+   "end": 3.04
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "Easter Island, alone in the Pacific. Nearly nine hundred stone statues, some taller than a house, and many weighing as much as a loaded truck.",
+   "gap": 0.3,
+   "visual": "Island flyover: sea, volcano, moai rows.",
+   "words": [
+    {
+     "w": "Easter",
+     "start": 3.04,
+     "end": 3.44
+    },
+    {
+     "w": "Island,",
+     "start": 3.44,
+     "end": 4.0
+    },
+    {
+     "w": "alone",
+     "start": 4.0,
+     "end": 4.4
+    },
+    {
+     "w": "in",
+     "start": 4.4,
+     "end": 4.48
+    },
+    {
+     "w": "the",
+     "start": 4.48,
+     "end": 4.64
+    },
+    {
+     "w": "Pacific.",
+     "start": 4.64,
+     "end": 5.2
+    },
+    {
+     "w": "Nearly",
+     "start": 5.2,
+     "end": 5.6
+    },
+    {
+     "w": "nine",
+     "start": 5.6,
+     "end": 5.862
+    },
+    {
+     "w": "hundred",
+     "start": 5.862,
+     "end": 6.32
+    },
+    {
+     "w": "stone",
+     "start": 6.32,
+     "end": 6.72
+    },
+    {
+     "w": "statues,",
+     "start": 6.72,
+     "end": 7.2
+    },
+    {
+     "w": "some",
+     "start": 7.2,
+     "end": 7.44
+    },
+    {
+     "w": "taller",
+     "start": 7.44,
+     "end": 7.68
+    },
+    {
+     "w": "than",
+     "start": 7.68,
+     "end": 7.84
+    },
+    {
+     "w": "a",
+     "start": 7.84,
+     "end": 7.92
+    },
+    {
+     "w": "house,",
+     "start": 7.92,
+     "end": 8.24
+    },
+    {
+     "w": "and",
+     "start": 8.4,
+     "end": 8.56
+    },
+    {
+     "w": "many",
+     "start": 8.56,
+     "end": 8.8
+    },
+    {
+     "w": "weighing",
+     "start": 8.8,
+     "end": 9.2
+    },
+    {
+     "w": "as",
+     "start": 9.2,
+     "end": 9.36
+    },
+    {
+     "w": "much",
+     "start": 9.36,
+     "end": 9.52
+    },
+    {
+     "w": "as",
+     "start": 9.52,
+     "end": 9.6
+    },
+    {
+     "w": "a",
+     "start": 9.6,
+     "end": 9.76
+    },
+    {
+     "w": "loaded",
+     "start": 9.76,
+     "end": 10.16
+    },
+    {
+     "w": "truck.",
+     "start": 10.16,
+     "end": 10.72
+    }
+   ],
+   "i": 1,
+   "start": 3.04,
+   "end": 10.72
+  },
+  {
+   "scene": "q",
+   "beat": "a",
+   "text": "They were carved in one quarry, inside a volcano. Then moved up to eighteen kilometers. No wheels. No cranes. No big animals.",
+   "gap": 0.3,
+   "visual": "Quarry with half-carved moai; carvers; map line; X icons.",
+   "words": [
+    {
+     "w": "They",
+     "start": 10.72,
+     "end": 10.88
+    },
+    {
+     "w": "were",
+     "start": 10.88,
+     "end": 11.04
+    },
+    {
+     "w": "carved",
+     "start": 11.04,
+     "end": 11.44
+    },
+    {
+     "w": "in",
+     "start": 11.44,
+     "end": 11.6
+    },
+    {
+     "w": "one",
+     "start": 11.6,
+     "end": 11.76
+    },
+    {
+     "w": "quarry,",
+     "start": 11.76,
+     "end": 12.32
+    },
+    {
+     "w": "inside",
+     "start": 12.32,
+     "end": 12.64
+    },
+    {
+     "w": "a",
+     "start": 12.64,
+     "end": 12.88
+    },
+    {
+     "w": "volcano.",
+     "start": 12.88,
+     "end": 13.68
+    },
+    {
+     "w": "Then",
+     "start": 13.68,
+     "end": 13.92
+    },
+    {
+     "w": "moved",
+     "start": 13.92,
+     "end": 14.16
+    },
+    {
+     "w": "up",
+     "start": 14.16,
+     "end": 14.32
+    },
+    {
+     "w": "to",
+     "start": 14.32,
+     "end": 14.48
+    },
+    {
+     "w": "eighteen",
+     "start": 14.48,
+     "end": 14.96
+    },
+    {
+     "w": "kilometers.",
+     "start": 14.96,
+     "end": 15.68
+    },
+    {
+     "w": "No",
+     "start": 15.68,
+     "end": 15.84
+    },
+    {
+     "w": "wheels.",
+     "start": 15.84,
+     "end": 16.32
+    },
+    {
+     "w": "No",
+     "start": 16.32,
+     "end": 16.48
+    },
+    {
+     "w": "cranes.",
+     "start": 16.48,
+     "end": 17.12
+    },
+    {
+     "w": "No",
+     "start": 17.12,
+     "end": 17.28
+    },
+    {
+     "w": "big",
+     "start": 17.28,
+     "end": 17.44
+    },
+    {
+     "w": "animals.",
+     "start": 17.44,
+     "end": 18.08
+    }
+   ],
+   "i": 2,
+   "start": 10.72,
+   "end": 18.08
+  },
+  {
+   "scene": "q",
+   "beat": "b",
+   "text": "So how?",
+   "gap": 0.45,
+   "visual": "Close on a moai face; question mark.",
+   "words": [
+    {
+     "w": "So",
+     "start": 18.08,
+     "end": 18.16
+    },
+    {
+     "w": "how?",
+     "start": 18.32,
+     "end": 18.88
+    }
+   ],
+   "i": 3,
+   "start": 18.08,
+   "end": 18.88
+  },
+  {
+   "scene": "legend",
+   "beat": "a",
+   "text": "The islanders had always given the same answer. The moai walked.",
+   "gap": 0.3,
+   "visual": "Village by the sea, elder tells the story, kids listen.",
+   "words": [
+    {
+     "w": "The",
+     "start": 18.88,
+     "end": 19.04
+    },
+    {
+     "w": "islanders",
+     "start": 19.04,
+     "end": 19.6
+    },
+    {
+     "w": "had",
+     "start": 19.6,
+     "end": 19.68
+    },
+    {
+     "w": "always",
+     "start": 19.68,
+     "end": 19.92
+    },
+    {
+     "w": "given",
+     "start": 19.92,
+     "end": 20.16
+    },
+    {
+     "w": "the",
+     "start": 20.16,
+     "end": 20.32
+    },
+    {
+     "w": "same",
+     "start": 20.32,
+     "end": 20.48
+    },
+    {
+     "w": "answer.",
+     "start": 20.48,
+     "end": 20.88
+    },
+    {
+     "w": "The",
+     "start": 20.88,
+     "end": 21.04
+    },
+    {
+     "w": "moai",
+     "start": 21.04,
+     "end": 21.68
+    },
+    {
+     "w": "walked.",
+     "start": 21.84,
+     "end": 22.56
+    }
+   ],
+   "i": 4,
+   "start": 18.88,
+   "end": 22.56
+  },
+  {
+   "scene": "doubt",
+   "beat": "a",
+   "text": "Visitors laughed. Surely they were dragged on wooden sledges, or rolled over logs.",
+   "gap": 0.3,
+   "visual": "Explorer laughs; imagined sledge on logs.",
+   "words": [
+    {
+     "w": "Visitors",
+     "start": 22.56,
+     "end": 23.04
+    },
+    {
+     "w": "laughed.",
+     "start": 23.04,
+     "end": 23.68
+    },
+    {
+     "w": "Surely",
+     "start": 23.68,
+     "end": 24.0
+    },
+    {
+     "w": "they",
+     "start": 24.08,
+     "end": 24.16
+    },
+    {
+     "w": "were",
+     "start": 24.16,
+     "end": 24.24
+    },
+    {
+     "w": "dragged",
+     "start": 24.24,
+     "end": 24.56
+    },
+    {
+     "w": "on",
+     "start": 24.56,
+     "end": 24.64
+    },
+    {
+     "w": "wooden",
+     "start": 24.64,
+     "end": 24.96
+    },
+    {
+     "w": "sledges,",
+     "start": 24.96,
+     "end": 25.44
+    },
+    {
+     "w": "or",
+     "start": 25.44,
+     "end": 25.52
+    },
+    {
+     "w": "rolled",
+     "start": 25.52,
+     "end": 25.84
+    },
+    {
+     "w": "over",
+     "start": 25.84,
+     "end": 26.0
+    },
+    {
+     "w": "logs.",
+     "start": 26.0,
+     "end": 26.64
+    }
+   ],
+   "i": 5,
+   "start": 22.56,
+   "end": 26.64
+  },
+  {
+   "scene": "test",
+   "beat": "a",
+   "text": "Then, in twenty twelve, two archaeologists built a copy. Three meters tall, over four tonnes.",
+   "gap": 0.3,
+   "visual": "Field: concrete replica, archaeologists measure.",
+   "words": [
+    {
+     "w": "Then,",
+     "start": 26.64,
+     "end": 26.88
+    },
+    {
+     "w": "in",
+     "start": 26.96,
+     "end": 27.12
+    },
+    {
+     "w": "twenty",
+     "start": 27.12,
+     "end": 27.6
+    },
+    {
+     "w": "twelve,",
+     "start": 27.6,
+     "end": 28.08
+    },
+    {
+     "w": "two",
+     "start": 28.08,
+     "end": 28.32
+    },
+    {
+     "w": "archaeologists",
+     "start": 28.32,
+     "end": 29.04
+    },
+    {
+     "w": "built",
+     "start": 29.12,
+     "end": 29.36
+    },
+    {
+     "w": "a",
+     "start": 29.36,
+     "end": 29.44
+    },
+    {
+     "w": "copy.",
+     "start": 29.44,
+     "end": 30.0
+    },
+    {
+     "w": "Three",
+     "start": 30.0,
+     "end": 30.16
+    },
+    {
+     "w": "meters",
+     "start": 30.16,
+     "end": 30.48
+    },
+    {
+     "w": "tall,",
+     "start": 30.48,
+     "end": 30.88
+    },
+    {
+     "w": "over",
+     "start": 30.88,
+     "end": 31.12
+    },
+    {
+     "w": "four",
+     "start": 31.12,
+     "end": 31.28
+    },
+    {
+     "w": "tonnes.",
+     "start": 31.44,
+     "end": 32.08
+    }
+   ],
+   "i": 6,
+   "start": 26.64,
+   "end": 32.08
+  },
+  {
+   "scene": "test",
+   "beat": "b",
+   "text": "They tied three ropes to its head. One team on the left, one on the right, one behind.",
+   "gap": 0.3,
+   "visual": "Ropes attach; three teams.",
+   "words": [
+    {
+     "w": "They",
+     "start": 32.08,
+     "end": 32.24
+    },
+    {
+     "w": "tied",
+     "start": 32.24,
+     "end": 32.48
+    },
+    {
+     "w": "three",
+     "start": 32.48,
+     "end": 32.64
+    },
+    {
+     "w": "ropes",
+     "start": 32.64,
+     "end": 32.96
+    },
+    {
+     "w": "to",
+     "start": 32.96,
+     "end": 33.12
+    },
+    {
+     "w": "its",
+     "start": 33.12,
+     "end": 33.2
+    },
+    {
+     "w": "head.",
+     "start": 33.2,
+     "end": 33.44
+    },
+    {
+     "w": "One",
+     "start": 33.44,
+     "end": 33.6
+    },
+    {
+     "w": "team",
+     "start": 33.6,
+     "end": 33.92
+    },
+    {
+     "w": "on",
+     "start": 33.92,
+     "end": 34.0
+    },
+    {
+     "w": "the",
+     "start": 34.0,
+     "end": 34.08
+    },
+    {
+     "w": "left,",
+     "start": 34.08,
+     "end": 34.4
+    },
+    {
+     "w": "one",
+     "start": 34.4,
+     "end": 34.56
+    },
+    {
+     "w": "on",
+     "start": 34.56,
+     "end": 34.64
+    },
+    {
+     "w": "the",
+     "start": 34.64,
+     "end": 34.72
+    },
+    {
+     "w": "right,",
+     "start": 34.72,
+     "end": 35.12
+    },
+    {
+     "w": "one",
+     "start": 35.12,
+     "end": 35.28
+    },
+    {
+     "w": "behind.",
+     "start": 35.28,
+     "end": 35.84
+    }
+   ],
+   "i": 7,
+   "start": 32.08,
+   "end": 35.84
+  },
+  {
+   "scene": "walk",
+   "beat": "a",
+   "text": "Pull left, and it twists forward. Pull right, and it swings again. Step. Step. Step.",
+   "gap": 0.3,
+   "visual": "The replica rocks and waddles forward; dust puffs at each step.",
+   "words": [
+    {
+     "w": "Pull",
+     "start": 35.84,
+     "end": 36.08
+    },
+    {
+     "w": "left,",
+     "start": 36.08,
+     "end": 36.32
+    },
+    {
+     "w": "and",
+     "start": 36.4,
+     "end": 36.48
+    },
+    {
+     "w": "it",
+     "start": 36.48,
+     "end": 36.64
+    },
+    {
+     "w": "twists",
+     "start": 36.64,
+     "end": 36.96
+    },
+    {
+     "w": "forward.",
+     "start": 36.96,
+     "end": 37.28
+    },
+    {
+     "w": "Pull",
+     "start": 37.28,
+     "end": 37.52
+    },
+    {
+     "w": "right,",
+     "start": 37.52,
+     "end": 37.68
+    },
+    {
+     "w": "and",
+     "start": 37.76,
+     "end": 37.84
+    },
+    {
+     "w": "it",
+     "start": 37.84,
+     "end": 38.0
+    },
+    {
+     "w": "swings",
+     "start": 38.0,
+     "end": 38.4
+    },
+    {
+     "w": "again.",
+     "start": 38.4,
+     "end": 38.8
+    },
+    {
+     "w": "Step.",
+     "start": 38.8,
+     "end": 39.36
+    },
+    {
+     "w": "Step.",
+     "start": 39.36,
+     "end": 39.84
+    },
+    {
+     "w": "Step.",
+     "start": 39.84,
+     "end": 40.48
+    }
+   ],
+   "i": 8,
+   "start": 35.84,
+   "end": 40.48
+  },
+  {
+   "scene": "walk",
+   "beat": "b",
+   "text": "Just eighteen people, and the statue strolled down the road.",
+   "gap": 0.35,
+   "visual": "Wide: road through grass, statue walking, crowd cheering.",
+   "words": [
+    {
+     "w": "Just",
+     "start": 40.48,
+     "end": 40.72
+    },
+    {
+     "w": "eighteen",
+     "start": 40.72,
+     "end": 41.36
+    },
+    {
+     "w": "people,",
+     "start": 41.36,
+     "end": 41.6
+    },
+    {
+     "w": "and",
+     "start": 41.68,
+     "end": 41.84
+    },
+    {
+     "w": "the",
+     "start": 41.84,
+     "end": 42.0
+    },
+    {
+     "w": "statue",
+     "start": 42.0,
+     "end": 42.32
+    },
+    {
+     "w": "strolled",
+     "start": 42.4,
+     "end": 42.88
+    },
+    {
+     "w": "down",
+     "start": 42.88,
+     "end": 43.04
+    },
+    {
+     "w": "the",
+     "start": 43.04,
+     "end": 43.12
+    },
+    {
+     "w": "road.",
+     "start": 43.12,
+     "end": 43.6
+    }
+   ],
+   "i": 9,
+   "start": 40.48,
+   "end": 43.6
+  },
+  {
+   "scene": "fridge",
+   "beat": "a",
+   "text": "It's the same trick you use to move a heavy fridge. Tilt it side to side, and it waddles.",
+   "gap": 0.3,
+   "visual": "Kitchen insert: person walks a fridge.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 43.6,
+     "end": 43.88
+    },
+    {
+     "w": "the",
+     "start": 43.88,
+     "end": 43.92
+    },
+    {
+     "w": "same",
+     "start": 43.92,
+     "end": 44.08
+    },
+    {
+     "w": "trick",
+     "start": 44.08,
+     "end": 44.32
+    },
+    {
+     "w": "you",
+     "start": 44.32,
+     "end": 44.48
+    },
+    {
+     "w": "use",
+     "start": 44.48,
+     "end": 44.56
+    },
+    {
+     "w": "to",
+     "start": 44.56,
+     "end": 44.64
+    },
+    {
+     "w": "move",
+     "start": 44.64,
+     "end": 44.8
+    },
+    {
+     "w": "a",
+     "start": 44.8,
+     "end": 44.88
+    },
+    {
+     "w": "heavy",
+     "start": 44.88,
+     "end": 45.12
+    },
+    {
+     "w": "fridge.",
+     "start": 45.12,
+     "end": 45.6
+    },
+    {
+     "w": "Tilt",
+     "start": 45.6,
+     "end": 45.84
+    },
+    {
+     "w": "it",
+     "start": 45.84,
+     "end": 46.0
+    },
+    {
+     "w": "side",
+     "start": 46.0,
+     "end": 46.16
+    },
+    {
+     "w": "to",
+     "start": 46.16,
+     "end": 46.32
+    },
+    {
+     "w": "side,",
+     "start": 46.32,
+     "end": 46.48
+    },
+    {
+     "w": "and",
+     "start": 46.56,
+     "end": 46.72
+    },
+    {
+     "w": "it",
+     "start": 46.72,
+     "end": 46.8
+    },
+    {
+     "w": "waddles.",
+     "start": 46.8,
+     "end": 47.52
+    }
+   ],
+   "i": 10,
+   "start": 43.6,
+   "end": 47.52
+  },
+  {
+   "scene": "clue",
+   "beat": "a",
+   "text": "And the real moai fit. Wide, D-shaped bases. A forward lean. And broken statues still lie along the ancient roads, exactly where they fell.",
+   "gap": 0.3,
+   "visual": "Road with fallen moai; bases highlighted.",
+   "words": [
+    {
+     "w": "And",
+     "start": 47.52,
+     "end": 47.6
+    },
+    {
+     "w": "the",
+     "start": 47.6,
+     "end": 47.76
+    },
+    {
+     "w": "real",
+     "start": 47.76,
+     "end": 48.0
+    },
+    {
+     "w": "moai",
+     "start": 48.0,
+     "end": 48.72
+    },
+    {
+     "w": "fit.",
+     "start": 48.72,
+     "end": 49.2
+    },
+    {
+     "w": "Wide,",
+     "start": 49.2,
+     "end": 49.52
+    },
+    {
+     "w": "D-shaped",
+     "start": 49.6,
+     "end": 50.16
+    },
+    {
+     "w": "bases.",
+     "start": 50.16,
+     "end": 50.64
+    },
+    {
+     "w": "A",
+     "start": 50.64,
+     "end": 50.8
+    },
+    {
+     "w": "forward",
+     "start": 50.8,
+     "end": 51.12
+    },
+    {
+     "w": "lean.",
+     "start": 51.12,
+     "end": 51.76
+    },
+    {
+     "w": "And",
+     "start": 51.76,
+     "end": 51.92
+    },
+    {
+     "w": "broken",
+     "start": 51.92,
+     "end": 52.32
+    },
+    {
+     "w": "statues",
+     "start": 52.32,
+     "end": 52.88
+    },
+    {
+     "w": "still",
+     "start": 52.88,
+     "end": 53.12
+    },
+    {
+     "w": "lie",
+     "start": 53.12,
+     "end": 53.36
+    },
+    {
+     "w": "along",
+     "start": 53.36,
+     "end": 53.6
+    },
+    {
+     "w": "the",
+     "start": 53.6,
+     "end": 53.76
+    },
+    {
+     "w": "ancient",
+     "start": 53.76,
+     "end": 54.24
+    },
+    {
+     "w": "roads,",
+     "start": 54.24,
+     "end": 54.8
+    },
+    {
+     "w": "exactly",
+     "start": 54.8,
+     "end": 55.28
+    },
+    {
+     "w": "where",
+     "start": 55.28,
+     "end": 55.44
+    },
+    {
+     "w": "they",
+     "start": 55.44,
+     "end": 55.6
+    },
+    {
+     "w": "fell.",
+     "start": 55.6,
+     "end": 56.16
+    }
+   ],
+   "i": 11,
+   "start": 47.52,
+   "end": 56.16
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "The islanders were right all along. The moai walked.",
+   "gap": 0.0,
+   "visual": "Back to dawn slope; the moai takes one last step, camera rises.",
+   "words": [
+    {
+     "w": "The",
+     "start": 56.16,
+     "end": 56.32
+    },
+    {
+     "w": "islanders",
+     "start": 56.32,
+     "end": 56.88
+    },
+    {
+     "w": "were",
+     "start": 56.88,
+     "end": 57.12
+    },
+    {
+     "w": "right",
+     "start": 57.12,
+     "end": 57.36
+    },
+    {
+     "w": "all",
+     "start": 57.44,
+     "end": 57.68
+    },
+    {
+     "w": "along.",
+     "start": 57.68,
+     "end": 58.4
+    },
+    {
+     "w": "The",
+     "start": 58.4,
+     "end": 58.48
+    },
+    {
+     "w": "moai",
+     "start": 58.48,
+     "end": 59.12
+    },
+    {
+     "w": "walked.",
+     "start": 59.12,
+     "end": 59.52
+    }
+   ],
+   "i": 12,
+   "start": 56.16,
+   "end": 59.52
+  }
+ ]
+}

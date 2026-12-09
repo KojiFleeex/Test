@@ -1,0 +1,115 @@
+{
+ "title": "The Statues That Walked",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 189,
+  "facts": "Rapa Nui (Easter Island): ~887-1000 moai inventoried; ~95% carved from tuff at the Rano Raraku quarry (a volcanic crater); some transported up to ~18 km to ahu platforms. Tallest erected moai 'Paro' ~10 m, ~82 t; average ~4 m, ~12.5 t ('as much as a loaded truck'). No wheels, draft animals or cranes were used on the island. Oral tradition: the moai 'walked' (moved by mana) to their ahu. Earlier hypotheses: wooden sledges / log rollers (e.g. Van Tilburg experiments, 1998), horizontal transport. Experiment: Terry Hunt & Carl Lipo with Sergio Rapu, 2012 (National Geographic): ~3 m (10 ft), ~4.35 t concrete replica; three ropes tied to the head, two side teams rocking it and a rear team steadying; 18 people 'walked' it upright. Supporting evidence (Lipo & Hunt 2013, J. Archaeol. Sci.; 2025 follow-up): road moai have wide D-shaped bases and lean forward (centre of mass ahead of the base), unlike moai finished at the ahu; statues broken/fallen along the ancient roads are interpreted as failures during transport. Fridge analogy = the same 'walking' rocking motion used to shift heavy upright objects."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "Nobody carried these giants. They walked.",
+   "gap": 0.4,
+   "visual": "Moai on a grassy slope at dawn; one rocks, takes a 'step'. Title beat.",
+   "words": 6
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "Easter Island, alone in the Pacific. Nearly nine hundred stone statues, some taller than a house, and many weighing as much as a loaded truck.",
+   "gap": 0.3,
+   "visual": "Island flyover: sea, volcano, moai rows.",
+   "words": 25
+  },
+  {
+   "scene": "q",
+   "beat": "a",
+   "text": "They were carved in one quarry, inside a volcano. Then moved up to eighteen kilometers. No wheels. No cranes. No big animals.",
+   "gap": 0.3,
+   "visual": "Quarry with half-carved moai; carvers; map line; X icons.",
+   "words": 22
+  },
+  {
+   "scene": "q",
+   "beat": "b",
+   "text": "So how?",
+   "gap": 0.45,
+   "visual": "Close on a moai face; question mark.",
+   "words": 2
+  },
+  {
+   "scene": "legend",
+   "beat": "a",
+   "text": "The islanders had always given the same answer. The moai walked.",
+   "gap": 0.3,
+   "visual": "Village by the sea, elder tells the story, kids listen.",
+   "words": 11
+  },
+  {
+   "scene": "doubt",
+   "beat": "a",
+   "text": "Visitors laughed. Surely they were dragged on wooden sledges, or rolled over logs.",
+   "gap": 0.3,
+   "visual": "Explorer laughs; imagined sledge on logs.",
+   "words": 13
+  },
+  {
+   "scene": "test",
+   "beat": "a",
+   "text": "Then, in twenty twelve, two archaeologists built a copy. Three meters tall, over four tonnes.",
+   "gap": 0.3,
+   "visual": "Field: concrete replica, archaeologists measure.",
+   "words": 15
+  },
+  {
+   "scene": "test",
+   "beat": "b",
+   "text": "They tied three ropes to its head. One team on the left, one on the right, one behind.",
+   "gap": 0.3,
+   "visual": "Ropes attach; three teams.",
+   "words": 18
+  },
+  {
+   "scene": "walk",
+   "beat": "a",
+   "text": "Pull left, and it twists forward. Pull right, and it swings again. Step. Step. Step.",
+   "gap": 0.3,
+   "visual": "The replica rocks and waddles forward; dust puffs at each step.",
+   "words": 15
+  },
+  {
+   "scene": "walk",
+   "beat": "b",
+   "text": "Just eighteen people, and the statue strolled down the road.",
+   "gap": 0.35,
+   "visual": "Wide: road through grass, statue walking, crowd cheering.",
+   "words": 10
+  },
+  {
+   "scene": "fridge",
+   "beat": "a",
+   "text": "It's the same trick you use to move a heavy fridge. Tilt it side to side, and it waddles.",
+   "gap": 0.3,
+   "visual": "Kitchen insert: person walks a fridge.",
+   "words": 19
+  },
+  {
+   "scene": "clue",
+   "beat": "a",
+   "text": "And the real moai fit. Wide, D-shaped bases. A forward lean. And broken statues still lie along the ancient roads, exactly where they fell.",
+   "gap": 0.3,
+   "visual": "Road with fallen moai; bases highlighted.",
+   "words": 24
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "The islanders were right all along. The moai walked.",
+   "gap": 0.0,
+   "visual": "Back to dawn slope; the moai takes one last step, camera rises.",
+   "words": 9
+  }
+ ]
+}
