@@ -127,7 +127,7 @@ export const Rock: React.FC<{s?: number; label?: string}> = ({s = 1, label}) => 
 
 // generic Roman: bean body, round head. kind changes outfit.
 export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine';
-export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down'}) => {
+export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'; run?: boolean}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down', run}) => {
 	const toga = kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
 	const s = h / 300;
 	const ex = (x: number) => {
@@ -152,9 +152,19 @@ export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'screa
 		<S w={200 * s} h={300 * s} vb="0 0 200 300">
 			<g transform={flip ? 'translate(200 0) scale(-1 1)' : undefined}>
 				{/* legs */}
-				<path d="M80,260 L78,292 M120,260 L122,292" stroke={INK} strokeWidth={10} />
-				<ellipse cx={72} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
-				<ellipse cx={128} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+				{run ? (
+					<g>
+						<path d="M85,258 L50,280 L30,272 M118,258 L150,290" stroke={INK} strokeWidth={10} fill="none" strokeLinejoin="round" />
+						<ellipse cx={26} cy={270} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} transform="rotate(-30 26 270)" />
+						<ellipse cx={160} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+					</g>
+				) : (
+					<g>
+						<path d="M80,260 L78,292 M120,260 L122,292" stroke={INK} strokeWidth={10} />
+						<ellipse cx={72} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+						<ellipse cx={128} cy={292} rx={16} ry={7} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+					</g>
+				)}
 				{/* body */}
 				<path d="M60,180 C50,230 50,268 100,270 C150,268 150,230 140,180 C130,165 70,165 60,180 Z" fill={toga} stroke={INK} strokeWidth={LW} />
 				{(kind === 'senator' || kind === 'emperor' || kind === 'historian') && <path d="M66,182 C95,210 120,240 136,262" fill="none" stroke={kind === 'senator' ? '#C8202A' : F.ink} strokeWidth={kind === 'senator' ? 10 : 4} />}
@@ -216,9 +226,9 @@ export const Bubble: React.FC<{text: string; w?: number; size?: number; tail?: '
 // Mediterranean as a cartoon map. `fill` 0..1 = how much is Roman red. split: west grey / east gold.
 export const MedMap: React.FC<{w?: number; fill?: number; split?: number; crack?: number}> = ({w = 1100, fill = 1, split = 0, crack = 0}) => {
 	const land = '#CDB57A';
-	const eu = 'M4,60 L4,4 H1096 V220 C1020,230 980,190 930,210 C880,240 850,200 800,215 C760,180 720,200 690,230 C660,300 640,330 620,320 C600,290 590,250 560,230 C520,260 470,240 440,250 C420,230 380,240 360,270 C330,250 300,270 260,260 C220,280 160,250 130,270 C100,240 60,230 4,240 Z';
-	const af = 'M4,601 V440 C60,420 120,430 200,415 C280,400 360,430 440,420 C520,440 600,460 680,470 C760,480 820,450 900,430 C960,420 1020,430 1096,400 V601 Z';
-	const it = 'M560,230 C590,260 600,300 640,330 C660,345 670,360 650,370 C630,360 610,345 590,330 C570,300 550,270 545,245 Z';
+	const eu = 'M0,0 H1100 V520 C1060,470 1040,420 1030,360 C1020,330 1000,315 960,310 C900,300 850,305 800,312 C770,316 745,312 730,300 C716,280 708,262 700,250 C690,270 682,300 672,330 C662,360 652,380 640,386 C628,370 618,340 600,310 C584,284 560,250 522,214 C502,198 486,190 470,190 C472,206 492,230 520,260 C548,288 574,312 586,330 C570,338 556,340 548,352 C552,366 550,380 540,388 C524,368 504,344 480,310 C450,270 420,230 386,200 C360,194 330,200 300,214 C270,228 242,240 216,250 C200,280 180,300 150,312 C110,326 60,322 0,322 Z';
+	const af = 'M0,605 V470 C80,460 160,455 240,440 C300,428 350,410 390,405 C410,420 420,440 450,450 C500,470 540,490 580,485 C640,480 700,470 760,475 C830,480 900,480 960,480 C1000,482 1050,500 1100,522 V605 Z';
+	const it = 'M492,410 C500,396 540,396 550,408 C546,424 506,428 492,410 Z';
 	const lands = (fillc: string) => (
 		<g fill={fillc} stroke={INK} strokeWidth={6} strokeLinejoin="round">
 			<path d={eu} />
@@ -230,9 +240,9 @@ export const MedMap: React.FC<{w?: number; fill?: number; split?: number; crack?
 		<S w={w} h={w * 0.55} vb="0 0 1100 605">
 			<defs>
 				<clipPath id="mapframe"><rect x={4} y={4} width={1092} height={597} rx={20} /></clipPath>
-				<clipPath id="rome"><ellipse cx={560} cy={330} rx={520} ry={190} /></clipPath>
-				<clipPath id="west"><rect x={0} y={0} width={690} height={605} /></clipPath>
-				<clipPath id="east"><rect x={690} y={0} width={410} height={605} /></clipPath>
+				<clipPath id="rome"><ellipse cx={560} cy={385} rx={580} ry={165} /></clipPath>
+				<clipPath id="west"><rect x={0} y={0} width={598} height={605} /></clipPath>
+				<clipPath id="east"><rect x={598} y={0} width={510} height={605} /></clipPath>
 			</defs>
 			<g clipPath="url(#mapframe)">
 				<rect x={4} y={4} width={1092} height={597} fill="#7EC8E3" />
@@ -242,14 +252,15 @@ export const MedMap: React.FC<{w?: number; fill?: number; split?: number; crack?
 					<>
 						<g clipPath="url(#rome)"><g clipPath="url(#west)">{lands('#9A958C')}</g></g>
 						<g clipPath="url(#rome)"><g clipPath="url(#east)">{lands('#E8B923')}</g></g>
-						<path d="M690,100 L690,540" stroke={INK} strokeWidth={10} strokeDasharray="24 14" />
+						<path d="M598,120 L598,560" stroke={INK} strokeWidth={10} strokeDasharray="24 14" />
 					</>
 				)}
-				{crack > 0 && <path d="M600,300 L450,230 L380,250 M600,300 L800,360 L900,340 M600,300 L540,440 L560,520 M600,300 L690,150 L660,80" stroke={INK} strokeWidth={10} fill="none" strokeLinejoin="round" />}
+				{crack > 0 && <path d="M455,255 L330,300 L250,280 M455,255 L620,400 L760,380 M455,255 L470,420 L430,540 M455,255 L560,120 L540,40" stroke={INK} strokeWidth={10} fill="none" strokeLinejoin="round" />}
 			</g>
 			<rect x={4} y={4} width={1092} height={597} rx={20} fill="none" stroke={INK} strokeWidth={LW} />
-			<circle cx={600} cy={300} r={13} fill={INK} />
-			<text x={612} y={286} fontFamily={HAND} fontSize={40} fill={INK}>rome</text>
+			<circle cx={455} cy={255} r={13} fill={INK} />
+			<path d="M380,140 Q430,170 448,240" fill="none" stroke={INK} strokeWidth={5} />
+			<text x={300} y={135} fontFamily={HAND} fontSize={52} fill={INK}>rome</text>
 		</S>
 	);
 };

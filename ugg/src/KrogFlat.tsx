@@ -176,7 +176,12 @@ const rightArm = (a: FArm, sit: boolean): Arm => {
 				pts: [RSH, [520, 248], [542, 212], [550, 160], [550, 124]],
 				rs: RRS,
 				hand: <Hand at={[550, 84]} kind="fistUp" s={S} />,
-				club: <P d={blob([[550, 100], [570, 40], [590, -8]], [16, 26, 38])} fill={F.club} />,
+				club: (
+					<g>
+						<P d={blob([[550, 110], [572, 30], [596, -60], [606, -110]], [17, 26, 40, 46])} fill={F.club} />
+						<Line d="M560,20 l22,-4 M572,-40 l26,6 M588,-92 l18,-10" w={5} />
+					</g>
+				),
 			};
 		case 'chin':
 			return sit

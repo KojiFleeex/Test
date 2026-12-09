@@ -68,33 +68,32 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s02: () => (
 		<BG>
-			<Med x={820} p={{right: 'shrug', hold: 'rock', eyes: 'small'}} />
-			<Label text="rock" x={1530} y={330} size={80} />
-			<At x={1430} y={420} rot={110}><Arrow w={150} /></At>
+			<Krog x={-86} y={1951} h={2400} p={{right: 'shrug', hold: 'rock', eyes: 'side'}} />
+			<Label text="rock" x={1520} y={330} size={100} />
+			<At x={1400} y={440} rot={120}><Arrow w={170} /></At>
 		</BG>
 	),
 	s03: () => (
 		<BG>
-			<At x={960} y={1060} anchor="bottom"><Skyline w={1900} fire /></At>
-			<Krog x={960} y={1160} h={700} p={{eyes: 'small'}} />
-			<T text="(on fire)" y={90} />
+			<At x={960} y={1080} anchor="bottom"><Skyline w={1920} fire /></At>
+			<Krog x={1700} y={1100} h={430} p={{right: 'shrug', hold: 'rock', eyes: 'small'}} />
 		</BG>
 	),
 	s04: () => (
 		<BG>
-			<At x={420} y={720}><Sym kind="motion" s={1.6} /></At>
-			<At x={900} y={1060} anchor="bottom"><Roman kind="senator" h={700} mouth="scream" eyes="wide" arm="up" /></At>
-			<At x={770} y={1040} anchor="bottom"><Fire s={0.9} /></At>
-			<At x={1100} y={380}><Sym kind="sweat" s={0.7} /></At>
+			<At x={330} y={700}><Sym kind="motion" s={1.8} /></At>
+			<At x={860} y={1060} anchor="bottom" rot={10}><Roman kind="senator" h={700} mouth="scream" eyes="wide" arm="up" run /></At>
+			<At x={690} y={1000} anchor="bottom"><Fire s={1} /></At>
+			<At x={1060} y={360}><Sym kind="sweat" s={0.7} /></At>
 			<Pop x={1460} y={520}><Bubble text="empire is FINE!!" w={620} size={84} /></Pop>
 		</BG>
 	),
 	s05: () => (
 		<BG>
-			<At x={1180} y={1060} anchor="bottom"><Skyline w={1500} /></At>
-			<At x={1120} y={500} anchor="bottom"><Laurel s={2.4} /></At>
-			<Small x={260} y={1060} h={520} p={{eyes: 'up', mouth: 'o', brow: 'raised'}} />
-			<T text="biggest empire in the world" x={1150} />
+			<At x={720} y={1060} anchor="bottom"><Skyline w={1400} /></At>
+			<At x={720} y={560} anchor="bottom"><Laurel s={2.4} /></At>
+			<Krog x={1580} y={1110} h={800} p={{eyes: 'up', mouth: 'o', brow: 'raised'}} />
+			<T text="biggest empire in the world" x={760} />
 		</BG>
 	),
 	s06: () => (
@@ -111,9 +110,9 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s08: () => (
 		<BG>
-			<Med x={620} p={{right: 'thumb', mouth: 'grin', brow: 'raised'}} />
-			<At x={1420} y={1000} anchor="bottom"><Road /></At>
-			<Label text="road" x={1420} y={560} size={80} />
+			<At x={1420} y={640} anchor="bottom"><Skyline w={700} fire /></At>
+			<At x={1420} y={1060} anchor="bottom"><Road /></At>
+			<Med x={560} p={{right: 'thumb', mouth: 'grin', brow: 'raised'}} />
 			<T text="road = good" />
 		</BG>
 	),
@@ -132,12 +131,12 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s11: () => (
 		<BG>
-			<At x={540} y={1070} anchor="bottom"><Roman kind="historian" h={560} mouth="scream" eyes="angry" arm="up" /></At>
-			<At x={1380} y={1070} anchor="bottom"><Roman kind="historian" h={560} mouth="scream" eyes="angry" arm="up" flip /></At>
-			<At x={700} y={480}><Sym kind="vein" s={1.4} /></At>
-			<At x={1230} y={470}><Sym kind="steam" s={1.3} /></At>
-			<At x={420} y={230}><Bubble text="taxes!" w={380} size={80} /></At>
-			<At x={1500} y={230}><Bubble text="plague!" w={380} size={80} tail="right" /></At>
+			<At x={520} y={1080} anchor="bottom"><Roman kind="historian" h={760} mouth="scream" eyes="angry" arm="up" /></At>
+			<At x={1400} y={1080} anchor="bottom"><Roman kind="historian" h={760} mouth="scream" eyes="angry" arm="up" flip /></At>
+			<At x={720} y={380}><Sym kind="vein" s={1.4} /></At>
+			<At x={1200} y={370}><Sym kind="steam" s={1.3} /></At>
+			<At x={420} y={150}><Bubble text="taxes!" w={380} size={80} /></At>
+			<At x={1500} y={150}><Bubble text="plague!" w={380} size={80} tail="right" /></At>
 		</BG>
 	),
 	s12: () => (
@@ -154,32 +153,43 @@ const SHOTS: Record<string, React.FC> = {
 	s13: () => (
 		<BG>
 			{[1, 2, 3, 4, 5].map((n, i) => (
-				<At key={n} x={330 + i * 315} y={620}><Rock s={1.6} label={String(n)} /></At>
+				<At key={n} x={190 + i * 250} y={[700, 560, 500, 560, 700][i]}><Rock s={2.1} label={String(n)} /></At>
 			))}
-			<T text="5 problems" />
+			<Krog x={1680} y={1110} h={820} p={{right: 'point', mouth: 'open', brow: 'raised', flip: true}} />
+			<T text="5 problems" x={780} />
 		</BG>
 	),
 	s14: () => (
 		<BG>
-			<At x={960} y={1060} anchor="bottom"><Roman kind="emperor" h={620} mouth="smile" /></At>
-			<At x={960} y={545} anchor="bottom"><Rock s={1.2} label="1" /></At>
+			<At x={960} y={1080} anchor="bottom"><Roman kind="emperor" h={800} mouth="smile" /></At>
+			<At x={960} y={420} anchor="bottom"><Rock s={1.4} label="1" /></At>
 			<Label text="1 problem = fine" x={1550} y={500} size={80} />
 		</BG>
 	),
 	s15: () => (
 		<BG>
-			<At x={960} y={1040} anchor="bottom" rot={90}><Roman kind="emperor" h={300} mouth="x" eyes="x" /></At>
-			<Pop x={960} y={1020}><div style={{transform: 'scale(1.5)', transformOrigin: '50% 100%'}}><Pile /></div></Pop>
-			<Label text="rome" x={260} y={760} size={90} />
-			<At x={420} y={800} rot={10}><Arrow w={150} /></At>
+			<At x={960} y={1050} anchor="bottom">
+				<svg width={300} height={90} style={{display: 'block'}}>
+					<path d="M60,20 L40,70 M220,20 L250,70" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+					<ellipse cx={34} cy={76} rx={30} ry={12} fill="#8B5A2B" stroke={INK} strokeWidth={6} />
+					<ellipse cx={258} cy={76} rx={30} ry={12} fill="#8B5A2B" stroke={INK} strokeWidth={6} />
+				</svg>
+			</At>
+			<Pop x={960} y={1000}><div style={{transform: 'scale(1.5)', transformOrigin: '50% 100%'}}><Pile /></div></Pop>
 			<At x={1460} y={320}><Sym kind="stars" s={1.4} /></At>
+			<Label text="rome" x={420} y={880} size={90} />
+			<At x={640} y={960} rot={8}><Arrow w={200} /></At>
 			<T text="boom." size={120} />
 		</BG>
 	),
 	s16: () => (
 		<BG>
-			<Close x={700} p={{right: 'point', glasses: true, brow: 'raised', mouth: 'open'}} />
-			<T text="a fix:" x={1500} y={160} size={110} />
+			<Close x={640} p={{right: 'point', glasses: true, brow: 'raised', mouth: 'open'}} />
+			<At x={1540} y={560}>
+				<Board w={600} h={340}>
+					<div style={{fontFamily: HAND, fontSize: 110, color: INK}}>a fix:</div>
+				</Board>
+			</At>
 		</BG>
 	),
 	s17: () => (
@@ -207,16 +217,16 @@ const SHOTS: Record<string, React.FC> = {
 	s19: () => (
 		<BG>
 			<svg width={1920} height={1080} style={{position: 'absolute'}}>
-				<line x1={140} y1={700} x2={1780} y2={700} stroke={INK} strokeWidth={10} strokeLinecap="round" />
-				{[200, 500, 800, 1100, 1400, 1700].map((x) => <line key={x} x1={x} y1={675} x2={x} y2={725} stroke={INK} strokeWidth={8} />)}
+				<line x1={140} y1={760} x2={1780} y2={760} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+				{[300, 650, 1000, 1350].map((x) => <line key={x} x1={x} y1={730} x2={x} y2={790} stroke={INK} strokeWidth={10} />)}
 			</svg>
 			{['200', '300', '400'].map((l, i) => (
 				<React.Fragment key={l}>
-					<At x={500 + i * 300} y={690} anchor="bottom"><Fire s={0.9} /></At>
-					<Label text={l} x={500 + i * 300} y={790} size={60} />
+					<At x={300 + i * 350} y={745} anchor="bottom"><Fire s={0.9 + i * 0.5} /></At>
+					<Label text={l + ' AD'} x={300 + i * 350} y={850} size={70} />
 				</React.Fragment>
 			))}
-			<At x={1550} y={700} anchor="bottom"><Tomb s={1} label="476" /></At>
+			<At x={1520} y={760} anchor="bottom"><Tomb s={1.9} label="476" /></At>
 			<T text="trouble: centuries earlier" />
 		</BG>
 	),
@@ -236,10 +246,11 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s22: () => (
 		<BG>
-			<Med x={620} p={{right: 'club', brow: 'angry', mouth: 'smirk'}} />
-			<At x={1480} y={1040} anchor="bottom"><Column h={600} /></At>
-			<Label text="1 hit?" x={1480} y={250} size={100} />
-			<At x={1480} y={1000} rot={-10}><Stamp text="NOPE" size={110} /></At>
+			<Med x={640} p={{right: 'club', brow: 'angry', mouth: 'smirk'}} />
+			<At x={1460} y={1060} anchor="bottom"><Column h={620} /></At>
+			<At x={1240} y={420}><Sym kind="stars" s={0.8} /></At>
+			<Label text="1 hit?" x={1460} y={200} size={100} />
+			<At x={1460} y={800} rot={-10}><Stamp text="NOPE" size={110} /></At>
 		</BG>
 	),
 	s23: () => (
@@ -280,9 +291,12 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s27: () => (
 		<BG>
-			<At x={960} y={1030} anchor="bottom" rot={-80}><Roman kind="emperor" h={520} mouth="x" eyes="x" /></At>
-			<At x={430} y={1060} anchor="bottom"><Roman kind="guard" h={620} eyes="angry" arm="stab" /></At>
-			<At x={1490} y={1060} anchor="bottom"><Roman kind="guard" h={620} eyes="angry" arm="stab" flip /></At>
+			<At x={960} y={930} rot={-90}><Roman kind="emperor" h={440} mouth="x" eyes="x" /></At>
+			<At x={1260} y={1030} rot={40}><Laurel s={1} /></At>
+			<At x={420} y={1070} anchor="bottom"><Roman kind="guard" h={660} mouth="o" /></At>
+			<At x={1530} y={1070} anchor="bottom"><Roman kind="guard" h={660} mouth="o" flip /></At>
+			<Word text="♪" x={600} y={420} size={110} />
+			<Word text="♪" x={1350} y={400} size={110} />
 			<T text="his OWN bodyguards" />
 		</BG>
 	),
@@ -304,30 +318,32 @@ const SHOTS: Record<string, React.FC> = {
 	s30: () => (
 		<BG>
 			{Array.from({length: 26}).map((_, i) => (
-				<At key={i} x={150 + (i % 13) * 135} y={(i < 13 ? 470 : 800)} anchor="bottom">
+				<At key={i} x={150 + (i % 13) * 135} y={(i < 13 ? 640 : 960)} anchor="bottom">
 					<Roman kind="emperor" h={280} mouth={i % 5 === 3 ? 'o' : 'smile'} flip={i % 2 === 1} />
 				</At>
 			))}
-			<T text="26 emperors" y={100} />
+			<At x={960} y={170}>
+				<div style={{background: INK, border: `8px solid ${INK}`, borderRadius: 16, padding: '10px 40px', fontFamily: BIG, fontSize: 80, color: '#FF4A3D', letterSpacing: 4}}>NOW SERVING #26</div>
+			</At>
 		</BG>
 	),
 	s31: () => (
 		<BG>
-			<Med x={420} p={{left: 'shrug', right: 'shrug', eyes: 'up', mouth: 'flat', brow: 'raised'}} />
+			<At x={600} y={1070} anchor="bottom"><Sign lines={['home for', 'retired emperors']} /></At>
 			{[0, 1, 2, 3].map((i) => (
-				<At key={i} x={1080 + i * 210} y={1040} anchor="bottom"><Tomb s={1.25} /></At>
+				<At key={i} x={1150 + i * 210} y={1040} anchor="bottom"><Tomb s={1.3} /></At>
 			))}
-			<T text="retired: 0" x={1400} y={300} size={110} />
+			<Label text="residents: 0" x={600} y={110} size={90} />
 		</BG>
 	),
 	s32: () => (
 		<BG>
-			<At x={1100} y={470}>
+			<At x={800} y={470}>
 				<Board w={1300} h={520}>
 					<div style={{fontFamily: HAND, fontSize: 100, color: INK, textAlign: 'center', lineHeight: 1.1}}>the crisis of the<br />third century</div>
 				</Board>
 			</At>
-			<Krog x={280} y={1080} h={560} p={{right: 'chin', sit: true, eyes: 'up', brow: 'worried'}} />
+			<Krog x={1640} y={1080} h={640} p={{right: 'chin', sit: true, eyes: 'up', brow: 'worried', flip: true}} />
 		</BG>
 	),
 	s33: () => (
@@ -340,19 +356,25 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s34: () => (
 		<BG>
-			<At x={760} y={680}>
-				<div style={{position: 'relative', width: 820, height: 560, transform: 'scale(1.45)'}}>
-					<svg width={820} height={560} style={{position: 'absolute'}}>
-						<path d="M120,420 C40,400 60,300 140,300 C120,200 260,160 320,220 C360,120 520,130 540,230 C640,190 760,260 700,350 C790,380 760,480 660,470 C620,540 460,540 420,480 C340,540 180,520 160,450 Z" fill="#E8E0C8" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-					</svg>
-					<div style={{position: 'absolute', left: 120, top: 130}}><Roman kind="general" h={260} eyes="angry" mouth="scream" arm="stab" /></div>
-					<div style={{position: 'absolute', left: 460, top: 160}}><Roman kind="general2" h={240} eyes="angry" mouth="scream" arm="stab" flip /></div>
-				</div>
+			<At x={420} y={430} rot={-20}><Roman kind="general" h={360} eyes="angry" mouth="scream" arm="stab" /></At>
+			<At x={900} y={420} rot={20}><Roman kind="general2" h={360} eyes="angry" mouth="scream" arm="stab" flip /></At>
+			<At x={660} y={600}>
+				<svg width={1000} height={620} style={{display: 'block', overflow: 'visible'}}>
+					<path d="M140,470 C40,450 60,330 160,330 C140,210 300,160 370,230 C420,110 610,120 630,240 C750,190 890,280 820,380 C930,420 890,540 770,530 C720,610 540,610 500,540 C400,610 200,590 180,510 Z" fill="#E8E0C8" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+					<path d="M60,200 l80,40 M900,160 l-70,60 M960,500 l-90,-20 M30,560 l90,-30" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+				</svg>
 			</At>
-			<At x={1560} y={1050} anchor="bottom"><Roman kind="barbarian" h={480} mouth="flat" /></At>
-			<At x={1700} y={480}><Sym kind="zzz" s={0.9} /></At>
-			<Label text="the actual enemy" x={1520} y={200} size={72} />
-			<At x={1520} y={300} rot={90}><Arrow w={130} /></At>
+			<At x={660} y={620}><Sym kind="stars" s={1.4} /></At>
+			<At x={1560} y={1070} anchor="bottom" rot={-6}><Roman kind="barbarian" h={760} mouth="smile" run flip={false} /></At>
+			<At x={1800} y={900}>
+				<svg width={200} height={220} style={{display: 'block'}}>
+					<path d="M40,80 C0,140 20,210 100,210 C180,210 200,140 160,80 C140,60 60,60 40,80 Z" fill="#B07A45" stroke={INK} strokeWidth={8} />
+					<path d="M60,70 C80,40 120,40 140,70" fill="none" stroke={INK} strokeWidth={8} />
+					<text x={100} y={160} textAnchor="middle" fontFamily={HAND} fontSize={44} fill={INK}>loot</text>
+				</svg>
+			</At>
+			<At x={1700} y={370}><Sym kind="sweat" s={0.6} /></At>
+			<Label text="the actual enemy" x={1540} y={170} size={72} />
 		</BG>
 	),
 	s35: () => (
@@ -382,27 +404,49 @@ const SHOTS: Record<string, React.FC> = {
 	),
 	s38: () => (
 		<BG>
-			<Close x={620} p={{right: 'hang', mouth: 'frown', brow: 'angry', eyes: 'squint'}} />
-			<At x={1000} y={260}><Sym kind="vein" s={1.5} /></At>
-			<At x={1420} y={560} rot={-8}><Stamp text="TOO MANY BOSS" size={100} /></At>
-			<Label text="krog verdict:" x={1420} y={360} size={80} />
+			<Krog x={760} y={1300} h={1000} p={{right: 'club', mouth: 'frown', brow: 'angry'}} />
+			<At x={960} y={1080} anchor="bottom">
+				<svg width={1500} height={300} style={{display: 'block'}}>
+					<path d="M20,290 L40,40 C300,10 1200,10 1460,40 L1480,290 Z" fill={F.rock} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+				</svg>
+			</At>
+			<At x={1400} y={940} rot={-4}>
+				<div style={{background: 'white', border: `6px solid ${INK}`, padding: '24px 30px'}}><Stamp text="TOO MANY BOSS" size={78} /></div>
+			</At>
+			<Label text="krog verdict:" x={1450} y={330} size={90} />
 		</BG>
 	),
 	s39: () => (
 		<BG>
-			<At x={960} y={1050} anchor="bottom" rot={9}><Throne s={2.4} /></At>
-			<At x={600} y={620}><Sym kind="motion" s={1.2} /></At>
+			<At x={960} y={1050} anchor="bottom">
+				<div style={{position: 'relative', width: 552, height: 736}}>
+					<div style={{position: 'absolute', left: 0, top: 0, width: 276, height: 736, overflow: 'hidden'}}><Throne s={2.3} /></div>
+					<svg width={552} height={736} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+						<path d="M276,30 C380,30 460,40 460,70 V736 M276,400 H500 M480,500 V736" fill="none" stroke={INK} strokeWidth={6} strokeDasharray="20 16" />
+					</svg>
+				</div>
+			</At>
+			<Word text="½" x={1500} y={560} size={260} />
 			<T text="only half the problem" />
 		</BG>
 	),
 	s40: () => (
 		<BG>
-			{[0, 1, 2, 3].map((i) => (
-				<At key={i} x={220 + i * 270} y={1060} anchor="bottom"><Roman kind="soldier" h={540} arm="out" mouth="flat" /></At>
+			{[0, 1, 2].map((i) => (
+				<React.Fragment key={i}>
+					<At x={230 + i * 330} y={1070} anchor="bottom"><Roman kind="soldier" h={560} arm="up" mouth="flat" eyes="angry" /></At>
+					<At x={230 + i * 330} y={380}><Bubble text="pay?" w={230} size={70} /></At>
+				</React.Fragment>
 			))}
-			<Krog x={1560} y={1110} h={860} p={{left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o', flip: true}} />
-			<At x={1700} y={260}><Sym kind="qq" s={1} /></At>
-			<T text="who pays?" x={720} y={180} size={130} />
+			<Krog x={1500} y={1110} h={860} p={{right: 'shrug', eyes: 'side', brow: 'worried', mouth: 'o', flip: true}} />
+			<At x={1100} y={720}>
+				<svg width={180} height={200} style={{display: 'block'}}>
+					<path d="M40,130 C0,70 20,10 90,10 C160,10 180,70 140,130 C120,150 60,150 40,130 Z" fill="#B07A45" stroke={INK} strokeWidth={8} />
+					<path d="M60,140 C80,175 100,175 120,140" fill="none" stroke={INK} strokeWidth={8} />
+				</svg>
+			</At>
+			<Word text="(empty)" x={1100} y={880} size={60} />
+			<T text="who pays?" x={1450} y={130} size={120} />
 		</BG>
 	),
 };
