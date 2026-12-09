@@ -1,4 +1,6 @@
-import upgradeVoid from '../sets/inside.js';   // P1: real inside-Zed set for Body cutaways
+import upgradeVoid from '../sets/inside.js';
+// P1: real inside-Zed set for Body cutaways
+import buildProps from './props_act3.js';   // P5: town-edge comparison vista + dust rings
 // ACT 3 — S16..S22 (VO lines 34-51 + ~1 s end beat) — OWNER: ACT3. Contract: build(S) -> [ { start, name, fx, fn(T, t) } ].
 // All times from S.Ls / S.Le / S.W / S.gap (vo_lines.json + words.json). Act 3 starts at S.gap(33) (= ACT2's last cut).
 // Continuity in: park / outdoor gym, YEAR 1, 10G still on (g10 1). Gravity returns at line 38 (reverse shockwave) -> golden
@@ -151,7 +153,14 @@ export default function build(S) {
       const wood = i % 6 >= 3, sz = (o.size || 1) * (.12 + .16 * hsh(i + 65)); if (wood) s4.set(sz * 2.6, sz * .22, sz * .4); else s4.set(sz * 1.4, sz * .12, sz); m4.compose(p4, q4, s4); shards.setMatrixAt(i, m4); }
     shards.instanceMatrix.needsUpdate = true; };
 
-  const reset0 = fx.reset; fx.reset = (...a) => { for (const o of hidden) o.visible = false; spN = 0; gu.fxImp.value = 0; return reset0(...a); };
+  const PR = buildProps(S, own);   // P5
+  // P6: keep Zed's tuft YELLOW under the golden-hour grade (warm key + grade push it orange): per-frame emissive lift, restored on reset
+  const tuftMats = []; zed.rig.tuft.traverse(o => { if (o.isMesh && o.material && !o.userData.noOutline && o.material.emissive && !tuftMats.includes(o.material)) tuftMats.push(o.material); });
+  const tuftOrig = tuftMats.map(m => ({ c: m.color.clone(), e: m.emissive.clone(), ei: m.emissiveIntensity }));
+  let tuftOn = false, tuftWant = false;   // deckState() runs before S.use() (which resets) -> request, applied inside reset
+  const tuftYellow = () => { tuftOn = true; for (const m of tuftMats) { m.color.set('#f4ff6a'); m.emissive.set('#ffee30'); m.emissiveIntensity = .95; } };
+  const tuftRestore = () => { if (!tuftOn) return; tuftOn = false; tuftMats.forEach((m, i) => { m.color.copy(tuftOrig[i].c); m.emissive.copy(tuftOrig[i].e); m.emissiveIntensity = tuftOrig[i].ei; }); };
+  const reset0 = fx.reset; fx.reset = (...a) => { for (const o of hidden) o.visible = false; spN = 0; PR.resetRings(); tuftRestore(); if (tuftWant) { tuftWant = false; tuftYellow(); } gu.fxImp.value = 0; return reset0(...a); };
 
   // ---------- body placement helpers ----------
   const _v = V(0, 0, 0), Yax = V(0, 1, 0);
@@ -193,12 +202,18 @@ export default function build(S) {
   const add = (start, name, fxp, make) => shots.push({ start, name, fx: fxp, make });
 
   // ===================== S16 (lines 34-37) park table: arm wrestle, table explodes, Brock into the pond =====================
-  const tSlam = Le(35) + .12, tSplash = Ls(36) + .3, s16c = Le(35) - .08, s16d = tSlam + .34;
-  const brockFly = t => {   // Brock's chest path table -> pond (spinning), world V3
-    const k = seg(t, tSlam + .03, tSplash), a = V(brockPos[0], 1.1, brockPos[2] + .2), b = V(pondPos[0], .3, pondPos[2]);
+  // P5: slow-mo ramp on the slam. wt(t) = ACTION time: full speed for the 2 impact frames, ramps down to 0.28x, back to 1x
+  // ~.8 s later (all action after the slam - table, splinters, Brock's flight - runs on wt, so it stays one pure fn of t).
+  const tSlam = Le(35) + .12, s16c = Le(35) - .08;
+  const tSplash = Math.max(Ls(36) + .55, W(36, 'Respect') - .35), s16d = Math.min(tSlam + .78, tSplash - .3);
+  const slowSp = u => 1 - .72 * SS(seg(u, .07, .16)) * (1 - SS(seg(u, .6, .8)));
+  const wt = t => { if (t <= tSlam) return t; const u = t - tSlam, U = Math.min(u, .8), n = 32; let a = 0; for (let i = 0; i < n; i++) a += slowSp((i + .5) / n * U); return tSlam + a * U / n + Math.max(0, u - .8); };
+  const wSplash = wt(tSplash);
+  const brockFly = t => {   // Brock's chest path table -> pond (spinning), world V3, on action time
+    const k = seg(wt(t), tSlam + .03, wSplash), a = V(brockPos[0], 1.1, brockPos[2] + .2), b = V(pondPos[0], .3, pondPos[2]);
     return a.lerp(b, k).add(V(0, Math.sin(PI * k) * 5.5, 0)); };
   const poseBrockFly = (t, mouthDef = 'O') => {
-    const k = seg(t, tSlam + .03, tSplash);
+    const k = seg(wt(t), tSlam + .03, wSplash);
     if (t < tSplash) { brock.pose({ pos: brockPos, pose: 'react', eyes: 'dizzy', expr: 'panic', mouth: 'O', shadow: 0, ones: true }, t);
       orientAt(brock, brock.rig.torso || brock.root, brockFly(t), V(Math.sin(k * 11), Math.cos(k * 11), .3 * Math.sin(k * 5)), k * 9);
       return brockFly(t); }
@@ -207,13 +222,15 @@ export default function build(S) {
   };
   add(gap(33), 'S16a ready noodle', 'exteriorDay', d => {
     const c = twv(TBx, .9, TBz);
-    const rig = S.keys([[0, { pos: tw(TBx - 4.6, 1.3, TBz + 1.6), look: tw(TBx, .95, TBz), fov: 42 }], [d + .4, { pos: tw(TBx - 3.2, .75, TBz + .9), look: tw(TBx, 1.05, TBz), fov: 40 }]]);
+    // P5: establishing crane-down from a high wide over the park onto the low-angle duel framing
+    const rig = S.keys([[0, { pos: tw(TBx - 11, 9.5, TBz + 6.5), look: tw(TBx + .5, .6, TBz - 1), fov: 44 }], [d * .55, { pos: tw(TBx - 5.6, 2.4, TBz + 3.6), look: tw(TBx, .9, TBz), fov: 42 }],
+      [d + .4, { pos: tw(TBx - 3.4, .8, TBz + 1.0), look: tw(TBx, 1.05, TBz), fov: 40 }]]);
     return (Tm, t) => {
-      T.set({ time: 'day', g10: 1 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
+      T.set({ time: 'day', g10: 1, shadowR: 24 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       wrestle(t, 0, { bexpr: 'smug' }); parkWatch(t);
       const bh = brock.anchors.head.getWorldPosition(V(0, 0, 0));
-      if (t > Ls(34)) TX.callout('"Ready, {y:noodle}?"', t - Ls(34), gap(34) - Ls(34), { style: 'white', size: 70, anchor: bh, offset: [-300, -170], in: 'pop' });
-      TX.callout('YEAR 1: REMATCH', Tm - .05, d, { in: 'type', at: [.05, .12], align: 'left', size: 90 });
+      if (t > Ls(34)) TX.callout('"Ready, {y:noodle}?"', t - Ls(34), gap(34) - Ls(34), { style: 'white', size: 64, anchor: bh, offset: [-300, -170], in: 'pop' });
+      TX.callout('YEAR 1: REMATCH', Tm - .05, d, { in: 'type', at: [.05, .1], align: 'left', size: 80 });
       S.sfx('crowd_murmur', gap(33));
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c };
     };
@@ -236,55 +253,68 @@ export default function build(S) {
   });
   add(s16c, 'S16c SLAM', 'exteriorDay', d => {
     const c = twv(TBx + .05, .85, TBz - .1);
-    const rig = S.keys([[0, { pos: tw(TBx + 1.6, .62, TBz + .2), look: tw(TBx, .9, TBz - .1), fov: 34 }], [d + .2, { pos: tw(TBx + 2.1, .5, TBz + .5), look: tw(TBx, 1.0, TBz - .1), fov: 44 }]]);
+    // P5: tight low close-up on the grip -> on the slam a slow-mo crash-out (dolly back + widen + dutch) that tilts up after Brock
+    const rig = Tm => { const t = s16c + Tm, pre = SS(seg(t, s16c, tSlam)), k = SS(seg(t, tSlam + .03, s16d + .1)), bf = brockFly(t);
+      const pos = L3a(L3a(tw(TBx + 1.45, 1.12, TBz + .38), tw(TBx + 1.2, 1.04, TBz + .28), pre), tw(TBx + 5.6, 1.7, TBz + 4.4), k);
+      const look = L3a(tw(TBx, .92, TBz - .05), L3a(tw(TBx - .2, 1.2, TBz), A(bf), .72), k);
+      return S.R.state(pos, look, L(34, 56, k), -.1 * Math.sin(PI * k)); };
     return (Tm, t) => {
-      const brk = seg(t, tSlam - .04, tSlam + 1.06);
-      T.set({ time: 'day', g10: 1, tableBreak: brk }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
+      const w = wt(t), brk = seg(w, tSlam - .04, tSlam + 1.06);
+      T.set({ time: 'day', g10: 1, tableBreak: brk, shadowR: 20 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const gone = t > tSlam + .03;
       if (!gone) wrestle(t, -.2 * seg(t, s16c, tSlam - .1) - .8 * SS(seg(t, tSlam - .1, tSlam + .02)), { sweat: 1, bexpr: 'panic', beyes: 'wide' });   // P1: 3 breakdown frames, no pop
       else { poseBrockFly(t); zed.pose({ pos: zedSeat, rotY: PI, pose: 'sit', seatH: .45, prop: 'glass', propHand: 'L', eyes: 'half', expr: 'happy', mouth: 'S',
         handR: { p: [0, .82, .55], f: 'g', pole: [1, -1, -.3] }, hit: tSlam, hitAmp: .5 }, t); zshadow(zedSeat, .9); }
       parkWatch(t);
-      const g = twv(TBx, .79, TBz);
-      fx.shockLines(g, t, tSlam, { size: 1.6, color: '#fff2a0' }); fx.dustPuff(twv(TBx, 0, TBz), t, tSlam, 1.8);
-      shardBurst(g, t, tSlam, { speed: 6, size: 1.0 }); S.sfx('bass_hit', tSlam);   // P4: splinters ON the contact frame
-      fx.speedLines(g, t, 1 - seg(t, tSlam + .05, tSlam + .35), { mode: 'radial', center: g, clear: .18 });
-      if (t >= tSlam) TX.callout('SLAM!', t - tSlam, d, { in: 'slam', style: 'red', size: 230, at: [.5, .2], hold: 'shake' });
+      const g = twv(TBx, .79, TBz), gr = twv(TBx, 0, TBz);
+      fx.shockLines(g, w, tSlam, { size: 2.0, color: '#fff2a0' }); fx.dustPuff(gr, w, tSlam, 2.2);
+      PR.dustRing(gr, w, tSlam + .02, { r: 5.5, life: 1.3 }); PR.dustRing(gr, w, tSlam + .12, { r: 3.2, life: 1.0, color: '#f0e2c8' });
+      shardBurst(g, w, tSlam, { speed: 6.5, size: 1.1 }); S.sfx('bass_hit', tSlam);   // P4: splinters ON the contact frame (P5: in slow-mo)
+      sparkle(g, w, { n: 14, r: [1.4, .8, 1.4], size: .35, seed: 2, rise: 1.2 });
+      fx.speedLines(g, t, 1 - seg(t, tSlam + .05, tSlam + .5), { mode: 'radial', center: g, clear: .2 });
+      if (t >= tSlam) TX.callout('SLAM!', t - tSlam, d, { in: 'slam', style: 'red', size: 200, at: [.5, .8], hold: 'shake' });
       impactFrame(t, tSlam); S.flash(t, [tSlam], .35);
+      MG.whip(t - s16d, { dir: 1 });
       S.sfx('wood_crack', tSlam); S.sfx('impact_boom', tSlam);
       S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tSlam, .03)); return { focus: c };
     };
   });
   add(s16d, 'S16d into the pond', 'exteriorDay', d => {
-    const px = pond.x - 600;
-    const rig = S.keys([[0, { pos: tw(TBx - 1.5, 2.2, TBz - 1.5), look: tw(TBx + 1.0, 3.0, TBz + 4.0), fov: 48 }],
-      [tSplash - s16d, { pos: tw(TBx - .5, 2.4, TBz + 2.5), look: tw(px - .3, .8, pond.z - 1.0), fov: 44 }], [d + .3, { pos: tw(TBx + .5, 2.0, TBz + 4.5), look: tw(px - .6, .4, pond.z - .4), fov: 38 }]]);
+    const px = pond.x - 600, pz = pond.z;
+    // P5: whip-in to a side-on wide of the whole arc (table left, pond right), then a slow push onto the splash
+    const rig = S.keys([[0, { pos: tw(1.2, 3.2, 19.0), look: tw(10.2, 3.4, 19.4), fov: 50 }], [tSplash - s16d, { pos: tw(3.0, 2.6, 21.0), look: tw(px - .6, 1.0, pz - .6), fov: 46 }],
+      [d + .3, { pos: tw(px - 5.0, 2.1, pz - 1.5), look: tw(px - .6, .6, pz - .4), fov: 40 }]]);
     return (Tm, t) => {
-      T.set({ time: 'day', g10: 1, tableBreak: seg(t, tSlam - .04, tSlam + 1.06) }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
+      T.set({ time: 'day', g10: 1, tableBreak: seg(wt(t), tSlam - .04, tSlam + 1.06), shadowR: 22 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const bp = poseBrockFly(t, 'O');
       zed.pose({ pos: zedSeat, rotY: PI - .5, pose: 'sit', seatH: .45, prop: 'glass', propHand: 'L', eyes: 'half', expr: 'happy', mouth: 'S',
         handR: { p: [.25, .5, .3], f: 'g', pole: [1, -1, -.3] } }, t); zshadow(zedSeat, .9);
       parkWatch(t);
-      if (t < tSplash) fx.speedLines(V(1, .2, 1), t, .8, { center: bp, clear: .15 });
+      if (t < tSplash) fx.speedLines(brockFly(t + .03).sub(brockFly(t - .03)), t, .8, { center: bp, clear: .15 });
       const pw = V(pondPos[0], .05, pondPos[2]);
-      fx.heavyWater(V(pondPos[0], .1, pondPos[2]), t, tSplash, { floorY: .04, g: 9.8, count: 9, size: 2.4, v: [0, 6, 0], splat: false });
-      fx.shockLines(pw, t, tSplash, { size: 1.2, color: '#d8f6ff', rays: false });
-      fx.dustPuff(pw, t, tSplash, 1.4, { color: '#d8f6ff', chips: false });
-      if (t > tSplash) { TX.callout('SPLASH!', t - tSplash, .9, { style: 'cyan', size: 120, at: [.8, .14], in: 'pop', out: 'fade' });
-        TX.callout('"...Noodle. {y:Respect.}"', t - Ls(36), gap(36) - Ls(36) + .1, { style: 'white', size: 64, anchor: bp.clone().add(V(0, .3, 0)), offset: [-260, -200], in: 'pop' }); }
+      fx.heavyWater(V(pondPos[0], .1, pondPos[2]), t, tSplash, { floorY: .04, g: 9.8, count: 12, size: 2.6, v: [0, 7, 0], splat: false });
+      fx.shockLines(pw, t, tSplash, { size: 1.4, color: '#d8f6ff', rays: false });
+      fx.dustPuff(pw, t, tSplash, 1.5, { color: '#d8f6ff', chips: false });
+      PR.dustRing(pw, t, tSplash, { r: 3.6, life: 1.2, color: '#d8f4ff' }); PR.dustRing(pw, t, tSplash + .25, { r: 2.2, life: 1.0, color: '#ffffff', op: .6 });
+      if (t > tSplash && t < tSplash + 1.2) sparkle(pw.clone().add(V(0, 1.2, 0)), t, { n: 16, r: [1.8, 1.2, 1.4], size: .3, seed: 4 });
+      if (t > tSplash) { TX.callout('SPLASH!', t - tSplash, .9, { style: 'cyan', size: 110, at: [.8, .14], in: 'pop', out: 'fade' });
+        TX.callout('"...Noodle. {y:Respect.}"', t - Math.max(Ls(36), tSplash + .2), gap(36) - Math.max(Ls(36), tSplash + .2) + .1, { style: 'white', size: 60, anchor: bp.clone().add(V(0, .3, 0)), offset: [-260, -200], in: 'pop' }); }
+      MG.whip(t - s16d, { dir: 1 });
       S.sfx('whoosh', tSlam + .1); S.sfx('splash', tSplash); S.sfx('squeak', Ls(36) + .1);
-      S.lights.focus(bp); S.cam(rig, Tm, S.impact(t, tSplash, .012)); return { focus: bp };
+      S.lights.focus(bp); S.cam(rig, Tm, S.impact(t, tSplash, .014)); return { focus: bp };
     };
   });
   add(gap(36), 'S16e table destroyed', 'exteriorDay', d => {
     const c = twv(TBx + 2, .6, TBz + 4);
-    const rig = S.keys([[0, { pos: tw(TBx - 2.6, 1.5, TBz - 2.6), look: tw(TBx + 1.8, .7, TBz + 5), fov: 46 }], [d + .4, { pos: tw(TBx - 3.6, 3.6, TBz - 3.8), look: tw(TBx + 2.2, .3, TBz + 5.5), fov: 44 }]]);
+    const rig = S.keys([[0, { pos: tw(TBx - 1.4, 1.2, TBz - 1.8), look: tw(TBx + .4, 1.0, TBz + 1.5), fov: 44 }], [d * .5, { pos: tw(TBx - 4.2, 2.4, TBz - 1.0), look: tw(TBx + 1.4, .8, TBz + 3.5), fov: 46 }],
+      [d + .4, { pos: tw(TBx - 5.0, 5.2, TBz - 4.6), look: tw(TBx + 2.4, .3, TBz + 5.5), fov: 46 }]]);   // P6: push-in on Zed -> arc out + crane up over the wreck to the pond
     const t1 = W(37, 'Ego');
     return (Tm, t) => {
       T.set({ time: 'day', g10: 1, tableBreak: 1 }); H.set({ time: 'day', view: 'exterior' }); S.use('T', t);
       const bp = poseBrockFly(t);
       const up = seg(t, gap(36) + .1, gap(36) + .7);   // Zed gets up from the wreck, sips, smug
-      const r = zed.pose({ pos: zedSeat, rotY: PI + .5, from: 'sit', to: 'drink_tilt', k: SS(up), drink: Math.sin(PI * seg(t, t1 - .3, Le(37))) * .8, seatH: .45, eyes: 'half', expr: 'happy', mouth: 'S' }, t);
+      const r = zed.pose({ pos: zedSeat, rotY: PI + .5, from: 'sit', to: 'stand', k: SS(up), seatH: .45, prop: 'glass', propHand: 'R', glassFill: .6,   /* P7: glass at chest height, face clear */
+        handR: { p: [.32, .78 + .03 * Math.sin(t * 2), .32], f: 'g', pole: [1, -1, -.3] }, eyes: 'half', expr: 'happy', mouth: 'S' }, t);
       zshadow(zedSeat, .9); parkWatch(t, { eyes: 'open' });
       const bh = bp.clone().add(V(0, .35, 0));
       sparkle(r.head.clone().add(V(0, .3, 0)), t, { n: 8, r: [.5, .4, .5], size: .25, seed: 3 });
@@ -300,30 +330,35 @@ export default function build(S) {
   const people17 = [[-14, 4.6, 'flat'], [-10, -4.6, 'crawl'], [-6, 4.8, 'flat'], [-2, -4.8, 'crawl'], [3, 4.7, 'flat'], [7, -4.8, 'flat'], [12, 4.6, 'crawl'], [16, -4.6, 'flat'],
     [21, 4.8, 'flat'], [26, -4.7, 'crawl'], [30, 4.6, 'flat'], [-18, -4.7, 'flat'], [5, 9, 'flat'], [14, 18, 'flat'], [4, 20, 'crawl'], [20, 13, 'flat']];
   add(gap(37), 'S17a gravity returns', 'exteriorDay', d => {
-    const rig = S.keys([[0, { pos: tw(-16, 1.7, .8), look: tw(2, 3.5, -4), fov: 44 }], [d * .45, { pos: tw(-24, 14, 22), look: tw(4, 2, 2), fov: 44 }],
-      [d + .4, { pos: tw(-30, 38, 44), look: tw(8, 0, 4), fov: 42 }]]);
+    // P5: sky sweep (the sky shimmers) -> tilt down into a high establishing aerial as the ring converges -> crane up and back
+    const tq = tW0 - gap(37);
+    const zS = tw(TBx + .3, 0, TBz + 1.4);   // P7: opens low behind Zed (silhouette against the sky), then cranes straight up over the open park
+    const rig = S.keys([[0, { pos: tw(TBx + .9, .75, TBz + 3.9), look: tw(TBx - .6, 3.4, TBz - 9), fov: 44 }], [Math.max(.6, tq - .2), { pos: tw(TBx + 2.5, 9, TBz + 11), look: tw(TBx - 1, 5, TBz - 14), fov: 46 }],
+      [Math.max(1.2, tq + .9), { pos: tw(TBx - 2, 28, TBz + 30), look: tw(TBx, 0, TBz - 4), fov: 46 }], [d + .4, { pos: tw(TBx - 8, 46, TBz + 40), look: tw(TBx, 0, TBz - 8), fov: 44 }]]);
     const tN = W(38, 'normal');
     return (Tm, t) => {
       const k = seg(t, tW0, tW1), R = 130 * (1 - out3(k)) + 1;
       T.set({ time: 'golden', g10: 1, front: R, frontAt: [TBx, TBz], lean: Math.max(0, 1 - Math.abs(k - .4) * 2.5), tableBreak: 1, shadowR: 60 });
-      H.set({ time: 'golden', view: 'exterior' }); S.use('T', t);
-      showRing(TBx, TBz, R, (1 - .6 * k) * (k > 0 && k < 1 ? 1 : 0), 10);
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior' }); S.use('T', t);
+      showRing(TBx, TBz, R, (1 - .6 * k) * (k > 0 && k < 1 ? 1 : 0), 16);
       crowd.pose({ people: people17.map(([x, z, st], i) => { const dist = Math.hypot(x - TBx, z - TBz), tp = tW0 + clamp(1 - dist / 130) * (tW1 - tW0), passed = t > tp;
         const jump = passed ? Math.max(0, Math.sin(PI * seg(t, tp, tp + .5))) : 0;
         return { pos: tw(x, .02 + jump * .4, z), rotY: hsh(i) * 6.28, variant: i % 4, state: passed ? (i % 3 ? 'wave' : 'stand') : st, phase: i }; }) }, t);
       const c = twv(2, 1, 2);
       fx.speedLines(twv(TBx, 0, TBz), t, k > 0 && k < 1 ? .5 : 0, { mode: 'radial', center: twv(TBx, 0, TBz), clear: .35, color: '#fff0c0' });
       sparkle(twv(0, 10, 0), t, { n: 40, r: [40, 8, 30], size: 1.6, seed: 5, rise: 2 });
-      MG.gMeter(t - (tW0 - .2), Le(38) - tW0 + .9, { layout: 'pip', corner: 'tr', from: 10, to: 1, a: .3, b: tW1 - tW0, title: 'GRAVITY', unit: 'G' });
+      MG.gMeter(t - (tW0 - .2), Le(38) - tW0 + .9, { layout: 'pip', corner: 'tr', from: 10, to: 1, title: 'GRAVITY', unit: 'G', value: lt => 10 - 9 * SS(seg(lt, .3, .3 + tW1 - tW0)) });
       if (t > tN) TX.callout('1G', t - tN, d - (tN - gap(37)) + .1, { in: 'slam', size: 280, at: [.32, .24], style: 'green', hold: 'pulse' });
       S.flash(t, [tN + .2], .18);
       S.sfx('reverse_whoosh', tW0); S.sfx('record_scratch', tN);
-      S.lights.focus(c); S.cam(rig, Tm, t > tN ? S.impact(t, tN + .2, .008) : null); return { focus: c, fx: T.fxWide };
+      const zr = zed.pose({ pos: zS, rotY: PI + .1, pose: 'stand', eyes: 'open', expr: 'skeptical', mouth: 'S', look: [0, .45] }, t); zshadow(zS, .9);
+      const fc = Tm < tq - .3 ? zr.head.clone() : c;   // P7: focus on Zed during the opening
+      S.lights.focus(fc); S.cam(rig, Tm, t > tN ? S.impact(t, tN + .2, .008) : null); return { focus: fc, fx: T.fxWide };
     };
   });
   add(gap(38), 'S17b body light', 'interiorWarm', d => {
     const c = VS.anchors.centre;
-    const rig = S.keys([[0, { pos: [c.x + 1.6, .5, c.z + 2.2], look: [c.x, .4, c.z], fov: 40 }], [d + .3, { pos: [c.x + .5, 1.2, c.z + 1.9], look: [c.x, .95, c.z], fov: 40 }]]);
+    const rig = S.orbit({ c: [c.x, .7, c.z], r: [2.1, 1.7], a0: -.95, a1: -.45, h0: 1.5, h1: .9, t0: 0, t1: d + .3, fov: 42, look: [0, .15, 0] });   // P6: high 3/4 from the left, sinks as he floats
     const tLt = W(39, 'light');
     return (Tm, t) => {
       S.use('V', t);
@@ -346,10 +381,10 @@ export default function build(S) {
   const s18b = tL + .3;
   add(gap(39), 'S18a hop up', 'interiorWarm', d => {
     const rig = T => { const k = SS(seg(T, 0, tL - gap(39))), f = SS(seg(T, tL - gap(39) - .05, d));
-      return S.R.state([600 + L(3.0, 3.4, k), L(6.0, 5.5, k) - 1.4 * f, -15 + L(6.6, 5.4, k)], [600 + 3, L(4.5, 4.6, k) + 2.2 * f, -15 + .8], L(46, 50, k) + 8 * f); };
+      return S.R.state([600 + L(2.7, 3.3, k), L(5.7, 4.9, k) - .9 * f, -15 + L(6.4, 3.9, k)], [600 + 3, L(4.4, 4.5, k) + 2.0 * f, -15 + .8], L(46, 42, k) + 10 * f); };   // P7: real push-in on Zed, then tilt up
     return (Tm, t) => {
       const hole = seg(t, tCeil - .02, tCeil + .08);
-      H.set({ time: 'golden', view: 'cutaway', ceilHole: hole, roofHole: seg(t, tRoof - .02, tRoof + .06), burst: seg(t, tCeil, tCeil + 2.5) }); S.use('H', t);
+      tuftWant = true; H.set({ time: 'golden', view: 'cutaway', ceilHole: hole, roofHole: seg(t, tRoof - .02, tRoof + .06), burst: seg(t, tCeil, tCeil + 2.5) }); S.use('H', t);
       const crouch = Math.sin(PI * seg(t, tL - .45, tL)) * .8, casual = t < tL - .45;
       const y = zedUpY(t);
       const r = zed.pose({ pos: [rug[0], y, rug[2]], rotY: .35, pose: casual ? 'stand' : (t < tL ? { stand: 1 - crouch, knees_buckle: crouch } : 'jump'), buckle: .6, jumpH: 0,
@@ -358,6 +393,7 @@ export default function build(S) {
       const head = r.head.clone();
       fx.plasterFall(hwv(3, 6.05, .8), t, tCeil, { floorY: FU, count: 9, size: 1.3 });
       fx.dustPuff(hwv(3, FU, .8), t, tL, 1.2); fx.shockLines(hwv(3, FU, .8), t, tL, { size: .9 });
+      PR.dustRing(hwv(3, FU, .8), t, tL, { r: 2.0, life: .7, color: '#f4e6d8' });
       if (t > tL) fx.speedLines([0, 1], t, 1 - seg(t, tL + .5, tL + .9), { density: 1.3 });
       if (t > W(40, 'hop')) TX.callout('ONE JUMP', t - W(40, 'hop'), tL - W(40, 'hop') + .4, { style: 'white', size: 110, at: [.27, .17], in: 'type', out: 'whip' });
       impactFrame(t, tCeil, 2);
@@ -369,9 +405,9 @@ export default function build(S) {
   add(s18b, 'S18b out of the roof', 'exteriorDay', d => {
     const hr = hwv(3, 8.6, .8);
     const path = t => V(rug[0], zedUpY(t) + .9, rug[2]);
-    const rig = T => { const p = path(s18b + T); return S.R.state(hw(9 + 2 * T, 4.5 + .55 * (p.y - 9), 13 + 3 * T), [p.x, p.y + .3, p.z], 48 + 6 * T); };
+    const rig = T => { const p = path(s18b + T); return S.R.state(hw(6.2 + 1.5 * T, 9.6 + .7 * (p.y - 9.3), 5.0 + 1.5 * T), [p.x, p.y + .1, p.z], 54 + 8 * T, .06 - .1 * T); };   // P5: low crane-up off the roof, rides up with him
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: seg(t, tCeil, tCeil + 2.5) }); T.set({ time: 'golden', shadowR: 30 }); S.use('T', t);
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: seg(t, tCeil, tCeil + 2.5) }); T.set({ time: 'golden', shadowR: 30 }); S.use('T', t);
       const p = path(t);
       zed.pose({ pos: [rug[0], zedUpY(t), rug[2]], rotY: .35, pose: 'jump', jumpH: 0, eyes: 'wide', expr: 'panic', mouth: cue.mouth(t, 'zed', 'O'), ones: true }, t);
       fx.plasterFall(hr, t, tRoof, { floorY: 0, count: 10, size: 1.8, color: '#7a4a5a', g: 9.8 });
@@ -381,26 +417,44 @@ export default function build(S) {
       fx.speedLines([0, 1], t, .9, { density: 1.2, center: p, clear: .12 });
       S.cam(rig, Tm, S.impact(t, s18b + .02, .018));
       trailAt(path, t, .35, 1.0); sparkle(p, t, { n: 10, r: [.8, 1.5, .8], size: .35, seed: 9 });
-      TX.callout('WHOAAAA!', t - s18b, d, { style: 'orange', size: 200, at: [.5, .18], in: 'slam', hold: 'shake' });
+      TX.callout('WHOAAAA!', t - s18b, d, { style: 'orange', size: 130, at: [.5, .86], in: 'slam', hold: 'shake' });
       S.flash(t, [s18b + .02], .3); S.sfx('wind_rush', s18b);
       S.lights.focus(p); return { focus: p, fx: T.fxWide };
     };
   });
+  const s18d = W(41, 'through') + .1;
   add(gap(40), 'S18c mom: not the ceiling', 'interiorWarm', d => {
     const sf = H.anchors.stoveFront;
-    const rig = S.keys([[0, { pos: hw(1.4, 1.7, 6.6), look: hw(1.9, 1.9, -1.8), fov: 44 }], [d + .3, { pos: hw(2.8, 3.9, 9.4), look: hw(2.5, 3.9, -1.0), fov: 46 }]]);
+    // P7: closer on Mom (medium, slow push) instead of a tiny wide
+    const rig = S.keys([[0, { pos: [sf.x - .9, sf.y + 1.55, sf.z + 3.1], look: [sf.x - .1, sf.y + 1.25, sf.z], fov: 42 }], [d + .3, { pos: [sf.x - .55, sf.y + 1.5, sf.z + 2.3], look: [sf.x - .05, sf.y + 1.3, sf.z], fov: 40 }]]);
     const f1 = W(41, 'Not') - .1;
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'cutaway', ceilHole: 1, roofHole: 1, burst: seg(t, tCeil, tCeil + 2.5), flip: seg(t, f1, f1 + .9) }); S.use('H', t);
-      mom.pose({ pos: [sf.x, sf.y, sf.z + .1], rotY: -.35, pose: 'flip', flipT0: f1, flipH: .7, mouth: cue.mouth(t, 'mom'), expr: 'happy', eyes: 'half', look: [0, .35] }, t);
-      fx.plasterFall(hwv(3, 6.05, .8), t, gap(40) - .2, { floorY: FU, count: 5, size: 1 });
-      const c = hwv(2.4, 3.0, -.5);
-      sparkle(hwv(3, 5.2, .8), t, { n: 18, r: [.7, 1.2, .7], size: .12, seed: 11, rise: .3 });
-      if (t > Ls(41)) TX.callout('"Zed! Not through the {p:ceiling!}"', t - Ls(41), Le(41) - Ls(41) + .4, { style: 'white', size: 66, at: [.3, .86], in: 'pop' });
-      if (Tm > d * .45) TX.callout('ZED-SHAPED HOLE', Tm - d * .45, d * .55, { style: 'tag', size: 50, anchor: hwv(3, 6.1, .8), offset: [260, -120] });
+      tuftWant = true; H.set({ time: 'golden', view: 'cutaway', ceilHole: 1, roofHole: 1, burst: seg(t, tCeil, tCeil + 2.5), flip: seg(t, f1, f1 + .9) }); S.use('H', t);
+      const r = mom.pose({ pos: [sf.x, sf.y, sf.z + .1], rotY: -.35, pose: 'flip', flipT0: f1, flipH: .3, mouth: cue.mouth(t, 'mom'), expr: 'happy', eyes: 'half', look: [0, .35] }, t);
+      const c = V(sf.x, sf.y + 1.3, sf.z);
+      if (t > Ls(41)) TX.callout('"Zed! Not through the {p:ceiling!}"', t - Ls(41), Le(41) - Ls(41) + .4, { style: 'white', size: 62, at: [.5, .87], in: 'pop' });
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c };
     };
   });
+  // P7: low angle from the bedroom floor up through the Zed-shaped ceiling hole, sky backlight pouring through
+  const shaftTex = core.canvasTex(8, 128, (g, w, hh) => { const gr = g.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,240,200,.9)'); gr.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, hh); });
+  const shaft = own(noInk(new THREE.Mesh(new THREE.CylinderGeometry(.55, .95, 2.6, 28, 1, true), new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false }))));
+  core.scene.add(shaft);
+  const skyCard = own(noInk(new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ color: '#fff4d2', side: THREE.DoubleSide, toneMapped: false })))); skyCard.rotation.x = PI / 2; core.scene.add(skyCard);   // backlight seen only through the hole
+  add(s18d, 'S18d zed-shaped hole', 'interiorWarm', d => {
+    const hc = hwv(3, 6.05, .8);
+    const rig = S.keys([[0, { pos: hw(4.4, FU + .45, 3.1), look: hw(3.05, 6.9, .7), fov: 56, roll: 2.9 }], [d + .3, { pos: hw(4.0, FU + .9, 2.4), look: hw(3.0, 7.2, .75), fov: 52, roll: 2.85 }]]);
+    return (Tm, t) => {
+      tuftWant = true; H.set({ time: 'golden', view: 'cutaway', ceilHole: 1, roofHole: 1, burst: seg(t, tCeil, tCeil + 2.5) }); S.use('H', t);
+      shaft.visible = true; shaft.position.set(hc.x, hc.y - 1.3, hc.z); skyCard.visible = true; skyCard.position.set(hc.x, hc.y + .12, hc.z); shaft.material.opacity = .28 + .05 * Math.sin(t * 3);
+      fx.plasterFall(hc, t, s18d - .4, { floorY: FU, count: 5, size: .9 });
+      sparkle(hwv(3, 4.9, .8), t, { n: 22, r: [.8, 1.1, .8], size: .1, seed: 11, rise: .3 });
+      if (t > Ls(41)) TX.callout('"Zed! Not through the {p:ceiling!}"', t - Ls(41), Le(41) - Ls(41) + .4, { style: 'white', size: 62, at: [.5, .87], in: 'pop' });
+      if (Tm > .3) TX.callout('ZED-SHAPED HOLE', Tm - .3, d - .3, { style: 'tag', size: 50, anchor: hc, offset: [420, -60] });
+      S.lights.focus(hc); S.cam(rig, Tm); return { focus: hc };
+    };
+  });
+
 
   // ===================== S19 (line 42) the jump over the town: aerial arc, chimney bounce, 0.5 m -> 5 m =====================
   const P0 = V(rug[0], 12, rug[2]), P1 = T.hopPoints[1].clone(), P2 = T.anchors.deckChimney.clone();
@@ -418,16 +472,20 @@ export default function build(S) {
     orientAt(zed, zed.rig.upper, p, v.clone().lerp(V(0, 1, 0), o.upright || 0), o.spin || 0);
     return p; };
   add(gap(41), 'S19a aerial: ten times the leg power', 'exteriorDay', d => {
-    const rig = T => { const p = flyPos(gap(41) + T), k = SS(seg(T, 0, d * .85)); return S.R.state(L3a(tw(-24, 22, 40), [p.x - 5, p.y + 1.8, p.z + 9], k), L3a(L3a(tw(6, 8, -6), A(p), .55), A(p), k), L(48, 42, k)); };
+    // P5: wide establishing aerial -> swings down into a tracking cam riding over the SOUTH rooftops (ridges + chimneys slide
+    // through the bottom of frame = parallax) while Zed arcs over the street
+    const rig = T => { const p = flyPos(gap(41) + T), k = SS(seg(T, 0, d * .42));
+      const track = [p.x - 4.2 + .8 * T, p.y + 2.6, p.z + 5.8 - .5 * T];   // above + behind: the town's roofs stream past below him
+      return S.R.state(L3a(tw(-26, 24, 42), track, k), L3a(L3a(tw(6, 8, -6), A(p), .55), [p.x + 1.2, p.y - 1.2, p.z - .5], k), L(48, 46, k), -.06 * k); };
     const tR = W(42, 'roughly');
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 70 }); S.use('T', t);
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 70 }); S.use('T', t);
       const p = poseFly(t);
       S.cam(rig, Tm);
-      trailAt(flyPos, t, 1.6, 2.6); sparkle(p, t, { n: 24, r: [2.5, 2, 2.5], size: .7, seed: 13 });
+      trailAt(flyPos, t, 1.2, L(2.6, .8, SS(seg(Tm, 0, d * .42)))); sparkle(p, t, { n: 24, r: [2.5, 2, 2.5], size: .5, seed: 13 });
       fx.speedLines(flyVel(t), t, .55, { center: p, clear: .14, color: '#fff4c8' });
-      TX.callout('ZED', Tm - .3, d, { style: 'tag', size: 52, anchor: p.clone().add(V(0, .9, 0)), offset: [170, -120] });
-      if (t > Ls(42)) TX.callout('{y:10x} LEG POWER', t - Ls(42), tR - Ls(42) + .1, { style: 'white', size: 110, at: [.5, .83], in: 'slam' });
+      if (Tm < d * .45) TX.callout('ZED', Tm - .3, d * .45 - .3, { style: 'tag', size: 46, anchor: p.clone().add(V(0, .9, 0)), offset: [170, -120] });
+      if (t > Ls(42)) TX.callout('{y:10x} LEG POWER', t - Ls(42), tR - Ls(42) + .1, { style: 'white', size: 96, at: [.5, .84], in: 'slam' });
       S.sfx('wind_rush', gap(41)); S.sfx('whoosh_big', gap(41) + .3);
       S.lights.focus(p); return { focus: p, fx: { fog: { density: .0025, start: 45 } } };
     };
@@ -437,7 +495,7 @@ export default function build(S) {
     const rig = T => { const t = t0 + T, p = flyPos(t), a = L(.6, -.15, SS(seg(T, 0, d))), r = L(4.4, 3.6, SS(seg(T, 0, d)));   // rides alongside, slow orbit
       return S.R.state([p.x + Math.sin(a) * r, p.y + .9, p.z + Math.cos(a) * r], [p.x + .4, p.y + .1, p.z], 46); };
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 50 }); S.use('T', t);
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 50 }); S.use('T', t);
       const p = poseFly(t, { expr: t > tP ? 'panic' : 'happy', eyes: 'wide' });
       flock(flyPos(tP).add(V(1.2, -.3, .2)), t, tP);
       S.cam(rig, Tm);
@@ -449,37 +507,67 @@ export default function build(S) {
       S.lights.focus(p); return { focus: p, fx: T.fxWide };
     };
   });
-  add(W(42, 'One') - .1, 'S19c chimney bounce + jump scale', 'exteriorDay', d => {
+  const sV = Math.max(tB1 + .2, W(42, 'About') - .12);   // P5: cut to the comparison vista right after the chimney bounce
+  add(W(42, 'One') - .1, 'S19c chimney bounce', 'exteriorDay', d => {
     const t0 = W(42, 'One') - .1;
-    const rig = S.glide({ p: A(P1.clone().add(V(0, 1.2, 0))), dist: 11, yaw: -.25, dy: 1.5, screen: [.7, .58], fov: 46 }, { p: A(flyPos(t0 + d)), dist: 12, yaw: .1, dy: 1.5, screen: [.72, .5] }, tB1 - t0 + .2, d + .2);
+    // P5: full-frame wide tracking of the arc down onto Plum's chimney (no split MG any more), slight dutch on the bounce
+    // P8: tight follow-cam just above the roof ridges (target smoothed over the bounce), Zed big in frame
+    const fp = t => flyPos(t - .08).add(flyPos(t)).add(flyPos(t + .08)).multiplyScalar(1 / 3);
+    const rig = T => { const p = fp(t0 + T), k = SS(seg(T, 0, d)); return S.R.state([p.x - 3.4 + 1.2 * k, p.y + 1.4, p.z + 5.2 - .6 * k], [p.x + .4, p.y - .3, p.z], 46, .04 - .08 * k); };
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 40 }); S.use('T', t);
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 40 }); S.use('T', t);
       const near = Math.abs(t - tB1) < .12;
       let p;
       if (near) { zed.pose({ pos: A(P1), rotY: PI / 2, pose: 'knees_buckle', buckle: 1, hit: tB1, hitAmp: 1.6, eyes: 'squeeze', expr: 'happy', mouth: 'W', ones: true }, t); p = P1.clone().add(V(0, .8, 0)); zshadow(A(P1), .9); }
       else p = poseFly(t, { eyes: t > tB1 ? 'open' : 'wide', expr: 'happy' });
-      S.cam(rig, Tm, S.impact(t, tB1, .02));
+      S.cam(rig, Tm, S.impact(t, tB1, .022));
       trailAt(flyPos, t, .8, 1.0);
-      fx.dustPuff(P1, t, tB1, 1.3); fx.shockLines(P1, t, tB1, { size: 1.1, color: '#ffe080' }); impactFrame(t, tB1, 2); S.flash(t, [tB1], .25);
+      fx.dustPuff(P1, t, tB1, 1.4); fx.shockLines(P1, t, tB1, { size: 1.2, color: '#ffe080' }); impactFrame(t, tB1, 2); S.flash(t, [tB1], .25);
+      PR.dustRing(P1, t, tB1, { r: 2.2, life: .7, color: '#f6d8c8' });
+      shardBurst(P1, t, tB1, { speed: 5, size: .8 });   // loose shingles off Plum's roof
       sparkle(p, t, { n: 10, r: [1, 1, 1], size: .3, seed: 19 });
-      if (!near) fx.speedLines(flyVel(t), t, .5, { center: p, clear: .2 });
-      MG.jumpCompare(t - t0, d + .2, { layout: 'split', side: 'left' });
-      if (t > W(42, 'five')) TX.callout('0.5 m → {y:5 m}', t - W(42, 'five'), d - (W(42, 'five') - t0), { style: 'white', size: 100, at: [.74, .84], in: 'slam' });
+      if (!near) fx.speedLines(flyVel(t), t, .55, { center: p, clear: .2 });
+      if (t > W(42, 'clears')) TX.callout('CLEARS THE {y:ROOFS}', t - W(42, 'clears'), sV - W(42, 'clears') + .05, { style: 'white', size: 88, at: [.5, .85], in: 'pop', out: 'none' });
+      MG.whip(t - sV, { dir: -1 });
       S.sfx('boing', tB1); S.sfx('thud_heavy', tB1);
       S.lights.focus(p); return { focus: p, fx: T.fxWide };
     };
   });
-  add(W(42, 'Yes') - .1, 'S19d top-down estimate', 'exteriorDay', d => {
-    const t0 = W(42, 'Yes') - .1, pe = flyPos(t0 + d);
-    const rig = S.keys([[0, { pos: A(flyPos(t0).add(V(-2, 26, 6))), look: A(flyPos(t0).add(V(1, 0, 0))), fov: 44 }], [d + .5, { pos: A(pe.clone().add(V(-1, 16, 7))), look: A(pe.clone().add(V(1, -1, -1))), fov: 46 }]]);
+  // P5 COMPARISON VISTA (line 42 "About five metres. Yes, we're estimating."): town-edge field, lineup high-jump WR bar 2.45 m |
+  // basketball hoop 3.05 m | giraffe ~5 m | Zed's jump ~5 m next to a metre ruler. Glowing height lines grow from the ruler.
+  add(sV, 'S19v jump height lineup', 'exteriorDay', d => {
+    const { HJ, HP, GR, ZL } = PR.LINEUP, X = PR.VX, VY = -.2;               // field ground level
+    const tJ = sV + .3, tA = Math.max(tJ + .5, W(42, 'metres') - .05), tHg = tA + .22, tLd = tHg + (tA - tJ);
+    const zy = t => t < tJ ? 0 : t < tA ? 5 * (1 - (1 - seg(t, tJ, tA)) ** 2) : t < tHg ? 5 - .06 * Math.sin(PI * seg(t, tA, tHg)) : t < tLd ? 5 * (1 - seg(t, tHg, tLd) ** 2) : 0;
+    const rig = T => { const t = sV + T, k = SS(seg(T, 0, d)), up = SS(clamp(zy(Math.min(t, tHg)) / 5));
+      return S.R.state(X(L(-4.6, -1.3, k), 1.7 + 1.3 * up, L(-14.2, -12.6, k)), X(L(-3.6, -1.1, k), 2.45 + .8 * up, 0), L(48, 49, k), -.03 + .05 * k); };
     return (Tm, t) => {
-      H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 50 }); S.use('T', t);
-      const p = poseFly(t, { expr: 'happy' });
-      S.cam(rig, Tm);
-      trailAt(flyPos, t, 1.0, 1.4); sparkle(p, t, { n: 10, r: [1, 1, 1], size: .4, seed: 23 });
-      const hit = TX.callout('ROUGH ESTIMATE', t - W(42, 'Yes'), d, { style: 'stamp', in: 'stamp', size: 110, at: [.3, .2], tilt: [0, 0, -9] }).hit || 0;
-      S.sfx('stamp', W(42, 'Yes') + hit);
-      S.lights.focus(p); return { focus: p, fx: T.fxWide };
+      tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: 18 }); S.use('T', t);
+      PR.showVista(t, { lines: { hj: SS(seg(t, sV + .05, sV + .35)), hoop: SS(seg(t, sV + .3, sV + .6)), gir: SS(seg(t, sV + .55, sV + .85)), zed: SS(seg(t, tA - .05, tA + .25)), half: SS(seg(t, sV, sV + .3)) } });
+      const y = zy(t), air = t >= tJ && t < tLd, zp = X(ZL, VY + y, 0);
+      const crouch = Math.sin(PI * seg(t, sV - .05, tJ + .02)) * .85, land = Math.sin(PI * seg(t, tLd, tLd + .35)) * .7;
+      const r = zed.pose({ pos: zp, rotY: PI + .15, pose: air ? 'jump' : { stand: 1 - Math.max(crouch, land), knees_buckle: Math.max(crouch, land) }, buckle: .7, jumpH: 0,
+        hit: t < tLd ? tJ : tLd, hitAmp: t < tLd ? .8 : 1.2, eyes: t > tA - .1 && t < tLd ? 'wide' : 'open', expr: 'happy', mouth: air ? 'W' : 'S', lean: air ? -.08 : 0 }, t);
+      zshadow(X(ZL, VY, 0), 1, { lift: y });
+      const hd = r.head.clone();
+      fx.dustPuff(X(ZL, VY, 0), t, tJ, 1.1); PR.dustRing(X(ZL, VY, 0), t, tJ, { r: 2.4, life: .8, color: '#f0e6d0' });
+      fx.dustPuff(X(ZL, VY, 0), t, tLd, 1.2); PR.dustRing(X(ZL, VY, 0), t, tLd, { r: 2.8, life: .9, color: '#f0e6d0' }); fx.shockLines(X(ZL, VY, 0), t, tLd, { size: .9 });
+      if (air && t < tA) fx.speedLines([0, 1], t, .5 * (1 - seg(t, tA - .2, tA)), { center: hd, clear: .16, density: .8 });
+      if (t > tA - .05 && t < tLd) sparkle(hd.clone().add(V(0, .2, 0)), t, { n: 10, r: [.7, .5, .7], size: .3, seed: 47 });
+      // P6: max 2 pills on screen, staggered in AND out (the glowing height lines keep the comparison readable)
+      const lab = (str, t0, t1, anchor, off) => { if (t > t0 && t < t1) TX.callout(str, t - t0, t1 - t0, { style: 'tag', size: 42, anchor, offset: off, in: 'pop', out: 'fade', outDur: .2 }); };
+      const tZl = tA + .15;
+      // P7: strictly sequential, never more than 2 text elements (pills + big text + stamp) on screen
+      const q0 = sV + .05, q1 = sV + .5, q2 = Math.min(sV + .95, tZl - .3), q3 = tZl, q4 = tZl + .55, q5 = Math.max(W(42, 'Yes'), q4 + .4), tEnd = sV + d;
+      lab('HIGH JUMP WR {y:2.45 m}', q0, q1 + .1, X(HJ, VY + 2.45, 0), [-20, -150]);
+      lab('HOOP {y:3.05 m}', q1, q2 + .1, X(HP + .25, VY + 3.05, 0), [-10, -200]);
+      lab('GIRAFFE {y:~5 m}', q2, q3 + .05, X(GR + 1.6, VY + 4.95, 0), [-150, -90]);
+      lab('ZED {y:~5 m}', q3, q5, X(ZL, VY + y + 1.9, 0), [170, -70]);
+      if (t > q4) TX.callout('0.5 m → {y:5 m}', t - q4, tEnd - q4, { style: 'white', size: 92, at: [.5, .87], in: 'slam' });
+      if (t > q5) { const hit = TX.callout('ROUGH ESTIMATE', t - q5, tEnd - q5, { style: 'stamp', in: 'stamp', size: 84, at: [.26, .15], tilt: [0, 0, -7] }).hit || 0; S.sfx('stamp', q5 + hit); }
+      MG.whip(t - sV, { dir: -1 });
+      S.sfx('boing', tJ); S.sfx('whoosh', tJ + .05); S.sfx('thud_heavy', tLd);
+      const c = V(...X(.5, 2.5, 0)); S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tLd, .012)); return { focus: c, fx: T.fxWide };
     };
   });
 
@@ -491,7 +579,7 @@ export default function build(S) {
   const peteLife = (t, k = 1) => ({ hipY: -.03 * k * (.5 + .5 * Math.sin(t * 1.25)), lean: .06 * k * Math.sin(t * 1.25 + .6),
     look: [.16 * k * Math.sin(t * .83 + 1.1), -.05 + .07 * k * Math.sin(t * 1.9)] });
   const zHead = (p, h = 1.2) => [p[0], p[1] + h, p[2]];
-  const deckState = (o = {}) => { H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: o.shadowR || 22 }); };
+  const deckState = (o = {}) => { tuftWant = true; H.set({ time: 'golden', view: 'exterior', ceilHole: 1, roofHole: 1, burst: 1 }); T.set({ time: 'golden', shadowR: o.shadowR || 22 }); };
   add(gap(42), 'S20a landing + package', 'exteriorDay', d => {
     const c = V(DK.x - .4, DY + 1.6, DK.z - 1.2);
     const rig = S.orbit({ c: A(c), r: [9.5, 8], a0: -.7, a1: -1.35, h0: 2.4, h1: 1.4, t0: 0, t1: d + .4, fov: 42, look: [0, 0, 0] });
@@ -502,7 +590,7 @@ export default function build(S) {
       else { const r = zed.pose({ pos: chimTop, rotY: .9, from: 'jump', to: 'stand', t0: tLand, dur: .5, hit: tLand, hitAmp: 1.4, eyes: 'open', expr: 'happy', mouth: cue.mouth(t, 'zed', 'S') }, t); p = r.head.clone(); zshadow(chimTop, .9); }
       showLadder();
       pete.pose({ pos: petePos, rotY: -2.3, from: 'carry', to: 'offer', t0: Ls(43) - .1, dur: .45, boxDamage: 3, mouth: cue.mouth(t, 'pete', 'S'), expr: 'happy', eyes: t > Ls(43) ? 'happy' : 'open' }, t);
-      fx.dustPuff(P2, t, tLand, 1.0); fx.shockLines(P2, t, tLand, { size: 1.0 }); impactFrame(t, tLand, 2); S.flash(t, [tLand], .2);
+      fx.dustPuff(P2, t, tLand, 1.0); fx.shockLines(P2, t, tLand, { size: 1.0 }); S.flash(t, [tLand], .14);   // P6: no inverted frame on the landing
       if (t < tLand) fx.speedLines(flyVel(t), t, .6, { center: p, clear: .2 });
       if (t > Ls(43)) TX.callout('"Package for {y:Zed!}"', t - Ls(43), Le(43) - Ls(43) + .4, { style: 'white', size: 70, anchor: pete.anchors.head.getWorldPosition(V(0, 0, 0)), offset: [240, -150], in: 'pop' });
       S.sfx('thud_heavy', tLand); S.sfx('tiny_footsteps', Ls(43) - .3);
@@ -512,13 +600,13 @@ export default function build(S) {
   });
   add(gap(43), 'S20b remember Pete', 'exteriorDay', d => {
     const c = V(petePos[0], DY + 1.2, petePos[2]);
-    const rig = S.orbit({ c: A(c), r: [4.6, 3.8], a0: -2.2, a1: -2.75, h0: .9, h1: .5, t0: 0, t1: d + .3, fov: 40, look: [0, .1, 0] });
+    const rig = S.orbit({ c: A(c), r: [4.6, 4.0], a0: .75, a1: .3, h0: 1.5, h1: 1.1, t0: 0, t1: d + .3, fov: 40, look: [0, .05, 0] });   // P6: from the street side, strings stay above his cap
     const tF = W(44, 'always');
     return (Tm, t) => {
       deckState(); S.use('T', t);
       zed.pose({ pos: chimTop, rotY: .9, pose: 'stand', eyes: 'open', expr: 'skeptical', mouth: 'S', gaze: [.4, -.4] }, t); zshadow(chimTop, .9);
       showLadder();
-      pete.pose(Object.assign({ pos: petePos, rotY: -2.75, pose: 'offer', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
+      pete.pose(Object.assign({ pos: petePos, rotY: L(-1.2, .25, SS(seg(t, gap(43), gap(43) + .7))), pose: 'offer', boxDamage: 3, mouth: 'S', expr: 'happy', eyes: 'happy' }, peteLife(t)), t);
       const hd = pete.anchors.head.getWorldPosition(V(0, 0, 0));
       sparkle(hd.clone().add(V(0, .2, 0)), t, { n: 10, r: [.6, .5, .6], size: .2, seed: 29 });
       TX.callout('PETE  {y:DELIVERY #5}', t - Ls(44), d, { style: 'tag', size: 56, anchor: hd, offset: [-320, -140] });
@@ -541,8 +629,8 @@ export default function build(S) {
   const tHop = gap(44) + .15, tHopL = tHop + .55;
   add(gap(44), 'S20c how did you get up here', 'exteriorDay', d => {
     const c = V((chimTop[0] + petePos[0]) / 2, DY + 1.1, (chimTop[2] + petePos[2]) / 2 + .3);
-    const rig = S.keys([[0, { pos: [c.x - 1.5, c.y + 1.4, c.z + 6.8], look: A(c), fov: 42 }], [(tHopL - gap(44)) + .2, { pos: [c.x - .6, c.y + .5, c.z + 5.6], look: [c.x - .3, c.y - .1, c.z], fov: 40 }],
-      [d + .3, { pos: [c.x - .7, c.y + .5, c.z + 5.6], look: [c.x - .2, c.y, c.z], fov: 38 }]]);   // P3: crane down onto the landing, then push
+    const rig = S.keys([[0, { pos: [c.x - 3.4, c.y + 2.6, c.z + 7.6], look: A(c), fov: 42 }], [(tHopL - gap(44)) + .2, { pos: [c.x - 3.0, c.y + 1.9, c.z + 7.0], look: [c.x - .3, c.y - .1, c.z], fov: 42 }],
+      [d + .3, { pos: [c.x - 2.7, c.y + 1.7, c.z + 6.6], look: [c.x - .2, c.y, c.z], fov: 42 }]]);   // P6: higher + left so Pete never fills the foreground
     return (Tm, t) => {
       deckState(); S.use('T', t);
       const k = S.SS(seg(t, tHop, tHopL)), zp = L3a(chimTop, zDeck, k); zp[1] += Math.sin(PI * seg(t, tHop, tHopL)) * .7;   /* P4: eased hop */
@@ -584,7 +672,7 @@ export default function build(S) {
   const LX = 34, peteLadder = [600 + LX + .3, DY, -12.0];
   add(gap(45), 'S20d ladder reveal', 'exteriorDay', d => {
     const top = twv(LX, 6.6, -11.2);
-    const rig = S.keys([[0, { pos: tw(37.0, 8.4, -15.0), look: tw(LX, 7.0, -11.0), fov: 44 }], [d * .55, { pos: tw(37.8, 8.2, -6.5), look: tw(LX, 4.6, -10.4), fov: 46 }],
+    const rig = S.keys([[0, { pos: tw(37.4, 10.2, -15.4), look: tw(LX, 6.8, -11.0), fov: 44 }], [d * .55, { pos: tw(37.8, 8.2, -6.5), look: tw(LX, 4.6, -10.4), fov: 46 }],
       [d + .3, { pos: tw(38.6, 2.6, -2.8), look: tw(LX, 4.6, -10.4), fov: 48 }]]);
     const tF = W(46, 'Fragile');
     return (Tm, t) => {
@@ -673,7 +761,8 @@ export default function build(S) {
   const brockStreet = tw(37.5, -.12, -1.5);
   add(gap(48), 'S21c respect noodle', 'exteriorDay', d => {
     const b = V(...boxPos);
-    const rig = S.keys([[0, { pos: [DK.x + 1.2, DY + 4.2, DK.z + 1.2], look: [brockStreet[0], .9, brockStreet[2]], fov: 40 }], [d + .4, { pos: [DK.x + .6, DY + 5.6, DK.z - .6], look: [brockStreet[0], .6, brockStreet[2] - .6], fov: 44 }]]);
+    const bs = brockStreet;   // P8: medium on Brock waving up at the roof (low angle from the north curb side), slow push
+    const rig = S.keys([[0, { pos: [bs[0] + 1.6, .9, bs[2] - 5.6], look: [bs[0] + .1, 1.05, bs[2]], fov: 40 }], [d + .4, { pos: [bs[0] + 1.2, .85, bs[2] - 4.6], look: [bs[0], 1.1, bs[2]], fov: 38 }]]);
     return (Tm, t) => {
       deckState({ shadowR: 30 }); S.use('T', t);
       const ze = [DK.x + 2.0, DY, DK.z + 3.4], pe = [DK.x + 3.0, DY, DK.z + 3.3];
@@ -683,15 +772,16 @@ export default function build(S) {
       brock.pose({ pos: brockStreet, rotY: PI - .2, pose: 'wave', waveHz: 3, mouth: cue.mouth(t, 'brock', 'S'), expr: 'happy', sweat: .5, look: [0, .5] }, t);
       const bh = brock.anchors.head.getWorldPosition(V(0, 0, 0));
       fx.sweatDrops(bh, t, gap(48) + .2, false, { r: .2, g: 32.8, count: 2 });
-      if (t > Ls(49)) TX.callout('"Respect, {y:noodle!}"', t - Ls(49), d - (Ls(49) - gap(48)), { style: 'white', size: 70, anchor: bh, offset: [250, -120], in: 'pop' });
-      TX.callout('(still wet)', Tm - .2, d, { style: 'tag', size: 42, anchor: bh.clone().add(V(0, -.6, 0)), offset: [-230, 80] });
+      if (t > Ls(49)) TX.callout('"Respect, {y:noodle!}"', t - Ls(49), d - (Ls(49) - gap(48)), { style: 'white', size: 66, at: [.62, .16], in: 'pop' });   // P8: no leader over his face
+      TX.callout('(still wet)', Tm - .2, d, { style: 'tag', size: 42, anchor: bh.clone().add(V(0, -.6, 0)), offset: [-380, -20] });
       const c = V(brockStreet[0], 1, brockStreet[2]);
       S.lights.focus(c); S.cam(rig, Tm); return { focus: c, fx: T.fxWide };
     };
   });
 
   // ===================== S22 (lines 50-51 + end beat) gravity switching off: Zed floats, grabs the chimney =====================
-  const tOff = W(50, 'off') + .05, tGrab = W(50, 'Hold'), tCard = Le(51) + .15;
+  const tEndV = (cue.total ?? Le(51)) + 2.0;   // P6: video length = VO total + .4 (world.js) -> card must fit inside it
+  const tOff = W(50, 'off') + .05, tGrab = W(50, 'Hold'), tCard = Le(51) + .1;   // P7: card after line 51, holds to the end (video ends VO.total + 2)
   const chimEdge = V(P2.x + .55, P2.y - .05, P2.z + .45);      // chimney cap corner Zed grips
   const zFlexPos = [P2.x + 1.3, DY, P2.z + 1.6];
   const poseZ22 = (t) => {
@@ -706,6 +796,7 @@ export default function build(S) {
     zed.root.quaternion.copy(q); zed.root.updateMatrixWorld(true);
     const hm = zed.anchors.handL.getWorldPosition(V(0, 0, 0)).add(zed.anchors.handR.getWorldPosition(V(0, 0, 0))).multiplyScalar(.5);
     zed.root.position.add(chimEdge.clone().sub(hm)); zed.root.updateMatrixWorld(true);
+    { const h = zhead(), need = P2.y + 1.0 - h.y; zed.root.position.add(V(.22, Math.max(0, need), .22)); zed.root.updateMatrixWorld(true); }   // P6: head clear of the chimney cap
     return zhead();
   };
   const tuftFloat = (t, k) => { if (k <= 0) return; const tf = zed.rig.tuft; tf.rotation.z += .3 * k * Math.sin(t * 5); tf.rotation.x += .2 * k * Math.sin(t * 3.3); tf.scale.y *= 1 + .15 * k; };   // rotation/scale only (pose() resets them)
@@ -722,6 +813,7 @@ export default function build(S) {
       showChute([boxPos[0] + 2.4, DY + .02 + 1.2 * ease.inCubic(seg(t, tOff, tOff + 1.6)), boxPos[2] + .4], 1, t, { rotY: .3, note: false });
       showLadder();
       if (t > tOff - .2) floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4, avoid: A(zed.root.getWorldPosition(V(0, 0, 0))) });
+      shardBurst(V(P2.x + 1.2, DY + .1, P2.z + 1.0), t, tOff, { g: -1.1, speed: 2.6, size: .8, life: 9 });   // P5: deck splinters + shingles drift UP (0G)
       for (let i = 0; i < 3; i++) fx.dustPuff(V(P2.x + .5 + i * 1.1, DY, P2.z + 1.4 + (i % 2) * .9), t, tOff - .1 + .07 * i, .9 + .4 * (i % 2), { chips: true });   // P1: dust under the lift-off
       sparkle(hd, t, { n: 16, r: [1.6, 1.2, 1.6], size: .25, seed: 41, rise: .8 });
       if (t > W(50, 'Next')) TX.callout('NEXT TIME...', t - W(50, 'Next'), tOff - W(50, 'Next'), { style: 'white', size: 90, at: [.05, .12], align: 'left', in: 'type' });
@@ -734,23 +826,23 @@ export default function build(S) {
   add(gap(50), "S22b where's the ladder", 'exteriorDay', d => {
     const c = chimEdge.clone().add(V(.2, .6, .2));
     const tLad = gap(50) + .2;
-    const rig = S.keys([[0, { pos: [c.x + 2.2, c.y + .3, c.z + 3.6], look: A(c), fov: 40 }], [tCard - gap(50), { pos: [c.x + 3.4, c.y + 1.2, c.z + 6.0], look: [c.x, c.y + .4, c.z], fov: 42 }],
-      [d + .2, { pos: [c.x + 7, c.y + 9, c.z + 13], look: [c.x - 2, c.y + 9, c.z - 6], fov: 46 }]]);
+    // P6: stays on Zed floating upside down for all of line 51; under the end card a slow pull-back keeps him in the lower half
+    const rig = S.keys([[0, { pos: [c.x + 2.0, c.y + .5, c.z + 3.4], look: [c.x, c.y + .2, c.z], fov: 42 }], [tCard - .5 - gap(50), { pos: [c.x + 2.8, c.y + .8, c.z + 4.6], look: [c.x - .2, c.y + .9, c.z], fov: 42 }],
+      [tCard + .2 - gap(50), { pos: [c.x + 4.2, c.y + .6, c.z + 7.0], look: [c.x - .8, c.y + 2.8, c.z], fov: 48 }],   // P8: Zed already low in frame when the title lands
+      [Math.max(d, tEndV - gap(50)) + .2, { pos: [c.x + 4.8, c.y + .5, c.z + 7.9], look: [c.x - .9, c.y + 3.1, c.z], fov: 48 }]]);   // P7: Zed low in frame, title in the free sky
     return (Tm, t) => {
       deckState({ shadowR: 26 }); S.use('T', t);
       const hd = poseZ22(t); tuftFloat(t, 1);
       const pf = seg(t, gap(50), gap(50) + 3);
-      pete.pose({ pos: [P2.x + 3.0, DY + 1.0 + 1.4 * pf, P2.z + 2.6], rotY: -.7, pose: 'shrug', box: 'none', mouth: 'S', expr: 'happy', shadow: 0 }, t);
-      orientAt(pete, pete.rig.torso || pete.root, V(P2.x + 3.0, DY + 2.0 + 1.4 * pf, P2.z + 2.6), V(Math.sin(t * .9) * .5, 1, .3), -.7);
       const lk = seg(t, tLad, tLad + 4); showLadder(-1.5 * lk, 2.5 * lk * lk + 6 * lk * lk, 2 * lk, -.4 * lk, .8 * lk);   // the ladder drifts away
       showChute([boxPos[0] + 2.8, DY + 1.4 + 1.8 * pf, boxPos[2] + .8], 1, t, { rotY: .3 + t * .2, note: false });
       floatUp([P2.x + 1.5, DY, P2.z + 2], t, tOff - .2, { r: 4, avoid: A(zed.root.getWorldPosition(V(0, 0, 0))) });
+      shardBurst(V(P2.x + 1.2, DY + .1, P2.z + 1.0), t, tOff, { g: -1.1, speed: 2.6, size: .8, life: 9 });
       sparkle(hd, t, { n: 16, r: [1.6, 1.2, 1.6], size: .25, seed: 43, rise: .8 });
       fx.sweatDrops(hd, t, Ls(51), false, { r: .3, g: 32.8, count: 3 });
-      if (t > W(51, 'ladder')) TX.callout('LADDER?', t - W(51, 'ladder'), tCard - W(51, 'ladder') + .3, { style: 'tag', size: 56, anchor: ladder.getWorldPosition(V(0, 0, 0)).add(V(0, 5, 0)), offset: [-200, -80], out: 'fade' });
-      if (t > tCard) { const hit = TX.callout('NEXT:\n{c:GRAVITY OFF?}', t - tCard, 99, { in: 'slam', size: 125, at: [.5, .4], hold: 'pulse', sub: 'HOLD ON, ZED' }).hit || 0;
-        S.flash(t, [tCard + hit], .3); impactFrame(t, tCard + hit, 2); S.sfx('end_sting', tCard + hit); }
-      fx.blackout(seg(t, tCard + 2.7, tCard + 3.3));
+      if (t > Ls(51)) TX.callout('"Pete... where\'s the {y:ladder?}"', t - Ls(51), tCard - Ls(51) + .2, { style: 'white', size: 58, at: [.5, .86], in: 'pop', out: 'fade' });
+      if (t > tCard) { const hit = TX.callout('NEXT: {c:GRAVITY OFF?}', t - tCard, 99, { in: 'slam', size: 112, at: [.5, .12], hold: 'none', outline: 1.3 }).hit || 0;   // P6: normal colours, no inverted frame
+        S.flash(t, [tCard + hit], .12); S.sfx('end_sting', tCard + hit); }
       S.lights.focus(c); S.cam(rig, Tm, S.impact(t, tCard + .1, .012)); return { focus: c, fx: T.fxWide };
     };
   });

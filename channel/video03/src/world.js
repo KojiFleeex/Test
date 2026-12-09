@@ -35,7 +35,7 @@ import shotFiles from './shots/index.js';
 export const TL = window.TL;
 const load = async f => (await fetch(new URL(f, import.meta.url))).json();
 const [WORDS, VO, VOENV] = await Promise.all([load('./words.json'), load('./vo_lines.json'), load('./vo_env.json').catch(() => null)]);   // P3: vo_env = audio lip-sync envelope
-TL.duration = Math.max(TL.duration || 0, VO.total + 0.4);   // video length follows the VO (page reads it after this import)
+TL.duration = Math.max(TL.duration || 0, VO.total + 2.0);   // video length follows the VO (page reads it after this import)
 const ctx = { core, R, DUR: TL.duration };
 const lights = buildLights(ctx);
 

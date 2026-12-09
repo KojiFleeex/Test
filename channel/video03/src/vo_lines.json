@@ -1,5 +1,5 @@
 {
- "total": 204.996,
+ "total": 204.602,
  "lines": [
   {
    "i": 1,
@@ -366,48 +366,48 @@
    "spk": "PETE",
    "text": "Ladder. Fragile, remember?",
    "start": 189.857,
-   "end": 191.091,
-   "placeholder": true
+   "end": 191.547,
+   "placeholder": false
   },
   {
    "i": 47,
    "spk": "NARRATOR",
    "text": "Looks like Pete saw this coming.",
-   "start": 191.441,
-   "end": 193.71,
-   "placeholder": true
+   "start": 191.897,
+   "end": 193.582,
+   "placeholder": false
   },
   {
    "i": 48,
    "spk": "PETE",
    "text": "Free with every delivery. Terms apply.",
-   "start": 194.06,
-   "end": 196.329,
-   "placeholder": true
+   "start": 193.932,
+   "end": 196.494,
+   "placeholder": false
   },
   {
    "i": 49,
    "spk": "BROCK",
    "text": "Respect, noodle!",
-   "start": 196.679,
-   "end": 197.569,
-   "placeholder": true
+   "start": 196.844,
+   "end": 198.659,
+   "placeholder": false
   },
   {
    "i": 50,
    "spk": "NARRATOR",
    "text": "Next time: what if gravity switched off? Hold on, Zed.",
-   "start": 197.919,
-   "end": 201.567,
-   "placeholder": true
+   "start": 199.009,
+   "end": 202.342,
+   "placeholder": false
   },
   {
    "i": 51,
    "spk": "ZED",
    "text": "Pete... where's the ladder?",
-   "start": 201.917,
-   "end": 203.496,
-   "placeholder": true
+   "start": 202.692,
+   "end": 204.252,
+   "placeholder": false
   }
  ]
 }

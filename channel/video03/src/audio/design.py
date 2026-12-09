@@ -33,7 +33,7 @@ class Timeline:
     def __init__(self, cue_files=None):
         vl = json.load(open(os.path.join(EP, "vo_lines.json")))
         self.lines = {int(l["i"]): l for l in vl["lines"]}
-        frames = int(round((float(vl["total"]) + .4) * FPS))
+        frames = int(round((float(vl["total"]) + 2.0) * FPS))
         self.dur = frames / FPS
         self.N = int(round(self.dur * SR))
         # words, re-aligned per line to vo_lines (words.json may be stale for re-recorded lines)
@@ -71,6 +71,9 @@ class Timeline:
 
     def C(self, name, n=0, default=None):
         ts = [t for t, nm, _ in self.cues if nm == name]
+        if default is not None:   # P7: shots changed -> take the cue nearest the expected time (within 4 s)
+            near = [t for t in ts if abs(t - default) <= 4.0]
+            return min(near, key=lambda t: abs(t - default)) if near else default
         return ts[n] if n < len(ts) else default
 
     # ------------------------------------------------------------ extra sound design

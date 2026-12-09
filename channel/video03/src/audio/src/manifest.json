@@ -1,0 +1,198 @@
+{
+ "groan": {
+  "title": "groans.wav",
+  "author": "muses212",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/103072/",
+  "file": "src/groan.wav"
+ },
+ "strain": {
+  "title": "S03-31 Man grunts.wav",
+  "author": "craigsmith",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/675804/",
+  "file": "src/strain.wav"
+ },
+ "gasp": {
+  "title": "Man gasp of breath",
+  "author": "ckvoiceover",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/401333/",
+  "file": "src/gasp.wav"
+ },
+ "sigh": {
+  "title": "MendozaaSigh_mixdown.wav",
+  "author": "alex6100",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/449477/",
+  "file": "src/sigh.wav"
+ },
+ "cough": {
+  "title": "Cough",
+  "author": "Fabrizio84",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/457972/",
+  "file": "src/cough.wav"
+ },
+ "bed_creak": {
+  "title": "Bed creak.wav",
+  "author": "MootMcnoodles",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/444389/",
+  "file": "src/bed_creak.wav"
+ },
+ "wood_creak": {
+  "title": "Wood Creak Single V1",
+  "author": "Rudmer_Rotteveel",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/502505/",
+  "file": "src/wood_creak.wav"
+ },
+ "knuckles": {
+  "title": "knuckles cracking",
+  "author": "borq1",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/475965/",
+  "file": "src/knuckles.wav"
+ },
+ "chalk": {
+  "title": "Chalk writing on board.mp3",
+  "author": "mrrap4food",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/619018/",
+  "file": "src/chalk.wav"
+ },
+ "door": {
+  "title": "door - open 01.wav",
+  "author": "Anthousai",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/398750/",
+  "file": "src/door.wav"
+ },
+ "cardboard": {
+  "title": "08 Cardboard Box Opening .mp3",
+  "author": "Coral_Island_Studios",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/459425/",
+  "file": "src/cardboard.wav"
+ },
+ "debris": {
+  "title": "Gravel Stone Dirt Debris Falling Small 1 6",
+  "author": "Sheyvan",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/569739/",
+  "file": "src/debris.wav"
+ },
+ "street": {
+  "title": "Cologne City, Street traffic and people talking",
+  "author": "Pfannkuchn",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/384474/",
+  "file": "src/street.wav"
+ },
+ "pour": {
+  "title": "Water pouring into glass.aif",
+  "author": "carroll27",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/151895/",
+  "file": "src/pour.wav"
+ },
+ "splash": {
+  "title": "water splash",
+  "author": "audiosmedia",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/243519/",
+  "file": "src/splash.wav"
+ },
+ "pigeons": {
+  "title": "pigeons_fly away_ wing flaps_CsG",
+  "author": "csaszi",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/528250/",
+  "file": "src/pigeons.wav"
+ },
+ "birds_a": {
+  "title": "Birds Chirping 01 - Down small park lane",
+  "author": "swiftoid",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/182503/",
+  "file": "src/birds_a.wav"
+ },
+ "birds_b": {
+  "title": "Bird Chirp City Park.wav",
+  "author": "pawsound",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/154824/",
+  "file": "src/birds_b.wav"
+ },
+ "wind_gust": {
+  "title": "Wind Gust",
+  "author": "crashoverride6",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/146932/",
+  "file": "src/wind_gust.wav"
+ },
+ "wind_gust2": {
+  "title": "Wind gust",
+  "author": "wintuh",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/471854/",
+  "file": "src/wind_gust2.wav"
+ },
+ "scratch": {
+  "title": "Record Scratch #4",
+  "author": "musicvision31",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/431777/",
+  "file": "src/scratch.wav"
+ },
+ "sip": {
+  "title": "Coffee sip",
+  "author": "giddster",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/360475/",
+  "file": "src/sip.wav"
+ },
+ "fridge": {
+  "title": "Fridge Humming",
+  "author": "Breviceps",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/458403/",
+  "file": "src/fridge.wav"
+ },
+ "squeak_toy": {
+  "title": "Squeaky Toy #4",
+  "author": "Breviceps",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/483922/",
+  "file": "src/squeak_toy.wav"
+ },
+ "crowd": {
+  "title": "smallcrowd.wav",
+  "author": "sagetyrtle",
+  "license": "CC0 1.0",
+  "url": "https://freesound.org/s/32260/",
+  "file": "src/crowd.wav"
+ },
+ "heartbeat": {
+  "title": "heartbeat-120bpm.wav by loudernoises - https://freesound.org/people/loudernoises/sounds/332806",
+  "author": "",
+  "license": "CC0 1.0",
+  "url": "",
+  "file": "src/heartbeat.wav"
+ },
+ "gulp_a": {
+  "title": "Gulp (2) by OwlStorm - https://freesound.org/people/OwlStorm/sounds/151233",
+  "author": "",
+  "license": "CC0 1.0",
+  "url": "",
+  "file": "src/gulp_a.wav"
+ },
+ "gulp_b": {
+  "title": "Gulp (1) by OwlStorm - https://freesound.org/people/OwlStorm/sounds/151234",
+  "author": "",
+  "license": "CC0 1.0",
+  "url": "",
+  "file": "src/gulp_b.wav"
+ }
+}
