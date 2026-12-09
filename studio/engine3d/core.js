@@ -115,13 +115,19 @@ const cardTexCache = {}, cardImg = {};
 export const missingCards = new Set();
 // S07: decode every look up front, but build the canvas/texture lazily on first use (1000+ looks per episode with
 // gait cycles, pose tweens and crowd pumps; eager canvases cost ~2 MB each per render worker)
+// LRU: looks unused for ~25k setLook calls (a few seconds of video) are disposed and rebuilt from the decoded image if needed
+const texUse = new Map(); let lookTick = 0;
+function evictLooks() {
+  for (const [k, u] of texUse) if (lookTick - u > 25000) { cardTexCache[k].dispose(); delete cardTexCache[k]; texUse.delete(k); }
+}
 function texOf(key) {
-  let t = cardTexCache[key]; if (t) return t;
+  if ((++lookTick & 4095) === 0) evictLooks();
+  let t = cardTexCache[key]; if (t) { texUse.set(key, lookTick); return t; }
   const img = cardImg[key]; if (!img) return null;
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
   c.getContext('2d').drawImage(img, 0, 0);
   t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
-  return (cardTexCache[key] = t);
+  texUse.set(key, lookTick); return (cardTexCache[key] = t);
 }
 export async function preloadCards(list, drawFn) {
   // list of [key, svgString]
