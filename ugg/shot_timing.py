@@ -21,6 +21,8 @@ for sh in shots:
         if cands: start = min(cands, key=lambda w: abs(w[0] - start))[0] - 0.05
     if i == 0: start = t["start"] - 0.15
     out.append({"k": sh["k"], "start": round(max(0, start), 3)})
+NUDGE = {"s18": 0.4}  # give short shots before these more time
+for o in out: o["start"] = round(o["start"] + NUDGE.get(o["k"], 0), 3)
 out[0]["start"] = 0
 json.dump({"total": tim["total"], "shots": out}, open("src/video/shot_timing.json", "w"), indent=1)
 d = [b["start"] - a["start"] for a, b in zip(out, out[1:])] + [tim["total"] - out[-1]["start"]]

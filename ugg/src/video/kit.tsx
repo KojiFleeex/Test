@@ -195,7 +195,7 @@ export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'screa
 				)}
 				{kind === 'barbarian' && <path d="M46,100 C40,40 160,40 154,100 L140,84 L128,98 L114,80 L100,96 L86,80 L72,98 L60,84 Z" fill="#B07A45" stroke={INK} strokeWidth={6} />}
 				{kind === 'barbarian' && <path d="M70,150 C80,190 120,190 130,150" fill="#B07A45" stroke={INK} strokeWidth={5} />}
-				{kind === 'historian' && <path d="M50,80 C60,40 140,40 150,80" fill="#E8E8E8" stroke={INK} strokeWidth={6} />}
+				{(kind === 'historian' || kind === 'senator') && <path d="M50,80 C60,40 140,40 150,80" fill="#E8E8E8" stroke={INK} strokeWidth={6} />}
 			</g>
 		</S>
 	);
