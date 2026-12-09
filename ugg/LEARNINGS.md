@@ -29,3 +29,11 @@
 1. segments.json (t = clean text, tt = tagged TTS text) → gen_turbo.py → assemble.py → master.sh
 2. words.py (Whisper word times) → shot_timing.py (shots.json cues) → shot_timing.json
 3. Shots.tsx (one component per shot) → stills.mjs + sheet.py → critic agent → fix → render.
+
+## Voice: Qwen3-TTS (v3, Dez 2026)
+- Bestes freies Ergebnis bisher: VoiceDesign 1.7B → Referenz pro Sprecher, dann Base 1.7B Clone für Konsistenz über 61 Zeilen.
+- Krog-Instruct braucht explizit "very low-pitched, booming bass" – sonst ~225 Hz (zu hoch). Mit: 134 Hz, PESQ 4.26.
+- 59/61 Zeilen beim ersten Versuch fehlerfrei (Whisper-Check `tts/verify.py`); Ausreißer: abgeschnittener Satz (x02), Eigenname (Augustulus) → neu generieren reicht.
+- CPU: ~1 min pro Zeile ohne Last, 4–7 min wenn parallel Renders laufen → Voice-Jobs nicht parallel zu Render-Agents.
+- Narrator kommt natürlich bei ~165 wpm raus → tempo 1.0.
+- MedMap: Reich nie als Ellipse clippen (wirkt wie Fleck) – handgezeichnete Fläche + erkennbarer Italien-Stiefel.

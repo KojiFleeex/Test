@@ -1,0 +1,372 @@
+{
+ "voice": "qwen",
+ "total": 466.254,
+ "segs": [
+  {
+   "id": "h01",
+   "speaker": "narrator",
+   "start": 0.35,
+   "dur": 7.633
+  },
+  {
+   "id": "h02",
+   "speaker": "krog",
+   "start": 8.303,
+   "dur": 7.579
+  },
+  {
+   "id": "h03",
+   "speaker": "narrator",
+   "start": 16.202,
+   "dur": 11.967
+  },
+  {
+   "id": "h04",
+   "speaker": "krog",
+   "start": 28.489,
+   "dur": 5.833
+  },
+  {
+   "id": "h05",
+   "speaker": "narrator",
+   "start": 34.642,
+   "dur": 7.082
+  },
+  {
+   "id": "h06",
+   "speaker": "narrator",
+   "start": 41.944,
+   "dur": 13.589
+  },
+  {
+   "id": "h07",
+   "speaker": "krog",
+   "start": 55.853,
+   "dur": 6.258
+  },
+  {
+   "id": "h08",
+   "speaker": "narrator",
+   "start": 62.431,
+   "dur": 4.468
+  },
+  {
+   "id": "r01",
+   "speaker": "narrator",
+   "start": 67.499,
+   "dur": 10.636
+  },
+  {
+   "id": "r02",
+   "speaker": "narrator",
+   "start": 78.355,
+   "dur": 6.807
+  },
+  {
+   "id": "r03",
+   "speaker": "krog",
+   "start": 85.482,
+   "dur": 3.54
+  },
+  {
+   "id": "r04",
+   "speaker": "narrator",
+   "start": 89.342,
+   "dur": 6.464
+  },
+  {
+   "id": "r05",
+   "speaker": "krog",
+   "start": 96.126,
+   "dur": 5.243
+  },
+  {
+   "id": "a01",
+   "speaker": "narrator",
+   "start": 101.969,
+   "dur": 10.019
+  },
+  {
+   "id": "a02",
+   "speaker": "narrator",
+   "start": 112.208,
+   "dur": 7.837
+  },
+  {
+   "id": "a03",
+   "speaker": "krog",
+   "start": 120.365,
+   "dur": 3.122
+  },
+  {
+   "id": "a04",
+   "speaker": "narrator",
+   "start": 123.806,
+   "dur": 6.643
+  },
+  {
+   "id": "a05",
+   "speaker": "krog",
+   "start": 130.769,
+   "dur": 3.978
+  },
+  {
+   "id": "a06",
+   "speaker": "narrator",
+   "start": 135.068,
+   "dur": 7.575
+  },
+  {
+   "id": "a07",
+   "speaker": "narrator",
+   "start": 142.863,
+   "dur": 9.449
+  },
+  {
+   "id": "a08",
+   "speaker": "krog",
+   "start": 152.632,
+   "dur": 4.048
+  },
+  {
+   "id": "a09",
+   "speaker": "narrator",
+   "start": 156.999,
+   "dur": 4.947
+  },
+  {
+   "id": "b01",
+   "speaker": "narrator",
+   "start": 162.546,
+   "dur": 9.851
+  },
+  {
+   "id": "b02",
+   "speaker": "narrator",
+   "start": 172.617,
+   "dur": 10.863
+  },
+  {
+   "id": "b03",
+   "speaker": "krog",
+   "start": 183.8,
+   "dur": 5.436
+  },
+  {
+   "id": "b04",
+   "speaker": "narrator",
+   "start": 189.555,
+   "dur": 5.901
+  },
+  {
+   "id": "b05",
+   "speaker": "narrator",
+   "start": 195.676,
+   "dur": 11.803
+  },
+  {
+   "id": "b06",
+   "speaker": "krog",
+   "start": 207.799,
+   "dur": 8.179
+  },
+  {
+   "id": "b07",
+   "speaker": "narrator",
+   "start": 216.299,
+   "dur": 4.417
+  },
+  {
+   "id": "c01",
+   "speaker": "narrator",
+   "start": 221.316,
+   "dur": 11.478
+  },
+  {
+   "id": "c02",
+   "speaker": "narrator",
+   "start": 233.014,
+   "dur": 11.728
+  },
+  {
+   "id": "c03",
+   "speaker": "krog",
+   "start": 245.062,
+   "dur": 6.102
+  },
+  {
+   "id": "c04",
+   "speaker": "narrator",
+   "start": 251.484,
+   "dur": 7.566
+  },
+  {
+   "id": "c05",
+   "speaker": "narrator",
+   "start": 259.27,
+   "dur": 10.132
+  },
+  {
+   "id": "c06",
+   "speaker": "narrator",
+   "start": 269.622,
+   "dur": 5.09
+  },
+  {
+   "id": "c07",
+   "speaker": "krog",
+   "start": 275.032,
+   "dur": 5.326
+  },
+  {
+   "id": "c08",
+   "speaker": "narrator",
+   "start": 280.678,
+   "dur": 4.459
+  },
+  {
+   "id": "d01",
+   "speaker": "narrator",
+   "start": 285.736,
+   "dur": 8.24
+  },
+  {
+   "id": "d02",
+   "speaker": "narrator",
+   "start": 294.196,
+   "dur": 7.959
+  },
+  {
+   "id": "d03",
+   "speaker": "krog",
+   "start": 302.476,
+   "dur": 5.239
+  },
+  {
+   "id": "d04",
+   "speaker": "narrator",
+   "start": 308.034,
+   "dur": 11.698
+  },
+  {
+   "id": "d05",
+   "speaker": "narrator",
+   "start": 319.952,
+   "dur": 9.646
+  },
+  {
+   "id": "d06",
+   "speaker": "krog",
+   "start": 329.918,
+   "dur": 5.647
+  },
+  {
+   "id": "d07",
+   "speaker": "narrator",
+   "start": 335.885,
+   "dur": 9.87
+  },
+  {
+   "id": "e01",
+   "speaker": "narrator",
+   "start": 346.356,
+   "dur": 6.141
+  },
+  {
+   "id": "e02",
+   "speaker": "krog",
+   "start": 352.817,
+   "dur": 3.388
+  },
+  {
+   "id": "e03",
+   "speaker": "narrator",
+   "start": 356.525,
+   "dur": 9.223
+  },
+  {
+   "id": "e04",
+   "speaker": "krog",
+   "start": 366.067,
+   "dur": 6.508
+  },
+  {
+   "id": "e05",
+   "speaker": "narrator",
+   "start": 372.895,
+   "dur": 7.044
+  },
+  {
+   "id": "e06",
+   "speaker": "narrator",
+   "start": 380.159,
+   "dur": 8.616
+  },
+  {
+   "id": "e07",
+   "speaker": "krog",
+   "start": 389.096,
+   "dur": 3.165
+  },
+  {
+   "id": "e08",
+   "speaker": "narrator",
+   "start": 392.58,
+   "dur": 8.608
+  },
+  {
+   "id": "e09",
+   "speaker": "krog",
+   "start": 401.509,
+   "dur": 5.087
+  },
+  {
+   "id": "e10",
+   "speaker": "narrator",
+   "start": 406.916,
+   "dur": 9.952
+  },
+  {
+   "id": "e11",
+   "speaker": "narrator",
+   "start": 417.087,
+   "dur": 8.436
+  },
+  {
+   "id": "x01",
+   "speaker": "narrator",
+   "start": 426.123,
+   "dur": 10.874
+  },
+  {
+   "id": "x02",
+   "speaker": "narrator",
+   "start": 437.217,
+   "dur": 6.005
+  },
+  {
+   "id": "x03",
+   "speaker": "krog",
+   "start": 443.543,
+   "dur": 6.812
+  },
+  {
+   "id": "z01",
+   "speaker": "narrator",
+   "start": 450.955,
+   "dur": 8.717
+  },
+  {
+   "id": "z02",
+   "speaker": "krog",
+   "start": 459.992,
+   "dur": 3.493
+  },
+  {
+   "id": "z03",
+   "speaker": "krog",
+   "start": 463.705,
+   "dur": 1.128
+  }
+ ]
+}
