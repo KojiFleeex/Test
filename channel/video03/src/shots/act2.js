@@ -670,6 +670,17 @@ export default function build(S) {
       S.lights.focus(hd); S.cam(rig, 0, null); return { focus: hd, fx: T.fxWide };
     });
     lift(910, bus, 6); lift(920, car, 3);
+    // C (930-939): character turnaround for a reference sheet. 930 front, 931 3/4, 932 side, 933 back, 934 happy, 935 panic, 936 determined, 937 flex
+    const TA = [[0, {}], [.65, {}], [PI / 2, {}], [PI, {}], [0, { expr: 'happy', mouth: 'S' }], [0, { expr: 'panic', eyes: 'wide', mouth: 'O', sweat: 1 }], [0, { expr: 'determined', mouth: 'X' }], [0, { pose: 'flex', expr: 'happy', mouth: 'S' }]];
+    TA.forEach(([ry, o], i) => add(930 + i, 'THUMB turn', 'exteriorDay', d => (Tm, t) => {
+      T.set({ time: 'day', g10: 1, shadowR: 22 }); S.use('T', t);
+      S.sets.T.group.visible = false; S.sets.H.group.visible = false; S.core.scene.background = new S.THREE.Color('#dfe9f2'); S.core.scene.fog = null;
+      const p = tw(10, SW, -30);
+      const r = zed.pose(Object.assign({ pos: p, rotY: ry, pose: 'stand', expr: 'neutral', eyes: 'open', mouth: 'S', blink: false, gaze: [0, 0] }, o), t);
+      zshadow(p, 1.1); const hd = headOf(r);
+      const k = { pos: [p[0], 1.15, p[2] + 4.6], look: [p[0], .98, p[2]], fov: 15.5 }; const rig = S.move(k, k, 0, 1);
+      S.lights.focus(hd); S.cam(rig, 0, null); return { focus: hd };
+    }));
   }
 
   // ---------- finalize: durations from the next start (last shot runs to gap(33) = ACT3 start) ----------
