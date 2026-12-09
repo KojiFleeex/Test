@@ -404,7 +404,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 	),
 	e06_1: () => (
 		<BG>
-			<At x={760} y={560}>
+			<At x={700} y={560}>
 				<div style={{position: 'relative', width: 1250, height: 687}}>
 					<MedMap w={1250} fill={1} />
 					<svg width={1250} height={687} viewBox="0 0 1100 605" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} strokeLinecap="round" strokeLinejoin="round" fill="none">
@@ -429,7 +429,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 					<div style={{position: 'absolute', left: 150, top: 330, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>vandals</div>
 				</div>
 			</At>
-			<K x={1690} y={1110} h={820} flip p={{right: 'point', mouth: 'o', eyes: 'normal', brow: 'worried'}} />
+			<K x={1590} y={1110} h={820} flip p={{right: 'point', mouth: 'o', eyes: 'normal', brow: 'worried'}} />
 		</BG>
 	),
 	e06_2: () => (
@@ -552,8 +552,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 				<g transform="translate(1207 1050) rotate(-14)"><StackG n={7} w={260} seed={4} /></g>
 				<g transform="translate(713 1050) rotate(14)"><StackG n={7} w={260} seed={1} /></g>
 			</svg>
-			<Label text="outside" x={400} y={700} size={80} />
-			<Label text="inside" x={1530} y={700} size={80} />
+			<Label text="outside" x={400} y={1000} size={80} />
+			<Label text="inside" x={1520} y={1000} size={80} />
 			<K x={960} y={585} h={480} p={{right: 'thumb', mouth: 'grin', glasses: true}} />
 		</BG>
 	),

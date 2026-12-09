@@ -410,9 +410,9 @@ export const SHOTS_B: Record<string, React.FC> = {
 				{/* crown hanging on the right hook */}
 				<MiniCrown x={565} y={385} w={130} rot={10} />
 			</Layer>
-			<Krog x={1330} y={1050} h={640} p={{mouth: 'flat', eyes: 'normal'}} />
-			<At x={880} y={760}><Sym kind="motion" s={1.3} /></At>
-			<T text="krog quit." x={960} y={140} size={110} />
+			<Krog x={1380} y={1050} h={640} p={{mouth: 'smirk', eyes: 'closed', brow: 'raised', lean: 8}} />
+			<At x={930} y={760}><Sym kind="motion" s={1.3} /></At>
+			<T text="reign: 3 minutes" x={960} y={140} size={110} />
 		</BG>
 	),
 
@@ -522,7 +522,9 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Layer>
 					{/* bucket tipped on the palm */}
 					<g transform={`translate(${px + 50} ${py - 100}) rotate(45)`}>
+						<path d="M-125,-110 C-60,-200 60,-200 125,-110" fill="none" stroke={INK} strokeWidth={10} />
 						<path d="M-125,-110 L125,-110 L100,110 L-100,110 Z" fill="#C9C9C9" stroke={INK} strokeWidth={LW} />
+						<ellipse cx={0} cy={-110} rx={125} ry={26} fill="#7E7A73" stroke={INK} strokeWidth={LW} />
 						<text x={0} y={-14} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>cheap</text>
 						<text x={0} y={52} textAnchor="middle" fontFamily={HAND} fontSize={64} fill={INK}>metal</text>
 					</g>
@@ -537,6 +539,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 						<text x={0} y={-80} textAnchor="middle" fontFamily={HAND} fontSize={70} fill="white">coins</text>
 					</g>
 				</Layer>
+				<T text="secret recipe" x={1150} y={130} />
 			</BG>
 		);
 	},

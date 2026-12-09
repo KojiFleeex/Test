@@ -251,7 +251,15 @@ export const SHOTS_A: Record<string, React.FC> = {
 		<BG>
 			<Krog x={880} y={1070} h={720} p={{left: 'scratch', mouth: 'o', eyes: 'side', brow: 'worried'}} />
 			<At x={1330} y={430}><Sym kind="qq" s={1.5} /></At>
-			<T text="KROG CONFUSED" />
+			<At x={1420} y={760}>
+				<div style={{width: 560, padding: '18px 26px 26px', background: '#fff', border: `8px solid ${INK}`, borderRadius: 26, fontFamily: HAND, color: INK}}>
+					<div style={{fontSize: 62, textAlign: 'center'}}>brain loading...</div>
+					<div style={{marginTop: 14, height: 56, border: `7px solid ${INK}`, borderRadius: 14, overflow: 'hidden', background: '#EEE'}}>
+						<div style={{width: '5%', height: '100%', background: '#84C351', borderRight: `6px solid ${INK}`}} />
+					</div>
+					<div style={{fontSize: 56, textAlign: 'right', marginTop: 6}}>2%</div>
+				</div>
+			</At>
 		</BG>
 	),
 	// KROG: "Big city have roads. Roads good."
@@ -284,9 +292,9 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// "Rome lasted over a thousand years and ruled the whole Mediterranean."
 	h03_2: () => (
 		<BG>
-			<At x={690} y={590}><MedMap w={1200} fill={1} /></At>
-			<T text="1,000+ YEARS" x={690} y={130} />
-			<Krog x={1640} y={1090} h={760} p={{right: 'point', mouth: 'grin', costume: 'toga', hat: 'laurel', flip: true}} />
+			<At x={640} y={590}><MedMap w={1120} fill={1} /></At>
+			<T text="1,000+ YEARS" x={640} y={130} />
+			<Krog x={1540} y={1090} h={760} p={{right: 'point', mouth: 'grin', costume: 'toga', hat: 'laurel', flip: true}} />
 		</BG>
 	),
 	// "Then it collapsed,"
@@ -350,6 +358,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 	h05_1: () => (
 		<BG>
 			<Med p={{right: 'chin', shades: true, mouth: 'smirk'}} />
+			<T text="expert mode: ON" y={150} />
 		</BG>
 	),
 	// "Rome did not die from one hit. It had five problems,"
@@ -419,9 +428,10 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// "Number four, the empire was too big to run."
 	h06_4: () => (
 		<BG>
-			<At x={850} y={600}><MedMap w={1460} fill={1} /></At>
-			<Krog x={1690} y={1075} h={520} p={{right: 'shrug', left: 'shrug', mouth: 'flat', eyes: 'side', flip: true}} />
-			<T text="4. TOO BIG" x={850} y={110} />
+			<At x={960} y={620}><MedMap w={1500} fill={1} /></At>
+			<Krog x={1180} y={900} h={330} p={{right: 'shrug', left: 'shrug', mouth: 'open', eyes: 'wide', brow: 'worried'}} />
+			<At x={1320} y={560}><Sym kind="sweat" s={0.6} /></At>
+			<T text="4. TOO BIG" x={960} y={110} />
 		</BG>
 	),
 	// "Number five, something scary showed up from the east."
@@ -497,7 +507,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 			<Word text="200s" x={220} y={620} size={110} color={RED} />
 			<Label text="476" x={1000} y={600} size={70} />
 			<At x={610} y={380} rot={180}><Arrow w={640} /></At>
-			<Med x={1460} p={{right: 'point', left: 'shrug', mouth: 'smirk', brow: 'raised', flip: true}} />
+			<Med x={1440} p={{right: 'point', mouth: 'smirk', brow: 'raised', flip: true}} />
 		</BG>
 	),
 	// "And only the Western half fell."

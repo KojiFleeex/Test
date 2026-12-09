@@ -421,11 +421,19 @@ export const SHOTS_C: Record<string, React.FC> = {
 	),
 	c07_2: () => (
 		<BG>
-			<Krog x={640} y={1100} h={900} p={{right: 'club', mouth: 'grin', brow: 'angry', lean: 28}} />
-			<At x={1560} y={1080} anchor="bottom" rot={14}><Roman kind="barbarian" h={820} eyes="x" mouth="o" /></At>
-			<At x={1580} y={230}><Sym kind="stars" s={1.1} /></At>
-			<At x={1180} y={330} rot={40}><Sym kind="motion" s={0.9} /></At>
-			<T text="bonk." x={320} y={150} size={120} />
+			<At x={1500} y={1080} anchor="bottom" rot={16}><Roman kind="barbarian" h={820} eyes="x" mouth="o" /></At>
+			<Krog x={560} y={1100} h={900} p={{right: 'fistUp', mouth: 'grin', brow: 'angry'}} />
+			{(() => {
+				const [fx, fy] = kp(560, 1100, 900, 550, 84);
+				return (
+					<div style={{position: 'absolute', left: fx, top: fy + 20, transform: 'rotate(112deg)', transformOrigin: '0 0'}}>
+						<Krog x={0} y={0} h={600} p={{mouth: 'o', eyes: 'closed', brow: 'worried'}} />
+					</div>
+				);
+			})()}
+			<At x={1560} y={200}><Sym kind="stars" s={1.1} /></At>
+			<At x={1000} y={140} rot={60}><Sym kind="motion" s={0.9} /></At>
+			<T text="weapon: krog" x={420} y={150} size={110} />
 		</BG>
 	),
 	c08_1: () => {
@@ -445,9 +453,9 @@ export const SHOTS_C: Record<string, React.FC> = {
 	},
 	c08_2: () => (
 		<BG>
-			<At x={960} y={-150}><MedMap w={2300} fill={1} /></At>
-			<Word text="rome" x={1560} y={300} size={110} />
+			<At x={960} y={250}><MedMap w={1820} fill={1} /></At>
 			<Close x={960} p={{eyes: 'up', mouth: 'o', brow: 'raised'}} />
+			<At x={1420} y={560}><Sym kind="sweat" s={0.9} /></At>
 		</BG>
 	),
 
@@ -497,13 +505,13 @@ export const SHOTS_C: Record<string, React.FC> = {
 		const [px, py] = kp(680, 1720, 1520, PALM[0], PALM[1]);
 		return (
 			<BG>
-				<Close x={680} p={{...EMP, right: 'shrug', mouth: 'o', brow: 'raised'}} />
-				<At x={px + 20} y={py + 10} anchor="bottom">
+				<At x={px + 170} y={py + 20} anchor="bottom">
 					<Tablet w={520} h={400} rot={-4}>
 						<div style={{fontFamily: HAND, fontSize: 92, color: INK, lineHeight: 1}}>group chat</div>
 						<div style={{fontFamily: HAND, fontSize: 64, color: INK}}>(50 members)</div>
 					</Tablet>
 				</At>
+				<Close x={680} p={{...EMP, right: 'shrug', mouth: 'o', brow: 'raised'}} />
 			</BG>
 		);
 	},
@@ -658,7 +666,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 	},
 	d06_2: () => (
 		<BG>
-			<Close x={560} p={{right: 'chin', mouth: 'open', brow: 'worried', eyes: 'wide'}} />
+			<Close x={560} p={{right: 'wave', mouth: 'open', brow: 'worried', eyes: 'wide'}} />
 			<svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
 				{[0, 1, 2].map((i) => (
 					<path key={i} d={`M${1120 + i * 70},${800 - i * 50} Q${1160 + i * 80},${900} ${1120 + i * 70},${1000 + i * 50}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
@@ -685,6 +693,9 @@ export const SHOTS_C: Record<string, React.FC> = {
 				<At x={fx + 170} y={fy + 62} anchor="bottom" rot={-7}><Berries s={1.2} /></At>
 				<Krog x={600} y={1500} h={1200} p={{right: 'point', eyes: 'squint', mouth: 'flat', brow: 'worried'}} />
 				<At x={940} y={560}><Sym kind="sweat" s={0.8} /></At>
+				<At x={1640} y={760} rot={-90}><Sym kind="motion" s={0.8} /></At>
+				<At x={1800} y={740} rot={-90}><Sym kind="motion" s={0.8} /></At>
+				<T text="table: rome" x={1450} y={200} />
 			</BG>
 		);
 	},
