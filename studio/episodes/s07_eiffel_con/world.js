@@ -281,7 +281,7 @@ shot(K.one - .12, (T, t) => {
   act(SA.lustig, t, { expr: t < K.bit ? 'suspicious' : 'smug', pose: t < K.poisson ? 'idle' : 'point', gaze: 'R' });
   SA.dealers.forEach((c, i) => { if (c === SA.poisson) act(c, t, { expr: t < K.bit ? 'neutral' : t < K.fish ? 'excited' : 'happy', pose: t < K.bit ? 'idle' : 'raise', pump: { hz: 1.8 }, hop: { t0: K.bit, h: .08 } }); else act(c, t, { expr: t < K.fish ? 'neutral' : 'laugh', pose: 'idle', lod: true, gaze: 'L' }); });
   const rig = DR.passBehind(lusS, poisS, K.one - .12, { r: 2.4, h: 1.5, h1: 1.75, side: -1, a0: .3, dur: K.bit - K.one + .4, fov: 40, fov1: 36, lookH: 1.35, shoulder: .55 });
-  runCam(rig, T, [SA.lustig, SA.poisson], { x: [.04, .96], y: [.08, .7] }); post(t, 'fish1'); return { focus: T < 1 ? 2.4 : 4.6, fx: IN_FX };
+  runCam(rig, T, [SA.lustig], { x: [.04, .96], y: [.08, .7], extra: [SA.poisson], extraW: (t - K.poisson + .3) / .8 }); post(t, 'fish1'); return { focus: T < 1 ? 2.4 : 4.6, fx: IN_FX };
 }, { name: 'fish1', fx: 'interiorWarm', cut: true });
 
 // 10) "But he got suspicious, so Lustig confessed: a poorly paid official could really use a bribe." — two-shot.
@@ -372,7 +372,7 @@ shot(K.there - .12, (T, t) => {
   act(CH.capone, t, { expr: t < K.fifty ? 'suspicious' : 'smug', pose: t < K.fifty ? 'hips' : 'hold_out', gaze: 'D' });
   CH.goons.forEach((c, i) => act(c, t, { expr: 'determined', pose: 'hips' }));
   const rig = DR.passBehind(lusC, capC, K.there - .12, { r: 2.3, h: 1.5, h1: 1.75, side: 1, a0: .35, dur: K.capone - K.there + .5, fov: 40, fov1: 42, lookH: 1.35, shoulder: .5 });
-  runCam(rig, T, [CH.capone, CH.lustig], { x: [.04, .96], y: [.08, .72] }); post(t, 'capone1'); return { focus: T < 1 ? 2.3 : 4.2, fx: IN_FX };
+  runCam(rig, T, [CH.lustig], { x: [.04, .96], y: [.08, .72], extra: [CH.capone], extraW: (t - K.capone + .5) / .8 }); post(t, 'capone1'); return { focus: T < 1 ? 2.3 : 4.2, fx: IN_FX };
 }, { name: 'capone1', fx: 'night', cut: true });
 
 // 18) "...then returned it untouched. Capone was so impressed, he gave him five thousand." — money back, reward.

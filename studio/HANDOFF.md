@@ -275,3 +275,14 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   20 s chunks + concat (LESSONS 38). QA spikes identical to v1 (all intended cuts/whips).
 - Output (not committed): out/s06_marathon_1904_SHORT_v2_motion(.mp4|_4K.mp4), −13.9 LUFS.
 - Skill: SKILL.md "Body + face motion" block, LESSONS 34-38, scripts/cards_sheet.mjs.
+
+## S07 — "The Man Who Sold the Eiffel Tower" (2026-12-09)
+- Story: Victor Lustig sells the Eiffel Tower (1925, Hôtel de Crillon meeting, André Poisson, bribe, Vienna), tries
+  again, escapes to the USA, cons Al Capone, Alcatraz. Facts + sources in script.json meta.facts. 196 words, 60.2 s.
+- User asks addressed: richer backgrounds (new engine3d/city.js: textured facades, shops, street life, Eiffel lattice
+  tower), characters properly framed (DR.keepInFrame v2 + render3d --framecheck), camera moves behind a character to
+  reveal what is in front (DR.passBehind, 5 shots), faster rendering (page recycling: full render 850 s vs 2-3 h).
+- Gemini key: the first key's project had no prepaid credits (HTTP 402); the user supplied a new key (scratchpad only).
+- QA: two full renders found camera snaps (keep-list switching, point-lerp to a far target, a target behind the lens);
+  all fixed in the engine (lessons 44-48); final = 3rd full render + 2 spliced shots, qa_scan clean except intended cuts.
+- Output (not committed): out/s07_eiffel_con_SHORT(.mp4|_4K.mp4), −13.8 LUFS. Music: eyenorth (CC BY 4.0).

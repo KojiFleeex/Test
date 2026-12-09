@@ -1,0 +1,2 @@
+Music: "Accordion-music-clean.wav" by eyenorth — https://freesound.org/people/eyenorth/sounds/482213/ — licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted (47–107 s), filtered and mixed under narration.
+Voice: Gemini TTS (Algenib). Sound effects: synthesized (engine/sfx2.py).

@@ -55,3 +55,6 @@ All S05 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 | Background music (0–60.9 s, ~20 LU under voice) | MM Project - 3 Old Marvel Player Piano – last 61 s | RTB45 | **CC BY 4.0** | https://freesound.org/s/368760/ (via Openverse) |
 
 All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s06_marathon_1904/credits.txt`.
+
+## S07 — The Man Who Sold the Eiffel Tower
+- Music bed: "Accordion-music-clean.wav" by eyenorth, freesound 482213 (https://freesound.org/people/eyenorth/sounds/482213/), CC BY 4.0. Excerpt 47–107 s → `assets/openverse/music_accordion_eyenorth_bed.flac`.
