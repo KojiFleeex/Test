@@ -96,17 +96,15 @@ const Hand: React.FC<{at: Pt; kind: HandKind; m?: 1 | -1; s?: number; rot?: numb
 			{kind === 'fist' && (
 				// hanging fist: knuckles down/facing viewer, thumb across the front
 				<g>
-					<P d="M-44,-14 C-46,-30 -30,-34 0,-34 C30,-34 46,-30 44,-14 L46,30 C46,52 30,56 0,56 C-30,56 -46,52 -46,30 Z" fill={F.skin} />
-					<Line d="M-34,40 q10,12 20,0 M-12,42 q10,12 20,0 M10,40 q10,12 20,0" />
-					<P d={blob([[-30, 4], [14, 12]], [12, 11])} fill={F.skin} w={6} />
+					<P d="M-46,-8 C-50,-36 -26,-42 0,-40 C28,-38 50,-30 48,-4 C50,26 38,54 2,56 C-36,58 -50,30 -46,-8 Z" fill={F.skin} />
+					<Line d="M30,-8 q12,6 2,16 M32,14 q12,6 0,16 M24,34 q10,6 -4,14" />
 				</g>
 			)}
 			{kind === 'fistUp' && (
 				// raised fist: knuckles up
 				<g>
-					<P d="M-46,14 C-46,-8 -30,-40 0,-40 C30,-40 46,-8 46,14 C46,34 30,40 0,40 C-30,40 -46,34 -46,14 Z" fill={F.skin} />
-					<Line d="M-34,-20 q10,-12 20,0 M-12,-24 q10,-12 20,0 M10,-20 q10,-12 20,0" />
-					<P d={blob([[-30, 6], [14, 0]], [12, 11])} fill={F.skin} w={6} />
+					<P d="M-48,10 C-50,-24 -28,-44 0,-42 C30,-40 50,-22 48,10 C46,34 28,44 0,44 C-30,44 -46,34 -48,10 Z" fill={F.skin} />
+					<Line d="M-28,-24 q8,-9 16,0 M-6,-28 q8,-9 16,0 M16,-24 q7,-8 13,2" />
 				</g>
 			)}
 			{kind === 'thumb' && (
@@ -154,51 +152,52 @@ const Hand: React.FC<{at: Pt; kind: HandKind; m?: 1 | -1; s?: number; rot?: numb
 
 // ---------- arms ----------
 type Arm = {pts: Pt[]; rs: number[]; hand: React.ReactNode; club?: React.ReactNode};
-const RSH: Pt = [470, 280];
-const LSH: Pt = [170, 262];
-const RRS = [62, 44, 38, 58, 36]; // deltoid, upper arm, elbow, popeye forearm, wrist
-const LRS = [58, 42, 36, 54, 34];
+const RSH: Pt = [482, 262];
+const LSH: Pt = [138, 262];
+const RRS = [72, 52, 42, 64, 40]; // deltoid, upper arm, elbow, popeye forearm, wrist
+const LRS = [72, 52, 42, 64, 40];
 
 const rightArm = (a: FArm, sit: boolean): Arm => {
+	const S = 1.35; // hand scale (fists ~0.8x head width)
 	switch (a) {
 		case 'point':
-			return {pts: [RSH, [474, 330], [494, 372], [548, 372], [594, 360]], rs: RRS, hand: <Hand at={[612, 360]} kind="point" />};
+			return {pts: [RSH, [506, 330], [520, 372], [560, 370], [592, 358]], rs: RRS, hand: <Hand at={[616, 356]} kind="point" s={1.2} />};
 		case 'thumb':
-			return {pts: [RSH, [474, 330], [490, 380], [536, 374], [568, 352]], rs: RRS, hand: <Hand at={[594, 352]} kind="thumb" />};
+			return {pts: [RSH, [506, 330], [518, 382], [556, 374], [584, 352]], rs: RRS, hand: <Hand at={[612, 352]} kind="thumb" s={1.25} />};
 		case 'shrug':
-			return {pts: [RSH, [482, 322], [502, 362], [546, 352], [578, 332]], rs: RRS, hand: <Hand at={[604, 330]} kind="palmUp" />};
+			return {pts: [RSH, [510, 322], [528, 362], [566, 352], [594, 334]], rs: RRS, hand: <Hand at={[620, 334]} kind="palmUp" s={1.2} />};
 		case 'wave':
-			return {pts: [RSH, [492, 252], [516, 214], [526, 160], [526, 118]], rs: RRS, hand: <Hand at={[526, 92]} kind="open" />};
+			return {pts: [RSH, [520, 248], [542, 212], [550, 160], [550, 120]], rs: RRS, hand: <Hand at={[550, 86]} kind="open" s={1.2} />};
 		case 'fistUp':
-			return {pts: [RSH, [494, 246], [516, 206], [518, 156], [512, 118]], rs: RRS, hand: <Hand at={[512, 86]} kind="fistUp" />};
+			return {pts: [RSH, [520, 248], [542, 212], [550, 160], [550, 124]], rs: RRS, hand: <Hand at={[550, 84]} kind="fistUp" s={S} />};
 		case 'club':
 			return {
-				pts: [RSH, [494, 246], [516, 206], [518, 156], [512, 118]],
+				pts: [RSH, [520, 248], [542, 212], [550, 160], [550, 124]],
 				rs: RRS,
-				hand: <Hand at={[512, 86]} kind="fistUp" />,
-				club: <P d={blob([[512, 100], [540, 40], [566, -10]], [14, 24, 36])} fill={F.club} />,
+				hand: <Hand at={[550, 84]} kind="fistUp" s={S} />,
+				club: <P d={blob([[550, 100], [570, 40], [590, -8]], [16, 26, 38])} fill={F.club} />,
 			};
 		case 'chin':
-			// elbow resting on the knee (sit) or on the belly, fist under the chin
 			return sit
-				? {pts: [RSH, [450, 380], [430, 470], [402, 420], [384, 372]], rs: RRS, hand: <Hand at={[380, 340]} kind="fistUp" s={0.85} />}
-				: {pts: [RSH, [470, 360], [450, 420], [414, 380], [392, 340]], rs: RRS, hand: <Hand at={[386, 312]} kind="fistUp" s={0.85} />};
+				? {pts: [RSH, [512, 370], [470, 452], [436, 420], [416, 392]], rs: RRS, hand: <Hand at={[408, 366]} kind="fistUp" s={1.1} />}
+				: {pts: [RSH, [508, 370], [486, 436], [446, 414], [418, 392]], rs: RRS, hand: <Hand at={[408, 366]} kind="fistUp" s={1.1} />};
 		case 'hang':
 		default:
-			return {pts: [RSH, [470, 330], [478, 382], [486, 446], [482, 500]], rs: RRS, hand: <Hand at={[482, 534]} kind="fist" />};
+			return {pts: [RSH, [504, 330], [510, 384], [514, 444], [508, 492]], rs: RRS, hand: <Hand at={[508, 540]} kind="fist" s={S} />};
 	}
 };
 const leftArm = (a: FLeft): Arm => {
+	const S = 1.35;
 	switch (a) {
 		case 'shrug':
-			return {pts: [LSH, [136, 322], [118, 362], [74, 352], [42, 332]], rs: LRS, hand: <Hand at={[16, 330]} kind="palmUp" m={-1} />};
+			return {pts: [LSH, [110, 322], [92, 362], [54, 352], [26, 334]], rs: LRS, hand: <Hand at={[0, 334]} kind="palmUp" m={-1} s={1.2} />};
 		case 'fistUp':
-			return {pts: [LSH, [124, 246], [102, 206], [100, 156], [106, 118]], rs: LRS, hand: <Hand at={[106, 86]} kind="fistUp" m={-1} />};
+			return {pts: [LSH, [100, 248], [78, 212], [70, 160], [70, 124]], rs: LRS, hand: <Hand at={[70, 84]} kind="fistUp" m={-1} s={S} />};
 		case 'scratch':
-			return {pts: [LSH, [128, 214], [140, 152], [190, 112], [238, 100]], rs: LRS, hand: <Hand at={[262, 100]} kind="fistUp" m={-1} rot={70} s={0.85} />};
+			return {pts: [LSH, [96, 206], [110, 150], [170, 116], [226, 112]], rs: LRS, hand: <Hand at={[262, 118]} kind="fistUp" m={-1} rot={70} s={1.1} />};
 		case 'hang':
 		default:
-			return {pts: [LSH, [146, 330], [136, 382], [128, 446], [134, 500]], rs: LRS, hand: <Hand at={[134, 532]} kind="fist" m={-1} />};
+			return {pts: [LSH, [116, 330], [110, 384], [106, 444], [112, 492]], rs: LRS, hand: <Hand at={[112, 540]} kind="fist" m={-1} s={S} />};
 	}
 };
 const ArmDraw: React.FC<{a: Arm}> = ({a}) => (
@@ -220,10 +219,10 @@ const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 's
 	const lid = Math.max(blink, eyes === 'closed' ? 1 : 0);
 	// brow sits directly on the eyes (covers their top)
 	const browD: Record<FBrow, string> = {
-		normal: 'M302,166 C326,152 380,152 404,164 L402,182 C378,174 328,174 304,184 Z',
-		angry: 'M302,158 C320,162 340,174 352,184 C364,174 384,162 404,156 L404,174 C388,180 368,190 352,200 C336,190 318,180 302,176 Z',
-		worried: 'M302,180 C320,170 340,160 352,154 C364,160 384,170 404,178 L404,194 C386,186 366,176 352,172 C338,176 320,186 302,196 Z',
-		raised: 'M302,150 C326,134 380,134 404,146 L402,164 C378,156 328,156 304,166 Z',
+		normal: 'M298,160 C326,146 382,146 408,158 L406,190 C380,180 328,180 300,194 Z',
+		angry: 'M298,154 C320,160 340,174 352,186 C364,174 386,160 408,152 L408,180 C390,186 368,198 352,210 C336,198 316,186 298,182 Z',
+		worried: 'M298,178 C320,166 340,156 352,150 C364,156 386,166 408,176 L408,198 C388,188 366,178 352,174 C338,178 318,190 298,200 Z',
+		raised: 'M298,140 C326,126 382,126 408,138 L406,166 C380,156 328,156 300,170 Z',
 	};
 	const mouths: Record<FMouth, React.ReactNode> = {
 		flat: <Line d="M318,252 C338,258 370,258 392,250" w={6} />,
@@ -313,80 +312,79 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 	const clip = useId();
 	const RA = rightArm(right, sit);
 	const LA = leftArm(left);
-	const breathe = Math.sin(bob * Math.PI * 2);
-	const bodyY = sit ? 70 : 0;
+	const br = Math.sin(bob * Math.PI * 2);
+	const bodyY = sit ? 56 : 0;
+	// wedge torso: shoulders ~1.4x hips, trapezius up to ear level
+	const torso = `M118,${300 - br * 2} C108,224 196,${192 - br * 3} 310,${196 - br * 3} C424,${192 - br * 3} 512,224 502,${300 - br * 2} C494,372 456,452 434,530 C376,556 244,556 186,530 C164,452 126,372 118,300 Z`;
 	const tunic =
-		'M156,268 C180,236 214,226 236,222 C262,256 300,268 330,264 C360,258 392,236 412,214 C440,226 466,250 470,284 L458,520 L440,548 L424,526 L408,560 L384,532 L362,566 L340,536 L314,570 L292,538 L268,566 L246,536 L222,562 L206,530 L186,550 L176,520 Z';
+		'M134,300 C150,252 184,232 214,226 C246,266 296,288 330,286 C366,284 402,258 426,226 C458,232 486,256 488,300 L456,520 L440,548 L424,526 L408,560 L384,532 L362,566 L340,536 L314,570 L292,538 L268,566 L246,536 L222,562 L206,530 L186,550 L170,520 Z';
 	const dots: [number, number, number][] = [
-		[214, 312, 24],
-		[300, 330, 14],
-		[384, 300, 18],
-		[256, 418, 18],
-		[352, 410, 26],
-		[430, 470, 16],
-		[198, 520, 20],
+		[196, 320, 24],
+		[290, 342, 14],
+		[420, 312, 18],
+		[246, 420, 18],
+		[352, 412, 26],
+		[432, 476, 16],
+		[196, 520, 20],
 		[318, 548, 22],
 	];
+	const headT = `translate(0 ${50 - br * 2}) translate(352 286) scale(1.32) translate(-352 -286)`;
+	const upper = (
+		<g>
+			<P d={torso} fill={F.skin} />
+			<clipPath id={clip}>
+				<path d={tunic} />
+			</clipPath>
+			<path d={tunic} fill={F.pelt} />
+			<g clipPath={`url(#${clip})`}>
+				{dots.map(([x, y, r], i) => (
+					<ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.88} fill={F.dot} />
+				))}
+			</g>
+			<path d={tunic} fill="none" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+			{/* bone necklace (shows under the chin) */}
+			<Line d="M262,300 C286,334 310,346 330,346 C352,346 372,330 392,300" w={4} />
+			<g transform="translate(330 356) rotate(-10)">
+				<P d="M-22,-7 C-30,-18 -14,-24 -10,-12 L10,-12 C14,-24 30,-18 22,-7 C30,0 30,8 22,8 C14,20 4,14 10,8 L-10,8 C-14,20 -30,16 -22,8 C-30,4 -30,-4 -22,-7 Z" fill={F.bone} w={4.5} />
+			</g>
+			{RA.club}
+			{/* arms in front of the torso; head sits between the shoulder balls */}
+			{left !== 'scratch' && <ArmDraw a={LA} />}
+			{right !== 'chin' && <ArmDraw a={RA} />}
+			<g transform={headT}>
+				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} />
+			</g>
+			{left === 'scratch' && <ArmDraw a={LA} />}
+		</g>
+	);
 	return (
 		<svg viewBox="0 0 600 700" width="100%" height="100%" style={{overflow: 'visible'}}>
 			<g transform={flip ? 'translate(600 0) scale(-1 1)' : undefined}>
-				{sit && <P d="M120,600 C110,548 180,524 300,524 C430,524 496,548 486,604 C478,650 420,676 300,676 C180,676 128,652 120,600 Z" fill={F.rock} />}
-				{!sit && (
+				{sit ? (
 					<g>
-						{/* slightly X-shaped shins, wide stance */}
+						{/* big rock, ~1.5x torso width */}
+						<P d="M40,640 C24,560 110,500 230,496 C340,492 520,500 560,580 C584,630 540,680 420,684 L150,684 C80,682 50,668 40,640 Z" fill={F.rock} />
+						<Line d="M150,560 C180,548 214,548 236,556 M420,540 C446,536 470,544 482,556" w={4} c="#6F6A63" />
+						<g transform={`translate(0 ${bodyY}) rotate(${lean} 310 560)`}>{upper}</g>
+						{/* far leg hangs down the rock front */}
+						<P d={blob([[250, 600], [236, 652]], [34, 30])} fill={F.skin} />
+						<Boot x={232} y={650} m={-1} />
+						{/* near thigh horizontal, knee up, shin down */}
+						<P d={blob([[340, 590], [420, 580], [478, 572]], [44, 42, 38])} fill={F.skin} />
+						<P d={blob([[484, 586], [492, 648]], [32, 28])} fill={F.skin} />
+						<Boot x={496} y={648} />
+						<g transform={`translate(0 ${bodyY})`}>{right === 'chin' && <ArmDraw a={RA} />}</g>
+					</g>
+				) : (
+					<g>
 						<P d={blob([[250, 530], [226, 604]], [32, 28])} fill={F.skin} />
 						<P d={blob([[372, 530], [394, 604]], [32, 28])} fill={F.skin} />
 						<Boot x={222} y={600} m={-1} />
 						<Boot x={398} y={600} />
-					</g>
-				)}
-				<g transform={`translate(0 ${bodyY + breathe * 3}) rotate(${lean} 310 560)`}>
-					{/* far arm behind the torso */}
-					{left !== 'scratch' && left !== 'fistUp' && <ArmDraw a={LA} />}
-					{/* torso: wedge, wide at the shoulders (rises to ear level) */}
-					<P
-						d={`M150,${290 - breathe * 2} C146,226 210,${196 - breathe * 3} 300,${200 - breathe * 3} C392,${196 - breathe * 3} 470,220 472,${290 - breathe * 2} C474,360 452,450 438,530 C380,556 244,556 186,530 C170,450 154,360 150,290 Z`}
-						fill={F.skin}
-					/>
-					{/* pelt tank */}
-					<clipPath id={clip}>
-						<path d={tunic} />
-					</clipPath>
-					<path d={tunic} fill={F.pelt} />
-					<g clipPath={`url(#${clip})`}>
-						{dots.map(([x, y, r], i) => (
-							<ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.88} fill={F.dot} />
-						))}
-					</g>
-					<path d={tunic} fill="none" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
-					{/* bone necklace */}
-					<Line d="M268,254 C290,282 314,292 334,292 C354,290 372,276 388,252" w={4} />
-					<g transform="translate(330 300) rotate(-10)">
-						<P d="M-22,-7 C-30,-18 -14,-24 -10,-12 L10,-12 C14,-24 30,-18 22,-7 C30,0 30,8 22,8 C14,20 4,14 10,8 L-10,8 C-14,20 -30,16 -22,8 C-30,4 -30,-4 -22,-7 Z" fill={F.bone} w={4.5} />
-					</g>
-					{(left === 'fistUp') && <ArmDraw a={LA} />}
-					{RA.club}
-					{/* head sits low between the shoulders */}
-					<g transform={`translate(0 ${breathe * -2}) translate(352 286) scale(1.32) translate(-352 -286)`}>
-						<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} />
-					</g>
-					{left === 'scratch' && <ArmDraw a={LA} />}
-					{right !== 'chin' && <ArmDraw a={RA} />}
-				</g>
-				{sit && (
-					<g>
-						{/* thighs toward the viewer: knees high, shins down */}
-						<P d={blob([[248, 560], [236, 620]], [34, 30])} fill={F.skin} />
-						<P d={blob([[380, 560], [392, 620]], [34, 30])} fill={F.skin} />
-						<P d="M196,548 C196,508 300,500 300,540 C300,580 196,588 196,548 Z" fill={F.skin} />
-						<P d="M330,540 C330,500 434,508 434,548 C434,588 330,580 330,540 Z" fill={F.skin} />
-						<Boot x={232} y={622} m={-1} />
-						<Boot x={394} y={622} />
-					</g>
-				)}
-				{right === 'chin' && (
-					<g transform={`translate(0 ${bodyY + breathe * 3})`}>
-						<ArmDraw a={RA} />
+						<g transform={`rotate(${lean} 310 560)`}>
+							{upper}
+							{right === 'chin' && <ArmDraw a={RA} />}
+						</g>
 					</g>
 				)}
 			</g>

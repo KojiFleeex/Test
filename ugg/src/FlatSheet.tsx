@@ -19,7 +19,7 @@ export const FlatSheet: React.FC = () => (
 	<AbsoluteFill style={{background: F.bg, flexDirection: 'row', flexWrap: 'wrap', padding: 10}}>
 		{flatPoses.map(([name, p]) => (
 			<div key={name} style={{width: '20%', height: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-				<div style={{width: 340, height: 420}}>
+				<div style={{width: 330, height: 410}}>
 					<KrogFlat {...p} />
 				</div>
 				<div style={{fontFamily: 'Comic Sans MS, sans-serif', fontSize: 26, color: F.ink}}>{name}</div>
