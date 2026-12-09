@@ -62,12 +62,15 @@ export function crowd(core, parent, { n = 12, area = null, ring = null, line = n
   }
   return out;
 }
-const POSES = ['raise', 'wave', 'cheeks', 'point', 'laugh', 'hips', 'gesture'];
-export function crowdAct(act, cards, t, { expr = 'happy', pose = null, poses = null, hopAt = null, stagger = .07, gaze = '', cheer = false, wave = false, still = false } = {}) {
+const POSES = ['raise', 'wave', 'cheeks', 'point', 'laugh', 'hips', 'gesture', 'clap', 'fists'];
+// S07: cheering crowds pump their arms in time with their hops (raise<->raise2, clap<->clap2 ...), idle crowds fidget
+// (idle/hips/think/gesture every 2.5-5 s, eased by act()'s pose tweens); blinks are 'lite' to save textures.
+export function crowdAct(act, cards, t, { expr = 'happy', pose = null, poses = null, hopAt = null, stagger = .07, gaze = '', cheer = false, wave = false, still = false, fidget = true } = {}) {
   cards.forEach((c, i) => { const s = c.userData.seed ?? h01(i);
-    const P = pose || (cheer ? (poses || POSES)[Math.floor(s * (poses || POSES).length)] : wave ? 'wave' : (s < .5 ? 'idle' : 'hips'));
-    const spec = { expr: Array.isArray(expr) ? expr[Math.floor(s * expr.length)] : expr, pose: P, gaze };
+    let P = pose || (cheer ? (poses || POSES)[Math.floor(s * (poses || POSES).length)] : wave ? 'wave' : (s < .5 ? 'idle' : 'hips'));
+    if (!pose && !cheer && !wave && fidget) { const per = 2.5 + s * 2.5, k = Math.floor((t + s * 9) / per); P = ['idle', 'hips', 'idle', 'think', 'idle', 'gesture'][(k + Math.floor(s * 6)) % 6]; }
+    const spec = { expr: Array.isArray(expr) ? expr[Math.floor(s * expr.length)] : expr, pose: P, gaze, blinkMode: 'lite', lod: true };
     if (hopAt != null) spec.hop = { t0: hopAt + i * stagger * (.6 + s * .8), h: .05 + s * .06 };
-    if (cheer && !still) { const per = 1.1 + s * .6; spec.hop = { t0: Math.floor((t + s * per) / per) * per - s * per, h: .04 + s * .05 }; }
+    if (cheer && !still) { const per = 1.1 + s * .6; spec.hop = { t0: Math.floor((t + s * per) / per) * per - s * per, h: .04 + s * .05 }; spec.pump = { hz: 2 / per, ph: s * 6.28 }; }
     act(c, t, spec); });
 }

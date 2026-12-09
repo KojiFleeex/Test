@@ -111,18 +111,23 @@ export function makeParticles(n, { color = '#ffffff', size = .05, additive = tru
 }
 
 // ---------- 2D character cards ----------
-const cardTexCache = {};
+const cardTexCache = {}, cardImg = {};
 export const missingCards = new Set();
+// S07: decode every look up front, but build the canvas/texture lazily on first use (1000+ looks per episode with
+// gait cycles, pose tweens and crowd pumps; eager canvases cost ~2 MB each per render worker)
+function texOf(key) {
+  let t = cardTexCache[key]; if (t) return t;
+  const img = cardImg[key]; if (!img) return null;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  c.getContext('2d').drawImage(img, 0, 0);
+  t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  return (cardTexCache[key] = t);
+}
 export async function preloadCards(list, drawFn) {
   // list of [key, svgString]
   await Promise.all(list.map(([key, svg]) => new Promise((res, rej) => {
     const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-      c.getContext('2d').drawImage(img, 0, 0);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
-      cardTexCache[key] = t; res();
-    };
+    img.onload = () => { cardImg[key] = img; res(); };
     img.onerror = rej;
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   })));
@@ -133,7 +138,7 @@ export function card(height = 1.7, aspect = .5) {
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;
-  m.setLook = (key) => { const t = cardTexCache[key]; if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
+  m.setLook = (key) => { const t = texOf(key); if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
   m.tint = (k) => mat.color.setScalar(1.04 * k);
   scene.add(m);
   return m;

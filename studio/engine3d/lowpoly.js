@@ -282,11 +282,23 @@ function face(expr, r, o, skinC) {
       case 'worried': return wEye(x, ey + 2, 0, -3) + hl(x + 3, ey + 2);
       case 'sad': return wEye(x, ey + 4, 0, 3) + poly([[x - 26, ey - 26], [x + 26, ey - 26], [x + 26, ey - 8], [x - 26, ey - 8]], skinC) + line([[x - 26, ey - 8], [x + 26, ey - 8]], 7);
       case 'happy': return wEye(x, ey, 0, 0) + hl(x + 3, ey + 2);
+      // --- S07 expression pass ---
+      case 'excited': return poly(ring(x, ey - 4, 31, 35, 8, Math.PI / 8), '#FFFFFF', stroke(6)) + poly(ring(x, ey, 17, 23, 8, Math.PI / 8), INK) + hl(x + 4, ey + 1) + poly(hexE(x + 6, ey + 10, 4, 4), '#FFFFFF');
+      case 'surprised': return poly(ring(x, ey - 4, 29, 34, 8, Math.PI / 8), '#FFFFFF', stroke(6)) + poly(ring(x, ey - 2, 10, 14, 8, Math.PI / 8), INK);
+      case 'scared': return poly(hexE(x, ey - 4, 30, 34), '#FFFFFF', stroke(6)) + poly(hexE(x - sd * 2, ey - 2, 6, 8), INK);
+      case 'determined': { const yi = ey - 4, yo = ey - 16;
+        return wEye(x, ey + 2, -sd * 3, 2) + poly([[x - 34, ey - 44], [x + 34, ey - 44], [x + 34, sd > 0 ? yo : yi], [x - 34, sd > 0 ? yi : yo]], skinC) + line([[x - 28, sd > 0 ? yi : yo], [x + 28, sd > 0 ? yo : yi]], 9); }
+      case 'exhausted': { const yi = ey - 4, yo = ey + 6;
+        return wEye(x, ey + 2, 0, 6) + poly([[x - 34, ey - 44], [x + 34, ey - 44], [x + 34, sd > 0 ? yo : yi], [x - 34, sd > 0 ? yi : yo]], skinC) + line([[x - 28, sd > 0 ? yi : yo], [x + 28, sd > 0 ? yo : yi]], 8); }
+      case 'dizzy': { const rot0 = o.fx === '2' ? Math.PI : 0; return line([...Array(19)].map((_, i) => { const a = rot0 + sd * i / 18 * Math.PI * 4, rr = 3 + i * 1.3; return [x + Math.cos(a) * rr, ey + Math.sin(a) * rr]; }), 6); }
+      case 'suspicious': return poly([[x - 26, ey - 6], [x + 26, ey - 6], [x + 24, ey + 10], [x - 24, ey + 10]], '#FFFFFF', stroke(6)) + poly([[x + 6, ey - 5], [x + 20, ey - 5], [x + 20, ey + 9], [x + 6, ey + 9]], INK) + line([[x - 30, ey - 8], [x + 30, ey - 8]], 10);
+      case 'proud': return line([[x - 22, ey + 6], [x, ey - 8], [x + 22, ey + 6]], 9);
+      case 'disgusted': return sd > 0 ? line([[x - 22, ey - 10], [x + 18, ey], [x - 22, ey + 10]], 9) : wEye(x, ey, 0, 0);
       default: return wEye(x, ey, 0, 0);
     }
   };
   const gz = { L: [-13, 0], R: [13, 0], U: [0, -9], D: [0, 9] }[o.eyes] || [0, 0];
-  const closedEyes = expr === 'laugh' || expr === 'sleepy';
+  const closedEyes = expr === 'laugh' || expr === 'sleepy' || expr === 'proud' || expr === 'dizzy';
   if (o.eyes === 'closed' && !closedEyes) {
     for (const sd of [-1, 1]) { const x = cx + sd * ex, tilt = angry ? sd * -6 : 0; s += line([[x - 24, ey + 2 - tilt], [x, ey + 10], [x + 24, ey + 2 + tilt]], 9); }
   } else if (angry) {
@@ -296,9 +308,11 @@ function face(expr, r, o, skinC) {
     const x = cx + sd * ex, h = expr === 'shocked' ? 44 : 30, yl = expr === 'shocked' ? ey - 4 : ey;
     s += poly([[x - 36, yl - h], [x + 36, yl - h], [x + 36, yl], [x - 36, yl]], skinC) + line([[x - 26, yl], [x + 26, yl]], 8);
   }
-  const BR = { neutral: [6, -2], happy: [-10, -6], laugh: [-14, -10], shocked: [-34, -28], smug: null, angry: [26, -10], worried: [-20, 8], sad: [-16, 10], sleepy: [8, 6] }[expr] || [4, 0];
-  const brow = (sd, bi, bo) => { const xi = cx + sd * 26, xo = cx + sd * 92; return poly([[xi, by + bi - 10], [(xi + xo) / 2, by + (bi + bo) / 2 - 18], [xo, by + bo - 7], [xo - sd * 4, by + bo + 9], [(xi + xo) / 2, by + (bi + bo) / 2 + 2], [xi, by + bi + 10]], INK); };
-  s += BR ? brow(-1, ...BR) + brow(1, ...BR) : brow(-1, 6, 4) + brow(1, -24, -30);
+  const BR = { neutral: [6, -2], happy: [-10, -6], laugh: [-14, -10], shocked: [-34, -28], smug: null, angry: [26, -10], worried: [-20, 8], sad: [-16, 10], sleepy: [8, 6],
+    excited: [-28, -24], surprised: [-30, -26], scared: [-30, 8], determined: [20, -8], exhausted: [-12, 12], dizzy: [-6, 4], suspicious: null, proud: [-16, -12], disgusted: null }[expr] || [4, 0];
+  const bf = o.eyes === 'B' ? -16 : 0;   // brow flash on stressed words (act() sets eyes 'B')
+  const brow = (sd, bi, bo) => { bi += bf; bo += bf; const xi = cx + sd * 26, xo = cx + sd * 92; return poly([[xi, by + bi - 10], [(xi + xo) / 2, by + (bi + bo) / 2 - 18], [xo, by + bo - 7], [xo - sd * 4, by + bo + 9], [(xi + xo) / 2, by + (bi + bo) / 2 + 2], [xi, by + bi + 10]], INK); };
+  s += BR ? brow(-1, ...BR) + brow(1, ...BR) : expr === 'suspicious' ? brow(-1, 16, 6) + brow(1, -20, -28) : expr === 'disgusted' ? brow(-1, 2, -8) + brow(1, 22, 4) : brow(-1, 6, 4) + brow(1, -24, -30);
 
   const m = 10;
   if (o.mouth) s += talkMouth(expr, o.mouth, cx, my);
@@ -317,6 +331,17 @@ function face(expr, r, o, skinC) {
         poly([[cx - 30, bot - 18], [cx + 30, bot - 18], [cx + 18, bot - 4], [cx - 18, bot - 4]], TONGUE) + `<polygon points="${pts(P)}" fill="none" ${stroke(9)}/>`;
       break;
     }
+    case 'excited': case 'surprised': if (expr === 'surprised') { s += poly(hexE(cx, my + 8, 13, 16), MOUTH_IN, stroke(7)); break; } {
+      const P = [[cx - 48, my - 16], [cx + 48, my - 16], [cx + 32, my + 24], [cx, my + 36], [cx - 32, my + 24]];
+      s += poly(P, MOUTH_IN) + poly([[cx - 44, my - 13], [cx + 44, my - 13], [cx + 38, my - 2], [cx - 38, my - 2]], '#FFFFFF') + poly([[cx - 20, my + 18], [cx + 20, my + 18], [cx + 10, my + 32], [cx - 10, my + 32]], TONGUE) + `<polygon points="${pts(P)}" fill="none" ${stroke(9)}/>`; break; }
+    case 'determined': s += line([[cx - 32, my + 6], [cx - 20, my + 2], [cx + 20, my + 2], [cx + 32, my + 6]], 10) + line([[cx - 38, my - 2], [cx - 32, my + 8]], 6) + line([[cx + 38, my - 2], [cx + 32, my + 8]], 6); break;
+    case 'exhausted': s += poly(hexE(cx, my + 10, 24, 18), MOUTH_IN, stroke(7)) + `<g>${poly([[cx - 2, my + 16], [cx + 18, my + 16], [cx + 22, my + 46], [cx + 10, my + 56], [cx, my + 46]], TONGUE, stroke(5))}</g>`; break;
+    case 'dizzy': s += line([[cx - 38, my + 4], [cx - 24, my - 8], [cx - 8, my + 8], [cx + 8, my - 6], [cx + 24, my + 8], [cx + 38, my - 4]], 9); break;
+    case 'scared': { const w = 50, h = 30, y0 = my - 10;
+      s += poly([[cx - w, y0 + 4], [cx + w, y0], [cx + w - 4, y0 + h], [cx - w + 4, y0 + h + 2]], '#FFFFFF', stroke(8)) + line([[cx - w + 4, y0 + 16], [cx - 25, y0 + 10], [cx, y0 + 20], [cx + 25, y0 + 10], [cx + w - 4, y0 + 15]], 5); break; }
+    case 'suspicious': s += line([[cx - 16, my + 6], [cx + 12, my + 4], [cx + 34, my - 4]], 10); break;
+    case 'proud': s += line([[cx - 42, my - 10], [cx - 16, my + 8], [cx + 16, my + 8], [cx + 42, my - 10]], 10) + line([[cx - 48, my - 16], [cx - 40, my - 6]], 6) + line([[cx + 48, my - 16], [cx + 40, my - 6]], 6); break;
+    case 'disgusted': s += line([[cx - 36, my + 8], [cx - 16, my - 2], [cx + 2, my + 10], [cx + 20, my - 2], [cx + 38, my + 12]], 9); break;
     case 'angry': {
       const w = 46, h = 40, y0 = my - 16;
       s += poly([[cx - w, y0], [cx + w, y0], [cx + w, y0 + h], [cx - w, y0 + h]], '#FFFFFF', stroke(8));
@@ -333,7 +358,8 @@ function face(expr, r, o, skinC) {
     for (const sd of [-1, 1]) s += poly(ring(cx + sd * ex, ey - 2, 40, 38, 6, 0), '#FFFFFF', `fill-opacity=".18" ${stroke(7)}`);
     s += line([[cx - 20, ey - 8], [cx, ey - 16], [cx + 20, ey - 8]], 6);
   }
-  if (expr === 'laugh' || expr === 'happy') for (const sd of [-1, 1]) s += poly([[cx + sd * 100 - 24, cy + 50], [cx + sd * 100, cy + 38], [cx + sd * 100 + 24, cy + 50], [cx + sd * 100, cy + 62]], '#F07F7F', 'opacity=".6"');
+  if (expr === 'exhausted' || expr === 'scared') for (const sd of [-1, 1]) s += poly([[cx + sd * 100 - 22, cy + 52], [cx + sd * 100 + 22, cy + 52]].concat([[cx + sd * 100, cy + 58]]), '#8FB8E8', 'opacity=".5"');
+  if (/^(laugh|happy|excited|proud)$/.test(expr)) for (const sd of [-1, 1]) s += poly([[cx + sd * 100 - 24, cy + 50], [cx + sd * 100, cy + 38], [cx + sd * 100 + 24, cy + 50], [cx + sd * 100, cy + 62]], '#F07F7F', 'opacity=".6"');
   return s;
 }
 function talkMouth(expr, k, cx, my) {
@@ -346,7 +372,7 @@ function talkMouth(expr, k, cx, my) {
     if (!gap) s += line([[cx - w, y0 + h / 2], [cx + w, y0 + h / 2]], 5);
     return s;
   }
-  const smiley = expr === 'happy' || expr === 'laugh' || expr === 'smug', sad = expr === 'sad' || expr === 'worried';
+  const smiley = /^(happy|laugh|smug|excited|proud)$/.test(expr), sad = /^(sad|worried|exhausted|scared)$/.test(expr);
   switch (k) {
     case 'X':
       if (smiley) return line([[cx - 34, my - 6], [cx - 10, my + 8], [cx + 10, my + 8], [cx + 34, my - 6]], 10);
@@ -386,6 +412,14 @@ function extras(expr, fx = '') {
   if (expr === 'shocked') return [-1, 1].map(sd => p2
     ? ln([[cx + sd * (rx - 4), cy - ry - 14], [cx + sd * (rx + 18), cy - ry - 48]]) + ln([[cx + sd * (rx + 24), cy - ry + 30], [cx + sd * (rx + 60), cy - ry + 12]])
     : ln([[cx + sd * (rx - 10), cy - ry - 4], [cx + sd * (rx + 8), cy - ry - 32]]) + ln([[cx + sd * (rx + 16), cy - ry + 34], [cx + sd * (rx + 46), cy - ry + 18]])).join('');
+  const star = (x, y, k, col = '#FFE36A') => gem([[x, y - 26 * k], [x + 8 * k, y - 8 * k], [x + 26 * k, y], [x + 8 * k, y + 8 * k], [x, y + 26 * k], [x - 8 * k, y + 8 * k], [x - 26 * k, y], [x - 8 * k, y - 8 * k]], col, { depth: .6, seed: 80, w: 5, ink: INK });
+  if (expr === 'excited') return p2 ? star(cx - rx - 22, cy - ry + 30, .9) + star(cx + rx + 30, cy - ry + 80, .6) : star(cx - rx - 10, cy - ry + 60, .6) + star(cx + rx + 20, cy - ry + 30, .9);
+  if (expr === 'proud') return p2 ? star(cx + rx + 26, cy - ry + 26, .8) : star(cx + rx + 18, cy - ry + 40, .55);
+  if (expr === 'dizzy') return [0, 1, 2].map(i => { const a = i / 3 * Math.PI * 2 + (p2 ? Math.PI / 3 : 0); return star(cx + Math.cos(a) * 150, cy - ry - 10 + Math.sin(a) * 34, .55, i % 2 ? '#FFFFFF' : '#FFE36A'); }).join('');
+  if (expr === 'exhausted') return p2 ? drop(4, 40) + drop(-300, 30) : drop(0, 0) + drop(-296, -6);
+  if (expr === 'scared') return (p2 ? drop(4, 30) : drop(0, 0)) + [-1, 1].map(sd => p2
+    ? ln([[cx + sd * (rx + 14), cy - 30], [cx + sd * (rx + 30), cy - 20], [cx + sd * (rx + 22), cy - 6], [cx + sd * (rx + 38), cy + 6]], 7)
+    : ln([[cx + sd * (rx + 10), cy - 24], [cx + sd * (rx + 26), cy - 14], [cx + sd * (rx + 18), cy], [cx + sd * (rx + 34), cy + 12]], 7)).join('');
   if (expr === 'sleepy') return `<text x="${cx + rx - 10}" y="${cy - ry + 10}" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="54" fill="#fff" stroke="${INK}" stroke-width="6" paint-order="stroke">z</text>`;
   return '';
 }
@@ -413,15 +447,25 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   let s = '';
   // legs + shoes
   const lx = 48, legTop = bot - 30, footY = 992;
+  const gait = /^[gr][0-7]$/.test(legs), run = legs[0] === 'r', ph = gait ? +legs[1] / 8 * Math.PI * 2 : 0;
   for (const sd of [-1, 1]) {
     const x0 = cx + sd * lx;
-    let x1 = cx + sd * (lx + 6), fy = footY, kx = x0 + sd * 8, ky = (legTop + footY) / 2;
+    let x1 = cx + sd * (lx + 6), fy = footY, kx = x0 + sd * 8, ky = (legTop + footY) / 2, rot = 0;
+    if (gait) {   // 8-phase cycle: this leg lifts while sin(psi) > 0, plants spread while |cos| is large
+      const psi = ph + (sd < 0 ? 0 : Math.PI), u = Math.max(0, Math.sin(psi)), c = Math.abs(Math.cos(psi)) * (1 - u);
+      const lift = run ? 104 : 60, mid = (legTop + footY) / 2;
+      x1 = cx + sd * (lx + 6 + (run ? 30 : 24) * c - 12 * u);
+      fy = footY - lift * u - (run ? 16 * (1 - Math.abs(Math.sin(psi))) : 0);   // run: flight phase, both feet up at the switch
+      kx = x0 + sd * (8 + (run ? 86 : 64) * u + 16 * c + (run ? 10 : 0));
+      ky = mid + ((run ? legTop + 70 : legTop + 92) - mid) * u;
+      rot = -sd * (run ? 22 : 14) * u;
+    }
     if (legs === 'w1') { x1 = cx + sd * (lx + 44); kx = x0 + sd * 26; }
     const up = (legs === 'w2' && sd === -1) || (legs === 'w3' && sd === 1);
     if (up) { x1 = cx + sd * (lx - 6); fy = footY - 62; kx = x0 + sd * 70; ky = legTop + 90; }
     else if (legs === 'w2' || legs === 'w3') { x1 = cx + sd * (lx - 4); kx = x0 - sd * 6; }
     s += limb([[x0, legTop], [kx, ky], [x1, fy - 14]], /^#(F2F2F2|EDEDED|F2F2F2)$/i.test(r.legs) ? '#E6E1D2' : r.legs, 24);
-    s += gem([[x1 - sd * 18, fy - 22], [x1 + sd * 18, fy - 24], [x1 + sd * 46, fy - 4], [x1 + sd * 40, fy + 10], [x1 - sd * 18, fy + 10]], r.shoe, { depth: .5, seed: seed + sd, w: 6 });
+    s += `<g transform="rotate(${f(rot)} ${f(x1)} ${f(fy)})">` + gem([[x1 - sd * 18, fy - 22], [x1 + sd * 18, fy - 24], [x1 + sd * 46, fy - 4], [x1 + sd * 40, fy + 10], [x1 - sd * 18, fy + 10]], r.shoe, { depth: .5, seed: seed + sd, w: 6 }) + '</g>';
   }
   s += hairBack(r, seed);
   // body

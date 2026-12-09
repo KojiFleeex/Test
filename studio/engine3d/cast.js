@@ -129,10 +129,44 @@ const POSES = {
   pinch:    { L: [104, 700], Le: [112, 590], R: [380, 410], Re: [440, 540] },   // hand raised to eye height, pinching something small
   swingA:   { L: [70, 660], Le: [96, 570], R: [440, 640], Re: [420, 560] },     // walk arm swing (used automatically with legs w2)
   swingB:   { L: [72, 640], Le: [92, 560], R: [442, 660], Re: [416, 570] },     // walk arm swing (legs w3)
+  // --- S07 motion pass: partner poses for cyclic arm animation (act() blends A<->B) ---
+  wave2:    { L: [104, 700], Le: [112, 590], R: [396, 226], Re: [446, 366] },   // wave, hand swung inward
+  raise2:   { L: [34, 250], Le: [44, 400], R: [478, 250], Re: [468, 400] },     // raise, arms half down (cheer pump)
+  point2:   { L: [104, 700], Le: [112, 590], R: [486, 470], Re: [424, 476] },   // point, jab back
+  gesture3: { L: [150, 560], Le: [70, 620], R: [362, 560], Re: [442, 620] },    // both hands open in front (explaining)
+  clap:     { L: [236, 560], Le: [120, 610], R: [276, 560], Re: [392, 610] },   // hands together
+  clap2:    { L: [190, 540], Le: [104, 610], R: [322, 540], Re: [408, 610] },   // hands apart
+  fists2:   { L: [88, 430], Le: [36, 540], R: [424, 430], Re: [476, 540] },     // fists, pumped down
+  shrug2:   { L: [70, 560], Le: [104, 620], R: [442, 560], Re: [408, 620] },    // shrug, shoulders dropping
 };
+// partner pose for the cyclic arm animations (wave hand, cheer pumps, clapping, jabbing, talking hands)
+export const POSE_CYCLE = { wave: 'wave2', raise: 'raise2', point: 'point2', fists: 'fists2', clap: 'clap2', gesture: 'gesture3', shrug: 'shrug2', laugh: 'clap' };
+// 'A>B.k' = blend of two poses, k in tenths (0..12, >10 overshoots) — pose tweens + cycles without new pose tables
+export function poseOf(pose) {
+  if (POSES[pose]) return POSES[pose];
+  const m = /^(\w+)>(\w+)\.(\d+)$/.exec(pose || '');
+  if (!m) return POSES.idle;
+  const A = POSES[m[1]] || POSES.idle, B = POSES[m[2]] || POSES.idle, k = +m[3] / 10;
+  const L = (a, b) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  return { L: L(A.L, B.L), Le: L(A.Le, B.Le), R: L(A.R, B.R), Re: L(A.Re, B.Re) };
+}
+export function poseName(pose) { const m = /^(\w+)>(\w+)\.(\d+)$/.exec(pose || ''); return m ? (+m[3] >= 5 ? m[2] : m[1]) : pose; }
+// gait legs 'g0'..'g7' (walk) / 'r0'..'r7' (run): 8-phase cycle; idle arms swing opposite to the same-side leg
+export function gaitArms(legs) {
+  const run = legs[0] === 'r', ph = +legs[1] / 8 * Math.PI * 2, P = {};
+  for (const sd of [-1, 1]) {
+    const a = sd * Math.sin(ph), cx = 256;          // +1 = this arm forward
+    const [h, e] = run
+      ? [[cx + sd * (104 - 14 * a), 566 - 70 * a], [cx + sd * (140 + 8 * a), 616 - 26 * a]]
+      : [[cx + sd * (156 + 30 * a), 694 - 40 * Math.max(0, a) + 12 * Math.min(0, a)], [cx + sd * (148 + 10 * a), 588 - 10 * a]];
+    if (sd < 0) { P.L = h; P.Le = e; } else { P.R = h; P.Re = e; }
+  }
+  return P;
+}
+const _HANDS = Object.fromEntries(Object.entries(POSES).map(([k, P]) => [k, { l: P.L.slice(), r: P.R.slice() }]));
 // hand centres per pose (SVG px of the 512x1024 card, origin top-left). l = character's right side drawn on the
 // viewer's left. Pinch/hold poses: the prop should sit at r. Note: mirrored cards (scale.x<0) swap sides in world.
-export const HANDS = Object.fromEntries(Object.entries(POSES).map(([k, P]) => [k, { l: P.L.slice(), r: P.R.slice() }]));
+export const HANDS = new Proxy(_HANDS, { get: (o, k) => o[k] || (typeof k === 'string' && k.includes('>') ? (P => ({ l: P.L.slice(), r: P.R.slice() }))(poseOf(k)) : undefined) });
 
 // limb through elbow: quadratic control so the curve passes through e at t=.5
 function arm(s, e, h, w = LIMB) {
@@ -502,8 +536,10 @@ export function charSVG(role, expr = 'neutral', pose = 'idle', o = {}) {
   const legs = o.legs || '';
   // walking with an idle pose: arms swing opposite to the lifted leg
   if ((!pose || pose === 'idle') && (legs === 'w2' || legs === 'w3')) pose = legs === 'w2' ? 'swingA' : 'swingB';
-  const P = POSES[pose] || POSES.idle;
-  if (CAST_STYLE === 'lowpoly') return lpSVG(r, role, expr, pose, P, o);
+  let P = poseOf(pose);
+  if ((!pose || pose === 'idle') && /^[gr][0-7]$/.test(legs)) P = gaitArms(legs);
+  if (CAST_STYLE === 'lowpoly') return lpSVG(r, role, expr, poseName(pose), P, o);
+  pose = poseName(pose);
   const { cx, cy, rx, ry } = HEAD;
   const purple = expr === 'angry';
   const skin = purple ? ANGRY : SKIN, skinSh = purple ? ANGRY_SH : SKIN_SH;
@@ -562,11 +598,12 @@ export function charSVG(role, expr = 'neutral', pose = 'idle', o = {}) {
 }
 
 export const CAST_ROLES = Object.keys(ROLES);
-export const CAST_EXPRS = ['neutral', 'laugh', 'happy', 'shocked', 'smug', 'angry', 'worried', 'sad', 'sleepy'];
+export const CAST_EXPRS = ['neutral', 'laugh', 'happy', 'shocked', 'smug', 'angry', 'worried', 'sad', 'sleepy',
+  'excited', 'determined', 'exhausted', 'dizzy', 'scared', 'suspicious', 'proud', 'surprised', 'disgusted'];   // 2nd row: lowpoly only
 export const CAST_POSES = Object.keys(POSES);
 export const CAST_MOUTHS = ['X', 'S', 'W', 'O', 'L'];
 export const CAST_EYES = ['half', 'closed', 'L', 'R', 'U', 'D'];
-export const CAST_LEGS = ['w1', 'w2', 'w3'];
+export const CAST_LEGS = ['w1', 'w2', 'w3', ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => ['g' + i, 'r' + i])];
 
 // ---------- card keys ----------
 // 'role|expr|pose|mouth|eyes|legs|fx' — trailing empty fields are dropped, so plain looks keep the old 3-field key.

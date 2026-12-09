@@ -172,8 +172,8 @@ const lorzStad = t => V(lerp(22, 2.5, clamp((t + .4) / 4.3)), 0, -16);
   const rig = DR.follow(t => lorzStad(t), 0, { offset: [-4.2, 1.2, 4.6], offset1: [-5.4, 1.9, 2.6], look: [0, 1.2, 0], fov: 46, lead: .05, dur: 2.9 });
   shot(0, (T, t) => {
     reset(t, 'stad'); SA.cheer = 1;
-    const p = lorzStad(t); act(SA.lorz, t, { walk: { from: [lorzStad(-.4).x, -16], to: [2.5, -16], t0: -.4, t1: 3.9, run: true, cadence: 2.6 }, expr: 'happy', pose: 'raise' });
-    DR.crowdAct(act, SA.crowd, t, { expr: ['happy', 'laugh'], cheer: true }); DR.crowdAct(act, SA.rail, t, { expr: ['happy', 'laugh'], cheer: true });
+    const p = lorzStad(t); act(SA.lorz, t, { walk: { from: [lorzStad(-.4).x, -16], to: [2.5, -16], t0: -.4, t1: 3.9, run: true, cadence: 2.6 }, expr: 'excited', pose: 'raise', pump: { hz: 1.4 } });
+    DR.crowdAct(act, SA.crowd, t, { expr: ['excited', 'laugh', 'happy'], cheer: true }); DR.crowdAct(act, SA.rail, t, { expr: ['excited', 'laugh'], cheer: true });
     act(SA.official, t, { expr: 'happy', pose: 'wave', gaze: 'R' });
     runCam(rig, T); post(t, 'hook');
     return { focus: headOf(SA.lorz), fx: STAD_FX };
@@ -198,9 +198,9 @@ const lorzStad = t => V(lerp(22, 2.5, clamp((t + .4) / 4.3)), 0, -16);
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 44, scale: 1.12, dur: K.saint - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t, 'stad');
-    act(SA.official, t, { expr: t < K.weirdest ? 'happy' : 'shocked', pose: t < K.weirdest ? 'gesture' : 'cheeks', hop: { t0: K.weirdest, h: .07 } });
-    act(SA.sullivan, t, { expr: 'smug', pose: 'hips' });
-    DR.crowdAct(act, SA.rail, t, { expr: t < K.weirdest ? 'happy' : 'shocked', pose: t < K.weirdest ? null : 'cheeks', hopAt: K.weirdest + .05 });
+    act(SA.official, t, { expr: t < K.weirdest ? 'happy' : 'surprised', pose: t < K.weirdest ? 'gesture' : 'cheeks', pump: t < K.weirdest ? { hz: 1.5 } : null, hop: { t0: K.weirdest, h: .07 } });
+    act(SA.sullivan, t, { expr: t < K.weirdest ? 'smug' : 'suspicious', pose: 'hips' });
+    DR.crowdAct(act, SA.rail, t, { expr: t < K.weirdest ? 'happy' : ['shocked', 'surprised', 'scared'], pose: t < K.weirdest ? null : 'cheeks', hopAt: K.weirdest + .05 });
     runCam(rig, T, R.dutch(t, .08, K.weirdest, .25)); VFX.applyCam(cam, VFX.zoomPunch(t, K.weirdest, { amount: .07, hold: .4, release: .5 }));
     post(t, 'weird');
     return { focus: headOf(SA.official), fx: STAD_FX };
@@ -208,7 +208,7 @@ const lorzStad = t => V(lerp(22, 2.5, clamp((t + .4) / 4.3)), 0, -16);
 }
 // 4) "Saint Louis, August.": crane over the farm and corn onto the pack of runners on the dusty road.
 const packX = (i, t) => -62 + (t - K.saint) * 3.2 - (i % 6) * 1.5 - Math.floor(i / 6) * 1.1;
-function pack(t, spec = {}) { RA.pack.forEach((c, i) => { const x = packX(i, t), z = rz(x) + ((i % 3) - 1) * 1.15; act(c, t, { walk: { from: [packX(i, t - .05), z], to: [x, z], t0: t - .05, t1: t, run: true, cadence: 2.8 }, expr: spec.expr || (i % 3 ? 'neutral' : 'worried'), ...spec }); c.position.y = RA.y(c.position.x, c.position.z); }); }
+function pack(t, spec = {}) { RA.pack.forEach((c, i) => { const x = packX(i, t), z = rz(x) + ((i % 3) - 1) * 1.15; act(c, t, { walk: { from: [packX(i, t - .05), z], to: [x, z], t0: t - .05, t1: t, run: true, cadence: 2.8 }, ...spec, expr: Array.isArray(spec.expr) ? spec.expr[i % spec.expr.length] : spec.expr || (i % 3 ? 'determined' : 'exhausted') }); c.position.y = RA.y(c.position.x, c.position.z); }); }
 {
   const t0 = K.saint - .15;
   const A = R.state([ROAD[0] - 44, 12, ROAD[2] + 22], [ROAD[0] - 58, 1, ROAD[2]], 50);
@@ -225,7 +225,7 @@ function pack(t, spec = {}) { RA.pack.forEach((c, i) => { const x = packX(i, t),
   const t0 = K.over - .15;
   const rig = DR.follow(t => W(ROAD, packX(2, t), 0, rz(packX(2, t))), t0, { offset: [2.5, .7, 5.0], offset1: [1.2, .9, 4.2], look: [0, 1.4, 0], fov: 48, lead: .2, dur: K.andO - t0 + .3 });
   shot(t0, (T, t) => {
-    reset(t, 'road'); pack(t, { expr: 'worried', pose: 'idle' });
+    reset(t, 'road'); pack(t, { expr: ['determined', 'exhausted', 'worried'], pose: 'idle' });
     runCam(rig, T); post(t, 'heat');
     return { focus: W(ROAD, packX(2, t), 1.3, 0), fx: ROAD_FX };
   }, { name: 'heat' });
@@ -236,7 +236,7 @@ function pack(t, spec = {}) { RA.pack.forEach((c, i) => { const x = packX(i, t),
   const rig = DR.revolve(RA.wellP.clone().add(V(1, -1, .6)), { r: 6.5, r1: 4.6, h: 1.4, h1: 2.4, a0: .2, a1: -.5, fov: 48, dur: K.on - t0 + .3, lookY: 1.1 });
   shot(t0, (T, t) => {
     reset(t, 'road');
-    act(RA.sullivan, t, { expr: 'smug', pose: 'hips', gaze: 'L' });
+    act(RA.sullivan, t, { expr: 'suspicious', pose: 'hips', gaze: 'L' });
     runCam(rig, T); post(t, 'well');
     return { focus: RA.wellP, fx: ROAD_FX };
   }, { name: 'well' });
@@ -261,7 +261,7 @@ VFX.dustTrail(K.cars - .3, K.fred, dustCar(RA.car1, c1.x0, c1.t0, c1.v, c1.lane)
 VFX.dustTrail(K.cars - .3, K.fred, dustCar(RA.car2, c2.x0, c2.t0, c2.v, c2.lane), { rate: 10, size: 1.3, life: 2.0, group: 'dust' });
 VFX.dustTrail(K.cars - .3, K.fred, dustCar(RA.car1, c1.x0, c1.t0, c1.v, c1.lane), { rate: 10, size: 1.4, life: 2.0, group: 'garcia' });
 const packD = (i, t) => -50 + (t - K.cars) * 3.0 - (i % 6) * 1.4 - Math.floor(i / 6) * 1.1;
-function packDust(t, cough = false) { RA.pack.forEach((c, i) => { const x = packD(i, t), z = rz(x) + ((i % 3) - 1) * 1.15; act(c, t, { walk: { from: [packD(i, t - .05), z], to: [x, z], t0: t - .05, t1: t, run: true, cadence: 2.8 }, expr: cough ? 'worried' : 'neutral', shake: cough ? { t0: K.dust + i * .05, t1: K.dust + 1.5, amp: .01, hz: 10 } : null }); c.position.y = RA.y(c.position.x, c.position.z); }); }
+function packDust(t, cough = false) { RA.pack.forEach((c, i) => { const x = packD(i, t), z = rz(x) + ((i % 3) - 1) * 1.15; act(c, t, { walk: { from: [packD(i, t - .05), z], to: [x, z], t0: t - .05, t1: t, run: true, cadence: 2.8 }, expr: cough ? (i % 2 ? 'disgusted' : 'exhausted') : (i % 2 ? 'determined' : 'neutral'), pose: cough && i % 3 === 0 ? 'cheeks' : 'idle', shake: cough ? { t0: K.dust + i * .05, t1: K.dust + 1.5, amp: .01, hz: 10 } : null }); c.position.y = RA.y(c.position.x, c.position.z); }); }
 {
   const t0 = K.cars - .15;
   const rig = DR.follow(t => roadW(V(c1.x0 + c1.v * (t - c1.t0), 0, rz(c1.x0 + c1.v * (t - c1.t0)))), t0, { offset: [-9, 2.6, 4.5], offset1: [-12, 1.8, 3.2], look: [-3, 1, 0], fov: 50, lead: .1, dur: K.oneM - t0 + .3 });
@@ -284,7 +284,7 @@ function packDust(t, cough = false) { RA.pack.forEach((c, i) => { const x = pack
     reset(t, 'road'); RA.car1.visible = RA.car2.visible = RA.car3.visible = false;
     const fall = easeIn(clamp((t - K.died - .1) / .35));
     RA.garcia.position.set(gx + .3 * clamp((t - t0) / 1), RA.y(gx, rz(gx) + 1.2), rz(gx) + 1.2);
-    act(RA.garcia, t, { expr: t < K.died ? 'worried' : 'sleepy', pose: t < K.died ? 'cheeks' : 'idle', shake: { t0, t1: K.died, amp: .014, hz: 9 } });
+    act(RA.garcia, t, { expr: t < K.died ? 'exhausted' : 'dizzy', pose: t < K.died ? 'cheeks' : 'idle', shake: { t0, t1: K.died, amp: .014, hz: 9 } });
     RA.garcia.rotation.z += -fall * 1.45; RA.garcia.position.y += .1 * fall;
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.died + .45], { amp: .01 }));
     post(t, 'garcia');
@@ -298,7 +298,7 @@ const lorzX = t => 4 + (Math.min(t, K.climbed) - K.fred) * 2.4;
   const rig = DR.follow(t => W(ROAD, lorzX(t), 0, rz(lorzX(t))), t0, { offset: [2.2, .5, 2.4], offset1: [2.6, .6, 2.0], look: [0, 1.3, 0], fov: 44, lead: .15, dur: K.soL - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'road'); RA.car1.visible = RA.car2.visible = RA.car3.visible = false;
-    const x = lorzX(t); act(RA.lorz, t, { walk: { from: [lorzX(t - .05), rz(x)], to: [x, rz(x)], t0: t - .05, t1: t, run: t < K.cramps, cadence: t < K.cramps ? 2.8 : 1.6 }, expr: t < K.cramps ? 'neutral' : 'worried', pose: t < K.cramps ? 'idle' : 'cheeks', hop: { t0: K.cramps, h: .08 }, shake: { t0: K.cramps, t1: K.cramps + .5, amp: .012, hz: 12 } });
+    const x = lorzX(t); act(RA.lorz, t, { walk: { from: [lorzX(t - .05), rz(x)], to: [x, rz(x)], t0: t - .05, t1: t, run: t < K.cramps, cadence: t < K.cramps ? 2.8 : 1.6 }, expr: t < K.cramps ? 'determined' : 'exhausted', pose: t < K.cramps ? 'idle' : 'cheeks', hop: { t0: K.cramps, h: .08 }, shake: { t0: K.cramps, t1: K.cramps + .5, amp: .012, hz: 12 } });
     RA.lorz.position.y = RA.y(x, rz(x));
     runCam(rig, T); post(t, 'lorz1');
     return { focus: headOf(RA.lorz), fx: ROAD_FX };
@@ -322,7 +322,7 @@ VFX.dustTrail(K.carL + .1, K.he, t => { const s = lorzCar(t), x = s.x0 + s.v * (
     const x = lorzX(t), k = easeOut(clamp((t - K.climbed) / .35));
     const onFoot = V(x, RA.y(x, rz(x)), rz(x) - 1.3), inCar = seat(RA.car3, true);
     RA.lorz.position.copy(onFoot.lerp(inCar, k)); RA.lorz.userData.noBlob = k > .5;
-    act(RA.lorz, t, { expr: t < K.climbed ? 'worried' : 'smug', pose: t < K.rode ? 'idle' : 'wave', hop: { t0: K.climbed, h: .15 } });
+    act(RA.lorz, t, { expr: t < K.climbed ? 'exhausted' : 'proud', pose: t < K.rode ? 'idle' : 'wave', hop: { t0: K.climbed, h: .15 } });
     runCam(rig, T); post(t, 'lorz2');
     return { focus: RA.car3.getWorldPosition(V(0, 0, 0)).add(V(0, 1.2, 0)), fx: ROAD_FX };
   }, { name: 'lorz2' });
@@ -334,8 +334,8 @@ const lorzIn = t => { const u = clamp((t - K.jogged + .3) / 2.4); return V(lerp(
   const rig = DR.follow(lorzIn, t0, { offset: [-1.5, 1.5, 4.2], offset1: [-.5, 2.0, 5.2], look: [0, 1.2, 0], fov: 46, lead: .1, dur: K.andL - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = t > K.crowd ? 1 : .3;
-    const p = lorzIn(t); act(SA.lorz, t, { walk: { from: [lorzIn(t - .05).x, lorzIn(t - .05).z], to: [p.x, p.z], t0: t - .05, t1: t, run: true, cadence: 2.4 }, expr: 'smug', pose: t < K.cheered ? 'idle' : 'raise' });
-    DR.crowdAct(act, SA.crowd, t, { expr: ['happy', 'laugh'], cheer: t > K.crowd }); DR.crowdAct(act, SA.rail, t, { expr: 'laugh', cheer: t > K.crowd });
+    const p = lorzIn(t); act(SA.lorz, t, { walk: { from: [lorzIn(t - .05).x, lorzIn(t - .05).z], to: [p.x, p.z], t0: t - .05, t1: t, run: true, cadence: 2.4 }, expr: t < K.cheered ? 'smug' : 'proud', pose: t < K.cheered ? 'idle' : 'raise', pump: { hz: 1.3 } });
+    DR.crowdAct(act, SA.crowd, t, { expr: ['excited', 'laugh', 'happy'], cheer: t > K.crowd }); DR.crowdAct(act, SA.rail, t, { expr: ['laugh', 'excited'], cheer: t > K.crowd });
     runCam(rig, T); post(t, 'stadL1');
     return { focus: headOf(SA.lorz), fx: STAD_FX };
   }, { name: 'stadL1' });
@@ -347,8 +347,8 @@ const lorzIn = t => { const u = clamp((t - K.jogged + .3) / 2.4); return V(lerp(
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = 1;
     SA.lorz.position.set(.8, 0, -17.3);
-    act(SA.lorz, t, { expr: t < K.gold ? 'happy' : 'smug', pose: t < K.gold ? 'raise' : 'hips', gaze: 'R' });
-    act(SA.official, t, { expr: 'happy', pose: t < K.gold ? 'gesture' : 'hold_out', gaze: 'L' });
+    act(SA.lorz, t, { expr: t < K.gold ? 'excited' : 'proud', pose: t < K.gold ? 'raise' : 'hips', pump: { hz: 1.3 }, gaze: 'R' });
+    act(SA.official, t, { expr: t < K.gold ? 'happy' : 'excited', pose: t < K.gold ? 'clap' : 'hold_out', pump: { hz: 2.4 }, gaze: 'L' });
     DR.crowdAct(act, SA.rail, t, { expr: 'laugh', cheer: true });
     runCam(rig, T); post(t, 'stadL2');
     return { focus: headOf(SA.lorz), fx: STAD_FX };
@@ -363,8 +363,8 @@ const lorzIn = t => { const u = clamp((t - K.jogged + .3) / 2.4); return V(lerp(
   const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.06, dur: 1, ease: R.ease.inOutSine }) }, { at: K.carB - t0 - .32, rig: R.flyTo(A, B, { dur: .3, ease: R.ease.inOutExpo || R.ease.inOutSine, drift: .02 }) }]);
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = 0;
-    act(boy, t, { expr: t < K.spotted ? 'neutral' : 'shocked', pose: t < K.spotted ? 'idle' : 'point', hop: { t0: K.spotted, h: .08 }, gaze: 'R' });
-    DR.crowdAct(act, SA.rail.filter(c => c !== boy), t, { expr: t < K.spotted + .1 ? 'neutral' : 'shocked', pose: t < K.spotted + .1 ? null : 'cheeks', hopAt: K.spotted + .1 });
+    act(boy, t, { expr: t < K.spotted ? 'suspicious' : 'shocked', pose: t < K.spotted ? 'idle' : 'point', pump: { hz: 2.2 }, hop: { t0: K.spotted, h: .08 }, gaze: 'R' });
+    DR.crowdAct(act, SA.rail.filter(c => c !== boy), t, { expr: t < K.spotted + .1 ? 'happy' : ['shocked', 'disgusted', 'surprised'], pose: t < K.spotted + .1 ? null : 'cheeks', hopAt: K.spotted + .1 });
     runCam(rig, T); post(t, 'busted');
     return { focus: T < K.carB - t0 ? headOf(boy) : V(40, 1, 2.5), fx: STAD_FX };
   }, { name: 'busted' });
@@ -377,9 +377,9 @@ const cH = t => ({ x0: hicksX(K.real) + 1.4, t0: K.real, v: 1.6, lane: 2.6 });
   const rig = DR.follow(t => W(ROAD, hicksX(t), 0, rz(hicksX(t))), t0, { offset: [3.8, 1.3, -4.2], offset1: [3.0, 1.1, -3.4], look: [0, 1.2, .8], fov: 48, lead: .2, dur: K.his - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'road');
-    const x = hicksX(t); act(RA.hicks, t, { walk: { from: [hicksX(t - .05), rz(x)], to: [x, rz(x)], t0: t - .05, t1: t, run: true, cadence: t < K.fading ? 2.4 : 1.7 }, expr: t < K.fading ? 'worried' : 'sleepy', lean: t > K.fading ? 8 : 0 });
+    const x = hicksX(t); act(RA.hicks, t, { walk: { from: [hicksX(t - .05), rz(x)], to: [x, rz(x)], t0: t - .05, t1: t, run: true, cadence: t < K.fading ? 2.4 : 1.7 }, expr: t < K.fading ? 'exhausted' : 'dizzy', lean: t > K.fading ? 8 : 0 });
     RA.hicks.position.y = RA.y(x, rz(x));
-    carOnRoad(RA.car1, t, cH(t)); RA.tr1.position.copy(seat(RA.car1)); RA.tr1.userData.noBlob = true; act(RA.tr1, t, { expr: 'worried', pose: 'point', gaze: 'R' });
+    carOnRoad(RA.car1, t, cH(t)); RA.tr1.position.copy(seat(RA.car1)); RA.tr1.userData.noBlob = true; act(RA.tr1, t, { expr: 'determined', pose: 'point', pump: { hz: 1.8 }, gaze: 'R' });
     runCam(rig, T); post(t, 'hicks1');
     return { focus: headOf(RA.hicks), fx: ROAD_FX };
   }, { name: 'hicks1' });
@@ -393,8 +393,8 @@ VFX.emphasis(K.fading + .05, W(ROAD, hicksX(K.fading), 2.1, rz(hicksX(K.fading))
   shot(t0, (T, t) => {
     reset(t, 'road');
     RA.tr1.position.set(-10.9, RA.y(-10.9, rz(-10) + 1.5), rz(-10) + 1.5); RA.tr2.position.set(-9.4, RA.y(-9.4, rz(-9) + 1.9), rz(-9) + 1.9);
-    act(RA.tr1, t, { expr: t < K.rat ? 'happy' : 'smug', pose: t < K.egg ? 'think' : 'hold_out', talk: null, hop: { t0: K.fix, h: .05 } });
-    act(RA.tr2, t, { expr: t < K.poison ? 'neutral' : 'worried', pose: t < K.brandy ? 'idle' : 'hold_out', gaze: 'L' });
+    act(RA.tr1, t, { expr: t < K.rat ? 'suspicious' : 'smug', pose: t < K.egg ? 'think' : 'hold_out', talk: null, hop: { t0: K.fix, h: .05 } });
+    act(RA.tr2, t, { expr: t < K.poison ? 'determined' : 'scared', pose: t < K.brandy ? 'idle' : 'hold_out', gaze: 'L' });
     runCam(rig, T); VFX.applyCam(cam, VFX.zoomPunch(t, K.rat, { amount: .05, hold: .4, release: .5 }));
     post(t, 'fix');
     return { focus: W(ROAD, -10.2, 1.4, rz(-10) + 1.5), fx: ROAD_FX };
@@ -411,7 +411,7 @@ VFX.emphasis(K.fading + .05, W(ROAD, hicksX(K.fading), 2.1, rz(hicksX(K.fading))
     u.tint.value.set(1.07 + .12 * trip * Math.sin(t * 5), 1.0 + .1 * trip * Math.sin(t * 4 + 2), .9 + .18 * trip * Math.sin(t * 3 + 4)); u.sat.value = 1.3 + .4 * trip;
     const wob = trip * Math.sin(t * 4.2);
     RA.hicks.position.set(-4 + .35 * wob, RA.y(-4, rz(-4)), rz(-4) + .25 * Math.sin(t * 2.1) * trip);
-    act(RA.hicks, t, { expr: t < K.stimulant ? 'sleepy' : t < K.hallucinated ? 'shocked' : 'laugh', pose: t < K.stimulant ? 'idle' : t < K.staggered ? 'raise' : 'shrug', lean: 14 * wob, hop: { t0: K.stimulant, h: .1 } });
+    act(RA.hicks, t, { expr: t < K.stimulant ? 'exhausted' : t < K.hallucinated ? 'excited' : 'dizzy', pose: t < K.stimulant ? 'idle' : t < K.staggered ? 'raise' : 'shrug', pump: { hz: 2 }, lean: 14 * wob, hop: { t0: K.stimulant, h: .1 } });
     runCam(rig, T, { roll: .09 * trip * Math.sin(t * 3.1) }); post(t, 'trippy');
     return { focus: headOf(RA.hicks), fx: ROAD_FX };
   }, { name: 'trippy' });
@@ -425,11 +425,11 @@ const hicksIn = t => lerp(7, -1.6, clamp((t - K.andH + .2) / 1.8));
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = t > K.goldH ? 1 : .5;
     const x = hicksIn(t); SA.hicks.position.set(x, .12 + .05 * Math.sin(t * 9), -16); SA.tr1.position.set(x + .1, 0, -15.3); SA.tr2.position.set(x + .1, 0, -16.7);
-    act(SA.hicks, t, { expr: t < K.goldH ? 'sleepy' : 'laugh', pose: t < K.goldH ? 'idle' : 'raise', lean: t < K.goldH ? 10 * Math.sin(t * 3) : 0 });
-    act(SA.tr1, t, { expr: 'worried', pose: 'carry', lean: 6 }); act(SA.tr2, t, { expr: 'worried', pose: 'carry', lean: -6 });
+    act(SA.hicks, t, { expr: t < K.goldH ? 'dizzy' : 'proud', pose: t < K.goldH ? 'idle' : 'raise', lean: t < K.goldH ? 10 * Math.sin(t * 3) : 0 });
+    act(SA.tr1, t, { expr: 'determined', pose: 'carry', lean: 6 }); act(SA.tr2, t, { expr: 'exhausted', pose: 'carry', lean: -6 });
     const brk = clamp((x - 0) / -.6); SA.tape.visible = brk < 1; SA.tape.scale.set(1, 1, 1 - .5 * brk);
-    DR.crowdAct(act, SA.rail, t, { expr: t > K.goldH ? 'laugh' : 'worried', cheer: t > K.goldH, pose: t > K.goldH ? null : 'cheeks' });
-    act(SA.official, t, { expr: t > K.goldH ? 'happy' : 'shocked', pose: t > K.goldH ? 'hold_out' : 'cheeks' });
+    DR.crowdAct(act, SA.rail, t, { expr: t > K.goldH ? ['laugh', 'excited'] : ['worried', 'scared'], cheer: t > K.goldH, pose: t > K.goldH ? null : 'cheeks' });
+    act(SA.official, t, { expr: t > K.goldH ? 'excited' : 'surprised', pose: t > K.goldH ? 'hold_out' : 'cheeks' });
     runCam(rig, T); post(t, 'carried');
     return { focus: headOf(SA.hicks), fx: STAD_FX };
   }, { cut: true, name: 'carried' });
@@ -442,7 +442,7 @@ const hicksIn = t => lerp(7, -1.6, clamp((t - K.andH + .2) / 1.8));
   shot(t0, (T, t) => {
     reset(t, 'orch'); OA.car.position.set(-40, 0, 7.6);
     OA.carvLane.position.set(1.8, 0, 7.4);
-    act(OA.carvLane, t, { expr: t < K.money ? 'happy' : t < K.gambling ? 'shocked' : 'worried', pose: t < K.money ? 'gesture' : t < K.gambling ? 'cheeks' : 'shrug', hop: { t0: K.money, h: .08 } });
+    act(OA.carvLane, t, { expr: t < K.money ? 'excited' : t < K.gambling ? 'shocked' : 'scared', pose: t < K.money ? 'gesture' : t < K.gambling ? 'cheeks' : 'shrug', hop: { t0: K.money, h: .08 } });
     runCam(rig, T); post(t, 'carv1');
     return { focus: headOf(OA.carvLane), fx: ORCH_FX };
   }, { name: 'carv1' });
@@ -458,7 +458,7 @@ const hicksIn = t => lerp(7, -1.6, clamp((t - K.andH + .2) / 1.8));
     const x = Math.min(cO.stop, cO.x0 + cO.v * (t - t0) * (1 - .5 * clamp((t - t0 - 2) / 1))); OA.car.position.set(x, 0, 7.6); OA.car.userData.wheels.forEach(w => w.rotation.z = -x / w.userData.r);
     OA.driver.position.copy(OA.car.localToWorld(V(.05, .5, .25)).sub(OA.car.parent.getWorldPosition(V(0, 0, 0)))); OA.driver.userData.noBlob = true; act(OA.driver, t, { expr: 'happy', pose: 'wave' });
     OA.carvLane.position.set(2.6, 0, 9.6);
-    act(OA.carvLane, t, { expr: t < K.saint2 ? 'smug' : t < K.cutoff ? 'happy' : 'shocked', pose: t < K.ran ? 'point' : t < K.cutoff ? 'idle' : 'cheeks', hop: { t0: K.cutoff, h: .1 } });
+    act(OA.carvLane, t, { expr: t < K.saint2 ? 'determined' : t < K.cutoff ? 'excited' : 'shocked', pose: t < K.ran ? 'point' : t < K.cutoff ? 'idle' : 'cheeks', hop: { t0: K.cutoff, h: .1 } });
     runCam(rig, T); post(t, 'carv2');
     return { focus: headOf(OA.carvLane), fx: ORCH_FX };
   }, { name: 'carv2' });
@@ -469,7 +469,7 @@ const hicksIn = t => lerp(7, -1.6, clamp((t - K.andH + .2) / 1.8));
   const rig = DR.revolve(W(ORCH, .8, 0, .8), { r: 6, r1: 3.6, h: 1.0, h1: 1.5, a0: -.6, a1: .5, fov: 46, dur: K.took - t0 + .3, lookY: 1.3 });
   shot(t0, (T, t) => {
     reset(t, 'orch');
-    act(OA.carv, t, { expr: t < K.ate ? 'happy' : t < K.cramps2 ? 'laugh' : 'worried', pose: t < K.ate ? 'point' : t < K.cramps2 ? 'pinch' : 'cheeks', talk: t > K.ate && t < K.cramps2 ? [[K.ate, K.cramps2]] : null, hop: { t0: K.cramps2, h: .08 }, shake: { t0: K.cramps2, t1: K.cramps2 + .6, amp: .012, hz: 12 } });
+    act(OA.carv, t, { expr: t < K.ate ? 'excited' : t < K.cramps2 ? 'laugh' : 'disgusted', pose: t < K.ate ? 'point' : t < K.cramps2 ? 'pinch' : 'cheeks', talk: t > K.ate && t < K.cramps2 ? [[K.ate, K.cramps2]] : null, hop: { t0: K.cramps2, h: .08 }, shake: { t0: K.cramps2, t1: K.cramps2 + .6, amp: .012, hz: 12 } });
     if (t > K.ate && t < K.cramps2) OA.apple.position.copy(OA.carv.position).add(V(.35, 1.3, .2));
     runCam(rig, T); post(t, 'apples');
     return { focus: headOf(OA.carv), fx: ORCH_FX };
@@ -513,7 +513,7 @@ function dogsRun(t) { RA.dogs.forEach((d, i) => { if (t < K.chased - .6) return;
   const rig = DR.follow(t => roadW(tayP(t)), t0, { offset: [3.5, 2.0, -3.0], offset1: [5.5, 2.8, -6], look: [-1.2, .8, 0], fov: 50, lead: .2, dur: K.only - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'road');
-    const p = tayP(t), q = tayP(t - .05); act(RA.tay, t, { walk: { from: [q.x, q.z], to: [p.x, p.z], t0: t - .05, t1: t, run: true, cadence: 3.6 }, expr: t < K.dogs ? 'worried' : 'shocked', pose: 'cheeks' }); RA.tay.position.y = RA.y(p.x, p.z);
+    const p = tayP(t), q = tayP(t - .05); act(RA.tay, t, { walk: { from: [q.x, q.z], to: [p.x, p.z], t0: t - .05, t1: t, run: true, cadence: 3.6 }, expr: t < K.dogs ? 'surprised' : 'scared', pose: t < K.dogs ? 'idle' : 'cheeks' }); RA.tay.position.y = RA.y(p.x, p.z);
     dogsRun(t);
     runCam(rig, T); VFX.applyCam(cam, VFX.screenShake(t, [K.dogs], { amp: .008 })); post(t, 'chase');
     return { focus: headOf(RA.tay), fx: ROAD_FX };
@@ -526,7 +526,7 @@ function dogsRun(t) { RA.dogs.forEach((d, i) => { if (t < K.chased - .6) return;
   const rig = DR.arcMove(A, B, { arc: 2, rise: 1, dur: K.its - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = .3;
-    for (const [c, x0, sp] of [[SA.lorz, 18, .9], [SA.hicks, 10, .7], [SA.tr1, 24, .8]]) { const x = x0 - sp * (t - t0) * 2; act(c, t, { walk: { from: [x + .2, -16], to: [x, -16], t0: t - .05, t1: t, run: false }, expr: 'sleepy' }); }
+    for (const [c, x0, sp] of [[SA.lorz, 18, .9], [SA.hicks, 10, .7], [SA.tr1, 24, .8]]) { const x = x0 - sp * (t - t0) * 2; act(c, t, { walk: { from: [x + .2, -16], to: [x, -16], t0: t - .05, t1: t, run: false, cadence: 1.8 }, expr: 'exhausted' }); }
     DR.crowdAct(act, SA.crowd, t, { expr: ['neutral', 'happy'], hopAt: K.fourteen });
     runCam(rig, T); post(t, 'end1');
     return { focus: V(0, 2, -16), fx: STAD_FX };
@@ -538,7 +538,7 @@ function dogsRun(t) { RA.dogs.forEach((d, i) => { if (t < K.chased - .6) return;
   const rig = DR.revolve(V(0, 0, -12), { r: 22, r1: 34, h: 6, h1: 22, a0: -.5, a1: .25, fov: 50, dur: DUR - t0 + .2, lookY: 3 });
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = .5;
-    DR.crowdAct(act, SA.crowd, t, { expr: ['happy', 'laugh'], cheer: true }); DR.crowdAct(act, SA.rail, t, { expr: 'laugh', cheer: true });
+    DR.crowdAct(act, SA.crowd, t, { expr: ['excited', 'laugh', 'happy'], cheer: true }); DR.crowdAct(act, SA.rail, t, { expr: ['laugh', 'excited'], cheer: true });
     runCam(rig, T); post(t, 'end2');
     return { focus: 28, fx: STAD_FX };
   }, { name: 'end2' });

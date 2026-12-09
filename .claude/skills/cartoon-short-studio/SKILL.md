@@ -1,6 +1,6 @@
 ---
 name: cartoon-short-studio
-description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S06 (chess Turk, Carrington telegram, Roman concrete, walking moai, 1904 marathon). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S06 (+S06 motion pass) (chess Turk, Carrington telegram, Roman concrete, walking moai, 1904 marathon). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
 ---
 
 # Cartoon short studio (repo engine, low-poly cast)
@@ -96,6 +96,28 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   automatic). Give every character a reaction on each stressed word: expr change, `hop:{t0,h}`, `shake:{t0,t1}`,
   `lean`, `talk: TALK` for the "speaker", `gaze` toward the event. Props act on the key word too (door opens, egg
   pops, lamp lights). Background people react staggered (0.07 s × index).
+- **Body + face motion (user S07: "better leg/arm movement, more and smoother, more facial expressions")** — the
+  engine does most of it; the episode must USE it:
+  - Legs: any `walk:{..}` now drives an 8-phase gait (`g0-g7` walk, `r0-r7` run with knee lift, toe tilt and a flight
+    phase). With `pose:'idle'` the arms swing opposite the legs (run = bent pumping arms) automatically. Runners keep
+    `pose:'idle'` unless the beat needs a gesture (`cheeks`, `raise`); `walk.classic:true` restores the old 3 frames.
+  - Arms: every authored pose change gets a 4-frame eased in-between with overshoot (`A>B.k` keys, `tween:false` off).
+    Cyclic arm loops: `wave` always flaps; `pump:{hz}` makes raise/point/fists/clap/gesture/shrug/laugh oscillate with
+    their partner pose (POSE_CYCLE in cast.js: raise2, point2, fists2, clap2, gesture3, shrug2, wave2); a talker on
+    `idle` gets auto gestures on stressed words (`gest:false` off) and gesture/point/shrug loop while talking.
+    Give each principal ≥1 pose change per shot and a `pump` on excited beats (cheer, point at the car, clap).
+  - Faces: 18 expressions. Classic: neutral happy laugh smug angry worried sad sleepy shocked. New (lowpoly): excited
+    (sparkle eyes, open grin, stars), surprised (round eyes, small o), scared (tiny pupils, clenched wobble mouth,
+    sweat), determined (lids down, tight mouth), exhausted (droopy lids, tongue out, sweat both sides), dizzy (spiral
+    eyes that spin, orbiting stars), suspicious (slit eyes, cocked brow), proud (closed smiling eyes, sparkle),
+    disgusted (squint + wavy mouth). Talkers flash brows on stressed words (`brows:false` off). Pick the most
+    SPECIFIC face per beat (runner = determined → exhausted, poisoned = dizzy, caught = scared, winner = proud) and
+    mix 2-3 faces in crowds (`expr:['excited','laugh','happy']`) — never one face for a whole group.
+  - Crowds: crowdAct pumps arms in time with cheering hops and lets idle crowds fidget (idle/hips/think/gesture every
+    2.5-5 s); crowd cards run in `lod` mode (3-level blends, 2-frame tweens, lite blinks).
+  - Check new card art first: `node .claude/skills/cartoon-short-studio/scripts/cards_sheet.mjs out.png <role>...`.
+  - Texture budget: S06 went 513 → ~1150 looks; core.js builds textures lazily, one worker page peaks ~5 GB — fine for
+    4 workers at 16 GB. Check `cards N` in the `--still` output; if > 1600, give big crowds `lod` + fewer expr mixes.
 - **Camera tools** (`engine3d/camrig.js` as R): `R.frameAt(point,{size,frac,fov,yaw,dy,screen})`,
   `R.frameChar` via the world.js helper `fc(pos,h,{size:'mcu'|'ms'|'cu'|'fs'|'ws', yaw, x, eyeY, height, fov})`, `dolly({from,look,fov0,scale,dur,ease})`, `flyTo(A,B,{dur,ease,drift})`,
   `chain([{at,rig}])`, `orbit({center,radius,a0,a1,…})`, `state(pos,look,fov)`, layers `R.dutch(t,ang,t0,dur)`;

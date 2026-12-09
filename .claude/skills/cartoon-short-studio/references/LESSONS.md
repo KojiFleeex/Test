@@ -72,6 +72,15 @@
 32. Dust/smoke the colour of the ground disappears: darker fill + ink, size ≥ 1.2 m, rise ≥ 1 m (vfx.dustTrail default).
 33. Hitch-hiker / bystander must stand between the lane and the camera, never behind the vehicle that stops.
 
+34. Pose blends are keys too: `A>B.k` in the pose field; HANDS[...] resolves them (Proxy), so props parented to a hand
+    follow tweens. Unknown base pose names fall back to idle silently — check spelling in POSES (cast.js).
+35. A cyclic arm loop on every crowd card × every role × expr mix multiplied looks 3x (513 → 1540 in S06); `lod`
+    blends (3 levels) brought it to ~1150. Count with a keys dump (page import of core.js `missingCards`).
+36. Eager card canvases cost ~2 MB per look per worker; lazy texOf() in core.js (decode up front, canvas on first
+    setLook) keeps 4 workers inside 16 GB.
+37. Contact sheet for new card art: node script importing cast.js (setCastStyle('lowpoly')) → data-URI <img> grid →
+    playwright screenshot; check gait phases 0-7 in one row before rendering (S07 run arms first looked like wings).
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

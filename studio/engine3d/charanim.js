@@ -23,7 +23,7 @@
 // }
 // Returns { key, landed } and calls card.setLook(key).
 
-import { cardKey, HANDS } from './cast.js';
+import { cardKey, HANDS, POSE_CYCLE } from './cast.js';
 
 const TAU = Math.PI * 2;
 export const FPS = 30;
@@ -90,7 +90,8 @@ export function blinkAt(t, seed = 0, mode = 'full', extra = []) {
 // highest at the passing pose; head sway ~1% H. Leg frames: w1 (contact/stride) -> w2 (left up) -> w1 -> w3 (right up).
 // Run: alternate w2/w3 only, cadence ~4, bob 6% H, lean 8° into travel.
 export function walkPhase(t, t0, cadence = 2.2) { return Math.max(0, t - t0) * cadence; } // in steps
-export function walkLegs(steps, run = false) {
+export function walkLegs(steps, run = false, classic = false) {
+  if (!classic) return (run ? 'r' : 'g') + (Math.floor(steps * 4 + 1e-6) % 8);   // S07: 8-phase gait (one cycle = 2 steps)
   const q = Math.floor(steps * 2) % 4; // two leg frames per step
   if (run) return Math.floor(steps) % 2 ? 'w3' : 'w2';
   return ['w1', 'w2', 'w1', 'w3'][q];
@@ -158,12 +159,21 @@ export function arc(t, t0, dur, from, to, h = 1.0) {
 // long (stressed) words. Change times are recorded per (shot, card) while frames are evaluated in time order
 // (page.html dry pass runs 0..dur first, so every worker sees the same history -> deterministic).
 const HIST = new Map();
-function changeTime(card, t, sig) {
-  const k = (globalThis.__shotId ?? '') + '|' + (card.name || card.role || card.uuid);
+function changeTime(card, t, sig, ns = '') {   // -> { t, from } of the latest change of sig at or before t (from = previous sig)
+  const k = (globalThis.__shotId ?? '') + '|' + (card.name || card.role || card.uuid) + ns;
   let h = HIST.get(k); if (!h) { h = { sig, tl: t, ch: [] }; HIST.set(k, h); return null; }
-  if (t > h.tl + 1e-4) { if (sig !== h.sig) { h.ch.push(t); h.sig = sig; } h.tl = t; }
-  let tc = null; for (const c of h.ch) if (c <= t + 1e-6) tc = c; else break;
+  if (t > h.tl + 1e-4) { if (sig !== h.sig) { h.ch.push({ t, from: h.sig }); h.sig = sig; } h.tl = t; }
+  let tc = null; for (const c of h.ch) if (c.t <= t + 1e-6) tc = c; else break;
   return tc;
+}
+// arm blend 'A>B.k' (k tenths) quantized to q levels so cycles stay cheap in textures
+function blendKey(a, b, k, q = 5) { k = Math.round(clamp(k, 0, 1.2) * (q - 1)) / (q - 1); if (k <= 0) return a; if (Math.abs(k - 1) < 1e-6) return b; return `${a}>${b}.${Math.round(k * 10)}`; }
+const TALK_GEST = ['gesture', 'gesture3', 'shrug', 'gesture2', 'hold_out', 'point'];
+function strongWordAt(t, hold = .85) {   // latest stressed narrator word (>=6 letters) whose onset is within `hold` s
+  const W = globalThis.__WORDS; if (!W) return null;
+  let lo = 0, hi = W.length - 1, i = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (W[m].start <= t) { i = m; lo = m + 1; } else hi = m - 1; }
+  for (let j = i; j >= 0 && t - W[j].start < hold; j--) if ((W[j].w || '').replace(/[^a-z]/gi, '').length >= 6) return { w: j, d: t - W[j].start };
+  return null;
 }
 function wordBeat(t) {   // narrator word onsets (timeline.json) -> { d: s since onset, w: word index, strong }
   const W = globalThis.__WORDS; if (!W) return null;
@@ -195,7 +205,7 @@ export function act(card, t, s = {}) {
     card.position.z = w.from[1] + (w.to[1] - w.from[1]) * u;
     if (moving) {
       const st = walkPhase(t, t0, cad);
-      legs = walkLegs(st, w.run);
+      legs = walkLegs(st, w.run, w.classic);
       dy += walkBob(st, H, w.run ? .06 : (w.bob ?? .047));
       rz += .02 * Math.sin(Math.PI * st) - (w.run ? .14 : .03) * Math.sign(w.to[0] - w.from[0] || 0);
     }
@@ -203,7 +213,21 @@ export function act(card, t, s = {}) {
   }
   if (s.idle !== false) { const o = idleOffsets(t, seed, H); sy *= o.sy; rz += o.rz; dx += o.x; if (!s.walk) rz += weightShift(t, seed); }
   // snap-change overshoot on any pose/expression switch (+ blink on the change)
-  const tc = s.alive === false ? null : changeTime(card, t, expr + '|' + pose);
+  // --- S07 arms: talk gestures, cyclic arm animation, eased pose tweens ---
+  const talkingNow = talkingAt(t, s.talk) != null;
+  if (talkingNow && pose === 'idle' && !s.walk && s.gest !== false) { const b = strongWordAt(t); if (b) pose = TALK_GEST[(b.w + seed) % TALK_GEST.length]; }
+  const basePose = pose;
+  const ch = s.alive === false ? null : changeTime(card, t, expr + '|' + basePose);
+  const tc = ch ? ch.t : null;
+  const cyc = s.cycle === false ? null : (s.cycle || (POSE_CYCLE[pose] && (pose === 'wave' || s.pump || (talkingNow && /^(gesture|shrug|point)$/.test(pose))) ? { b: POSE_CYCLE[pose] } : null));
+  if (cyc) {   // A<->B arm loop: wave ~2.6 Hz, pumps follow s.pump hz, talking hands ~1.6 Hz
+    const hz = cyc.hz ?? (pose === 'wave' ? 2.6 : s.pump ? (s.pump.hz ?? 1.7) : 1.6), ph0 = cyc.ph ?? (s.pump?.ph ?? hash(seed) * TAU);
+    pose = blendKey(pose, cyc.b, .5 - .5 * Math.cos(TAU * hz * t + ph0), cyc.q ?? (s.lod ? 3 : 5));
+  }
+  if (ch && t - tc < .14 && s.tween !== false) {   // 4-frame eased in-between from the previous pose (+ small overshoot)
+    const from = ch.from.split('|')[1], to = basePose;
+    if (from && from !== to) { const fr = Math.floor((t - tc) * FPS + 1e-6); pose = blendKey(from, to, (s.lod ? [.5, .5, 1, 1] : [.3, .68, 1.08, 1])[fr] ?? 1, 26); }
+  }
   let tcBlink = null;
   if (tc != null && t - tc < .4) { const u = t - tc, a = u < .066 ? -.06 * Math.sin(Math.PI * u / .066) : .13 * Math.exp(-(u - .066) * 10) * Math.cos((u - .066) * 26); sx *= 1 - a * .8; sy *= 1 + a; dy += H * .018 * Math.exp(-u * 9) * Math.sin(Math.min(Math.PI, u * 18)); rz += (hash(tc * 7.1 + seed) < .5 ? -1 : 1) * .05 * Math.exp(-u * 8) * Math.sin(u * 20); tcBlink = tc; }
   // pose-switch anticipation: damped squash/stretch for 0.25 s after punch.t0
@@ -215,7 +239,8 @@ export function act(card, t, s = {}) {
     const b = wordBeat(t); if (b) { const k = Math.sin(Math.PI * Math.min(1, b.d / .3)) * (b.strong ? 1.6 : 1); dy -= H * .010 * k; sy *= 1 - .012 * k; rz += (b.w % 2 ? 1 : -1) * .035 * k; } }
 
   // blink (overrides gaze)
-  if (s.blink !== false && expr !== 'laugh' && expr !== 'sleepy') { const b = blinkAt(t, seed, s.blinkMode || 'full', tcBlink != null ? [...(s.blinkAt || []), tcBlink] : (s.blinkAt || [])); if (b) eyes = b; }
+  if (tStart != null && !eyes && s.brows !== false) { const b = wordBeat(t); if (b && b.strong && b.d < .26) eyes = 'B'; }   // brow flash on stressed words
+  if (s.blink !== false && !/^(laugh|sleepy|proud|dizzy)$/.test(expr)) { const b = blinkAt(t, seed, s.blinkMode || 'full', tcBlink != null ? [...(s.blinkAt || []), tcBlink] : (s.blinkAt || [])); if (b) eyes = b; }
   if (eyes && mouth && (eyes === 'half' || eyes === 'closed')) mouth = 'S'; // fewer combos while blinking
 
   if (s.lean != null) { const L = typeof s.lean === 'number' ? { deg: s.lean } : s.lean; const k = L.t0 != null ? ease((t - L.t0) / (L.dur || .2)) : 1; rz -= k * L.deg * Math.PI / 180; }
@@ -227,7 +252,7 @@ export function act(card, t, s = {}) {
   if (s.turn) { const u = clamp((t - s.turn.t0) / (s.turn.dur || .13)); const c = Math.cos(Math.PI * u); flip *= c >= 0 ? 1 : -1; sx *= Math.max(.08, Math.abs(c)); }
 
   // secondary 2-phase fx (refs: steam puffs re-emitted every 8-10 frames ≈3.5 Hz; sweat/laugh lines similar)
-  if (s.fx !== false && /^(angry|worried|laugh|shocked)$/.test(expr)) fx = (Math.floor(t * 7 + hash(seed) * 2) % 2) ? '2' : '';
+  if (s.fx !== false && /^(angry|worried|laugh|shocked|excited|proud|dizzy|exhausted|scared)$/.test(expr)) fx = (Math.floor(t * 7 + hash(seed) * 2) % 2) ? '2' : '';
 
   card.position.x += dx; card.position.y += dy; card.position.z += dz;
   card.rotation.z += rz;
