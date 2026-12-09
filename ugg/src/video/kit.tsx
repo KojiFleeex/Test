@@ -27,9 +27,13 @@ export const Pop: React.FC<{at?: number; x: number; y: number; children: React.R
 };
 
 // ---------- Krog placed by feet ----------
-export const Krog: React.FC<{x: number; y: number; h: number; talk?: boolean; at?: number; p?: KrogFlatProps}> = ({x, y, h, talk, at = 0, p = {}}) => {
+export const Krog: React.FC<{x: number; y: number; h: number; talk?: boolean; at?: number; p?: KrogFlatProps; alt?: {at: number; p: KrogFlatProps}}> = ({x, y, h, talk, at = 0, p: p0 = {}, alt}) => {
 	const f = useCurrentFrame();
-	const s = usePop(at, 13);
+	const swapped = alt && f >= alt.at;
+	const p = swapped ? {...p0, ...alt!.p} : p0;
+	const s0 = usePop(at, 13);
+	const s1 = usePop(alt?.at ?? 0, 9);
+	const s = swapped ? 0.85 + 0.15 * s1 : s0;
 	const w = (h * 600) / 700;
 	const blink = f % 96 < 4 ? 1 : 0;
 	const mouth = talk && Math.floor(f / 4) % 2 === 0 ? 'open' : p.mouth;
@@ -68,7 +72,7 @@ export const Word: React.FC<{text: string; x?: number; y: number; at?: number; s
 };
 
 export const Ground: React.FC<{y?: number}> = ({y = 1000}) => (
-	<div style={{position: 'absolute', left: -20, right: -20, top: y, bottom: -20, background: '#EFE6B8', borderTop: `${LW}px solid ${INK}`}} />
+	null
 );
 
 // ---------- props (all drawn in their own little svg, origin = bottom centre) ----------

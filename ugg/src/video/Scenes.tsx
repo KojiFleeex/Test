@@ -31,12 +31,14 @@ const H1: React.FC<SP> = ({d}) => (
 				</Pop>
 			</React.Fragment>
 		))}
-		<Krog x={960} y={990} h={600} p={{left: 'shrug', right: 'hang', eyes: 'small', mouth: 'flat'}} />
-		<Pop x={1110} y={1000} at={sec(1.6)}>
-			<Rock s={1.1} label="ROCK" />
+		<Pop x={960} y={1000} at={8}><svg width={1600} height={500} style={{overflow: 'visible'}}><path d="M0,500 V200 H260 V120 H420 V260 H640 V60 L760,0 L880,60 V260 H1120 V150 H1300 V230 H1600 V500 Z" fill="#E4D9A6" stroke={INK} strokeWidth={8} /></svg></Pop>
+		{[220, 460, 760, 1160, 1450].map((x, i) => <Pop key={'b' + x} x={x} y={x === 760 ? 560 : 760} at={14 + i * 4}><Fire s={1.8} /></Pop>)}
+		<Krog x={960} y={1300} h={1000} p={{left: 'shrug', right: 'hang', eyes: 'small', mouth: 'flat'}} alt={{at: sec(3), p: {eyes: 'side', brow: 'worried'}}} />
+		<Pop x={1280} y={1060} at={sec(1.6)}>
+			<Rock s={1.4} label="ROCK" />
 		</Pop>
-		<Word text="ROME." y={140} size={130} big color="#C8202A" />
-		<Word text="(on fire)" y={250} at={sec(3.2)} size={80} />
+		<Word text="rome." x={330} y={120} size={110} />
+		<Word text="(on fire)" x={1600} y={120} at={sec(3.2)} size={90} />
 	</Stage>
 );
 
@@ -48,13 +50,13 @@ const H2: React.FC<SP> = ({d}) => {
 			<Ground y={960} />
 			<Pop x={300} y={965}><Column h={400} /></Pop>
 			<Pop x={300} y={600}><Fire /></Pop>
-			<Krog x={1580} y={990} h={520} p={{eyes: 'side', brow: 'worried', mouth: 'flat', flip: true}} />
+			<Krog x={1650} y={1380} h={900} p={{eyes: 'side', mouth: 'flat', flip: true}} alt={{at: Math.round(d * 0.6), p: {eyes: 'small'}}} />
 			<div style={{position: 'absolute', left: x, top: 960, transform: `translate(-50%,-100%) translateY(${Math.abs(Math.sin(f / 3)) * -30}px) rotate(${8 + boil(f, 3)}deg)`}}>
-				<div style={{position: 'absolute', left: 130, top: -250}}><Bubble text="FINE!!" w={330} size={90} big /></div>
-				<Roman kind="senator" h={330} mouth="scream" eyes="wide" arm="up" />
-				<div style={{position: 'absolute', left: 30, top: 230}}><Fire s={0.45} /></div>
+				<div style={{position: 'absolute', left: 300, top: -200}}><Bubble text="FINE!!" w={420} size={120} big /></div>
+				<Roman kind="senator" h={600} mouth="scream" eyes="wide" arm="up" />
+				<div style={{position: 'absolute', left: 60, top: 430}}><Fire s={0.8} /></div>
 			</div>
-			<Word text={'"totally fine"'} y={130} at={sec(1.5)} size={90} />
+			
 		</Stage>
 	);
 };
@@ -71,13 +73,13 @@ const H3: React.FC<SP> = ({d}) => {
 						<Pop key={x} x={x} y={965} at={i * 3}><Column h={520} /></Pop>
 					))}
 					<Pop x={1500} y={470} at={12}><Laurel s={2} /></Pop>
-					<Krog x={600} y={990} h={620} p={{eyes: 'wide', brow: 'raised', mouth: 'o'}} />
+					<Krog x={560} y={1350} h={1000} p={{eyes: 'wide', brow: 'raised', mouth: 'o'}} />
 					<Word text="biggest empire" x={1500} y={200} size={90} />
 				</>
 			) : (
 				<>
-					<Krog x={760} y={990} h={620} p={{eyes: 'small', mouth: 'flat'}} />
-					<Pop x={1300} y={900} at={Math.round(d * 0.5) + 2}><Rock s={2} label="ROCK" /></Pop>
+					<Krog x={700} y={1350} h={1000} p={{eyes: 'side', mouth: 'flat'}} />
+					<Pop x={1350} y={900} at={Math.round(d * 0.5) + 2}><Rock s={2} label="ROCK" /></Pop>
 					<Word text="...his rock." x={1300} y={300} at={Math.round(d * 0.5) + 6} size={100} />
 				</>
 			)}
@@ -88,7 +90,7 @@ const H3: React.FC<SP> = ({d}) => {
 const H4: React.FC<SP> = ({d}) => (
 	<Stage d={d}>
 		<Ground y={960} />
-		<Krog x={620} y={990} h={640} talk p={{left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o'}} />
+		<Krog x={560} y={1350} h={1000} talk p={{left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o'}} />
 		<Pop x={1300} y={560} at={4} wiggle={1}>
 			<Bubble text="" w={700} think>
 				<svg width={520} height={260} viewBox="0 0 520 260">
@@ -107,7 +109,8 @@ const H5: React.FC<SP> = ({d}) => {
 	return (
 		<Stage d={d}>
 			<Pop x={960} y={940}><MedMap w={1300} fill={interpolate(f, [10, d * 0.8], [0.02, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Pop>
-			<Word text="1000+ YEARS" y={110} size={120} big color="#C8202A" at={6} />
+			<Word text="1000+ years" y={110} size={120} at={6} />
+			
 			<Krog x={1720} y={1080} h={420} p={{right: 'point', glasses: true, brow: 'raised', mouth: 'open', flip: true}} at={8} />
 		</Stage>
 	);
@@ -121,8 +124,8 @@ const H6: React.FC<SP> = ({d}) => {
 				<Pop x={960} y={800}><MedMap w={1000} crack={interpolate(f, [d * 0.15, d * 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Pop>
 			</div>
 			<Word text="KAPUT." y={120} at={sec(0.6)} size={130} big color="#C8202A" />
-			<Pop x={260} y={1060} at={Math.round(d * 0.5)}><Roman kind="historian" h={300} mouth="scream" eyes="angry" arm="up" /></Pop>
-			<Pop x={1660} y={1060} at={Math.round(d * 0.55)}><Roman kind="historian" h={300} mouth="scream" eyes="angry" arm="up" flip /></Pop>
+			<Pop x={260} y={1060} at={Math.round(d * 0.5)}><Roman kind="historian" h={480} mouth="scream" eyes="angry" arm="up" /></Pop>
+			<Pop x={1660} y={1060} at={Math.round(d * 0.55)}><Roman kind="historian" h={480} mouth="scream" eyes="angry" arm="up" flip /></Pop>
 			<Pop x={420} y={760} at={Math.round(d * 0.55)}><Bubble text="WHY?!" w={260} size={70} /></Pop>
 			<Pop x={1500} y={760} at={Math.round(d * 0.62)}><Bubble text="NO, WHY?!" w={300} size={64} tail="right" /></Pop>
 		</Stage>
@@ -132,7 +135,7 @@ const H6: React.FC<SP> = ({d}) => {
 const H7: React.FC<SP> = ({d}) => (
 	<Stage d={d}>
 		<Ground y={960} />
-		<Krog x={460} y={990} h={600} p={{eyes: 'small', mouth: 'grin', brow: 'raised'}} />
+		<Krog x={460} y={1350} h={1000} p={{eyes: 'small', mouth: 'grin', brow: 'raised'}} alt={{at: sec(3), p: {right: 'thumb'}}} />
 		<Pop x={1460} y={965} at={sec(1.6)}><Column h={480} /></Pop>
 		<Pop x={1600} y={965} at={sec(1.8)}><Column h={480} /></Pop>
 		<Pop x={1530} y={560} at={sec(2)}><Laurel s={2} /></Pop>
@@ -180,7 +183,8 @@ const R1: React.FC<SP> = ({d}) => {
 					</div>
 				</Board>
 			</Pop>
-			<Krog x={330} y={1060} h={620} p={{right: 'point', glasses: true, brow: 'raised', mouth: 'open'}} />
+			<Krog x={330} y={1250} h={900} p={{right: 'point', glasses: true, brow: 'raised', mouth: 'open'}} />
+			{strike >= 1 && <Word text="NOPE" x={1540} y={420} size={140} big color="#C8202A" rot={-12} />}
 			<Word text="FIRST, A FIX." y={130} size={110} big color="#2D6CC0" />
 		</Stage>
 	);
@@ -202,7 +206,7 @@ const R2: React.FC<SP> = ({d}) => {
 			<Word text="476 AD" x={1520} y={760} at={Math.round(d * 0.4)} size={110} big color="#C8202A" />
 			<Word text="the end (West)" x={1520} y={860} at={Math.round(d * 0.45)} size={70} />
 			<Word text="trouble started way earlier" x={1000} y={300} at={Math.round(d * 0.58)} size={90} rot={-3} />
-			<Krog x={260} y={1080} h={430} p={{left: 'scratch', eyes: 'up', brow: 'worried', mouth: 'o'}} />
+			<Krog x={260} y={1250} h={620} p={{left: 'scratch', eyes: 'up', brow: 'worried', mouth: 'o'}} />
 		</Stage>
 	);
 };
@@ -222,20 +226,22 @@ const R4: React.FC<SP> = ({d}) => {
 	const f = useCurrentFrame();
 	const rocks = [0.2, 0.4, 0.58, 0.74];
 	return (
-		<Stage d={d} bg="#4A3A2C">
+		<Stage d={d}>
 			<svg width={1920} height={1080} style={{position: 'absolute'}}>
-				<path d="M0,0 H1920 V240 C1700,300 1500,220 1300,280 C1100,330 900,250 700,290 C500,330 300,250 0,300 Z" fill="#6E5A47" stroke={INK} strokeWidth={10} />
-				<rect x={0} y={960} width={1920} height={120} fill="#6E5A47" stroke={INK} strokeWidth={10} />
+				<path d="M0,0 H1920 V200 C1700,260 1500,180 1300,240 C1100,290 900,210 700,250 C500,290 300,210 0,260 Z" fill="#A88B6A" stroke={INK} strokeWidth={10} />
 			</svg>
 			{rocks.map((r, i) => {
 				const t0 = d * r;
 				if (f < t0) return null;
 				const y = Math.min(260 + (f - t0) * (f - t0) * 2.2, 930 - i * 40);
-				return <div key={i} style={{position: 'absolute', left: 700 + i * 170, top: y, transform: 'translate(-50%,-100%)'}}><Rock s={0.7 + (i % 2) * 0.2} /></div>;
+				const last = i === rocks.length - 1;
+				const yy = last ? Math.min(260 + (f - t0) * (f - t0) * 2.2, 560) : y;
+				return <div key={i} style={{position: 'absolute', left: last ? 1450 : 300 + i * 260, top: yy, transform: 'translate(-50%,-100%)'}}><Rock s={0.8 + i * 0.35} /></div>;
 			})}
-			<Krog x={1500} y={990} h={560} p={{eyes: 'up', brow: 'worried', mouth: 'frown', flip: true}} />
-			<Word text="one small rock" y={470} at={Math.round(d * 0.5)} size={100} color={F.bone} />
-			<Word text="at a time." y={580} at={Math.round(d * 0.65)} size={100} color={F.bone} />
+			<Krog x={1450} y={1350} h={1000} p={{eyes: 'up', brow: 'worried', mouth: 'frown', flip: true}} alt={{at: Math.round(d * 0.74) + 8, p: {eyes: 'closed', mouth: 'o'}}} />
+			{f > d * 0.74 + 8 && <Word text="BONK" x={1650} y={420} size={110} big color="#F28C28" rot={10} />}
+			<Word text="one small rock" y={470} at={Math.round(d * 0.5)} size={100} x={620} />
+			<Word text="at a time." y={580} x={620} at={Math.round(d * 0.65)} size={100} />
 		</Stage>
 	);
 };
@@ -249,7 +255,7 @@ const C1: React.FC<SP> = ({d}) => (
 				<div style={{fontFamily: "'Patrick Hand'", fontSize: 130, color: INK, marginTop: -10}}>Emperor Roulette</div>
 			</Board>
 		</Pop>
-		<Krog x={330} y={1080} h={640} at={4} p={{right: 'point', shades: true, mouth: 'smirk'}} />
+		<Krog x={330} y={1300} h={900} at={4} p={{right: 'point', shades: true, mouth: 'smirk'}} />
 	</Stage>
 );
 
@@ -267,6 +273,7 @@ const E1: React.FC<SP> = ({d}) => {
 			<Pop x={500} y={600} at={6}><Calendar text={`${Math.min(page, 99)}`} s={1.4} /></Pop>
 			<Word text="new boss" x={500} y={160} size={100} at={4} />
 			<Word text="every 2 years" x={500} y={710} size={90} at={sec(1.5)} />
+			<Word text="year" x={500} y={420} size={50} color="white" at={6} />
 		</Stage>
 	);
 };
@@ -278,10 +285,10 @@ const E2: React.FC<SP> = ({d}) => {
 		<Stage d={d}>
 			<Ground y={960} />
 			<div style={{position: 'absolute', left: 960, top: 980, transform: `translate(-50%,-100%) rotate(${hit ? 80 : 0}deg)`, transformOrigin: '50% 95%'}}>
-				<Roman kind="emperor" h={400} mouth={hit ? 'x' : 'smile'} eyes={hit ? 'x' : 'dot'} />
+				<Roman kind="emperor" h={620} mouth={hit ? 'x' : 'smile'} eyes={hit ? 'x' : 'dot'} />
 			</div>
-			<Pop x={560} y={980}><Roman kind="guard" h={380} eyes="angry" arm={hit ? 'stab' : 'down'} /></Pop>
-			<Pop x={1360} y={980} at={4}><Roman kind="guard" h={380} eyes="angry" arm={hit ? 'stab' : 'down'} flip /></Pop>
+			<Pop x={470} y={1000}><Roman kind="guard" h={580} eyes="angry" arm={hit ? 'stab' : 'down'} /></Pop>
+			<Pop x={1450} y={1000} at={4}><Roman kind="guard" h={580} eyes="angry" arm={hit ? 'stab' : 'down'} flip /></Pop>
 			<Word text="his OWN bodyguards" y={150} at={sec(0.6)} size={100} />
 			{hit && <Word text="MURDERED" y={300} size={130} big color="#C8202A" rot={-6} />}
 		</Stage>
@@ -311,7 +318,7 @@ const E4: React.FC<SP> = ({d}) => (
 		{[0, 1, 2, 3, 4, 5].map((i) => (
 			<Pop key={i} x={820 + i * 170} y={985} at={i * 3}><Tomb s={0.95} label={i === 5 ? '?' : 'RIP'} /></Pop>
 		))}
-		<Krog x={360} y={990} h={600} p={{left: 'shrug', right: 'shrug', eyes: 'up', mouth: 'flat', brow: 'raised'}} />
+		<Krog x={380} y={1300} h={950} p={{left: 'shrug', right: 'shrug', eyes: 'up', mouth: 'flat', brow: 'raised'}} />
 		<Word text="did not retire." x={1250} y={300} size={110} at={6} />
 	</Stage>
 );
@@ -328,7 +335,7 @@ const E5: React.FC<SP> = ({d}) => (
 				</div>
 			</Board>
 		</Pop>
-		<Krog x={330} y={1000} h={560} p={{right: 'chin', sit: true, eyes: 'up', brow: 'worried', mouth: 'flat'}} />
+		<Krog x={330} y={1150} h={750} p={{right: 'chin', sit: true, eyes: 'up', brow: 'worried', mouth: 'flat'}} />
 	</Stage>
 );
 
@@ -338,9 +345,9 @@ const E6: React.FC<SP> = ({d}) => {
 	return (
 		<Stage d={d}>
 			<Ground y={960} />
-			<div style={{position: 'absolute', left: 760 + clash * 30, top: 985, transform: 'translate(-50%,-100%)'}}><Roman kind="general" h={400} eyes="angry" mouth="scream" arm="stab" /></div>
-			<div style={{position: 'absolute', left: 1130 - clash * 30, top: 985, transform: 'translate(-50%,-100%)'}}><Roman kind="general2" h={400} eyes="angry" mouth="scream" arm="stab" flip /></div>
-			<Pop x={945} y={500} at={4}><Boom s={0.6} text="!!" /></Pop>
+			<div style={{position: 'absolute', left: 700 + clash * 40, top: 1020, transform: 'translate(-50%,-100%)'}}><Roman kind="general" h={620} eyes="angry" mouth="scream" arm="stab" /></div>
+			<div style={{position: 'absolute', left: 1220 - clash * 40, top: 1020, transform: 'translate(-50%,-100%)'}}><Roman kind="general2" h={620} eyes="angry" mouth="scream" arm="stab" flip /></div>
+			<Pop x={960} y={420} at={4}><Boom s={0.8} text="!!" /></Pop>
 			<Pop x={1700} y={985} at={Math.round(d * 0.55)}><Roman kind="historian" h={260} mouth="flat" /></Pop>
 			<Pop x={1720} y={690} at={Math.round(d * 0.6)}><Bubble text="...hello?" w={280} size={60} tail="right" /></Pop>
 			<Word text="generals vs generals" y={150} size={100} at={4} />
@@ -352,10 +359,10 @@ const E6: React.FC<SP> = ({d}) => {
 const E7: React.FC<SP> = ({d}) => {
 	const f = useCurrentFrame();
 	return (
-		<Stage d={d} bg="#F3E3B0">
+		<Stage d={d}>
 			<Ground y={960} />
-			<Krog x={960} y={990} h={600} talk p={{right: 'fistUp', left: 'fistUp', mouth: 'grin', brow: 'raised'}} />
-			<div style={{position: 'absolute', left: 960, top: 360 + boil(f, 4), transform: 'translate(-50%,-100%)'}}><Rock s={2.2} /></div>
+			<Krog x={960} y={1250} h={850} talk p={{right: 'fistUp', left: 'fistUp', mouth: 'grin', brow: 'raised'}} />
+			<div style={{position: 'absolute', left: 960, top: 330 + boil(f, 4), transform: 'translate(-50%,-100%)'}}><Rock s={2.2} /></div>
 			{[300, 500, 1420, 1620].map((x, i) => (
 				<div key={x} style={{position: 'absolute', left: x, top: 985, transform: `translate(-50%,-100%) scaleX(${i < 2 ? 1 : -1})`, width: 220, height: 257}}>
 					<Krog x={110} y={257} h={257} at={6 + i * 3} p={{eyes: 'closed', mouth: 'smirk', lean: 14}} />
@@ -370,12 +377,12 @@ const E7: React.FC<SP> = ({d}) => {
 const E8: React.FC<SP> = ({d}) => (
 	<Stage d={d}>
 		<Ground y={960} />
-		<Krog x={560} y={990} h={640} talk p={{right: 'thumb', mouth: 'frown', brow: 'angry'}} />
-		<Pop x={1320} y={560} at={6} rot={-6}>
+		<Krog x={500} y={1350} h={1000} talk p={{right: 'thumb', mouth: 'frown', brow: 'angry'}} />
+		<Pop x={1320} y={600} at={6} rot={-6}>
 			<div style={{border: `10px solid #C8202A`, borderRadius: 18, padding: '10px 40px', fontFamily: "'Luckiest Guy'", fontSize: 110, color: '#C8202A', background: 'rgba(255,255,255,0.6)', whiteSpace: 'nowrap'}}>TOO MANY BOSS</div>
 		</Pop>
 		<Word text="nobody do job." x={1320} y={720} size={100} at={sec(1.8)} />
-		<Word text="KROG VERDICT:" x={1320} y={250} size={80} />
+		<Word text="krog verdict:" x={1320} y={200} size={90} />
 	</Stage>
 );
 
@@ -394,12 +401,12 @@ const E10: React.FC<SP> = ({d}) => (
 	<Stage d={d}>
 		<Ground y={960} />
 		{[0, 1, 2, 3, 4].map((i) => (
-			<Pop key={i} x={340 + i * 230} y={985} at={i * 3}><Roman kind="soldier" h={330} arm="out" mouth="flat" /></Pop>
+			<Pop key={i} x={220 + i * 260} y={1020} at={i * 3}><Roman kind="soldier" h={470} arm="out" mouth="flat" /></Pop>
 		))}
 		{[0, 1, 2].map((i) => (
 			<Pop key={i} x={1560 + i * 60} y={560 + i * 40} at={sec(1.4) + i * 4} wiggle={4}><Coin s={1.2} /></Pop>
 		))}
-		<Krog x={1650} y={1000} h={460} p={{left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o', flip: true}} />
+		<Krog x={1680} y={1300} h={800} p={{left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o', flip: true}} />
 		<Word text="WHO PAYS?" y={170} size={150} big color="#C8202A" at={sec(1.2)} />
 	</Stage>
 );
