@@ -109,8 +109,9 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
     round to over the shoulder and reveal the target (tower, Poisson, Capone, police door). Pick `side` so the arc
     passes the OPEN side (street, room centre), never through a wall. Use it in ≥4 shots per episode.
   - `runCam(rig, T, keep, opts)` → `DR.keepInFrame(cam, keep, {x, y, maxFov})` re-aims/widens the camera so the listed
-    cards (and Vector3 targets) stay inside the safe box (heads above the caption band). For reveals keep
-    `[subject, V(target top)]` after the reveal word, `[subject]` before it. Every shot gets a keep list.
+    cards (and Vector3 targets) stay inside the safe box (heads above the caption band). For reveals pass
+    `extra: [V(target top)], extraW: (t - K.word + .7) / .8` (blended in; NEVER switch keep lists, the camera snaps).
+    Every shot gets a keep list.
   - `node render3d.js <ep> --framecheck` (no images, ~2 min): lists every big card whose head is cut, at the frame edge,
     in the caption band, or hidden behind geometry (raycast). Run it after every stills round; extras at the edge are
     OK, principals are not.

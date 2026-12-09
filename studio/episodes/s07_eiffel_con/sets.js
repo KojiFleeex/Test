@@ -82,7 +82,7 @@ export function buildSets({ THREE, scene, core, P, TX }) {
     for (const x of [29.8, 36.2]) { const l = C.lamp(paris, x, 8.6, { h: 3.4 }); }
     // the tricolour over the police door
     // street furniture
-    for (let x = -100; x <= 100; x += 14) { if (x + 3 !== 1 && x + 3 !== 15) C.lamp(paris, x + 3, -6.9, { double: x % 28 === 0 }); C.lamp(paris, x + 10, 6.9); }
+    for (let x = -100; x <= 100; x += 14) { if (x + 3 !== 1 && x + 3 !== 15 && x + 3 !== -13) C.lamp(paris, x + 3, -6.9, { double: x % 28 === 0 }); C.lamp(paris, x + 10, 6.9); }
     for (let x = -96; x <= 96; x += 16) { if (Math.abs(x + 16) > 8 && Math.abs(x - 34) > 16 && (x < -8 || x > 18)) C.tree(paris, x, -7.6, { h: 7, r: 2.4, sd: x + 200 }); if (Math.abs(x - 33) > 9) C.tree(paris, x + 8, 7.6, { h: 7, r: 2.4, sd: x + 400 }); }
     C.kiosk(paris, -34, 8.4, PI); C.morris(paris, 20, 8.2); C.morris(paris, -62, 8.2);
     C.bench(paris, -48, 8.6, PI); C.bench(paris, 58, -8.6, 0);
@@ -115,7 +115,7 @@ export function buildSets({ THREE, scene, core, P, TX }) {
     PA.doorman = person(paris, 31.6, -7.2, 'porter', { h: 1.74, name: 'doorman' });
     PA.dealers = ['dealer1', 'dealer2', 'dealer3', 'dealer4', 'dealer5', 'poisson'].map((r, i) => person(paris, 40 + i * 1.3, -6.9, r, { h: 1.66 + (i % 3) * .05, name: 'arr_' + r }));
     const roles = ['flapper', 'gent', 'lady', 'boy', 'gent2', 'flapper2', 'lady2', 'artist', 'dealer4', 'dealer2'];
-    PA.walkers = [...Array(18)].map((_, i) => { const c = person(paris, 0, 0, roles[i % roles.length], { h: 1.5 + (i * 37 % 30) / 100, name: 'walker' + i }); c.userData.lane = [(i % 4 < 2 ? -1 : 1) * (7.4 + (i % 2) * 1.5)][0]; c.userData.dir = i % 3 ? 1 : -1; c.userData.ph = (i * 23.7) % 200; c.userData.v = 1.0 + (i % 5) * .12; return c; });
+    PA.walkers = [...Array(18)].map((_, i) => { const c = person(paris, 0, 0, roles[i % roles.length], { h: 1.5 + (i * 37 % 30) / 100, name: 'walker' + i }); c.userData.lane = i % 4 < 2 ? -10.0 + (i % 2) * .25 : 7.4 + (i % 2) * 1.5; c.userData.dir = i % 3 ? 1 : -1; c.userData.ph = (i * 23.7) % 200; c.userData.v = 1.0 + (i % 5) * .12; return c; });
   }
 
   // =========================================================================================

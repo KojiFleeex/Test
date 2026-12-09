@@ -62,25 +62,44 @@ export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 
 // aim (yaw/pitch) and, if needed, widen the fov so every listed subject (cards or Vector3) sits inside the safe box
 // (default x .12-.88, heads y .12-.62 = above the caption band). Deterministic, no smoothing needed because subjects
 // and rigs are continuous. Call: DR.keepInFrame(cam, [card, card, V(...)], { x, y, maxFov, weight })
-export function keepInFrame(cam, subjects, { x = [.12, .88], y = [.12, .62], maxFov = 62, weight = 1, feet = false } = {}) {
+export function keepInFrame(cam, subjects, o = {}) {
+  // S07 v2: continuous by construction — subjects count even while post() hides them (no jumps when a card is culled
+  // near the lens), points behind the camera are clamped instead of dropped, and an optional `extra` target list is
+  // BLENDED in with `extraW` 0..1 (slerp between the two corrected orientations) so a reveal never snaps.
+  const { extra = null, extraW = 0 } = o;
+  if (extra && extraW > 0) {
+    const q0 = cam.quaternion.clone(), f0 = cam.fov;
+    keepCore(cam, subjects, o); const qa = cam.quaternion.clone(), fa = cam.fov;
+    cam.quaternion.copy(q0); cam.fov = f0; cam.updateProjectionMatrix();
+    keepCore(cam, [...subjects, ...extra], o); const qb = cam.quaternion.clone(), fb = cam.fov;
+    const w = Math.min(1, Math.max(0, extraW)), k = w * w * (3 - 2 * w);
+    cam.quaternion.copy(qa).slerp(qb, k); cam.fov = fa + (fb - fa) * k; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    return;
+  }
+  keepCore(cam, subjects, o);
+}
+function keepCore(cam, subjects, { x = [.12, .88], y = [.12, .62], maxFov = 62, weight = 1, feet = false } = {}) {
   if (!subjects || !subjects.length) return;
-  const pts = []; for (const s of subjects) { if (!s) continue; if (s.isVector3) { pts.push(s.clone()); continue; } if (!s.visible) continue;
+  const pts = []; for (const s of subjects) { if (!s) continue; if (s.isVector3) { pts.push(s.clone()); continue; }
     const w = s.getWorldPosition(new THREE.Vector3()), H = s.hgt || 1.7; pts.push(w.clone().add(new THREE.Vector3(0, H * .9, 0)), w.clone().add(new THREE.Vector3(0, H * (feet ? .05 : .45), 0))); }
   if (!pts.length) return;
+  const fwd = new THREE.Vector3(), rel = new THREE.Vector3();
   for (let pass = 0; pass < 3; pass++) {
-    cam.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, any = false;
-    for (const p of pts) { const q = p.clone().project(cam); if (q.z > 1) continue; any = true; const sx = (q.x + 1) / 2, sy = (1 - q.y) / 2; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
-    if (!any) return;
-    // horizontal: shift so the bbox centre moves inside the box (only as much as needed)
+    cam.updateMatrixWorld(); cam.getWorldDirection(fwd); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p of pts) {
+      rel.copy(p).sub(cam.position); const d = rel.dot(fwd);
+      if (d < .2) rel.addScaledVector(fwd, .2 - d);        // behind / beside the lens: clamp just in front (continuous)
+      const q = rel.add(cam.position).project(cam); const sx = (q.x + 1) / 2, sy = (1 - q.y) / 2;
+      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+    const cl = v => Math.max(-1.5, Math.min(2.5, v)); x0 = cl(x0); x1 = cl(x1); y0 = cl(y0); y1 = cl(y1);
     let dx = 0, dy = 0; if (x0 < x[0]) dx = x0 - x[0]; if (x1 > x[1]) dx = (x1 - x[1]) + (dx < 0 ? dx : 0); if (x0 < x[0] && x1 > x[1]) dx = (x0 + x1) / 2 - .5;
     if (y0 < y[0]) dy = y0 - y[0]; if (y1 > y[1]) dy = y1 - y[1]; if (y0 < y[0] && y1 > y[1]) dy = (y0 + y1) / 2 - (y[0] + y[1]) / 2;
     const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect;
-    const yaw = -Math.atan(dx * 2 * th) * weight, pitch = -Math.atan(dy * 2 * tv) * weight;
-    if (Math.abs(yaw) > 1e-4) cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), yaw);
-    if (Math.abs(pitch) > 1e-4) cam.rotateX(pitch);
-    // widen if the subjects simply don't fit
-    const needX = (x1 - x0) / (x[1] - x[0]), needY = (y1 - y0) / (y[1] - y[0]), need = Math.max(needX, needY);
-    if (need > 1 && cam.fov < maxFov) { const f = Math.min(maxFov, 2 * Math.atan(tv * need) * 180 / Math.PI); cam.fov = f; cam.updateProjectionMatrix(); }
+    const yaw = -Math.atan(dx * 2 * th) * weight * .7, pitch = -Math.atan(dy * 2 * tv) * weight * .7;
+    if (Math.abs(yaw) > 1e-5) cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), yaw);
+    if (Math.abs(pitch) > 1e-5) cam.rotateX(pitch);
+    const need = Math.max((x1 - x0) / (x[1] - x[0]), (y1 - y0) / (y[1] - y[0]));
+    if (need > 1 && cam.fov < maxFov) { cam.fov = Math.min(maxFov, 2 * Math.atan(tv * Math.min(need, 1.6)) * 180 / Math.PI); cam.updateProjectionMatrix(); }
   }
 }
 export function speedRamp(rig, { at = .3, dur = .5, factor = 3 } = {}) {

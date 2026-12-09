@@ -199,7 +199,7 @@ shot(0, (T, t) => {
   reset(t, 'paris'); const p = lustigHook(t), q = lustigHook(t - .05);
   act(PA.lustig, t, { walk: { from: [q.x, q.z], to: [p.x, p.z], t0: t - .05, t1: t, cadence: 1.8 }, expr: t < K.sold ? 'smug' : 'proud', pose: t < K.sold ? 'idle' : 'gesture' });
   const rig = DR.passBehind(lustigHook, V(TOWER_X, 12, 0), 0, { r: 2.6, h: 1.45, h1: 1.55, lookMix: .85, side: 1, a0: .25, dur: K.sold + .25, fov: 42, fov1: 52, shoulder: .3 });
-  runCam(rig, T, T < K.sold - .2 ? [PA.lustig] : [PA.lustig, V(TOWER_X, 140, 0)], { x: [.06, .94], y: [.05, .8], maxFov: 64 }); post(t, 'hook1'); return { focus: T < K.sold ? 3 : 60, fx: PARIS_FX };
+  runCam(rig, T, [PA.lustig], { x: [.06, .94], y: [.06, .78], maxFov: 60, extra: [V(TOWER_X, 140, 0)], extraW: (t - K.sold + .7) / .8 }); post(t, 'hook1'); return { focus: T < K.sold ? 3 : 60, fx: PARIS_FX };
 }, { name: 'hook1', cut: true });
 
 // 2) "Then he tried to sell it again." — MCU, the tower over his shoulder, smug wink, "SOLD x2".
@@ -215,7 +215,7 @@ const lustigCount = t => V(lerp(2.5, -4.5, clamp((t - K.victor + .2) / 3.2)), 0,
 shot(K.victor - .15, (T, t) => {
   reset(t, 'paris'); const p = lustigCount(t), q = lustigCount(t - .05);
   act(PA.lustig, t, { walk: { from: [q.x, q.z], to: [p.x, p.z], t0: t - .05, t1: t, cadence: 2.0 }, expr: t < K.count ? 'smug' : 'proud', pose: t > K.count ? 'wave' : 'idle' });
-  const rig = DR.follow(lustigCount, K.victor - .15, { offset: [-3.6, 1.55, 3.2], offset1: [-2.2, 1.7, 3.6], look: [0, 1.3, 0], fov: 44, dur: 3 });
+  const rig = DR.follow(lustigCount, K.victor - .15, { offset: [-3.6, 1.6, 4.6], offset1: [-2.2, 1.75, 4.9], look: [0, 1.3, 0], fov: 44, dur: 3 });
   runCam(rig, T, [PA.lustig]); post(t, 'count'); return { focus: 4, fx: PARIS_FX };
 }, { name: 'count' });
 
@@ -227,7 +227,7 @@ shot(K.read - .12, (T, t) => {
   const pose = 'hold'; const [hx, hy] = CA.handLocal(pose, 'r', PA.lustig.hgt); paper.position.set(hx - .12, hy + .05, .06); paper.rotation.set(0, 0, -.08);
   act(PA.lustig, t, { expr: t < K.rusting ? 'neutral' : t < K.fortune ? 'surprised' : 'excited', pose, gaze: 'D', hop: { t0: K.fortune, h: .04 } });
   const rig = DR.passBehind(cafeP, V(TOWER_X, 50, 0), K.read - .12, { r: 2.4, h: 1.3, h1: 1.65, side: 1, a0: .3, dur: K.rusting - K.read + .5, fov: 40, fov1: 44, lookH: 1.25, shoulder: .7 });
-  runCam(rig, T, t < K.rusting - .3 ? [PA.lustig] : [PA.lustig, V(TOWER_X, 140, 0)], { x: [.05, .95], y: [.05, .8], maxFov: 64 }); post(t, 'news'); return { focus: T < 1.4 ? 2.4 : 50, fx: PARIS_FX };
+  runCam(rig, T, [PA.lustig], { x: [.05, .95], y: [.06, .78], maxFov: 60, extra: [V(TOWER_X, 140, 0)], extraW: (t - K.rusting + .7) / .8 }); post(t, 'news'); return { focus: T < 1.4 ? 2.4 : 50, fx: PARIS_FX };
 }, { name: 'news' });
 
 // 5) "So he forged government letterhead and invited six scrap-metal dealers" — the forger's desk: STAMP, letters fly.
@@ -282,7 +282,7 @@ shot(K.one - .12, (T, t) => {
   SA.dealers.forEach((c, i) => { if (c === SA.poisson) act(c, t, { expr: t < K.bit ? 'neutral' : t < K.fish ? 'excited' : 'happy', pose: t < K.bit ? 'idle' : 'raise', pump: { hz: 1.8 }, hop: { t0: K.bit, h: .08 } }); else act(c, t, { expr: t < K.fish ? 'neutral' : 'laugh', pose: 'idle', lod: true, gaze: 'L' }); });
   const rig = DR.passBehind(lusS, poisS, K.one - .12, { r: 2.4, h: 1.5, h1: 1.75, side: -1, a0: .3, dur: K.bit - K.one + .4, fov: 40, fov1: 36, lookH: 1.35, shoulder: .55 });
   runCam(rig, T, [SA.lustig, SA.poisson], { x: [.04, .96], y: [.08, .7] }); post(t, 'fish1'); return { focus: T < 1 ? 2.4 : 4.6, fx: IN_FX };
-}, { name: 'fish1', fx: 'interiorWarm' });
+}, { name: 'fish1', fx: 'interiorWarm', cut: true });
 
 // 10) "But he got suspicious, so Lustig confessed: a poorly paid official could really use a bribe." — two-shot.
 shot(K.but - .12, (T, t) => {
@@ -410,7 +410,7 @@ shot(K.eiffel - .15, (T, t) => {
   act(boy, t, { expr: t < K.standing ? 'surprised' : 'excited', pose: t < K.standing ? 'idle' : 'raise', hop: { t0: K.standing, h: .06 }, gaze: 'U' });
   DR.crowdAct(act, PA.towerCrowd.filter(c => c !== boy), t, { expr: ['happy', 'excited', 'smug'], hopAt: K.standing });
   const rig = DR.passBehind(boyP, V(TOWER_X, 60, 0), K.eiffel - .15, { r: 2.4, h: 1.2, h1: 1.5, side: -1, a0: .3, dur: K.standing - K.eiffel + .4, fov: 44, fov1: 52, lookH: 1.0, shoulder: .6 });
-  runCam(rig, T, t < K.standing - .3 ? [boy] : [boy, V(TOWER_X, 140, 0)], { x: [.05, .95], y: [.05, .8], maxFov: 64 }); post(t, 'end1'); return { focus: T < 1 ? 2.4 : 70, fx: DUSK_FX };
+  runCam(rig, T, [boy], { x: [.05, .95], y: [.06, .78], maxFov: 60, extra: [V(TOWER_X, 140, 0)], extraW: (t - K.standing + .7) / .8 }); post(t, 'end1'); return { focus: T < 1 ? 2.4 : 70, fx: DUSK_FX };
 }, { name: 'end1', fx: 'exteriorDay', cut: true });
 
 // 22) "Still not for sale." — crane high around the tower: NOT FOR SALE.

@@ -95,6 +95,15 @@
     with it (newspaper, envelope); world-space props (suitcase) follow CA.handWorld each frame.
 43. Seated meetings: put everyone on the FAR side of the table (camera side free); near-side cards fill the lens.
 
+44. Auto-framing must be continuous: switching the keep list or dropping a subject when post() culls it near the lens
+    made the camera snap (qa_scan: luma spikes ±25-45 + a false hard cut). keepInFrame v2 always counts subjects,
+    clamps points behind the lens and blends extra targets.
+45. Background walkers must not share the hero's sidewalk lane — they walk straight through passBehind/follow cameras.
+    Hero lane −8.8, walkers −10 (under the awnings) and on the far sidewalk.
+46. Never start two renders of the same episode (a chained `&& (...) &` that looked failed had in fact started): 8
+    workers OOM-crash one ("Target crashed"). `pgrep -f render3d.js` before starting.
+47. S07 numbers: 830 card looks, full render 850 s with 4 workers (page recycling), stills pass ~3 min, framecheck ~2 min.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
