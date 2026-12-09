@@ -241,3 +241,13 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 - Output (not committed): studio/out/s04_roman_concrete_SHORT(.mp4|_4K.mp4), -14.0 LUFS.
 - QA fixes after the full render: harb1->harb2 travel went through the mole (now a cut), beam cylinder popped when
   the camera entered it (fade in end2), lean snap in lab3 (lean 5). Not reviewed by agents (usage).
+
+## S05 "The Statues That Walked" (delivered 2026-12-09)
+- Story: Rapa Nui moai: ~900 statues, carved in the Rano Raraku crater, moved up to 18 km without wheels/cranes/animals;
+  islanders said they "walked"; visitors' sledge/log theory (sepia); Hunt & Lipo 2012 replica (3 m, 4.35 t, 3 ropes,
+  18 people) walked by rocking; fridge analogy; D-shaped bases, forward lean, fallen moai along the roads; callback.
+- NEW engine module `studio/engine3d/nature.js` (terrain, wind grass, flowers, rocks, bushes, reeds, ridges, 3D clouds,
+  birds, animated ocean, sky) — answers "exteriors look empty". New hats feathers/sunhat/pith, 14 new roles.
+- Moai = extruded side-profile model (sets.js moai()); walker() in world.js rocks objects on word beats (statue + fridge).
+- Music "Curious loop" by BloodPixelHero (CC BY 4.0). Output (not committed): studio/out/s05_walking_moai_SHORT(.mp4|_4K.mp4).
+- QA fixes: camera flew through the hero moai in slope2 (hero hidden there), vil1->vil2 travel past the elder (now a cut).

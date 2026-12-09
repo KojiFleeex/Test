@@ -102,7 +102,7 @@ function reset(t, set, look) {
   for (const c of CARDS) { c.visible = false; c.position.copy(c.home); c.rotation.set(0, 0, 0); c.scale.set(1, 1, 1); c.fixedYaw = null; }
   keyL.intensity = 0; bloom.strength = .4; bloom.threshold = .95; bloom.radius = .6;
   for (const o of [SA.hero, RA.rep, KA.fridge]) { o.userData.inner.rotation.set(0, 0, 0); o.userData.inner.position.set(0, 0, 0); o.userData.inner.userData.lean = 0; }
-  SA.hero.position.copy(SA.heroHome); RA.rep.position.copy(RA.repHome); KA.fridge.position.copy(KA.fridgeHome);
+  SA.hero.visible = true; SA.hero.position.copy(SA.heroHome); RA.rep.position.copy(RA.repHome); KA.fridge.position.copy(KA.fridgeHome);
   RA.ropes.forEach(r => r.hide()); RA.sledge.position.x = -40;
   IA.route.geometry.setDrawRange(0, 0); Xs.forEach(x => x.scale.setScalar(.001)); dLine.visible = false; leanLines.visible = false;
 }
@@ -194,7 +194,7 @@ const heroWalk = (t, beats) => { const d = walker(SA.hero, t, beats, { amp: .12,
   const B = R.state([4, 2.8, -1], [3, 4.6, -16], 48);
   const rig = R.flyTo(A, B, { dur: K.some - t0 + .3, ease: R.ease.inOutSine, drift: .02 });
   shot(t0, (T, t) => {
-    reset(t, 'slope');
+    reset(t, 'slope'); SA.hero.visible = false;
     runCam(rig, T); post(t, 'slope2');
     return { focus: 12, fx: SLOPE_FX };
   }, { name: 'slope2' });
@@ -293,7 +293,7 @@ const heroWalk = (t, beats) => { const d = walker(SA.hero, t, beats, { amp: .12,
     act(VA.elder, t, { expr: 'smug', pose: 'raise', gaze: 'U', hop: { t0: K.walked, h: .05 } });
     runCam(rig, T); post(t, 'vil2');
     return { focus: W(VIL, -1, 3.5, -4.5), fx: VIL_FX };
-  }, { name: 'vil2', fx: 'exteriorDay' });
+  }, { cut: true, name: 'vil2', fx: 'exteriorDay' });
 }
 // 11) "Visitors laughed.": hard cut MCU on the explorer guffawing.
 {
