@@ -329,7 +329,7 @@ const Head: React.FC<Required<Pick<KrogProps, 'mouth' | 'eyes' | 'brow' | 'shade
 					shades={[{d: 'M400,134 C410,118 446,110 474,118 C470,126 450,128 420,134 Z', fill: K.skin}]}
 					ow={5.5}
 				/>
-				<path d="M402,128 C418,112 450,108 474,116 C480,120 478,128 470,128 C452,124 428,126 410,136 Z" fill={K.brow} stroke={K.ink} strokeWidth={3} strokeLinejoin="round" />
+				<path d="M398,132 C414,108 452,100 480,112 C488,118 484,130 474,130 C452,124 428,128 408,142 Z" fill={K.brow} stroke={K.ink} strokeWidth={3} strokeLinejoin="round" />
 				<path d="M412,122 l8,-6 M428,116 l8,-4 M446,114 l9,-2 M462,116 l7,0" stroke="#6B4A32" strokeWidth={2.5} strokeLinecap="round" />
 			</g>
 			{/* nose */}
@@ -378,15 +378,16 @@ export const Krog: React.FC<KrogProps> = ({
 	const F = farRig(far);
 	const breathe = Math.sin(bob * Math.PI * 2) * 4;
 	const spots: [number, number, number, number][] = [
-		[262, 318, 16, 13],
-		[318, 286, 13, 11],
-		[300, 360, 18, 14],
-		[236, 392, 14, 12],
-		[352, 412, 16, 12],
-		[284, 438, 13, 10],
-		[218, 452, 12, 10],
-		[372, 340, 11, 9],
-		[252, 270, 10, 8],
+		[262, 318, 22, 17],
+		[322, 290, 17, 14],
+		[302, 366, 24, 18],
+		[234, 394, 19, 15],
+		[356, 414, 21, 16],
+		[286, 444, 17, 13],
+		[216, 456, 15, 12],
+		[380, 344, 15, 12],
+		[250, 268, 13, 10],
+		[420, 380, 13, 11],
 	];
 	return (
 		<svg viewBox="0 0 740 680" width="100%" height="100%" style={{overflow: 'visible'}}>
@@ -409,10 +410,12 @@ export const Krog: React.FC<KrogProps> = ({
 					/>
 				))}
 
-				<g transform={`translate(0 ${breathe})`}>
+				<g transform={`translate(0 ${26 + breathe})`}>
 					<ArmRig r={F} dark />
 					<g transform="translate(-22 32)">{N.club}</g>
 					<g transform="translate(320 0) scale(1.1 1) translate(-320 0)">
+					{/* trapezius hump */}
+					<Shape d="M290,200 C300,150 350,128 400,140 C440,150 462,190 458,236 L300,250 Z" fill={K.skinShade} shades={[{d: 'M286,196 C298,144 350,122 398,132 C430,140 446,170 444,200 C400,190 330,200 286,196 Z', fill: K.skin}]} />
 					{/* torso */}
 					<Shape
 						d="M206,232 C224,180 300,158 366,170 C420,180 452,224 456,290 C460,360 446,432 404,478 C360,516 262,518 222,486 C186,456 176,380 182,320 C186,280 194,254 206,232 Z"
@@ -453,7 +456,7 @@ export const Krog: React.FC<KrogProps> = ({
 						</g>
 					))}
 					</g>
-					<g transform="translate(70 40) translate(420 150) scale(1.18) translate(-420 -150)">
+					<g transform="translate(78 64) translate(420 150) scale(1.2) translate(-420 -150)">
 						<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} />
 					</g>
 					<g transform="translate(-22 32)">
