@@ -108,6 +108,26 @@
     aim > 2 m and the subject leaves the frame (qa_scan spike + keepInFrame fov snap). Blend the view DIRECTION
     (quaternion slerp) — passBehind does this since S07.
 
+49. A sky dome that writes depth is NOT "sky" for lookfx: its far pixels get the full haze + sun inscatter and the
+    sky reads grey-beige (S08 day + dawn looked overcast). Sky domes: `depthWrite: false, renderOrder: -10`.
+50. Painted cumulus on the dome: ≤9 small clouds (cw 26-72 px on a 1024 canvas) in the band v .22-.42. 16 big ones
+    covered the whole band and the sky read as overcast. 3D N.clouds: high (y ≥ 95) and small, or they become a ceiling.
+51. Label textures must fit their canvas: long VFX.label texts ("THOUSANDS OF LIVES") were clipped INSIDE the
+    texture — vfx.js now measures + shrinks the font; labels are also clamped into a 90 % title-safe box per frame.
+52. R.handheld(t, amp) takes RADIANS: passing a multiplier (.3) tilted the frame 17°. Use
+    `R.DEFAULTS.handheld.amp * k` (runCam ko.hh).
+53. Hedgerow lanes are narrow: a camera > 2.6 m from the road centre sits INSIDE the hedge bank (green wall frame).
+    Check every camera position against hedge/wall coordinates; put hero action in the open gap.
+54. Big props left in a set between shots photobomb other shots (parked tank in the cheer revolve, lifted tank in the
+    night shot): reset() hides/parks every hero prop per light/set; shots opt in.
+55. Billboard OTS: with 2D cards the "over the shoulder" foreground card shows its FACE, huge and blurred. Prefer a
+    clean two-shot / MCU from the side, or keep the foreground card ≤ 1/4 of the frame and in focus.
+56. Explainer paper boards: make the board 25 % larger than the view (camera push + handheld reveal its edges) and
+    keep the drawing inside the central 80 % (top text ≥ y .2, nothing in the caption band y .65-.75).
+57. Review loop that worked (S08): 3 critic rounds on stills vs ref frames (scores 5 → 7 → ...), each round fixes the
+    top-10 list; fixing framing/readability moved scores most, then sky/grade, then gags.
+58. S08 numbers: 27 shots, ~1100 card looks, stills pass ~3.5 min (81 stills), still debug of 4-8 frames ~1 min.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

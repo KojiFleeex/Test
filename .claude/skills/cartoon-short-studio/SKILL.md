@@ -1,6 +1,6 @@
 ---
 name: cartoon-short-studio
-description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S06 (+S06 motion pass) (chess Turk, Carrington telegram, Roman concrete, walking moai, 1904 marathon). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S08 (chess Turk, Carrington telegram, Roman concrete, walking moai, 1904 marathon, Eiffel con, Ghost Army). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
 ---
 
 # Cartoon short studio (repo engine, low-poly cast)
@@ -137,6 +137,22 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   - Check new card art first: `node .claude/skills/cartoon-short-studio/scripts/cards_sheet.mjs out.png <role>...`.
   - Texture budget: S06 went 513 → ~1150 looks; core.js builds textures lazily, one worker page peaks ~5 GB — OK for 4 workers
     at 16 GB only in 20 s chunks (LESSONS 38). Check `cards N` in the `--still` output; if > 1600, give big crowds `lod` + fewer expr mixes.
+- **Reference study (user S08: "learn everything from the refs — camera, building, figures, transitions, faces")**
+  — read `references/REF_STUDY.md` once per episode. Rules that moved the critic scores most:
+  - Shot grammar quota per 10 s: 1 macro/insert, 1 low hero (lens .3-.6 m, sky behind), 1 aerial/high or POV;
+    helpers in S08 world.js: `lowHero(target,{d,yaw,h,lookY})`, `macro(point,{d,yaw,fov})`, binocular `mask`.
+  - Default = hard cuts (`shot(..., {cut})` defaults to true in S08); travels only within a set.
+  - Per-mood grade + card tint table (S08 world.js `GR` + sets `LIGHT.tint`): day / dusk / night / dawn / interior;
+    the sun is placed RELATIVE to each shot's target (`reset(t, light, at)`), low (elevation 10-35°) for long shadows.
+  - War-era kit: `engine3d/military.js` (`makeMil(THREE, core, TX)`): sherman({inflatable}) with inflate(k)/wobble(),
+    halftrack({speakers}), truck, cannon, bulldozer, bicycle, boat, tent, sandbags, crate, jerrycan, easel, compressor,
+    hose, radio, lantern (glow + flicker light), stringLights, pennant (waving), folder (animated TOP SECRET stamp),
+    hedgerow (bocage), farmhouse (stone texture), haystack, fence, appleTree, poppies, bunker, wire, tracks (tread
+    decals with reveal(k)), paper(w,h,draw) explainer boards + `inkLine`/`inkText` (stroke-by-stroke drawing).
+  - Cast added: guard gi1-4 sarge painter designer radioman general cyclist1/2 scout scout2 villager spy; hats m1
+    (net, m1gen stars) stahl garrison headset flatcap; costume `fatigues` (pockets, belt, stripes, medals).
+  - Sky: dome `depthWrite:false` (else lookfx hazes it grey), ≤9 small painted clouds.
+  - Review loop: stills → critic agent compares with ref frames → fix top-10 → repeat (3 rounds) → render.
 - **Camera tools** (`engine3d/camrig.js` as R): `R.frameAt(point,{size,frac,fov,yaw,dy,screen})`,
   `R.frameChar` via the world.js helper `fc(pos,h,{size:'mcu'|'ms'|'cu'|'fs'|'ws', yaw, x, eyeY, height, fov})`, `dolly({from,look,fov0,scale,dur,ease})`, `flyTo(A,B,{dur,ease,drift})`,
   `chain([{at,rig}])`, `orbit({center,radius,a0,a1,…})`, `state(pos,look,fov)`, layers `R.dutch(t,ang,t0,dur)`;
