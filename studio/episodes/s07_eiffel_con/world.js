@@ -260,7 +260,7 @@ shot(K.secret - .12, (T, t) => {
   if (!fallen && t > K.tear - .1) { SA.model.rotation.z = Math.sin((t - K.tear) * 40) * .05; } else SA.model.rotation.z = 0;
   act(SA.lustig, t, { expr: t < K.tear ? 'suspicious' : 'excited', pose: t < K.tear ? 'pinch' : t < K.scrap ? 'point' : 'gesture', talk: TALK, pump: { hz: 1.4 } });
   dealerAct(t, { expr: t < K.down ? ['suspicious', 'surprised', 'neutral'] : ['shocked', 'excited', 'surprised'], lean: 7, leanT: K.secret + .3, hop: K.down + .05 });
-  const rig = DR.revolve(W(SALON, 0, 0, 0), { r: 7.2, r1: 5.6, h: 3.0, h1: 2.3, a0: .65, a1: 1.25, fov: 44, dur: 3.6, lookY: 1.0 });
+  const rig = DR.revolve(W(SALON, 0, 0, -.8), { r: 5.4, r1: 4.4, h: 2.3, h1: 1.9, a0: .55, a1: 1.05, fov: 44, dur: 3.6, lookY: 1.15 });
   runCam(rig, T, [SA.lustig, ...SA.dealers], { x: [.05, .95] }); post(t, 'meet'); return { focus: 6, fx: IN_FX };
 }, { name: 'meet', fx: 'interiorWarm', cut: true });
 
