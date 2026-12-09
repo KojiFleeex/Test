@@ -104,6 +104,10 @@
     workers OOM-crash one ("Target crashed"). `pgrep -f render3d.js` before starting.
 47. S07 numbers: 830 card looks, full render 850 s with 4 workers (page recycling), stills pass ~3 min, framecheck ~2 min.
 
+48. Never lerp a look POINT between a near subject and a far target (head 2 m, tower 260 m): 1 % of the blend moves the
+    aim > 2 m and the subject leaves the frame (qa_scan spike + keepInFrame fov snap). Blend the view DIRECTION
+    (quaternion slerp) — passBehind does this since S07.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

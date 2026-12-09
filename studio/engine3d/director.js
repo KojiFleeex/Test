@@ -55,7 +55,11 @@ export function passBehind(subj, target, t0, { r = 2.6, r1 = null, h = 1.55, h1 
     const pos = new THREE.Vector3(s.x + Math.sin(ang) * rr, s.y + lerp(h, h1 ?? h + .25, k), s.z + Math.cos(ang) * rr);
     const sideV = new THREE.Vector3(d.z, 0, -d.x).multiplyScalar(side * shoulder * k); pos.add(sideV);   // settle off the shoulder
     const head = s.clone(); head.y += lookH;
-    const lk = head.lerp(x, lookMix * Math.pow(k, 1.6));   // lookMix < 1 keeps the subject's shoulder in frame
+    // blend the viewing DIRECTION (not the point): a far target (a 260 m tower) would otherwise drag the aim off the
+    // subject at k = 0.01 already. lookMix < 1 keeps the subject's shoulder in frame.
+    const dh = head.sub(pos).normalize(), dx = x.clone().sub(pos).normalize(), m = lookMix * Math.pow(k, 1.6);
+    const qd = new THREE.Quaternion().setFromUnitVectors(dh, dx), qm = new THREE.Quaternion().slerp(qd, m);
+    const lk = pos.clone().add(dh.applyQuaternion(qm).multiplyScalar(10));
     return R.state(pos.toArray(), lk.toArray(), lerp(fov, fov1 ?? fov, k)); };
 }
 // S07 (user: "characters are sometimes not properly in the shot"): after the rig has placed the camera, nudge its
