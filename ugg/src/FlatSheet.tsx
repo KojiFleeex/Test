@@ -5,13 +5,13 @@ import {KrogFlat, KrogFlatProps, F} from './KrogFlat';
 export const flatPoses: [string, KrogFlatProps][] = [
 	['neutral', {}],
 	['club', {right: 'club', mouth: 'smirk'}],
-	['confused', {left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'frown'}],
+	['confused', {left: 'scratch', eyes: 'side', brow: 'worried', mouth: 'o'}],
 	['chapter card', {right: 'point', shades: true, mouth: 'smirk'}],
 	['verdict', {right: 'thumb', mouth: 'grin', brow: 'raised'}],
 	['shrug', {right: 'shrug', left: 'shrug', eyes: 'up', mouth: 'flat', brow: 'raised'}],
 	['angry', {right: 'fistUp', left: 'fistUp', brow: 'angry', mouth: 'open', eyes: 'wide'}],
 	['hello', {right: 'wave', mouth: 'grin'}],
-	['thinking', {right: 'chin', eyes: 'up', brow: 'worried'}],
+	['thinking', {right: 'chin', sit: true, eyes: 'up', brow: 'worried', mouth: 'flat'}],
 	['professor', {right: 'point', glasses: true, brow: 'raised', mouth: 'open'}],
 ];
 
