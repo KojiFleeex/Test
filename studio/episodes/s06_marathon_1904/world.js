@@ -281,8 +281,7 @@ function packDust(t, cough = false) { RA.pack.forEach((c, i) => { const x = pack
   const A = fc(W(ROAD, gx, 0, rz(gx) + 1.2), 1.7, { size: 'ms', yaw: .7, x: .5, fov: 46, eyeY: .33 });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.14, dur: K.fred - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
-    reset(t, 'road');
-    carOnRoad(RA.car1, t, c1);
+    reset(t, 'road'); RA.car1.visible = RA.car2.visible = RA.car3.visible = false;
     const fall = easeIn(clamp((t - K.died - .1) / .35));
     RA.garcia.position.set(gx + .3 * clamp((t - t0) / 1), RA.y(gx, rz(gx) + 1.2), rz(gx) + 1.2);
     act(RA.garcia, t, { expr: t < K.died ? 'worried' : 'sleepy', pose: t < K.died ? 'cheeks' : 'idle', shake: { t0, t1: K.died, amp: .014, hz: 9 } });
@@ -298,12 +297,12 @@ const lorzX = t => 4 + (Math.min(t, K.climbed) - K.fred) * 2.4;
   const t0 = K.fred - .15;
   const rig = DR.follow(t => W(ROAD, lorzX(t), 0, rz(lorzX(t))), t0, { offset: [2.2, .5, 2.4], offset1: [2.6, .6, 2.0], look: [0, 1.3, 0], fov: 44, lead: .15, dur: K.soL - t0 + .3 });
   shot(t0, (T, t) => {
-    reset(t, 'road');
+    reset(t, 'road'); RA.car1.visible = RA.car2.visible = RA.car3.visible = false;
     const x = lorzX(t); act(RA.lorz, t, { walk: { from: [lorzX(t - .05), rz(x)], to: [x, rz(x)], t0: t - .05, t1: t, run: t < K.cramps, cadence: t < K.cramps ? 2.8 : 1.6 }, expr: t < K.cramps ? 'neutral' : 'worried', pose: t < K.cramps ? 'idle' : 'cheeks', hop: { t0: K.cramps, h: .08 }, shake: { t0: K.cramps, t1: K.cramps + .5, amp: .012, hz: 12 } });
     RA.lorz.position.y = RA.y(x, rz(x));
     runCam(rig, T); post(t, 'lorz1');
     return { focus: headOf(RA.lorz), fx: ROAD_FX };
-  }, { name: 'lorz1' });
+  }, { cut: true, name: 'lorz1' });
 }
 VFX.emphasis(K.cramps + .05, W(ROAD, 4 + (K.cramps - K.fred) * 2.4, 2.2, rz(4)), 'anger', { size: .3, dur: .7, group: 'lorz1' });
 // 11) "so he climbed into a car and rode for eleven miles.": the car pulls up, he hops in, leans back, waves, off it
@@ -361,7 +360,7 @@ const lorzIn = t => { const u = clamp((t - K.jogged + .3) / 2.4); return V(lerp(
   const boy = SA.rail[3];
   const A = fc(boy.position.clone(), boy.hgt, { size: 'ms', yaw: .4, x: .45, fov: 46, eyeY: .33 });
   const B = R.state([34, 2.0, 8], [40, 1.1, 2.5], 44);
-  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.06, dur: 1, ease: R.ease.inOutSine }) }, { at: K.carB - t0 - .2, rig: R.flyTo(A, B, { dur: .32, ease: R.ease.inOutExpo || R.ease.inOutSine, drift: .02 }) }]);
+  const rig = R.chain([{ at: 0, rig: R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.06, dur: 1, ease: R.ease.inOutSine }) }, { at: K.carB - t0 - .32, rig: R.flyTo(A, B, { dur: .3, ease: R.ease.inOutExpo || R.ease.inOutSine, drift: .02 }) }]);
   shot(t0, (T, t) => {
     reset(t, 'stad'); SA.cheer = 0;
     act(boy, t, { expr: t < K.spotted ? 'neutral' : 'shocked', pose: t < K.spotted ? 'idle' : 'point', hop: { t0: K.spotted, h: .08 }, gaze: 'R' });
@@ -474,12 +473,12 @@ const hicksIn = t => lerp(7, -1.6, clamp((t - K.andH + .2) / 1.8));
     if (t > K.ate && t < K.cramps2) OA.apple.position.copy(OA.carv.position).add(V(.35, 1.3, .2));
     runCam(rig, T); post(t, 'apples');
     return { focus: headOf(OA.carv), fx: ORCH_FX };
-  }, { name: 'apples' });
+  }, { cut: true, name: 'apples' });
 }
 // 22) "took a nap, and still finished fourth.": he lies down under the tree... then springs up and dashes off.
 {
   const t0 = K.took - .15;
-  const A = R.frameAt(W(ORCH, 1.2, .6, 1.6), { size: 2.6, frac: .95, fov: 46, yaw: .9, dy: .35, screen: [.5, .55] });
+  const A = R.frameAt(W(ORCH, .2, .6, 1.2), { size: 3.2, frac: .95, fov: 46, yaw: 2.3, dy: .35, screen: [.5, .55] });
   const rig = R.dolly({ from: A.pos, look: A.look, fov0: 46, scale: 1.1, dur: K.andD - t0 + .3, ease: R.ease.inOutSine });
   shot(t0, (T, t) => {
     reset(t, 'orch');
@@ -511,7 +510,7 @@ function dogsRun(t) { RA.dogs.forEach((d, i) => { if (t < K.chased - .6) return;
   const ph = t * 14 + i; d.userData.legs.forEach((l, k) => l.rotation.z = .7 * Math.sin(ph + (k < 2 ? 0 : PI))); d.userData.body.position.y = .06 * Math.abs(Math.sin(ph)); }); }
 {
   const t0 = K.was - .15;
-  const rig = DR.follow(t => roadW(tayP(t)), t0, { offset: [3.5, 2.0, -5], offset1: [5, 2.6, -4.5], look: [-1.2, .8, 0], fov: 50, lead: .2, dur: K.only - t0 + .3 });
+  const rig = DR.follow(t => roadW(tayP(t)), t0, { offset: [3.5, 2.0, -3.0], offset1: [5.5, 2.8, -6], look: [-1.2, .8, 0], fov: 50, lead: .2, dur: K.only - t0 + .3 });
   shot(t0, (T, t) => {
     reset(t, 'road');
     const p = tayP(t), q = tayP(t - .05); act(RA.tay, t, { walk: { from: [q.x, q.z], to: [p.x, p.z], t0: t - .05, t1: t, run: true, cadence: 3.6 }, expr: t < K.dogs ? 'worried' : 'shocked', pose: 'cheeks' }); RA.tay.position.y = RA.y(p.x, p.z);

@@ -251,3 +251,16 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 - Moai = extruded side-profile model (sets.js moai()); walker() in world.js rocks objects on word beats (statue + fridge).
 - Music "Curious loop" by BloodPixelHero (CC BY 4.0). Output (not committed): studio/out/s05_walking_moai_SHORT(.mp4|_4K.mp4).
 - QA fixes: camera flew through the hero moai in slope2 (hero hidden there), vil1->vil2 travel past the elder (now a cut).
+
+## S06 "The Craziest Race in Olympic History" (delivered 2026-12-09)
+- Story: 1904 St. Louis marathon — Lorz rode 11 miles in a car and was nearly given gold; one water stop (Sullivan's
+  dehydration "study"); dust from officials' cars nearly killed Garcia; Hicks won on egg whites, brandy and strychnine,
+  half carried; Carvajal (lost money gambling, hitch-hiked, cut-off trousers, rotten apples, nap, 4th); Taunyane chased
+  by wild dogs; 14 of 32 finished, slowest Olympic marathon.
+- Engine additions: `engine3d/director.js` (follow/arcMove/revolve/speedRamp camera rigs + crowd/crowdAct),
+  vfx.js word details (iconPop, label with count-up, ringPulse, confetti, dustTrail; `ss` constant screen size),
+  nature.trees (round/pine/fruit). Roles: lorz, hicks, trainers, carvajal, taunyane, runners, sullivan, official,
+  driver, ladies/gents/boy; hats boater + bowler. Car + dog models in S06 sets.js.
+- Music "MM Project - 3 Old Marvel Player Piano" by RTB45 (CC BY 4.0). Output (not committed): studio/out/s06_*.
+- QA fixes: hidden road cars in garcia/lorz1 (car flew through the lens in a travel), cuts at lorz1/apples, nap camera
+  off the fence, whip lands on the car earlier. Known minor: a telegraph pole crosses the chase follow-cam briefly.
