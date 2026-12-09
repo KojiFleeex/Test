@@ -1,0 +1,1093 @@
+{
+ "title": "The Army Made of Air",
+ "format": "short",
+ "duration": 60.05,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen forty-four, two Frenchmen on bicycles saw four American soldiers lift a forty-ton tank.",
+   "gap": 0.3,
+   "visual": "French country road, two cyclists brake; four GIs carry a Sherman over their heads.",
+   "words": [
+    {
+     "w": "In",
+     "start": 0.16,
+     "end": 0.32
+    },
+    {
+     "w": "nineteen",
+     "start": 0.32,
+     "end": 0.809
+    },
+    {
+     "w": "forty-four,",
+     "start": 0.809,
+     "end": 1.36
+    },
+    {
+     "w": "two",
+     "start": 1.36,
+     "end": 1.6
+    },
+    {
+     "w": "Frenchmen",
+     "start": 1.6,
+     "end": 2.0
+    },
+    {
+     "w": "on",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "w": "bicycles",
+     "start": 2.16,
+     "end": 2.72
+    },
+    {
+     "w": "saw",
+     "start": 2.72,
+     "end": 2.96
+    },
+    {
+     "w": "four",
+     "start": 2.96,
+     "end": 3.12
+    },
+    {
+     "w": "American",
+     "start": 3.12,
+     "end": 3.6
+    },
+    {
+     "w": "soldiers",
+     "start": 3.6,
+     "end": 4.08
+    },
+    {
+     "w": "lift",
+     "start": 4.08,
+     "end": 4.4
+    },
+    {
+     "w": "a",
+     "start": 4.4,
+     "end": 4.56
+    },
+    {
+     "w": "forty-ton",
+     "start": 4.56,
+     "end": 5.28
+    },
+    {
+     "w": "tank.",
+     "start": 5.28,
+     "end": 5.76
+    }
+   ],
+   "i": 0,
+   "start": 0.16,
+   "end": 5.76
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "The guard just shrugged: \"Americans are very strong.\"",
+   "gap": 0.3,
+   "visual": "Guard close-up, shrug, flex; cyclists jaw-drop.",
+   "words": [
+    {
+     "w": "The",
+     "start": 5.76,
+     "end": 5.92
+    },
+    {
+     "w": "guard",
+     "start": 5.92,
+     "end": 6.24
+    },
+    {
+     "w": "just",
+     "start": 6.24,
+     "end": 6.4
+    },
+    {
+     "w": "shrugged:",
+     "start": 6.4,
+     "end": 7.12
+    },
+    {
+     "w": "\"Americans",
+     "start": 7.12,
+     "end": 7.68
+    },
+    {
+     "w": "are",
+     "start": 7.68,
+     "end": 7.84
+    },
+    {
+     "w": "very",
+     "start": 7.84,
+     "end": 8.08
+    },
+    {
+     "w": "strong.\"",
+     "start": 8.08,
+     "end": 8.64
+    }
+   ],
+   "i": 1,
+   "start": 5.76,
+   "end": 8.64
+  },
+  {
+   "scene": "reveal",
+   "beat": "a",
+   "text": "The tank was rubber. It weighed ninety-three pounds.",
+   "gap": 0.3,
+   "visual": "Poke the tank: it wobbles; scale 93 LB vs 40 TONS diagram insert.",
+   "words": [
+    {
+     "w": "The",
+     "start": 8.64,
+     "end": 8.8
+    },
+    {
+     "w": "tank",
+     "start": 8.8,
+     "end": 9.12
+    },
+    {
+     "w": "was",
+     "start": 9.12,
+     "end": 9.28
+    },
+    {
+     "w": "rubber.",
+     "start": 9.28,
+     "end": 9.84
+    },
+    {
+     "w": "It",
+     "start": 9.84,
+     "end": 9.92
+    },
+    {
+     "w": "weighed",
+     "start": 9.92,
+     "end": 10.24
+    },
+    {
+     "w": "ninety-three",
+     "start": 10.24,
+     "end": 10.8
+    },
+    {
+     "w": "pounds.",
+     "start": 10.8,
+     "end": 11.52
+    }
+   ],
+   "i": 2,
+   "start": 8.64,
+   "end": 11.52
+  },
+  {
+   "scene": "unit",
+   "beat": "a",
+   "text": "These men were the Ghost Army: eleven hundred soldiers, many of them artists, painters and fashion designers.",
+   "gap": 0.3,
+   "visual": "Camp: GIs sketching, painting, a designer measuring a tank.",
+   "words": [
+    {
+     "w": "These",
+     "start": 11.52,
+     "end": 11.76
+    },
+    {
+     "w": "men",
+     "start": 11.76,
+     "end": 12.08
+    },
+    {
+     "w": "were",
+     "start": 12.08,
+     "end": 12.24
+    },
+    {
+     "w": "the",
+     "start": 12.24,
+     "end": 12.4
+    },
+    {
+     "w": "Ghost",
+     "start": 12.4,
+     "end": 12.88
+    },
+    {
+     "w": "Army:",
+     "start": 12.88,
+     "end": 13.44
+    },
+    {
+     "w": "eleven",
+     "start": 13.44,
+     "end": 13.735
+    },
+    {
+     "w": "hundred",
+     "start": 13.735,
+     "end": 14.08
+    },
+    {
+     "w": "soldiers,",
+     "start": 14.08,
+     "end": 14.56
+    },
+    {
+     "w": "many",
+     "start": 14.56,
+     "end": 14.72
+    },
+    {
+     "w": "of",
+     "start": 14.72,
+     "end": 14.88
+    },
+    {
+     "w": "them",
+     "start": 14.88,
+     "end": 15.04
+    },
+    {
+     "w": "artists,",
+     "start": 15.04,
+     "end": 15.68
+    },
+    {
+     "w": "painters",
+     "start": 15.68,
+     "end": 16.24
+    },
+    {
+     "w": "and",
+     "start": 16.24,
+     "end": 16.4
+    },
+    {
+     "w": "fashion",
+     "start": 16.4,
+     "end": 16.8
+    },
+    {
+     "w": "designers.",
+     "start": 16.8,
+     "end": 17.52
+    }
+   ],
+   "i": 3,
+   "start": 11.52,
+   "end": 17.52
+  },
+  {
+   "scene": "unit",
+   "beat": "b",
+   "text": "Their job: make the enemy see an army that wasn't there.",
+   "gap": 0.3,
+   "visual": "Camera behind the sergeant reveals a field of inflated tanks.",
+   "words": [
+    {
+     "w": "Their",
+     "start": 17.52,
+     "end": 17.76
+    },
+    {
+     "w": "job:",
+     "start": 17.76,
+     "end": 18.08
+    },
+    {
+     "w": "make",
+     "start": 18.32,
+     "end": 18.56
+    },
+    {
+     "w": "the",
+     "start": 18.56,
+     "end": 18.64
+    },
+    {
+     "w": "enemy",
+     "start": 18.64,
+     "end": 19.04
+    },
+    {
+     "w": "see",
+     "start": 19.04,
+     "end": 19.28
+    },
+    {
+     "w": "an",
+     "start": 19.28,
+     "end": 19.36
+    },
+    {
+     "w": "army",
+     "start": 19.36,
+     "end": 19.76
+    },
+    {
+     "w": "that",
+     "start": 19.76,
+     "end": 19.92
+    },
+    {
+     "w": "wasn't",
+     "start": 19.92,
+     "end": 20.36
+    },
+    {
+     "w": "there.",
+     "start": 20.36,
+     "end": 20.72
+    }
+   ],
+   "i": 4,
+   "start": 17.52,
+   "end": 20.72
+  },
+  {
+   "scene": "gear",
+   "beat": "a",
+   "text": "Overnight they pumped up tanks, trucks and cannons, then drove a bulldozer around to fake the tracks.",
+   "gap": 0.3,
+   "visual": "Night-to-dawn timelapse inflating; bulldozer tracks.",
+   "words": [
+    {
+     "w": "Overnight",
+     "start": 20.72,
+     "end": 21.2
+    },
+    {
+     "w": "they",
+     "start": 21.2,
+     "end": 21.36
+    },
+    {
+     "w": "pumped",
+     "start": 21.36,
+     "end": 21.76
+    },
+    {
+     "w": "up",
+     "start": 21.76,
+     "end": 21.92
+    },
+    {
+     "w": "tanks,",
+     "start": 21.92,
+     "end": 22.4
+    },
+    {
+     "w": "trucks",
+     "start": 22.4,
+     "end": 22.88
+    },
+    {
+     "w": "and",
+     "start": 22.88,
+     "end": 23.04
+    },
+    {
+     "w": "cannons,",
+     "start": 23.04,
+     "end": 23.52
+    },
+    {
+     "w": "then",
+     "start": 23.52,
+     "end": 23.68
+    },
+    {
+     "w": "drove",
+     "start": 23.68,
+     "end": 23.92
+    },
+    {
+     "w": "a",
+     "start": 23.92,
+     "end": 24.0
+    },
+    {
+     "w": "bulldozer",
+     "start": 24.0,
+     "end": 24.56
+    },
+    {
+     "w": "around",
+     "start": 24.56,
+     "end": 24.72
+    },
+    {
+     "w": "to",
+     "start": 24.72,
+     "end": 24.8
+    },
+    {
+     "w": "fake",
+     "start": 24.8,
+     "end": 25.04
+    },
+    {
+     "w": "the",
+     "start": 25.04,
+     "end": 25.12
+    },
+    {
+     "w": "tracks.",
+     "start": 25.12,
+     "end": 25.76
+    }
+   ],
+   "i": 5,
+   "start": 20.72,
+   "end": 25.76
+  },
+  {
+   "scene": "sound",
+   "beat": "a",
+   "text": "After dark, giant speakers on half-tracks blasted recorded tank engines and bridge building, loud enough to hear fifteen miles away.",
+   "gap": 0.3,
+   "visual": "Night, rain-free moonlight, speaker half-track, sound waves, 15 MILES label; enemy scout with ear cupped.",
+   "words": [
+    {
+     "w": "After",
+     "start": 25.76,
+     "end": 26.0
+    },
+    {
+     "w": "dark,",
+     "start": 26.0,
+     "end": 26.48
+    },
+    {
+     "w": "giant",
+     "start": 26.48,
+     "end": 26.88
+    },
+    {
+     "w": "speakers",
+     "start": 26.88,
+     "end": 27.28
+    },
+    {
+     "w": "on",
+     "start": 27.28,
+     "end": 27.36
+    },
+    {
+     "w": "half-tracks",
+     "start": 27.36,
+     "end": 28.08
+    },
+    {
+     "w": "blasted",
+     "start": 28.16,
+     "end": 28.64
+    },
+    {
+     "w": "recorded",
+     "start": 28.64,
+     "end": 29.12
+    },
+    {
+     "w": "tank",
+     "start": 29.12,
+     "end": 29.36
+    },
+    {
+     "w": "engines",
+     "start": 29.36,
+     "end": 29.76
+    },
+    {
+     "w": "and",
+     "start": 29.76,
+     "end": 29.84
+    },
+    {
+     "w": "bridge",
+     "start": 29.84,
+     "end": 30.16
+    },
+    {
+     "w": "building,",
+     "start": 30.16,
+     "end": 30.64
+    },
+    {
+     "w": "loud",
+     "start": 30.64,
+     "end": 30.88
+    },
+    {
+     "w": "enough",
+     "start": 30.88,
+     "end": 31.12
+    },
+    {
+     "w": "to",
+     "start": 31.12,
+     "end": 31.28
+    },
+    {
+     "w": "hear",
+     "start": 31.28,
+     "end": 31.52
+    },
+    {
+     "w": "fifteen",
+     "start": 31.52,
+     "end": 32.08
+    },
+    {
+     "w": "miles",
+     "start": 32.08,
+     "end": 32.48
+    },
+    {
+     "w": "away.",
+     "start": 32.48,
+     "end": 32.96
+    }
+   ],
+   "i": 6,
+   "start": 25.76,
+   "end": 32.96
+  },
+  {
+   "scene": "radio",
+   "beat": "a",
+   "text": "Radio men faked chatter, and actors dressed as generals talked loudly in cafes.",
+   "gap": 0.3,
+   "visual": "Radio hut with headphones; cafe with fake general, eavesdroppers.",
+   "words": [
+    {
+     "w": "Radio",
+     "start": 32.96,
+     "end": 33.36
+    },
+    {
+     "w": "men",
+     "start": 33.36,
+     "end": 33.6
+    },
+    {
+     "w": "faked",
+     "start": 33.6,
+     "end": 33.92
+    },
+    {
+     "w": "chatter,",
+     "start": 33.92,
+     "end": 34.32
+    },
+    {
+     "w": "and",
+     "start": 34.32,
+     "end": 34.48
+    },
+    {
+     "w": "actors",
+     "start": 34.48,
+     "end": 34.8
+    },
+    {
+     "w": "dressed",
+     "start": 34.8,
+     "end": 35.04
+    },
+    {
+     "w": "as",
+     "start": 35.04,
+     "end": 35.2
+    },
+    {
+     "w": "generals",
+     "start": 35.2,
+     "end": 35.68
+    },
+    {
+     "w": "talked",
+     "start": 35.68,
+     "end": 36.0
+    },
+    {
+     "w": "loudly",
+     "start": 36.0,
+     "end": 36.48
+    },
+    {
+     "w": "in",
+     "start": 36.48,
+     "end": 36.64
+    },
+    {
+     "w": "cafes.",
+     "start": 36.64,
+     "end": 37.28
+    }
+   ],
+   "i": 7,
+   "start": 32.96,
+   "end": 37.28
+  },
+  {
+   "scene": "count",
+   "beat": "a",
+   "text": "From Normandy to the Rhine, they staged more than twenty shows.",
+   "gap": 0.3,
+   "visual": "Map insert with 20+ pins.",
+   "words": [
+    {
+     "w": "From",
+     "start": 37.28,
+     "end": 37.44
+    },
+    {
+     "w": "Normandy",
+     "start": 37.44,
+     "end": 38.08
+    },
+    {
+     "w": "to",
+     "start": 38.08,
+     "end": 38.24
+    },
+    {
+     "w": "the",
+     "start": 38.24,
+     "end": 38.32
+    },
+    {
+     "w": "Rhine,",
+     "start": 38.32,
+     "end": 38.88
+    },
+    {
+     "w": "they",
+     "start": 38.88,
+     "end": 39.04
+    },
+    {
+     "w": "staged",
+     "start": 39.04,
+     "end": 39.52
+    },
+    {
+     "w": "more",
+     "start": 39.52,
+     "end": 39.68
+    },
+    {
+     "w": "than",
+     "start": 39.68,
+     "end": 39.84
+    },
+    {
+     "w": "twenty",
+     "start": 39.84,
+     "end": 40.24
+    },
+    {
+     "w": "shows.",
+     "start": 40.24,
+     "end": 40.88
+    }
+   ],
+   "i": 8,
+   "start": 37.28,
+   "end": 40.88
+  },
+  {
+   "scene": "rhine",
+   "beat": "a",
+   "text": "Their biggest: March nineteen forty-five. On the Rhine, they faked two whole divisions.",
+   "gap": 0.3,
+   "visual": "River bank, rows of dummies, banners 30 / 79.",
+   "words": [
+    {
+     "w": "Their",
+     "start": 40.88,
+     "end": 41.12
+    },
+    {
+     "w": "biggest:",
+     "start": 41.12,
+     "end": 41.6
+    },
+    {
+     "w": "March",
+     "start": 41.68,
+     "end": 42.08
+    },
+    {
+     "w": "nineteen",
+     "start": 42.08,
+     "end": 42.569
+    },
+    {
+     "w": "forty-five.",
+     "start": 42.569,
+     "end": 43.12
+    },
+    {
+     "w": "On",
+     "start": 43.12,
+     "end": 43.28
+    },
+    {
+     "w": "the",
+     "start": 43.28,
+     "end": 43.36
+    },
+    {
+     "w": "Rhine,",
+     "start": 43.36,
+     "end": 43.76
+    },
+    {
+     "w": "they",
+     "start": 43.76,
+     "end": 43.84
+    },
+    {
+     "w": "faked",
+     "start": 43.84,
+     "end": 44.24
+    },
+    {
+     "w": "two",
+     "start": 44.24,
+     "end": 44.48
+    },
+    {
+     "w": "whole",
+     "start": 44.48,
+     "end": 44.72
+    },
+    {
+     "w": "divisions.",
+     "start": 44.72,
+     "end": 45.36
+    }
+   ],
+   "i": 9,
+   "start": 40.88,
+   "end": 45.36
+  },
+  {
+   "scene": "rhine",
+   "beat": "b",
+   "text": "The Germans shifted their defenses to face the balloons,",
+   "gap": 0.3,
+   "visual": "Enemy scout binoculars, cannons turn.",
+   "words": [
+    {
+     "w": "The",
+     "start": 45.36,
+     "end": 45.44
+    },
+    {
+     "w": "Germans",
+     "start": 45.44,
+     "end": 45.76
+    },
+    {
+     "w": "shifted",
+     "start": 45.76,
+     "end": 46.08
+    },
+    {
+     "w": "their",
+     "start": 46.08,
+     "end": 46.24
+    },
+    {
+     "w": "defenses",
+     "start": 46.24,
+     "end": 46.64
+    },
+    {
+     "w": "to",
+     "start": 46.64,
+     "end": 46.72
+    },
+    {
+     "w": "face",
+     "start": 46.72,
+     "end": 46.88
+    },
+    {
+     "w": "the",
+     "start": 46.88,
+     "end": 46.96
+    },
+    {
+     "w": "balloons,",
+     "start": 46.96,
+     "end": 47.52
+    }
+   ],
+   "i": 10,
+   "start": 45.36,
+   "end": 47.52
+  },
+  {
+   "scene": "rhine",
+   "beat": "c",
+   "text": "while the real army crossed somewhere else, with light losses.",
+   "gap": 0.3,
+   "visual": "Real boats crossing quietly upstream at dawn.",
+   "words": [
+    {
+     "w": "while",
+     "start": 47.52,
+     "end": 47.76
+    },
+    {
+     "w": "the",
+     "start": 47.76,
+     "end": 47.84
+    },
+    {
+     "w": "real",
+     "start": 47.84,
+     "end": 48.08
+    },
+    {
+     "w": "army",
+     "start": 48.08,
+     "end": 48.48
+    },
+    {
+     "w": "crossed",
+     "start": 48.48,
+     "end": 48.88
+    },
+    {
+     "w": "somewhere",
+     "start": 48.88,
+     "end": 49.28
+    },
+    {
+     "w": "else,",
+     "start": 49.28,
+     "end": 49.52
+    },
+    {
+     "w": "with",
+     "start": 49.6,
+     "end": 49.84
+    },
+    {
+     "w": "light",
+     "start": 49.84,
+     "end": 50.16
+    },
+    {
+     "w": "losses.",
+     "start": 50.16,
+     "end": 50.64
+    }
+   ],
+   "i": 11,
+   "start": 47.52,
+   "end": 50.64
+  },
+  {
+   "scene": "saved",
+   "beat": "a",
+   "text": "Their tricks may have saved thousands of lives.",
+   "gap": 0.3,
+   "visual": "Soldiers cheer, confetti.",
+   "words": [
+    {
+     "w": "Their",
+     "start": 50.64,
+     "end": 50.88
+    },
+    {
+     "w": "tricks",
+     "start": 50.88,
+     "end": 51.2
+    },
+    {
+     "w": "may",
+     "start": 51.2,
+     "end": 51.36
+    },
+    {
+     "w": "have",
+     "start": 51.36,
+     "end": 51.52
+    },
+    {
+     "w": "saved",
+     "start": 51.52,
+     "end": 51.84
+    },
+    {
+     "w": "thousands",
+     "start": 51.84,
+     "end": 52.32
+    },
+    {
+     "w": "of",
+     "start": 52.32,
+     "end": 52.48
+    },
+    {
+     "w": "lives.",
+     "start": 52.48,
+     "end": 53.12
+    }
+   ],
+   "i": 12,
+   "start": 50.64,
+   "end": 53.12
+  },
+  {
+   "scene": "secret",
+   "beat": "a",
+   "text": "And it all stayed top secret until nineteen ninety-six.",
+   "gap": 0.3,
+   "visual": "File stamped TOP SECRET slammed shut.",
+   "words": [
+    {
+     "w": "And",
+     "start": 53.12,
+     "end": 53.28
+    },
+    {
+     "w": "it",
+     "start": 53.28,
+     "end": 53.36
+    },
+    {
+     "w": "all",
+     "start": 53.36,
+     "end": 53.52
+    },
+    {
+     "w": "stayed",
+     "start": 53.52,
+     "end": 53.76
+    },
+    {
+     "w": "top",
+     "start": 53.76,
+     "end": 54.0
+    },
+    {
+     "w": "secret",
+     "start": 54.0,
+     "end": 54.4
+    },
+    {
+     "w": "until",
+     "start": 54.4,
+     "end": 54.72
+    },
+    {
+     "w": "nineteen",
+     "start": 54.72,
+     "end": 55.285
+    },
+    {
+     "w": "ninety-six.",
+     "start": 55.285,
+     "end": 55.92
+    }
+   ],
+   "i": 13,
+   "start": 53.12,
+   "end": 55.92
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Turns out the Americans really were very strong. Just not the tanks.",
+   "gap": 0.3,
+   "visual": "Callback: guard lifts tank alone; it deflates, flops on him.",
+   "words": [
+    {
+     "w": "Turns",
+     "start": 55.92,
+     "end": 56.24
+    },
+    {
+     "w": "out",
+     "start": 56.24,
+     "end": 56.4
+    },
+    {
+     "w": "the",
+     "start": 56.4,
+     "end": 56.48
+    },
+    {
+     "w": "Americans",
+     "start": 56.48,
+     "end": 57.04
+    },
+    {
+     "w": "really",
+     "start": 57.04,
+     "end": 57.28
+    },
+    {
+     "w": "were",
+     "start": 57.28,
+     "end": 57.52
+    },
+    {
+     "w": "very",
+     "start": 57.52,
+     "end": 57.76
+    },
+    {
+     "w": "strong.",
+     "start": 57.76,
+     "end": 58.56
+    },
+    {
+     "w": "Just",
+     "start": 58.56,
+     "end": 58.8
+    },
+    {
+     "w": "not",
+     "start": 58.88,
+     "end": 59.12
+    },
+    {
+     "w": "the",
+     "start": 59.12,
+     "end": 59.2
+    },
+    {
+     "w": "tanks.",
+     "start": 59.2,
+     "end": 59.6
+    }
+   ],
+   "i": 14,
+   "start": 55.92,
+   "end": 59.6
+  }
+ ]
+}

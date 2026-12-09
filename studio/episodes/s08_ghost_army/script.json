@@ -1,0 +1,131 @@
+{
+ "title": "The Army Made of Air",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 181,
+  "facts": "Ghost Army = US 23rd Headquarters Special Troops, ~1,100 men (incl. 603rd Engineer Camouflage Bn of artists recruited via art schools/ad agencies: Ellsworth Kelly, Bill Blass, Arthur Singer, Art Kane; 3132nd Signal Service Co sonic deception, 145 men; signal company spoof radio; 'special effects' incl. fake patches/bumper markings and men posing as generals in cafes). Dummy Sherman 93 lb (~42 kg), inflated by compressor ~20 min; bulldozers made fake tread marks. Anecdote (Cpl. Arthur Shilstone): two Frenchmen on bicycles saw four GIs lift a 'forty-ton' Sherman; he told them 'The Americans are very strong.' (real M4 ~30-33 t; 40-ton is his wording). Sound recorded at Fort Knox w/ Bell Labs, played from 500 W speakers on M3 half-tracks, audible ~15 miles. 20+ deceptions Normandy June 1944 - Rhine March 1945. Operation Viersen 18-24 Mar 1945: ~600 dummies simulated 30th & 79th Inf Divs; Germans shifted defenses; real crossing 24 Mar elsewhere with light casualties ('complete surprise ... saving of American lives', 30th Div G-2). Estimates 15,000-30,000 lives saved; classified until 1996; Congressional Gold Medal act 2022, presented 21 Mar 2024. Sources: smithsonianmag.com 'When an Army of Artists Fooled Hitler'; ghostarmy.org history + Viersen official history; nga.gov 'Ghost Army's artists'; NPR 2024-03-21; nationalww2museum.org 'Canvas and Camouflage'; home.army.mil/drum 2020."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen forty-four, two Frenchmen on bicycles saw four American soldiers lift a forty-ton tank.",
+   "gap": 0.3,
+   "visual": "French country road, two cyclists brake; four GIs carry a Sherman over their heads.",
+   "words": 15
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "The guard just shrugged: \"Americans are very strong.\"",
+   "gap": 0.3,
+   "visual": "Guard close-up, shrug, flex; cyclists jaw-drop.",
+   "words": 8
+  },
+  {
+   "scene": "reveal",
+   "beat": "a",
+   "text": "The tank was rubber. It weighed ninety-three pounds.",
+   "gap": 0.3,
+   "visual": "Poke the tank: it wobbles; scale 93 LB vs 40 TONS diagram insert.",
+   "words": 8
+  },
+  {
+   "scene": "unit",
+   "beat": "a",
+   "text": "These men were the Ghost Army: eleven hundred soldiers, many of them artists, painters and fashion designers.",
+   "gap": 0.3,
+   "visual": "Camp: GIs sketching, painting, a designer measuring a tank.",
+   "words": 17
+  },
+  {
+   "scene": "unit",
+   "beat": "b",
+   "text": "Their job: make the enemy see an army that wasn't there.",
+   "gap": 0.3,
+   "visual": "Camera behind the sergeant reveals a field of inflated tanks.",
+   "words": 11
+  },
+  {
+   "scene": "gear",
+   "beat": "a",
+   "text": "Overnight they pumped up tanks, trucks and cannons, then drove a bulldozer around to fake the tracks.",
+   "gap": 0.3,
+   "visual": "Night-to-dawn timelapse inflating; bulldozer tracks.",
+   "words": 17
+  },
+  {
+   "scene": "sound",
+   "beat": "a",
+   "text": "After dark, giant speakers on half-tracks blasted recorded tank engines and bridge building, loud enough to hear fifteen miles away.",
+   "gap": 0.3,
+   "visual": "Night, rain-free moonlight, speaker half-track, sound waves, 15 MILES label; enemy scout with ear cupped.",
+   "words": 20
+  },
+  {
+   "scene": "radio",
+   "beat": "a",
+   "text": "Radio men faked chatter, and actors dressed as generals talked loudly in cafes.",
+   "gap": 0.3,
+   "visual": "Radio hut with headphones; cafe with fake general, eavesdroppers.",
+   "words": 13
+  },
+  {
+   "scene": "count",
+   "beat": "a",
+   "text": "From Normandy to the Rhine, they staged more than twenty shows.",
+   "gap": 0.3,
+   "visual": "Map insert with 20+ pins.",
+   "words": 11
+  },
+  {
+   "scene": "rhine",
+   "beat": "a",
+   "text": "Their biggest: March nineteen forty-five. On the Rhine, they faked two whole divisions.",
+   "gap": 0.3,
+   "visual": "River bank, rows of dummies, banners 30 / 79.",
+   "words": 13
+  },
+  {
+   "scene": "rhine",
+   "beat": "b",
+   "text": "The Germans shifted their defenses to face the balloons,",
+   "gap": 0.3,
+   "visual": "Enemy scout binoculars, cannons turn.",
+   "words": 9
+  },
+  {
+   "scene": "rhine",
+   "beat": "c",
+   "text": "while the real army crossed somewhere else, with light losses.",
+   "gap": 0.3,
+   "visual": "Real boats crossing quietly upstream at dawn.",
+   "words": 10
+  },
+  {
+   "scene": "saved",
+   "beat": "a",
+   "text": "Their tricks may have saved thousands of lives.",
+   "gap": 0.3,
+   "visual": "Soldiers cheer, confetti.",
+   "words": 8
+  },
+  {
+   "scene": "secret",
+   "beat": "a",
+   "text": "And it all stayed top secret until nineteen ninety-six.",
+   "gap": 0.3,
+   "visual": "File stamped TOP SECRET slammed shut.",
+   "words": 9
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Turns out the Americans really were very strong. Just not the tanks.",
+   "gap": 0.3,
+   "visual": "Callback: guard lifts tank alone; it deflates, flops on him.",
+   "words": 12
+  }
+ ]
+}
