@@ -264,3 +264,14 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 - Music "MM Project - 3 Old Marvel Player Piano" by RTB45 (CC BY 4.0). Output (not committed): studio/out/s06_*.
 - QA fixes: hidden road cars in garcia/lorz1 (car flew through the lens in a travel), cuts at lorz1/apples, nap camera
   off the fence, whip lands on the car earlier. Known minor: a telegraph pole crosses the chase follow-cam briefly.
+
+## S06 v2 — motion pass (2026-12-09)
+- User: "better leg/arm movement, more and smoother, more facial expressions; put it in the skill".
+- Engine: 8-phase gait (g0-g7 / r0-r7) with knee lift, toe tilt, flight phase; idle arms swing/pump with the legs;
+  eased 4-frame pose tweens (`A>B.k` keys); cyclic arm loops (wave, `pump:{hz}`, talk gestures); brow flash on
+  stressed words; 9 new expressions (excited surprised scared determined exhausted dizzy suspicious proud disgusted);
+  crowds pump arms with hops and fidget when idle (`lod`); lazy + LRU card textures.
+- S06 re-acted with the new faces/pumps; 1157 looks. Full 4-worker render crashed twice (OOM) → rendered in three
+  20 s chunks + concat (LESSONS 38). QA spikes identical to v1 (all intended cuts/whips).
+- Output (not committed): out/s06_marathon_1904_SHORT_v2_motion(.mp4|_4K.mp4), −13.9 LUFS.
+- Skill: SKILL.md "Body + face motion" block, LESSONS 34-38, scripts/cards_sheet.mjs.
