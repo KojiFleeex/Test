@@ -21,3 +21,12 @@
 - Gemini is only for looking and comparing, never for scoring (its scores are noisy). The rating comes from our own critique agent working on frame sheets.
 - Split work across agents by file ownership: one per act plus one for text/MG. Each keeps its own `.bak`.
 - Timing is always relative to VO lines (`S.Ls/Le/W/gap`), never in absolute seconds.
+- Render the final render in resumable 25 s segments (`seg.sh`). Finished segments survive a restart. The rate is about 9 min per 25 s at 30 fps on 4 CPU cores (SwiftShader). There is no further speed-up without losing quality.
+- After shot changes, `design.py` looks up SFX cues by "nearest to the expected time" (within 4 s) instead of by index. Otherwise the mix crashes.
+- Scores: P5 6 → P6 7 → P7 7.5 → P8 8/10.
+  - Biggest gains: no strobe flash frames, keeping blur/bokeh off faces, an arc or orbit instead of a static shot, a medium shot instead of a too-close shot.
+- Open for next time:
+  - A push-in must not push the info graphic out of the frame.
+  - Small objects under large foreground objects (bench press under the bus) need a tighter shot.
+  - The end card needs a push-in on the hero.
+- Delivery: re-encode the master (670 MB) to 3.4 Mbit/s (~94 MB) so it fits under GitHub's 100 MB limit.
