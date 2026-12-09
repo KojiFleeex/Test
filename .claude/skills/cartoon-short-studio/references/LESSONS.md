@@ -56,6 +56,14 @@
 23. Two cards < 1.7 m apart in an MS → both cut by the 9:16 frame; frame the midpoint with frameAt size ≈ 3.
 24. Crack lines from box segments show gaps at the zigzag joints → add a disc at every joint (sets.js crackLine in S04).
 
+25. word(sb, prefix) matches by PREFIX: 'a' hits "And" first → a shot started before its neighbour. Use a longer
+    neighbour word (word('clue.a','forward') - .16) for one-letter words.
+26. Sprites/meshes added to a set group need LOCAL coordinates — W(SET, ...) world coords double the offset (X icons
+    vanished in S05).
+27. Ring-scattered reeds/grass around a lake right in front of the camera = a wall of blades; move the lake aside.
+28. Walking objects (statue, fridge): world.js `walker(obj, t, beats)` — rock onto alternate base edges on word beats,
+    twist, advance; inner group carries roll/yaw/lift, outer group moves. Ropes = 3 thin cylinders per rope with sag.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
@@ -79,6 +87,7 @@ Full version: `/home/user/test/studio/episodes/s03_sun_telegram/cues.json` was p
 worked: ticks .42-.55, impacts .42-.5, sparkle/whoosh .3-.5, beds (waves/wind) .4-.5 with dur.
 
 ## Episode file sizes (for estimating effort)
+S05 (walking moai): sets.js ~330 lines (6 sets, mostly nature.js calls), world.js ~470 lines (26 shots), 79 cues.
 S04 (Roman concrete): sets.js ~400 lines (6 sets), world.js ~520 lines (25 shots), 90 cues; stills rounds: 3 (75 + 24 + 3 stills).
 S03: sets.js ~420 lines (6 locations), world.js ~420 lines (21 shots), cues 96. Stills pass ~3 min, full render
 ~62 min, partial re-render ~1 min per second of video.

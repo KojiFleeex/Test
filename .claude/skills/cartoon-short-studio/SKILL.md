@@ -1,6 +1,6 @@
 ---
 name: cartoon-short-studio
-description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02 "The Chess Machine That Beat Napoleon", S03 "The Day the Sun Sent a Telegram" and S04 "The Concrete That Heals Itself". Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
+description: Make a ~58-62 s vertical (1080x1920) history/science story short with faceted LOW-POLY 2D character cards in a stylized three.js 3D world, Gemini TTS voice, word-synced captions/acting/SFX, CC0/CC-BY music bed — using THIS repo's engine (studio/engine3d + studio/engine). Proven on S02-S05 (chess Turk, Carrington telegram, Roman concrete, walking moai). Use for any new short ("neues Short", "next episode", "make a video about …"), for reworking an episode, or when asked to apply the channel style. Supersedes the generic cartoon-3d-short (Remotion) skill for this repo.
 ---
 
 # Cartoon short studio (repo engine, low-poly cast)
@@ -64,6 +64,17 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   globe, candle, curtains …), something glowing/animated in every set (flames, aurora shader, lamps), sky dome
   (canvas gradient + stars) + layered low-poly hills/peaks (flatShading cones) outside. Signs/screens = MeshBasic.
 - Cards: `card(h)`, `hgt`, `role`, `name` unique, child of its set group; store `home`.
+- **Exteriors (user: "outside often a lot is missing") — never a flat plane + sky.** Use `engine3d/nature.js`
+  (`const N = makeNature(seed)` in buildSets, `N.update(t)` in sets.update): `N.terrain` (rolling vertex-coloured
+  ground with a flat zone for the action; returns `y(x,z)` — put cards/props on it), `N.grass` 6-12k wind-swaying
+  tufts (exclude roads/work areas AND the camera paths: tall grass in front of the lens hides everyone), `N.flowers`,
+  `N.rocks`, `N.bushes`, `N.reeds`, `N.ridges` (2 rings of hills fading to the haze colour), `N.clouds` (3D, drifting),
+  `N.birds` (flapping), `N.ocean` (animated waves, optional foam ring), `N.sky` (gradient + sun glow), `N.add(obj, fn)`
+  for anything else that moves (surf lines, smoke, flags). Each exterior: terrain + grass + ≥2 of flowers/rocks/bushes
+  + ridges + clouds + birds + 1 moving element. Pass `amp` to terrain when a custom height function has big heights
+  (it scales the colour bands). Recipes: S05 sets.js (slope, island, quarry crater, coast village, grass road).
+- Big props as **extruded side profiles** (`THREE.ExtrudeGeometry` of a profile polygon, see S05 `moai()`) read far
+  better than stacked boxes (boxes = "cardboard" look); give stone a canvas texture with speckles.
 - Keep cameras INSIDE rooms: interior radius ≥ camera distance (MS at fov 44 ≈ 2.4 m from the face). Octagon walls are
   boxes → a camera outside sees a beige wall.
 - Use `noOutline` (userData) on sky, glow, shader, decal meshes.
