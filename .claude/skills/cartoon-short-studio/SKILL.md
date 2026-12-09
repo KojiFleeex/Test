@@ -116,8 +116,8 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   - Crowds: crowdAct pumps arms in time with cheering hops and lets idle crowds fidget (idle/hips/think/gesture every
     2.5-5 s); crowd cards run in `lod` mode (3-level blends, 2-frame tweens, lite blinks).
   - Check new card art first: `node .claude/skills/cartoon-short-studio/scripts/cards_sheet.mjs out.png <role>...`.
-  - Texture budget: S06 went 513 → ~1150 looks; core.js builds textures lazily, one worker page peaks ~5 GB — fine for
-    4 workers at 16 GB. Check `cards N` in the `--still` output; if > 1600, give big crowds `lod` + fewer expr mixes.
+  - Texture budget: S06 went 513 → ~1150 looks; core.js builds textures lazily, one worker page peaks ~5 GB — OK for 4 workers
+    at 16 GB only in 20 s chunks (LESSONS 38). Check `cards N` in the `--still` output; if > 1600, give big crowds `lod` + fewer expr mixes.
 - **Camera tools** (`engine3d/camrig.js` as R): `R.frameAt(point,{size,frac,fov,yaw,dy,screen})`,
   `R.frameChar` via the world.js helper `fc(pos,h,{size:'mcu'|'ms'|'cu'|'fs'|'ws', yaw, x, eyeY, height, fov})`, `dolly({from,look,fov0,scale,dur,ease})`, `flyTo(A,B,{dur,ease,drift})`,
   `chain([{at,rig}])`, `orbit({center,radius,a0,a1,…})`, `state(pos,look,fov)`, layers `R.dutch(t,ang,t0,dur)`;

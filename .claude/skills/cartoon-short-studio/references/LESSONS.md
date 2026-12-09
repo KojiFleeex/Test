@@ -81,6 +81,10 @@
 37. Contact sheet for new card art: node script importing cast.js (setCastStyle('lowpoly')) → data-URI <img> grid →
     playwright screenshot; check gait phases 0-7 in one row before rendering (S07 run arms first looked like wings).
 
+38. With 1000+ looks a full 4-worker render crashed a worker ("Target crashed") at ~350 of 457 frames per worker even
+    with lazy + LRU textures (page memory grows per frame). Render in sequential 20 s chunks (`--from A --dur B`,
+    move video_noaudio.mp4 away after each, concat with ffmpeg -f concat -c copy); each worker then sees ≤150 frames.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
