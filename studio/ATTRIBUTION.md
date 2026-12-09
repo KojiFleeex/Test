@@ -48,3 +48,10 @@ All S04 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 | Background music (0–60 s, ~20 LU under voice) | Curious loop – last 60 s | BloodPixelHero | **CC BY 4.0** | https://freesound.org/s/573129/ (via Openverse) |
 
 All S05 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s05_walking_moai/credits.txt`.
+
+## S06 "The Craziest Race in Olympic History"
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–60.9 s, ~20 LU under voice) | MM Project - 3 Old Marvel Player Piano – last 61 s | RTB45 | **CC BY 4.0** | https://freesound.org/s/368760/ (via Openverse) |
+
+All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes/s06_marathon_1904/credits.txt`.

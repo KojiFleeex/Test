@@ -125,6 +125,27 @@ export function makeNature(seed = 7) {
       const mat = windify(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), .03, 1.1);
       return instanced(parent, g, mat, scatter({ n, ...o }), { s: size, sy: [.6, .9], colors, shadow: [true, true], ink: true });
     },
+    // trees: 'round' (deciduous blob), 'pine' (stacked cones), 'fruit' (round + fruit spheres); instanced, canopies sway
+    trees(parent, { n = 20, kind = 'round', h = [3, 5], trunk = '#6A4A2E', colors = ['#4E8A3A', '#5E9A44', '#3E7A36', '#6AA44A'], fruit = '#D7263D', fruitN = 9, ...o } = {}) {
+      const pts = scatter({ n, ...o }); const grp = new THREE.Group(); parent.add(grp);
+      const tg = new THREE.CylinderGeometry(.09, .15, 1, 6); tg.translate(0, .5, 0);
+      const trunks = instanced(grp, tg, new THREE.MeshStandardMaterial({ color: trunk, flatShading: true, roughness: 1 }), pts, { s: [1, 1], rot: true, shadow: [true, true], ink: true });
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3();
+      const hs = pts.map(() => h[0] + R() * (h[1] - h[0]));
+      pts.forEach((pt, i) => { trunks.getMatrixAt(i, m); m.decompose(p, q, sc); sc.set(1, hs[i] * (kind === 'pine' ? .35 : .55), 1); m.compose(p, q, sc); trunks.setMatrixAt(i, m); }); trunks.instanceMatrix.needsUpdate = true;
+      const cmat = windify(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), .025, .9);
+      const cpts = [], cs = [];
+      pts.forEach((pt, i) => { const H = hs[i];
+        if (kind === 'pine') for (let k = 0; k < 3; k++) { cpts.push([pt[0], pt[1] + H * (.25 + k * .22), pt[2]]); cs.push(H * (.34 - k * .08)); }
+        else for (let k = 0; k < 3; k++) { cpts.push([pt[0] + (R() - .5) * H * .25, pt[1] + H * (.62 + R() * .18), pt[2] + (R() - .5) * H * .25]); cs.push(H * (.22 + R() * .1)); } });
+      const cg = kind === 'pine' ? (() => { const g = new THREE.ConeGeometry(1, 1.3, 7); return g; })() : new THREE.IcosahedronGeometry(1, 0);
+      const can = new THREE.InstancedMesh(cg, cmat, cpts.length);
+      cpts.forEach((c, i) => { q.setFromEuler(new THREE.Euler(0, R() * 6, 0)); sc.setScalar(cs[i]); if (kind !== 'pine') sc.y *= .8; p.set(...c); m.compose(p, q, sc); can.setMatrixAt(i, m); can.setColorAt(i, C(colors[Math.floor(R() * colors.length)])); });
+      can.instanceMatrix.needsUpdate = true; can.instanceColor.needsUpdate = true; can.castShadow = can.receiveShadow = true; can.frustumCulled = false; grp.add(can);
+      if (kind === 'fruit') { const fp = []; cpts.forEach((c, i) => { for (let k = 0; k < fruitN / 3; k++) { const a = R() * TAU, b = R() * PI * .7; const r = cs[i] * .95; fp.push([c[0] + Math.cos(a) * Math.sin(b) * r, c[1] - Math.cos(b) * r * .8, c[2] + Math.sin(a) * Math.sin(b) * r]); } });
+        const fg = new THREE.IcosahedronGeometry(1, 1); instanced(grp, fg, new THREE.MeshStandardMaterial({ color: fruit, roughness: .5, emissive: fruit, emissiveIntensity: .12 }), fp, { s: [.11, .14], rot: false }); }
+      grp.userData.pts = pts; grp.userData.hs = hs; return grp;
+    },
     // rings of low-poly hills that fade toward the haze colour with distance (atmospheric perspective)
     ridges(parent, { center = [0, 0], layers = [], haze = '#BFD8EA', arc = [0, TAU] } = {}) {
       const grp = new THREE.Group(); parent.add(grp);

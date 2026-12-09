@@ -625,6 +625,7 @@ export const freeze = (t0, dur) => t => t < t0 ? t : t < t0 + dur ? t0 : t - dur
 
 // ============================================================================================
 // 9) S06 "word details": small pops that land ON the narrator's words (icons, labels, rings, confetti, dust trails)
+//    all pops take { ss: metres } = keep a constant SCREEN size as if seen from `ss` m (readable at any distance)
 //    iconPop(t0, pos, kind)   kind: coin bolt heart drop clock bulb check cross fire apple sun medal flag car dog skull note
 //    label(t0, pos, text, { count: [from, to], suffix, color })   pop-in 3D text (numbers count up), floats, pops out
 //    ringPulse(t0, pos, { color, size })   expanding ring (camera-facing)
@@ -667,7 +668,7 @@ export function iconPop(t0, pos, kind = 'check', opts = {}) {
   return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide();
       const pop = easeOutBack(clamp(d / .16), 2.6), out = d > o.dur - .14 ? Math.max(0, 1 - (d - (o.dur - .14)) / .14) : 1;
       const p = pos.clone(); p.y += o.rise * easeOut(clamp(d / o.dur)) + .02 * Math.sin(d * 9);
-      pool.set(0, p, o.size * pop * (.6 + .4 * out), null, o.spin * d + Math.sin(d * 12) * .06 * (1 - clamp(d / .4)), out); },
+      const ss = o.ss && CAM ? CAM.position.distanceTo(p) / o.ss : 1; pool.set(0, p, o.size * ss * pop * (.6 + .4 * out), null, o.spin * d + Math.sin(d * 12) * .06 * (1 - clamp(d / .4)), out); },
     hide() { pool.hide(); } }, o);
 }
 const LBL = {};
@@ -689,7 +690,7 @@ export function label(t0, pos, text, opts = {}) {
       pool.arr[0].material.map = texs[Math.min(steps - 1, Math.floor(easeOut(clamp(d / o.countDur)) * (steps - 1) + .001))];
       const pop = easeOutBack(clamp(d / .18), 2.2), out = d > o.dur - .15 ? Math.max(0, 1 - (d - (o.dur - .15)) / .15) : 1;
       const p = pos.clone(); p.y += .06 * easeOut(clamp(d / o.dur));
-      pool.set(0, p, o.size * 4 * pop, o.size * pop, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
+      const ss = o.ss && CAM ? CAM.position.distanceTo(p) / o.ss : 1; pool.set(0, p, o.size * ss * 4 * pop, o.size * ss * pop, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
     hide() { pool.hide(); } }, o);
 }
 let RING_T = null;
@@ -712,7 +713,7 @@ export function confetti(t0, pos, opts = {}) {
     hide() { pool.hide(); } }, o);
 }
 export function dustTrail(t0, t1, getPos, opts = {}) {
-  const o = { rate: 8, life: 1.4, size: .55, grow: 2.2, rise: .5, fill: '#E8D4B0', shade: '#B89A70', ink: '#4A3A2A', seed: ++SEED, ...opts };
+  const o = { rate: 8, life: 1.6, size: .9, grow: 2.6, rise: 1.0, fill: '#D2B894', shade: '#9A7A56', ink: '#3A2A1A', seed: ++SEED, ...opts };
   const tex = [0, 1, 2].map(v => puffTex({ fill: o.fill, shade: o.shade, ink: o.ink, variant: v }));
   const n = Math.ceil(o.life * o.rate) + 2, R = rnd(o.seed), pool = spritePool(n, tex, { order: 3 });
   const jit = [...Array(4096)].map(() => [R() - .5, R() - .5, R()]);

@@ -237,6 +237,14 @@ function hat(r) {
       return gem([[cx - 140, top + 52], [cx - 130, top - 40], [cx - 70, top - 96], [cx, top - 110], [cx + 70, top - 96], [cx + 130, top - 40], [cx + 140, top + 52]], '#EDE4CC', { depth: .6, seed: 53, hi: .5 }) +
         line([[cx - 138, top + 22], [cx + 138, top + 22]], 16, '#8A6A3E') +
         gem([[cx - 200, top + 76], [cx - 140, top + 44], [cx + 140, top + 44], [cx + 200, top + 76], [cx + 140, top + 92], [cx - 140, top + 92]], '#E0D6B8', { depth: .3, seed: 54, w: 6 });
+    case 'boater':   // S06 1900s straw boater
+      return gem([[cx - 120, top + 46], [cx - 112, top - 30], [cx + 112, top - 30], [cx + 120, top + 46]], '#E8CC7A', { depth: .5, seed: 55, hi: .45 }) +
+        line([[cx - 116, top + 16], [cx + 116, top + 16]], 22, '#2A3A6A') +
+        gem([[cx - 220, top + 66], [cx - 120, top + 40], [cx + 120, top + 40], [cx + 220, top + 66], [cx + 130, top + 84], [cx - 130, top + 84]], '#F0D88A', { depth: .3, seed: 56, w: 6 });
+    case 'bowler':   // S06 bowler / derby hat
+      return gem([[cx - 118, top + 50], [cx - 112, top - 20], [cx - 70, top - 76], [cx, top - 88], [cx + 70, top - 76], [cx + 112, top - 20], [cx + 118, top + 50]], '#2A2630', { depth: .6, seed: 57, hi: .5 }) +
+        line([[cx - 114, top + 22], [cx + 114, top + 22]], 14, '#5A4A3A') +
+        gem([[cx - 170, top + 70], [cx - 118, top + 44], [cx + 118, top + 44], [cx + 170, top + 70], [cx + 118, top + 84], [cx - 118, top + 84]], '#2A2630', { depth: .3, seed: 58, w: 6 });
     case 'tophat':   // S03 Victorian stovepipe
       return gem([[cx - 112, top + 40], [cx - 100, top - 150], [cx - 92, top - 168], [cx + 92, top - 168], [cx + 100, top - 150], [cx + 112, top + 40]], '#2A2630', { depth: .6, seed: 35, hi: .5 }) +
         line([[cx - 108, top + 6], [cx + 108, top + 6]], 22, '#8A2D3A') +
