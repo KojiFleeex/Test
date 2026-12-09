@@ -43,7 +43,9 @@ export type KrogFlatProps = {
 	bob?: number; // 0..1 idle phase
 	blink?: number; // 0..1
 	lean?: number; // degrees, body tilt
-	hold?: 'rock' | 'bigRock'; // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
+	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
+	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat';
+	costume?: 'toga' | 'armor' | 'emperor'; // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
 let _n = 0;
@@ -214,7 +216,7 @@ const ArmDraw: React.FC<{a: Arm}> = ({a}) => (
 );
 
 // ---------- head ----------
-const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 'shades' | 'glasses' | 'blink'>>> = ({mouth, eyes, brow, shades, glasses, blink}) => {
+const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 'shades' | 'glasses' | 'blink'>> & {tuft?: boolean}> = ({mouth, eyes, brow, shades, glasses, blink, tuft = true}) => {
 	const E: Pt[] = [
 		[330, 184],
 		[374, 184],
@@ -250,7 +252,7 @@ const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 's
 			{/* dome + wide jaw */}
 			<P d="M290,200 C284,150 312,118 352,118 C394,118 420,148 418,192 C426,210 434,228 428,248 C418,274 386,284 352,284 C314,284 284,274 278,250 C272,232 282,216 290,200 Z" fill={F.skin} />
 			{/* tuft: 3 thick strokes */}
-			<Line d="M338,120 L330,96 M352,118 L354,92 M366,120 L376,98" w={7} c={F.brow} />
+			{tuft && <Line d="M338,120 L330,96 M352,118 L354,92 M366,120 L376,98" w={7} c={F.brow} />}
 			{/* eyes */}
 			{E.map(([x, y], i) => (
 				<g key={i}>
@@ -315,6 +317,8 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 	blink = 0,
 	lean = 0,
 	hold,
+	hat,
+	costume,
 }) => {
 	const clip = useId();
 	const RA = rightArm(right, sit);
@@ -349,6 +353,20 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 				))}
 			</g>
 			<path d={tunic} fill="none" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+			{(costume === 'toga' || costume === 'emperor') && (
+				<g>
+					<path d="M140,300 C200,250 300,236 360,246 C420,240 476,262 490,300 L460,520 C400,546 240,548 172,520 Z" fill={costume === 'emperor' ? '#7B3FA0' : '#F3EBD3'} stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+					<path d="M160,280 C260,330 360,420 430,530" fill="none" stroke={costume === 'emperor' ? '#E8B923' : '#C8202A'} strokeWidth={26} />
+					<path d="M160,280 C260,330 360,420 430,530" fill="none" stroke={F.ink} strokeWidth={4} strokeDasharray="1 0" opacity={0.0} />
+				</g>
+			)}
+			{costume === 'armor' && (
+				<g>
+					<path d="M150,300 C200,250 300,238 360,246 C420,240 470,262 480,300 L452,470 C400,496 240,498 180,470 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+					<path d="M220,330 C280,350 360,350 410,330 M210,390 C280,410 360,410 420,390" fill="none" stroke={F.ink} strokeWidth={5} />
+					{[200, 245, 290, 335, 380, 425].map((x) => <rect key={x} x={x - 18} y={470} width={36} height={80} rx={6} fill="#C8202A" stroke={F.ink} strokeWidth={5} />)}
+				</g>
+			)}
 			{/* bone necklace (shows under the chin) */}
 			<Line d="M262,300 C286,334 310,346 330,346 C352,346 372,330 392,300" w={4} />
 			<g transform="translate(330 356) rotate(-10)">
@@ -359,13 +377,58 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 			{left !== 'scratch' && <ArmDraw a={LA} />}
 			{right !== 'chin' && <ArmDraw a={RA} />}
 			<g transform={headT}>
-				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} />
+				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} tuft={!hat || hat === 'laurel'} />
+				{hat === 'laurel' && (
+					<g>
+						{[-1, 1].map((d) => (
+							<g key={d}>
+								<path d={`M352,116 C${352 + d * 40},112 ${352 + d * 66},126 ${352 + d * 72},160`} fill="none" stroke={F.ink} strokeWidth={5} />
+								{[0, 1, 2, 3].map((i) => (
+									<ellipse key={i} cx={352 + d * (18 + i * 17)} cy={116 + i * 11} rx={13} ry={7} fill="#3E8E3E" stroke={F.ink} strokeWidth={4} transform={`rotate(${d * (20 + i * 18)} ${352 + d * (18 + i * 17)} ${116 + i * 11})`} />
+								))}
+							</g>
+						))}
+					</g>
+				)}
+				{hat === 'helmet' && (
+					<g>
+						<path d="M312,122 C318,60 386,60 392,122 Z" fill="#C8202A" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
+						<path d="M282,168 C276,96 428,96 422,168 L404,160 C400,120 304,120 300,160 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M284,160 L276,210 L298,214 L300,164 M420,160 L428,210 L406,214 L404,164" fill="#C9A13B" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
+					</g>
+				)}
+				{hat === 'crown' && <path d="M300,122 L296,70 L322,96 L338,58 L352,92 L366,58 L382,96 L408,70 L404,122 Z" fill="#E8B923" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />}
+				{hat === 'furhat' && <path d="M282,156 C270,90 434,90 422,156 L408,140 L396,154 L382,138 L368,152 L352,136 L336,152 L322,138 L308,154 L296,140 Z" fill="#B07A45" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />}
 			</g>
 			{left === 'scratch' && <ArmDraw a={LA} />}
 			{hold === 'rock' && (
 				<g transform="translate(646 300)">
 					<P d="M-62,30 C-72,0 -50,-38 -8,-44 C34,-48 66,-22 64,10 C62,34 40,40 0,40 C-30,40 -56,40 -62,30 Z" fill={F.rock} />
 					<Line d="M-30,-14 l18,-8 M24,-20 l14,10" w={4} c="#7E7A73" />
+				</g>
+			)}
+			{hold === 'coin' && (
+				<g transform="translate(640 296)">
+					<circle r={34} fill="#D8D8D8" stroke={F.ink} strokeWidth={6} />
+					<circle r={22} fill="none" stroke="#9C9C9C" strokeWidth={4} />
+				</g>
+			)}
+			{hold === 'scroll' && (
+				<g transform="translate(640 280) rotate(-10)">
+					<rect x={-60} y={-30} width={120} height={56} rx={10} fill={F.bone} stroke={F.ink} strokeWidth={6} />
+					<Line d="M-36,-10 h70 M-36,6 h56" w={4} />
+				</g>
+			)}
+			{hold === 'sword' && (
+				<g>
+					<path d="M538,60 L548,-170 L562,-180 L572,-170 L566,60 Z" fill="#D9D9D9" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+					<rect x={510} y={52} width={84} height={18} rx={6} fill="#8A4F27" stroke={F.ink} strokeWidth={5} />
+				</g>
+			)}
+			{hold === 'torch' && (
+				<g>
+					<rect x={540} y={-60} width={22} height={130} fill={F.club} stroke={F.ink} strokeWidth={5} />
+					<path d="M551,-60 C510,-70 520,-120 540,-140 C540,-120 552,-118 552,-132 C556,-160 576,-170 570,-200 C600,-170 600,-110 580,-90 C590,-80 578,-62 551,-60 Z" fill="#F28C28" stroke={F.ink} strokeWidth={5} />
 				</g>
 			)}
 			{hold === 'bigRock' && (

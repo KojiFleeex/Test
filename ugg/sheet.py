@@ -1,6 +1,6 @@
 import sys, glob, os
 from PIL import Image, ImageDraw
-d = sys.argv[1]; fs = sorted(glob.glob(d + "/s*.png")); W, H = 480, 270
+d = sys.argv[1]; fs = sorted(f for f in glob.glob(d + "/*.png") if "sheet" not in os.path.basename(f)); W, H = 480, 270
 for k in range(0, len(fs), 12):
     S = Image.new("RGB", (W * 4, (H + 24) * 3), "white"); dr = ImageDraw.Draw(S)
     for i, f in enumerate(fs[k:k + 12]):

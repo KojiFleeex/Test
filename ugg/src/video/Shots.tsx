@@ -6,38 +6,38 @@ import {Pop, Krog, Word, Column, Fire, Rock, Roman, Bubble, MedMap, Laurel, Tomb
 
 // Monke rules: flat cream bg, no camera moves, hard cuts, static handwritten text (<=7 words),
 // 1-3 elements per frame, Krog head >=20% height (medium) / >=40% (close-up).
-const BG: React.FC<{children: React.ReactNode; bg?: string}> = ({children, bg = F.bg}) => <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>{children}</AbsoluteFill>;
+export const BG: React.FC<{children: React.ReactNode; bg?: string}> = ({children, bg = F.bg}) => <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>{children}</AbsoluteFill>;
 
 // framing presets for Krog
-const Med: React.FC<{x?: number; p?: KrogFlatProps}> = ({x = 960, p}) => <Krog x={x} y={1110} h={860} p={p} />;
-const Close: React.FC<{x?: number; p?: KrogFlatProps}> = ({x = 960, p}) => <Krog x={x} y={1720} h={1520} p={p} />;
-const Small: React.FC<{x: number; y?: number; h?: number; p?: KrogFlatProps}> = ({x, y = 1040, h = 480, p}) => <Krog x={x} y={y} h={h} p={p} />;
+export const Med: React.FC<{x?: number; p?: KrogFlatProps}> = ({x = 960, p}) => <Krog x={x} y={1110} h={860} p={p} />;
+export const Close: React.FC<{x?: number; p?: KrogFlatProps}> = ({x = 960, p}) => <Krog x={x} y={1720} h={1520} p={p} />;
+export const Small: React.FC<{x: number; y?: number; h?: number; p?: KrogFlatProps}> = ({x, y = 1040, h = 480, p}) => <Krog x={x} y={y} h={h} p={p} />;
 
-const T: React.FC<{text: string; x?: number; y?: number; size?: number; color?: string}> = ({text, x = 960, y = 110, size = 92, color}) => <Word text={text} x={x} y={y} size={size} color={color} />;
-const Label: React.FC<{text: string; x: number; y: number; size?: number}> = ({text, x, y, size = 64}) => <Word text={text} x={x} y={y} size={size} />;
-const RedX: React.FC<{w: number; h: number}> = ({w, h}) => (
+export const T: React.FC<{text: string; x?: number; y?: number; size?: number; color?: string}> = ({text, x = 960, y = 110, size = 92, color}) => <Word text={text} x={x} y={y} size={size} color={color} />;
+export const Label: React.FC<{text: string; x: number; y: number; size?: number}> = ({text, x, y, size = 64}) => <Word text={text} x={x} y={y} size={size} />;
+export const RedX: React.FC<{w: number; h: number}> = ({w, h}) => (
 	<svg width={w} height={h} style={{overflow: 'visible', display: 'block'}}>
 		<path d={`M20,20 L${w - 20},${h - 20} M${w - 20},20 L20,${h - 20}`} stroke="#C8202A" strokeWidth={26} strokeLinecap="round" />
 	</svg>
 );
-const Arrow: React.FC<{w?: number; rot?: number}> = ({w = 200, rot = 0}) => (
+export const Arrow: React.FC<{w?: number; rot?: number}> = ({w = 200, rot = 0}) => (
 	<svg width={w} height={60} style={{overflow: 'visible', display: 'block', transform: `rotate(${rot}deg)`}}>
 		<path d={`M5,30 C${w * 0.4},10 ${w * 0.6},50 ${w - 20},30 M${w - 50},8 L${w - 15},30 L${w - 50},52`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
 	</svg>
 );
-const Road: React.FC = () => (
+export const Road: React.FC = () => (
 	<svg width={520} height={360} viewBox="0 0 520 360" style={{display: 'block'}}>
 		<path d="M20,350 L220,20 L300,20 L500,350 Z" fill="#9A958C" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
 		<path d="M260,40 V90 M260,130 V190 M260,240 V320" stroke="#FFD23F" strokeWidth={14} strokeLinecap="round" />
 	</svg>
 );
-const Cave: React.FC = () => (
+export const Cave: React.FC = () => (
 	<svg width={1920} height={330} viewBox="0 0 1920 330" style={{position: 'absolute', left: 0, top: 0}}>
 		<path d="M0,0 H1920 V230 C1720,300 1500,200 1300,262 C1100,320 900,220 700,270 C500,318 300,226 0,280 Z" fill="#A88B6A" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
 		<path d="M860,240 l40,-60 l-30,-40 l50,-60 M1010,250 l-30,-70 l40,-50" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
 	</svg>
 );
-const Sign: React.FC<{lines: string[]}> = ({lines}) => (
+export const Sign: React.FC<{lines: string[]}> = ({lines}) => (
 	<div style={{position: 'relative', width: 720, height: 640}}>
 		<svg width={720} height={640} style={{position: 'absolute'}}>
 			<rect x={340} y={250} width={40} height={390} fill={F.club} stroke={INK} strokeWidth={8} />
@@ -48,7 +48,7 @@ const Sign: React.FC<{lines: string[]}> = ({lines}) => (
 		</div>
 	</div>
 );
-const Pile: React.FC = () => (
+export const Pile: React.FC = () => (
 	<div style={{position: 'relative', width: 700, height: 460}}>
 		{[[100, 300, 1.5], [330, 300, 1.6], [560, 300, 1.4], [220, 160, 1.4], [450, 150, 1.5]].map(([x, y, s], i) => (
 			<div key={i} style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)'}}><Rock s={s} label={String(i + 1)} /></div>
