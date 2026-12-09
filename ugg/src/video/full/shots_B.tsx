@@ -197,7 +197,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Dagger x={640} y={630} len={260} />
 			</Layer>
 			<Close x={1250} p={{...EMP, eyes: 'side', mouth: 'flat', brow: 'worried'}} />
-			<At x={1530} y={640}><Sym kind="sweat" s={0.8} /></At>
+			<At x={1640} y={560}><Sym kind="sweat" s={0.7} /></At>
 			<T text="one small problem" x={960} y={110} />
 		</BG>
 	),
@@ -560,12 +560,11 @@ export const SHOTS_B: Record<string, React.FC> = {
 			<BG>
 				<Krog x={760} y={1080} h={900} p={{...EMP, right: 'chin', eyes: 'squint', mouth: 'o', brow: 'worried'}} />
 				<Layer>
-					<g transform={`translate(${mx} ${my}) rotate(-15)`}>
-						<circle r={44} fill="#D8D8D8" stroke={INK} strokeWidth={6} />
-						<circle r={28} fill="none" stroke="#9C9C9C" strokeWidth={4} />
-						<path d="M-30,-36 a10,10 0 0 0 20,0 a10,10 0 0 0 20,0 a10,10 0 0 0 20,0" fill={F.bg} stroke={INK} strokeWidth={5} />
+					<g transform={`translate(${mx - 6} ${my + 4})`}>
+						<circle r={54} fill="#D8D8D8" stroke={INK} strokeWidth={6} />
+						<circle r={34} fill="none" stroke="#9C9C9C" strokeWidth={4} />
+						<path d="M10,-53 a12,12 0 0 0 22,-2 a12,12 0 0 0 18,16 a12,12 0 0 0 4,24" fill={F.skin} stroke={INK} strokeWidth={5} />
 					</g>
-					<path d={`M${mx + 80},${my - 60} l40,-30 M${mx + 90},${my} l50,0 M${mx + 80},${my + 60} l40,30`} stroke={INK} strokeWidth={8} />
 				</Layer>
 				<Label text="taste: sad" x={1500} y={420} size={100} />
 				<Layer>

@@ -150,6 +150,23 @@ const Books: React.FC<{n?: number; w?: number; seed?: number}> = ({n = 6, w = 32
 	);
 };
 
+// a book stack as an svg <g>, bottom centre at (0,0), growing upwards
+const StackG: React.FC<{n: number; w: number; seed: number}> = ({n, w, seed}) => (
+	<g>
+		{Array.from({length: n}).map((_, i) => {
+			const bw = w - ((i * 37 + seed * 13) % 50);
+			const dx = ((i * 23 + seed * 7) % 20) - 10;
+			const y = -(i + 1) * 70;
+			return (
+				<g key={i}>
+					<rect x={-bw / 2 + dx} y={y} width={bw} height={70} rx={8} fill={BOOKC[(i + seed) % 6]} stroke={INK} strokeWidth={7} />
+					<line x1={-bw / 2 + dx + 24} y1={y + 18} x2={-bw / 2 + dx + 24} y2={y + 52} stroke={INK} strokeWidth={5} />
+				</g>
+			);
+		})}
+	</g>
+);
+
 const Crown: React.FC<{w: number}> = ({w}) => (
 	<Svg w={w} h={(w * 76) / 124} vb="290 52 124 76">
 		<path d="M300,122 L296,70 L322,96 L338,58 L352,92 L366,58 L382,96 L408,70 L404,122 Z" fill="#E8B923" stroke={INK} strokeWidth={6} />
@@ -391,22 +408,25 @@ export const SHOTS_D: Record<string, React.FC> = {
 				<div style={{position: 'relative', width: 1250, height: 687}}>
 					<MedMap w={1250} fill={1} />
 					<svg width={1250} height={687} viewBox="0 0 1100 605" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} strokeLinecap="round" strokeLinejoin="round" fill="none">
+						<defs>
+							{['#2D6CC0', '#7B3FA0'].map((c) => (
+								<marker key={c} id={'ah' + c.slice(1)} viewBox="0 0 10 10" refX={4} refY={5} markerWidth={3.2} markerHeight={3.2} orient="auto">
+									<path d="M0,0 L10,5 L0,10 Z" fill={c} stroke={INK} strokeWidth={1.6} />
+								</marker>
+							))}
+						</defs>
 						{[
-							['M760,40 C600,90 420,110 250,250', '#2D6CC0', 'goths'],
-							['M620,30 C430,80 260,160 170,330 C150,380 170,430 230,470', '#7B3FA0', 'vandals'],
-						].map(([d, c, l], i) => (
+							['M1000,70 C800,50 560,40 430,60 C300,80 220,130 170,200', '#2D6CC0'],
+							['M900,30 C600,10 300,20 130,110 C60,200 90,340 190,440', '#7B3FA0'],
+						].map(([d, c], i) => (
 							<g key={i}>
 								<path d={d} stroke={INK} strokeWidth={26} />
-								<path d={d} stroke={c} strokeWidth={14} />
+								<path d={d} stroke={c} strokeWidth={14} markerEnd={`url(#ah${c.slice(1)})`} />
 							</g>
 						))}
-						<path d="M232,232 L250,250 L262,222" stroke={INK} strokeWidth={10} />
-						<path d="M200,452 L230,470 L204,488" stroke={INK} strokeWidth={10} />
-						<path d="M226,236 L250,250 L256,226 Z" fill="#2D6CC0" stroke={INK} strokeWidth={6} />
-						<path d="M204,456 L232,470 L206,486 Z" fill="#7B3FA0" stroke={INK} strokeWidth={6} />
 					</svg>
-					<div style={{position: 'absolute', left: 880, top: 70, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>goths</div>
-					<div style={{position: 'absolute', left: 30, top: 140, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>vandals</div>
+					<div style={{position: 'absolute', left: 900, top: 100, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>goths</div>
+					<div style={{position: 'absolute', left: 150, top: 330, fontFamily: HAND, fontSize: 60, color: INK, background: '#FFFDF3', border: `5px solid ${INK}`, borderRadius: 12, padding: '0 14px'}}>vandals</div>
 				</div>
 			</At>
 			<K x={1690} y={1110} h={820} flip p={{right: 'point', mouth: 'o', eyes: 'normal', brow: 'worried'}} />
@@ -528,11 +548,13 @@ export const SHOTS_D: Record<string, React.FC> = {
 	),
 	e11_2: () => (
 		<BG>
-			<At x={700} y={1060} anchor="bottom"><div style={{transform: 'rotate(12deg)', transformOrigin: '0% 100%'}}><Books n={7} w={260} seed={1} /></div></At>
-			<At x={1220} y={1060} anchor="bottom"><div style={{transform: 'rotate(-12deg)', transformOrigin: '100% 100%'}}><Books n={7} w={260} seed={4} /></div></At>
-			<Label text="outside" x={420} y={760} size={76} />
-			<Label text="inside" x={1500} y={760} size={76} />
-			<K x={960} y={520} h={460} p={{right: 'thumb', mouth: 'grin', glasses: true}} />
+			<svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}} strokeLinejoin="round">
+				<g transform="translate(1207 1050) rotate(-14)"><StackG n={7} w={260} seed={4} /></g>
+				<g transform="translate(713 1050) rotate(14)"><StackG n={7} w={260} seed={1} /></g>
+			</svg>
+			<Label text="outside" x={400} y={700} size={80} />
+			<Label text="inside" x={1530} y={700} size={80} />
+			<K x={960} y={585} h={480} p={{right: 'thumb', mouth: 'grin', glasses: true}} />
 		</BG>
 	),
 	x01_1: () => (
@@ -630,7 +652,7 @@ export const SHOTS_D: Record<string, React.FC> = {
 					{[[30, 290], [70, 285], [110, 290], [150, 290], [50, 262], [92, 255], [132, 262], [72, 232], [112, 230], [92, 205]].map(([x, y], i) => (
 						<ellipse key={i} cx={x} cy={y} rx={22} ry={16} fill={F.rock} stroke={INK} strokeWidth={5} />
 					))}
-					<text x={88} y={395} textAnchor="middle" fontFamily={HAND} fontSize={60} fill={INK}>habits</text>
+					<text x={-80} y={250} textAnchor="middle" fontFamily={HAND} fontSize={60} fill={INK}>habits</text>
 					<g transform="translate(588 100)">
 						<rect x={10} y={20} width={44} height={50} fill={F.bone} stroke={INK} strokeWidth={5} />
 						<rect x={2} y={8} width={60} height={14} fill={F.bone} stroke={INK} strokeWidth={5} />
@@ -638,8 +660,8 @@ export const SHOTS_D: Record<string, React.FC> = {
 					<text x={612} y={265} textAnchor="middle" fontFamily={HAND} fontSize={60} fill={INK}>rome</text>
 				</Svg>
 			</At>
-			<K x={430} y={1560} h={1300} p={{right: 'shrug', mouth: 'smirk', brow: 'raised', eyes: 'side'}} />
-			<At x={1085} y={862}><Pebble s={1.2} /></At>
+			<K x={400} y={1560} h={1300} p={{right: 'shrug', mouth: 'smirk', brow: 'raised', eyes: 'side'}} />
+			<At x={1055} y={862}><Pebble s={1.2} /></At>
 			<T text="small habits" x={1300} y={130} size={110} />
 		</BG>
 	),
