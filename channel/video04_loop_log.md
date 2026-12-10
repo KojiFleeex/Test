@@ -15,6 +15,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 9 | 04:07 | 5 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | **6** |
 | 10 | 04:28 | 5.5 | 6 | 6 | 6 | 6 | 6.5 | 6 | 6.5 | **6** |
 | 11 | 04:50 | 6 | 6 | 6 | 6 | 6 | 6.5 | 6.5 | 6.5 | **6** |
+| 12 | 05:10 | 6 | 6.5 | 6 | 6 | 6.5 | 6.5 | 6.5 | 6.5 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -83,3 +84,9 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - A gag can be animated well and still fail if the camera hides it (toaster in front of the body). Choose the angle for the action, side-on for lifts.
 - Check the script's logic: it shrinks only "every midnight", so never shrink in daylight.
 - Stage directions must never end up in the graphics.
+
+## Round 12: Learning
+- Light reached 6.5. The morning finally reads with a warm key light, a sun patch on the floor and a warm wall fill.
+- Camera angles reached 6.5 with side-on shots of actions at eye height and over-the-shoulder shots with parallax.
+- Repeated poses (hand over mouth 3×) wear out. Every reaction needs its own pose.
+- Next skill: a reusable "liftBeat" helper (squat → strain → lift → overshoot → settle) for all lifts.
