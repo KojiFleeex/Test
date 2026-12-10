@@ -44,7 +44,7 @@ scene.fog = new THREE.Fog('#C8D6E6', 220, 1300); cam.far = 1500; cam.updateProje
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
 const LOOKS = [[0, { c: 1.16, s: 1.16, e: 1.06, tint: [1.03, 1.0, .96], sun: 1, fog: '#C8D6E6' }], [6.4, { c: 1.12, s: .92, e: .98, tint: [.96, 1.02, .96], sun: .75, fog: '#B8C4B0' }],
   [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.05, 1.0, .93], sun: 1, fog: '#D0D4D8' }], [17.6, { c: 1.2, s: 1.0, e: 1.0, tint: [.97, 1.0, 1.05], sun: .9, fog: '#C8D0DC' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
-  [39.4, { c: 1.2, s: 1.22, e: 1.04, tint: [1.07, 1.0, .9], sun: 1, fog: '#E8D2B4' }], [53.0, { c: 1.16, s: 1.2, e: 1.08, tint: [1.04, 1.0, .95], sun: 1.05, fog: '#C8D6E6' }]];
+  [39.4, { c: 1.2, s: 1.22, e: 1.04, tint: [1.07, 1.0, .9], sun: 1, fog: '#E8D2B4' }], [53.0, { c: 1.2, s: 1.24, e: 1.08, tint: [1.09, 1.0, .88], sun: 1.1, fog: '#E8D2B4' }]];
 function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
   const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
   return { c: m(a.c, b.c), s: m(a.s, b.s), e: m(a.e, b.e), tint: a.tint.map((v, j) => m(v, b.tint[j])), sun: m(a.sun, b.sun), fog: k < .5 ? a.fog : b.fog }; }
@@ -125,7 +125,7 @@ L(K.higher - .05, V(33, 3.6, -6), 'STREET +4 FT', { size: .95, dur: 1.5 });
 L(K.hundreds, V(72, 6.5, -6), '', { count: [0, 600], suffix: ' MEN', size: 1.0, dur: 1.2, countDur: .5 });
 L(K.thousands, V(72, 5.2, -6), '', { count: [0, 6000], suffix: ' JACKSCREWS', size: .9, dur: 1.6, countDur: .6 });
 L(K.whistle - .05, V(77.9, 3.2, -5.9), 'FWEEET!', { size: .9, dur: .7, color: '#FFFFFF', tilt: -.08 });
-for (const [k, d] of [[K.turn, '1/4 TURN'], [K.again1, 'AGAIN'], [K.again2, 'AGAIN!']]) L(k + .02, V(74.3, 3.6, -7.6), d, { size: .8, dur: .45, color: '#FFFFFF', tilt: .06 });
+for (const [k, d] of [[K.turn, '1/4 TURN'], [K.again1, 'AGAIN'], [K.again2, 'AGAIN!']]) L(k + .02, V(74.3, k === K.turn ? 3.6 : 7.5, -7.6), d, { size: .8, dur: .45, color: '#FFFFFF', tilt: .06 });
 for (let d = 1; d <= 5; d++) L(K.five + (d - 1) * (K.shops2 - K.five) / 5, V(57, 10.5, -7.6), 'DAY ' + d, { size: 1.0, dur: (K.shops2 - K.five) / 5, color: '#FFFFFF' });
 L(K.shops2 - .35, V(57, 8.6, -7.4), '+4 FT 8 IN', { size: 1.05, dur: 1.4 });
 L(K.closed - .1, V(86, 3.4, -7), 'OPEN', { size: .9, dur: 1.0, color: '#7AE07A' });
@@ -175,7 +175,7 @@ const CAM = camPath([
   [K.four, [56.3, 2.9, 4.6], [57, 6.2, -8.5], 64],
   [K.closed, [84, 2.9, -.5], [86, 2.4, -8], 48],
   [K.tremont + .1, [100, 4.6, 4.4], [H0, 7, FN], 54],
-  [K.giant + .3, [H0 - 9, 1.0, -2.0], [H0 - 2, 2.0, FN], 54],
+  [K.giant + .3, [H0 - 9, .55, -3.0], [H0 - 4, .9, FN - .2], 54],
   [K.inside2, [H0 + 1, 3.2, 3.6], [H0 + 3, 3.6, FN], 56],
   [K.steps, [H0 - 5.5, 1.9, -1.2], [H0, 1.3, -6.4], 48],
   [K.every2, [H0 - 5.8, 2.0, -1.6], [H0, 1.7, -6.6], 46],
@@ -183,7 +183,7 @@ const CAM = camPath([
   [K.rich, [H0 + 19, 3.2, -3], [RAILX - 2, 2.4, -15.5], 48],
   [K.cars, [RAILX - 6.5, 2.0, -6.2], [RAILX - 2.6, 1.9, -14], 50],
   [K.end + .4, [RAILX - 8, 5.5, -3.5], [RAILX - 3.5, 1.4, -12.6], 50],
-  [DUR, [RAILX - 2, 34, 12], [RAILX - 40, 0, -12], 56],
+  [DUR, [RAILX + 6, 30, 0], [40, 2, -2], 54],
 ]);
 
 // ================= the one shot =================
@@ -218,7 +218,7 @@ function cast(t, W) {
     GUEST.position.copy(bal); act(GUEST, t, { pose: [[0, 'hold'], [K.inside - .5, 'wave'], [K.city, 'hold'], [K.inside2 - .5, 'wave'], [K.inside2 + .5, 'hold']], expr: [[0, 'happy'], [K.inside - .3, 'laugh'], [K.city, 'happy'], [K.inside2 - .3, 'laugh']], face: .05, y: bal.y, look: cam.position });
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
-    for (let i = 0; i < 8; i++) { const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
+    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.next && i < 4)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
     for (let i = 1; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
@@ -261,6 +261,8 @@ function cast(t, W) {
     KEEP.position.set(86, 0, FN + .3); act(KEEP, t, { pose: [[0, 'hips'], [K.shops2 - .2, 'wave']], expr: [[0, 'smug'], [K.shops2 - .2, 'happy']], face: 0, y: B0 + lf, look: cam.position });
     const cust = GENT[6]; pathWalk(cust, t, [[82, .2, -4.6], [86, .2, -6.3], [86, B0 + lf, -8.3]], K.shops2 - 1.2, K.closed + .4, { expr: 'happy' });
   }
+  // --- FINALE: the raised city is busy again (everyone strolls the sidewalks)
+  if (t > K.end + .6) { const pool = [...WORK, ...GENT.slice(1)]; pool.forEach((c, i) => { const side = i % 2 ? 1 : -1, x0 = 96 + (i * 37 % 48), dir = i % 3 ? 1 : -1; c.position.set(x0 + dir * (t - K.end) * 1.2, 0, side * (6.2 + (i % 3) * .5)); act(c, t, { march: { cadence: 1.8 }, face: dir > 0 ? PI / 2 : -PI / 2, expr: 'happy', armSwing: true, y: .2 }); }); }
   // --- RAIL: older, richer Pullman by his sleeping car
   if (near(t, K.rich - .4, DUR)) {
     PULLO.position.set(RAILX - 3.5, 0, -12.6); act(PULLO, t, { pose: [[0, 'hips'], [K.cars - .25, 'point'], [K.end, 'hips']], expr: [[0, 'smug'], [K.cars, 'proud']], face: .35, y: .3, look: cam.position, hop: K.cars - .25 });

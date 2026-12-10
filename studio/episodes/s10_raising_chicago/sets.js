@@ -51,9 +51,12 @@ export function buildSets({ THREE, scene, core, TX }) {
   N.sky(city, { r: 560, top: '#2A66C4', low: '#BCD6F2', ground: '#A8B8C0', sun: [.2, .5], bands: 10, bandCol: 'rgba(255,255,255,.55)' });
   N.clouds(city, { n: 22, r: [140, 420], y: [60, 120] });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 });
-  const ground = mesh(city, new THREE.PlaneGeometry(1600, 1600), MF('#6A6A44'), 40, -.03, 0); ground.rotation.x = -PI / 2;
+  const ground = mesh(city, new THREE.PlaneGeometry(1600, 1600), MF('#5E6A44'), 40, -.03, 0); ground.rotation.x = -PI / 2;
   const marshW = mesh(city, new THREE.PlaneGeometry(90, 200), puddleM, -150, .02, 0); marshW.rotation.x = -PI / 2;
-  N.reeds(city, { area: [-190, -100, -74, 100], n: 2600, exclude: (x, z) => Math.abs(z) < 4 });
+  const pondM = noInk(new THREE.MeshStandardMaterial({ color: '#5A7A86', roughness: .06, metalness: .2, envMapIntensity: 1.5 }));
+  for (let i = 0; i < 34; i++) { const r = rng(900 + i), x = -78 - r() * 100, z = -90 + r() * 180; const p = mesh(city, new THREE.CircleGeometry(2 + r() * 7, 18), pondM, x, .04, z, false); p.rotation.x = -PI / 2; p.scale.y = .4 + r() * .6; }
+  const pondsAt = (x, z) => { for (let i = 0; i < 34; i++) { const r = rng(900 + i), px = -78 - r() * 100, pz = -90 + r() * 180, rr = 2 + r() * 7; if (Math.hypot(x - px, (z - pz) / .7) < rr) return true; } return false; };
+  N.reeds(city, { area: [-190, -100, -74, 100], n: 2600, exclude: (x, z) => Math.abs(z) < 4 || pondsAt(x, z) });
   N.grass(city, { area: [-110, -120, 230, 120], n: 9000, exclude: (x, z) => !(Math.abs(z) > 47 || x < -76 || x > 214) });
   const lake = mesh(city, new THREE.PlaneGeometry(700, 900), MS('#3A6A8A', { roughness: .08, metalness: .25, envMapIntensity: 1.3 }), 570, .0, 0); lake.rotation.x = -PI / 2; noInk(lake);
   for (let i = 0; i < 7; i++) {   // schooners on the lake
