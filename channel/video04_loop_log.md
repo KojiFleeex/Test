@@ -17,6 +17,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 11 | 04:50 | 6 | 6 | 6 | 6 | 6 | 6.5 | 6.5 | 6.5 | **6** |
 | 12 | 05:10 | 6 | 6.5 | 6 | 6 | 6.5 | 6.5 | 6.5 | 6.5 | **6** |
 | 13 | 05:31 | 6.5 | 6.5 | 6.5 | 6 | 6.5 | 6.5 | 6.5 | 6.5 | **6** |
+| 14 | 05:51 | 6.5 | 7 | 6.5 | 6 | 6.5 | 7 | 6.5 | 6.5 | **6.5** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -96,3 +97,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - The reusable liftBeat helper lifted animation to 6.5. Building skills as helpers works better than fixing individual shots.
 - Camera moves are at 6.5: push-ins on every shot plus short cutaways (23:59) for story jumps.
 - The pay-off of a line ("EASY") needs the face from the front. Check the angle on every punchline.
+
+## Round 14: Learning
+- First overall score of 6.5. Camera angles and world building reached 7, because a known object of known size (30 cm box, door) and the small character are in the same frame at eye height.
+- Look has been stuck at 6 since round 1. Cause: soft gradients, specular highlights and dust particles on the sets. Next step: a central 2-step toon material pass instead of per-object fixes.
