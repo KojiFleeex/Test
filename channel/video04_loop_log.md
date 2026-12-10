@@ -16,6 +16,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 10 | 04:28 | 5.5 | 6 | 6 | 6 | 6 | 6.5 | 6 | 6.5 | **6** |
 | 11 | 04:50 | 6 | 6 | 6 | 6 | 6 | 6.5 | 6.5 | 6.5 | **6** |
 | 12 | 05:10 | 6 | 6.5 | 6 | 6 | 6.5 | 6.5 | 6.5 | 6.5 | **6** |
+| 13 | 05:31 | 6.5 | 6.5 | 6.5 | 6 | 6.5 | 6.5 | 6.5 | 6.5 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -90,3 +91,8 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - Camera angles reached 6.5 with side-on shots of actions at eye height and over-the-shoulder shots with parallax.
 - Repeated poses (hand over mouth 3×) wear out. Every reaction needs its own pose.
 - Next skill: a reusable "liftBeat" helper (squat → strain → lift → overshoot → settle) for all lifts.
+
+## Round 13: Learning
+- The reusable liftBeat helper lifted animation to 6.5. Building skills as helpers works better than fixing individual shots.
+- Camera moves are at 6.5: push-ins on every shot plus short cutaways (23:59) for story jumps.
+- The pay-off of a line ("EASY") needs the face from the front. Check the angle on every punchline.
