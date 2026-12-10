@@ -114,7 +114,7 @@ export function buildSets({ THREE, scene, core, TX }) {
     const water = noInk(mesh(dam, new THREE.CircleGeometry(11, 20), new THREE.MeshStandardMaterial({ color: '#6A8A9A', roughness: .15, metalness: .2, flatShading: true }), 0, .1, 0, false)); water.rotation.x = -PI / 2;
     const bank = mesh(dam, new THREE.TorusGeometry(16, 1.6, 4, 24), MF('#A87A50'), 0, -.4, 0); bank.rotation.x = -PI / 2; bank.scale.z = .6;
     N.reeds(dam, { n: 260, area: [-15, -15, 15, 15], h: [.8, 1.5], exclude: (x, z) => { const d = Math.hypot(x, z); return d < 10.5 || d > 14; } });
-    N.bushes(dam, { n: 14, area: [-19, 11, -10, 19], size: [.6, 1.1], colors: ['#7A8A5E', '#8A9A6A', '#6A7A50'], exclude: (x, z) => Math.hypot(x + 15, z - 15.2) < 2.2 }); N.bushes(dam, { n: 10, area: [10, -24, 24, -8], size: [.7, 1.3], colors: ['#7A8A5E', '#8A9A6A'] });
+    N.bushes(dam, { n: 12, area: [-17, 13, -11, 18], size: [.6, 1.1], colors: ['#7A8A5E', '#8A9A6A', '#6A7A50'], exclude: (x, z) => Math.hypot(x + 15, z - 15.2) < 2.2 }); N.bushes(dam, { n: 10, area: [10, -24, 24, -8], size: [.7, 1.3], colors: ['#7A8A5E', '#8A9A6A'] });
     for (const [x, z, sd] of [[-22, 18, 11], [14, -20, 12], [24, 8, 13]]) put(dam, gumTree({ h: 7, sd }), x, 0, z); }
   // ---------------------------------------------------------------- PADDOCK (truck chase)
   const pad = grp('paddock', PADDOCK);
