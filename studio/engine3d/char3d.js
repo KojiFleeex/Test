@@ -106,34 +106,39 @@ export function makeChar3D(THREE, core = {}) {
     const root = new THREE.Group(); root.userData.c3 = true; root.hgt = H; root.name = o.name || 'c3_' + o.seed;
     const R = root.userData.rig = {}; root.userData.o = o;
     const skinM = M(o.skin), shirtM = M(o.shirt), pantsM = M(o.pants), bootM = M(o.boots), beltM = M(o.belt), hairM = M(o.hair), darkM = M('#24160F');
-    const legLen = .5 * s, torsoLen = .5 * s, headR = .3 * s;
+    // S09 v2 'cartoon-funny' proportions: long torso, stubby legs, long dangly arms, big mitts + boots, neck stalk
+    const PR = { torso: o.torsoK ?? 1.55, legs: o.legK ?? .62, arms: o.armK ?? 1.42, hands: o.handK ?? 1.4, feet: o.footK ?? 1.4, neck: o.neckK ?? 1.7, belly: o.belly ?? 0 };
+    const legLen = .5 * s * PR.legs, torsoLen = .5 * s * PR.torso, headR = .3 * s;
     // hips / legs
     const hips = R.hips = grp(root, 0, legLen, 0);
     mesh(hips, jit(new THREE.CylinderGeometry(.215 * s * G, .2 * s * G, .14 * s, 7), .008, o.seed), pantsM, 0, .03 * s, 0);
     for (const side of [1, -1]) {
       const L = grp(hips, side * .1 * s * G, 0, 0);
-      mesh(L, seg(.088 * s, .078 * s, .27 * s), pantsM);
-      const knee = grp(L, 0, -.26 * s, 0);
-      mesh(knee, seg(.076 * s, .068 * s, .2 * s), o.puttees ? M(o.puttees) : pantsM);
-      const ank = grp(knee, 0, -.2 * s, 0);
-      mesh(ank, new THREE.CylinderGeometry(.075 * s, .08 * s, .09 * s, 6), bootM, 0, -.02 * s, 0);
-      mesh(ank, jit(new THREE.BoxGeometry(.15 * s, .08 * s, .24 * s), .006, o.seed + side), bootM, 0, -.04 * s, .05 * s);
+      mesh(L, seg(.095 * s, .085 * s, .27 * s * PR.legs), pantsM);
+      const knee = grp(L, 0, -.26 * s * PR.legs, 0);
+      mesh(knee, seg(.082 * s, .074 * s, .2 * s * PR.legs + .02 * s), o.puttees ? M(o.puttees) : pantsM);
+      const ank = grp(knee, 0, -.2 * s * PR.legs, 0);
+      mesh(ank, new THREE.CylinderGeometry(.08 * s, .085 * s, .09 * s, 6), bootM, 0, -.02 * s, 0);
+      const boot = mesh(ank, jit(new THREE.BoxGeometry(.15 * s * PR.feet, .085 * s, .24 * s * PR.feet), .008, o.seed + side), bootM, 0, -.045 * s, .06 * s * PR.feet); boot.scale.y = 1.05;
+      mesh(ank, new THREE.IcosahedronGeometry(.085 * s * PR.feet, 0), bootM, 0, -.03 * s, .17 * s * PR.feet).scale.set(1, .55, .8);
       R[side > 0 ? 'legL' : 'legR'] = { hip: L, knee, ank };
     }
     // spine / torso
     const spine = R.spine = grp(hips, 0, .08 * s, 0);
-    const torso = mesh(spine, jit(new THREE.CylinderGeometry(.2 * s * G, .225 * s * G, torsoLen * .9, 7), .01, o.seed + 3), shirtM, 0, torsoLen * .45, 0);
+    const torso = mesh(spine, jit(new THREE.CylinderGeometry(.185 * s * G, .235 * s * G, torsoLen * .9, 7, 2), .012, o.seed + 3), shirtM, 0, torsoLen * .45, 0);
     torso.scale.z = .82;
+    if (PR.belly) { const b = mesh(spine, jit(new THREE.IcosahedronGeometry(.2 * s * G * PR.belly, 1), .01, o.seed + 5), shirtM, 0, torsoLen * .32, .06 * s * G); b.scale.set(1.1, 1, .9); }
+    for (let k = 1; k <= 3; k++) mesh(spine, new THREE.BoxGeometry(.025 * s, .025 * s, .02 * s), M('#C8A850'), 0, torsoLen * (.2 + k * .2), .2 * s * G * (1 + (PR.belly ? .25 : 0) * (k === 1)));
     mesh(spine, new THREE.CylinderGeometry(.228 * s * G, .228 * s * G, .05 * s, 7), beltM, 0, .02 * s, 0).scale.z = .84;
     mesh(spine, new THREE.BoxGeometry(.07 * s, .05 * s, .03 * s), M('#C8A850', { metalness: .4, roughness: .4 }), 0, .02 * s, .19 * s * G);
-    if (o.pockets !== false) for (const side of [1, -1]) mesh(spine, new THREE.BoxGeometry(.09 * s, .08 * s, .02 * s), M(shade(o.shirt, .86)), side * .095 * s * G, .32 * s, .17 * s * G);
-    if (o.medal) { mesh(spine, new THREE.CylinderGeometry(.028 * s, .028 * s, .012 * s, 8), M('#E8C048', { metalness: .5, roughness: .3 }), .1 * s * G, .25 * s, .19 * s * G).rotation.x = PI / 2; mesh(spine, new THREE.BoxGeometry(.04 * s, .045 * s, .01 * s), M('#C0303A'), .1 * s * G, .3 * s, .185 * s * G); }
+    if (o.pockets !== false) for (const side of [1, -1]) mesh(spine, new THREE.BoxGeometry(.09 * s, .08 * s, .02 * s), M(shade(o.shirt, .86)), side * .095 * s * G, torsoLen * .7, .165 * s * G);
+    if (o.medal) { mesh(spine, new THREE.CylinderGeometry(.028 * s, .028 * s, .012 * s, 8), M('#E8C048', { metalness: .5, roughness: .3 }), .1 * s * G, torsoLen * .55, .19 * s * G).rotation.x = PI / 2; mesh(spine, new THREE.BoxGeometry(.04 * s, .045 * s, .01 * s), M('#C0303A'), .1 * s * G, torsoLen * .55 + .05 * s, .185 * s * G); }
     const chest = R.chest = grp(spine, 0, torsoLen * .88, 0);
-    mesh(chest, new THREE.CylinderGeometry(.07 * s, .08 * s, .08 * s, 6), skinM, 0, .02 * s, 0);
+    mesh(chest, new THREE.CylinderGeometry(.06 * s, .075 * s, .09 * s * PR.neck, 6), skinM, 0, .04 * s * PR.neck, 0);
     if (o.collar) mesh(chest, new THREE.CylinderGeometry(.13 * s, .17 * s, .06 * s, 7), M(o.collar), 0, -.01 * s, 0);
     if (o.tabs) for (const sd of [1, -1]) mesh(chest, new THREE.BoxGeometry(.06 * s, .04 * s, .02 * s), M(o.tabs), sd * .09 * s, -.04 * s, .14 * s);
     // head
-    const head = R.head = grp(chest, 0, .06 * s, 0);
+    const head = R.head = grp(chest, 0, .06 * s * PR.neck, 0);
     const hg = new THREE.IcosahedronGeometry(headR, 1); jit(hg, .012 * s, o.seed + 9);
     const skull = mesh(head, hg, skinM, 0, headR * .98, 0); skull.scale.set(1, 1.04, .94);
     const HC = new THREE.Vector3(0, headR * .98, 0), ax = headR, ay = headR * 1.04, az = headR * .94;
@@ -190,18 +195,18 @@ export function makeChar3D(THREE, core = {}) {
     for (const side of [1, -1]) {
       const sh = grp(chest, side * .27 * s * G, -.07 * s, 0);
       mesh(sh, new THREE.IcosahedronGeometry(.085 * s, 0), shirtM, 0, -.02 * s, 0);
-      mesh(sh, seg(.07 * s, .062 * s, .25 * s), shirtM);
-      const el = grp(sh, 0, -.24 * s, 0);
-      mesh(el, seg(.06 * s, .052 * s, .22 * s), o.sleeves ? shirtM : skinM);
-      mesh(el, new THREE.CylinderGeometry(.058 * s, .058 * s, .03 * s, 6), M(shade(o.shirt, .85)), 0, -.17 * s, 0);
-      const wr = grp(el, 0, -.22 * s, 0);
-      const hand = mesh(wr, jit(new THREE.IcosahedronGeometry(.072 * s, 0), .006, o.seed + side), skinM, 0, -.04 * s, .01 * s); hand.scale.set(.9, 1.05, .8);
-      mesh(wr, new THREE.IcosahedronGeometry(.03 * s, 0), skinM, side * -.05 * s, -.02 * s, .03 * s);   // thumb
+      mesh(sh, seg(.066 * s, .058 * s, .25 * s * PR.arms), shirtM);
+      const el = grp(sh, 0, -.24 * s * PR.arms, 0);
+      mesh(el, seg(.056 * s, .048 * s, .22 * s * PR.arms), o.sleeves ? shirtM : skinM);
+      mesh(el, new THREE.CylinderGeometry(.056 * s, .056 * s, .03 * s, 6), M(shade(o.shirt, .85)), 0, -.17 * s * PR.arms, 0);
+      const wr = grp(el, 0, -.22 * s * PR.arms, 0);
+      const hand = mesh(wr, jit(new THREE.IcosahedronGeometry(.072 * s * PR.hands, 0), .008, o.seed + side), skinM, 0, -.05 * s * PR.hands, .01 * s); hand.scale.set(.9, 1.05, .8);
+      mesh(wr, new THREE.IcosahedronGeometry(.032 * s * PR.hands, 0), skinM, side * -.065 * s * PR.hands, -.03 * s, .035 * s);   // thumb
       R[side > 0 ? 'armL' : 'armR'] = { sh, el, wr };
     }
     // contact shadow blob
     const blob = noInk(mesh(root, new THREE.CircleGeometry(.36 * s * G, 14), MB('#1A1410', { transparent: true, opacity: .32, depthWrite: false }), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
-    root.userData.headTop = () => headR * 2.1 + .06 * s + torsoLen * .88 + .08 * s + legLen;
+    root.userData.headTop = () => headR * 2.1 + .06 * s * PR.neck + torsoLen * .88 + .08 * s + legLen;
     root.userData.rest = { legLen, s };
     return root;
   }
@@ -259,9 +264,10 @@ export function makeChar3D(THREE, core = {}) {
     R.legL.hip.rotation.z = s.legs === 'wide' ? .14 : .02; R.legR.hip.rotation.z = s.legs === 'wide' ? -.14 : -.02;
     R.legL.ank.rotation.x = -knL * .4 + (thL - knL) * 0; R.legR.ank.rotation.x = -knR * .4;
     setArm(R.armL, 1, aL); setArm(R.armR, -1, aR);
-    { const kS = (pk.cur === 'salute' ? kb : 0) + (pk.prev === 'salute' && pk.cur !== 'salute' ? 1 - kb : 0); R.armR.sh.scale.set(1, 1 + .45 * Math.max(0, Math.min(1, kS)), 1); }
+    { const kS = (pk.cur === 'salute' ? kb : 0) + (pk.prev === 'salute' && pk.cur !== 'salute' ? 1 - kb : 0); R.armR.sh.scale.set(1, 1 + .12 * Math.max(0, Math.min(1, kS)), 1); }
     c.position.y = (s.y ?? c.userData.baseY ?? 0) + dy; c.scale.set(sx, sy, sx);
     if (R.blob) { R.blob.position.y = .012 - dy; R.blob.scale.setScalar(1 - Math.min(.5, dy * 1.2)); }
+    if (R.hat) { if (R.hat.userData.y0 == null) R.hat.userData.y0 = R.hat.position.y; let lag = 0; if (s.hop != null) { const h = typeof s.hop === 'number' ? { t0: s.hop } : s.hop; const a = CA.hopOffsets(t - .07, h.t0, h.h ?? .12, h.dur ?? .3, H).y, b = CA.hopOffsets(t, h.t0, h.h ?? .12, h.dur ?? .3, H).y; lag = Math.max(-.02, (a - b) * -1.4); } R.hat.position.y = R.hat.userData.y0 + Math.max(0, lag) * 1.0 + (moving && run ? .015 * Math.abs(Math.sin(steps * PI)) : 0); R.hat.rotation.x = (moving && run ? -.08 : 0) + lag * .8; }
     // --- head: gaze / nod / talk bob ---
     const gz = s.gaze || '';
     let hy = gz.includes('L') ? .45 : gz.includes('R') ? -.45 : 0, hx = gz.includes('U') ? -.3 : gz.includes('D') ? .3 : 0;
@@ -360,6 +366,7 @@ export function makeChar3D(THREE, core = {}) {
     if (s.lean) bodyX += s.lean;
     R.body.position.y = bodyY; R.body.rotation.set(bodyX, 0, moving ? .05 * Math.sin(ph) : 0);
     R.n0.rotation.set(n0, 0, 0); R.n1.rotation.set(n1, hy * .3, 0); R.n2.rotation.set(n2, hy * .3, 0); R.head.rotation.set(hx, hy * .4, s.tilt || 0);
+    { const bob = (mode === 'walk' || mode === 'run') ? Math.sin(ph * 2) : (mode === 'peck' ? 0 : .3 * Math.sin(t * 3.1 + seed)); R.head.position.z = (mode === 'walk' ? .07 : mode === 'run' ? .04 : .015) * sc * bob; R.n2.rotation.x += (mode === 'walk' ? .12 : .05) * bob; }
     R.legL.hip.rotation.x = -thL - bodyX + .35; R.legR.hip.rotation.x = -thR - bodyX + .35; R.legL.knee.rotation.x = -knL - .45; R.legR.knee.rotation.x = -knR - .45;
     R.legL.ank.rotation.x = knL + thL * .3 + .1; R.legR.ank.rotation.x = knR + thR * .3 + .1;
     // wings: 0 folded, 'up' cheer flap, 'salute' right wing to the brow

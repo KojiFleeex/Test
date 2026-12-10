@@ -19,6 +19,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const put = (g, o, x, y, z, ry = 0, s = 1) => { o.position.set(x, y, z); o.rotation.y = ry; if (s !== 1) o.scale.setScalar(s); g.add(o); return o; };
   const noInk = o => { o.userData.noOutline = true; return o; };
   const rng = sd => () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const jit = (g, a) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + (Math.sin(i * 12.9) * .5) * a, p.getY(i) + (Math.sin(i * 7.7) * .5) * a, p.getZ(i) + (Math.sin(i * 3.3) * .5) * a); g.computeVertexNormals(); return g; };
   const jit0 = g => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, p.getY(i) + Math.sin(p.getX(i) * .7) * .25 + Math.sin(p.getX(i) * 1.9) * .12); g.computeVertexNormals(); return g; };
   const sets = {}; const grp = (name, at) => { const g = new THREE.Group(); g.position.set(...at); scene.add(g); sets[name] = g; return g; };
   const items = []; const anim = (o, fn) => { items.push({ o, fn }); return o; };
@@ -86,7 +87,19 @@ export function buildSets({ THREE, scene, core, TX }) {
   const skyDawn = N.sky(farm, { r: 515, top: '#2E6AD0', low: '#FFD8A8', ground: '#D8A868', sun: [.28, .44], bands: 10, bandCol: 'rgba(255,210,170,.6)' });
   const skyGold = N.sky(farm, { r: 510, top: '#2E66C8', low: '#FFCC90', ground: '#C89058', sun: [.7, .42], bands: 12, bandCol: 'rgba(255,220,180,.55)' });
   const skies = { day: skyDay, dawn: skyDawn, gold: skyGold };
-  N.clouds(farm, { n: 9, r: [120, 260], y: [40, 70], size: [6, 11] });
+  N.clouds(farm, { n: 16, r: [90, 260], y: [34, 70], size: [6, 12] });
+  N.birds(farm, { n: 8, c: [0, 26, -40], r: 40, size: .9 });
+  // fuller world (S09 v2): gum-tree belts along the paddock edges, telegraph line along the track, wheat stooks,
+  // machinery shed + hay barn, a neighbour's homestead on the far rise, scrub + red termite mounds
+  { const belt = (x0, z0, x1, z1, n, sd) => { for (let i = 0; i < n; i++) { const k = i / (n - 1), r = rng(sd + i); put(farm, gumTree({ h: 6 + r() * 4, sd: sd + i, spread: .9 }), x0 + (x1 - x0) * k + (r() - .5) * 4, 0, z0 + (z1 - z0) * k + (r() - .5) * 4, r() * 6); } };
+    belt(-95, -95, 95, -98, 16, 300); belt(-98, -90, -96, 70, 12, 330); belt(96, -90, 98, 60, 12, 360); belt(-60, 70, 60, 72, 9, 390);
+    const pole = MF('#6A5034'); for (let x = -120; x <= 120; x += 14) { Cy(farm, .09, .11, 7, pole, x, 3.5, 9.5, 5); Bx(farm, 1.6, .1, .1, pole, x, 6.6, 9.5); }
+    for (let x = -120; x < 120; x += 14) for (const dz of [-.6, .6]) { const w = Bx(farm, 14, .02, .02, MF('#3A3A34'), x + 7, 6.6 - .35, 9.5 + dz * .5, false); w.rotation.z = 0; noInk(w); }
+    const stookM = MF('#E2BE5A'); for (let i = 0; i < 26; i++) { const r = rng(500 + i), x = -60 + r() * 120, z = 14 + r() * 40; if (Math.abs(z - 6) < 3 || Math.hypot(x + 60, z - 40) < 18 || (x > -24 && x < 2 && z > 14 && z < 32)) continue; const g = new THREE.Group(); for (let k = 0; k < 5; k++) { const c = mesh(g, new THREE.ConeGeometry(.25, 1.4, 5), stookM, Math.cos(k * 1.26) * .22, .65, Math.sin(k * 1.26) * .22); c.rotation.set(Math.sin(k * 1.26) * .2, 0, -Math.cos(k * 1.26) * .2); } put(farm, g, x, 0, z, r() * 3); }
+    const shed = new THREE.Group(); Bx(shed, 8, 3.4, 5, MF('#A8A8A0', { metalness: .3, roughness: .6 }), 0, 1.7, 0); const sr = Bx(shed, 8.6, .15, 6, MF('#8A8A84', { metalness: .3 }), 0, 3.6, 0); sr.rotation.x = .12; noInk(Bx(shed, 3, 2.6, .05, MF('#2A2A28'), 0, 1.3, 2.52)); put(farm, shed, 14, 0, 34, -.3);
+    const barn = new THREE.Group(); Bx(barn, 6, 3, 6, MF('#8A4A2E'), 0, 1.5, 0); mesh(barn, new THREE.ConeGeometry(4.6, 2, 4), MF('#5A3A2A'), 0, 4, 0).rotation.y = PI / 4; put(farm, barn, -34, 0, 40, .4);
+    put(farm, MI.farmhouse({ w: 8, d: 6, floors: 1, wall: '#E0D2B4', roof: '#7A8A90' }), 70, 0, -120, .3); put(farm, windmill(), 62, 0, -116, 1);
+    for (let i = 0; i < 18; i++) { const r = rng(700 + i), x = -110 + r() * 220, z = -60 + r() * 140; if (Math.abs(z - 6) < 6 || Math.hypot(x, z) < 30 || Math.hypot(x - 80, z + 40) < 30 || Math.hypot(x + 60, z - 40) < 18) continue; const m = mesh(farm, jit(new THREE.ConeGeometry(.5 + r() * .4, 1.4 + r() * 1.4, 6), .08), MF('#B8603A'), x, .6, z); m.rotation.y = r() * 3; } }
   const terr = N.terrain(farm, { size: 520, seg: 110, amp: .22, freq: .025, y0: -.05, colors: ['#C8A050', '#D8B060', '#C89848', '#B88A40'] });
   // distant ridge ring (low, red-brown) + the CREST north of the wheat where the emu line appears
   for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, R0 = 210 + (i % 3) * 25; const h = mesh(farm, new THREE.ConeGeometry(30 + (i * 7 % 20), 14 + (i * 13 % 12), 6), MF(['#B87A4A', '#A86E44', '#C08A58'][i % 3]), Math.cos(a) * R0, -3, Math.sin(a) * R0); h.scale.y = .6; noInk(h); }
