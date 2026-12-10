@@ -206,6 +206,19 @@
 90. In vertical 9:16 a side-tracking shot can't hold a vehicle AND the animals overtaking it. Shoot diagonally from
     behind-side (cam behind+beside, look ahead) so the race reads in depth.
 
+91. S09 round 1 (5/10): 3D cast first renders read as a "static diorama". What fixed it most:
+    - a cartoon emu face (eyes ≈ .5 of head width, facing forward, tan beak wedge, crown tuft). A dark head
+      with small orange eyes read as creepy.
+    - a reaction FACE in every shot. Back-of-head over-shoulder shots are allowed only when the enemy is in frame.
+    - cheap merged-geometry crowds (1 mesh per extra, ~140 of them) whenever the narration says a big number.
+    - distinct silhouettes per character (tall/thin vs short/round, big moustache + red collar tabs) and a
+      uniform colour that separates from the ground (olive on khaki land).
+    - a 0.5 s gun-jam INSERT (macro on the gun, smoke, CLICK) and then "everyone turns to the lens… and bolts".
+92. Rig bug class: animation code that SETS a scale (eyes: scale.set(es, lid·es)) silently overrides a base scale
+    from the builder. Store the base in userData.k and multiply it in.
+93. Low hero shots: check what stands between the lens and the subject (a camp table at .78 m became a black beam
+    across the frame). Keep set dressing out of the camera axis or move it per shot.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
