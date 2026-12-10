@@ -57,6 +57,24 @@ wig/bun/tall, stache, beard, specs, costume frock|apron|tabard|labcoat|doublet|r
 crown beret kettle goggles tricorn bicorn turban tophat visor slouch (add new ones in lowpoly.js `hat()` as gem()
 polygons ~±200 px wide). Poses: idle raise strike hold laugh shrug point hips carry wave think gesture gesture2 fists
 cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worried sad sleepy shocked laugh.
+### 4b. REAL 3D low-poly characters (S09+, `engine3d/char3d.js`) — the user's preferred cast from S09 on
+Instead of 2D cards: `const C3 = makeChar3D(THREE, core)`. `C3.person({hat:'slouch'|'akubra'|'cap'|'none', hatCol, band,
+skin, shirt, pants, boots, hair, brows, mustache, beard, medal, girth, nose:'big'|'ball'|'none', seed})` gives a flat-shaded
+chibi (head ≈ 1/3 height, icosahedron head, cylinder limbs, mitten hands) with a joint rig. Faces are GEOMETRY: big
+eyes with a dark rim (noInk whites + rim sphere), pupils that follow `gaze`, box brows (angle and lift per expression),
+10 swappable flat mouth shapes (smile/big/open/O/flat/frown/smirk/wavy/teeth/ee) with teeth/tongue, and blush discs.
+`C3.act(c, t, {pose, expr, gaze:'L|R|U|D', look:V3, talk, walk:{from,to,t0,t1,run,stopFace}, face:yaw|V3, legs:'crouch'|'wide',
+hop, shake, laugh, lean, recoil:[t…], pump, armSwing, y})`. Here **pose / expr take keys** `[[t0,'idle'],[K.x,'point']]`
+(eased 0.22 s back-out blend, anticipation squash and a blink on change). Every frame is a pure function of t.
+Poses: idle hips point pointL pointUp raise cheer wave shrug cheeks think salute aim hold carry fists facepalm cover
+reach flail binoc. Expressions: neutral happy laugh proud smug shocked surprised scared angry determined worried sad
+confused excited exhausted dizzy grit. `C3.emu({seed,s})` plus `C3.emuAct(e,t,{mode:'idle'|'peck'|'alert', run:{from,to,t0,t1,walk},
+trot, expr:'smug'|'angry'|'shocked'|'happy'|'curious', look, tilt, hop})`. It is the template for any 3D animal:
+a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-joint legs.
+- Yaw 0 faces +z. For "face the target", use `face: Math.atan2(dx, dz)` (S09 dam bug: .75 vs 2.37).
+- Emu head level: n0+n1+n2+hx ≈ 0, otherwise the beak points at the sky and low cameras see only the chin.
+- Rigs need no card preload: `neededCards(){return []}`. Contact blobs are built in. Outlines come from the pass.
+- Hats re-parent fine (S09 gag: the Major's slouch hat on the emu).
 ### 5. Sets (`episodes/<ep>/sets.js`, pattern = S03)
 - Each location is a Group far apart (e.g. origin, [60,0,0], [0,0,200], [0,0,400], [0,0,-700]); `use(name)` toggles
   visibility + per-set LIGHT table (sun pos/colour/intensity, hemi, fog). Return `{…A objects, use, update, bindLights}`.

@@ -194,6 +194,18 @@
 85. Remaining "wheel shimmer" on a held vehicle comes from the outline pass on small cylinders under sub-pixel
     motion. Mipmaps don't help; calming the bob (no rotation.x) does.
 
+86. 3D characters (S09): faces must be GEOMETRY sized for the phone. Eyes ≈ .08 of height wide (1.18× scale), pupils
+    centred, and a dark rim sphere behind a noInk white, because outline-pass edges on eye whites read as heavy mascara.
+    Mouth ×1.35. Pure-white MeshBasic materials bloom. Keep whites ≤ #E6E2DA.
+87. Flat-shaded MeshStandard with the room envMap puts a bloom hotspot on upward facets (forehead, hat).
+    Use roughness 1 and envMapIntensity ≤ .15.
+88. Slouch hat: the pinned-up side must be a half-disc HINGED AT ITS DIAMETER (flap). A half-disc rotated about an
+    off-centre pivot pushes its inner part down through the face.
+89. Wheat or long grass is taller than a low lens. Clear a patch (exclude fn) where characters stand, or raise the lens
+    to ≥ .7 m, otherwise the hook frame is only blades.
+90. In vertical 9:16 a side-tracking shot can't hold a vehicle AND the animals overtaking it. Shoot diagonally from
+    behind-side (cam behind+beside, look ahead) so the race reads in depth.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

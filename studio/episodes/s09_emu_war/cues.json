@@ -1,0 +1,760 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:in",
+   "off": -0.1,
+   "sfx": "wind",
+   "gain": 0.32,
+   "_why": "outback dawn bed",
+   "dur": 9.0
+  },
+  {
+   "word": "hook.a:thirty",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "1932 label"
+  },
+  {
+   "word": "hook.a:soldiers",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "soldiers stamp",
+   "dur": 0.5
+  },
+  {
+   "word": "hook.a:machine",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.45,
+   "_why": "gun cocked"
+  },
+  {
+   "word": "hook.a:machine",
+   "off": -0.25,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "cut to macro"
+  },
+  {
+   "word": "hook.a:fight",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "reverse"
+  },
+  {
+   "word": "hook.a:army",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.35,
+   "_why": "emus rise over the crest",
+   "dur": 1.4
+  },
+  {
+   "word": "hook.a:twenty",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "counter",
+   "dur": 0.6
+  },
+  {
+   "word": "hook.a:thousand",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.45,
+   "_why": "20,000"
+  },
+  {
+   "word": "hook.b:enemy",
+   "off": -0.12,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "cut to emu"
+  },
+  {
+   "word": "hook.b:emus",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "smug head tilt"
+  },
+  {
+   "word": "hook.b:emus",
+   "off": 0.1,
+   "sfx": "sparkle",
+   "gain": 0.25,
+   "_why": "blink"
+  },
+  {
+   "word": "hook.b:won",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.4,
+   "_why": "soldiers deflate"
+  },
+  {
+   "word": "hook.b:won",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "EMUS WON"
+  },
+  {
+   "word": "hook.b:won",
+   "off": 0.2,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": "emus hop"
+  },
+  {
+   "word": "farm.a:after",
+   "off": -0.12,
+   "sfx": "whoosh_down",
+   "gain": 0.35,
+   "_why": "crane down the windmill"
+  },
+  {
+   "word": "farm.a:veterans",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "medal"
+  },
+  {
+   "word": "farm.a:wheat",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "farm.a:after",
+   "off": 0.0,
+   "sfx": "rustle",
+   "gain": 0.25,
+   "_why": "wheat",
+   "dur": 3.0
+  },
+  {
+   "word": "farm.b:arrived",
+   "off": -0.05,
+   "sfx": "bloop",
+   "gain": 0.35,
+   "_why": "heads pop up"
+  },
+  {
+   "word": "farm.b:arrived",
+   "off": 0.12,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "farm.b:arrived",
+   "off": 0.25,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "farm.b:arrived",
+   "off": 0.3,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": "farmer gulps"
+  },
+  {
+   "word": "farm.b:ate",
+   "off": 0.0,
+   "sfx": "tick_loop",
+   "gain": 0.3,
+   "_why": "pecking",
+   "dur": 1.0
+  },
+  {
+   "word": "farm.b:smashed",
+   "off": 0.0,
+   "sfx": "crack",
+   "gain": 0.55,
+   "_why": "fence posts snap"
+  },
+  {
+   "word": "farm.b:smashed",
+   "off": 0.05,
+   "sfx": "rubble",
+   "gain": 0.4,
+   "_why": ""
+  },
+  {
+   "word": "farm.b:smashed",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.4,
+   "_why": "CRUNCH"
+  },
+  {
+   "word": "army.a:so",
+   "off": -0.12,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to the camp"
+  },
+  {
+   "word": "army.a:major",
+   "off": 0.0,
+   "sfx": "slam",
+   "gain": 0.35,
+   "_why": "heels"
+  },
+  {
+   "word": "army.a:meredith",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "salute"
+  },
+  {
+   "word": "army.a:soldiers",
+   "off": -0.4,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "soldiers march in",
+   "dur": 0.6
+  },
+  {
+   "word": "army.a:soldiers",
+   "off": 0.15,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "hop"
+  },
+  {
+   "word": "army.a:guns",
+   "off": -0.1,
+   "sfx": "thud",
+   "gain": 0.45,
+   "_why": "guns land"
+  },
+  {
+   "word": "army.a:guns",
+   "off": 0.05,
+   "sfx": "thud",
+   "gain": 0.4,
+   "_why": ""
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.09,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.18,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.27,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.36,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.45,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.54,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.63,
+   "sfx": "clunk",
+   "gain": 0.25,
+   "_why": "crates stack"
+  },
+  {
+   "word": "army.a:ten",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "10,000",
+   "dur": 0.6
+  },
+  {
+   "word": "first.a:on",
+   "off": -0.36,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "cut"
+  },
+  {
+   "word": "first.a:split",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.35,
+   "_why": "scatter"
+  },
+  {
+   "word": "first.a:split",
+   "off": 0.0,
+   "sfx": "run_steps",
+   "gain": 0.4,
+   "_why": "emus run",
+   "dur": 2.0
+  },
+  {
+   "word": "first.a:range",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.35,
+   "_why": "out of range"
+  },
+  {
+   "word": "dam.a:two",
+   "off": -0.14,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to the dam"
+  },
+  {
+   "word": "dam.a:two",
+   "off": 0.0,
+   "sfx": "waves",
+   "gain": 0.22,
+   "_why": "water",
+   "dur": 7.0
+  },
+  {
+   "word": "dam.a:ambush",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.3,
+   "_why": "hush"
+  },
+  {
+   "word": "dam.a:thousand",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "1,000",
+   "dur": 0.5
+  },
+  {
+   "word": "dam.a:walked",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.35,
+   "_why": "emus stroll",
+   "dur": 1.2
+  },
+  {
+   "word": "dam.b:fired",
+   "off": 0,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:fired",
+   "off": 0,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:fired",
+   "off": 0.12,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:fired",
+   "off": 0.12,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:few",
+   "off": 0,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:few",
+   "off": 0,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:few",
+   "off": 0.1,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:few",
+   "off": 0.1,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:shots",
+   "off": 0,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:shots",
+   "off": 0,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:shots",
+   "off": 0.12,
+   "sfx": "crack",
+   "gain": 0.5,
+   "_why": "Lewis gun"
+  },
+  {
+   "word": "dam.b:shots",
+   "off": 0.12,
+   "sfx": "thud",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "dam.b:jammed",
+   "off": 0.0,
+   "sfx": "tick",
+   "gain": 0.6,
+   "_why": "CLICK"
+  },
+  {
+   "word": "dam.b:jammed",
+   "off": 0.15,
+   "sfx": "fail",
+   "gain": 0.4,
+   "_why": "jam"
+  },
+  {
+   "word": "dam.b:jammed",
+   "off": 0.55,
+   "sfx": "run_steps",
+   "gain": 0.4,
+   "_why": "emus bolt",
+   "dur": 1.2
+  },
+  {
+   "word": "truck.a:so",
+   "off": -0.2,
+   "sfx": "reel",
+   "gain": 0.45,
+   "_why": "engine",
+   "dur": 5.4
+  },
+  {
+   "word": "truck.a:truck",
+   "off": 0.0,
+   "sfx": "reelstop",
+   "gain": 0.4,
+   "_why": "skid"
+  },
+  {
+   "word": "truck.a:but",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.4,
+   "_why": "emus overtake"
+  },
+  {
+   "word": "truck.a:fifty",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "50 KM/H"
+  },
+  {
+   "word": "truck.a:run",
+   "off": 0.0,
+   "sfx": "run_steps",
+   "gain": 0.35,
+   "_why": "emu feet",
+   "dur": 1.4
+  },
+  {
+   "word": "truck.a:ride",
+   "off": 0,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": "bumps"
+  },
+  {
+   "word": "truck.a:ride",
+   "off": 0.3,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": "bumps"
+  },
+  {
+   "word": "truck.a:ride",
+   "off": 0.6,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": "bumps"
+  },
+  {
+   "word": "truck.a:ride",
+   "off": 0.9,
+   "sfx": "thud",
+   "gain": 0.35,
+   "_why": "bumps"
+  },
+  {
+   "word": "truck.a:bumpy",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "gunner bounces"
+  },
+  {
+   "word": "truck.a:aim",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": "miss"
+  },
+  {
+   "word": "retreat.a:after",
+   "off": -0.3,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "cut"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "label"
+  },
+  {
+   "word": "retreat.a:pulled",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.4,
+   "_why": "emus cheer"
+  },
+  {
+   "word": "retreat.a:pulled",
+   "off": 0.0,
+   "sfx": "reel",
+   "gain": 0.3,
+   "_why": "truck leaves",
+   "dur": 1.2
+  },
+  {
+   "word": "return.a:five",
+   "off": -0.14,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "back"
+  },
+  {
+   "word": "return.a:came",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.35,
+   "_why": "trudge",
+   "dur": 2.2
+  },
+  {
+   "word": "return.a:december",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "date"
+  },
+  {
+   "word": "tally.a:final",
+   "off": -0.14,
+   "sfx": "whoosh_down",
+   "gain": 0.35,
+   "_why": "paper"
+  },
+  {
+   "word": "tally.a:final",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.3,
+   "_why": "pen"
+  },
+  {
+   "word": "tally.a:eighty",
+   "off": -0.3,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "986"
+  },
+  {
+   "word": "tally.a:nine",
+   "off": 2.0,
+   "sfx": "press",
+   "gain": 0.25,
+   "_why": "pen",
+   "dur": 0.8
+  },
+  {
+   "word": "tally.a:bullets",
+   "off": -0.6,
+   "sfx": "pop",
+   "gain": 0.35,
+   "_why": "9,860"
+  },
+  {
+   "word": "tally.a:ten",
+   "off": 0.0,
+   "sfx": "slam",
+   "gain": 0.55,
+   "_why": "stamp"
+  },
+  {
+   "word": "tally.a:ten",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.4,
+   "_why": "10 PER BIRD"
+  },
+  {
+   "word": "quote.a:meredith",
+   "off": -0.14,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "tent"
+  },
+  {
+   "word": "quote.a:invulnerability",
+   "off": -0.15,
+   "sfx": "drone",
+   "gain": 0.35,
+   "_why": "tank-like rumble",
+   "dur": 2.0
+  },
+  {
+   "word": "quote.a:invulnerability",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.4,
+   "_why": "emu marches",
+   "dur": 1.6
+  },
+  {
+   "word": "quote.a:tanks",
+   "off": 0.0,
+   "sfx": "boom",
+   "gain": 0.45,
+   "_why": "TANKS"
+  },
+  {
+   "word": "end.a:history",
+   "off": -0.14,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "golden wide"
+  },
+  {
+   "word": "end.a:great",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.4,
+   "_why": "title"
+  },
+  {
+   "word": "end.a:great",
+   "off": 0.1,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "end.a:emus",
+   "off": -0.2,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "to the hat"
+  },
+  {
+   "word": "end.a:still",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.4,
+   "_why": "emu hop"
+  },
+  {
+   "word": "end.a:still",
+   "off": 0.2,
+   "sfx": "laughs",
+   "gain": 0.35,
+   "_why": "button"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_bird_on_a_fence_elaineaeris_bed60.flac",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 5,
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 160,
+  "peq": [
+   [
+    2500,
+    3,
+    0.8
+   ]
+  ],
+  "level": 0.3,
+  "_why": "S09: 'bird on a fence song - 120bpm' by elaineaeris (CC0, freesound 505686) \u2014 playful, birds + fences."
+ }
+}
