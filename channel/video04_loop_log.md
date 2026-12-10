@@ -10,6 +10,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 4 | 02:13 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5** |
 | 5 | 02:36 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 | 6 | 03:09 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
+| 7 | 03:25 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -53,3 +54,8 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
   - A released prop needs a fall/bounce beat.
   - Props never appear out of nowhere.
 - The toaster can't be lifted overhead with Zed's short arms, so it's carried on the shoulder instead (decided by me).
+
+## Round 7: Learning
+- First overall score of 6. Camera moves went up because every shot now moves (push-in or dolly with foreground parallax).
+- Animation stays at 5 because characters freeze between gestures. Next round: a reusable idle layer (weight shift, breathing, tuft follow-through, blinks) under every pose.
+- Morning light only reads with a warm key, visible light shafts and brighter wall paint. Changing the light alone isn't enough.
