@@ -11,6 +11,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 5 | 02:36 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 | 6 | 03:09 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 | 7 | 03:25 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
+| 8 | 03:44 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -59,3 +60,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - First overall score of 6. Camera moves went up because every shot now moves (push-in or dolly with foreground parallax).
 - Animation stays at 5 because characters freeze between gestures. Next round: a reusable idle layer (weight shift, breathing, tuft follow-through, blinks) under every pose.
 - Morning light only reads with a warm key, visible light shafts and brighter wall paint. Changing the light alone isn't enough.
+
+## Round 8: Learning
+- A white character head plus bloom plus rim light blows out. Bloom threshold should be about 0.95, and the rim tinted toward the key light.
+- Close-ups keep slipping into cropping. A close-up rule is needed in the shot code itself (automatic framing check), not only in the critique.
