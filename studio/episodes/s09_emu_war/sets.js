@@ -91,7 +91,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, R0 = 210 + (i % 3) * 25; const h = mesh(farm, new THREE.ConeGeometry(30 + (i * 7 % 20), 14 + (i * 13 % 12), 6), MF(['#B87A4A', '#A86E44', '#C08A58'][i % 3]), Math.cos(a) * R0, -3, Math.sin(a) * R0); h.scale.y = .6; noInk(h); }
   
   // wheat: dense golden tufts everywhere north of the track, thinner stubble south
-  const onTrack = (x, z) => Math.abs(z - 6) < 2.4 || (x > -22 && x < -6 && z > 6 && z < 22) || (Math.abs(x) < 7 && z < -54 && z > -70);
+  const onTrack = (x, z) => Math.abs(z - 6) < 2.4 || (x > -22 && x < -6 && z > 6 && z < 22) || (Math.abs(x) < 7 && z < -54 && z > -70) || (Math.abs(x) < 2.5 && z < -25 && z > -31);
   N.grass(farm, { n: 26000, area: [-70, -70, 70, 3], h: [.55, .9], colors: ['#E0B850', '#D0A440', '#E8C860', '#C89A3A'], blades: 5, amp: .18, exclude: onTrack });
   N.grass(farm, { n: 7000, area: [-70, 9, 70, 60], h: [.18, .32], colors: ['#C8A858', '#B89848', '#D4B868'], blades: 4, exclude: onTrack });
   N.rocks(farm, { n: 40, area: [-60, 8, 60, 50], size: [.12, .35], colors: ['#A86A44', '#B87A50', '#9A6040'], exclude: onTrack });
