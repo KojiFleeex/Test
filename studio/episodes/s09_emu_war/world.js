@@ -138,7 +138,8 @@ L(K.bumpy, V(P0.x, 4.6, P0.z), 'TOO BUMPY', { size: 1.1, dur: .9, color: '#FF7A3
 L(K.six - .05, V(-1, 3.6, -1), 'DAY 6: RETREAT', { size: 1.0, dur: 1.4, color: '#FFFFFF', group: 'retreat' });
 L(K.five, V(0, 3.0, 10), '5 DAYS LATER', { size: .9, dur: 1.0, color: '#FFFFFF', group: 'return' });
 L(K.december - .05, V(0, 3.0, 10), 'UNTIL 10 DEC', { size: 1.0, dur: .9, group: 'return' });
-L(K.face - .1, V(-60, 3.0, 41.9), '"INVULNERABILITY OF TANKS"', { size: .95, dur: 2.0, color: '#FFFFFF', group: 'quote1' });
+L(K.face - .1, V(-60, 2.25, 41.9), '"INVULNERABILITY', { size: 1.35, dur: 2.0, color: '#FFFFFF', group: 'quote1' });
+L(K.face + .2, V(-60, 1.0, 41.9), 'OF TANKS"', { size: 1.35, dur: 1.7, color: '#FFE14A', group: 'quote1' });
 L(K.great - .1, V(0, 4.2, -54), 'THE GREAT EMU WAR', { size: 1.3, dur: 1.6, group: 'end1' });
 const MUZ = V(D3.x - 13.25, .82, D3.z + 13.5);
 VFX.cartoonSmoke(K.jammed + .02, V(D3.x - 13.7, .95, D3.z + 14.05), { n: 5, size: .12, dur: .3, group: 'dam4' });
@@ -152,8 +153,8 @@ VFX.dustTrail(K.mounted - .4, K.but, uteDust, { rate: 10, group: 'truck1' });
 VFX.dustTrail(K.but - .3, K.ride, uteDust, { rate: 5, size: .5, group: 'truck2' });
 VFX.dustTrail(K.ride - .3, K.six, uteDust, { rate: 10, group: 'truck3' });
 VFX.dustTrail(K.six - .4, K.five, uteDust, { rate: 8, group: 'retreat' });
-VFX.cartoonSmoke(K.jammed + .8, V(D3.x + 11, .4, D3.z + 10), { n: 10, size: .5, spread: 3, dur: .3, life: 1.0, fill: '#E2C8A0', shade: '#B09070', group: 'dam5' });
-VFX.screenFlash(K.jammed - .02, { color: '#FFFFFF', hold: .033, dur: .08, peak: .35, group: 'dam4' });
+VFX.cartoonSmoke(K.jammed + 1.0, V(D3.x + 11, .3, D3.z + 10), { n: 9, size: .22, spread: 4.5, dur: .25, life: .8, fill: '#E2C8A0', shade: '#B09070', group: 'dam5' });
+
 for (let i = 0; i < 6; i++) VFX.emphasis(K.won + .1 + i * .06, V(-6 + i * 2.4, 3.0, -68), 'stars', { size: .3, dur: .7, group: 'hook5' });
 
 // ================= SHOTS =================
@@ -165,11 +166,11 @@ shot(0, (T, t) => {
   act(SGT, t, { pose: [[0, 'idle'], [K.soldiers + .1, 'salute']], expr: [[0, 'determined'], [1.9, 'worried']], face: -.2, look: t > 1.9 ? V(0, 2.4, -70) : null });
   act(GUN, t, { pose: 'hold', expr: [[0, 'happy'], [2.0, 'shocked']], face: 0, look: t > 2.0 ? V(0, 2.4, -70) : null });
   PR.gun1.visible = true; PR.gun1.position.set(0, .95, -61.75); PR.gun1.rotation.set(0, 0, 0);
-  const rise = i => -1.9 + 1.9 * ease(clamp((t - .1 - (i % 9) * .08) / .6));
+  const rise = i => -1.2 + 1.2 * ease(clamp((t + .1 - (i % 9) * .08) / .6));
   crowd(t, 90, i => [-22 + (i % 30) * 1.5 + (Math.floor(i / 30) % 2), -74.2 - Math.floor(i / 30) * 2.0, rise(i), 0]);
   EMUS.slice(1, 9).forEach((e, i) => { e.position.set(-6 + i * 1.6, 0, -73.4 - (i % 2) * .6); emu(e, t, { mode: 'alert', expr: i % 3 ? 'neutral' : 'smug', face: 0, scan: false }); e.position.y = rise(i * 2); });
   const rig = mv([[2.4, 1.05, -57.4], [-.3, 1.15, -66], 46], [[2.0, 1.05, -58.3], [-.3, 1.15, -66], 42], { dur: K.machine - .2 });
-  runCam(rig, T, [MAJ, SGT, GUN], { x: [.06, .94], y: [.22, .92], maxFov: 56 }); post(t, 'hook1'); return { focus: 7, fx: { ...OUT('#F0D0B0'), dof: { farK: .12, maxBlur: 5 } } };
+  runCam(rig, T, [MAJ, SGT, GUN], { x: [.1, .9], y: [.22, .92], maxFov: 58 }); post(t, 'hook1'); return { focus: 7, fx: { ...OUT('#F0D0B0'), dof: { farK: .12, maxBlur: 5 } } };
 }, { name: 'hook1' });
 // 2) "…with machine guns" — macro on the Lewis gun, the gunner squints down the sights
 shot(K.machine - .3, (T, t) => {
@@ -314,9 +315,9 @@ shot(K.jammed - .2, (T, t) => {
   runCam(rig, T, null, { hh: .4 }, t, { t0: K.jammed, amount: .15 }); VFX.applyCam(cam, VFX.screenShake(t, [K.jammed], { amp: .02 })); post(t, 'dam4'); return { focus: 1.4, fx: { ...OUT('#E8DCC8'), dof: { farK: .7, maxBlur: 14 } } };
 }, { name: 'dam4' });
 // 16b) the emus on the far shore all turn to stare at the lens… then bolt in a cloud of dust
-shot(K.jammed + .55, (T, t) => {
+shot(K.jammed + .4, (T, t) => {
   reset(t, 'day', 'dam', DAM);
-  const B = K.jammed + .78;
+  const B = K.jammed + .98;
   herd(t, EMUS.slice(0, 14), D3.x + 10.5, D3.z + 9.5, { spread: 3.4, mode: 'alert', expr: [[0, 'curious'], [K.jammed + .6, 'shocked']], face: -2.2, look: t < B ? cam.position : null, run: [18, 10, B, B + .9] });
   crowd(t, 30, i => [D3.x + 13 + (i % 6) * 1.4 + (t > B ? (t - B) * 18 : 0), D3.z + 12 + Math.floor(i / 6) * 1.5 + (t > B ? (t - B) * 10 : 0), 0, -2.2]);
   const rig = mv([[D3.x + 4.2, 1.8, D3.z + 15.6], [D3.x + 10.5, 1.5, D3.z + 9.5], 42], [[D3.x + 4.5, 1.8, D3.z + 15.3], [D3.x + 10.5, 1.5, D3.z + 9.5], 40], { dur: 1.0 });
@@ -350,10 +351,11 @@ shot(K.ride - .14, (T, t) => {
 // 20) "After six days, the army pulled out." — the emus cheer, wings up; the ute retreats down the track behind them
 shot(K.six - .3, (T, t) => {
   reset(t, 'gold', 'farm', [0, 0, -4]);
-  const u = clamp((t - K.six + .5) / 2.6); placeUte(t, V(lerp(3.5, -16, u), 0, 6), .4, -PI / 2);
-  EMUS.slice(0, 4).forEach((e, i) => { e.position.set(-1.2 + i * 1.7, 0, -1.4 - (i % 2) * 1.2); emu(e, t, { mode: 'idle', expr: 'happy', face: (i - 1.5) * .15, wings: t > K.six + .25 + i * .09 ? 'up' : null, hop: (() => { const t0 = K.six + .2 + i * .13; return t < t0 ? t0 : t - ((t - t0) % .55); })(), tilt: .3 * Math.sin(t * 7 + i) }); });
+  const u = clamp((t - K.six + .5) / 2.6); placeUte(t, V(lerp(6.5, -4.5, u), 0, 3.6), .4, -PI / 2);
+  { const tr = PR.ute.userData.tray; [[SGT, -.35, 'sad'], [GUN, .35, 'exhausted']].forEach(([c, dx, ex]) => { const p = tr.localToWorld(V(dx, .05, -.3)); c.position.set(p.x, 0, p.z); act(c, t, { pose: 'idle', expr: ex, face: PI / 2 + .6, y: p.y }); }); }
+  EMUS.slice(0, 4).forEach((e, i) => { e.position.set(-1.2 + i * 1.7, 0, -1.4 - (i % 2) * 1.2); emu(e, t, { mode: 'idle', expr: 'happy', face: (i - 1.5) * .15, wings: t > K.six + .25 + i * .09 ? 'up' : null, hop: (() => { const t0 = K.six + .2 + i * .13; return t < t0 ? t0 : t - ((t - t0) % .55); })(), hopH: .45, tilt: .3 * Math.sin(t * 7 + i) }); });
   crowd(t, 30, i => [-12 + (i % 15) * 1.8, -5 - Math.floor(i / 15) * 2, 0, 0]);
-  const rig = mv([[3.6, 1.6, 9.6], [.3, 1.5, -1.4], 44], [[3.2, 1.6, 8.6], [.1, 1.55, -1.4], 40], { dur: 2.6 });
+  const rig = mv([[3.6, 1.7, 10.4], [.6, 1.4, -1.4], 52], [[3.3, 1.7, 9.6], [.3, 1.45, -1.4], 48], { dur: 2.6 });
   runCam(rig, T); post(t, 'retreat'); return { focus: 6, fx: OUT('#F2C8A0') };
 }, { name: 'retreat' });
 // 21) "Five days later they came back, and kept shooting until December." — heat: they trudge back in, sweating
@@ -381,7 +383,7 @@ const PAPERB = SETS.MI.paper(9, 16, (c, W, H, t) => {
   for (let i = 0; i < Math.round(14 * k(K.nine2, .6)); i++) { const bx = W * .12 + (i % 5) * 30 + (Math.floor(i / 5) % 2) * 15, by = 920 - Math.floor(i / 5) * 26; c.fillStyle = '#C8A048'; c.strokeStyle = '#1E1A16'; c.lineWidth = 4; c.beginPath(); c.roundRect(bx - 9, by - 30, 18, 34, 4); c.fill(); c.stroke(); c.fillStyle = '#8A6A3A'; c.beginPath(); c.arc(bx, by - 30, 9, PI, 0); c.fill(); c.stroke(); }
   inkText(c, 'BULLETS', W * .56, 960, { size: 86, k: k(K.bullets4 - .2) });
   inkLine(c, [[W * .2, 1020], [W * .8, 1020]], k(K.ten4 - .3), { w: 8, col: '#C8302A' });
-  { const u = clamp((t - K.ten4) / 1.2); if (u > 0 && u < 1) { const ex = -100 + u * (W + 200), ey = 1330 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.translate(ex, ey); c.scale(.7, .7); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
+  { const u = clamp((t - K.ten4) / 1.2); if (u > 0 && u < 1) { const ex = 120 + u * (W - 240), ey = 1235 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.strokeStyle = 'rgba(30,26,22,.5)'; c.lineWidth = 5; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(ex - 90 - k * 30, ey - 20 + k * 14); c.lineTo(ex - 60 - k * 30, ey - 20 + k * 14); c.stroke(); } c.translate(ex, ey); c.scale(1.05, 1.05); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
   const sk = k(K.ten4, .16); if (sk > 0) { c.save(); c.translate(W / 2, 1110); c.rotate(-.12); const sc = 1 + 1.4 * (1 - sk) * (1 - sk); c.scale(sc, sc); c.globalAlpha = Math.min(1, sk * 1.5); c.strokeStyle = '#C8302A'; c.lineWidth = 12; c.strokeRect(-340, -95, 680, 190); c.fillStyle = '#C8302A'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10 PER BIRD', 0, 6); c.restore(); }
 }, { px: 1024 });
 SETS.sets.paper.add(PAPERB.mesh);

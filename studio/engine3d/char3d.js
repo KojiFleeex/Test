@@ -84,7 +84,7 @@ export function makeChar3D(THREE, core = {}) {
     shrug: { L: A(.35, .45, 1.55, -1.25), R: A(.35, .45, 1.55, -1.25) },
     cheeks: { L: A(1.25, .32, 2.45, .55), R: A(1.25, .32, 2.45, .55) },
     think: { L: A(.75, .15, 1.6, 1.0), R: A(1.05, .2, 2.4, .7) },
-    salute: { L: IDLE, R: A(.3, 2.35, 2.4, 1.55) },
+    salute: { L: IDLE, R: A(.45, 2.4, 2.35, 1.55) },
     aim: { L: A(1.42, -.3, .35, .2), R: A(1.15, .08, 1.05, .35) },
     hold: { L: A(.95, .12, 1.0, .5), R: A(.95, .12, 1.0, .5) },
     carry: { L: A(.6, .2, 1.8, .4), R: A(.6, .2, 1.8, .4) },
@@ -259,7 +259,7 @@ export function makeChar3D(THREE, core = {}) {
     R.legL.hip.rotation.z = s.legs === 'wide' ? .14 : .02; R.legR.hip.rotation.z = s.legs === 'wide' ? -.14 : -.02;
     R.legL.ank.rotation.x = -knL * .4 + (thL - knL) * 0; R.legR.ank.rotation.x = -knR * .4;
     setArm(R.armL, 1, aL); setArm(R.armR, -1, aR);
-    { const kS = (pk.cur === 'salute' ? kb : 0) + (pk.prev === 'salute' && pk.cur !== 'salute' ? 1 - kb : 0); R.armR.sh.scale.set(1, 1 + .32 * Math.max(0, Math.min(1, kS)), 1); }
+    { const kS = (pk.cur === 'salute' ? kb : 0) + (pk.prev === 'salute' && pk.cur !== 'salute' ? 1 - kb : 0); R.armR.sh.scale.set(1, 1 + .45 * Math.max(0, Math.min(1, kS)), 1); }
     c.position.y = (s.y ?? c.userData.baseY ?? 0) + dy; c.scale.set(sx, sy, sx);
     if (R.blob) { R.blob.position.y = .012 - dy; R.blob.scale.setScalar(1 - Math.min(.5, dy * 1.2)); }
     // --- head: gaze / nod / talk bob ---
@@ -356,7 +356,7 @@ export function makeChar3D(THREE, core = {}) {
     else if (mode === 'alert') { n0 = -.3; n1 = .1; n2 = .15; hx = .05 + .05 * Math.sin(t * 3); hy = .6 * Math.sin(t * 1.3 + seed) * (s.scan === false ? 0 : 1); bodyY += .04 * sc; }
     else { n0 = .3 + idleBob; n1 = -.45 - idleBob; n2 = .1; hy = .3 * Math.sin(t * .9 + seed); hx = .05 + .08 * Math.sin(t * 2.3 + seed * 2); }
     if (s.look) { const wp = new THREE.Vector3(); R.head.getWorldPosition(wp); const d = s.look.clone().sub(wp); let yw = Math.atan2(d.x, d.z) - yaw; yw = Math.atan2(Math.sin(yw), Math.cos(yw)); hy = clamp(yw, -1.2, 1.2); }
-    if (s.hop != null) { const q = CA.hopOffsets(t, s.hop, .15, .32, 1.8); bodyY += q.y; }
+    if (s.hop != null) { const q = CA.hopOffsets(t, s.hop, s.hopH ?? .15, .32, 1.8); bodyY += q.y; }
     if (s.lean) bodyX += s.lean;
     R.body.position.y = bodyY; R.body.rotation.set(bodyX, 0, moving ? .05 * Math.sin(ph) : 0);
     R.n0.rotation.set(n0, 0, 0); R.n1.rotation.set(n1, hy * .3, 0); R.n2.rotation.set(n2, hy * .3, 0); R.head.rotation.set(hx, hy * .4, s.tilt || 0);
