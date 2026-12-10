@@ -43,7 +43,7 @@ const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); sc
 scene.fog = new THREE.Fog('#C8D6E6', 220, 1300); cam.far = 1500; cam.updateProjectionMatrix();
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
 const LOOKS = [[0, { c: 1.16, s: 1.16, e: 1.06, tint: [1.03, 1.0, .96], sun: 1, fog: '#C8D6E6' }], [6.4, { c: 1.12, s: .92, e: .98, tint: [.96, 1.02, .96], sun: .75, fog: '#B8C4B0' }],
-  [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.04, 1.0, .95], sun: 1, fog: '#D0D4D8' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
+  [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.05, 1.0, .93], sun: 1, fog: '#D0D4D8' }], [17.6, { c: 1.2, s: 1.0, e: 1.0, tint: [.97, 1.0, 1.05], sun: .9, fog: '#C8D0DC' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
   [39.4, { c: 1.2, s: 1.22, e: 1.04, tint: [1.07, 1.0, .9], sun: 1, fog: '#E8D2B4' }], [53.0, { c: 1.16, s: 1.2, e: 1.08, tint: [1.04, 1.0, .95], sun: 1.05, fog: '#C8D6E6' }]];
 function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
   const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
@@ -109,7 +109,7 @@ function world(t) {
   // sewer fill + pipes (one pipe still rolling into place) + carts tipping
   const f = FILL(t); S.FILL.scale.y = f; S.FILL.position.y = f / 2; S.FILL.visible = f > .03;
   const roll = clamp((t - K.so + .3) / (K.top - K.so)); const P = S.PIPES[S.PIPES.length - 1]; P.position.set(22 + 6 * (1 - ease(roll)), .62, -.4 + 3.5 * (1 - ease(roll))); P.rotation.set(0, 0, PI / 2); P.rotation.x = -(1 - ease(roll)) * 6;
-  S.CARTS.forEach((c, i) => { const x = 2 + i * 7.5, k = step(t, K.tons - .2 + i * .25, .35); c.position.set(x, 0, 3.6); c.rotation.y = -PI / 2 + .15; c.userData.bed.rotation.x = -k * .75; c.userData.dirt.visible = k < .8; c.position.y = t > K.dirt ? f - .02 : 0; });
+  S.CARTS.forEach((c, i) => { const x = 2 + i * 7.5, k = step(t, K.tons - .2 + i * .25, .35); c.position.set(x, 0, -3.4); c.rotation.y = PI / 2 + .15; c.userData.bed.rotation.x = -k * .75; c.userData.dirt.visible = k < .8; c.position.y = t > K.dirt ? f - .02 : 0; });
   // day-cycle time-lapse
   const u = DAYU(t), ang = -.6 + (t > K.five && t < K.shops2 + .3 ? u * TAU * 1.0 : 0);
   return { lf, hh, f, u, ang };
@@ -120,14 +120,14 @@ const L = (t0, p, text, o = {}) => VFX.label(t0, p, text, { ss: 10, size: 1.0, d
 L(K.sixty - .1, V(120, 9.5, -6), 'CHICAGO, 1860', { size: 1.25, dur: 2.2, color: '#FFFFFF' });
 L(K.swamp - .1, V(-95, 6, 0), 'SWAMP', { size: 1.4, dur: 1.4, color: '#FFFFFF' });
 L(K.mud - .05, V(-37, 3.0, 1), 'MUD', { size: 1.1, dur: 1.0, color: '#C89A58' });
-L(K.pipes - .05, V(4, 2.6, -.4), 'NEW SEWERS', { size: .95, dur: 1.4 });
+L(K.pipes - .05, V(7, 2.6, -5.5), 'NEW SEWERS', { size: .95, dur: 1.4 });
 L(K.higher - .05, V(33, 3.6, -6), 'STREET +4 FT', { size: .95, dur: 1.5 });
 L(K.hundreds, V(72, 6.5, -6), '', { count: [0, 600], suffix: ' MEN', size: 1.0, dur: 1.2, countDur: .5 });
 L(K.thousands, V(72, 5.2, -6), '', { count: [0, 6000], suffix: ' JACKSCREWS', size: .9, dur: 1.6, countDur: .6 });
 L(K.whistle - .05, V(77.9, 3.2, -5.9), 'FWEEET!', { size: .9, dur: .7, color: '#FFFFFF', tilt: -.08 });
 for (const [k, d] of [[K.turn, '1/4 TURN'], [K.again1, 'AGAIN'], [K.again2, 'AGAIN!']]) L(k + .02, V(74.3, 2.4, -7.6), d, { size: .8, dur: .55, color: '#FFFFFF', tilt: .06 });
-for (let d = 1; d <= 5; d++) L(K.five + (d - 1) * (K.shops2 - K.five) / 5, V(57.5, 5.4, -7.6), 'DAY ' + d, { size: 1.0, dur: (K.shops2 - K.five) / 5, color: '#FFFFFF' });
-L(K.shops2 - .3, V(56.2, 1.0, -6.4), '+4 FT 8 IN', { size: .85, dur: 1.2 });
+for (let d = 1; d <= 5; d++) L(K.five + (d - 1) * (K.shops2 - K.five) / 5, V(57, 10.5, -7.6), 'DAY ' + d, { size: 1.0, dur: (K.shops2 - K.five) / 5, color: '#FFFFFF' });
+L(K.shops2 - .35, V(57, 8.6, -7.4), '+4 FT 8 IN', { size: 1.05, dur: 1.4 });
 L(K.closed - .1, V(86, 3.4, -7), 'OPEN', { size: .9, dur: 1.0, color: '#7AE07A' });
 L(K.inside2 - .3, V(124, 7.6, -7), 'STILL INSIDE', { size: .9, dur: 1.2 });
 L(K.steeper - .1, V(120, 3.6, -5.5), 'STEEPER…', { size: .9, dur: 1.2, color: '#FFFFFF' });
@@ -136,7 +136,7 @@ L(K.end - .05, V(70, 22, -10), 'THE RAISING OF CHICAGO', { size: 1.4, dur: 3.0, 
 VFX.emphasis(K.whistle, V(77.9, 2.3, -5.9), 'shock', { size: .35, dur: .5 });
 VFX.emphasis(K.inside + .05, V(124, 9.3, -7.5), 'stars', { size: .3, dur: .6 });
 VFX.emphasis(K.noticed, V(124, 3.0, -6.2), 'shock', { size: .3, dur: .5 });
-for (let i = 0; i < 3; i++) VFX.cartoonSmoke(K.tons - .05 + i * .25, V(2 + i * 7.5, .6, 2.2), { n: 6, size: .2, spread: 1.6, dur: .3, life: .9, fill: '#C8A880', shade: '#8A6A48' });
+for (let i = 0; i < 3; i++) VFX.cartoonSmoke(K.tons - .05 + i * .25, V(2 + i * 7.5, .6, -2.0), { n: 6, size: .2, spread: 1.6, dur: .3, life: .9, fill: '#C8A880', shade: '#8A6A48' });
 VFX.cartoonSmoke(K.top - .1, V(22, .2, -.4), { n: 4, size: .18, spread: 1, dur: .2, life: .7, fill: '#C8A880', shade: '#8A6A48' });
 SETS.SMOKE.forEach((p, i) => { if (i < 26) VFX.steamPuffs(0, DUR, p, { mode: 'head', width: .6, size: .55, period: .55 + (i % 3) * .1, life: 2.6, fill: '#D8D2CC', shade: '#9A928C', ink: '#4A4440' }); });
 VFX.ambient('motes', new THREE.Box3(V(-80, 0, -12), V(214, 8, 12)), { n: 600, opacity: .35 });
@@ -151,8 +151,8 @@ function camPath(keys) {
 }
 const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
-  [0, [H0 - 19, 1.3, 1.2], [H0 - 13, 1.6, FN], 52],
-  [K.lifted, [H0 - 12, 2.2, 2.6], [H0 - 9, 2.4, FN], 52],
+  [0, [H0 - 23, 1.0, 3.2], [H0 - 7, 1.7, FN], 50],
+  [K.lifted, [H0 - 15, 1.6, 2.4], [H0 - 5, 2.6, FN], 50],
   [K.air, [H0 - 3, 4.4, 3.0], [H0 + 1, 5.2, FN], 50],
   [K.inside, [H0 + 3.0, 8.0, -1.0], [H0 + 4, 7.6, FN], 44],
   [K.city + .2, [H0 - 30, 30, 16], [20, 2, -6], 52],
@@ -170,9 +170,9 @@ const CAM = camPath([
   [K.men, [61, 5, 4.6], [70, 2.5, -9], 58],
   [K.jack + .2, [67.5, 1.5, -3.0], [71.5, .8, -8], 46],
   [K.whistle, [75.4, 2.0, -2.6], [77.9, 1.9, -5.9], 42],
-  [K.turn, [73.2, 1.45, -5.0], [74.3, .75, -7.9], 42],
-  [K.again2 + .1, [55, 2.2, -1.6], [58.5, 1.5, -8.5], 52],
-  [K.four, [52, 2.4, -1.8], [58, 1.7, -8.5], 54],
+  [K.turn, [72.0, 1.5, -5.4], [73.9, 1.0, -7.8], 46],
+  [K.again2 + .1, [56.5, 2.8, 4.4], [57, 5.6, -8.5], 62],
+  [K.four, [56.3, 2.9, 4.6], [57, 6.2, -8.5], 64],
   [K.closed, [84, 2.9, -.5], [86, 2.4, -8], 48],
   [K.tremont + .1, [100, 4.6, 4.4], [H0, 7, FN], 54],
   [K.giant + .3, [H0 - 6, 1.5, 4.4], [H0, 12, FN], 62],
@@ -181,7 +181,7 @@ const CAM = camPath([
   [K.every2, [H0 - 5.8, 2.0, -1.6], [H0, 1.7, -6.6], 46],
   [K.pullman, [H0 + 6, 2.1, 2.2], [H0 + 8.6, 1.7, -4.5], 42],
   [K.rich, [H0 + 19, 3.2, -3], [RAILX - 2, 2.4, -15.5], 48],
-  [K.cars, [RAILX - 9, 2.4, -6.5], [RAILX - 1, 2.4, -15.5], 48],
+  [K.cars, [RAILX - 6.5, 2.0, -6.2], [RAILX - 2.6, 1.9, -14], 50],
   [K.end + .4, [RAILX - 12, 12, 3], [RAILX - 2, 1.5, -14], 52],
   [DUR, [RAILX + 14, 50, 10], [60, 0, -8], 56],
 ]);
@@ -205,7 +205,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   cast(t, W);
   VFX.update(t, null);
   const focus = clamp(dist, 3, 60);
-  return { focus, fx: { fog: { color: MOODK(t).fog, density: .0009, start: 60, max: .25, skyFog: .05, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
+  return { focus, fx: { fog: { color: MOODK(t).fog, density: dist > 25 ? .00035 : .0009, start: 60, max: .2, skyFog: .03, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
 } }];
 
 // ================= the cast, section by section (only near the camera) =================
@@ -226,13 +226,15 @@ function cast(t, W) {
   if (near(t, K.city + 1.2, K.so + .5)) {
     STUCK.position.set(-33.2, 0, -1.4); act(STUCK, t, { pose: [[0, 'flail'], [K.drain - .4, 'facepalm']], expr: [[0, 'worried'], [K.mud, 'scared'], [K.drain - .4, 'exhausted']], face: .7, y: -.55 - .08 * ease(clamp((t - K.mud) / 2)) });
     const w = WORK[0]; w.position.set(-37.4, 0, 3.4); act(w, t, { pose: 'reach', legs: 'wide', expr: 'grit', face: PI + .25, shake: { t0: 0, t1: 1e9, amp: .006 }, y: -.2 });
+    const g1 = GENT[1]; pathWalk(g1, t, [[-16, -.38, -2.2], [-26, -.38, -2.6]], K.city + 1, K.so + .8, { expr: 'exhausted', pose: 'hold' }); g1.position.y = -.38;
+    const w3 = WORK[11]; w3.position.set(-21, 0, 2.6); act(w3, t, { pose: 'carry', expr: 'grit', face: -PI / 2, march: { cadence: 1.2 }, y: -.3 });
     const w2 = WORK[2]; w2.position.set(-40.5, 0, -1.4); act(w2, t, { pose: 'shrug', expr: 'confused', face: .9, y: -.15 });
   }
   // --- SEWER: crew rolling the last pipe, shovelling, tipping carts
   if (near(t, K.so, K.problem)) {
     const roll = clamp((t - K.so + .3) / (K.top - K.so)), px = 22 + 6 * (1 - ease(roll));
     for (let i = 0; i < 2; i++) { const w = WORK[3 + i]; w.position.set(px - .6 + i * 1.2, 0, -.4 + 3.5 * (1 - ease(roll)) + 1.1); act(w, t, { pose: 'reach', legs: 'crouch', expr: 'grit', face: PI, y: FILL(t) - .02, march: roll < 1 ? { cadence: 1.6 } : null }); }
-    for (let i = 0; i < 3; i++) { const w = WORK[5 + i]; w.position.set(2 + i * 7.5 - 1.6, 0, 3.6); act(w, t, { pose: [[0, 'hold'], [K.tons - .2 + i * .25, 'raise']], expr: [[0, 'determined'], [K.tons + i * .25, 'happy']], face: PI / 2, y: FILL(t) - .02 }); }
+    for (let i = 0; i < 3; i++) { const w = WORK[5 + i]; w.position.set(2 + i * 7.5 - 1.6, 0, -3.9); act(w, t, { pose: [[0, 'hold'], [K.tons - .2 + i * .25, 'raise']], expr: [[0, 'determined'], [K.tons + i * .25, 'happy']], face: PI / 2, y: FILL(t) - .02 }); }
     const s = WORK[1]; s.position.set(-4, 0, -2.6); act(s, t, { pose: 'carry', expr: 'grit', face: PI + .4, y: FILL(t) - .02, recoil: [K.pipes, K.pipes + .2, K.top, K.top + .2, K.buried, K.buried + .2] });
     const g = GENT[2]; g.position.set(9, 0, -6.6); act(g, t, { pose: [[0, 'idle'], [K.buried, 'cheeks']], expr: [[0, 'neutral'], [K.buried, 'surprised']], face: PI * .1, y: .35, look: V(10, .5, 0) });
   }

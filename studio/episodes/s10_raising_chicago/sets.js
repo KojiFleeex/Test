@@ -97,11 +97,11 @@ export function buildSets({ THREE, scene, core, TX }) {
   const signAt = i => ({ sign: SIGNS[i % SIGNS.length] });
   let si = 0;
   const row = (x0, x1, z, side, o = {}) => {
-    const out = C.row(city, { x0, x1, z, side, floors: o.floors || [2, 4], styles: o.styles || ['brick', 'brick', 'plaster'], d: o.d || 8, minW: 7, maxW: 11, sd: o.sd || 1, roof: 'flat', shops: Array.from({ length: 40 }, () => o.noShop ? false : signAt(si++)) });
+    const out = C.row(city, { x0, x1, z, side, floors: o.floors || [2, 4], styles: o.styles || ['brick', 'brick', 'plaster'], d: o.d || 8, minW: 7, maxW: 11, sd: o.sd || 1, roof: 'flat', shops: Array.from({ length: 40 }, () => o.noShop ? false : (o.noAwn ? { ...signAt(si++), awning: false } : signAt(si++))) });
     out.forEach(b => { b.userData.side = side; }); return out;
   };
   // Lake Street, north + south, section by section (the LAKE block north side is separate: it gets jacked up)
-  const lowN = [...row(-72, -10, FN, 1, { floors: [1, 2], styles: ['plaster', 'brick'], sd: 3 }), ...row(-10, 25, FN, 1, { floors: [2, 3], sd: 4 }), ...row(25, 54, FN, 1, { floors: [2, 3], sd: 5 })];
+  const lowN = [...row(-72, -10, FN, 1, { floors: [1, 2], styles: ['plaster', 'brick'], sd: 3 }), ...row(-10, 25, FN, 1, { floors: [2, 3], sd: 4 }), ...row(25, 54, FN, 1, { floors: [2, 3], sd: 5, noAwn: true })];
   const lowS = [...row(-72, -10, FS, -1, { floors: [1, 2], styles: ['plaster', 'brick'], sd: 6 }), ...row(-10, 25, FS, -1, { floors: [2, 3], sd: 7 }), ...row(25, 54, FS, -1, { floors: [2, 3], sd: 8 }), ...row(54, 100, FS, -1, { floors: [3, 4], sd: 9 })];
   const BLOCK = row(54, 100, FN, 1, { floors: [4, 4], styles: ['brick'], sd: 12, d: 9 });   // ← THE block (4 storeys, brick)
   lowN.concat(lowS).forEach(b => { if (b.position.x > 25 && b.position.x < 54) b.userData.sunken = true; });
@@ -124,7 +124,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   // church spire + a grain elevator for the skyline
   { const ch = new THREE.Group(); ch.position.set(70, 0, -52); city.add(ch); uvb(Bx(ch, 10, 12, 18, stoneM, 0, 6, 0), 3); const tw = uvb(Bx(ch, 4.4, 22, 4.4, stoneM, 0, 11, 10), 3);
     const sp = mesh(ch, new THREE.ConeGeometry(3.2, 14, 4), MS('#4A5A6A', { roughness: .6 }), 0, 29, 10); sp.rotation.y = PI / 4; Cy(ch, .05, .05, 2, ironM, 0, 37, 10, 4); }
-  { const el = new THREE.Group(); el.position.set(186, 0, -48); city.add(el); uvb(Bx(el, 14, 26, 12, plankV, 0, 13, 0), 2); const rf = mesh(el, new THREE.ConeGeometry(10, 6, 4), MS('#5A4A3A'), 0, 29, 0); rf.rotation.y = PI / 4; rf.scale.z = .85;
+  if (false) { const el = new THREE.Group(); el.position.set(186, 0, -48); city.add(el); uvb(Bx(el, 14, 26, 12, plankV, 0, 13, 0), 2); const rf = mesh(el, new THREE.ConeGeometry(10, 6, 4), MS('#5A4A3A'), 0, 29, 0); rf.rotation.y = PI / 4; rf.scale.z = .85;
     { const gs = C.sign('GRAIN', { w: 6, h: 1.4, bg: '#3A2A1A', fg: '#F2D27A' }); gs.position.set(0, 22, 6.2); el.add(gs); } }
 
   // ---------------------------------------------------------------- LAKE block: jacks, cribbing, workers' trench planks
@@ -187,7 +187,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const barrel = (x, z, y = .35) => { const b = Cy(city, .32, .28, .8, MF('#7A5032'), x, y + .4, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .2, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .62, z, 10); return b; };
   [[-60, -6.2], [-58.8, -6.6], [-20, 6.4], [-6, -6.8], [30, 6.0, G], [70, 6.2, .2], [118, 6.3, .2], [150, -6.6, .2]].forEach(a => barrel(a[0], a[1], a[2] ?? .35));
   // hitching posts + gas lamps + telegraph poles
-  for (let x = -66; x < 210; x += 17) { const y = x > 25 && x < 54 ? G : x < 25 ? .35 : .2; if (!(x > 52 && x < 140)) { const l = C.lamp(city, x, -5.4, { h: 4 }); l.position.y = y; } const l2 = C.lamp(city, x + 8, 5.4, { h: 4 }); l2.position.y = y; }
+  for (let x = -66; x < 210; x += 17) { const y = x > 25 && x < 54 ? G : x < 25 ? .35 : .2; if (!(x > 22 && x < 140)) { const l = C.lamp(city, x, -5.4, { h: 4 }); l.position.y = y; } const l2 = C.lamp(city, x + 8, 5.4, { h: 4 }); l2.position.y = y; }
   const poles = []; for (let x = -64; x < 214; x += 24) { const y = x > 25 && x < 54 ? G : .2; const p = Cy(city, .12, .16, 9, woodM, x, y + 4.5, 6.2, 6); const cb = Bx(city, 2.2, .12, .12, woodM, x, y + 8.4, 6.2); poles.push([x, y + 8.4]); }
   for (let i = 0; i < poles.length - 1; i++) for (const dz of [-.8, .8]) { const [x0, y0] = poles[i], [x1, y1] = poles[i + 1]; const len = Math.hypot(x1 - x0, y1 - y0);
     const w = noInk(Cy(city, .015, .015, len, darkM, (x0 + x1) / 2, (y0 + y1) / 2 - .25, 6.2 + dz * 1.0, 3, false)); w.rotation.z = PI / 2 - Math.atan2(y1 - y0, x1 - x0); }
