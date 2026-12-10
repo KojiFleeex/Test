@@ -144,3 +144,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | B1 (S18–S25) | 15:10 | 6 | 6 | 5 | 6 | 5 | 4 | 5 | 6 | 5 |
 
 **B1 learnings:** The payoff beats (boop, box, end card) happened off-screen. Every story action has to be visible in the frame: action, landing, reaction. A "macro" set such as the sink needs set dressing (tiles, chrome, soap, drops, window light), otherwise it reads as an empty grey box.
+| F1 full cut (real VO) | 17:30 | 6 | 6 | 5 | 7 | 6 | 7 | 6 | 6 | **6** (Pilot 7 / A 6 / B 6, Sync 6) |
+
+**F1 learnings:** A constant 0.35 s gap between VO lines kills the punchlines. Now 0.55–0.9 s after jokes, plus 0.8 s tail. Cards and gags have to be anchored to the exact word ("Boop", "thirty-six"), not to the start of the line. Round the card numbers to what is spoken (≈30 instead of ×29).
