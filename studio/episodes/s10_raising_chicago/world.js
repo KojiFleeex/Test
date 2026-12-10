@@ -155,42 +155,45 @@ const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
   [0, [H0 - 4, 2.2, 4.5], [H0 + 1, 3.0, FN], 56],
   [K.lifted, [H0 - 1, 3.0, 1.5], [H0 + 2, 4.6, FN], 48],
-  [K.air, [H0 + 2, 6.0, -.5], [H0 + 4, 7.6, FN], 40],
-  [K.inside, [H0 + 2.5, 6.8, -1.5], [H0 + 4, 7.7, FN], 38],
-  [K.inside + .45, [H0 + 1, 9, 0], [H0 - 20, 6, -2], 46],
-  [K.city + .4, [98, 30, 2], [-100, 0, -4], 46],
-  [K.swamp, [48, 42, 2], [-100, 0, -4], 40],
-  [K.streets + .2, [0, 34, 2], [-60, 0, -2], 44],
-  [K.mud + .2, [-24, 6, 4.5], [-35, .6, -.5], 50],
-  [K.mud + .6, [-29.5, 1.5, 2.6], [-33.4, .7, -1.2], 42],
-  [K.drain, [-30.6, 1.1, 1.4], [-33.3, .6, -1.4], 36],
-  [K.so + .4, [-20, 4.5, 4], [-2, .6, -.5], 48],
-  [K.pipes, [-12, 1.5, 2.4], [6, .6, -.4], 40],
+  [K.air, [H0 + 8, 6.4, -2.5], [H0 + 4, 7.6, FN], 40],
+  [K.inside, [H0 + 8.5, 7.2, -3.2], [H0 + 4, 7.7, FN], 38],
+  [K.inside + 1.1, [H0 + 4, 14, -1], [H0 - 16, 7, -4], 46],
+  [K.city + .8, [96, 26, 2], [-100, 0, -4], 46],
+  [K.swamp, [70, 36, 2], [-100, 0, -4], 40],
+  [K.streets + .2, [20, 32, 2], [-45, 0, -1.5], 44],
+  [K.mud - .7, [-14, 13, 4.2], [-33, 1, -1.4], 48],
+  [K.mud + .6, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
+  [K.sewage + .3, [-33, 1.6, 3.6], [-33.2, .7, -1.4], 42],
+  [K.drain, [-33, 1.2, 2.8], [-33.2, .6, -1.4], 36],
+  [K.so + .8, [-24, 3.4, 3.8], [-12, .6, -6], 46],
+  [K.pipes + .3, [-13, 1.6, 3.0], [6, .6, -.4], 40],
   [K.buried, [0, 2.2, 2.8], [14, .6, -1.2], 44],
   [K.dirt, [12, 5, 4.2], [16, .6, -2.5], 52],
-  [K.higher + .3, [34, 4.0, -1], [36, 1.2, -8.3], 44],
-  [K.peopleS, [37, 2.8, -4.8], [36, 1.0, -8.3], 42],
-  [K.stairs, [40, 2.4, -5.4], [56, 2.5, -8], 44],
+  [K.higher + .3, [34, 4.2, 0], [36, 1.2, -8.3], 44],
+  [K.climbed, [38, 3.6, -1.5], [44, 1.2, -8.3], 44],
+  [K.stairs, [40, 2.8, -2.5], [56, 2.5, -8], 44],
   [K.up, [50, 6, 3], [72, 5, -8.5], 52],
   [K.men, [66, 3, 5.5], [74, 2, -8.5], 50],
   [K.jack + .2, [69, 1.2, -3.6], [73, .9, -8], 44],
   [K.whistle, [75.6, 1.8, -3.2], [77.9, 1.9, -5.9], 40],
   [K.turn, [73, 1.3, -5.2], [74.5, .9, -7.8], 42],
-  [K.again2, [76, 2.4, 0], [76, 1.6, -8.2], 50],
-  [K.five + .3, [92, 3.4, 5.5], [86, 2.6, -8.5], 60],
+  [K.again2, [80, 2.6, 1.5], [78, 1.6, -8.2], 50],
+  [K.rose, [90, 3.4, 5.0], [86, 2.6, -8.5], 60],
   [K.shops2, [86, 3.2, 5.5], [84, 2.6, -8.5], 60],
-  [K.closed, [88, 2.6, -1], [88, 2.2, -8], 46],
-  [K.tremont, [H0 - 1, 2.2, 4.5], [H0 + 3, 8, FN], 62],
-  [K.giant, [H0 - 2, 1.6, 1.5], [H0, 1.6, FN], 50],
+  [K.closed - .2, [92, 3.2, 1.5], [87, 2.2, -8], 50],
+  [K.next + .8, [99, 4.6, 3], [110, 5.5, FN], 56],
+  [K.tremont + .7, [108, 7, 4.2], [H0, 9, FN], 60],
+  [K.they, [H0 - 2, 1.6, 1.5], [H0, 1.6, FN], 50],
   [K.inside2, [H0 + 2, 6.5, -1], [H0 + 4, 7.7, FN], 40],
   [K.steps, [H0, 1.4, -1.5], [H0, 1.8, FN + .4], 44],
   [K.every2, [H0, 1.2, -2.4], [H0, 2.2, FN + .4], 40],
   [K.george, [127.4, 1.7, -2.9], [128.6, 1.6, -6.1], 42],
-  [K.pullman + .5, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
-  [K.sleeping, [150, 1.8, -11], [162, 2.2, -15.4], 46],
-  [K.leave, [156, 6, -6], [150, 3, -6], 50],
-  [K.climbed2, [150, 24, 4], [90, 4, -4], 52],
-  [DUR, [170, 48, 6], [60, 0, -6], 50],
+  [K.pullman + .3, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
+  [K.sleeping, [142, 3.4, -3.5], [160, 2, -15.4], 40],
+  [K.cars, [143, 3.2, -4.5], [160, 2, -15.4], 40],
+  [K.leave, [148, 6, -2], [162, 2, -15], 48],
+  [K.climbed2, [140, 22, 8], [200, 0, -20], 50],
+  [DUR, [125, 44, 14], [240, 0, -30], 50],
 ]);
 
 // ================= the one shot =================
@@ -213,7 +216,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   cast(t, W);
   VFX.update(t, null);
   const focus = clamp(dist, 3, 60);
-  return { focus, fx: { fog: { color: MOODK(t).fog, density: dist > 25 ? .00035 : .0009, start: 60, max: .2, skyFog: .03, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
+  return { focus, fx: { fog: { color: MOODK(t).fog, density: dist > 25 ? .0003 : .0006, start: 80, max: .16, skyFog: 0, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
 } }];
 
 // ================= the cast, section by section (only near the camera) =================
@@ -227,7 +230,9 @@ function cast(t, W) {
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
     for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && i === 5)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
-    for (let i = 1; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
+    if (t < K.city) [[GENT[1], H0 - 2.6, -3.6, 2.6], [LADY[0], H0 - 1.2, -2.6, 3.2], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
+    for (let i = 3; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
+    if (t > K.one - .5 && t < K.cars) [[WORK[4], 125.2, -6.6, .5], [WORK[6], 131.8, -6.4, -.6], [WORK[7], 133.6, -5.6, -.9]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
   // --- MUD: stuck gent sinking, worker pushing the wagon

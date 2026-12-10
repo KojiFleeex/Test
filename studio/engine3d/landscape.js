@@ -103,8 +103,8 @@ export function makeLandscape(THREE, core, N, o = {}) {
   // ---------------------------------------------------------------- marsh life: reeds clumps, cattails, snags, lily pads, mist
   const mist = [];
   if (o.marsh) { const M = o.marsh, wl = M.water ?? -.12;
-    const clump = (x, z) => fbm(x * .07 + 31, z * .07) > .5;
-    N.reeds(g, { area: [M.x0, M.z0, M.x1, M.z1], n: M.reeds ?? 5200, h: [1.0, 2.1], colors: ['#8A9A4A', '#A8A45A', '#6E8A3E', '#9A8A4A'], exclude: (x, z) => { const y = height(x, z); return y < wl - .25 || y > .55 || !clump(x, z) || (M.exclude && M.exclude(x, z)); }, y: (x, z) => Math.max(height(x, z), wl) });
+    const clump = (x, z) => fbm(x * .07 + 31, z * .07) > (M.clumpK ?? .44);
+    N.reeds(g, { area: [M.x0, M.z0, M.x1, M.z1], n: M.reeds ?? 5200, h: [1.3, 2.6], colors: ['#8A9A4A', '#A8A45A', '#6E8A3E', '#9A8A4A', '#B8A860'], exclude: (x, z) => { const y = height(x, z); return y < wl - .25 || y > .55 || !clump(x, z) || (M.exclude && M.exclude(x, z)); }, y: (x, z) => Math.max(height(x, z), wl) });
     N.grass(g, { area: [M.x0 - 20, M.z0 - 20, M.x1 + 20, M.z1 + 20], n: 4000, colors: ['#7E9A48', '#94A852', '#6E8A3E'], exclude: (x, z) => height(x, z) < wl + .05 || (M.exclude && M.exclude(x, z)), y: height });
     // cattails: thin stalk + brown head (instanced)
     const ct = []; const rr = rng(901); for (let i = 0; i < 900; i++) { const x = M.x0 + rr() * (M.x1 - M.x0), z = M.z0 + rr() * (M.z1 - M.z0), y = height(x, z); if (y < wl - .2 || y > .3 || !clump(x + 3, z) || (M.exclude && M.exclude(x, z))) continue; ct.push([x, Math.max(y, wl), z, 1.4 + rr() * .9, (rr() - .5) * .25]); }

@@ -49,18 +49,18 @@ export function buildSets({ THREE, scene, core, TX }) {
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
-  N.sky(city, { r: 1500, top: '#1E56C0', low: '#D2E4F6', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
+  N.sky(city, { r: 1500, top: '#1342B0', low: '#C4DAF2', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
   N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
   N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
   const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
-    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#3A4A44', depth: -.62, reeds: 9000, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
     river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
-  for (let x = -110; x < -72; x += .7) { const p = Bx(city, .5, .1, 6, woodM, x, .06, 0); }
+  
   // bridges over the Chicago River + docks + river schooners
   for (const bx of [8, 96, 176]) { const br = new THREE.Group(); br.position.set(bx, 0, RIVZ(bx)); city.add(br); uvb(Bx(br, 8, .5, 26, plankM, 0, .9, 0), 1.6); for (const s of [-1, 1]) { Bx(br, .2, 1, 26, woodM, s * 3.9, 1.6, 0); for (let k = -12; k <= 12; k += 3) Cy(br, .25, .3, 3.5, woodM, s * 3.6, -.8, k, 6); } }
   for (let x = -10; x < 210; x += 2.2) Cy(city, .12, .14, 2.4, woodM, x, -.4, RIVZ(x) - 10.5, 6);
@@ -162,6 +162,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   for (let x = LAKE[0] + 1.6; x < LAKE[1] - 1; x += 3) { const c = new THREE.Group(); c.position.set(x, 0, FN - .9); city.add(c);
     for (let k = 0; k < 11; k++) { const b = uvb(Bx(c, k % 2 ? .3 : 1.5, .2, k % 2 ? 1.5 : .3, plankM, 0, .1 + k * .2, 0), .8); b.userData.k = k; } CRIB.push(c); }
   const NEEDLE = uvb(Bx(city, LAKE[1] - LAKE[0] - .4, .22, .6, plankM, (LAKE[0] + LAKE[1]) / 2, .9, FN + .3), 1.2);   // needle beam the jack heads push
+  Bx(city, LAKE[1] - LAKE[0], .03, 9, MS('#2A2018', { roughness: 1 }), (LAKE[0] + LAKE[1]) / 2, .02, FN - 4.5, false);
   const BRIDGES = [];  // plank bridges from the raised walk to two shop doors (customers keep shopping)
   for (const x of [64, 86]) { const b = new THREE.Group(); b.position.set(x, .2, -6.5); city.add(b); uvb(Bx(b, 1.6, .1, 2.1, plankM, 0, 0, -1.05), 1); for (const xx of [-.8, .8]) Cy(b, .03, .03, 2, ironM, xx, .5, -1.05, 5).rotation.x = PI / 2; BRIDGES.push(b); }
 
@@ -169,7 +170,9 @@ export function buildSets({ THREE, scene, core, TX }) {
   const hotel = new THREE.Group(); hotel.position.set((HOTEL[0] + HOTEL[1]) / 2, 0, FN); city.add(hotel);
   const hb = C.building(hotel, { x: 0, z: 0, w: 32, d: 16, floors: 5, floorH: 3.2, groundH: 4.4, style: 'plaster', wall: '#E2D2B2', roof: 'flat', shop: false, shutter: null, sd: 777 });
   for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .25, roughness: .15, metalness: .3 }), x, 1.9, .05); Bx(hotel, 1.2, 1.8, .13, MS('#C8A070', { roughness: .8 }), x - .45, 2.0, .06).scale.x = .3; uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
-  Bx(hotel, 2.6, 3.2, .1, MS('#2A1A12', { roughness: .5 }), 0, 1.6, .05); for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
+  Bx(hotel, 2.6, 3.2, .1, MS('#5A3418', { roughness: .5, emissive: '#E8A050', emissiveIntensity: .55 }), 0, 1.6, .05);
+  { const ht = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#1E2A22'; q.fillRect(0, 0, w, h); q.strokeStyle = '#C9A24A'; q.lineWidth = 6; q.strokeRect(4, 4, w - 8, h - 8); q.fillStyle = '#F2D27A'; q.font = 'bold 58px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('TREMONT HOUSE', w / 2, h / 2 + 3); });
+    mesh(hotel, new THREE.BoxGeometry(8, 1.5, .12), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: ht }), woodM], 0, 4.9, .5); } for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
   uvb(Bx(hotel, 32.6, .6, 16.4, stoneM, 0, -.3 + .01, -8.1), 2);   // plinth (rises with the hotel)
   const hsign = C.sign ? C.sign('TREMONT HOUSE', { w: 14, h: 1.6, bg: '#1E2A22', fg: '#F2D27A' }) : null; if (hsign) { hsign.position.set(0, 4.4 + 5 * 3.2 + 1.4, .4); hotel.add(hsign); }
   for (const x of [-14, 14]) { const p = uvb(Bx(hotel, 1.1, 4.4, .8, stoneM, x, 2.2, .3), 1.5); }
@@ -217,6 +220,11 @@ export function buildSets({ THREE, scene, core, TX }) {
   const gravel = uvb(Bx(city, 74, .08, 9, dirtM, 177, .12, -16), 2);
   for (const z of [-14.7, -16.2]) Bx(city, 74, .1, .1, ironM, 177, .27, z);
   for (let x = 141; x < 214; x += .9) uvb(Bx(city, .3, .1, 2.4, plankM, x, .18, -15.45), .8);
+  uvb(Bx(city, 34, .55, 3.2, plankM, 160, .28, -12.2), 1.6); for (let x = 144; x < 177; x += 3.2) Cy(city, .08, .08, 3.4, woodM, x, 2, -11.2, 5);
+  uvb(Bx(city, 34, .15, 4.2, plankV, 160, 3.7, -12.2), 1.6);
+  { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), MF('#4A3A32'), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
+    const dt = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#2A3A2A'; q.fillRect(0, 0, w, h); q.fillStyle = '#F2D27A'; q.font = 'bold 54px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('ILLINOIS CENTRAL R.R.', w / 2, h / 2 + 3); });
+    mesh(dp, new THREE.BoxGeometry(10, 1.2, .1), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: dt }), woodM], 0, 4.3, 3.06); for (let k = -3; k <= 3; k++) if (k) Bx(dp, 1.1, 1.8, .1, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .3 }), k * 2.2, 2.2, 3.03); }
   const car = new THREE.Group(); car.position.set(RAILX, .3, -15.45); city.add(car);
   const carTex = core.canvasTex(1024, 160, (g, w, h) => {
     g.fillStyle = '#5A2418'; g.fillRect(0, 0, w, h); g.fillStyle = '#7A3422'; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 22, w, 22);
