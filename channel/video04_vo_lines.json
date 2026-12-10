@@ -1,0 +1,296 @@
+[
+ {
+  "i": 1,
+  "spk": "NARRATOR",
+  "tone": "bouncy, grinning",
+  "text": "Meet Zed. One point four centimetres tall. And that's Biscuit. Biscuit is hungry."
+ },
+ {
+  "i": 2,
+  "spk": "ZED",
+  "tone": "whispered, terrified",
+  "text": "Nice doggy. Lovely doggy. Please be lovely."
+ },
+ {
+  "i": 3,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Seven days earlier, Zed is a perfectly normal one point seven five metres."
+ },
+ {
+  "i": 4,
+  "spk": "PETE",
+  "tone": "chipper",
+  "text": "Package for Zed! Fragile."
+ },
+ {
+  "i": 5,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Inside: one vitamin. Side effect, in tiny print: halves you every midnight."
+ },
+ {
+  "i": 6,
+  "spk": "ZED",
+  "tone": "nervous, proud",
+  "text": "It says take one. What could go wrong?"
+ },
+ {
+  "i": 7,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day one. Eighty-seven centimetres. Half the height, but only an eighth of the weight."
+ },
+ {
+  "i": 8,
+  "spk": "NARRATOR",
+  "tone": "explaining, fast",
+  "text": "Strength drops to a quarter. Weight drops to an eighth. Twice as strong, per kilo."
+ },
+ {
+  "i": 9,
+  "spk": "ZED",
+  "tone": "high, shocked",
+  "text": "Mom! Why do I sound like you?"
+ },
+ {
+  "i": 10,
+  "spk": "MOM",
+  "tone": "unfazed, sweet",
+  "text": "Eat your eggs, sweetie."
+ },
+ {
+  "i": 11,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Smaller voice box, higher pitch. One octave up, every day."
+ },
+ {
+  "i": 12,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Day two. Forty-four centimetres. Taller than a cereal box. Barely."
+ },
+ {
+  "i": 13,
+  "spk": "ZED",
+  "tone": "proud, cracking voice",
+  "text": "Mom, look! I'm lifting the toaster!"
+ },
+ {
+  "i": 14,
+  "spk": "MOM",
+  "tone": "unfazed",
+  "text": "Don't burn it, dear."
+ },
+ {
+  "i": 15,
+  "spk": "NARRATOR",
+  "tone": "gleeful, then ominous",
+  "text": "Four times the strength per kilo. Toaster? Easy. The cat tomorrow? Less easy."
+ },
+ {
+  "i": 16,
+  "spk": "PETE",
+  "tone": "chipper, through the glass, muffled",
+  "text": "Package for Zed! Fragile."
+ },
+ {
+  "i": 17,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Day three. Twenty-two centimetres. The cat is now taller than Zed, and thirty times heavier."
+ },
+ {
+  "i": 18,
+  "spk": "ZED",
+  "tone": "shaky",
+  "text": "Nice kitty. Beautiful, fluffy, murderous kitty."
+ },
+ {
+  "i": 19,
+  "spk": "BROCK",
+  "tone": "jovial",
+  "text": "Noodle, you shrank! Cutting? Respect."
+ },
+ {
+  "i": 20,
+  "spk": "NARRATOR",
+  "tone": "breathless",
+  "text": "Jump height barely depends on size. Zed still clears half a metre: two Zeds high."
+ },
+ {
+  "i": 21,
+  "spk": "MOM",
+  "tone": "unfazed",
+  "text": "Leave the cat alone, sweetie."
+ },
+ {
+  "i": 22,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Day four. Eleven centimetres. Zed now burns eight times more food per gram. Hello, kibble."
+ },
+ {
+  "i": 23,
+  "spk": "MOM",
+  "tone": "unfazed",
+  "text": "Zed, honey, you're in the dog's bowl again."
+ },
+ {
+  "i": 24,
+  "spk": "PETE",
+  "tone": "puzzled",
+  "text": "Package for Zed! ...Zed?"
+ },
+ {
+  "i": 25,
+  "spk": "NARRATOR",
+  "tone": "amused",
+  "text": "Biscuit is now four metres tall, in Zed terms. Still a small dog."
+ },
+ {
+  "i": 26,
+  "spk": "NARRATOR",
+  "tone": "brisk",
+  "text": "Falling? Top speed shrinks with size: fifty, not two hundred kilometres an hour."
+ },
+ {
+  "i": 27,
+  "spk": "ZED",
+  "tone": "dazed",
+  "text": "Ouch! Oh... not ouch."
+ },
+ {
+  "i": 28,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Day five. Five and a half centimetres, two grams. The weight of an Etruscan shrew."
+ },
+ {
+  "i": 29,
+  "spk": "NARRATOR",
+  "tone": "brisk",
+  "text": "Tiny bodies leak heat. Shrews eat all day. Zed's heart: nine hundred beats a minute."
+ },
+ {
+  "i": 30,
+  "spk": "ZED",
+  "tone": "shivering",
+  "text": "Second breakfast. Third breakfast. Fourth..."
+ },
+ {
+  "i": 31,
+  "spk": "NARRATOR",
+  "tone": "upbeat",
+  "text": "Upside: ant muscles. Zed lifts thirty-two times his weight. A strawberry? Easy."
+ },
+ {
+  "i": 32,
+  "spk": "ZED",
+  "tone": "squeaky, yelling",
+  "text": "Brock! Down here!"
+ },
+ {
+  "i": 33,
+  "spk": "BROCK",
+  "tone": "grunting, oblivious",
+  "text": "Weird. Birds sound smart today."
+ },
+ {
+  "i": 34,
+  "spk": "NARRATOR",
+  "tone": "dry",
+  "text": "Day six. Coin-sized. No real mammal gets this small, so from here on, we're extrapolating."
+ },
+ {
+  "i": 35,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "A tap drip weighs fifty milligrams. Zed weighs two hundred seventy. Water is glue now."
+ },
+ {
+  "i": 36,
+  "spk": "ZED",
+  "tone": "stuck",
+  "text": "It's holding me! The water's holding me!"
+ },
+ {
+  "i": 37,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Spider: eight sharp eyes. Zed: two blurry ones. Tiny eyes can't focus."
+ },
+ {
+  "i": 38,
+  "spk": "ZED",
+  "tone": "squinting",
+  "text": "Hi, spider. Please don't."
+ },
+ {
+  "i": 39,
+  "spk": "MOM",
+  "tone": "sweet, unfazed",
+  "text": "Morning, sweetie. You look compact today."
+ },
+ {
+  "i": 40,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Day seven. One point four centimetres. Back to Biscuit."
+ },
+ {
+  "i": 41,
+  "spk": "NARRATOR",
+  "tone": "dry",
+  "text": "No mammal lungs work this small. Insects use tubes. Zed improvises."
+ },
+ {
+  "i": 42,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Zed screams at fifteen kilohertz. Mom can't hear that. Biscuit can."
+ },
+ {
+  "i": 43,
+  "spk": "ZED",
+  "tone": "a squeak",
+  "text": "Biscuit! Sit! Stay! Please stay!"
+ },
+ {
+  "i": 44,
+  "spk": "NARRATOR",
+  "tone": "gleeful",
+  "text": "His jump is still half a metre. Thirty-six Zeds. Boop!"
+ },
+ {
+  "i": 45,
+  "spk": "MOM",
+  "tone": "unfazed, off-screen",
+  "text": "Bless you, Biscuit."
+ },
+ {
+  "i": 46,
+  "spk": "PETE",
+  "tone": "chipper",
+  "text": "Package for Zed! Fragile."
+ },
+ {
+  "i": 47,
+  "spk": "NARRATOR",
+  "tone": "teasing",
+  "text": "Tomorrow: seven millimetres. Day seventeen: the size of one cell."
+ },
+ {
+  "i": 48,
+  "spk": "ZED",
+  "tone": "muffled, from the box",
+  "text": "Where is this van going?"
+ },
+ {
+  "i": 49,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Lesson: read the tiny print."
+ }
+]
