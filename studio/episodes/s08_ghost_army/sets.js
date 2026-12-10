@@ -77,6 +77,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   CO.tents = [put(cg, MI.tent({ w: 4.4, d: 5.5, h: 2.8 }), 8, 0, -6, .1), put(cg, MI.tent({ w: 4, d: 5, h: 2.6, color: '#6E6E44' }), 14, 0, -1, -.3), put(cg, MI.tent({ w: 5, d: 6, h: 3 }), 3, 0, -13, .2)];
   CO.easels = [put(cg, MI.easel({ art: 'tank' }), -3.2, 0, 1.2, .5), put(cg, MI.easel({ art: 'sun' }), 1.6, 0, 2.6, -.4)];
   CO.compressor = put(cg, MI.compressor(), -6.5, 0, -2.5, .4);
+  CO.popTruck = put(cg, MI.truck(), -16, 0, -8.5, .5); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -6.5, 0, -9.5, -.3);
   CO.inflTank = put(cg, MI.sherman({ inflatable: true, num: 'B-12' }), -11, 0, -5.5, .25);
   MI.hose(cg, [[-6.1, .9, -2.4], [-7.5, .1, -3.0], [-9, .1, -4.2], [-11.5, .6, -4.6]]);
   for (let i = 0; i < 7; i++) put(cg, MI.crate({ text: ['RUBBER', 'PAINT', 'TANK M4 (1)', 'RATIONS'][i % 4] }), 10 + (i % 3) * .85, (Math.floor(i / 3)) * .6, 4 + (i % 2) * .3, (i * .37) % .6);
@@ -176,7 +177,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     const o = kind === 'tank' ? MI.sherman({ inflatable: true, num: (j % 2 ? '79' : '30') + '-' + (i + 1) }) : kind === 'truck' ? MI.truck() : MI.cannon({ inflatable: true });
     put(rhine, o, -40 + i * 13 + (j % 2) * 5, .2, -2 + j * 9, PI * .5 + (i % 2 ? .06 : -.05) + PI); o.userData.kind = kind; RH.dummies.push(o); }
   for (let i = 0; i < 12; i++) { const o = MI.sherman({ inflatable: true, num: (i % 2 ? '79' : '30') + '-' + (i + 9) }); put(rhine, o, -56 + i * 10 + (i % 2) * 3, .2, 26 + (i % 3) * 7, PI * 1.5 + (i % 2 ? .08 : -.06)); o.userData.kind = 'tank'; RH.dummies.push(o); }
-  RH.pen = [put(rhine, MI.pennant('30', '#2A5AA8'), -22, .2, -8.5), put(rhine, MI.pennant('79', '#B8352E'), 18, .2, -8.5)];
+  RH.pen = [put(rhine, MI.pennant('30', '#2A5AA8'), -22, .2, -8.5, PI), put(rhine, MI.pennant('79', '#B8352E'), 18, .2, -8.5, PI), put(rhine, MI.pennant('79', '#B8352E'), -2, .2, 12, PI), put(rhine, MI.pennant('30', '#2A5AA8'), -34, .2, 14, PI)];
   MI.sandbags(rhine, { len: 10, rows: 2, x: -6, z: -9.6, ry: 0, curve: .01 });
   [[-90, 40, 60, 40, .05, 'wheat'], [60, 45, 70, 40, -.08, 'plough'], [130, 20, 40, 40, .1, 'cabbage']].forEach(([x, z, w, d, ry, k]) => patch(x, z, w, d, ry, k, rhine, RY(x, z) + .06));
   N.grass(rhine, { area: [-120, -10, 120, 60], n: 9000, y: (x, z) => RY(x, z), h: [.25, .5] });
@@ -193,7 +194,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   RH.scouts = [person(rhine, -3, -71, 'scout', { y: RY(0, -71) }), person(rhine, 2.5, -72.5, 'scout2', { y: RY(0, -72.5) })];
   RH.gis = [person(rhine, -8, -7.6, 'gi1', { y: .2 }), person(rhine, -4, -6.8, 'gi4', { y: .2 }), person(rhine, 10, -7.2, 'sarge', { y: .2 })];
   // upstream real crossing: boats with GIs, x ≈ 130
-  RH.boats = [0, 1, 2].map(i => { const b = put(rhine, MI.boat(), 125 + i * 9, -.25, -20 - i * 6, PI / 2 + .1); b.userData.crew = [0, 1, 2].map(k => person(b, -1.2 + k * 1.1, (k % 2) * .3 - .15, ['gi1', 'gi2', 'gi4'][k], { h: 1.7, y: .3 })); return b; });
+  RH.boats = [0, 1, 2].map(i => { const b = put(rhine, MI.boat(), 125 + i * 9, -.25, -20 - i * 6, PI / 2 + .1); b.userData.crew = [0, 1, 2].map(k => person(b, -1.2 + k * 1.1, (k % 2) * .3 - .15, ['gi1', 'gi2', 'gi4'][k], { h: 1.7, y: .5 })); return b; });
   N.reeds(rhine, { area: [100, -16, 160, -8], n: 500, y: () => -.2 });
   rhine.userData.RH = RH;
 
@@ -230,11 +231,11 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     inkLine(g, [...tank, tank[0]], kk(t, k0 - .2, .5), { w: 9 }); inkLine(g, [[560, 590], [900, 570]], kk(t, k0, .25), { w: 9 });
     for (let i = 0; i < 6; i++) { const cx = 260 + i * 100; inkLine(g, [...Array(13)].map((_, j) => [cx + Math.cos(j / 12 * TAU) * 38, 750 + Math.sin(j / 12 * TAU) * 38]), kk(t, k0 + .1 + i * .04, .2), { w: 6 }); }
     // stick GI holding it up with one finger
-    const gk = kk(t, k0 + .25, .4); inkLine(g, [[520, 1250], [520, 1050]], gk, { w: 9 }); inkLine(g, [[520, 1250], [460, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1250], [580, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1090], [600, 950], [600, 800]], gk, { w: 9 });
+    const gk = kk(t, k0 + .25, .12); inkLine(g, [[520, 1250], [520, 1050]], gk, { w: 9 }); inkLine(g, [[520, 1250], [460, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1250], [580, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1090], [600, 950], [600, 800]], gk, { w: 9 });
     if (gk > 0) { g.beginPath(); g.arc(520, 990, 62 * gk, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 9; g.strokeStyle = '#1E1A16'; g.stroke(); g.fillStyle = '#1E1A16'; g.beginPath(); g.arc(500, 980, 7, 0, TAU); g.arc(545, 980, 7, 0, TAU); g.fill(); inkLine(g, [[495, 1015], [520, 1028], [548, 1012]], gk, { w: 6 }); }
-    inkText(g, '93 LB', W * .5, 420, { size: 210, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
-    inkText(g, '(42 kg)', W * .5, 545, { size: 80, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
-    inkText(g, 'REAL ONE: 33 TONS', W * .5, 1480, { size: 64, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
+    inkText(g, '93 LB', W * .5, 330, { size: 210, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
+    inkText(g, '(42 kg)', W * .5, 450, { size: 80, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
+    inkText(g, 'REAL ONES: 30+ TONS', W * .5, 1480, { size: 64, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
     inkLine(g, [[640, 900], [700, 860]], kk(t, k1 + .2, .2), { w: 7, col: '#C8202A', dash: [18, 14] });
   });
   put(paperG, PA.weight.mesh, 0, 0, 0, 0, 1.25);
@@ -245,14 +246,14 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     g.fillStyle = 'rgba(90,150,200,.35)'; g.fillRect(0, 0, W, 420); g.beginPath(); g.moveTo(0, 420); g.bezierCurveTo(200, 470, 260, 380, 420, 440); g.bezierCurveTo(560, 500, 700, 330, 1024, 300); g.lineTo(1024, 0); g.lineTo(0, 0); g.fill();
     inkLine(g, [[0, 420], [140, 455], [260, 400], [420, 440], [560, 480], [700, 340], [880, 310], [1024, 300]], 1, { w: 6, col: '#3A5A7A' });
     inkLine(g, [[880, 310], [860, 520], [900, 760], [870, 980], [920, 1240], [900, 1500], [940, 1820]], 1, { w: 14, col: '#4A8AC8' });
-    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 800, 1300, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 380, 1250, { size: 64, col: 'rgba(80,60,40,.5)' });
+    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 780, 1120, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 420, 1150, { size: 64, col: 'rgba(80,60,40,.5)' });
     const route = [[220, 500], [300, 700], [260, 900], [420, 1000], [560, 880], [620, 1120], [760, 1050], [700, 760], [820, 640], [860, 900]];
     inkLine(g, route, kk(t, k0, 2.6), { w: 9, col: '#C8202A', dash: [26, 18] });
     const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [490, 940], [560, 880], [590, 1000], [620, 1120], [690, 1090], [760, 1050], [730, 900], [700, 760], [760, 700], [820, 640], [840, 760], [850, 840], [860, 900], [880, 980]];
     pins.forEach(([x, y], i) => { const kp = kk(t, k0 + i * .12, .15); if (kp <= 0) return; g.fillStyle = '#C8202A'; g.beginPath(); g.arc(x, y - 22 * kp, 16 * Math.min(1, kp * 1.4), 0, TAU); g.fill(); g.strokeStyle = '#1E1A16'; g.lineWidth = 4; g.stroke(); inkLine(g, [[x, y - 8 * kp], [x, y]], 1, { w: 4 }); });
     inkText(g, '20+ SHOWS', W * .5, 1600, { size: 140, col: '#C8202A', k: kk(t, kT, .3), stroke: '#FFFFFF' });
   });
-  put(paperG, PA.map.mesh, 20, 0, 0, 0, 1.25);
+  put(paperG, PA.map.mesh, 20, 0, 0, 0, 1.45);
 
   // ======================================================================== lights per set
   let sunL = null, hemi = null;

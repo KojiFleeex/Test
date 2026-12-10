@@ -702,6 +702,7 @@ export function label(t0, pos, text, opts = {}) {
         CAM.updateMatrixWorld(); const q = p.clone().project(CAM);
         if (q.z < 1) { const dist = Math.max(.01, p.clone().applyMatrix4(CAM.matrixWorldInverse).z * -1), th = Math.tan(CAM.fov * Math.PI / 360);
           let hw = sc * 4 * .44 / (dist * th * CAM.aspect), hh = sc * .3 / (dist * th);
+          if (o.minH !== 0 && hh < (o.minH ?? .032)) { const k = (o.minH ?? .032) / hh; sc *= k; hw *= k; hh *= k; }   // S08 review: never a phone-unreadable label
           if (hw > .88) { const k = .88 / hw; sc *= k; hw *= k; hh *= k; }
           q.x = clamp(q.x, -.92 + hw, .92 - hw); q.y = clamp(q.y, -.86 + hh, .9 - hh); p.copy(q.unproject(CAM)); } }
       pool.set(0, p, sc * 4, sc, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
