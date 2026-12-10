@@ -186,6 +186,16 @@ export function makeChar3D(THREE, core = {}) {
       mesh(hat, jit(new THREE.CylinderGeometry(.19 * s, .25 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
       mesh(hat, new THREE.CylinderGeometry(.252 * s, .255 * s, .05 * s, 8), bm, 0, .03 * s, 0);
       const b = mesh(hat, jit(new THREE.CylinderGeometry(.46 * s, .48 * s, .025 * s, 12), .008, o.seed), hm, 0, 0, 0); b.rotation.x = .04;
+    } else if (o.hat === 'top') {   // 1860s stovepipe: tall slightly flared crown, curled brim, ribbon band
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .72, 0); R.hat = hat;
+      mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .18 * s, .46 * s, 10), .006, o.seed), hm, 0, .25 * s, 0);
+      mesh(hat, new THREE.CylinderGeometry(.183 * s, .183 * s, .07 * s, 10), bm, 0, .06 * s, 0);
+      const b = mesh(hat, new THREE.CylinderGeometry(.3 * s, .3 * s, .025 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .86);
+    } else if (o.hat === 'bowler') {
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .66, 0); R.hat = hat;
+      const c = mesh(hat, new THREE.SphereGeometry(.2 * s, 10, 6, 0, TAU, 0, PI / 2), hm, 0, .03 * s, 0); c.scale.set(1, 1.15, .95);
+      mesh(hat, new THREE.CylinderGeometry(.203 * s, .203 * s, .05 * s, 10), bm, 0, .045 * s, 0);
+      const b = mesh(hat, new THREE.CylinderGeometry(.29 * s, .29 * s, .022 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .85);
     } else if (o.hat === 'cap') {
       const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .55, 0); R.hat = hat;
       const c = mesh(hat, new THREE.SphereGeometry(headR * 1.04, 8, 4, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .7, 1);

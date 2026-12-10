@@ -1,0 +1,120 @@
+{
+ "title": "The City That Lifted Itself",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 190,
+  "facts": "Raising of Chicago (1850s-1860s). Chicago was built on low, swampy ground by Lake Michigan; mud streets, poor drainage, cholera/typhoid outbreaks. From 1856 (Ellis Chesbrough's plan) sewers were laid ON the existing streets and covered with fill, raising street grades by several feet; buildings were left below the new grade, and sidewalks had steps. 1860: half a block of Lake Street (Clark-LaSalle), ~320 ft of brick/stone commercial buildings, lifted about 4 ft 8 in over ~5 days by ~600 men with ~6,000 jackscrews (some sources 500/5,000), businesses stayed open; managed by a consortium incl. Ely, Smith & Pullman (George Pullman). 1861: Tremont House hotel raised ~6 ft with guests inside (anecdote: a guest noticed only that the front steps grew steeper - marked 'supposedly'). Pullman later founded the Pullman sleeping-car company.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Raising_of_Chicago",
+   "https://en.wikipedia.org/wiki/Tremont_House_(Chicago)",
+   "https://encyclopedia.chicagohistory.org/pages/3292.html"
+  ]
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In eighteen sixty, Chicago lifted entire buildings into the air, while people were still inside.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 15
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "The city was built on a swamp.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 7
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "The streets were rivers of mud, and the sewage had nowhere to drain.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 13
+  },
+  {
+   "scene": "sewer",
+   "beat": "a",
+   "text": "So the city laid new sewer pipes right on top of the old streets, and buried them under tons of fresh dirt.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 22
+  },
+  {
+   "scene": "stairs",
+   "beat": "a",
+   "text": "Problem: the streets were now higher than the front doors. People climbed up and down stairs on every block.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 19
+  },
+  {
+   "scene": "up",
+   "beat": "a",
+   "text": "So the buildings had to go up too.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 8
+  },
+  {
+   "scene": "lake",
+   "beat": "a",
+   "text": "On Lake Street, hundreds of men slid thousands of jackscrews under a whole row of brick shops.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 17
+  },
+  {
+   "scene": "lake",
+   "beat": "b",
+   "text": "On a whistle, every man gave his screw a tiny turn. Then again. And again.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 15
+  },
+  {
+   "scene": "lake",
+   "beat": "c",
+   "text": "In five days, the block rose more than four feet, and the shops never closed.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 15
+  },
+  {
+   "scene": "hotel",
+   "beat": "a",
+   "text": "Next came the Tremont House, a giant hotel. They lifted it with the guests still inside.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 16
+  },
+  {
+   "scene": "hotel",
+   "beat": "b",
+   "text": "Supposedly, one guest only noticed because the front steps got steeper every day.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 13
+  },
+  {
+   "scene": "pull",
+   "beat": "a",
+   "text": "One of the lifters was a young man named George Pullman. He later got rich building railway sleeping cars.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 19
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Chicago didn't leave its swamp. It simply climbed out of it.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 11
+  }
+ ]
+}
