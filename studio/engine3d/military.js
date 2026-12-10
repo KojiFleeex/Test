@@ -62,6 +62,10 @@ export function makeMil(THREE, core, TX, seed = 41) {
     for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(60,50,30,.12)'; g.beginPath(); g.ellipse(r() * w, r() * h, 10 + r() * 30, 6 + r() * 14, r() * 3, 0, TAU); g.fill(); }
     g.fillStyle = 'rgba(40,30,20,.35)'; g.fillRect(0, h / 2 - 2, w, 4); }); }
   const steelM = (base, o) => { const m = MS('#ffffff', { map: steelTex(base, o), roughness: o?.rubber ? .45 : .7, metalness: o?.rubber ? 0 : .15, flatShading: true }); return m; };
+  // S08 premium: soft contact-AO blob under every vehicle (refs: heavy things sit IN the ground, no floating)
+  const aoTex = core.canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(.55, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, color: '#1A1410', opacity: .6, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const ao = (g, w, d) => { const m = noInk(new THREE.Mesh(new THREE.PlaneGeometry(w, d), aoMat)); m.rotation.x = -PI / 2; m.position.y = .04; m.renderOrder = 1; g.add(m); return m; };
   const dark = MF('#2A2A26'), metalD = MS('#3A3A36', { metalness: .4, roughness: .5 }), tyre = MF('#1E1E1C'), hub = MF('#6A6A60');
 
   function wheel(g, r, w, x, y, z, m = tyre) { const o = Cy(g, r, r, w, m, x, y, z, 12); o.rotation.x = PI / 2; const h = Cy(g, r * .5, r * .5, w + .02, hub, x, y, z, 8); h.rotation.x = PI / 2; o.userData.r = r; return o; }
@@ -91,7 +95,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     // gear on the deck: jerrycans, bedroll, tools (real only)
     if (!inflatable) { Bx(body, .5, .4, .3, MF('#4A5530'), -2.2, 2.15, .8); Cy(body, .2, .2, 1.2, MF('#7A6A44'), -2.2, 2.1, -.5, 8).rotation.x = PI / 2; const sh = Bx(body, 1.2, .06, .14, MF('#6B4A2A'), 1.2, 1.98, 1.1); sh.rotation.y = .2; }
     else { mesh(body, new THREE.CylinderGeometry(.06, .06, .25, 6), MF('#2A2A26'), -2.7, 1.5, 1.3); }   // valve
-    g.userData = { body, turret, wheels: wl, inflatable };
+    const aoM = ao(g, 7.4, 3.8); g.userData = { body, turret, wheels: wl, inflatable, ao: aoM };
     g.userData.inflate = k => { const e = Math.max(.02, k); body.scale.set(1 + (1 - k) * .15, e, 1 + (1 - k) * .25); body.position.y = 0; turret.rotation.z = (1 - k) * -.3; gun.rotation.z = PI / 2 + (1 - k) * .9; };
     g.userData.wobble = (t, t0, amp = 1) => { const d = t - t0; if (d < 0 || d > 1.6) { body.scale.set(1, 1, 1); body.rotation.z = 0; return; } const w = Math.sin(d * 22) * Math.exp(-d * 3) * amp; body.scale.set(1 - w * .06, 1 + w * .08, 1 - w * .04); body.rotation.z = w * .03; turret.rotation.z = -w * .08; };
     return g;
@@ -114,7 +118,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
         h.rotation.y = .5 - i * .5; h.rotation.z = .12; horns.push(h);
       }
     }
-    g.userData = { wheels: wl, horns };
+    ao(g, 7, 3.2); g.userData = { wheels: wl, horns };
     return g;
   }
   function truck({ canvas = true, color = OD } = {}) {
@@ -125,7 +129,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     Bx(g, 4.0, .35, 2.3, m, -1.9, 1.0, 0);                                                              // bed
     if (canvas) { const c = mesh(g, new THREE.CylinderGeometry(1.15, 1.15, 4.0, 10, 1, false, 0, PI), MS('#ffffff', { map: canvasClothTex('#7F7E50'), flatShading: true, side: THREE.DoubleSide }), -1.9, 1.75, 0); c.rotation.z = PI / 2; c.rotation.x = -PI / 2; c.scale.set(1, 1, .9); }
     const wl = [wheel(g, .5, .35, 2.4, .5, .95), wheel(g, .5, .35, 2.4, .5, -.95), wheel(g, .5, .5, -1.2, .5, .95), wheel(g, .5, .5, -1.2, .5, -.95), wheel(g, .5, .5, -2.4, .5, .95), wheel(g, .5, .5, -2.4, .5, -.95)];
-    g.userData = { wheels: wl }; return g;
+    ao(g, 7.4, 3.2); g.userData = { wheels: wl }; return g;
   }
   function cannon({ color = OD, inflatable = false } = {}) {
     const g = new THREE.Group(), m = steelM(color, { mud: .5, rubber: inflatable, seams: 1 });
@@ -133,7 +137,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     mesh(g, ext([[-.2, .6], [.5, .6], [.5, 1.7], [-.2, 1.5]], 1.4, .03), m).rotation.y = 0;          // shield + cradle
     for (const s of [-1, 1]) { const tr = Bx(g, 2.6, .12, .14, m, -1.3, .45, s * .5); tr.rotation.y = s * .25; tr.rotation.z = .12; }
     const wl = [wheel(g, .55, .22, .1, .55, .85), wheel(g, .55, .22, .1, .55, -.85)];
-    g.userData = { wheels: wl, barrel: bar }; return g;
+    ao(g, 4.4, 2.6); g.userData = { wheels: wl, barrel: bar }; return g;
   }
   function bulldozer({ color = OD } = {}) {
     const g = new THREE.Group(), m = steelM(color, { mud: 1, seams: 2 });
@@ -142,7 +146,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     Bx(g, .5, .9, .5, MF('#2A2A26'), -1.3, 2.9, .5); Cy(g, .09, .09, .9, MF('#1E1E1C'), .9, 2.1, -.5, 6);   // seat + exhaust
     for (const s of [-1, 1]) { const a = Bx(g, 1.4, .12, .12, m, 1.25, .75, s * 1.1); a.rotation.z = -.2; }
     const wl = [...trackRun(g, 2.8, .8, .5, .95), ...trackRun(g, 2.8, .8, .5, -.95)];
-    g.userData = { wheels: wl, blade }; return g;
+    ao(g, 5, 3.2); g.userData = { wheels: wl, blade }; return g;
   }
   function bicycle({ color = '#2A4A8A' } = {}) {
     const g = new THREE.Group(), fm = MF(color, { metalness: .3, roughness: .5 });

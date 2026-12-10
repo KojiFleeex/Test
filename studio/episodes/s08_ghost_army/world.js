@@ -112,7 +112,7 @@ function reset(t, light, at = null) {
     c.material.color.setRGB(1.04 * L.tint[0], 1.04 * L.tint[1], 1.04 * L.tint[2]); c.renderOrder = 0; c.material.depthTest = true; }
   HP.forEach(o => o.visible = false); mask.visible = false;
   keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .92; bloom.radius = .6;
-  CY.liftTank.position.set(tankHome.x, 0, tankHome.z); CY.liftTank.rotation.copy(tankRot); CY.liftTank.scale.setScalar(1); CY.liftTank.userData.inflate(1); CY.liftTank.userData.wobble(0, -9);
+  CY.liftTank.position.set(tankHome.x, 0, tankHome.z); CY.liftTank.rotation.copy(tankRot); CY.liftTank.userData.ao.visible = true; CY.liftTank.scale.setScalar(1); CY.liftTank.userData.inflate(1); CY.liftTank.userData.wobble(0, -9);
   CO.inflTank.userData.inflate(1); CO.inflTank.userData.wobble(0, -9); CO.popTruck.visible = CO.popCannon.visible = false;
   CO.army.forEach(o => { o.userData.wobble?.(0, -9); }); CO.tracks.userData.reveal(1); CO.dozer.position.set(-34, 0, 14);
   [CY.bike1, CY.bike2].forEach(b => b.visible = light === 'day'); CY.liftTank.visible = light === 'day';
@@ -219,7 +219,7 @@ function bikes(t) { [CY.bike1, CY.bike2].forEach((b, i) => { const x = cycX(i, t
     act(c, t, { walk: moving ? { from: [xq, cycZ(i)], to: [x, cycZ(i)], t0: t - .05, t1: t, cadence: 2.6, bob: .01 } : null, expr: t < K.lift - .1 ? (i ? 'happy' : 'neutral') : t < K.guard ? 'shocked' : 'surprised', pose: t < K.lift ? 'idle' : i ? 'cheeks' : 'point', gaze: t > K.saw ? 'U' : '', shake: { t0: K.forty, t1: K.forty + .4, amp: .01 } });
     c.position.set(x + .05, .32, cycZ(i) + .02); }); }
 // the four GIs carry the rubber tank overhead (they stroll, the tank sways)
-function lifters(t, o = {}) { const sway = Math.sin(t * 2.2) * .03; CY.liftTank.position.set(tankHome.x + (o.dx || 0), 1.5 + Math.sin(t * 4.4) * .045 - .03 * Math.abs(Math.sin(t * 2.2)), tankHome.z); CY.liftTank.rotation.z = sway; CY.liftTank.rotation.x = Math.sin(t * 1.7) * .02;
+function lifters(t, o = {}) { CY.liftTank.userData.ao.visible = false; const sway = Math.sin(t * 2.2) * .03; CY.liftTank.position.set(tankHome.x + (o.dx || 0), 1.5 + Math.sin(t * 4.4) * .045 - .03 * Math.abs(Math.sin(t * 2.2)), tankHome.z); CY.liftTank.rotation.z = sway; CY.liftTank.rotation.x = Math.sin(t * 1.7) * .02;
   CY.lifters.forEach((c, i) => { act(c, t, { expr: o.expr ? o.expr[i % o.expr.length] : ['happy', 'smug', 'happy', 'proud'][i], pose: 'raise', gaze: o.gaze || '', hop: o.hop != null ? { t0: o.hop + i * .07, h: .04 } : null, lod: true }); c.position.y += .025 * Math.sin(t * 4.4 + i * 1.3); }); }
 
 // 1) "In 1944, two Frenchmen on bicycles..." — LOW in the verge grass, the bikes roll past the lens (whoosh).
@@ -459,7 +459,7 @@ function finaleCyc(t) { [CY.bike1, CY.bike2].forEach((b, i) => { b.position.set(
 shot(K.turns - .12, (T, t) => {
   reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.strong2 ? 'smug' : 'proud', pose: 'raise', gaze: 'D', hop: { t0: K.strong2, h: .03 } });
-  CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .03, -6.9); CY.liftTank.rotation.set(0, .1, Math.sin(t * 2.4) * .03);
+  CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .03, -6.9); CY.liftTank.rotation.set(0, .1, Math.sin(t * 2.4) * .03);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.0, 1.4], look: [-1, 1.7, -6.5], fov: 52 }, 1.08, 2.8);
   runCam(rig, T, [CY.guard], { x: [.1, .9], y: [.1, .74], maxFov: 60, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); post(t, 'end1'); return { focus: 6.6, fx: DAY_FX };
@@ -468,7 +468,7 @@ shot(K.turns - .12, (T, t) => {
 // 26) "Just not the tanks." — PSSSH: the tank deflates and flops over him like a blanket. Hold.
 shot(K.just - .1, (T, t) => {
   reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
-  const k = 1 - bounce(clamp((t - K.not + .05) / .8)); CY.liftTank.userData.inflate(Math.max(.06, k)); if (t < K.not - .05) CY.liftTank.userData.wobble(t, K.not - .4, 1.6);
+  CY.liftTank.userData.ao.visible = false; const k = 1 - bounce(clamp((t - K.not + .05) / .8)); CY.liftTank.userData.inflate(Math.max(.06, k)); if (t < K.not - .05) CY.liftTank.userData.wobble(t, K.not - .4, 1.6);
   CY.liftTank.position.set(-1, lerp(1.38, 1.62, k), -6.75); CY.liftTank.rotation.set((1 - k) * .42, .1, (1 - k) * .06); if (k < .7) { CY.guard.renderOrder = 5; CY.guard.material.depthTest = false; }
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not ? 'proud' : t < K.tanksE ? 'surprised' : 'worried', pose: t < K.not ? 'raise' : 'shrug', gaze: 'U', shake: { t0: K.not, t1: K.not + .5, amp: .015 } });
   act(CY.cyc1, t, { expr: t < K.not ? 'shocked' : 'laugh', pose: t < K.not ? 'cheeks' : 'laugh', laugh: { t0: K.not + .3, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not ? 'surprised' : 'laugh', pose: t < K.not ? 'idle' : 'laugh', laugh: { t0: K.not + .4, t1: DUR } });
@@ -478,7 +478,7 @@ shot(K.just - .1, (T, t) => {
 
 // 27) final beat: the cyclists laugh (guard in his rubber tutu behind them)
 shot(K.not + .78, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.inflate(.06); CY.liftTank.position.set(-1, 1.38, -6.75); CY.liftTank.rotation.set(.42, .1, .06); CY.guard.renderOrder = 5; CY.guard.material.depthTest = false;
+  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.position.set(-1, 1.38, -6.75); CY.liftTank.rotation.set(.42, .1, .06); CY.guard.renderOrder = 5; CY.guard.material.depthTest = false;
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: 'worried', pose: 'shrug', gaze: 'R' });
   act(CY.cyc1, t, { expr: 'laugh', pose: 'laugh', laugh: { t0: K.tanksE - .3, t1: DUR } }); act(CY.cyc2, t, { expr: 'laugh', pose: 'cheeks', laugh: { t0: K.tanksE - .2, t1: DUR } });
   const rig = dollyS({ pos: [-.8, 1.5, -.9], look: [-1, 1.2, -5.5], fov: 54 }, 1.08, 1.2);
