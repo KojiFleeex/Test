@@ -141,3 +141,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | A2 (S09–S17) | 14:40 | 5.5 | 6 | 6 | 6 | 6 | 6 | 6.5 | 7 | 6 |
 
 **A2 learnings:** "Eye height" alone is not enough. A giant character needs a 20–30° yaw so its face (eyes) reads, plus Zed in the foreground. Builder reports such as "curved blades", "dew" or "lift" often don't show in the render. Effects need minimum visibility values (opacity, size).
+| B1 (S18–S25) | 15:10 | 6 | 6 | 5 | 6 | 5 | 4 | 5 | 6 | 5 |
+
+**B1 learnings:** The payoff beats (boop, box, end card) happened off-screen. Every story action has to be visible in the frame: action, landing, reaction. A "macro" set such as the sink needs set dressing (tiles, chrome, soap, drops, window light), otherwise it reads as an empty grey box.
