@@ -478,11 +478,18 @@
   },
   {
    "word": "dam.b:jammed",
-   "off": 1.0,
+   "off": 0.78,
    "sfx": "run_steps",
-   "gain": 0.4,
+   "gain": 0.45,
    "_why": "emus bolt",
    "dur": 1.0
+  },
+  {
+   "word": "dam.b:jammed",
+   "off": 0.78,
+   "sfx": "whoosh",
+   "gain": 0.4,
+   "_why": "bolt"
   },
   {
    "word": "dam.b:jammed",
@@ -583,6 +590,56 @@
    "sfx": "pop",
    "gain": 0.35,
    "_why": "label"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 0.25,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 0.52,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 0.79,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 1.06,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 1.33,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "retreat.a:six",
+   "off": 1.6,
+   "sfx": "bloop",
+   "gain": 0.3,
+   "_why": "emu cheer hops"
+  },
+  {
+   "word": "tally.a:ten",
+   "off": 0.1,
+   "sfx": "run_steps",
+   "gain": 0.3,
+   "_why": "doodle emu scampers",
+   "dur": 1.1
   },
   {
    "word": "retreat.a:pulled",
