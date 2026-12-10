@@ -227,9 +227,8 @@ shot(0, (T, t) => {
 // 2) "...saw four American soldiers lift..." — swing round behind the cyclists: across the gap, GIs carry a TANK.
 shot(K.saw - .12, (T, t) => {
   reset(t, 'day', [2, 0, -5]); bikes(t); lifters(t, { expr: ['happy', 'smug', 'happy', 'proud'] });
-  const subj = t2 => V(cycX(0, Math.min(t2, K.forty)), 0, .6);
-  const rig = DR.passBehind(subj, V(L0.x, 2.2, L0.z), K.saw - .12, { r: 2.6, h: 1.55, h1: 1.95, side: -1, a0: .35, dur: K.lift - K.saw + .45, fov: 44, fov1: 50, lookH: 1.35, shoulder: .35, lookMix: .8 });
-  runCam(rig, T, [CY.cyc1], { x: [.04, .96], y: [.05, .78], maxFov: 58, extra: [V(L0.x, 3.6, L0.z), ...CY.lifters.slice(0, 2)], extraW: (t - K.four + .5) / .8 }); post(t, 'hook2'); return { focus: T < 1 ? 2.6 : 9, fx: DAY_FX };
+  const rig = DR.arcMove({ pos: [8.2, 1.45, 2.1], look: [-1, 1.8, -9.5], fov: 44 }, { pos: [6.4, 1.65, 1.7], look: [-1, 2.0, -9.5], fov: 40 }, { arc: .6, rise: .1, dur: K.forty - K.saw });
+  runCam(rig, T, null, { hh: .8 }); post(t, 'hook2'); return { focus: 11, fx: DAY_FX };
 }, { name: 'hook2' });
 
 // 3) "...a forty-ton tank." — LOW HERO under the tank: sky, sun, four grinning GIs holding it like a sofa.
@@ -438,8 +437,8 @@ shot(K.secret0 - .12, (T, t) => {
   runCam(rig, T, null, { hh: .7 }, t, { t0: K.secret, amount: .25 }); post(t, 'secret'); return { focus: 1.0, fx: { ...IN_FX, dof: { farK: 1, maxBlur: 22 } } };
 }, { name: 'secret', fx: 'interiorWarm' });
 
-function finaleCyc(t) { [CY.bike1, CY.bike2].forEach((b, i) => { b.position.set(i ? 1.1 : -3.2, 0, i ? -4.7 : -4.4); b.rotation.y = i ? -.5 : PI + .5; b.visible = true; });
-  CY.cyc1.position.set(-2.7, 0, -4.4); CY.cyc2.position.set(.8, 0, -4.7); }
+function finaleCyc(t) { [CY.bike1, CY.bike2].forEach((b, i) => { b.position.set(i ? 2.3 : -4.1, 0, i ? -4.6 : -4.2); b.rotation.y = i ? -.5 : PI + .5; b.visible = true; });
+  CY.cyc1.position.set(-3.6, 0, -4.2); CY.cyc2.position.set(1.8, 0, -4.6); }
 // 25) "Turns out the Americans really were very strong." — callback: the guard alone holds the tank overhead.
 shot(K.turns - .12, (T, t) => {
   reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
@@ -447,7 +446,7 @@ shot(K.turns - .12, (T, t) => {
   CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .03, -6.9); CY.liftTank.rotation.set(0, .1, Math.sin(t * 2.4) * .03);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.0, 1.4], look: [-1, 1.7, -6.5], fov: 52 }, 1.08, 2.8);
-  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.04, .96], y: [.05, .78], maxFov: 66, extra: [V(4.6, 3.3, -2.6)], extraW: 1 }); post(t, 'end1'); return { focus: 6.6, fx: DAY_FX };
+  runCam(rig, T, [CY.guard], { x: [.1, .9], y: [.1, .74], maxFov: 60, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); post(t, 'end1'); return { focus: 6.6, fx: DAY_FX };
 }, { name: 'end1' });
 
 // 26) "Just not the tanks." — PSSSH: the tank deflates and flops over him like a blanket. Hold.
