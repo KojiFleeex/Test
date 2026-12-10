@@ -220,10 +220,31 @@
   },
   {
    "word": "unit.b:wasn't",
-   "off": 0.0,
+   "off": 0.6,
    "sfx": "boing",
-   "gain": 0.4,
-   "_why": "tanks wobble"
+   "gain": 0.3,
+   "_why": "tanks wobble back"
+  },
+  {
+   "word": "unit.b:wasn't",
+   "off": -0.05,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "ghost blink"
+  },
+  {
+   "word": "unit.b:wasn't",
+   "off": 0.11,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "ghost blink"
+  },
+  {
+   "word": "unit.b:wasn't",
+   "off": 0.27,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "ghost blink"
   },
   {
    "word": "unit.b:there",
@@ -355,6 +376,13 @@
    "gain": 0.45,
    "_why": "tank engines",
    "dur": 1.2
+  },
+  {
+   "word": "sound.a:engines",
+   "off": 0.0,
+   "sfx": "impact",
+   "gain": 0.35,
+   "_why": "VROOOM punch"
   },
   {
    "word": "sound.a:bridge",

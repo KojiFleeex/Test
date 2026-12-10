@@ -678,9 +678,17 @@ export function iconPop(t0, pos, kind = 'check', opts = {}) {
     hide() { pool.hide(); } }, o);
 }
 const LBL = {};
-function labelTex(text, color, ink) {
-  const k = text + color + ink; if (LBL[k]) return LBL[k];
+function labelTex(text, color, ink, bubble = false) {
+  const k = text + color + ink + bubble; if (LBL[k]) return LBL[k];
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+  if (bubble) {   // S08: speech bubble (white rounded box + tail at bottom-left, ink text) for dialogue / radio lines
+    g.font = '900 96px Arial Black, Arial'; let fs = 96; const tw = g.measureText(text).width; if (tw > 860) { fs = Math.floor(96 * 860 / tw); g.font = `900 ${fs}px Arial Black, Arial`; }
+    const w = Math.min(980, g.measureText(text).width + 90), x0 = 512 - w / 2;
+    g.fillStyle = '#FFFFFF'; g.strokeStyle = '#1E1A24'; g.lineWidth = 12; g.beginPath(); g.roundRect(x0, 22, w, 160, 60); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x0 + 90, 176); g.lineTo(x0 + 60, 246); g.lineTo(x0 + 160, 178); g.closePath(); g.fill(); g.stroke(); g.fillRect(x0 + 92, 160, 64, 20);
+    g.fillStyle = '#1E1A24'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 512, 104);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (LBL[k] = t);
+  }
   let fs = 150; g.font = `900 ${fs}px Arial Black, Arial`; const tw = g.measureText(text).width; if (tw > 930) { fs = Math.floor(fs * 930 / tw); g.font = `900 ${fs}px Arial Black, Arial`; }   // S08: long labels were clipped by the canvas
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.lineWidth = 34; g.strokeStyle = ink; g.strokeText(text, 512, 134); g.fillStyle = color; g.fillText(text, 512, 134);
@@ -690,7 +698,7 @@ function labelTex(text, color, ink) {
 export function label(t0, pos, text, opts = {}) {
   const o = { dur: 1.3, size: .5, color: '#FFE14A', ink: '#1E1A24', count: null, countDur: .7, suffix: '', prefix: '', seed: ++SEED, ...opts };
   const steps = o.count ? 12 : 1;
-  const texAt = i => labelTex(o.count ? o.prefix + Math.round(o.count[0] + (o.count[1] - o.count[0]) * (i / (steps - 1))).toLocaleString('en-US') + o.suffix : text, o.color, o.ink);
+  const texAt = i => labelTex(o.count ? o.prefix + Math.round(o.count[0] + (o.count[1] - o.count[0]) * (i / (steps - 1))).toLocaleString('en-US') + o.suffix : text, o.color, o.ink, !!o.bubble);
   const texs = [...Array(steps)].map((_, i) => texAt(i));
   const pool = spritePool(1, texs[steps - 1], { additive: false, depthTest: false, order: 7 });
   return register({ update(tt) { const d = this.clock(tt) - t0; if (d < 0 || d > o.dur) return this.hide();
@@ -705,7 +713,7 @@ export function label(t0, pos, text, opts = {}) {
           if (o.minH !== 0 && hh < (o.minH ?? .032)) { const k = (o.minH ?? .032) / hh; sc *= k; hw *= k; hh *= k; }   // S08 review: never a phone-unreadable label
           if (hw > .88) { const k = .88 / hw; sc *= k; hw *= k; hh *= k; }
           q.x = clamp(q.x, -.92 + hw, .92 - hw); q.y = clamp(q.y, -.86 + hh, .9 - hh); p.copy(q.unproject(CAM)); } }
-      pool.set(0, p, sc * 4, sc, Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
+      pool.set(0, p, sc * 4, sc, (o.tilt || 0) + Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
     hide() { pool.hide(); } }, o);
 }
 let RING_T = null;
