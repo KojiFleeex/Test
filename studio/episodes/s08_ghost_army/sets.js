@@ -57,7 +57,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const Y = H.y;
   const road = mesh(country, new THREE.PlaneGeometry(300, 4.2), dirtMat('road', '#A07E54', [40, 1]), 0, .03, 0); road.rotation.x = -PI / 2; noInk(road);
   for (const s of [-1, 1]) { const v = noInk(mesh(country, new THREE.PlaneGeometry(300, .9), MF('#7A8A44'), 0, .025, s * 2.5)); v.rotation.x = -PI / 2; }
-  const CO = { skies: { day: skyDome(country, 'day'), dusk: skyDome(country, 'dusk'), night: skyDome(country, 'night') } };
+  const CO = { skies: { day: skyDome(country, 'day'), warm: skyDome(country, 'dawn'), dusk: skyDome(country, 'dusk'), night: skyDome(country, 'night') } };
   { const cuTex = canvasTex(512, 256, (g, w, h) => { let q = 9; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647);
       for (let i = 0; i < 26; i++) { const x = w * (.15 + r() * .7), y = h * (.62 - r() * .35 * Math.sin((x / w) * PI)), rr = 30 + r() * 50; const gr = g.createRadialGradient(x, y - rr * .3, 4, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.75, 'rgba(244,248,255,.95)'); gr.addColorStop(1, 'rgba(220,230,245,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill(); }
       const sh = g.createLinearGradient(0, h * .45, 0, h * .7); sh.addColorStop(0, 'rgba(160,180,210,0)'); sh.addColorStop(1, 'rgba(150,170,205,.55)'); g.globalCompositeOperation = 'source-atop'; g.fillStyle = sh; g.fillRect(0, 0, w, h); });
@@ -80,7 +80,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   put(country, MI.farmhouse({ w: 9, d: 6, floors: 1, wall: '#C8B08A', roof: '#A8442E' }), 9, 0, -42, -.25);
   for (const [x, z] of [[-7, -27], [14, -31], [3, -36]]) put(country, MI.haystack({ r: 1.2 }), x, 0, z);
   MI.fence(country, [-16, -21.5], [6, -21.5]);
-  { const st = new THREE.Group(); st.position.set(-14, 0, -78); country.add(st); const sm = MF('#D4C8B0'); Bx(st, 3.4, 13, 3.4, sm, 0, 6.5, 0); Bx(st, 8, 6, 10, sm, 0, 3, 6); mesh(st, new THREE.ConeGeometry(2.6, 7, 4), MF('#5A4A54'), 0, 16.5, 0).rotation.y = PI / 4; }
+  { const st = new THREE.Group(); st.position.set(30, 0, -84); country.add(st); const sm = MF('#D4C8B0'); Bx(st, 3.4, 13, 3.4, sm, 0, 6.5, 0); Bx(st, 8, 6, 10, sm, 0, 3, 6); mesh(st, new THREE.ConeGeometry(2.6, 7, 4), MF('#5A4A54'), 0, 16.5, 0).rotation.y = PI / 4; }
   // pump + cart by the farm, a bike against the wall
   put(country, MI.crate({ text: 'POMMES', w: .7, h: .5, d: .5 }), -20, 0, 14.2, .3); put(country, MI.crate({ text: 'POMMES', w: .7, h: .5, d: .5 }), -20.6, 0, 14.6, -.2);
   // camp (north field): tents, easels, compressor, crates, truck, sandbags
@@ -289,8 +289,8 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   // sun positions are RELATIVE to the shot's target (world sets sunAt per shot): low sun = long shadows + side light
   const LIGHT = {
     day: { off: [-48, 30, 26], i: 3.0, c: '#FFE6B8', hemi: .75, hc: ['#CFE4FF', '#6A7A4A'], fog: ['#C8DCEC', 160, 800], sky: 'day', tint: [1, 1, 1] },
-    morning: { off: [-58, 16, 34], i: 3.1, c: '#FFC88E', hemi: .7, hc: ['#FFE2C8', '#6A7A4A'], fog: ['#F2DCC4', 160, 800], sky: 'day', tint: [1.03, .98, .93] },
-    golden: { off: [-62, 12, -6], i: 3.2, c: '#FFB262', hemi: .66, hc: ['#FFDCAA', '#6A6A3A'], fog: ['#F2CCA4', 160, 800], sky: 'day', tint: [1.05, .96, .88] },
+    morning: { off: [-58, 16, 34], i: 3.1, c: '#FFC88E', hemi: .7, hc: ['#FFE2C8', '#6A7A4A'], fog: ['#F2DCC4', 160, 800], sky: 'warm', tint: [1.03, .98, .93] },
+    golden: { off: [-62, 10, -6], i: 3.5, c: '#FFA448', hemi: .62, hc: ['#FFD8A0', '#6A6A3A'], fog: ['#F2CCA4', 180, 900], sky: 'warm', tint: [1.05, .96, .88] },
     dusk: { off: [-60, 9, -36], i: 2.6, c: '#FF9A58', hemi: .55, hc: ['#B890C8', '#4A3A5A'], fog: ['#C89A9A', 120, 700], sky: 'dusk', tint: [1, .9, .86] },
     night: { rimK: 1.2, shadeK: .12, off: [30, 40, -24], i: .5, c: '#8AA0FF', hemi: .26, hc: ['#2A3A7A', '#0E1220'], fog: ['#141C3A', 60, 400], sky: 'night', tint: [.58, .62, .82] },
     village: { off: [-60, 8, -10], i: 1.9, c: '#FF9A58', hemi: .5, hc: ['#A890C8', '#4A3A3A'], fog: ['#7A6A8A', 60, 260], tint: [.92, .84, .82] },
