@@ -12,6 +12,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 6 | 03:09 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 | 7 | 03:25 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 | 8 | 03:44 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
+| 9 | 04:07 | 5 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -64,3 +65,8 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 ## Round 8: Learning
 - A white character head plus bloom plus rim light blows out. Bloom threshold should be about 0.95, and the rim tinted toward the key light.
 - Close-ups keep slipping into cropping. A close-up rule is needed in the shot code itself (automatic framing check), not only in the critique.
+
+## Round 9: Learning
+- Light rose to 6. It took a lighting plan per location with motivated sources (lamp and moon at night, a warm window in the morning).
+- A side effect I caught myself (the critic missed it): fixing the blown-out head turned Zed's head grey. Design rules (white head) must be part of the critic's checklist, so after every look change I check a mid shot myself.
+- Grouped objects (bed: mattress, frame and legs) need one shared pivot, otherwise they come apart during the animation.
