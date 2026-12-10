@@ -124,9 +124,20 @@
     clean two-shot / MCU from the side, or keep the foreground card ≤ 1/4 of the frame and in focus.
 56. Explainer paper boards: make the board 25 % larger than the view (camera push + handheld reveal its edges) and
     keep the drawing inside the central 80 % (top text ≥ y .2, nothing in the caption band y .65-.75).
-57. Review loop that worked (S08): 3 critic rounds on stills vs ref frames (scores 5 → 7 → ...), each round fixes the
-    top-10 list; fixing framing/readability moved scores most, then sky/grade, then gags.
+57. Review loop that worked (S08): critic agent vs ref frames, 2 rounds on stills (5 → 7) then 3 rounds on the RENDERED
+    video at 2 fps + 10 fps spot checks (7.6 → 8.0 → 8.4). Each round: fix the top-8 list, full render (12 min), next.
+    Video rounds find what stills cannot: dead frames mid-move, gags too fast to read, label flicker, 2-frame collapses.
 58. S08 numbers: 27 shots, ~1100 card looks, stills pass ~3.5 min (81 stills), still debug of 4-8 frames ~1 min.
+
+59. Vertical frames are ~22° wide at fov 40: anything you add for a narrated noun ("+ trucks") must be placed within
+    ±10° of the look direction or it never appears; when the hero prop fills the frame, cut to a wider insert instead.
+60. Gags need time on screen: a deflate/collapse under 0.5 s reads as a glitch. Anticipate (wobble 0.3 s), act
+    (0.6-0.8 s with bounce easing), hold ≥0.4 s, then the reaction cut.
+61. A camera that cranes UP past a foreground character makes him "sink" out of the bottom of the frame (reads as a
+    bug). Dolly PAST him laterally (≥1.2 m so post() doesn't cull him) or keep him at constant frame height.
+62. A card overlapping a big prop (rubber tank around the guard) clips ugly; draw the card in front
+    (`renderOrder 5, material.depthTest = false` for that shot only, reset() restores it) and tilt the prop behind.
+63. Group lifts: put the lifters at the ENDS of the long prop, not along its side, or the camera sees only the hull.
 
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
