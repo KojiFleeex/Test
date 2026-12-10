@@ -226,6 +226,10 @@
     rendering, compute the distance from each path line to the camera (> 2 m) and to the hidden characters (> 1.5 m).
 96. Euler order matters for raised limbs. With XYZ order, Rz (raise) then Rx: a NEGATIVE x sends a raised wing BACKWARD.
     The forward salute needed x = +1.0. Verify limb directions with a still from the front.
+98. Long-take camera paths (S09 v10): 29 hard cuts → 18 shots, each a spline move. Check stills at the MIDDLE keys,
+    not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
+    within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
+99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
 97. 3D critic loop S09: 5.0 → 5.5 → 6.0. Each round found NEW camera/clipping bugs introduced by the previous fixes.
     Render 3+ stills per touched shot (start, middle, end) before each full render.
 

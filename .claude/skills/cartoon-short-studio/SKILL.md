@@ -75,6 +75,15 @@ a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-
 - Emu head level: n0+n1+n2+hx ≈ 0, otherwise the beak points at the sky and low cameras see only the chin.
 - Rigs need no card preload: `neededCards(){return []}`. Contact blobs are built in. Outlines come from the pass.
 - Hats re-parent fine (S09 gag: the Major's slouch hat on the emu).
+- **Funny proportions (S09 v10, user: "nicht proportional, längerer Körper")**: `person({torsoK:1.55, legK:.62, armK:1.42,
+  handK:1.4, footK:1.4, neckK:1.7, belly:0..1})` are the defaults: a long pear torso on stubby legs, ape arms, mitten hands,
+  clown boots and a neck stalk. Vary them per character (tall thin sergeant = torsoK 1.8, round gunner = belly .8) so the
+  silhouettes differ. The hat lags on hops and bobs while running; emus pigeon-bob their head while walking.
+- **CAMERA = LONG TAKES (user keeps asking: "Kamerafahrten statt immer neue Shots")**: use `camPath(keys, rel?)` in world.js
+  (centripetal CatmullRom through `[t,[pos],[look],fov]` keys, ease in on the first segment and out on the last). One
+  shot per story beat of 4–8 s with 3–7 keys: crane from a high, far wide shot down to the actors; orbit from behind
+  to the faces; pull back and crane up for reveals; tracking relative to a moving vehicle (`rel = t => vehiclePos(t)`).
+  Target: at most ~18 shots per minute, every one of them moving, and at least 4 wide shots from >25 m away.
 ### 5. Sets (`episodes/<ep>/sets.js`, pattern = S03)
 - Each location is a Group far apart (e.g. origin, [60,0,0], [0,0,200], [0,0,400], [0,0,-700]); `use(name)` toggles
   visibility + per-set LIGHT table (sun pos/colour/intensity, hemi, fog). Return `{…A objects, use, update, bindLights}`.
