@@ -108,17 +108,17 @@ export function makeMil(THREE, core, TX, seed = 41) {
     const ws = mesh(g, new THREE.PlaneGeometry(1.9, .45), MS('#9EC4D6', { metalness: .3, roughness: .1 }), 1.1, 2.05, 0); ws.rotation.y = PI / 2;
     const wl = [wheel(g, .48, .3, 2.2, .48, 1.0), wheel(g, .48, .3, 2.2, .48, -1.0), ...trackRun(g, 3.0, .85, .5, 1.05).concat(trackRun(g, 3.0, .85, .5, -1.05))];
     wl.slice(2).forEach(w => w.position.x -= 1.0); g.children.filter(o => o.geometry?.type === 'ExtrudeGeometry' && o.material.map && o.material.map.image && o.material.map.repeat).forEach(() => {});
-    const horns = [];
+    const horns = [], mouths = [];
     if (speakers) {   // sonic deception rig: amplifier box + big horns on a turntable (S08: the "sound trucks")
       const amp = Bx(g, 1.4, .7, 1.4, MF('#4A4A40'), -1.2, 2.1, 0); amp.userData.isAmp = true;
       for (let i = 0; i < 3; i++) {
         const h = new THREE.Group(); h.position.set(-1.2 + (i - 1) * .1, 2.55 + i * .02, (i - 1) * .68); g.add(h);
         const cone = mesh(h, new THREE.CylinderGeometry(.42, .12, 1.3, 10, 1, true), MS('#8A8A7A', { side: THREE.DoubleSide, metalness: .35, roughness: .45 }), .65, 0, 0); cone.rotation.z = -PI / 2;
-        const inside = noInk(mesh(h, new THREE.CircleGeometry(.4, 10), MF('#151512'), 1.29, 0, 0)); inside.rotation.y = PI / 2;
+        const inside = noInk(mesh(h, new THREE.CircleGeometry(.4, 10), MS('#3A2A18', { emissive: '#FFB050', emissiveIntensity: .25 }), 1.29, 0, 0)); inside.rotation.y = PI / 2; mouths.push(inside);
         h.rotation.y = .5 - i * .5; h.rotation.z = .12; horns.push(h);
       }
     }
-    ao(g, 7, 3.2); g.userData = { wheels: wl, horns };
+    ao(g, 7, 3.2); g.userData = { wheels: wl, horns, mouths };
     return g;
   }
   function truck({ canvas = true, color = OD } = {}) {
