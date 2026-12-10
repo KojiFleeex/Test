@@ -1,11 +1,13 @@
 # Why Rome Fell – Upload-Paket
 
 ## Titel (empfohlen)
-Rome Didn't Fall in a Day. It Took 200 YEARS (explained to a caveman)
+5 Small Habits That SLOWLY Killed the Roman Empire
+
+Passt zu beiden Thumbnails ohne Wortdopplung: A „IT WASN'T THE BARBARIANS“ (dann was? → Gewohnheiten), B „DON'T BE ROME“ (→ du hast diese Gewohnheiten auch). Die Aussage stammt aus dem Video selbst (x02: „Rome fell from small bad habits, repeated for years“).
 
 Alternativen:
-- The 5 Dumb Mistakes That ACTUALLY Killed Rome
-- Why Rome ACTUALLY Fell (it wasn't the barbarians)
+- The Fall of Rome Isn't Complicated, It's Just Explained BADLY
+- Give Me 8 Minutes and You'll FINALLY Get Why Rome Fell
 
 Thumbnails für YouTube „Test & Compare“ (beide hochladen, YouTube wählt den Gewinner):
 - A `rome_thumbnail.png`: „IT WASN'T THE BARBARIANS“, Vorher/Nachher: cooler Kaiser-Krog „117 AD“ vs. schwitzender Krog vor brennender Stadt „476 AD“.
@@ -33,6 +35,6 @@ Sources: Edward Gibbon, The Decline and Fall of the Roman Empire · Peter Heathe
 #history #rome #romanempire
 
 ## Monke-Vergleich
-- Titel: Behauptung + 1 Wort in CAPS + Klammer-Twist, wie „Die einzige Methode für…“ / „…(So kannst du es rückgängig machen)“.
-- Thumbnail: cremefarbener Hintergrund, 2–3 riesige Wörter oben, 1 rotes Akzentwort (wie „10X“), Held groß in der Mitte mit klarer Emotion, 2–3 Requisiten.
+- Titel: Gewohnheiten-Formel wie „Diese seltsame Angewohnheit macht…“, 1 CAPS-Wort, kein Kanal-Branding, kein Lehrbuch-Ton.
+- Thumbnail: Text ergänzt den Titel statt ihn zu wiederholen; Marker-Schrift; Krog schaut in die Kamera.
 - Beschreibung: kurzer Hook, Kapitel-Timestamps (YouTube erkennt sie ab 0:00), CTA.
