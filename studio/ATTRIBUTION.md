@@ -68,3 +68,7 @@ All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 - Music: "bird on a fence song - 120bpm" by elaineaeris — https://freesound.org/s/505686/ — CC0 1.0 (public domain),
   file `assets/openverse/music_bird_on_a_fence_elaineaeris_bed60.flac` (reused from S05).
 - Voice: Gemini TTS (Algenib). All visuals procedural (three.js), original 3D low-poly characters (engine3d/char3d.js).
+
+## S10 — The City That Lifted Itself
+| Background music (0–58.9 s, ~20 LU under voice) | MM Project - 3 Old Marvel Player Piano | RTB45 | **CC BY 4.0** | https://freesound.org/s/368760/ (via Openverse) |
+SFX: synthesized (engine/sfx2.py, new 'whistle').

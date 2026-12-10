@@ -319,3 +319,6 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 Spline `camPath` long takes (17 cuts instead of 29), wide crane shots, a fuller world (tree belts, telegraph line, stooks, shed, barn,
 termite mounds), funny proportions (long torso, legs .42, arms 1.42, hands 1.7, boots 1.8, neck stalk), hat lag, emu head bob.
 Critic: v10 6.8 → v11 7.0 → v12 7.4. Open points: dam 28 s still has a lot of sand, the stat card is long, Meredith's camp is bare, shrug poses repeat.
+
+### S10 The City That Lifted Itself (Raising of Chicago 1860), v5, critic 8/10
+One continuous camera (no cuts) through a single 300 m street set (episodes/s10_raising_chicago). Optional polish: put lifters into the Tremont base shot (42–44 s), remove the barrel at 56 s, fix the crop at 18 s.

@@ -79,6 +79,17 @@ a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-
   handK:1.4, footK:1.4, neckK:1.7, belly:0..1})` are the defaults: a long pear torso on stubby legs, ape arms, mitten hands,
   clown boots and a neck stalk. Vary them per character (tall thin sergeant = torsoK 1.8, round gunner = belly .8) so the
   silhouettes differ. The hat lags on hops and bobs while running; emus pigeon-bob their head while walking.
+- **ONE-TAKE episodes (S10, user: "nicht immer cutten, 1 Kamera die in die nächste Szene rübergeht")**: build ONE continuous
+  set in story order along one axis (S10: a 300 m street with marsh → mud → sewer → stairs → block → hotel → rail yard),
+  render ONE shot `[{start:0, fn}]` with a global `camPath` over the whole timeline, and stage each beat's cast only while
+  the camera is near it (`near(t,a,b)`). The sun follows the look target, and the shadow frustum grows with distance.
+  A flash-forward hook is fine: crane away over the roofs and fly back to the start of the street.
+- **Look (S10 critic: "beige haze = AI slop")**: clean daylight (white sun ~55° high, cool hemisphere, blue sky dome), light fog
+  (density ≤ .0009, aerials ≤ .0004), bloom ≤ .15, shop/window emissives × .35 in daylight, a per-beat grade table (`LOOKS`)
+  with visible shifts (cool swamp, warm work, crisp block, golden hotel, warm finale). Texture the side and back walls too
+  (brick/plaster with metre-true repeats); never leave a flat-colour wall in frame.
+- **Show the physical change, don't narrate it**: a lifted building needs a visible gap + cribbing + jacks AND an unlifted
+  neighbour or a ground line in the same frame (wide, side-on, ~12 m out), held for ≥3 s.
 - **CAMERA = LONG TAKES (user keeps asking: "Kamerafahrten statt immer neue Shots")**: use `camPath(keys, rel?)` in world.js
   (centripetal CatmullRom through `[t,[pos],[look],fov]` keys, ease in on the first segment and out on the last). One
   shot per story beat of 4–8 s with 3–7 keys: crane from a high, far wide shot down to the actors; orbit from behind

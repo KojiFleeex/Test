@@ -230,6 +230,12 @@
     not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
     within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
 99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
+101. S10 one-take (Raising of Chicago): critic 5.5 → 6.5 → 7.0 → 7.5 → 8.0 in 5 renders. The biggest gains came from:
+    (v1→v2) killing the beige haze (fog + bloom + emissive windows) and adding a blue sky; (v2→v3) a wide side-on shot of the lift
+    WITH an unlifted neighbour; (v3→v4) labels above the heads, not near the caption band; (v4→v5) a finale looking straight down
+    the busy street axis. Recurring traps: the camera z inside the building rows (keep |z| ≤ 4.6 on a 10 m street), a pit or raised
+    walk hiding the action (keep the action at the camera's ground level), lamp posts and awnings on the camera path, and
+    localToWorld on a group moved this frame (call updateMatrixWorld first).
 100. Long-take rework S09 v10→v12: 7.2 → 6.8 (!) → 7.0 → 7.4. The first long-take pass scored LOWER because spline
     moves drift onto empty ground between keys. Rules: (a) every key must frame the subject, a move is only allowed
     to change angle and scale, never to leave the actors; (b) an OTS camera at least 3.5 m behind and 2.5 m up, 30° off
