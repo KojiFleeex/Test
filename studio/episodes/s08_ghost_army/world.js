@@ -313,7 +313,7 @@ shot(K.job0 - .12, (T, t) => {
 const inflK = t => clamp((t - K.pumped + .4) / (K.trucks - K.pumped + .3));
 shot(K.overnight - .12, (T, t) => {
   reset(t, 'dusk', CAMP); keyL.position.copy(W(CAMP, -8.8, 2.4, -1.4)); keyL.intensity = 12; keyL.distance = 11; const u0 = inflK(t), k = u0 < 1 ? Math.min(1.12, ease(u0) * (1 + .12 * Math.sin(u0 * PI))) : 1; CO.inflTank.userData.inflate(k); if (k >= 1) CO.inflTank.userData.wobble(t, K.cannons + .4, .8);
-  CY.designer.position.copy(V(-7.3, 0, -2.3));
+  CY.designer.position.copy(V(-7.8, 0, -2.9));
   [[CO.popTruck, K.trucks], [CO.popCannon, K.cannons]].forEach(([o, k0]) => { const u = clamp((t - k0 + .05) / .35); o.visible = u > 0; o.scale.set(1 + .1 * Math.sin(u * PI), Math.max(.02, ease(u) * (1 + .25 * Math.sin(u * 9) * (1 - u))), 1 + .1 * Math.sin(u * PI)); }); act(CY.designer, t, { expr: t < K.tanks ? 'determined' : 'excited', pose: t < K.tanks ? 'hold' : 'raise', pump: { hz: 2 }, gaze: 'L' });
   CY.campers.slice(0, 3).forEach((c, i) => { c.position.copy(V(-7.8 + i * 1.2, 0, -7.2 + i * .3)); act(c, t, { expr: ['excited', 'laugh', 'happy'][i], pose: t < K.trucks ? 'idle' : 'clap', pump: { hz: 2.2 }, hop: { t0: K.cannons + i * .07, h: .05 }, lod: true }); });
   const rig = DR.arcMove({ pos: W(CAMP, -5.6, 1.7, 2.2).toArray(), look: W(CAMP, -10.5, .9, -5).toArray(), fov: 46 }, { pos: W(CAMP, -5.5, .9, 4.2).toArray(), look: W(CAMP, -11, 1.4, -5.3).toArray(), fov: 50 }, { arc: -1, rise: .2, dur: 3 });
@@ -480,7 +480,7 @@ shot(K.turns - .12, (T, t) => {
   CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .05, -6.9); CY.liftTank.rotation.set(Math.sin(t * 1.9) * .025, .1, Math.sin(t * 2.4) * .035);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.05, 2.3], look: [-1, 1.95, -6.5], fov: 62 }, 1.16, 2.6);
-  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.2, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .64 * 1920 - h * .64, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
+  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.2 + .08 * T, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .7 * 1920 - h * .7, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
 }, { name: 'end1' });
 
 // 26) "Just not the tanks." — PSSSH: the tank deflates and flops over him like a blanket. Hold.
