@@ -139,6 +139,13 @@
     (`renderOrder 5, material.depthTest = false` for that shot only, reset() restores it) and tilt the prop behind.
 63. Group lifts: put the lifters at the ENDS of the long prop, not along its side, or the camera sees only the hull.
 
+64. Cartoon physics beats realism for a punchline: the deflating rubber tank SHRINKS (scale 1 → .13) as the air
+    leaves and lands on the helmet with a squash bounce — a 6 m flat slab across the frame read as a letterbox bar.
+65. Put DoF focus on the character who REACTS (cyclist at 4.8 m), not on the prop being reacted to.
+66. A static hold > 2.5 s on the same framing reads as stalled; add a 1.2× push-in and one expression change.
+67. Small round props flying (helmets) read as grenades without their silhouette detail (brim); add the one feature
+    that identifies them.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

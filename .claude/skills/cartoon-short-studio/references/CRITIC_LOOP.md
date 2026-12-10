@@ -1,0 +1,23 @@
+# Critic loop (S08: 5 → 9.0/10 in 8 rounds overnight)
+
+Per round (~25 min): fixes → full render (~12 min, 4 workers) → mux → 2 fps frames → critic agent (background) →
+fix its top list → next render. Stills rounds first (2 rounds), then always judge the RENDERED video.
+
+Frames: `ffmpeg -i out/<ep>_SHORT.mp4 -vf fps=2,scale=480:-1 <scratch>/review/vN/v%03d.jpg` (vNNN ≈ (NNN-1)/2 s).
+
+Prompt template (general-purpose agent, run_in_background):
+> You are a tough animation director doing review ROUND N on the rendered video of a <len> s vertical cartoon short
+> ("<title>"). Goal 9.5/10 vs two reference shorts (private study material; never copy files out of the scratchpad,
+> never commit). Material: new render at 2 fps <dir>/vN/…, full video <path> (extract 10 fps into <dir>/vNx/ for
+> motion checks), previous round (<score>) <dir>/vN-1/, script <dir>/script.json, refs <dir>/ref…
+> Known and already fixed (don't report): … New since last round: …
+> Constraints: three.js low-poly; characters are 2D SVG billboard cards (keep style). Fixes cheap.
+> Deliver (max ~450 words): scores (story, hook, acting, staging/camera, light/world, text/graphics, pacing,
+> overall), what improved, the 8 most impactful remaining improvements ranked (timestamps + precise change),
+> anything broken in motion. Be honest if something got worse.
+
+Score history S08: stills 5 → 7; video 7.6 → 8.0 → 8.4 → 8.7 → 8.8 → 9.0.
+What moved the score most, in order: readable framing of the key image (hook lift), gags given time + anticipation,
+removing dead/empty frames, labels inside the safe box, acting on the stressed word (specific poses: salute, listen,
+flex), lit-side/rim on cards, denser sets (nets, crates, vehicles), cumulus skies.
+Critic timestamps can be off by a shot — always verify with a still before changing.
