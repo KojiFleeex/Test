@@ -101,3 +101,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 ## Round 14: Learning
 - First overall score of 6.5. Camera angles and world building reached 7, because a known object of known size (30 cm box, door) and the small character are in the same frame at eye height.
 - Look has been stuck at 6 since round 1. Cause: soft gradients, specular highlights and dust particles on the sets. Next step: a central 2-step toon material pass instead of per-object fixes.
+| 15 | 06:20 | 6.5 | 7 | 6.5 | 6.5 | 6.5 | 7 | 7 | 6.5 | 6.5 |
+
+**R15 learnings:** A central toon material pass made the world look cleaner (Look 6→6.5), but it also darkened Zed's white head. Hero colours need their own shading step that is protected from global passes. The payoff gag still moves too fast: put the ~12 f hold *before* the text card.
