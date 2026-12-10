@@ -76,6 +76,11 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   put(country, MI.farmhouse({ w: 7, d: 6, floors: 1, wall: '#B8A07A', roof: '#5A4A44' }), -40, 0, 22, PI - .4);
   for (const [x, z] of [[-12, 14], [-50, -12], [40, -48], [-8, -52]]) put(country, MI.haystack({ r: 1.4 }), x, 0, z);
   MI.fence(country, [-34, 10], [-12, 10]); MI.fence(country, [-12, 10], [-12, 28]);
+  // north skyline behind the finale/cheer field: red-roof barn, haystacks, fence line, a village steeple in the trees
+  put(country, MI.farmhouse({ w: 9, d: 6, floors: 1, wall: '#C8B08A', roof: '#A8442E' }), 9, 0, -42, -.25);
+  for (const [x, z] of [[-7, -27], [14, -31], [3, -36]]) put(country, MI.haystack({ r: 1.2 }), x, 0, z);
+  MI.fence(country, [-16, -21.5], [6, -21.5]);
+  { const st = new THREE.Group(); st.position.set(-14, 0, -78); country.add(st); const sm = MF('#D4C8B0'); Bx(st, 3.4, 13, 3.4, sm, 0, 6.5, 0); Bx(st, 8, 6, 10, sm, 0, 3, 6); mesh(st, new THREE.ConeGeometry(2.6, 7, 4), MF('#5A4A54'), 0, 16.5, 0).rotation.y = PI / 4; }
   // pump + cart by the farm, a bike against the wall
   put(country, MI.crate({ text: 'POMMES', w: .7, h: .5, d: .5 }), -20, 0, 14.2, .3); put(country, MI.crate({ text: 'POMMES', w: .7, h: .5, d: .5 }), -20.6, 0, 14.6, -.2);
   // camp (north field): tents, easels, compressor, crates, truck, sandbags
@@ -284,6 +289,8 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   // sun positions are RELATIVE to the shot's target (world sets sunAt per shot): low sun = long shadows + side light
   const LIGHT = {
     day: { off: [-48, 30, 26], i: 3.0, c: '#FFE6B8', hemi: .75, hc: ['#CFE4FF', '#6A7A4A'], fog: ['#C8DCEC', 160, 800], sky: 'day', tint: [1, 1, 1] },
+    morning: { off: [-58, 16, 34], i: 3.1, c: '#FFC88E', hemi: .7, hc: ['#FFE2C8', '#6A7A4A'], fog: ['#F2DCC4', 160, 800], sky: 'day', tint: [1.03, .98, .93] },
+    golden: { off: [-62, 12, -6], i: 3.2, c: '#FFB262', hemi: .66, hc: ['#FFDCAA', '#6A6A3A'], fog: ['#F2CCA4', 160, 800], sky: 'day', tint: [1.05, .96, .88] },
     dusk: { off: [-60, 9, -36], i: 2.6, c: '#FF9A58', hemi: .55, hc: ['#B890C8', '#4A3A5A'], fog: ['#C89A9A', 120, 700], sky: 'dusk', tint: [1, .9, .86] },
     night: { rimK: 1.2, shadeK: .12, off: [30, 40, -24], i: .5, c: '#8AA0FF', hemi: .26, hc: ['#2A3A7A', '#0E1220'], fog: ['#141C3A', 60, 400], sky: 'night', tint: [.58, .62, .82] },
     village: { off: [-60, 8, -10], i: 1.9, c: '#FF9A58', hemi: .5, hc: ['#A890C8', '#4A3A3A'], fog: ['#7A6A8A', 60, 260], tint: [.92, .84, .82] },
@@ -291,13 +298,13 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     inside: { rimK: .7, shadeK: .14, off: [3, 8, 4], i: .5, c: '#FFE0B0', hemi: .45, hc: ['#FFE8C8', '#5A4A3A'], fog: ['#3A2E24', 20, 60], tint: [1, .9, .8] },
     paper: { off: [0, 10, 10], i: 1, c: '#FFFFFF', hemi: 1, hc: ['#FFFFFF', '#FFFFFF'], fog: ['#F2EAD6', 200, 900], tint: [1, 1, 1] },
   };
-  const SETOF_L = { day: 'country', dusk: 'country', night: 'country' };
+  const SETOF_L = { day: 'country', morning: 'country', golden: 'country', dusk: 'country', night: 'country' };
   let cur = null;
   function use(name, at = null) {
     const set = SETOF_L[name] || name; cur = name;
     for (const k in sets) sets[k].visible = (k === set);
     const L = LIGHT[name];
-    if (set === 'country') { for (const k in CO.skies) CO.skies[k].visible = k === L.sky; CO.half.visible = name === 'night'; CO.lanterns.forEach(l => l.visible = name !== 'day'); }
+    if (set === 'country') { for (const k in CO.skies) CO.skies[k].visible = k === L.sky; CO.half.visible = name === 'night'; CO.lanterns.forEach(l => l.visible = !['day', 'morning', 'golden'].includes(name)); }
     if (!sunL) return L;
     const tg = at || (set === 'country' ? [0, 0, -6] : sets[set].position.toArray());
     sunL.position.set(tg[0] + L.off[0], tg[1] + L.off[1], tg[2] + L.off[2]); sunL.target.position.set(...tg); sunL.intensity = L.i; sunL.color.set(L.c); hemi.intensity = L.hemi; hemi.color.set(L.hc[0]); hemi.groundColor.set(L.hc[1]);

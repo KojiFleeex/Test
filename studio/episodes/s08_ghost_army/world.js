@@ -94,6 +94,8 @@ function placeMask() { const d = .3, h = 2 * d * Math.tan(cam.fov * PI / 360); m
 
 // ================= grade per mood (refs: saturated, contrasty, warm highlights / cool shadows; night = blue + lanterns)
 const GR = {
+  morning: { exp: 1.0, contrast: 1.16, sat: 1.24, gain: 1.0, lift: .02, vig: .26, tint: [1.06, 1.0, .92] },
+  golden: { exp: 1.0, contrast: 1.17, sat: 1.26, gain: 1.0, lift: .02, vig: .28, tint: [1.09, .99, .87] },
   day: { exp: 1.0, contrast: 1.16, sat: 1.24, gain: 1.0, lift: .015, vig: .24, tint: [1.03, 1.0, .96] },
   dusk: { exp: .98, contrast: 1.16, sat: 1.2, gain: 1.0, lift: .02, vig: .3, tint: [1.06, .97, .98] },
   night: { exp: 1.05, contrast: 1.14, sat: .92, gain: 1.0, lift: .02, vig: .38, tint: [.84, .93, 1.16] },
@@ -228,14 +230,14 @@ function lifters(t, o = {}) { CY.liftTank.userData.ao.visible = false; const swa
 
 // 1) "In 1944, two Frenchmen on bicycles..." — LOW in the verge grass, the bikes roll past the lens (whoosh).
 shot(0, (T, t) => {
-  reset(t, 'day', [10, 0, 0]); bikes(t); lifters(t);
+  reset(t, 'morning', [10, 0, 0]); bikes(t); lifters(t);
   const rig = DR.arcMove({ pos: [8.4, .6, 1.5], look: [12, 1.15, 1.1], fov: 42 }, { pos: [4.0, .75, 2.4], look: [3.5, 1.15, -2.5], fov: 46 }, { arc: -.8, rise: .1, dur: K.saw + .2 });
   runCam(rig, T, [CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74] }); post(t, 'hook1'); return { focus: Math.max(2.5, cycX(0, t) - 7), fx: DAY_FX };
 }, { name: 'hook1' });
 
 // 2) "...saw four American soldiers lift..." — swing round behind the cyclists: across the gap, GIs carry a TANK.
 shot(K.forty - .15, (T, t) => {
-  reset(t, 'day', [2, 0, -5]); bikes(t); lifters(t, { expr: ['happy', 'smug', 'happy', 'proud'] });
+  reset(t, 'morning', [2, 0, -5]); bikes(t); lifters(t, { expr: ['happy', 'smug', 'happy', 'proud'] });
   CY.cyc1.visible = false; CY.bike1.visible = false; CY.bike2.position.set(5.6, 0, -2.4); CY.bike2.rotation.y = PI + .9;
   act(CY.cyc2, t, { expr: t < K.forty + .05 ? 'surprised' : 'shocked', pose: t < K.forty + .05 ? 'idle' : 'cheeks', gaze: 'L', shake: { t0: K.forty + .05, t1: K.forty + .6, amp: .012 }, hop: { t0: K.forty + .05, h: .05 } }); CY.cyc2.position.set(5.45, .3, -2.25);
   const rig = DR.arcMove({ pos: [8.0, 1.1, 1.9], look: [-1, 1.6, -9.5], fov: 34 }, { pos: [7.7, 1.05, 1.75], look: [-1, 1.7, -9.5], fov: 32 }, { arc: .3, rise: 0, dur: 1.2 });
@@ -244,14 +246,14 @@ shot(K.forty - .15, (T, t) => {
 
 // 3) "...a forty-ton tank." — LOW HERO under the tank: sky, sun, four grinning GIs holding it like a sofa.
 shot(K.saw - .12, (T, t) => {
-  reset(t, 'day', [L0.x, 0, L0.z]); lifters(t, { expr: ['laugh', 'proud', 'excited', 'smug'], hop: K.lift + .05 });
+  reset(t, 'morning', [L0.x, 0, L0.z]); lifters(t, { expr: ['laugh', 'proud', 'excited', 'smug'], hop: K.lift + .05 });
   const rig = DR.arcMove({ pos: [6.6, .65, -7.4], look: [-1, 1.9, -9.6], fov: 62 }, { pos: [5.8, .6, -7.8], look: [-1, 2.0, -9.6], fov: 60 }, { arc: .4, rise: 0, dur: K.forty - K.saw });
   runCam(rig, T, CY.lifters, { x: [.05, .95], y: [.12, .7], maxFov: 62, extra: [V(L0.x - 3, 3.0, L0.z), V(L0.x + 3, 3.0, L0.z)], extraW: 1 }, t, { t0: K.lift, amount: .15 }); post(t, 'hook3'); return { focus: 4.6, fx: DAY_FX };
 }, { name: 'hook3' });
 
 // 4) "The guard just shrugged: 'Americans are very strong.'" — guard MCU, the cyclists' heads in the foreground.
 shot(K.guard - .14, (T, t) => {
-  reset(t, 'day', [4, 0, -2]); bikes(K.forty + 1.5); lifters(t); CY.bike1.visible = CY.bike2.visible = false; CY.cyc1.visible = CY.cyc2.visible = false;
+  reset(t, 'morning', [4, 0, -2]); bikes(K.forty + 1.5); lifters(t); CY.bike1.visible = CY.bike2.visible = false; CY.cyc1.visible = CY.cyc2.visible = false;
   CY.guard.position.set(.4, 0, -2.4);
   act(CY.guard, t, { expr: t < K.shrugged ? 'neutral' : t < K.americans ? 'smug' : t < K.strong ? 'smug' : 'proud', pose: t < K.shrugged ? 'hips' : t < K.americans ? 'shrug' : t < K.strong ? 'idle' : 'flex', talk: [[K.americans, wend('hook.b', 'strong')]], gaze: 'R', hop: { t0: K.strong, h: .04 } });
   act(CY.cyc1, t, { expr: 'shocked', pose: 'cheeks', gaze: 'R' }); act(CY.cyc2, t, { expr: t < K.strong ? 'suspicious' : 'surprised', pose: 'idle', gaze: 'R' });
@@ -261,7 +263,7 @@ shot(K.guard - .14, (T, t) => {
 
 // 5) "The tank was rubber." — MACRO on the tank's flank: a GI pokes it, the whole thing wobbles like jelly.
 shot(K.reveal - .14, (T, t) => {
-  reset(t, 'day', [L0.x, 0, L0.z]); CY.liftTank.userData.wobble(t, K.rubber - .05, 1.8);
+  reset(t, 'morning', [L0.x, 0, L0.z]); CY.liftTank.userData.wobble(t, K.rubber - .05, 1.8);
   CY.lifters.forEach((c, i) => { c.position.set(L0.x - 3.6 + i * 1.6, 0, L0.z - 2.3 - (i % 2) * .4); act(c, t, { expr: t < K.rubber ? 'smug' : ['laugh', 'happy', 'laugh', 'excited'][i], pose: i % 2 ? 'hips' : 'idle', lod: true, gaze: 'R' }); });
   CY.guard.position.set(L0.x + 2.0, 0, L0.z + 2.1); act(CY.guard, t, { expr: t < K.rubber ? 'smug' : 'laugh', pose: t < K.rubber - .12 ? 'idle' : 'point', gaze: 'L' });
   const rig = dollyS({ pos: [4.6, 1.45, -3.9], look: [.4, 1.15, -8.0], fov: 42 }, 1.15, 1.4);
@@ -388,7 +390,7 @@ shot(K.actors - .12, (T, t) => {
   VI.locals.forEach((c, i) => act(c, t, { expr: ['surprised', 'suspicious', 'happy'][i], pose: i ? 'idle' : 'cheeks', gaze: 'R', lean: { deg: -6, t0: K.loudly + i * .1, dur: .3 }, lod: true }));
   VI.walkers.forEach(c => { const u = c.userData, x = ((u.ph + u.v * u.dir * t) % 80 + 80) % 80 - 40; act(c, t, { walk: { from: [x - u.dir * u.v * .05, u.lane], to: [x, u.lane], t0: t - .05, t1: t, cadence: 1.9 }, expr: 'happy', lod: true, blinkMode: 'lite' }); });
   const rig = DR.arcMove({ pos: W(VILLAGE, -.6, 1.65, 1.4).toArray(), look: W(VILLAGE, -.9, 1.5, -3.6).toArray(), fov: 42 }, { pos: W(VILLAGE, -1.0, 1.6, .6).toArray(), look: W(VILLAGE, -1.0, 1.55, -3.6).toArray(), fov: 40 }, { arc: .6, rise: 0, dur: 2.8 });
-  runCam(rig, T, [VI.general], { x: [.15, .85], y: [.08, .7] }); post(t, 'cafe'); return { focus: 5.4, fx: VIL_FX };
+  runCam(rig, T, [VI.general, VI.spy], { x: [.08, .92], y: [.08, .72] }); post(t, 'cafe'); return { focus: 5.4, fx: VIL_FX };
 }, { name: 'cafe', fx: 'night' });
 
 // 17) "From Normandy to the Rhine, they staged more than twenty shows." — PAPER map, red route, pins pop.
@@ -444,7 +446,7 @@ shot(K.whileW - .12, (T, t) => {
 
 // 23) "Their tricks may have saved thousands of lives." — the camp cheers; revolve; hearts + confetti.
 shot(K.saved0 - .12, (T, t) => {
-  reset(t, 'day', [0, 0, -14]); CY.liftTank.visible = false; CO.army.forEach(o => o.visible = true); DR.crowdAct(act, CY.cheer.slice(0, 13), t, { expr: ['excited', 'laugh', 'happy', 'proud'], cheer: true, poses: ['raise', 'raise', 'fists', 'raise', 'clap'] });
+  reset(t, 'golden', [0, 0, -14]); CY.liftTank.visible = false; CO.army.forEach(o => o.visible = true); DR.crowdAct(act, CY.cheer.slice(0, 13), t, { expr: ['excited', 'laugh', 'happy', 'proud'], cheer: true, poses: ['raise', 'raise', 'fists', 'raise', 'clap'] });
   act(CY.sarge, t, { expr: 'proud', pose: 'salute' }); CY.sarge.position.set(-1, 0, -10.5);
   CY.cheer.forEach(c => { if (c.role0 === 'radioman') c.role = 'gi2'; }); tossHelmets(t);
   const rig = DR.revolve(V(-1, 0, -14), { r: 11, r1: 7.5, h: 1.3, h1: 2.2, a0: -.3, a1: .3, fov: 52, dur: 2.6, lookY: 2.0 });
