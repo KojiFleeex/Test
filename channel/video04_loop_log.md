@@ -8,6 +8,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 2 | 01:55 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
 | 3 | 02:55 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5+** |
 | 4 | 02:13 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5** |
+| 5 | 02:36 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -39,3 +40,8 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - Props have to hang on the hand anchors; otherwise they float.
 - Zed's arms don't reach over his head. For lifts, use cartoon stretch of the arm chain.
 - Effects such as shrinking only work if the character is visible in the frame.
+
+## Round 5: Learning
+- The scale ladder (cereal box, toaster, fruit bowl in one shot) makes the shrinking readable: world building +1.
+- The critiques kept contradicting each other (cards 56 % → 35 %), so the overall score stagnated. There is now a fixed rule book (`video04_RULES.md`) with number ranges that both the builder and the critic follow.
+- A lift has to happen on screen: anticipation, push, overshoot. Arm stretch of at most 130 %, with bent elbows.
