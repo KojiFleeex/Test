@@ -1,0 +1,502 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:in",
+   "off": -0.2,
+   "sfx": "murmur",
+   "gain": 0.22,
+   "_why": "street crowd bed",
+   "dur": 5.6
+  },
+  {
+   "word": "hook.a:sixty",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "CHICAGO 1860 label"
+  },
+  {
+   "word": "hook.a:lifted",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.4,
+   "_why": "jackscrews creak",
+   "dur": 1.6
+  },
+  {
+   "word": "hook.a:buildings",
+   "off": 0.4,
+   "sfx": "press",
+   "gain": 0.3,
+   "_why": "",
+   "dur": 1.2
+  },
+  {
+   "word": "hook.a:air",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "crane up the facade",
+   "dur": 1.0
+  },
+  {
+   "word": "hook.a:inside",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "teacup clink"
+  },
+  {
+   "word": "hook.a:inside",
+   "off": 0.15,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": "guest chuckles"
+  },
+  {
+   "word": "set.a:the",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.45,
+   "_why": "camera flies off over the roofs"
+  },
+  {
+   "word": "set.a:swamp",
+   "off": 0.0,
+   "sfx": "bubbles",
+   "gain": 0.35,
+   "_why": "swamp"
+  },
+  {
+   "word": "set.a:swamp",
+   "off": 0.05,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "set.b:the",
+   "off": -0.3,
+   "sfx": "whoosh_down",
+   "gain": 0.4,
+   "_why": "dive into the street"
+  },
+  {
+   "word": "set.b:mud",
+   "off": 0.0,
+   "sfx": "bubbles",
+   "gain": 0.4,
+   "_why": "mud squelch"
+  },
+  {
+   "word": "set.b:mud",
+   "off": 0.2,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": "stuck man"
+  },
+  {
+   "word": "set.b:sewage",
+   "off": 0.0,
+   "sfx": "bubbles",
+   "gain": 0.3,
+   "_why": "slurp"
+  },
+  {
+   "word": "set.b:drain",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.25,
+   "_why": "sigh"
+  },
+  {
+   "word": "sewer.a:so",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.3,
+   "_why": "pipe rolls",
+   "dur": 1.6
+  },
+  {
+   "word": "sewer.a:pipes",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "sewer.a:top",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.5,
+   "_why": "pipe drops in place"
+  },
+  {
+   "word": "sewer.a:top",
+   "off": 0.05,
+   "sfx": "clunk",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "sewer.a:tons",
+   "off": -0.05,
+   "sfx": "rubble",
+   "gain": 0.45,
+   "_why": "carts dump dirt"
+  },
+  {
+   "word": "sewer.a:tons",
+   "off": 0.2,
+   "sfx": "rubble",
+   "gain": 0.45,
+   "_why": "carts dump dirt"
+  },
+  {
+   "word": "sewer.a:tons",
+   "off": 0.45,
+   "sfx": "rubble",
+   "gain": 0.45,
+   "_why": "carts dump dirt"
+  },
+  {
+   "word": "sewer.a:buried",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "fill rises",
+   "dur": 1.4
+  },
+  {
+   "word": "sewer.a:dirt",
+   "off": 0.0,
+   "sfx": "thud",
+   "gain": 0.4,
+   "_why": "level reached"
+  },
+  {
+   "word": "stairs.a:problem",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "on along the street"
+  },
+  {
+   "word": "stairs.a:higher",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "stairs.a:doors",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "man looks up at the street"
+  },
+  {
+   "word": "stairs.a:people",
+   "off": 0.0,
+   "sfx": "steps",
+   "gain": 0.35,
+   "_why": "down the steps",
+   "dur": 2.2
+  },
+  {
+   "word": "stairs.a:climbed",
+   "off": 0.2,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "",
+   "dur": 1.6
+  },
+  {
+   "word": "stairs.a:block",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.25,
+   "_why": "puffing"
+  },
+  {
+   "word": "up.a:so",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.35,
+   "_why": "tilt up the block",
+   "dur": 1.2
+  },
+  {
+   "word": "up.a:up",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "lake.a:lake",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": "to the block"
+  },
+  {
+   "word": "lake.a:hundreds",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "600 MEN",
+   "dur": 0.5
+  },
+  {
+   "word": "lake.a:thousands",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "6,000",
+   "dur": 0.6
+  },
+  {
+   "word": "lake.a:jackscrews",
+   "off": 0.1,
+   "sfx": "clunk",
+   "gain": 0.35,
+   "_why": "jacks"
+  },
+  {
+   "word": "lake.b:whistle",
+   "off": 0.0,
+   "sfx": "whistle",
+   "gain": 0.55,
+   "_why": "foreman whistle",
+   "dur": 0.55
+  },
+  {
+   "word": "lake.b:turn",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.5,
+   "_why": "every jack turns at once",
+   "dur": 0.45
+  },
+  {
+   "word": "lake.b:turn",
+   "off": 0.05,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "lake.b:again",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.5,
+   "_why": "every jack turns at once",
+   "dur": 0.45
+  },
+  {
+   "word": "lake.b:again",
+   "off": 0.05,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "lake.b:again#2",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.5,
+   "_why": "every jack turns at once",
+   "dur": 0.45
+  },
+  {
+   "word": "lake.b:again#2",
+   "off": 0.05,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "lake.c:five",
+   "off": 0.0,
+   "sfx": "clockspin",
+   "gain": 0.4,
+   "_why": "time-lapse",
+   "dur": 2.4
+  },
+  {
+   "word": "lake.c:five",
+   "off": 0.2,
+   "sfx": "press",
+   "gain": 0.35,
+   "_why": "jacks grind",
+   "dur": 2.2
+  },
+  {
+   "word": "lake.c:four",
+   "off": 0.0,
+   "sfx": "pop_big",
+   "gain": 0.4,
+   "_why": "+4 FT 8 IN"
+  },
+  {
+   "word": "lake.c:four",
+   "off": 0.15,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "crowd cheers"
+  },
+  {
+   "word": "lake.c:shops",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.35,
+   "_why": "shop bell"
+  },
+  {
+   "word": "lake.c:closed",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.3,
+   "_why": "OPEN"
+  },
+  {
+   "word": "hotel.a:next",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "on to the hotel"
+  },
+  {
+   "word": "hotel.a:giant",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "worm-eye tilt",
+   "dur": 1.0
+  },
+  {
+   "word": "hotel.a:they",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.45,
+   "_why": "hotel jacks",
+   "dur": 1.8
+  },
+  {
+   "word": "hotel.a:guests",
+   "off": 0.0,
+   "sfx": "clink",
+   "gain": 0.35,
+   "_why": "teacup"
+  },
+  {
+   "word": "hotel.a:inside",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "hotel.b:supposedly",
+   "off": -0.1,
+   "sfx": "whoosh_down",
+   "gain": 0.3,
+   "_why": "down to the door"
+  },
+  {
+   "word": "hotel.b:noticed",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "hotel.b:steps",
+   "off": 0.0,
+   "sfx": "press",
+   "gain": 0.3,
+   "_why": "",
+   "dur": 1.0
+  },
+  {
+   "word": "hotel.b:steeper",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.35,
+   "_why": "gulp"
+  },
+  {
+   "word": "pull.a:one",
+   "off": -0.1,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "pull.a:pullman",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": "name"
+  },
+  {
+   "word": "pull.a:rich",
+   "off": -0.3,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "swing to the rail yard"
+  },
+  {
+   "word": "pull.a:sleeping",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "car reveal"
+  },
+  {
+   "word": "end.a:chicago",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.35,
+   "_why": "crane up",
+   "dur": 2.0
+  },
+  {
+   "word": "end.a:climbed",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "end.a:it",
+   "off": 0.1,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "end sting"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_old_marvel_player_piano_rtb45_bed61.flac",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 4,
+  "tail_db": 4,
+  "fade_out": 0.4,
+  "hpf": 140,
+  "peq": [
+   [
+    2500,
+    3,
+    0.8
+   ]
+  ],
+  "level": 0.3,
+  "_why": "S10: 'MM Project - 3 Old Marvel Player Piano' by RTB45 (CC BY 4.0, freesound 368760) - saloon piano for 1860s Chicago, bright and bouncy."
+ }
+}

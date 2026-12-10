@@ -196,13 +196,13 @@ export function makeCity(THREE, core, seed = 11) {
   }); }
 
   // a whole street side of joined buildings between x0..x1 (local frame of `parent`), facades toward +z (side 1) or -z
-  function row(parent, { x0 = -40, x1 = 40, z = 0, side = 1, floors = [5, 6], styles = ['haussmann'], d = 12, gaps = [], shops = [], sd = 1, minW = 8, maxW = 13, skip = null } = {}) {
+  function row(parent, { x0 = -40, x1 = 40, z = 0, side = 1, floors = [5, 6], styles = ['haussmann'], d = 12, gaps = [], shops = [], sd = 1, minW = 8, maxW = 13, skip = null, roof = 'mansard' } = {}) {
     const r = rng(sd * 13 + 5), out = []; let x = x0, i = 0;
     while (x < x1 - 4) {
       const w = Math.min(x1 - x, minW + r() * (maxW - minW)), cx = x + w / 2;
       if (!(skip && skip(cx, w)) && !gaps.some(([a, b]) => cx > a && cx < b)) {
         const st = styles[Math.floor(r() * styles.length)], fl = floors[0] + Math.floor(r() * (floors[1] - floors[0] + 1));
-        out.push(building(parent, { x: cx, z, ry: side > 0 ? 0 : PI, w: w - .05, d, floors: fl, style: st, shop: shops[i] ?? undefined, sd: sd * 100 + i }));
+        out.push(building(parent, { x: cx, z, ry: side > 0 ? 0 : PI, w: w - .05, d, floors: fl, style: st, shop: shops[i] ?? undefined, sd: sd * 100 + i, roof: typeof roof === 'function' ? roof(r) : roof }));
       }
       x += w; i++;
     }

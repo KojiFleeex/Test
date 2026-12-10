@@ -1,0 +1,5 @@
+The City That Lifted Itself — credits
+Voice: Google Gemini TTS (voice "Algenib").
+Music: "MM Project - 3 Old Marvel Player Piano" by RTB45 — https://freesound.org/s/368760/ — CC BY 4.0.
+SFX: synthesized in-house (engine/sfx2.py).
+Sources: https://en.wikipedia.org/wiki/Raising_of_Chicago ; https://en.wikipedia.org/wiki/Tremont_House_(Chicago) ; https://encyclopedia.chicagohistory.org/pages/3292.html

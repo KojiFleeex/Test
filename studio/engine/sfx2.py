@@ -412,6 +412,15 @@ def sfx(name, dur=None, seed=0):
         x = verb(x, .22, .45, 3000, rng)[: len(t)]
         return _finish(x, name, lpf=6000, harsh_cut=-5, fade_out=.1)
 
+    if name == "whistle":  # pea whistle (foreman): ~2.9 kHz tone, fast pea trill (FM + AM ~28 Hz), breathy attack
+        n = dur or .6
+        tt = _t(n); trill = np.sin(2 * np.pi * 28 * tt)
+        f = 2900 * rng.uniform(.98, 1.02) + 120 * trill
+        x = chirp(f) * (.75 + .25 * trill) + .25 * chirp(2 * f)
+        x += .12 * bp(white(_N(n), rng), 2200, 5000)
+        x *= adsr(n, .02, 9.0) * np.clip((n - tt) / .08, 0, 1)
+        x = verb(x, .15, .4, 7000, rng)[: _N(n)]
+        return _finish(x, name, lpf=9000, fade_out=.05)
     if name == "ting":  # small glass bead / rim: modal synthesis, inharmonic partials, short decay
         n = .9
         f0 = 1960 * rng.uniform(.98, 1.02)
