@@ -19,6 +19,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const put = (g, o, x, y, z, ry = 0, s = 1) => { o.position.set(x, y, z); o.rotation.y = ry; if (s !== 1) o.scale.setScalar(s); g.add(o); return o; };
   const noInk = o => { o.userData.noOutline = true; return o; };
   const rng = sd => () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const jit0 = g => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, p.getY(i) + Math.sin(p.getX(i) * .7) * .25 + Math.sin(p.getX(i) * 1.9) * .12); g.computeVertexNormals(); return g; };
   const sets = {}; const grp = (name, at) => { const g = new THREE.Group(); g.position.set(...at); scene.add(g); sets[name] = g; return g; };
   const items = []; const anim = (o, fn) => { items.push({ o, fn }); return o; };
 
@@ -96,6 +97,8 @@ export function buildSets({ THREE, scene, core, TX }) {
   N.grass(farm, { n: 7000, area: [-70, 9, 70, 60], h: [.18, .32], colors: ['#C8A858', '#B89848', '#D4B868'], blades: 4, exclude: onTrack });
   N.rocks(farm, { n: 40, area: [-60, 8, 60, 50], size: [.12, .35], colors: ['#A86A44', '#B87A50', '#9A6040'], exclude: onTrack });
   N.bushes(farm, { n: 30, area: [-80, 10, 80, 70], size: [.4, .9], colors: ['#8A9A6A', '#7A8A5E', '#9AA878'], exclude: onTrack });
+  // the CREST the emu army rises over (hook): a low dune bank north of the crew
+  { const r = jit0(new THREE.BoxGeometry(90, 2.4, 3.2, 24, 1, 2)); const m = mesh(farm, r, MF('#D2AA52'), 0, 0, -71.6); m.receiveShadow = true; }
   // red dirt track
   const dirt = MF('#B8683C'); { const tr = noInk(mesh(farm, new THREE.PlaneGeometry(200, 4.4), dirt, 0, .04, 6, false)); tr.rotation.x = -PI / 2; tr.receiveShadow = true;
     const dr = noInk(mesh(farm, new THREE.PlaneGeometry(4, 16), dirt, -14, .045, 14, false)); dr.rotation.x = -PI / 2; dr.receiveShadow = true; }

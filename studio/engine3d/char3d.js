@@ -84,7 +84,7 @@ export function makeChar3D(THREE, core = {}) {
     shrug: { L: A(.35, .45, 1.55, -1.25), R: A(.35, .45, 1.55, -1.25) },
     cheeks: { L: A(1.25, .32, 2.45, .55), R: A(1.25, .32, 2.45, .55) },
     think: { L: A(.75, .15, 1.6, 1.0), R: A(1.05, .2, 2.4, .7) },
-    salute: { L: IDLE, R: A(.55, 1.35, 2.25, -.35) },
+    salute: { L: IDLE, R: A(.3, 2.35, 2.4, 1.55) },
     aim: { L: A(1.42, -.3, .35, .2), R: A(1.15, .08, 1.05, .35) },
     hold: { L: A(.95, .12, 1.0, .5), R: A(.95, .12, 1.0, .5) },
     carry: { L: A(.6, .2, 1.8, .4), R: A(.6, .2, 1.8, .4) },
@@ -259,6 +259,7 @@ export function makeChar3D(THREE, core = {}) {
     R.legL.hip.rotation.z = s.legs === 'wide' ? .14 : .02; R.legR.hip.rotation.z = s.legs === 'wide' ? -.14 : -.02;
     R.legL.ank.rotation.x = -knL * .4 + (thL - knL) * 0; R.legR.ank.rotation.x = -knR * .4;
     setArm(R.armL, 1, aL); setArm(R.armR, -1, aR);
+    { const kS = (pk.cur === 'salute' ? kb : 0) + (pk.prev === 'salute' && pk.cur !== 'salute' ? 1 - kb : 0); R.armR.sh.scale.set(1, 1 + .32 * Math.max(0, Math.min(1, kS)), 1); }
     c.position.y = (s.y ?? c.userData.baseY ?? 0) + dy; c.scale.set(sx, sy, sx);
     if (R.blob) { R.blob.position.y = .012 - dy; R.blob.scale.setScalar(1 - Math.min(.5, dy * 1.2)); }
     // --- head: gaze / nod / talk bob ---
