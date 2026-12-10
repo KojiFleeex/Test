@@ -111,7 +111,7 @@ function reset(t, light, at = null) {
   for (const c of CARDS) { c.visible = false; c.position.copy(c.home); c.rotation.set(0, 0, 0); c.scale.set(1, 1, 1); c.fixedYaw = null; c.role = c.role0; c.userData.noBlob = false;
     c.material.color.setRGB(1.04 * L.tint[0], 1.04 * L.tint[1], 1.04 * L.tint[2]); c.renderOrder = 0; c.material.depthTest = true; }
   HP.forEach(o => o.visible = false); mask.visible = false; hideHelmets();
-  keyL.intensity = 0; bloom.strength = .38; bloom.threshold = .92; bloom.radius = .6;
+  keyL.intensity = 0; keyL.distance = 10; keyL.color.set('#FFC880'); bloom.strength = .38; bloom.threshold = .92; bloom.radius = .6;
   CY.liftTank.position.set(tankHome.x, 0, tankHome.z); CY.liftTank.rotation.copy(tankRot); CY.liftTank.scale.setScalar(1); CY.liftTank.userData.ao.visible = true; CY.liftTank.scale.setScalar(1); CY.liftTank.userData.inflate(1); CY.liftTank.userData.wobble(0, -9);
   CO.inflTank.userData.inflate(1); CO.inflTank.userData.wobble(0, -9); CO.popTruck.visible = CO.popCannon.visible = false;
   CO.army.forEach(o => { o.userData.wobble?.(0, -9); }); CO.tracks.userData.reveal(1); CO.dozer.position.set(-34, 0, 14);
@@ -182,10 +182,10 @@ VFX.label(K.trucks + .05, W(CAMP, -14.5, 4.2, -1.5), '+ TRUCKS', { ss: 10, size:
 VFX.label(K.cannons + .05, W(CAMP, -5.2, 3.0, -1.2), '+ CANNONS', { ss: 10, size: .7, dur: .8, color: '#FFE14A', group: 'pop2' });
 VFX.dustTrail(K.then, K.after, t => dozerAt(t).p, { group: 'dozer' });
 VFX.label(K.fake + .05, W(ARMY, 0, 5, 0), 'FAKE TRACKS', { ss: 10, size: .7, dur: 1.0, color: '#FFE14A', group: 'dozer' });
-for (let i = 0; i < 7; i++) VFX.ringPulse(K.speakers + i * .35, V(-9.2, 3.0, -14.7), { size: 4 + i, color: '#9AD8FF', group: 'night1' });
+for (let i = 0; i < 7; i++) VFX.ringPulse(K.speakers + i * .35, V(-9.2, 3.0, -14.7), { size: 4.5 + i * 1.2, color: '#D8F4FF', group: 'night1' });
 VFX.label(K.engines, V(-8.5, 4.4, -15), 'VROOOM', { ss: 10, size: .7, dur: .9, color: '#FFB84A', group: 'horn' });
 VFX.label(K.bridge, V(-8.5, 5.2, -15), 'CLANG! BANG!', { ss: 10, size: .6, dur: 1.0, color: '#FFFFFF', group: 'horn' });
-for (let i = 0; i < 5; i++) VFX.ringPulse(K.recorded + i * .3, V(-9.2, 3.0, -14.7), { size: 3 + i * 1.5, color: '#9AD8FF', group: 'horn' });
+for (let i = 0; i < 5; i++) VFX.ringPulse(K.recorded + i * .3, V(-9.2, 3.0, -14.7), { size: 3.5 + i * 1.6, color: '#D8F4FF', group: 'horn' });
 for (let i = 0; i < 5; i++) VFX.ringPulse(K.loud + i * .35, V(-8.4, 3, -15.2), { size: 14 + i * 5, dur: .9, color: '#9AD8FF', group: 'scout' });
 VFX.label(K.loud, V(-58, 3.4, 30), '', { ss: 10, count: [0, 15], suffix: ' MILES', size: .8, dur: K.miles - K.loud + 1.0, countDur: K.fifteen - K.loud + .05, color: '#FFE14A', group: 'scout' });
 VFX.emphasis(K.loud, V(-58.5, 2.3, 31.6), 'sweat', { size: .3, dur: 1.0, group: 'scout' });
@@ -198,7 +198,7 @@ VFX.label(K.rhine2 - .2, W(RHINE, 0, 14, -39), 'THE RHINE', { ss: 10, size: .8, 
 VFX.label(K.faked2 + .28, W(RHINE, 0, 6, 14), '2 DIVISIONS', { ss: 10, size: .75, dur: 1.2, color: '#FFE14A', group: 'rhine2' });
 VFX.emphasis(K.defenses + .2, W(RHINE, 11.3, 4.6, -79.4), 'question', { size: .45, dur: .9, group: 'guns' });
 VFX.label(K.balloons, W(RHINE, 10.8, 4.8, -76), 'BALLOONS?!', { ss: 10, size: 1.0, dur: 1.0, color: '#FF4A3A', group: 'guns' });
-VFX.label(K.real, W(RHINE, 128, 3.4, -24), 'THE REAL ARMY →', { ss: 10, size: .8, dur: 1.4, color: '#7CFF6A', group: 'boats' });
+VFX.label(K.real, W(RHINE, 128, 3.4, -24), 'THE REAL ARMY →', { ss: 10, size: .8, dur: 1.0, color: '#7CFF6A', group: 'boats' });
 VFX.iconPop(K.light + .05, W(RHINE, 134, 2.6, -26), 'check', { size: .45, dur: 1.0, group: 'boats' });
 for (let i = 0; i < 6; i++) VFX.iconPop(K.thousands + i * .08, V(-6 + i * 2.2, 3.2 + (i % 2) * .4, -14), 'heart', { size: .35, dur: 1.2, rise: 1.2, group: 'cheer' });
 VFX.confetti(K.saved, V(0, 6, -14), { n: 50, group: 'cheer' });
@@ -242,8 +242,8 @@ shot(K.saw - .12, (T, t) => {
 // 3) "...a forty-ton tank." — LOW HERO under the tank: sky, sun, four grinning GIs holding it like a sofa.
 shot(K.forty - .15, (T, t) => {
   reset(t, 'day', [L0.x, 0, L0.z]); lifters(t, { expr: ['laugh', 'proud', 'excited', 'smug'], hop: K.forty + .1 });
-  const rig = DR.arcMove({ pos: [-2.2, .8, 2.0], look: [-1, 1.7, -9.5], fov: 60 }, { pos: [-1.3, .75, 1.6], look: [-1, 1.8, -9.5], fov: 58 }, { arc: .4, rise: 0, dur: 1.4 });
-  runCam(rig, T, CY.lifters, { x: [.05, .95], y: [.12, .7], maxFov: 62, extra: [V(L0.x - 3, 3.0, L0.z), V(L0.x + 3, 3.0, L0.z)], extraW: 1 }, t, { t0: K.forty, amount: .18 }); post(t, 'hook3'); return { focus: 11, fx: DAY_FX };
+  const rig = DR.arcMove({ pos: [6.6, .65, -7.4], look: [-1, 1.9, -9.6], fov: 54 }, { pos: [5.8, .6, -7.8], look: [-1, 2.0, -9.6], fov: 52 }, { arc: .4, rise: 0, dur: 1.4 });
+  runCam(rig, T, CY.lifters, { x: [.05, .95], y: [.12, .7], maxFov: 62, extra: [V(L0.x - 3, 3.0, L0.z), V(L0.x + 3, 3.0, L0.z)], extraW: 1 }, t, { t0: K.forty, amount: .18 }); post(t, 'hook3'); return { focus: 4.6, fx: DAY_FX };
 }, { name: 'hook3' });
 
 // 4) "The guard just shrugged: 'Americans are very strong.'" — guard MCU, the cyclists' heads in the foreground.
@@ -305,7 +305,7 @@ shot(K.job0 - .12, (T, t) => {
 // 10) "Overnight they pumped up tanks, trucks and cannons," — DUSK, low by the compressor: the flat tank grows.
 const inflK = t => clamp((t - K.pumped + .1) / (K.cannons - K.pumped + .5));
 shot(K.overnight - .12, (T, t) => {
-  reset(t, 'dusk', CAMP); const u0 = inflK(t), k = u0 < 1 ? Math.min(1.12, ease(u0) * (1 + .12 * Math.sin(u0 * PI))) : 1; CO.inflTank.userData.inflate(k); if (k >= 1) CO.inflTank.userData.wobble(t, K.cannons + .4, .8);
+  reset(t, 'dusk', CAMP); keyL.position.copy(W(CAMP, -8.5, 3.2, -2.5)); keyL.intensity = 6; keyL.distance = 14; const u0 = inflK(t), k = u0 < 1 ? Math.min(1.12, ease(u0) * (1 + .12 * Math.sin(u0 * PI))) : 1; CO.inflTank.userData.inflate(k); if (k >= 1) CO.inflTank.userData.wobble(t, K.cannons + .4, .8);
   CY.designer.position.copy(V(-7.0, 0, -2.0));
   [[CO.popTruck, K.trucks], [CO.popCannon, K.cannons]].forEach(([o, k0]) => { const u = clamp((t - k0 + .05) / .35); o.visible = u > 0; o.scale.set(1 + .1 * Math.sin(u * PI), Math.max(.02, ease(u) * (1 + .25 * Math.sin(u * 9) * (1 - u))), 1 + .1 * Math.sin(u * PI)); }); act(CY.designer, t, { expr: t < K.tanks ? 'determined' : 'excited', pose: t < K.tanks ? 'hold' : 'raise', pump: { hz: 2 }, gaze: 'L' });
   CY.campers.slice(0, 3).forEach((c, i) => { c.position.copy(V(-7.8 + i * 1.2, 0, -7.2 + i * .3)); act(c, t, { expr: ['excited', 'laugh', 'happy'][i], pose: t < K.trucks ? 'idle' : 'clap', pump: { hz: 2.2 }, hop: { t0: K.cannons + i * .07, h: .05 }, lod: true }); });
@@ -334,7 +334,7 @@ shot(K.then - .12, (T, t) => {
 
 // 12) "After dark, giant speakers on half-tracks blasted..." — NIGHT, LOW HERO on the sound truck against the stars.
 shot(K.after - .12, (T, t) => {
-  reset(t, 'night', [-8, 0, -15]); keyL.position.set(-6.5, 1.6, -12.5); keyL.intensity = 3;
+  reset(t, 'night', [-8, 0, -15]); keyL.position.set(-6.4, 3.6, -13.2); keyL.intensity = 7; keyL.distance = 9; keyL.color.set('#FFD8A0');
   const on = t > K.blasted; CO.half.userData.horns.forEach((h, i) => { h.position.y = 2.55 + i * .02 + (on ? Math.sin(t * 60 + i) * .02 : 0); });
   act(CY.halfGI, t, { expr: t < K.blasted ? 'determined' : 'excited', pose: t < K.blasted - .1 ? 'hold' : 'point', gaze: 'U', hop: { t0: K.blasted, h: .05 } });
   act(CY.halfGI2, t, { expr: t < K.blasted ? 'neutral' : 'scared', pose: t < K.blasted ? 'idle' : 'cheeks', shake: { t0: K.blasted, t1: K.blasted + .8, amp: .012 } });
@@ -422,7 +422,7 @@ shot(K.germans - .12, (T, t) => {
 // 21) "...to face the balloons," — over the scouts' shoulders: the guns swing round toward the fake army.
 shot(K.defenses - .1, (T, t) => {
   reset(t, 'rhine', W(RHINE, 5, 0, -74).toArray());
-  RH.guns.forEach((g, i) => g.rotation.y = -PI / 2 + (1 - ease(clamp((t - K.defenses - i * .12) / .8))) * 1.05);
+  RH.guns.forEach((g, i) => g.rotation.y = -PI / 2 + (1 - ease(clamp((t - K.defenses + .05 - i * .1) / .6))) * 1.5);
   RH.scouts.forEach((c, i) => { c.position.set(i ? 12.3 : 10.1, SETS.RY(0, -79.4) + .1, i ? -79.2 : -79.6); act(c, t, { expr: t < K.balloons ? 'determined' : i ? 'excited' : 'smug', pose: i ? 'point' : 'hold', gaze: 'L', lod: false }); });
   const rig = DR.arcMove({ pos: W(RHINE, 11.4, 3.9, -84).toArray(), look: W(RHINE, 9, 2.7, -70).toArray(), fov: 44 }, { pos: W(RHINE, 10.8, 3.8, -83).toArray(), look: W(RHINE, 7, 2.6, -62).toArray(), fov: 42 }, { arc: -.4, rise: 0, dur: 1.6 });
   runCam(rig, T, RH.scouts, { x: [.06, .94], y: [.1, .72], maxFov: 62 }); post(t, 'guns'); return { focus: 8, fx: DAWN_FX };
@@ -435,16 +435,16 @@ shot(K.whileW - .12, (T, t) => {
   RH.boats.forEach((b, i) => { b.position.set(boatX(i, t), -.25 + Math.sin(t * 2 + i) * .04, -20 - i * 6 - (t - K.whileW) * 3.2); b.rotation.z = Math.sin(t * 1.6 + i) * .03;
     b.userData.crew.forEach((c, k) => act(c, t, { expr: t < K.light ? ['worried', 'neutral', 'worried'][k] : ['happy', 'proud', 'excited'][k], pose: t < K.light ? (k === 1 ? 'point' : k === 0 ? 'shush' : 'hold') : 'raise', pump: { hz: 2 }, lod: true })); });
   const rig = DR.follow(t2 => W(RHINE, boatX(0, t2), 0, -20 - (t2 - K.whileW) * 3.2), K.whileW - .12, { offset: [-8.5, 2.6, 6.5], offset1: [-4.5, 1.8, 8], look: [0, 1.1, -3], fov: 46, lead: .2, dur: 3 });
-  runCam(rig, T, RH.boats[0].userData.crew, { x: [.05, .95], y: [.1, .74] }); post(t, 'boats'); return { focus: 8, fx: { fog: { color: '#D8E0E8', density: .004, start: 10, max: .35, skyFog: 0 }, dof: { enabled: false } } };
+  runCam(rig, T, RH.boats[0].userData.crew, { x: [.2, .8], y: [.25, .74] }); post(t, 'boats'); return { focus: 8, fx: { fog: { color: '#D8E0E8', density: .004, start: 10, max: .35, skyFog: 0 }, dof: { enabled: false } } };
 }, { name: 'boats' });
 
 // 23) "Their tricks may have saved thousands of lives." — the camp cheers; revolve; hearts + confetti.
 shot(K.saved0 - .12, (T, t) => {
-  reset(t, 'day', [0, 0, -14]); CY.liftTank.visible = false; CO.army.forEach(o => o.visible = true); DR.crowdAct(act, CY.cheer.slice(0, 13), t, { expr: ['excited', 'laugh', 'happy', 'proud'], cheer: true });
+  reset(t, 'day', [0, 0, -14]); CY.liftTank.visible = false; CO.army.forEach(o => o.visible = true); DR.crowdAct(act, CY.cheer.slice(0, 13), t, { expr: ['excited', 'laugh', 'happy', 'proud'], cheer: true, poses: ['raise', 'raise', 'fists', 'raise', 'clap'] });
   act(CY.sarge, t, { expr: 'proud', pose: 'salute' }); CY.sarge.position.set(-1, 0, -10.5);
   CY.cheer.forEach(c => { if (c.role0 === 'radioman') c.role = 'gi2'; }); tossHelmets(t);
   const rig = DR.revolve(V(-1, 0, -14), { r: 11, r1: 7.5, h: 1.3, h1: 2.2, a0: -.3, a1: .3, fov: 52, dur: 2.6, lookY: 2.0 });
-  runCam(rig, T, [CY.sarge], { x: [.05, .95], y: [.08, .74] }); post(t, 'cheer'); return { focus: 6, fx: { ...DAY_FX, dof: { farK: .2, maxBlur: 6 } } };
+  runCam(rig, T, [CY.sarge], { x: [.2, .8], y: [.1, .72] }); post(t, 'cheer'); return { focus: 6, fx: { ...DAY_FX, dof: { farK: .2, maxBlur: 6 } } };
 }, { name: 'cheer' });
 
 // tossed helmets (cheer): 5 olive half-domes fly up on "saved" and fall back (deterministic arcs)
@@ -470,7 +470,7 @@ shot(K.turns - .12, (T, t) => {
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.really ? 'determined' : t < K.strong2 ? 'smug' : 'proud', pose: 'raise', gaze: 'D', hop: { t0: K.strong2, h: .03 }, shake: { t0: K.turns, t1: K.really, amp: .006 } });
   CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .03, -6.9); CY.liftTank.rotation.set(0, .1, Math.sin(t * 2.4) * .03);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
-  const rig = dollyS({ pos: [-1.2, 1.0, 1.4], look: [-1, 1.7, -6.5], fov: 52 }, 1.22, 2.8);
+  const rig = dollyS({ pos: [-1.1, 1.15, -2.0], look: [-1, 1.75, -6.5], fov: 54 }, 1.15, 2.8);
   runCam(rig, T, [CY.guard], { x: [.1, .9], y: [.1, .74], maxFov: 60, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); post(t, 'end1'); return { focus: 6.6, fx: DAY_FX };
 }, { name: 'end1' });
 
@@ -479,20 +479,20 @@ shot(K.just - .1, (T, t) => {
   reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
   CY.liftTank.userData.ao.visible = false; const x8 = clamp((t - K.not + .05) / .9), k = x8 < .65 ? 1 - .92 * ease(x8 / .65) : .08 - .08 * bounce((x8 - .65) / .35); CY.liftTank.userData.inflate(Math.max(.06, k)); if (t < K.not - .05) CY.liftTank.userData.wobble(t, K.not - .4, 1.6);
   const wob = (1 - k) * Math.sin((t - K.not) * 18) * Math.exp(-Math.max(0, t - K.not - .3) * 3) * .06, sc = lerp(.13, 1, Math.pow(k, .7)), land = t - (K.not + .62), sq = land > 0 && land < .4 ? 1 + .35 * Math.sin(land / .4 * PI) * (1 - land / .4) : 1;
-  CY.liftTank.scale.set(sc * sq, sc / sq, sc * sq); CY.liftTank.position.set(-1, lerp(1.83, 1.62, k), lerp(-6.5, -6.55, k)); CY.liftTank.rotation.set(wob, .1, -wob * .8 + (1 - k) * .1);
+  CY.liftTank.scale.set(sc * sq, sc / sq, sc * sq); CY.liftTank.position.set(-1, lerp(1.76, 1.62, k), lerp(-6.5, -6.55, k)); CY.liftTank.rotation.set(wob, .1, -wob * .8 + (1 - k) * .1);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not ? 'proud' : t < K.not + .62 ? 'surprised' : 'worried', pose: t < K.not + .2 ? 'raise' : 'shrug', hop: { t0: K.not + .62, h: -.03 }, gaze: 'U', shake: { t0: K.not, t1: K.not + .5, amp: .015 } });
   act(CY.cyc1, t, { expr: t < K.not ? 'shocked' : 'laugh', pose: t < K.not ? 'cheeks' : 'laugh', laugh: { t0: K.not + .3, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not ? 'surprised' : 'laugh', pose: t < K.not ? 'idle' : 'laugh', laugh: { t0: K.not + .4, t1: DUR } });
-  const rig = dollyS({ pos: [-1, 1.5, 1.8], look: [-1, 1.4, -6.4], fov: 58 }, 1.06, 2.0);
+  const rig = dollyS({ pos: [-1, 2.7, .6], look: [-1, 1.35, -6.4], fov: 52 }, 1.1, 2.0);
   runCam(rig, T, [CY.guard], { x: [.12, .88], y: [.08, .74] }, t, { t0: K.not, amount: .2 }); post(t, 'end2'); return { focus: 7, fx: DAY_FX };
 }, { name: 'end2' });
 
 // 27) final beat: the cyclists laugh (guard in his rubber tutu behind them)
 shot(K.not + .78, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.scale.setScalar(.13); CY.liftTank.position.set(-1, 1.83, -6.5); CY.liftTank.rotation.set(0, .1, .1);
+  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.scale.setScalar(.13); CY.liftTank.position.set(-1, 1.76, -6.5); CY.liftTank.rotation.set(0, .1, .1);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not + 1.2 ? 'worried' : 'happy', pose: t < K.not + 1.2 ? 'shrug' : 'idle', gaze: 'U' });
   act(CY.cyc1, t, { expr: t < K.not + 1.0 ? 'shocked' : 'laugh', pose: t < K.not + 1.0 ? 'cheeks' : 'laugh', laugh: { t0: K.not + 1.0, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not + 1.05 ? 'surprised' : 'laugh', pose: t < K.not + 1.05 ? 'idle' : 'laugh', laugh: { t0: K.not + 1.05, t1: DUR }, hop: { t0: K.not + 1.05, h: .04 } });
   CY.cyc1.position.set(-2.15, 0, -5.3); CY.cyc2.position.set(.15, 0, -5.5); CY.bike1.visible = CY.bike2.visible = false;
-  const rig = dollyS({ pos: [-1, 1.6, -.6], look: [-1, 1.5, -5.7], fov: 56 }, 1.1, 1.4);
+  const rig = dollyS({ pos: [-1, 2.3, -.6], look: [-1, 1.35, -5.7], fov: 56 }, 1.1, 1.4);
   runCam(rig, T, [CY.cyc1, CY.cyc2], { x: [.05, .95], y: [.1, .72], maxFov: 62 }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
 }, { name: 'end3' });
 
