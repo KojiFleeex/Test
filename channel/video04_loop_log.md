@@ -7,6 +7,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 1 | 01:00 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
 | 2 | 01:55 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
 | 3 | 02:55 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5+** |
+| 4 | 02:13 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -32,3 +33,9 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
   - **Shrinking:** show the moment of change on screen (before/after in one locked shot).
   - **Acting:** one gesture or expression beat per second, never a frozen pose.
   - **Labels:** at least 28 px cap height.
+
+## Round 4: Learning
+- Critiques can contradict each other (R3: Zed ≤ 12 % of the frame → builder made it 5 % → R4: too small). Fix such limits as a range, e.g. "a speaking or reacting figure takes 12–35 % of frame height".
+- Props have to hang on the hand anchors; otherwise they float.
+- Zed's arms don't reach over his head. For lifts, use cartoon stretch of the arm chain.
+- Effects such as shrinking only work if the character is visible in the frame.
