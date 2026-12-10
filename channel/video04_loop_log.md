@@ -13,6 +13,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 7 | 03:25 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 | 8 | 03:44 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 | 9 | 04:07 | 5 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | **6** |
+| 10 | 04:28 | 5.5 | 6 | 6 | 6 | 6 | 6.5 | 6 | 6.5 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -70,3 +71,8 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - Light rose to 6. It took a lighting plan per location with motivated sources (lamp and moon at night, a warm window in the morning).
 - A side effect I caught myself (the critic missed it): fixing the blown-out head turned Zed's head grey. Design rules (white head) must be part of the critic's checklist, so after every look change I check a mid shot myself.
 - Grouped objects (bed: mattress, frame and legs) need one shared pivot, otherwise they come apart during the animation.
+
+## Round 10: Learning
+- Animation went up once lifts got real weight: squat, impact dust, settling.
+- Gags should be told by the body, not by text cards. The card only comes afterwards.
+- A white head drifts toward cream in warm light. Characters with a fixed colour need their own neutral fill light.
