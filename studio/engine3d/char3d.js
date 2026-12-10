@@ -305,7 +305,7 @@ export function makeChar3D(THREE, core = {}) {
     // shaggy feather skirt: hanging jagged cones around the back half
     for (let i = 0; i < 16; i++) { const a = PI * .1 + i / 15 * PI * 1.8, r = .38 * s; const c = mesh(body, new THREE.ConeGeometry(.11 * s, .36 * s, 4), i % 2 ? bm2 : bm, Math.sin(a) * r * .9, -.2 * s, -.08 * s + Math.cos(a) * r * 1.05); c.rotation.set(PI + Math.cos(a) * .35, CA.hash(i + o.seed) * 2, -Math.sin(a) * .35); }
     const tail = mesh(body, new THREE.ConeGeometry(.16 * s, .4 * s, 5), bm2, 0, .02 * s, -.55 * s); tail.rotation.x = -1.9;
-    R.wings = [1, -1].map(side => { const w = grp(body, side * .4 * s, .12 * s, .12 * s); const f = mesh(w, new THREE.ConeGeometry(.09 * s, .34 * s, 4), bm2, 0, -.15 * s, 0); f.rotation.x = PI; f.scale.z = .45; w.rotation.z = side * .25; return { side, w }; });
+    R.wings = [1, -1].map(side => { const w = grp(body, side * .44 * s, .2 * s, .16 * s); const f = mesh(w, jit(new THREE.ConeGeometry(.15 * s, .55 * s, 5), .02 * s, side + 3), M('#8A7052'), 0, -.25 * s, 0); f.rotation.x = PI; f.scale.z = .45; w.rotation.z = side * .25; return { side, w }; });
     // neck chain (3 segments) + head
     const n0 = R.n0 = grp(body, 0, .16 * s, .32 * s);
     const n1 = R.n1 = grp(n0, 0, .26 * s, 0); const n2 = R.n2 = grp(n1, 0, .26 * s, 0);
@@ -362,7 +362,7 @@ export function makeChar3D(THREE, core = {}) {
     R.legL.hip.rotation.x = -thL - bodyX + .35; R.legR.hip.rotation.x = -thR - bodyX + .35; R.legL.knee.rotation.x = -knL - .45; R.legR.knee.rotation.x = -knR - .45;
     R.legL.ank.rotation.x = knL + thL * .3 + .1; R.legR.ank.rotation.x = knR + thR * .3 + .1;
     // wings: 0 folded, 'up' cheer flap, 'salute' right wing to the brow
-    for (const q of R.wings) { let a = q.side * .25, x = 0; if (s.wings === 'up') { a = q.side * (1.6 + .35 * Math.sin(t * 14 + q.side)); } else if (s.wings === 'salute' && q.side < 0) { a = -2.55; x = 1.0; q.w.scale.setScalar(2.0); } else if (moving && mode === 'run') a = q.side * (.5 + .25 * Math.sin(ph * 2)); q.w.rotation.set(x, 0, a); if (s.wings !== 'salute') q.w.scale.setScalar(1); }
+    for (const q of R.wings) { let a = q.side * .25, x = 0; if (s.wings === 'up') { a = q.side * (1.6 + .35 * Math.sin(t * 14 + q.side)); } else if (s.wings === 'salute' && q.side < 0) { a = -2.5; x = 1.0; q.w.scale.setScalar(1.5); } else if (moving && mode === 'run') a = q.side * (.5 + .25 * Math.sin(ph * 2)); q.w.rotation.set(x, 0, a); if (s.wings !== 'salute') q.w.scale.setScalar(1); }
     const ek = keyAt(s.expr ?? 'neutral', t), E = EMU_EXPR[ek.cur] || EMU_EXPR.neutral;
     const bl = CA.blinkAt(t, seed + 5, 'full', []); const blk = bl === 'closed' ? .1 : bl === 'half' ? .5 : 1;
     for (const q of R.eyes) { const k0 = q.eg.userData.k || 1; q.eg.scale.set(k0 * E.es, k0 * E.es * Math.max(.08, E.lid * blk), k0); q.brow.rotation.z = -q.side * E.ba; q.brow.position.y = (.058 + (E.ba > 0 ? .01 : 0)) * sc;

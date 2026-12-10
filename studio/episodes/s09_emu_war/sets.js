@@ -91,7 +91,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, R0 = 210 + (i % 3) * 25; const h = mesh(farm, new THREE.ConeGeometry(30 + (i * 7 % 20), 14 + (i * 13 % 12), 6), MF(['#B87A4A', '#A86E44', '#C08A58'][i % 3]), Math.cos(a) * R0, -3, Math.sin(a) * R0); h.scale.y = .6; noInk(h); }
   
   // wheat: dense golden tufts everywhere north of the track, thinner stubble south
-  const onTrack = (x, z) => Math.abs(z - 6) < 2.4 || (x > -22 && x < -6 && z > 6 && z < 22) || (Math.abs(x) < 7 && z < -54 && z > -70) || (Math.abs(x) < 2.5 && z < -25 && z > -31);
+  const onTrack = (x, z) => Math.abs(z - 6) < 2.4 || (x > -22 && x < -6 && z > 6 && z < 22) || (Math.abs(x) < 7 && z < -54 && z > -70) || (Math.abs(x) < 2.5 && z < -25 && z > -31) || Math.hypot(x - 80, z + 40) < 30 || Math.hypot(x + 60, z - 40) < 12;
   N.grass(farm, { n: 26000, area: [-70, -70, 70, 3], h: [.55, .9], colors: ['#E0B850', '#D0A440', '#E8C860', '#C89A3A'], blades: 5, amp: .18, exclude: onTrack });
   N.grass(farm, { n: 7000, area: [-70, 9, 70, 60], h: [.18, .32], colors: ['#C8A858', '#B89848', '#D4B868'], blades: 4, exclude: onTrack });
   N.rocks(farm, { n: 40, area: [-60, 8, 60, 50], size: [.12, .35], colors: ['#A86A44', '#B87A50', '#9A6040'], exclude: onTrack });
@@ -114,8 +114,8 @@ export function buildSets({ THREE, scene, core, TX }) {
     const water = noInk(mesh(dam, new THREE.CircleGeometry(11, 20), new THREE.MeshStandardMaterial({ color: '#6A8A9A', roughness: .15, metalness: .2, flatShading: true }), 0, .1, 0, false)); water.rotation.x = -PI / 2;
     const bank = mesh(dam, new THREE.TorusGeometry(16, 1.6, 4, 24), MF('#A87A50'), 0, -.4, 0); bank.rotation.x = -PI / 2; bank.scale.z = .6;
     N.reeds(dam, { n: 260, area: [-15, -15, 15, 15], h: [.8, 1.5], exclude: (x, z) => { const d = Math.hypot(x, z); return d < 10.5 || d > 14; } });
-    N.bushes(dam, { n: 12, area: [-17, 13, -11, 18], size: [.6, 1.1], colors: ['#7A8A5E', '#8A9A6A', '#6A7A50'], exclude: (x, z) => Math.hypot(x + 15, z - 15.2) < 2.2 }); N.bushes(dam, { n: 10, area: [10, -24, 24, -8], size: [.7, 1.3], colors: ['#7A8A5E', '#8A9A6A'] });
-    for (const [x, z, sd] of [[-22, 18, 11], [14, -20, 12], [24, 8, 13]]) put(dam, gumTree({ h: 7, sd }), x, 0, z); }
+    N.bushes(dam, { n: 7, exclude: (x, z) => Math.hypot(x + 15, z - 15.2) < 1.6, area: [-19, 15.5, -14.5, 19], size: [.6, 1.1], colors: ['#7A8A5E', '#8A9A6A', '#6A7A50'] }); N.bushes(dam, { n: 10, area: [10, -24, 24, -8], size: [.7, 1.3], colors: ['#7A8A5E', '#8A9A6A'] });
+    for (const [x, z, sd] of [[-27, 6, 11], [14, -20, 12], [24, 8, 13]]) put(dam, gumTree({ h: 7, sd }), x, 0, z); }
   // ---------------------------------------------------------------- PADDOCK (truck chase)
   const pad = grp('paddock', PADDOCK);
   { const tr = noInk(mesh(pad, new THREE.PlaneGeometry(260, 5), MF('#B8683C'), 0, .05, 0, false)); tr.rotation.x = -PI / 2; tr.receiveShadow = true;
@@ -125,7 +125,7 @@ export function buildSets({ THREE, scene, core, TX }) {
     for (let i = 0; i < 10; i++) put(pad, gumTree({ h: 6 + i % 3, sd: 20 + i }), -100 + i * 22, 0, (i % 2 ? 1 : -1) * (28 + i * 3 % 10)); }
   // ---------------------------------------------------------------- CAMP (army tent)
   const camp = grp('camp', CAMP);
-  { put(camp, MI.tent({ w: 4.4, d: 5, h: 2.8, color: '#B8A878' }), 0, 0, -9); const tb = new THREE.Group(); tb.position.set(4.5, 0, -3); camp.add(tb); Bx(tb, 1.8, .06, .9, MF('#8A6A44'), 0, .78, 0); for (const [x, z] of [[-.8, -.38], [.8, -.38], [-.8, .38], [.8, .38]]) Cy(tb, .03, .03, .78, MF('#5A4A34'), x, .39, z, 4);
+  { put(camp, MI.tent({ w: 4.4, d: 5, h: 2.8, color: '#B8A878' }), 9, 0, -10, -.6); const tb = new THREE.Group(); tb.position.set(4.5, 0, -3); camp.add(tb); Bx(tb, 1.8, .06, .9, MF('#8A6A44'), 0, .78, 0); for (const [x, z] of [[-.8, -.38], [.8, -.38], [-.8, .38], [.8, .38]]) Cy(tb, .03, .03, .78, MF('#5A4A34'), x, .39, z, 4);
     for (let i = 0; i < 5; i++) put(camp, ammoBox(), 6.2 + (i % 2) * .6, .16 + Math.floor(i / 2) * .32, -.4 + (i % 3) * .1, .1 * i); }
   // ---------------------------------------------------------------- PAPER board
   const paperG = grp('paper', PAPER);
