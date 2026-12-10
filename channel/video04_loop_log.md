@@ -104,3 +104,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 15 | 06:20 | 6.5 | 7 | 6.5 | 6.5 | 6.5 | 7 | 7 | 6.5 | 6.5 |
 
 **R15 learnings:** A central toon material pass made the world look cleaner (Look 6→6.5), but it also darkened Zed's white head. Hero colours need their own shading step that is protected from global passes. The payoff gag still moves too fast: put the ~12 f hold *before* the text card.
+| 16 | 06:50 | 6.5 | 7 | 6.5 | 7 | 6.5 | 7 | 7 | 7 | 6.5 |
+
+**R16 learnings:** A separate toon step for hero colours fixed the white head (Look +0.5). Rack focus in the hook blurred Zed's face, so focus effects must never leave the main face. An animation beat that plays across a cut is invisible: the whole beat has to stay inside one shot.
