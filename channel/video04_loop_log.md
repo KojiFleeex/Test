@@ -153,3 +153,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | F3 full cut + sound v2 | 20:30 | 6 | 7 | 5.5 | 7 | 6 | 7 | 7 | 6 | **6.5** (Pilot 7 / A 7 / B 6.5, Sync 7, Sound 6.5) |
 
 **F3 learnings:** Critic says it can be released once 3 small blockers are fixed. Several loud SFX stacked on the same beat add up (porch fall +14 dB). Set a per-gag level budget. TTS lines vary by up to 10 dB in level, so normalize every line on active speech to ±2 dB.
+| FINAL 30 fps 1080p | 18:35 | – | – | – | – | – | – | – | – | Last critique F3: 6.5 → blockers fixed (fall loudness, VO levels, +14 cm card) |
+
+**Final:** 3:11, 1920×1080 at 30 fps, −14.0 LUFS, peak −1.2 dBFS. No black or frozen frames, render segment seams are clean. Master (583 MB) stays in the container; the repo holds the 90 MB encode `video04/final.mp4` plus source in `video04/src`.
