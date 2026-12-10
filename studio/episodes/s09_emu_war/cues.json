@@ -478,11 +478,18 @@
   },
   {
    "word": "dam.b:jammed",
-   "off": 0.55,
+   "off": 1.0,
    "sfx": "run_steps",
    "gain": 0.4,
    "_why": "emus bolt",
-   "dur": 1.2
+   "dur": 1.0
+  },
+  {
+   "word": "dam.b:jammed",
+   "off": 0.6,
+   "sfx": "sparkle",
+   "gain": 0.25,
+   "_why": "stare blink"
   },
   {
    "word": "truck.a:so",
@@ -735,6 +742,20 @@
    "sfx": "laughs",
    "gain": 0.35,
    "_why": "button"
+  },
+  {
+   "word": "end.a:still",
+   "off": 0.35,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "end sting"
+  },
+  {
+   "word": "end.a:still",
+   "off": 0.4,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": ""
   }
  ],
  "fx_gain": 1.0,
