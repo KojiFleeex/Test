@@ -119,3 +119,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 20 | 08:10 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7.5 | 7 | 6.5 |
 
 **R20 learnings:** The payoff works (Story 7.5). The structure: hop, then anticipation, arc, squash, overshoot, settle, a 14 f hold, and a surprise beat (the tuft popping). Every new gag element creates new continuity duties in the following shot (tuft position, pose, props). After a gag fix, always check the very next shot too.
+| 21 | 08:25 | 7 | 7 | 6.5 | 7 | 7.5 | 7 | 7.5 | 7 | 6.5 |
+
+**R21 learnings:** The fill light on the head fixes the last grey cases (Light 7.5). Critics sometimes demand things outside the hard limits (e.g. a cut after the VO end), so filter them against the actual constraints before forwarding. Counting numbers on cards have to match what you see (icons ×1…×4 instead of a counter on a constant weight).
