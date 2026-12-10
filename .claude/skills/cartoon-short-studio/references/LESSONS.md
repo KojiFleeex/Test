@@ -180,6 +180,12 @@
 81. A vanish gag that works: ONE disappearance, a 2-frame white flash (peak .8), and cartoonSmoke puffs (n 6, spread
     1.6, size 1.1) where the objects stood. The bystanders stay, and the label pops after the flash.
 
+82. REGRESSION TRAP: adding light keys (`morning`, `golden`) silently hid the hook's lifted tank, because reset()
+    had `visible = light === 'day'`. Before rendering, `grep -n "=== 'day'" world.js sets.js` and switch every hit to a list.
+    Always re-still the hook after a global change. One missing key prop cost 0.2 overall.
+83. A warm light needs a warm SKY too (a separate dome built with the 'dawn' palette) and warm lookfx haze. Changing only
+    the key-light colour reads as "slightly darker", not "morning".
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
