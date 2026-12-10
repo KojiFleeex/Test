@@ -150,3 +150,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | F2 full cut + sound | 19:00 | 6 | 7 | 5 | 7 | 6 | 7 | 7 | 6 | **6.5** (Pilot 7 / A 7 / B 6, Sync 7, Sound 6) |
 
 **F2 learnings:** The mix length has to match the video length, otherwise the end sting gets cut off. The sound was clean but flat: ambience at −42 LUFS can't be heard, so ~−33 LUFS. Music needs swells in the pauses. Too many counter clicks drown out the important hits. Every SFX needs an on-screen action, otherwise it sounds like a mistake (sneeze launch, tape).
+| F3 full cut + sound v2 | 20:30 | 6 | 7 | 5.5 | 7 | 6 | 7 | 7 | 6 | **6.5** (Pilot 7 / A 7 / B 6.5, Sync 7, Sound 6.5) |
+
+**F3 learnings:** Critic says it can be released once 3 small blockers are fixed. Several loud SFX stacked on the same beat add up (porch fall +14 dB). Set a per-gag level budget. TTS lines vary by up to 10 dB in level, so normalize every line on active speech to ±2 dB.
