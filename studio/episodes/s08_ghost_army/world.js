@@ -480,7 +480,7 @@ shot(K.turns - .12, (T, t) => {
   CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .05, -6.9); CY.liftTank.rotation.set(Math.sin(t * 1.9) * .025, .1, Math.sin(t * 2.4) * .035);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.05, 2.3], look: [-1, 1.95, -6.5], fov: 62 }, 1.16, 2.6);
-  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.2 + .08 * T, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .7 * 1920 - h * .7, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
+  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.26 + .08 * T, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .5 * 1920 - h * .5, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
 }, { name: 'end1' });
 
 // 26) "Just not the tanks." — PSSSH: the tank deflates and flops over him like a blanket. Hold.
@@ -510,5 +510,7 @@ const SETOF = n => ({ hook1: 'c', hook2: 'c', hook3: 'c', guard: 'c', poke: 'c' 
 shots.forEach((s, i) => { if (i > 0 && !s.cut && s.travel == null && SETOF(s.name) === SETOF(shots[i - 1].name)) {
   const prevDur = s.start - shots[i - 1].start, curDur = (shots[i + 1]?.start ?? DUR) - s.start, g = Math.min(prevDur, curDur);
   s.travel = g < 1.3 ? .4 : Math.min(.7, Math.max(.35, .3 * g)); } });
+// the held tank's wheel textures shimmer under the bob: mipmapped + anisotropic sampling
+CY.liftTank.traverse(o => { const m = o.material; if (m && m.map) { m.map.anisotropy = 8; m.map.minFilter = THREE.LinearMipmapLinearFilter; m.map.generateMipmaps = true; m.map.needsUpdate = true; } });
 export const SHOTS = shots;
 window.SHOTLIST = shots.map(s => ({ start: +s.start.toFixed(3), cut: s.cut, travel: s.travel, name: s.name }));
