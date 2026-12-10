@@ -155,6 +155,9 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   - Premium card light (core.js `cardLight`): every card gets a lit side / shadow side (shade ~.16) and a warm rim on
     the sun-facing silhouette; the episode's post() sets `cardLight.dir` from the sun direction in screen space and
     `rim` stronger when back-lit (S08 world.js post()). Set `rimCol` to the set's sun colour; paper inserts: rim 0.
+  - `engine3d/shotkit.js` (`makeKit({ core, R, VFX })`) bundles the S08 helpers for new episodes: lowHero, macro,
+    grade(row), cardLight(sun, L) for post(), binocular mask + placeMask(), ghost(objects) → flicker fn, bounce, punch.
+  - Process: follow `references/CRITIC_LOOP.md` (render → 2 fps frames → critic agent → top-8 fixes → render).
   - Poses added for specific beats: `salute`, `listen` (hand cupped at the ear), `shush` (finger on lips), `flex`.
     Use the most specific gesture per beat (scout hears → listen, 1,100 men → salute, "very strong" → flex).
   - Review loop: stills → critic agent compares with ref frames → fix top-10 → repeat (3 rounds) → render.
