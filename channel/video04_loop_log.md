@@ -110,3 +110,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 17 | 07:20 | 6.5 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
 
 **R17 learnings:** Night now reads through 3 things together: no sun shaft, a dark blue window, and a warm lamp point light on the face (Light 6.5→7). Frame counts that look right in the code can still be too short on screen, so check every gag's real duration in seconds; at least 0.7–1.2 s for a payoff. Numbers on cards have to match the props (2 kg vs 4.4 kg).
+| 18 | 07:45 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
+
+**R18 learnings:** The builder reported "done", but the render showed something else: the cut and the gag are timed in separate places. After a timing fix, always check stills every 2 f around the cut. A prop "on the head" needs contact cues: sinking in, a contact shadow and a squash.
