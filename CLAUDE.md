@@ -32,3 +32,6 @@ Regeln:
 
 ## Projekt
 - Inhalt: Kurzvideos (Geschichte/Wissen) als `.mp4`, dazu `content_calendar.md` und `rebrand_strategy.md`.
+
+## Lieferung bei jedem fertigen Video (immer)
+Zusätzlich zum Video immer mitliefern (per SendUserFile): **Titel** (monke-Formel), **Beschreibung mit Kapitel-Timestamps**, **Thumbnail** (PNG im monke-Stil). Ablage: `ugg/publish/<video>.md` + `<video>_thumbnail.png`. Details: `ugg/LEARNINGS.md`.
