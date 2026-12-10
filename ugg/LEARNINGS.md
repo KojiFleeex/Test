@@ -41,3 +41,10 @@
 ## Lieferung: immer komplettes Upload-Paket
 Bei jedem fertigen Video zusammen liefern: Video + Titel (monke-Formel: Behauptung, 1 CAPS-Wort, Klammer-Twist) + Beschreibung mit Kapitel-Timestamps (aus `timing.<voice>.json`, Kapitelstart = erste Zeile) + Thumbnail (Composition `Thumb*`, `node thumb.mjs <Id> <out.png>`). Ablage: `ugg/publish/<video>.md` + PNG.
 - Bug gefunden: Blinzeln lag auf Frame 0 jeder Sequence → jeder Shot startete mit geschlossenen (eckigen) Augen. Jetzt Frames 70–73 von 96, Lid als Haut-Ellipse mit Bogen.
+
+## Mehrere Videos (ab Video 2, Wikinger)
+- Jedes Video hat einen eigenen Ordner `src/video/<name>/` (segments.json, shots.json, shot_timing.json, shots_A..C.tsx, <Name>Video.tsx) und eine eigene Composition.
+- Stimme: `python3 voice/build_voice.py gemini <lines> --video <name> --whisper-lib <pylib>` → `public/voice/<name>/gemini/`. Stills: `VIDEO=<name> node fullstills.mjs <out> <prefixe>`.
+- Gemini-TTS: Erzähler komplett in EINER Anfrage (≈600 Wörter ok), Krog in einer zweiten → 2 Requests pro Video (Free Tier 10/Tag).
+- Ablauf, der funktioniert hat: Skript + Shot-Liste (Sonnet) → Fakten-Check → Stimme → gemeinsame Requisiten/Figuren zuerst (props.tsx, Roman-kinds), dann 3 Builder-Agenten parallel nach Kapiteln → eigene Sichtung der Kontaktbögen → SFX → Render.
+- Kostüm-Kontinuität (Hörner → Helm, Dreck → sauber) im Brief an jeden Builder festlegen.
