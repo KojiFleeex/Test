@@ -48,7 +48,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
-  N.sky(city, { r: 560, top: '#3A78C8', low: '#FFE2B8', ground: '#C8A880', sun: [.2, .3], bands: 12, bandCol: 'rgba(255,225,190,.55)' });
+  N.sky(city, { r: 560, top: '#2A66C4', low: '#BCD6F2', ground: '#A8B8C0', sun: [.2, .5], bands: 10, bandCol: 'rgba(255,255,255,.55)' });
   N.clouds(city, { n: 22, r: [140, 420], y: [60, 120] });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 });
   const ground = mesh(city, new THREE.PlaneGeometry(1600, 1600), MF('#6A6A44'), 40, -.03, 0); ground.rotation.x = -PI / 2;
@@ -107,9 +107,18 @@ export function buildSets({ THREE, scene, core, TX }) {
   lowN.concat(lowS).forEach(b => { if (b.position.x > 25 && b.position.x < 54) b.userData.sunken = true; });
   // the stairs-section buildings sit at old grade below the raised walk; everything else as built
   // back streets (z ±30): fuller skyline + chimneys for every wide shot
-  const backs = [...row(-70, 214, -25, -1, { floors: [2, 4], noShop: true, sd: 20 }), ...row(-70, 214, -35, 1, { floors: [2, 5], sd: 21 }), ...row(-70, 214, 25, 1, { floors: [2, 4], noShop: true, sd: 22 }), ...row(-70, 214, 35, -1, { floors: [2, 5], sd: 23 })];
+  const backs = [...row(-70, 140, -25, -1, { floors: [2, 4], noShop: true, sd: 20 }), ...row(-70, 140, -35, 1, { floors: [2, 5], sd: 21 }), ...row(-70, 214, 25, 1, { floors: [2, 4], noShop: true, sd: 22 }), ...row(-70, 214, 35, -1, { floors: [2, 5], sd: 23 })];
   // remaining Lake Street east of the hotel (south side) + rail yard edge
   const eastS = row(106, 140, FS, -1, { floors: [3, 5], sd: 13 });
+
+  // realistic side/back walls: textured brick or plaster instead of flat colour (metres-true repeats per face)
+  { const bS = TX.brickWall({ base: '#8E4434', base2: '#A85A40', grime: .5, seed: 81 }), pS = TX.plaster({ base: '#CDBB9E', base2: '#B8A688', grime: .5, bottomGrime: .6, seed: 82 });
+    const mk = (set, col, rx, ry) => { const m = new THREE.MeshStandardMaterial({ roughness: .92 }); TX.applyTex(m, set, { normalScale: 1, tint: col }); for (const k of ['map', 'normalMap', 'roughnessMap']) { m[k] = m[k].clone(); m[k].needsUpdate = true; m[k].wrapS = m[k].wrapT = THREE.RepeatWrapping; m[k].repeat.set(rx, ry); } return m; };
+    const all = [...lowN, ...lowS, ...BLOCK, ...backs, ...eastS];
+    all.forEach(b => b.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return;
+      const { width: w, height: h, depth: d } = o.geometry.parameters, c = o.material[0].color, brick = c.r > c.g * 1.22;
+      const set = brick ? bS : pS, tint = brick ? '#ffffff' : '#' + c.clone().lerp(new THREE.Color('#ffffff'), .25).getHexString(), sc = brick ? 2.2 : 3;
+      const mx = mk(set, tint, d / sc, h / sc), mz = mk(set, tint, w / sc, h / sc); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; })); }
   const backStreet = (z) => { const s = uvb(Bx(city, 284, .08, 10, dirtM, 72, .04, z), 3); return s; };
   backStreet(-30); backStreet(30);
   // church spire + a grain elevator for the skyline
@@ -130,8 +139,8 @@ export function buildSets({ THREE, scene, core, TX }) {
     JACKS.push({ g: j, scr, head, bar, x });
   }
   const CRIB = [];   // timber cribbing stacks that grow under the block
-  for (let x = LAKE[0] + 1.6; x < LAKE[1] - 1; x += 3) { const c = new THREE.Group(); c.position.set(x, 0, FN - 1.2); city.add(c);
-    for (let k = 0; k < 8; k++) { const b = uvb(Bx(c, k % 2 ? .3 : 1.5, .2, k % 2 ? 1.5 : .3, plankM, 0, .1 + k * .2, 0), .8); b.userData.k = k; } CRIB.push(c); }
+  for (let x = LAKE[0] + 1.6; x < LAKE[1] - 1; x += 3) { const c = new THREE.Group(); c.position.set(x, 0, FN - .9); city.add(c);
+    for (let k = 0; k < 11; k++) { const b = uvb(Bx(c, k % 2 ? .3 : 1.5, .2, k % 2 ? 1.5 : .3, plankM, 0, .1 + k * .2, 0), .8); b.userData.k = k; } CRIB.push(c); }
   const NEEDLE = uvb(Bx(city, LAKE[1] - LAKE[0] - .4, .22, .6, plankM, (LAKE[0] + LAKE[1]) / 2, .9, FN + .3), 1.2);   // needle beam the jack heads push
   const BRIDGES = [];  // plank bridges from the raised walk to two shop doors (customers keep shopping)
   for (const x of [64, 86]) { const b = new THREE.Group(); b.position.set(x, .2, -6.5); city.add(b); uvb(Bx(b, 1.6, .1, 2.1, plankM, 0, 0, -1.05), 1); for (const xx of [-.8, .8]) Cy(b, .03, .03, 2, ironM, xx, .5, -1.05, 5).rotation.x = PI / 2; BRIDGES.push(b); }
@@ -151,6 +160,8 @@ export function buildSets({ THREE, scene, core, TX }) {
   const HJACKS = []; for (let x = HOTEL[0] + 1; x < HOTEL[1] - .5; x += 1.6) { if (Math.abs(x - hotel.position.x) < 3) continue; const j = new THREE.Group(); j.position.set(x, 0, FN + .4); city.add(j); Cy(j, .14, .18, .4, ironM, 0, .2, 0, 8); const scr = Cy(j, .07, .07, 1, ironM, 0, .5, 0, 6); HJACKS.push({ g: j, scr }); }
   { const bl = new THREE.Group(); bl.position.set(4, 4.4, 0); hotel.add(bl); uvb(Bx(bl, 3.2, .16, 1.2, stoneM, 0, 0, .6), 1); const rail = Bx(bl, 3.2, .06, .06, ironM, 0, .95, 1.18); for (let k = -1.5; k <= 1.5; k += .25) Cy(bl, .02, .02, .95, ironM, k, .48, 1.18, 4);
     Bx(bl, 1.5, 2.5, .05, MS('#2A1E16', { emissive: '#5A3A1A', emissiveIntensity: .4 }), 0, 1.3, .03); }
+  const HCRIB = []; for (let x = HOTEL[0] + 1.2; x < HOTEL[1] - 1; x += 2.6) { if (Math.abs(x - (HOTEL[0] + HOTEL[1]) / 2) < 3.2) continue; const c = new THREE.Group(); c.position.set(x, 0, FN - .9); city.add(c);
+    for (let k = 0; k < 13; k++) { const b = uvb(Bx(c, k % 2 ? .3 : 1.4, .2, k % 2 ? 1.4 : .3, plankM, 0, .1 + k * .2, 0), .8); b.userData.k = k; } HCRIB.push(c); }
   // the guest's window: a lit room box behind floor 2 window (world places the guest there)
   const GUESTWIN = new THREE.Vector3(hotel.position.x + 4.0, 4.4 + 3.2 * 1.0 + .1, FN + .05);
 
@@ -176,7 +187,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const barrel = (x, z, y = .35) => { const b = Cy(city, .32, .28, .8, MF('#7A5032'), x, y + .4, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .2, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .62, z, 10); return b; };
   [[-60, -6.2], [-58.8, -6.6], [-20, 6.4], [-6, -6.8], [30, 6.0, G], [70, 6.2, .2], [118, 6.3, .2], [150, -6.6, .2]].forEach(a => barrel(a[0], a[1], a[2] ?? .35));
   // hitching posts + gas lamps + telegraph poles
-  for (let x = -66; x < 210; x += 17) { const y = x > 25 && x < 54 ? G : x < 25 ? .35 : .2; if (!(x > 52 && x < 102)) { const l = C.lamp(city, x, -5.4, { h: 4 }); l.position.y = y; } const l2 = C.lamp(city, x + 8, 5.4, { h: 4 }); l2.position.y = y; }
+  for (let x = -66; x < 210; x += 17) { const y = x > 25 && x < 54 ? G : x < 25 ? .35 : .2; if (!(x > 52 && x < 140)) { const l = C.lamp(city, x, -5.4, { h: 4 }); l.position.y = y; } const l2 = C.lamp(city, x + 8, 5.4, { h: 4 }); l2.position.y = y; }
   const poles = []; for (let x = -64; x < 214; x += 24) { const y = x > 25 && x < 54 ? G : .2; const p = Cy(city, .12, .16, 9, woodM, x, y + 4.5, 6.2, 6); const cb = Bx(city, 2.2, .12, .12, woodM, x, y + 8.4, 6.2); poles.push([x, y + 8.4]); }
   for (let i = 0; i < poles.length - 1; i++) for (const dz of [-.8, .8]) { const [x0, y0] = poles[i], [x1, y1] = poles[i + 1]; const len = Math.hypot(x1 - x0, y1 - y0);
     const w = noInk(Cy(city, .015, .015, len, darkM, (x0 + x1) / 2, (y0 + y1) / 2 - .25, 6.2 + dz * 1.0, 3, false)); w.rotation.z = PI / 2 - Math.atan2(y1 - y0, x1 - x0); }
@@ -201,6 +212,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   const SMOKE = [];
   [...lowN, ...lowS, ...BLOCK, ...backs].forEach((b, i) => { if (i % 5 === 0) SMOKE.push(new THREE.Vector3(b.position.x + (i % 3 - 1) * 2, (b.userData.height || 10) + 2.6, b.position.z + (b.userData.side > 0 ? -4 : 4))); });
 
+  city.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.emissive && m.emissiveIntensity > .2 && m.emissiveIntensity < 1) m.emissiveIntensity *= .35; }); });
   function update(t) { N.update(t); C.update(t); for (const it of items) it.fn(t); }
-  return { city, update, N, C, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
+  return { city, update, N, C, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
 }

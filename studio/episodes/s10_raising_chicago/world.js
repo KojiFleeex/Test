@@ -36,12 +36,19 @@ const K = {
 };
 
 // ================= lights: low golden afternoon sun from the south-west, cool sky fill =================
-const hemi = new THREE.HemisphereLight('#CFE0FF', '#7A6048', .95); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#FFD9A8', 3.3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+const hemi = new THREE.HemisphereLight('#BFD6FF', '#8A7050', .9); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#FFF0DA', 3.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
-scene.fog = new THREE.Fog('#E8D2B4', 180, 1200); cam.far = 1500; cam.updateProjectionMatrix();
-function grade() { const u = core.grade.uniforms; renderer.toneMappingExposure = 1.1; u.contrast.value = 1.12; u.sat.value = 1.12; u.gain.value = 1; u.lift.value = .018; u.vignette.value = .26; u.tint.value.set(1.05, 1.0, .93); }
+scene.fog = new THREE.Fog('#C8D6E6', 220, 1300); cam.far = 1500; cam.updateProjectionMatrix();
+// per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
+const LOOKS = [[0, { c: 1.16, s: 1.16, e: 1.06, tint: [1.03, 1.0, .96], sun: 1, fog: '#C8D6E6' }], [6.4, { c: 1.12, s: .92, e: .98, tint: [.96, 1.02, .96], sun: .75, fog: '#B8C4B0' }],
+  [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.04, 1.0, .95], sun: 1, fog: '#D0D4D8' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
+  [39.4, { c: 1.2, s: 1.22, e: 1.04, tint: [1.07, 1.0, .9], sun: 1, fog: '#E8D2B4' }], [53.0, { c: 1.16, s: 1.2, e: 1.08, tint: [1.04, 1.0, .95], sun: 1.05, fog: '#C8D6E6' }]];
+function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
+  const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
+  return { c: m(a.c, b.c), s: m(a.s, b.s), e: m(a.e, b.e), tint: a.tint.map((v, j) => m(v, b.tint[j])), sun: m(a.sun, b.sun), fog: k < .5 ? a.fog : b.fog }; }
+function grade(t) { const g = MOODK(t), u = core.grade.uniforms; renderer.toneMappingExposure = g.e; u.contrast.value = g.c; u.sat.value = g.s; u.gain.value = 1; u.lift.value = 0; u.vignette.value = .22; u.tint.value.set(...g.tint); }
 
 // ================= sets + cast =================
 const SETS = buildSets({ THREE, scene, core, TX });
@@ -79,9 +86,10 @@ function pathWalk(c, t, pts, t0, t1, spec = {}) {
 }
 
 // ================= the physics of the story (pure functions of t) =================
+const B0 = .7;   // the block already stands on its first cribbing when the story arrives
 const step = (t, t0, d = .25) => ease(clamp((t - t0) / d));
 const LIFT = t => .045 * (step(t, K.turn) + step(t, K.again1) + step(t, K.again2)) + (G - .135) * ease(clamp((t - K.five - .1) / (K.shops2 - K.five - .3)));   // the Lake block
-const HOTELH = t => t < K.city ? .25 + .9 * ease(clamp((t - K.lifted) / (K.inside - K.lifted + .4))) :                                                           // hook flash-forward
+const HOTELH = t => t < K.city ? .3 + 1.4 * ease(clamp((t - K.lifted) / (K.inside - K.lifted + .4))) :                                                           // hook flash-forward
   t < K.they ? 0 : 1.8 * clamp(Math.floor(clamp((t - K.they) / (K.every2 + .3 - K.they)) * 6 + .999) / 6 * .5 + .5 * ease(clamp((t - K.they) / (K.every2 + .3 - K.they))));
 const FILL = t => .02 + (G - .02) * ease(clamp((t - K.buried) / (K.dirt + .45 - K.buried)));
 const DAYU = t => clamp((t - K.five) / (K.shops2 - K.five));   // time-lapse: 0..1 over "in five days … shops"
@@ -90,13 +98,13 @@ function world(t) {
   const S = SETS;
   // Lake block + its jacks, cribbing, bridges
   const lf = LIFT(t);
-  S.BLOCK.forEach(b => b.position.y = lf); S.NEEDLE.position.y = lf + .75;
+  S.BLOCK.forEach(b => b.position.y = B0 + lf); S.NEEDLE.position.y = B0 + lf - .11;
   const turns = t < K.turn ? 0 : (step(t, K.turn, .35) + step(t, K.again1, .35) + step(t, K.again2, .35) + 10 * DAYU(t));
-  S.JACKS.forEach((j, i) => { const head = lf + .58; j.head.position.y = head; j.scr.scale.y = Math.max(.05, head - .65); j.scr.position.y = .7 + (head - .7) / 2; j.head.rotation.y = turns * PI / 2 + i * .7; });
-  S.CRIB.forEach(c => c.children.forEach(b => b.visible = b.userData.k * .2 < lf + .05));
-  S.BRIDGES.forEach(b => b.rotation.x = Math.atan2(lf - .2, 2.1));
+  S.JACKS.forEach((j, i) => { const head = B0 + lf - .27; j.head.position.y = head; j.scr.scale.y = Math.max(.05, head - .65); j.scr.position.y = .7 + (head - .7) / 2; j.head.rotation.y = turns * PI / 2 + i * .7; });
+  S.CRIB.forEach(c => c.children.forEach(b => b.visible = b.userData.k * .2 < B0 + lf - .1));
+  S.BRIDGES.forEach(b => b.rotation.x = Math.atan2(B0 + lf - .2, 2.1));
   // hotel + steps + jacks
-  const hh = HOTELH(t); S.hotel.position.y = .6 + hh; S.STEPS.scale.y = .4 + hh;
+  const hh = HOTELH(t); S.hotel.position.y = .6 + hh; S.hotel.updateMatrixWorld(true); S.HCRIB.forEach(c => c.children.forEach(b => b.visible = b.userData.k * .2 < .5 + hh)); S.STEPS.scale.y = .4 + hh;
   S.HJACKS.forEach(j => { const top = .6 + hh; j.scr.scale.y = Math.max(.05, top - .4); j.scr.position.y = .4 + (top - .4) / 2; });
   // sewer fill + pipes (one pipe still rolling into place) + carts tipping
   const f = FILL(t); S.FILL.scale.y = f; S.FILL.position.y = f / 2; S.FILL.visible = f > .03;
@@ -116,16 +124,16 @@ L(K.pipes - .05, V(4, 2.6, -.4), 'NEW SEWERS', { size: .95, dur: 1.4 });
 L(K.higher - .05, V(33, 3.6, -6), 'STREET +4 FT', { size: .95, dur: 1.5 });
 L(K.hundreds, V(72, 6.5, -6), '', { count: [0, 600], suffix: ' MEN', size: 1.0, dur: 1.2, countDur: .5 });
 L(K.thousands, V(72, 5.2, -6), '', { count: [0, 6000], suffix: ' JACKSCREWS', size: .9, dur: 1.6, countDur: .6 });
-L(K.whistle - .05, V(76.6, 3.1, -6.6), 'FWEEET!', { size: .9, dur: .7, color: '#FFFFFF', tilt: -.08 });
+L(K.whistle - .05, V(77.9, 3.2, -5.9), 'FWEEET!', { size: .9, dur: .7, color: '#FFFFFF', tilt: -.08 });
 for (const [k, d] of [[K.turn, '1/4 TURN'], [K.again1, 'AGAIN'], [K.again2, 'AGAIN!']]) L(k + .02, V(74.3, 2.4, -7.6), d, { size: .8, dur: .55, color: '#FFFFFF', tilt: .06 });
-for (let d = 1; d <= 5; d++) L(K.five + (d - 1) * (K.shops2 - K.five) / 5, V(77, 8.5, -7), 'DAY ' + d, { size: 1.0, dur: (K.shops2 - K.five) / 5, color: '#FFFFFF' });
-L(K.four - .05, V(77, 6.8, -7), '+4 FT 8 IN', { size: 1.05, dur: 1.4 });
+for (let d = 1; d <= 5; d++) L(K.five + (d - 1) * (K.shops2 - K.five) / 5, V(57.5, 5.4, -7.6), 'DAY ' + d, { size: 1.0, dur: (K.shops2 - K.five) / 5, color: '#FFFFFF' });
+L(K.shops2 - .3, V(56.2, 1.0, -6.4), '+4 FT 8 IN', { size: .85, dur: 1.2 });
 L(K.closed - .1, V(86, 3.4, -7), 'OPEN', { size: .9, dur: 1.0, color: '#7AE07A' });
-L(K.inside2 - .3, V(124, 10.8, -7), 'STILL INSIDE', { size: .9, dur: 1.2 });
+L(K.inside2 - .3, V(124, 7.6, -7), 'STILL INSIDE', { size: .9, dur: 1.2 });
 L(K.steeper - .1, V(120, 3.6, -5.5), 'STEEPER…', { size: .9, dur: 1.2, color: '#FFFFFF' });
 L(K.george - .05, V(128.6, 3.3, -6), 'GEORGE PULLMAN', { size: .9, dur: 1.4 });
 L(K.end - .05, V(70, 22, -10), 'THE RAISING OF CHICAGO', { size: 1.4, dur: 3.0, color: '#FFFFFF' });
-VFX.emphasis(K.whistle, V(76.4, 2.3, -6.4), 'shock', { size: .35, dur: .5 });
+VFX.emphasis(K.whistle, V(77.9, 2.3, -5.9), 'shock', { size: .35, dur: .5 });
 VFX.emphasis(K.inside + .05, V(124, 9.3, -7.5), 'stars', { size: .3, dur: .6 });
 VFX.emphasis(K.noticed, V(124, 3.0, -6.2), 'shock', { size: .3, dur: .5 });
 for (let i = 0; i < 3; i++) VFX.cartoonSmoke(K.tons - .05 + i * .25, V(2 + i * 7.5, .6, 2.2), { n: 6, size: .2, spread: 1.6, dur: .3, life: .9, fill: '#C8A880', shade: '#8A6A48' });
@@ -143,60 +151,61 @@ function camPath(keys) {
 }
 const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
-  [0, [H0 - 4, 1.7, 4.6], [H0, 5, FN], 56],
-  [K.buildings, [H0 + 1, 4.6, 4.4], [H0 + 2, 7, FN], 50],
-  [K.inside, [H0 + 3.6, 8.6, -2.2], [H0 + 4, 8.6, FN], 38],
-  [K.city + .2, [H0 - 6, 26, 10], [70, 2, -6], 50],
-  [K.swamp + .1, [30, 36, 26], [-60, 0, -2], 54],
-  [K.mud - .1, [-24, 5, 4.4], [-38, .8, 0], 48],
-  [K.drain, [-27, 2.3, 4.2], [-34, .6, -1], 46],
-  [K.pipes, [-10, 2.6, 4.5], [0, .7, -.5], 48],
-  [K.top + .2, [4, 2.6, 4.5], [10, .8, -.5], 48],
-  [K.tons + .2, [12, 4.6, 4.5], [14, .7, -1], 52],
-  [K.problem + .2, [21, 5.2, 4.5], [32, 1.4, -4], 52],
-  [K.doors, [30.5, 2.9, 1.5], [34, .9, -8], 46],
-  [K.climbed + .2, [36.5, 2.5, .6], [38.6, .9, -7.5], 44],
-  [K.block, [44.5, 2.4, 1], [47, 1.1, -7.5], 46],
-  [K.up, [55.5, 2.2, 2.4], [62, 7, -9], 54],
-  [K.men, [61, 5, 4.6], [72, 3, -9], 58],
-  [K.jack + .2, [67.5, 1.4, -2.4], [72, .8, -8], 46],
-  [K.whistle, [74.6, 2.1, -3.0], [76.4, 1.9, -6.8], 42],
-  [K.turn, [73.4, 1.25, -3.8], [74.6, .8, -8], 40],
-  [K.again2 + .1, [72, 3.6, 3.6], [77, 3.6, -9], 52],
-  [K.four, [74, 7, 4.6], [79, 4.5, -9], 60],
-  [K.closed, [84, 2.9, -.5], [86, 2.4, -8], 46],
+  [0, [H0 - 19, 1.3, 1.2], [H0 - 13, 1.6, FN], 52],
+  [K.lifted, [H0 - 12, 2.2, 2.6], [H0 - 9, 2.4, FN], 52],
+  [K.air, [H0 - 3, 4.4, 3.0], [H0 + 1, 5.2, FN], 50],
+  [K.inside, [H0 + 3.0, 8.0, -1.0], [H0 + 4, 7.6, FN], 44],
+  [K.city + .2, [H0 - 30, 30, 16], [20, 2, -6], 52],
+  [K.swamp + .1, [-25, 27, 20], [-100, 0, -6], 56],
+  [K.mud - .1, [-25, 5, 4.4], [-37, .6, 0], 50],
+  [K.drain, [-27, 2.6, 4.2], [-34, .6, -1], 48],
+  [K.pipes, [-8, 5.6, 4.5], [2, 0, -1], 52],
+  [K.top + .2, [5, 6, 4.5], [11, 0, -1], 52],
+  [K.tons + .2, [14, 6.8, 4.5], [14.5, .3, -1.4], 56],
+  [K.problem + .2, [24, 5.4, 2], [33, .8, -7], 54],
+  [K.doors, [33.4, 4.6, -3.7], [34, .5, -8.3], 50],
+  [K.climbed + .2, [43, 1.7, -7.25], [37, 1.1, -7.1], 54],
+  [K.block, [44.8, 1.9, -7.0], [38, 1.5, -7.1], 54],
+  [K.up, [52, 2.3, 1.6], [58, 7.5, -9], 56],
+  [K.men, [61, 5, 4.6], [70, 2.5, -9], 58],
+  [K.jack + .2, [67.5, 1.5, -3.0], [71.5, .8, -8], 46],
+  [K.whistle, [75.4, 2.0, -2.6], [77.9, 1.9, -5.9], 42],
+  [K.turn, [73.2, 1.45, -5.0], [74.3, .75, -7.9], 42],
+  [K.again2 + .1, [55, 2.2, -1.6], [58.5, 1.5, -8.5], 52],
+  [K.four, [52, 2.4, -1.8], [58, 1.7, -8.5], 54],
+  [K.closed, [84, 2.9, -.5], [86, 2.4, -8], 48],
   [K.tremont + .1, [100, 4.6, 4.4], [H0, 7, FN], 54],
   [K.giant + .3, [H0 - 6, 1.5, 4.4], [H0, 12, FN], 62],
-  [K.inside2, [H0 + 2.6, 8.9, -2], [H0 + 4, 8.7, FN], 40],
-  [K.steps, [H0 - 2.2, 2.9, 1.8], [H0, 1.4, -6.2], 46],
-  [K.every2, [H0 - 3.2, 2.4, .9], [H0, 1.8, -6.6], 42],
-  [K.pullman, [H0 + 6, 2.1, 2.2], [H0 + 8.6, 1.7, -4.5], 40],
-  [K.rich, [H0 + 19, 3.2, -3], [RAILX - 2, 2.4, -15.5], 46],
-  [K.cars, [RAILX - 8, 2.7, -8.2], [RAILX, 2.6, -15.5], 46],
-  [K.swamp2, [RAILX - 12, 18, 6], [110, 2, -10], 52],
-  [DUR, [RAILX - 20, 44, 34], [60, 0, -10], 54],
+  [K.inside2, [H0 + 1, 3.2, 3.6], [H0 + 3, 3.6, FN], 56],
+  [K.steps, [H0 - 5.5, 1.9, -1.2], [H0, 1.3, -6.4], 48],
+  [K.every2, [H0 - 5.8, 2.0, -1.6], [H0, 1.7, -6.6], 46],
+  [K.pullman, [H0 + 6, 2.1, 2.2], [H0 + 8.6, 1.7, -4.5], 42],
+  [K.rich, [H0 + 19, 3.2, -3], [RAILX - 2, 2.4, -15.5], 48],
+  [K.cars, [RAILX - 9, 2.4, -6.5], [RAILX - 1, 2.4, -15.5], 48],
+  [K.end + .4, [RAILX - 12, 12, 3], [RAILX - 2, 1.5, -14], 52],
+  [DUR, [RAILX + 14, 50, 10], [60, 0, -8], 56],
 ]);
 
 // ================= the one shot =================
 let LOOK = V(0, 0, 0);
 const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t) => {
-  hideAll(); grade(); SETS.update(t);
+  hideAll(); grade(t); SETS.update(t);
   const W = world(t);
   // camera
   const c = CAM(t); LOOK.copy(c.l);
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .6));
   // sun follows what we look at; shadow frustum grows with the shot size; time-lapse sweeps it once round the sky
   const dist = cam.position.distanceTo(LOOK), half = clamp(dist * .75, 14, 120);
-  const off = V(Math.sin(W.ang) * -60, 34, Math.cos(W.ang) * 62);
+  const off = V(Math.sin(W.ang) * -55, 62, Math.cos(W.ang) * 50);
   sun.position.copy(LOOK).add(off); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 260 }); sun.shadow.camera.updateProjectionMatrix();
   bounce.position.copy(LOOK).add(V(-off.x, 8, -off.z)); bounce.target.position.copy(LOOK); bounce.target.updateMatrixWorld();
   const night = W.u > 0 && W.u < 1 ? Math.pow(Math.max(0, -Math.cos(W.u * 5 * TAU)), 2) * .0 + .22 * Math.max(0, Math.sin(W.u * 5 * TAU)) : 0;
-  sun.intensity = 3.6 * (1 - night); hemi.intensity = .95 * (1 - night * .6);
+  sun.intensity = 3.4 * (1 - night) * MOODK(t).sun; hemi.intensity = .9 * (1 - night * .6); bloom.strength = .14; bloom.threshold = .96;
   cast(t, W);
   VFX.update(t, null);
   const focus = clamp(dist, 3, 60);
-  return { focus, fx: { fog: { color: '#E8D2B4', density: .0016, start: 40, max: .35, skyFog: .15, sunColor: '#5A3A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
+  return { focus, fx: { fog: { color: MOODK(t).fog, density: .0009, start: 60, max: .25, skyFog: .05, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 25 ? .05 : .28, nearK: 1.0, maxBlur: dist > 25 ? 3 : 8 } } };
 } }];
 
 // ================= the cast, section by section (only near the camera) =================
@@ -224,7 +233,7 @@ function cast(t, W) {
     const roll = clamp((t - K.so + .3) / (K.top - K.so)), px = 22 + 6 * (1 - ease(roll));
     for (let i = 0; i < 2; i++) { const w = WORK[3 + i]; w.position.set(px - .6 + i * 1.2, 0, -.4 + 3.5 * (1 - ease(roll)) + 1.1); act(w, t, { pose: 'reach', legs: 'crouch', expr: 'grit', face: PI, y: FILL(t) - .02, march: roll < 1 ? { cadence: 1.6 } : null }); }
     for (let i = 0; i < 3; i++) { const w = WORK[5 + i]; w.position.set(2 + i * 7.5 - 1.6, 0, 3.6); act(w, t, { pose: [[0, 'hold'], [K.tons - .2 + i * .25, 'raise']], expr: [[0, 'determined'], [K.tons + i * .25, 'happy']], face: PI / 2, y: FILL(t) - .02 }); }
-    const s = WORK[1]; s.position.set(-4, 0, 2.2); act(s, t, { pose: 'carry', expr: 'grit', face: PI + .4, y: FILL(t) - .02, recoil: [K.pipes, K.pipes + .2, K.top, K.top + .2, K.buried, K.buried + .2] });
+    const s = WORK[1]; s.position.set(-4, 0, -2.6); act(s, t, { pose: 'carry', expr: 'grit', face: PI + .4, y: FILL(t) - .02, recoil: [K.pipes, K.pipes + .2, K.top, K.top + .2, K.buried, K.buried + .2] });
     const g = GENT[2]; g.position.set(9, 0, -6.6); act(g, t, { pose: [[0, 'idle'], [K.buried, 'cheeks']], expr: [[0, 'neutral'], [K.buried, 'surprised']], face: PI * .1, y: .35, look: V(10, .5, 0) });
   }
   // --- STAIRS: people trudging down to doors that are now below the street, and back up
@@ -245,10 +254,10 @@ function cast(t, W) {
       const turnK = [K.turn, K.again1, K.again2]; const push = turnK.some(k => t > k - .1 && t < k + .35) || (t > K.five && t < K.shops2);
       act(w, t, { pose: push ? 'reach' : 'hold', expr: t > K.four ? (i % 3 ? 'happy' : 'proud') : (push ? 'grit' : 'determined'), face: -PI / 2 + .35, legs: 'wide', lean: push ? { deg: 12, t0: 0, dur: .1 } : null, march: t > K.five && t < K.shops2 ? { cadence: 3 } : null, y: .2 });
       w.position.x = x + .62 + (push ? .08 * Math.sin((t - K.turn) * 9 + i) : 0); }
-    FORE.position.set(76.4, 0, -6.3); act(FORE, t, { pose: [[0, 'hips'], [K.whistle - .25, 'raise'], [K.every + .2, 'point'], [K.again2 + .4, 'hips'], [K.four, 'cheer']], expr: [[0, 'proud'], [K.whistle - .2, 'excited'], [K.every, 'determined'], [K.four, 'laugh']], face: .5, y: .2, hop: K.whistle - .2, talk: null, look: t > K.whistle + .5 && t < K.five ? V(70, .9, -8) : null });
+    FORE.position.set(77.9, 0, -5.9); act(FORE, t, { pose: [[0, 'hips'], [K.whistle - .25, 'raise'], [K.every + .2, 'point'], [K.again2 + .4, 'hips'], [K.four, 'cheer']], expr: [[0, 'proud'], [K.whistle - .2, 'excited'], [K.every, 'determined'], [K.four, 'laugh']], face: .5, y: .2, hop: K.whistle - .2, talk: null, look: t > K.whistle + .5 && t < K.five ? V(70, .9, -8) : null });
     for (let i = 0; i < 4; i++) { const g = GENT[1 + i]; g.position.set(62 + i * 6.5, 0, 5.7 + (i % 2) * .5); act(g, t, { pose: i % 2 ? 'think' : 'idle', expr: t > K.four ? 'excited' : 'confused', face: PI, y: .2, look: V(g.position.x, 2 + lf, -9), hop: K.four + i * .1 }); }
-    KEEP.position.set(86, 0, FN + .3); act(KEEP, t, { pose: [[0, 'hips'], [K.shops2 - .2, 'wave']], expr: [[0, 'smug'], [K.shops2 - .2, 'happy']], face: 0, y: lf, look: cam.position });
-    const cust = GENT[6]; pathWalk(cust, t, [[82, .2, -4.6], [86, .2, -6.3], [86, lf, -8.3]], K.shops2 - 1.2, K.closed + .4, { expr: 'happy' });
+    KEEP.position.set(86, 0, FN + .3); act(KEEP, t, { pose: [[0, 'hips'], [K.shops2 - .2, 'wave']], expr: [[0, 'smug'], [K.shops2 - .2, 'happy']], face: 0, y: B0 + lf, look: cam.position });
+    const cust = GENT[6]; pathWalk(cust, t, [[82, .2, -4.6], [86, .2, -6.3], [86, B0 + lf, -8.3]], K.shops2 - 1.2, K.closed + .4, { expr: 'happy' });
   }
   // --- RAIL: older, richer Pullman by his sleeping car
   if (near(t, K.rich - .4, DUR)) {
