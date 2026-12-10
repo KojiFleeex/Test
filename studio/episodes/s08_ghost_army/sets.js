@@ -77,7 +77,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   CO.tents = [put(cg, MI.tent({ w: 4.4, d: 5.5, h: 2.8 }), 8, 0, -6, .1), put(cg, MI.tent({ w: 4, d: 5, h: 2.6, color: '#6E6E44' }), 14, 0, -1, -.3), put(cg, MI.tent({ w: 5, d: 6, h: 3 }), 3, 0, -13, .2)];
   CO.easels = [put(cg, MI.easel({ art: 'tank' }), -3.2, 0, 1.2, .5), put(cg, MI.easel({ art: 'sun' }), 1.6, 0, 2.6, -.4)];
   CO.compressor = put(cg, MI.compressor(), -6.5, 0, -2.5, .4);
-  CO.popTruck = put(cg, MI.truck(), -14.5, 0, -2.0, .9); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -8.2, 0, -7.2, -.5);
+  CO.popTruck = put(cg, MI.truck(), -15.5, 0, -1.0, .9); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -5.2, 0, -1.2, -.9);
   CO.inflTank = put(cg, MI.sherman({ inflatable: true, num: 'B-12' }), -11, 0, -5.5, .25);
   MI.hose(cg, [[-6.1, .9, -2.4], [-7.5, .1, -3.0], [-9, .1, -4.2], [-11.5, .6, -4.6]]);
   for (let i = 0; i < 7; i++) put(cg, MI.crate({ text: ['RUBBER', 'PAINT', 'TANK M4 (1)', 'RATIONS'][i % 4] }), 10 + (i % 3) * .85, (Math.floor(i / 3)) * .6, 4 + (i % 2) * .3, (i * .37) % .6);
@@ -252,7 +252,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     inkLine(g, route, kk(t, k0, 2.6), { w: 9, col: '#C8202A', dash: [26, 18] });
     const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [490, 940], [560, 880], [590, 1000], [620, 1120], [690, 1090], [760, 1050], [730, 900], [700, 760], [760, 700], [820, 640], [840, 760], [850, 840], [860, 900], [880, 980]];
     pins.forEach(([x, y], i) => { const kp = kk(t, k0 + i * .12, .15); if (kp <= 0) return; g.fillStyle = '#C8202A'; g.beginPath(); g.arc(x, y - 22 * kp, 16 * Math.min(1, kp * 1.4), 0, TAU); g.fill(); g.strokeStyle = '#1E1A16'; g.lineWidth = 4; g.stroke(); inkLine(g, [[x, y - 8 * kp], [x, y]], 1, { w: 4 }); });
-    inkText(g, '20+ SHOWS', W * .5, 1600, { size: 140, col: '#C8202A', k: kk(t, kT, .3), stroke: '#FFFFFF' });
+    inkText(g, '20+ SHOWS', W * .5, 1560, { size: 110, col: '#C8202A', k: kk(t, kT, .3), stroke: '#FFFFFF' });
   });
   put(paperG, PA.map.mesh, 20, 0, 0, 0, 1.45);
 
