@@ -230,10 +230,12 @@ function lifters(t, o = {}) { CY.liftTank.userData.ao.visible = false; const swa
   CY.lifters.forEach((c, i) => { act(c, t, { expr: o.expr ? o.expr[i % o.expr.length] : ['happy', 'smug', 'happy', 'proud'][i], pose: 'raise', gaze: o.gaze || '', hop: o.hop != null ? { t0: o.hop + i * .07, h: .04 } : null, lod: true }); c.position.y += .025 * Math.sin(t * 4.4 + i * 1.3); }); }
 
 // 1) "In 1944, two Frenchmen on bicycles..." — LOW in the verge grass, the bikes roll past the lens (whoosh).
-shot(0, (T, t) => {
+// 0) COLD OPEN: 0.45 s flash of the payoff image (four GIs holding a tank overhead) before the story starts.
+shot(0, (T, t) => H3(K.lift + .45 + T - (K.saw - .12), K.lift + .45 + T), { name: 'cold' });
+shot(.45, (T, t) => {
   reset(t, 'morning', [10, 0, 0]); bikes(t); lifters(t);
   const rig = DR.arcMove({ pos: [8.4, .6, 1.5], look: [12, 1.15, 1.1], fov: 42 }, { pos: [4.0, .75, 2.4], look: [3.5, 1.15, -2.5], fov: 46 }, { arc: -.8, rise: .1, dur: K.saw + .2 });
-  runCam(rig, T, [CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74] }); post(t, 'hook1'); return { focus: Math.max(2.5, cycX(0, t) - 7), fx: MORN_FX };
+  runCam(rig, T + .45, [CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74] }); post(t, 'hook1'); return { focus: Math.max(2.5, cycX(0, t) - 7), fx: MORN_FX };
 }, { name: 'hook1' });
 
 // 2) "...saw four American soldiers lift..." — swing round behind the cyclists: across the gap, GIs carry a TANK.
@@ -246,11 +248,12 @@ shot(K.forty - .15, (T, t) => {
 }, { name: 'hook2' });
 
 // 3) "...a forty-ton tank." — LOW HERO under the tank: sky, sun, four grinning GIs holding it like a sofa.
-shot(K.saw - .12, (T, t) => {
+const H3 = (T, t) => {
   reset(t, 'morning', [L0.x, 0, L0.z]); lifters(t, { expr: ['laugh', 'proud', 'excited', 'smug'], hop: K.lift + .05 });
   const rig = DR.arcMove({ pos: [6.6, .65, -7.4], look: [-1, 1.9, -9.6], fov: 62 }, { pos: [5.8, .6, -7.8], look: [-1, 2.0, -9.6], fov: 60 }, { arc: .4, rise: 0, dur: K.forty - K.saw });
   runCam(rig, T, CY.lifters, { x: [.05, .95], y: [.12, .7], maxFov: 62, extra: [V(L0.x - 3, 3.0, L0.z), V(L0.x + 3, 3.0, L0.z)], extraW: 1 }, t, { t0: K.lift, amount: .15 }); post(t, 'hook3'); return { focus: 4.6, fx: MORN_FX };
-}, { name: 'hook3' });
+};
+shot(K.saw - .12, H3, { name: 'hook3' });
 
 // 4) "The guard just shrugged: 'Americans are very strong.'" — guard MCU, the cyclists' heads in the foreground.
 shot(K.guard - .14, (T, t) => {
@@ -477,7 +480,7 @@ function finaleCyc(t) { [CY.bike1, CY.bike2].forEach((b, i) => { b.position.set(
 shot(K.turns - .12, (T, t) => {
   reset(t, 'morning', [-1, 0, -5]); finaleCyc(t);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.really ? 'determined' : t < K.strong2 ? 'smug' : 'proud', pose: 'raise', gaze: 'D', hop: { t0: K.strong2, h: .03 }, shake: { t0: K.turns, t1: K.really, amp: .006 } });
-  CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .05, -6.9); CY.liftTank.rotation.set(Math.sin(t * 1.9) * .025, .1, Math.sin(t * 2.4) * .035);
+  CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .04, -6.9); CY.liftTank.rotation.set(0, .1, Math.sin(t * 2.4) * .03);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.05, 2.3], look: [-1, 1.95, -6.5], fov: 62 }, 1.16, 2.6);
   runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.26 + .08 * T, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .5 * 1920 - h * .5, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };

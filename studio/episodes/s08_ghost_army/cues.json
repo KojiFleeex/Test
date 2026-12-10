@@ -12,6 +12,20 @@
   },
   {
    "word": "hook.a:in",
+   "off": -0.05,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "cold open: tank flash"
+  },
+  {
+   "word": "hook.a:in",
+   "off": 0.28,
+   "sfx": "whoosh",
+   "gain": 0.36,
+   "_why": "cut from cold open to the road"
+  },
+  {
+   "word": "hook.a:in",
    "off": 0.0,
    "sfx": "rustle",
    "gain": 0.25,
