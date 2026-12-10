@@ -6,6 +6,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 01:00 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
 | 2 | 01:55 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
+| 3 | 02:55 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5+** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -23,3 +24,11 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
   - **Faces:** Zed's face has to be visible in every beat.
   - **Anticipation:** every gag needs contact and wind-up.
 - Low-poly models (Biscuit) look rough in macro close-ups. Subdivide them and give the eyes a highlight.
+
+## Round 3: Learning
+- The new cutting into 29 shots of about 2.1 s, with the pattern wide → medium → reaction, raised animation, camera and story by +1 each.
+- What's still missing:
+  - **Hook:** the scale has to be readable from the image itself (whole silhouette of the giant, floor tiles as a scale cue), not only from the info card.
+  - **Shrinking:** show the moment of change on screen (before/after in one locked shot).
+  - **Acting:** one gesture or expression beat per second, never a frozen pose.
+  - **Labels:** at least 28 px cap height.
