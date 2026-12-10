@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import '@fontsource/permanent-marker';
 import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire, MedMap, Rock} from './video/full/common';
 import {BIG} from './fonts';
+import {Comb, Helmet} from './video/viking/props';
 
 const INK = '#1E1A17';
 const RED = '#C8202A';
@@ -186,5 +187,63 @@ export const ThumbRome2C: React.FC = () => (
 		<At x={1540} y={620}><div style={{transform: 'scaleX(-1)'}}><Roman kind="barbarian" h={400} mouth="scream" eyes="angry" arm="up" /></div></At>
 		<At x={1780} y={610} rot={8}><Fire s={2.0} /></At>
 		<Krog x={960} y={1250} h={1200} p={{eyes: 'normal', brow: 'normal', mouth: 'flat', costume: 'emperor', glasses: true, right: 'hang', left: 'hang'}} />
+	</AbsoluteFill>
+);
+
+// ---------- Vikings (top-12 rules: 2–3 word keyword, all black, hero centre / transformation / halves) ----------
+const Tweezers: React.FC<{s?: number; rot?: number}> = ({s = 1, rot = 0}) => (
+	<svg width={90 * s} height={260 * s} viewBox="0 0 90 260" style={{display: 'block', overflow: 'visible', transform: `rotate(${rot}deg)`}}>
+		<path d="M45,10 L14,250 L30,252 L45,40 L60,252 L76,250 Z" fill="#C8A23A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+	</svg>
+);
+const Soap: React.FC<{s?: number; rot?: number}> = ({s = 1, rot = 0}) => (
+	<svg width={220 * s} height={160 * s} viewBox="0 0 220 160" style={{display: 'block', overflow: 'visible', transform: `rotate(${rot}deg)`}}>
+		<rect x={10} y={50} width={200} height={100} rx={30} fill="#F4D58D" stroke={INK} strokeWidth={8} />
+		{[[40, 30, 22], [100, 16, 14], [160, 34, 18]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#DDEFF8" stroke={INK} strokeWidth={6} />)}
+	</svg>
+);
+const Spark: React.FC<{s?: number}> = ({s = 1}) => (
+	<svg width={90 * s} height={90 * s} viewBox="0 0 80 80" style={{display: 'block', overflow: 'visible'}}>
+		<path d="M40,2 C44,30 50,36 78,40 C50,44 44,50 40,78 C36,50 30,44 2,40 C30,36 36,30 40,2 Z" fill="#FFD23F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+	</svg>
+);
+
+export const ThumbVikingA: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={150} size={190}>VIKING SKINCARE</Big>
+		<At x={230} y={610} rot={-12}><Comb w={330} /></At>
+		<At x={470} y={700}><Soap s={1.0} rot={8} /></At>
+		<At x={1490} y={640}><Tweezers s={1.9} rot={18} /></At>
+		<At x={1720} y={620}><Helmet w={300} /></At>
+		<Krog x={960} y={1250} h={1200} p={{eyes: 'normal', brow: 'raised', mouth: 'grin', costume: 'viking', right: 'hang', left: 'hang'}} />
+		<At x={700} y={470}><Spark s={1.1} /></At>
+		<At x={1230} y={430}><Spark s={0.8} /></At>
+	</AbsoluteFill>
+);
+
+// transformation: tiny smelly "you" vs giant shiny Viking
+export const ThumbVikingB: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={120} size={190}>HYGIENE MAXXING</Big>
+		<Krog x={500} y={1060} h={560} p={{eyes: 'small', brow: 'worried', mouth: 'frown', dirt: true, right: 'hang', left: 'hang'}} />
+		<Lbl text="you" x={180} y={560} />
+		<Krog x={1300} y={1250} h={1050} p={{eyes: 'wide', brow: 'raised', mouth: 'grin', costume: 'viking', hat: 'viking', right: 'fistUp', left: 'fistUp'}} />
+		<Lbl text="viking" x={660} y={420} />
+		<At x={1000} y={470}><Spark s={1.1} /></At>
+		<At x={1640} y={330}><Spark s={0.9} /></At>
+	</AbsoluteFill>
+);
+
+// two halves, one word each
+export const ThumbVikingC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#E3D9B8'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#D6ECF3'}} />
+		<Big x={480} y={130} size={210}>STINKY</Big>
+		<Big x={1440} y={130} size={210}>VIKING</Big>
+		<Krog x={480} y={1420} h={1100} p={{eyes: 'side', brow: 'worried', mouth: 'o', hat: 'horns', dirt: true, right: 'hang', left: 'hang'}} />
+		<Krog x={1440} y={1290} h={1100} p={{eyes: 'normal', brow: 'raised', mouth: 'smirk', costume: 'viking', hat: 'viking', right: 'thumb', left: 'hang'}} />
+		<At x={1760} y={430}><Spark s={1.0} /></At>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
 	</AbsoluteFill>
 );

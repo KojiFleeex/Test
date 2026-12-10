@@ -4,7 +4,7 @@ import {Sheet} from './Sheet';
 import {KrogSheet} from './KrogSheet';
 import {FlatSheet} from './FlatSheet';
 import {Profile, Banner} from './Branding';
-import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C} from "./Thumb";
+import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC} from "./Thumb";
 import {CostumeSheet, VikingSheet, VikingProps} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
@@ -25,6 +25,9 @@ export const Root: React.FC = () => (
 		<Composition id="ThumbRome2A" component={ThumbRome2A} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbRome2B" component={ThumbRome2B} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbRome2C" component={ThumbRome2C} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbVikingA" component={ThumbVikingA} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbVikingB" component={ThumbVikingB} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbVikingC" component={ThumbVikingC} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
 		<Composition id="Rome" component={RomeVideo} durationInFrames={TOTAL} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
 		<Composition id="VikingProps" component={VikingProps} durationInFrames={1} fps={30} width={1920} height={1080} />
