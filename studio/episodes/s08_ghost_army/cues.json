@@ -328,6 +328,13 @@
    "_why": "lever"
   },
   {
+   "word": "sound.a:speakers",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.25,
+   "_why": "rings start"
+  },
+  {
    "word": "sound.a:blasted",
    "off": 0.0,
    "sfx": "boom",
@@ -651,6 +658,13 @@
    "_why": "TOP SECRET stamp"
   },
   {
+   "word": "secret.a:secret",
+   "off": 0.0,
+   "sfx": "slam",
+   "gain": 0.4,
+   "_why": "stamp"
+  },
+  {
    "word": "secret.a:nineteen",
    "off": 0.0,
    "sfx": "ting",
@@ -680,18 +694,32 @@
   },
   {
    "word": "end.a:not",
-   "off": 0.0,
+   "off": -0.15,
    "sfx": "sizzle",
    "gain": 0.55,
    "_why": "PSSSH deflate",
-   "dur": 1.2
+   "dur": 1.0
   },
   {
    "word": "end.a:not",
-   "off": 0.3,
-   "sfx": "fail",
+   "off": 0.25,
+   "sfx": "boing",
+   "gain": 0.45,
+   "_why": "rubber bounce"
+  },
+  {
+   "word": "end.a:not",
+   "off": 0.42,
+   "sfx": "bloop",
    "gain": 0.35,
    "_why": "flop"
+  },
+  {
+   "word": "end.a:not",
+   "off": 0.5,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": ""
   },
   {
    "word": "end.a:tanks",
