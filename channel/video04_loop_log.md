@@ -5,6 +5,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | Round | Time (UTC) | Anim | Angles | Moves | Look | Light | World | Story | Text/FX | Overall |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 01:00 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
+| 2 | 01:55 | 4 | 5 | 4 | 6 | 5 | 5 | 5 | 6 | **5** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -15,3 +16,10 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - Porch: Zed is hidden.
 - The cat tail is blurred over Zed.
 - The ending is too wide.
+
+## Round 2: Learning
+- Patching individual items doesn't raise the score. What matters is the structure:
+  - **Cutting:** the reference averages 1.8–2.5 s per shot, ours 7–10 s.
+  - **Faces:** Zed's face has to be visible in every beat.
+  - **Anticipation:** every gag needs contact and wind-up.
+- Low-poly models (Biscuit) look rough in macro close-ups. Subdivide them and give the eyes a highlight.
