@@ -2,7 +2,12 @@
 
 Bild und Stimme sind getrennt. Die Schnitte richten sich automatisch nach der Stimme.
 
-## Aktuelle Stimme: `qwen`
+## Aktuelle Stimme: `gemini` (Gemini 3.8 Flash TTS)
+- Erzähler: Voice `Charon`, Krog: Voice `Algenib`, jeweils mit Style-Prompt.
+- Erzeugt in 5 Requests (4× Erzähler, 1× Krog), danach per Whisper in 61 Zeilen geschnitten: `voice/split_chunks.py`.
+- Archiv: `voice/tracks/gemini/`. Zurück zu Qwen: `python3 voice/build_voice.py qwen <ordner-mit-qwen-zeilen> ...`.
+
+## Alternative Stimme: `qwen`
 - Qwen3-TTS 1.7B (Apache-2.0), lokal auf CPU, zwei Sprecher:
   - Erzähler: warm, tief, trocken-sarkastisch (~133 Hz)
   - Krog: tiefer Bass, rau (~134 Hz)
