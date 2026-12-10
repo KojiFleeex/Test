@@ -136,3 +136,55 @@ export const ThumbRomeE: React.FC = () => (
 );
 
 export const ThumbRome = ThumbRomeA;
+
+// ===== v2: based on monke's TOP-12 thumbnails by views (678K–2.9M) =====
+// keyword label of 2 words, huge, all black, no red; hero's head overlaps the text; transformation splits; flanking props at head height
+const Big: React.FC<{children: React.ReactNode; x: number; y: number; size: number; color?: string}> = ({children, x, y, size, color = INK}) => (
+	<div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', fontFamily: MARKER, fontSize: size, color, lineHeight: 0.95, whiteSpace: 'pre', textAlign: 'center', WebkitTextStroke: `${size / 28}px ${color}`}}>{children}</div>
+);
+const Lbl: React.FC<{text: string; x: number; y: number; flip?: boolean}> = ({text, x, y, flip}) => (
+	<div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', display: 'flex', alignItems: 'flex-end', gap: 6, flexDirection: flip ? 'row-reverse' : 'row'}}>
+		<span style={{fontFamily: MARKER, fontSize: 80, color: INK, whiteSpace: 'nowrap'}}>{text}</span>
+		<svg width={90} height={80} viewBox="0 0 90 80" style={{overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined}}>
+			<path d="M5,20 C45,10 70,25 72,68 M56,52 L72,70 L86,50" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+		</svg>
+	</div>
+);
+
+// V1: LOSER/WINNER transformation ("FIX YOUR BIOLOGY", "NO-NUT-NOV"): giant flexing emperor vs small hunched caveman
+export const ThumbRome2A: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={120} size={190}>FALL OF ROME</Big>
+		<Krog x={640} y={1250} h={1050} p={{eyes: 'wide', brow: 'raised', mouth: 'grin', costume: 'emperor', hat: 'laurel', right: 'fistUp', left: 'fistUp'}} />
+		<Lbl text="117 AD" x={215} y={560} />
+		<Krog x={1530} y={1060} h={560} p={{eyes: 'small', brow: 'worried', mouth: 'frown', right: 'hang', left: 'hang'}} />
+		<Lbl text="476 AD" x={1640} y={540} flip />
+	</AbsoluteFill>
+);
+
+// V2: two coloured halves, one word each ("CLEAR | SKIN", "SEX | DRIVE")
+export const ThumbRome2B: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#EAF3CF'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#F6D9C2'}} />
+		<At x={1740} y={1080} anchor="bottom"><Skyline w={520} fire /></At>
+		<Big x={480} y={130} size={210}>ROME</Big>
+		<Big x={1440} y={130} size={210}>FELL</Big>
+		<Krog x={420} y={1290} h={1100} p={{eyes: 'wide', brow: 'raised', mouth: 'grin', costume: 'emperor', hat: 'laurel', right: 'thumb', left: 'hang'}} />
+		<Krog x={1380} y={1290} h={1100} p={{eyes: 'wide', brow: 'worried', mouth: 'o', costume: 'emperor', right: 'hang', left: 'scratch'}} />
+		<At x={1560} y={360}><Sym kind="sweat" s={1.6} /></At>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+
+// V3: hero centre, deadpan, head pokes into text, props flank at head height ("F*CK WILLPOWER", "self educate", "Wasted youth")
+export const ThumbRome2C: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={150} size={190}>ROME SPEEDRUN</Big>
+		<At x={170} y={600}><Crown s={1.9} rot={-8} /></At>
+		<At x={410} y={640}><Coin s={2.8} /></At>
+		<At x={1540} y={620}><div style={{transform: 'scaleX(-1)'}}><Roman kind="barbarian" h={400} mouth="scream" eyes="angry" arm="up" /></div></At>
+		<At x={1780} y={610} rot={8}><Fire s={2.0} /></At>
+		<Krog x={960} y={1250} h={1200} p={{eyes: 'normal', brow: 'normal', mouth: 'flat', costume: 'emperor', glasses: true, right: 'hang', left: 'hang'}} />
+	</AbsoluteFill>
+);

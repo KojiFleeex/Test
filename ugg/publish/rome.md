@@ -1,7 +1,9 @@
 # Why Rome Fell – Upload-Paket
 
-## Titel (empfohlen)
-5 Small Habits That SLOWLY Killed the Roman Empire
+## Titel (gewählt)
+Give Me 8 Minutes and You'll FINALLY Get Why Rome Fell (explained in caveman)
+
+Vorher empfohlen: 5 Small Habits That SLOWLY Killed the Roman Empire
 
 Passt zu beiden Thumbnails ohne Wortdopplung: A „IT WASN'T THE BARBARIANS“ (dann was? → Gewohnheiten), B „DON'T BE ROME“ (→ du hast diese Gewohnheiten auch). Die Aussage stammt aus dem Video selbst (x02: „Rome fell from small bad habits, repeated for years“).
 
@@ -9,7 +11,9 @@ Alternativen:
 - The Fall of Rome Isn't Complicated, It's Just Explained BADLY
 - Give Me 8 Minutes and You'll FINALLY Get Why Rome Fell
 
-Thumbnails für YouTube „Test & Compare“ (beide hochladen, YouTube wählt den Gewinner):
+Thumbnails v2 nach monkes Top-12 (empfohlen für den Test): `rome_top_A.png` „FALL OF ROME“ (117 AD Riese vs. 476 AD kleiner Höhlenmensch), `rome_top_B.png` „ROME | FELL“ (zwei Farbhälften), `rome_top_C.png` „ROME SPEEDRUN“ (Krog mittig, Requisiten links/rechts).
+
+Ältere Thumbnails für YouTube „Test & Compare“ (beide hochladen, YouTube wählt den Gewinner):
 - A `rome_thumbnail.png`: „IT WASN'T THE BARBARIANS“, Vorher/Nachher: cooler Kaiser-Krog „117 AD“ vs. schwitzender Krog vor brennender Stadt „476 AD“.
 - B `rome_thumbnail_B.png`: „DON'T BE ROME“, Krog starrt trocken in die Kamera, Fake-Gold links, brennende Säule + Barbar rechts.
 - C `rome_thumbnail_C.png`: „A COIN?“, Nahaufnahme: Krog schielt besorgt auf eine riesige Münze (Rätsel-Objekt wie monkes „A Rubber Band?“).
