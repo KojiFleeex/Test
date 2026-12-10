@@ -113,3 +113,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 18 | 07:45 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
 
 **R18 learnings:** The builder reported "done", but the render showed something else: the cut and the gag are timed in separate places. After a timing fix, always check stills every 2 f around the cut. A prop "on the head" needs contact cues: sinking in, a contact shadow and a squash.
+| 19 | 08:00 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
+
+**R19 learnings:** The "cut in the middle of the gag" was not a cut. A hidden auto-framing helper (keepTuft) was pulling the camera back. When a fix doesn't show in the render after 3 rounds, look for hidden automatic camera or framing logic. A layering mistake (tuft over toaster) can be turned into a gag: the tuft pops out of the toaster slot like toast.
