@@ -138,3 +138,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | A1 (S09–S17) | 13:40 | 5.5 | 6 | 5.5 | 6 | 6 | 6 | 6.5 | 6.5 | 6 |
 
 **A1 learnings:** New sets start one point below the pilot level. The same mistakes come back: scale shots shot from too high, static holds, flat light. Next time, put the camera at the small character's eye height and give every shot a move from the very first draft.
+| A2 (S09–S17) | 14:40 | 5.5 | 6 | 6 | 6 | 6 | 6 | 6.5 | 7 | 6 |
+
+**A2 learnings:** "Eye height" alone is not enough. A giant character needs a 20–30° yaw so its face (eyes) reads, plus Zed in the foreground. Builder reports such as "curved blades", "dew" or "lift" often don't show in the render. Effects need minimum visibility values (opacity, size).
