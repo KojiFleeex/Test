@@ -170,6 +170,16 @@
     yaw = atan2(dx,dz) toward the camera, pitch ~1 rad) so the silhouette and the star stay readable.
 77. "Poof" flashes: 2-3 frames of white at most (hold .033, fade .07, peak ≤ .45). A 0.25 s milky fade reads as a glitch.
 
+78. Light as story: the same exterior set gets three moods for free. Use morning (warm, low key) for the hook,
+    neutral day for exposition, and golden hour for the emotional payoff ("saved thousands"). Add LIGHT + GR entries
+    (`morning`, `golden`) and map them to the set in SETOF_L. Turn off night-only props (lanterns) for every day key.
+79. Every field shot needs a built skyline: a barn with a red roof, a steeple in the tree line, a fence line, haystacks.
+    The references always show structures; an empty green field caps light/world around 8.9.
+80. A reaction partner beats a solo line. If a character exists in the set (spy, waiter), put them in the
+    keepInFrame list so the shot becomes a two-shot.
+81. A vanish gag that works: ONE disappearance, a 2-frame white flash (peak .8), and cartoonSmoke puffs (n 6, spread
+    1.6, size 1.1) where the objects stood. The bystanders stay, and the label pops after the flash.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
