@@ -262,7 +262,12 @@ const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 's
 					) : (
 						<circle cx={x + pup[0]} cy={y + pup[1]} r={6.5} fill={F.ink} />
 					)}
-					{lid > 0 && <rect x={x - rx - 3} y={y - ry - 3} width={2 * rx + 6} height={(2 * ry + 6) * lid} fill={F.skin} stroke={F.ink} strokeWidth={4} />}
+					{lid > 0 && (
+						<g>
+							<ellipse cx={x} cy={y} rx={rx + 2} ry={ry + 2} fill={F.skin} />
+							<Line d={`M${x - rx},${y + 2} Q${x},${y + ry * 0.7} ${x + rx},${y + 2}`} w={5} />
+						</g>
+					)}
 				</g>
 			))}
 			{!shades && <path d={browD[brow]} fill={F.brow} stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />}

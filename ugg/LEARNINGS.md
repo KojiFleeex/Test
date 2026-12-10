@@ -37,3 +37,7 @@
 - CPU: ~1 min pro Zeile ohne Last, 4–7 min wenn parallel Renders laufen → Voice-Jobs nicht parallel zu Render-Agents.
 - Narrator kommt natürlich bei ~165 wpm raus → tempo 1.0.
 - MedMap: Reich nie als Ellipse clippen (wirkt wie Fleck) – handgezeichnete Fläche + erkennbarer Italien-Stiefel.
+
+## Lieferung: immer komplettes Upload-Paket
+Bei jedem fertigen Video zusammen liefern: Video + Titel (monke-Formel: Behauptung, 1 CAPS-Wort, Klammer-Twist) + Beschreibung mit Kapitel-Timestamps (aus `timing.<voice>.json`, Kapitelstart = erste Zeile) + Thumbnail (Composition `Thumb*`, `node thumb.mjs <Id> <out.png>`). Ablage: `ugg/publish/<video>.md` + PNG.
+- Bug gefunden: Blinzeln lag auf Frame 0 jeder Sequence → jeder Shot startete mit geschlossenen (eckigen) Augen. Jetzt Frames 70–73 von 96, Lid als Haut-Ellipse mit Bogen.

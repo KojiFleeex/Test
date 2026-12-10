@@ -33,7 +33,7 @@ export const Krog: React.FC<{x: number; y: number; h: number; talk?: boolean; at
 	const p = swapped ? {...p0, ...alt!.p} : p0;
 	const s = 1;
 	const w = (h * 600) / 700;
-	const blink = f % 96 < 4 ? 1 : 0;
+	const blink = f % 96 >= 70 && f % 96 < 74 ? 1 : 0; // never at shot start (frame 0 of every Sequence)
 	const mouth = talk && Math.floor(f / 4) % 2 === 0 ? 'open' : p.mouth;
 	if (f < at) return null;
 	return (
