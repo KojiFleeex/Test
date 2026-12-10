@@ -107,7 +107,7 @@ export function makeChar3D(THREE, core = {}) {
     const R = root.userData.rig = {}; root.userData.o = o;
     const skinM = M(o.skin), shirtM = M(o.shirt), pantsM = M(o.pants), bootM = M(o.boots), beltM = M(o.belt), hairM = M(o.hair), darkM = M('#24160F');
     // S09 v2 'cartoon-funny' proportions: long torso, stubby legs, long dangly arms, big mitts + boots, neck stalk
-    const PR = { torso: o.torsoK ?? 1.55, legs: o.legK ?? .5, arms: o.armK ?? 1.42, hands: o.handK ?? 1.7, feet: o.footK ?? 1.8, neck: o.neckK ?? 1.7, belly: o.belly ?? 0 };
+    const PR = { torso: o.torsoK ?? 1.55, legs: o.legK ?? .42, arms: o.armK ?? 1.42, hands: o.handK ?? 1.7, feet: o.footK ?? 1.8, neck: o.neckK ?? 1.7, belly: o.belly ?? 0 };
     const legLen = .5 * s * PR.legs, torsoLen = .5 * s * PR.torso, headR = .3 * s;
     // hips / legs
     const hips = R.hips = grp(root, 0, legLen, 0);

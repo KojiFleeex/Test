@@ -132,7 +132,7 @@ L(K.ten, V(-60, 3.1, 43.4), '', { count: [0, 10000], suffix: ' BULLETS', size: 1
 L(K.range - .1, V(0, 3, -50), 'OUT OF RANGE', { size: 1.1, dur: 1.0, color: '#FFFFFF', group: 'first' });
 L(K.ambush, V(D3.x - 15.5, 3.0, D3.z + 15), 'AMBUSH', { size: 1.0, dur: 1.2, group: 'dam' });
 L(K.thousand3 + .2, V(D3.x - 10, 3.4, D3.z + 10), '', { count: [0, 1000], suffix: ' EMUS', size: 1.1, dur: 1.4, countDur: .4, group: 'dam' });
-L(K.jammed, V(D3.x - 13.9, 1.55, D3.z + 14.3), 'JAMMED!', { size: 1.25, dur: .9, color: '#FF5A3A', tilt: .08, group: 'dam4' });
+L(K.jammed, V(D3.x - 14.3, 2.35, D3.z + 14.7), 'JAMMED!', { size: 1.0, dur: .9, color: '#FF5A3A', tilt: .08, group: 'dam4' });
 L(K.fifty, V(P0.x + 8, 3.4, P0.z), '50 KM/H', { size: 1.2, dur: 1.2, color: '#FFFFFF', group: 'truck' });
 L(K.bumpy, V(P0.x + 20, 4.2, P0.z), 'TOO BUMPY', { size: 1.1, dur: .9, color: '#FF7A3A', tilt: -.08, group: 'truck' });
 L(K.six - .05, V(-1, 3.6, -1), 'DAY 6: RETREAT', { size: 1.0, dur: 1.4, color: '#FFFFFF', group: 'retreat' });
@@ -192,7 +192,7 @@ shot(K.machine - .3, (T, t) => {
   SGT.position.set(1.6, 0, -62.4); act(SGT, t, { pose: 'hold', expr: 'determined', face: PI - .3 });
   PR.gun1.visible = true; PR.gun1.position.set(.18, .92, -62.75); PR.gun1.rotation.set(-.04, PI, 0);
   PR.boxes[0].visible = true; PR.boxes[0].position.set(.2, .16, -63.1); PR.boxes[1].visible = true; PR.boxes[1].position.set(.25, .48, -63.1);
-  const rig = mv([[1.5, 1.1, -65.6], [.1, 1.0, -62.6], 30], [[1.1, 1.05, -65.0], [.1, 1.05, -62.4], 26], { dur: 2 });
+  const rig = mv([[2.6, 1.35, -67.0], [.1, 1.05, -62.4], 34], [[2.2, 1.3, -66.4], [.1, 1.1, -62.4], 31], { dur: 2 });
   runCam(rig, T, null, { hh: .6 }, t, { t0: K.fight, amount: .12 }); post(t, 'hook2'); return { focus: 2.8, fx: { ...OUT('#F0D0B0'), dof: { farK: .7, nearK: 1.2, maxBlur: 14 } } };
 }, { name: 'hook2' });
 // C) "…to fight an army of twenty thousand." — ORBIT: over the shoulders at the emu crest, around the flank, onto the gulp
@@ -227,7 +227,7 @@ shot(K.and - .1, (T, t) => {
 }, { name: 'hook5' });
 // F) FARM — ONE LONG TAKE (9.7–17 s): crane down the windmill onto the veteran, pan to the fence as heads pop up,
 //    arc around the pecking chaos, whip onto the emu that bursts through the fence past him.
-const PATH_F = camPath([[K.after - .14, [7, 8.5, 9.5], [2, 5.5, -2], 46], [K.veterans - .05, [2.5, 1.75, 6.4], [.3, 1.55, 1.2], 44], [K.then, [2.0, 1.65, 5.5], [.3, 1.5, 1.2], 40], [K.arrived + .35, [3.4, 1.85, 6.3], [-.8, 1.4, -5], 48], [K.ate + .1, [-2.4, 1.6, 5.4], [-.6, 1.2, -4], 48], [K.smashed - .15, [4.4, 1.9, 7.0], [1.3, 1.0, -2], 46], [K.so - .14, [4.6, 2.6, 8.4], [.4, .9, -.2], 48]]);
+const PATH_F = camPath([[K.after - .14, [7, 8.5, 9.5], [2, 5.5, -2], 46], [K.veterans - .05, [2.5, 1.75, 6.4], [.3, 1.55, 1.2], 44], [K.then, [2.0, 1.65, 5.5], [.3, 1.5, 1.2], 40], [K.arrived + .35, [3.4, 1.85, 6.3], [-.8, 1.4, -5], 48], [K.ate + .1, [-2.4, 1.6, 5.4], [-.6, 1.2, -4], 48], [K.smashed - .15, [4.4, 1.9, 4.6], [-.2, 1.0, -1.6], 48], [K.so - .14, [4.2, 2.2, 4.4], [-.8, .9, -.4], 50]]);
 shot(K.after - .14, (T, t) => {
   reset(t, 'day', 'farm', [0, 0, -4]);
   const turn = ease(clamp((t - K.arrived - .1) / .25)), hit = t - K.smashed;
@@ -252,14 +252,14 @@ shot(K.so - .14, (T, t) => {
   runPath(PATH_G, t, T); post(t, 'army'); return { focus: 5, fx: OUT('#E8D8C0') };
 }, { name: 'army' });
 // H) DAY ONE — ONE TAKE: over the gunner's shoulder at the grazing herd, rising into an aerial as the packs scatter
-const PATH_H = camPath([[K.day - .36, [2.6, 2.3, -14.8], [-.8, .8, -34], 42], [K.split, [2.6, 4.2, -17], [0, .4, -42], 48], [K.range - .1, [0, 15, -23], [0, 0, -48], 56], [K.twoDays - .14, [0, 16.5, -22], [0, 0, -49], 58]]);
+const PATH_H = camPath([[K.day - .36, [3.2, 2.9, -14.0], [-.8, .7, -34], 42], [K.split, [2.6, 4.2, -17], [0, .4, -42], 48], [K.range - .1, [0, 15, -23], [0, 0, -48], 56], [K.twoDays - .14, [0, 16.5, -22], [0, 0, -49], 58]]);
 shot(K.day - .36, (T, t) => {
   reset(t, 'day', 'farm', [0, 0, -40]);
   GUN.position.set(0, 0, -20); act(GUN, t, { pose: 'aim', legs: 'crouch', expr: [[0, 'grit'], [K.ran, 'confused']], face: PI });
   SGT.position.set(1.4, 0, -20.4); act(SGT, t, { pose: [[0, 'binoc'], [K.range, 'shrug']], expr: [[0, 'determined'], [K.range, 'confused']], face: PI });
   PR.gun1.visible = true; PR.gun1.position.set(-.02, .92, -20.75); PR.gun1.rotation.set(0, PI, 0);
   EMUS.forEach((e, i) => { const g = i % 6, a = PI / 2 + (g - 2.5) * 1.0, base = V(Math.cos(a) * 2.5, 0, -46 + Math.sin(a) * 2.5); const off = V((i % 3 - 1) * 1.1, 0, Math.floor(i / 6) * 1.2 - 2);
-    const from = base.clone().add(off), to = from.clone().add(V(Math.cos(a) * 18, 0, Math.sin(a) * 16)); e.position.copy(from);
+    const from = base.clone().add(off), to = from.clone().add(V(Math.cos(a) * 9, 0, Math.sin(a) * 8)); e.position.copy(from);
     emu(e, t, { run: { from: [from.x, from.z], to: [to.x, to.z], t0: K.split + g * .05, t1: K.split + 2.4 }, mode: t < K.split ? (i % 3 ? 'peck' : 'idle') : 'idle', expr: 'happy' }); });
   runPath(PATH_H, t, T); post(t, 'first'); return { focus: t < K.split ? 20 : 30, fx: { ...OUT('#E8DCC8'), dof: { farK: .1, maxBlur: 5 } } };
 }, { name: 'first' });
@@ -267,7 +267,7 @@ shot(K.day - .36, (T, t) => {
 //    strolls past them, then swing round to the gunner's front for the burst.
 const hide = t => [[MAJ, -17.4, 15.2], [SGT, -15.6, 16.0], [GUN, -14.4, 14.8]];
 function gunAtDam() { PR.gun1.visible = true; PR.gun1.position.set(D3.x - 13.9, .78, D3.z + 14.2); PR.gun1.rotation.set(0, 2.37, 0); }
-const PATH_I = camPath([[K.twoDays - .14, [D3.x - 48, 17, D3.z + 42], [D3.x - 6, 0, D3.z + 2], 40], [K.ambush + .25, [D3.x - 27, 4.6, D3.z + 23], [D3.x - 14, 1, D3.z + 14], 42], [K.thousand3, [D3.x - 19.6, 1.3, D3.z + 12.4], [D3.x - 11, 1.4, D3.z + 10.5], 52], [K.gun - .15, [D3.x - 18.0, 1.3, D3.z + 11.4], [D3.x - 9.5, 1.3, D3.z + 9.5], 52], [K.fired + .05, [D3.x - 12.4, 1.3, D3.z + 13.4], [D3.x - 14.5, 1.0, D3.z + 14.9], 42], [K.jammed - .2, [D3.x - 12.0, 1.25, D3.z + 13.9], [D3.x - 14.5, .95, D3.z + 14.9], 40]]);
+const PATH_I = camPath([[K.twoDays - .14, [D3.x - 48, 17, D3.z + 42], [D3.x - 6, 0, D3.z + 2], 40], [K.ambush + .25, [D3.x - 27, 4.6, D3.z + 23], [D3.x - 14, 1, D3.z + 14], 42], [K.thousand3, [D3.x - 19.6, 1.3, D3.z + 12.4], [D3.x - 11, 2.1, D3.z + 10.5], 52], [K.gun - .15, [D3.x - 18.0, 1.3, D3.z + 11.4], [D3.x - 9.5, 1.9, D3.z + 9.5], 52], [K.fired + .05, [D3.x - 12.4, 1.3, D3.z + 13.4], [D3.x - 14.5, 1.0, D3.z + 14.9], 42], [K.jammed - .2, [D3.x - 12.0, 1.25, D3.z + 13.9], [D3.x - 14.5, .95, D3.z + 14.9], 40]]);
 shot(K.twoDays - .14, (T, t) => {
   reset(t, 'day', 'dam', DAM);
   herd(t, EMUS.slice(0, 16), D3.x - 4.5, D3.z + 8.5, { spread: 3.6, walk: [15.7, -16.2, K.thousand3 - 1.9, K.gun + .2], mode: t > K.fired ? 'alert' : 'idle', face: 2.37, expr: [[0, 'curious'], [K.fired + .1, 'shocked']] });
@@ -346,8 +346,8 @@ const PAPERB = SETS.MI.paper(9, 16, (c, W, H, t) => {
   for (let i = 0; i < Math.round(14 * k(K.nine2, .6)); i++) { const bx = W * .12 + (i % 5) * 30 + (Math.floor(i / 5) % 2) * 15, by = 920 - Math.floor(i / 5) * 26; c.fillStyle = '#C8A048'; c.strokeStyle = '#1E1A16'; c.lineWidth = 4; c.beginPath(); c.roundRect(bx - 9, by - 30, 18, 34, 4); c.fill(); c.stroke(); c.fillStyle = '#8A6A3A'; c.beginPath(); c.arc(bx, by - 30, 9, PI, 0); c.fill(); c.stroke(); }
   inkText(c, 'BULLETS', W * .56, 960, { size: 86, k: k(K.bullets4 - .2) });
   inkLine(c, [[W * .2, 1020], [W * .8, 1020]], k(K.ten4 - .3), { w: 8, col: '#C8302A' });
-  { const u = clamp((t - K.ten4) / 1.2); if (u > 0 && u < 1) { const ex = 120 + u * (W - 240), ey = 1175 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.strokeStyle = 'rgba(30,26,22,.5)'; c.lineWidth = 5; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(ex - 90 - k * 30, ey - 20 + k * 14); c.lineTo(ex - 60 - k * 30, ey - 20 + k * 14); c.stroke(); } c.translate(ex, ey); c.scale(1.05, 1.05); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
-  const sk = k(K.ten4, .16); if (sk > 0) { c.save(); c.translate(W / 2, 1075); c.rotate(-.12); c.scale(.85, .85); const sc = 1 + 1.4 * (1 - sk) * (1 - sk); c.scale(sc, sc); c.globalAlpha = Math.min(1, sk * 1.5); c.strokeStyle = '#C8302A'; c.lineWidth = 12; c.strokeRect(-340, -95, 680, 190); c.fillStyle = '#C8302A'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10 PER BIRD', 0, 6); c.restore(); }
+  { const u = clamp((t - K.ten4) / 1.2); if (false) { const ex = 120 + u * (W - 240), ey = 1175 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.strokeStyle = 'rgba(30,26,22,.5)'; c.lineWidth = 5; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(ex - 90 - k * 30, ey - 20 + k * 14); c.lineTo(ex - 60 - k * 30, ey - 20 + k * 14); c.stroke(); } c.translate(ex, ey); c.scale(1.05, 1.05); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
+  const sk = k(K.ten4, .16); if (sk > 0) { c.save(); c.translate(W / 2, 1120); c.rotate(-.12); c.scale(.72, .72); const sc = 1 + 1.4 * (1 - sk) * (1 - sk); c.scale(sc, sc); c.globalAlpha = Math.min(1, sk * 1.5); c.strokeStyle = '#C8302A'; c.lineWidth = 12; c.strokeRect(-340, -95, 680, 190); c.fillStyle = '#C8302A'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10 PER BIRD', 0, 6); c.restore(); }
 }, { px: 1024 });
 SETS.sets.paper.add(PAPERB.mesh);
 shot(K.final - .14, (T, t) => {
@@ -374,7 +374,7 @@ shot(K.invuln - .14, (T, t) => {
 }, { name: 'quote2' });
 // K) "History calls it the Great Emu War. The emus? They're still there." — ONE CRANE: from high over the golden
 //    victory herd straight down onto the emu in the Major's hat, standing on the ammo crates.
-const PATH_K = camPath([[K.history - .14, [0, 13, -16], [0, 2, -52], 44], [K.war, [1.8, 4.2, -29], [0, 1.8, -44], 44], [K.emusQ, [1.0, 1.9, -35.2], [.5, 1.75, -40.6], 46], [DUR, [.9, 1.85, -35.6], [.55, 1.75, -40.6], 44]]);
+const PATH_K = camPath([[K.history - .14, [0, 13, -16], [0, 2, -52], 44], [K.war, [1.8, 4.2, -29], [0, 1.8, -44], 44], [K.emusQ, [1.0, 1.9, -35.2], [.5, 1.95, -40.6], 46], [DUR, [.9, 2.0, -35.4], [.55, 1.95, -40.6], 46]]);
 shot(K.history - .14, (T, t) => {
   reset(t, 'gold', 'farm', [0, 0, -45]);
   EMUS.slice(1).forEach((e, i) => { e.position.set(-15 + (i % 15) * 2.1 + (i % 2) * .6, 0, -52 - Math.floor(i / 15) * 2.6); emu(e, t, { mode: i % 4 ? 'idle' : 'alert', expr: 'happy', face: (i % 3 - 1) * .3 }); });
