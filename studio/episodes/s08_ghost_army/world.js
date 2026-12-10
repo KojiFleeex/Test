@@ -200,8 +200,7 @@ VFX.label(K.chatter - .1, W(INSIDE, .5, 2.0, -1.3), '"TANKS MOVING NORTH!"', { s
 VFX.iconPop(K.faked + .05, W(INSIDE, .4, 1.4, -2.2), 'bolt', { size: .25, dur: .8, group: 'radio' });
 VFX.label(K.generals + .05, W(VILLAGE, -1.3, 2.3, -3.0), 'GENERAL?', { ss: 10, size: .8, dur: 1.0, color: '#FFE14A', group: 'cafe' });
 VFX.emphasis(K.loudly, W(VILLAGE, 3.8, 2.2, -4.5), 'exclaim', { size: .3, dur: .8, group: 'cafe' });
-VFX.label(K.march, W(RHINE, 0, 26, -30), 'MARCH 1945', { ss: 10, size: .9, dur: 1.15, color: '#FFFFFF', group: 'rhine1' });
-VFX.label(K.rhine2 - .2, W(RHINE, 0, 14, -39), 'THE RHINE', { ss: 10, size: .8, dur: 1.0, color: '#B8E0FF', group: 'rhine1' });
+VFX.label(K.march, W(RHINE, 0, 26, -30), 'THE RHINE · MARCH 1945', { ss: 10, size: 1.0, dur: K.faked2 - K.march + .3, color: '#FFFFFF', group: 'rhine1' });
 VFX.label(K.faked2 + .28, W(RHINE, 0, 6, 14), '2 DIVISIONS', { ss: 10, size: .75, dur: 1.2, color: '#FFE14A', group: 'rhine2' });
 VFX.emphasis(K.defenses + .2, W(RHINE, 11.3, 4.6, -79.4), 'question', { size: .45, dur: .9, group: 'guns' });
 VFX.label(K.balloons, W(RHINE, 10.8, 4.8, -76), 'BALLOONS?!', { ss: 10, size: 1.0, dur: 1.0, color: '#FF4A3A', group: 'guns' });
