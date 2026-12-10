@@ -14,6 +14,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 8 | 03:44 | 5 | 6 | 6 | 6 | 5 | 6 | 6 | 6 | **6** |
 | 9 | 04:07 | 5 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | **6** |
 | 10 | 04:28 | 5.5 | 6 | 6 | 6 | 6 | 6.5 | 6 | 6.5 | **6** |
+| 11 | 04:50 | 6 | 6 | 6 | 6 | 6 | 6.5 | 6.5 | 6.5 | **6** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -76,3 +77,9 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - Animation went up once lifts got real weight: squat, impact dust, settling.
 - Gags should be told by the body, not by text cards. The card only comes afterwards.
 - A white head drifts toward cream in warm light. Characters with a fixed colour need their own neutral fill light.
+
+## Round 11: Learning
+- Animation reached 6 through clear key poses on every cut and a visible shrink pop.
+- A gag can be animated well and still fail if the camera hides it (toaster in front of the body). Choose the angle for the action, side-on for lifts.
+- Check the script's logic: it shrinks only "every midnight", so never shrink in daylight.
+- Stage directions must never end up in the graphics.
