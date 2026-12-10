@@ -79,6 +79,19 @@ a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-
   handK:1.4, footK:1.4, neckK:1.7, belly:0..1})` are the defaults: a long pear torso on stubby legs, ape arms, mitten hands,
   clown boots and a neck stalk. Vary them per character (tall thin sergeant = torsoK 1.8, round gunner = belly .8) so the
   silhouettes differ. The hat lags on hops and bobs while running; emus pigeon-bob their head while walking.
+- **LANDSCAPE IN EVERY EPISODE (user S10: "von oben sieht man nur grün = nichts; immer flache Fläche ist langweilig")**:
+  `makeLandscape(THREE, core, N, { flat: [[x0,z0,x1,z1],…], marsh, river, lake, farms, groves, windmills })`
+  (`engine3d/landscape.js`) keeps the set areas flat and surrounds them with rolling hills rising toward the horizon,
+  farms (fields, barns, haystacks), groves, windmills, a real marsh (water in terrain hollows, reed clumps, cattails, snags,
+  lily pads, mist), a river with banks, an animated lake/sea with beach, and three haze-faded ridge rings. Use `LS.y(x,z)`
+  to put props on the ground. Set `cam.far` and the fog far plane to about 2600 so the ridges show. Every aerial or crane-up must show
+  this world: never let one end on a flat colour plane.
+- **Life in the city**: traffic on lanes the camera never crosses (horses with trotting legs, rolling wheels), extras of
+  both sexes (`person({dress, apron, hat:'bonnet'})` = hoop skirt + bonnet), waving flags, chimney smoke, birds.
+- **Camera smoothing**: average the spline over ±0.45 s with a Gaussian kernel (13 samples). It eases every start and stop,
+  so there are no whips. Hold each beat about 1 s before the next move.
+- **AO**: `export async function setupPost(core)` in world.js (page.html calls it) inserts a GTAOPass after the render pass.
+  It gives contact shadows under awnings, in doorways and at the feet, and costs about 30% render time.
 - **ONE-TAKE episodes (S10, user: "nicht immer cutten, 1 Kamera die in die nächste Szene rübergeht")**: build ONE continuous
   set in story order along one axis (S10: a 300 m street with marsh → mud → sewer → stairs → block → hotel → rail yard),
   render ONE shot `[{start:0, fn}]` with a global `camPath` over the whole timeline, and stage each beat's cast only while
