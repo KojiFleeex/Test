@@ -133,7 +133,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   N.flowers(country, { area: [-90, -60, 90, 40], n: 900, y: Y, exclude: busy });
   MI.poppies(country, { area: [-60, -12, 60, 12], n: 700, y: Y, exclude: onRoad, sd: 9 });
   MI.poppies(country, { area: [-70, -60, 55, -8], n: 900, y: Y, exclude: busy, sd: 11 });
-  N.rocks(country, { area: [-60, -50, 60, 30], n: 60, y: Y, exclude: busy, size: [.15, .45] });
+  N.rocks(country, { area: [-60, -50, 60, 30], n: 60, y: Y, exclude: busy, size: [.12, .32], colors: ['#B4AEA4', '#C2BCB0', '#A8A298', '#CAC2B6'] });
   N.bushes(country, { area: [-140, -120, 140, 80], n: 90, y: Y, exclude: (x, z) => Math.abs(z) < 12 || (x > -75 && x < 60 && z < 0 && z > -62) });
   N.trees(country, { area: [-200, -200, 200, 140], n: 80, kind: 'round', h: [6, 11], y: Y, exclude: (x, z) => z > -70 && z < 40 && x > -90 && x < 90 });
   N.trees(country, { area: [-90, 30, 90, 60], n: 14, kind: 'round', h: [5, 8], y: Y, exclude: (x, z) => x > 10 && x < 50 && z < 30 });

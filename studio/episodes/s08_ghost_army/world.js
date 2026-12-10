@@ -177,7 +177,7 @@ VFX.label(K.designers, W(CAMP, -9.4, 2.7, -3.4), 'DESIGNERS', { ss: 10, size: .8
 VFX.iconPop(K.painters, W(CAMP, -3, 2.3, 1.6), 'heart', { size: .25, dur: .8, group: 'artists' });
 VFX.screenFlash(K.wasnt - .05, { color: '#FFFFFF', hold: .066, dur: .1, peak: .8, group: 'job' });
 for (const [x, z] of [[-22, 8], [-11, 8], [0, 8], [11, 8], [-19, -2], [-8, -2], [3, -2], [-22, -12], [-11, -12]]) VFX.cartoonSmoke(K.wasnt - .05, W(ARMY, x, .8, z), { n: 6, spread: 1.6, dur: .15, life: .7, size: 1.1, group: 'job' });
-VFX.label(K.wasnt, W(ARMY, 2, 5, -4), 'NOT REALLY THERE', { ss: 10, size: 1.3, dur: 1.2, color: '#B8E0FF', group: 'job' });
+VFX.label(K.wasnt + .1, W(ARMY, 2, 5, -4), 'NOT REALLY THERE', { ss: 10, size: 1.3, dur: 1.2, color: '#B8E0FF', group: 'job' });
 
 VFX.cartoonSmoke(K.tanks + .1, W(CAMP, -8.4, 1.2, -4.0), { scale: .5, group: 'pump' });
 VFX.label(K.pumped, W(CAMP, -11, 3.2, -5.5), 'PSSHHH!', { ss: 10, size: .9, dur: .9, color: '#7CE0FF', group: 'pump' });
@@ -493,13 +493,13 @@ shot(K.just - .1, (T, t) => {
 }, { name: 'end2' });
 
 // 27) final beat: the cyclists laugh (guard in his rubber tutu behind them)
-shot(K.not + .78, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.scale.set(.15, .3, .15); CY.liftTank.position.set(-1, 1.95, -6.35); CY.liftTank.rotation.set(1.0, .69, .2, 'YXZ');
+shot(K.not + .95, (T, t) => {
+  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.scale.set(.15, .3, .15); CY.liftTank.position.set(-1, 1.84, -6.35); CY.liftTank.rotation.set(1.0, .69, .2, 'YXZ');
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not + 1.2 ? 'worried' : 'happy', pose: t < K.not + 1.2 ? 'shrug' : 'idle', gaze: 'U' });
   act(CY.cyc1, t, { expr: t < K.not + 1.0 ? 'shocked' : 'laugh', pose: t < K.not + 1.0 ? 'cheeks' : 'laugh', laugh: { t0: K.not + 1.0, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not + 1.05 ? 'surprised' : 'laugh', pose: t < K.not + 1.05 ? 'idle' : 'laugh', laugh: { t0: K.not + 1.05, t1: DUR }, hop: { t0: K.not + 1.05, h: .04 } });
-  CY.cyc1.position.set(-2.15, 0, -5.3); CY.cyc2.position.set(.15, 0, -5.5); CY.bike1.visible = CY.bike2.visible = false;
+  CY.cyc1.position.set(-2.25, 0, -5.3); CY.cyc2.position.set(.75, 0, -5.4); CY.bike1.visible = CY.bike2.visible = false;
   const rig = dollyS({ pos: [2.4, 1.25, -1.6], look: [-1.1, 1.15, -5.8], fov: 54 }, 1.1, 1.4);
-  runCam(rig, T, [CY.cyc1, CY.cyc2, CY.guard], { x: [.12, .88], y: [.1, .72], maxFov: 64 }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
+  runCam(rig, T, [CY.cyc1, CY.cyc2, CY.guard], { x: [.16, .84], y: [.1, .72], maxFov: 64 }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
 }, { name: 'end3' });
 
 shots.sort((a, b) => a.start - b.start);
