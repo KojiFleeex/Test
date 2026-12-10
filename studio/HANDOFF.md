@@ -287,13 +287,18 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   all fixed in the engine (lessons 44-48); final = 3rd full render + 2 spliced shots, qa_scan clean except intended cuts.
 - Output (not committed): out/s07_eiffel_con_SHORT(.mp4|_4K.mp4), −13.8 LUFS. Music: eyenorth (CC BY 4.0).
 
-## S08 — "The Army Made of Air" (US Ghost Army 1944-45, delivered 2026-12-10)
-- Episode `episodes/s08_ghost_army` (27 shots, 101 cues, 60.05 s, -14.1 LUFS). Out: `out/s08_ghost_army_SHORT.mp4` + `_4K`.
+## S08 — "The Army Made of Air" (US Ghost Army 1944-45, final 2026-12-10)
+- Episode `episodes/s08_ghost_army` (28 shots, 107 cues, 60.77 s, -14.0 LUFS). Out: `out/s08_ghost_army_SHORT.mp4` + `_4K`.
 - New engine: `engine3d/military.js` (vehicles incl. inflatable sherman with inflate/wobble, half-track speakers,
   bulldozer + tread decals, camp kit, bocage hedgerows, stone farmhouse, paper explainer boards with ink drawing),
-  WWII cast (GIs, general, radioman, cyclists, scouts) + hats m1/stahl/garrison/headset/flatcap, costume fatigues.
-  vfx.js labels: font shrinks to fit, clamped to a title-safe box, minimum readable size.
-- Process: reference study (`.claude/skills/cartoon-short-studio/references/REF_STUDY.md`), 5 critic rounds vs the
-  user's refs (stills 5 → 7, video 7.6 → 8.0 → 8.4), 4 full renders (~12 min each).
-- Known leftovers: boat crossing still a little glary; binocular POV short; low-poly "premium" ideas (AO, per-face
-  jitter, rim light on cards) noted in REF_STUDY but not built.
+  WWII cast (GIs, general, radioman, cyclists, scouts) + hats m1/stahl/garrison/headset/flatcap, costume fatigues,
+  poses salute/listen/shush/flex. `engine3d/shotkit.js` (lowHero, macro, grade, card light, mask, bounce, punch).
+  core.js card light (lit side + sun rim on every card). vfx.js labels shrink to fit, are clamped to a title-safe
+  box, and support tilt/bubble; screenFlash; cartoonSmoke "poof".
+- page.html now merges `world.OUTLINE` (per-episode ink-outline options). S08 uses strong world outlines.
+- Light keys `morning` / `golden` (warm sky dome + warm haze + grade) bookend the story; `day` is for exposition.
+- Process: reference study + 23 critic rounds against the user's reference shorts. Scores: stills 5 → 7;
+  video 7.6 → … → 9.5 → 9.55 → 9.56. Each full render takes about 12 minutes (4 workers).
+  See `.claude/skills/cartoon-short-studio/references/CRITIC_LOOP.md` and LESSONS 49-83.
+- Known leftovers: the final wide is still a little small on a phone (every 2D zoom cropped a cyclist); faint
+  outline shimmer on the lifted tank's road wheels.
