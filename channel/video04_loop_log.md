@@ -131,3 +131,10 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 3. No props clipping into each other; contact shadows on everything.
 4. Card layouts with no overlaps.
 5. Lip sync with at least 5 visemes, and side characters that blink and have secondary motion.
+
+## Full episode
+| Round | Time (UTC) | Anim | Angles | Moves | Look | Light | World | Story | Text | Overall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 (S09–S17) | 13:40 | 5.5 | 6 | 5.5 | 6 | 6 | 6 | 6.5 | 6.5 | 6 |
+
+**A1 learnings:** New sets start one point below the pilot level. The same mistakes come back: scale shots shot from too high, static holds, flat light. Next time, put the camera at the small character's eye height and give every shot a move from the very first draft.
