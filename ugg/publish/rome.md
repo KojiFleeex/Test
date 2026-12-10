@@ -12,6 +12,10 @@ Alternativen:
 Thumbnails für YouTube „Test & Compare“ (beide hochladen, YouTube wählt den Gewinner):
 - A `rome_thumbnail.png`: „IT WASN'T THE BARBARIANS“, Vorher/Nachher: cooler Kaiser-Krog „117 AD“ vs. schwitzender Krog vor brennender Stadt „476 AD“.
 - B `rome_thumbnail_B.png`: „DON'T BE ROME“, Krog starrt trocken in die Kamera, Fake-Gold links, brennende Säule + Barbar rechts.
+- C `rome_thumbnail_C.png`: „A COIN?“, Nahaufnahme: Krog schielt besorgt auf eine riesige Münze (Rätsel-Objekt wie monkes „A Rubber Band?“).
+- D `rome_thumbnail_D.png`: Raster mit 5 roten ✗ (Krone, Münze, Söldner, Karte, Barbar) und 1 grünem ✓ (Krogs Stein), rotes Schild „ROME DID ALL 5“ (wie „DO NOT EAT THIS“).
+- E `rome_thumbnail_E.png`: „26 EMPERORS IN 50 YEARS“, rote Zahl, Berg aus Kronen und Dolchen, Krog schwitzt.
+YouTube testet maximal 3 gleichzeitig; Empfehlung erste Runde: C, D, A.
 Der Text wiederholt den Titel nicht, sondern liefert die zweite Hälfte (Twist/Befehl).
 
 ## Beschreibung

@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import '@fontsource/permanent-marker';
-import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire} from './video/full/common';
+import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire, MedMap, Rock} from './video/full/common';
 import {BIG} from './fonts';
 
 const INK = '#1E1A17';
@@ -50,6 +50,88 @@ export const ThumbRomeB: React.FC = () => (
 		<At x={1780} y={1050} anchor="bottom"><div style={{transform: 'scaleX(-1)'}}><Roman kind="barbarian" h={420} mouth="scream" eyes="angry" arm="up" /></div></At>
 		<Krog x={900} y={1250} h={1080} p={{eyes: 'normal', brow: 'normal', mouth: 'flat', hat: 'crown', costume: 'emperor', right: 'hang', left: 'hang'}} />
 		<Txt x={960} y={130} size={170}>{"DON'T BE "}<span style={{color: RED}}>ROME</span></Txt>
+	</AbsoluteFill>
+);
+
+
+const Crown: React.FC<{s?: number; rot?: number}> = ({s = 1, rot = 0}) => (
+	<svg width={160 * s} height={110 * s} viewBox="0 0 160 110" style={{overflow: 'visible', transform: `rotate(${rot}deg)`}}>
+		<path d="M10,100 L18,20 L50,60 L80,10 L110,60 L142,20 L150,100 Z" fill="#E8B923" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+		<circle cx={80} cy={78} r={10} fill={RED} stroke={INK} strokeWidth={5} />
+	</svg>
+);
+const Dagger: React.FC<{s?: number; rot?: number}> = ({s = 1, rot = 0}) => (
+	<svg width={60 * s} height={200 * s} viewBox="0 0 60 200" style={{overflow: 'visible', transform: `rotate(${rot}deg)`}}>
+		<path d="M30,5 L42,120 L18,120 Z" fill="#DADADA" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+		<rect x={6} y={118} width={48} height={14} rx={5} fill="#8B5A2B" stroke={INK} strokeWidth={6} />
+		<rect x={22} y={132} width={16} height={55} rx={5} fill="#5A3A1E" stroke={INK} strokeWidth={6} />
+	</svg>
+);
+const Mark: React.FC<{ok?: boolean; s?: number}> = ({ok, s = 1}) => (
+	<svg width={70 * s} height={70 * s} viewBox="0 0 70 70">
+		<circle cx={35} cy={35} r={32} fill={ok ? '#3BA55C' : RED} stroke="#fff" strokeWidth={5} />
+		<path d={ok ? 'M18,36 L30,48 L52,22' : 'M22,22 L48,48 M48,22 L22,48'} stroke="#fff" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+	</svg>
+);
+const RedSign: React.FC<{text: string; x: number; y: number; size?: number; rot?: number}> = ({text, x, y, size = 96, rot = 0}) => (
+	<div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg)`, background: RED, border: '8px solid #fff', outline: `6px solid ${INK}`, padding: '10px 28px 4px', fontFamily: MARKER, fontSize: size, color: '#fff', lineHeight: 1, textAlign: 'center', whiteSpace: 'pre'}}>{text}</div>
+);
+
+// C: extreme close-up + mystery object + question (monke "A Rubber Band?")
+export const ThumbRomeC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Krog x={560} y={2050} h={2200} p={{eyes: 'side', brow: 'worried', mouth: 'o', costume: 'emperor', hat: 'crown'}} />
+		<At x={1500} y={660} rot={-12}><Coin s={4.2} /></At>
+		<svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1920} height={1080}>
+			{[[1270, 480, 1190, 420], [1250, 660, 1150, 660], [1290, 850, 1200, 910]].map(([a, b, c, d], i) => (
+				<path key={i} d={`M${a},${b} L${c},${d}`} stroke={INK} strokeWidth={9} strokeLinecap="round" />
+			))}
+		</svg>
+		<Txt x={1500} y={200} size={170} rot={-4}><span style={{WebkitTextStroke: '0px', textShadow: '0 0 0 #fff, 6px 6px 0 #fff, -6px -6px 0 #fff, 6px -6px 0 #fff, -6px 6px 0 #fff'}}>A COIN?</span></Txt>
+	</AbsoluteFill>
+);
+
+// D: hero + explainer grid with red X / green check + red sign (monke "DO NOT EAT THIS")
+export const ThumbRomeD: React.FC = () => {
+	const cells: [React.ReactNode, boolean][] = [
+		[<Crown s={1.2} />, false],
+		[<Coin s={1.8} />, false],
+		[<Roman kind="soldier" h={190} />, false],
+		[<div style={{width: 230, overflow: 'hidden'}}><MedMap w={230} crack={1} /></div>, false],
+		[<Roman kind="barbarian" h={190} mouth="scream" eyes="angry" arm="up" />, false],
+		[<Rock s={1.5} />, true],
+	];
+	return (
+		<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+			<div style={{position: 'absolute', left: 810, top: 40, width: 1080, height: 760, background: '#fff', border: `8px solid ${INK}`, borderRadius: 40}} />
+			{cells.map(([el, ok], i) => {
+				const cx = 1010 + (i % 3) * 360, cy = 230 + Math.floor(i / 3) * 360;
+				return (
+					<React.Fragment key={i}>
+						<div style={{position: 'absolute', left: cx - 145, top: cy - 145, width: 290, height: 290, borderRadius: '50%', background: '#EFE6C6', border: `6px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>{el}</div>
+						<div style={{position: 'absolute', left: cx + 80, top: cy - 160}}><Mark ok={ok} s={1.3} /></div>
+					</React.Fragment>
+				);
+			})}
+			<Krog x={360} y={1220} h={1050} p={{eyes: 'normal', brow: 'normal', mouth: 'flat', right: 'chin', left: 'hang', glasses: true}} />
+			<RedSign text={"ROME DID\nALL 5"} x={1450} y={900} size={110} rot={-3} />
+		</AbsoluteFill>
+	);
+};
+
+// E: shocking number, red accent (monke "10X TESTOSTERONE"), pile of crowns + daggers
+export const ThumbRomeE: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		{[[1350, 900, -14], [1520, 930, 10], [1690, 900, -6], [1430, 790, 8], [1610, 790, -12], [1520, 680, 4], [1820, 950, 18], [1220, 960, -20]].map(([x, y, r], i) => (
+			<At key={i} x={x} y={y} rot={r}><Crown s={1.4} /></At>
+		))}
+		<At x={1300} y={610} rot={-30}><Dagger s={1.3} /></At>
+		<At x={1760} y={620} rot={28}><Dagger s={1.3} /></At>
+		<At x={1880} y={780} rot={70}><Dagger s={1.1} /></At>
+		<Krog x={640} y={1230} h={1080} p={{eyes: 'wide', brow: 'worried', mouth: 'frown', costume: 'emperor', hat: 'crown', right: 'hang', left: 'scratch'}} />
+		<At x={930} y={470}><Sym kind="sweat" s={1.6} /></At>
+		<Txt x={960} y={150} size={150}><span style={{color: RED}}>26</span>{' EMPERORS'}</Txt>
+		<Txt x={1520} y={420} size={96} rot={-5}>IN 50 YEARS</Txt>
 	</AbsoluteFill>
 );
 
