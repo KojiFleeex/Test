@@ -263,10 +263,10 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const LIGHT = {
     day: { off: [-48, 30, 26], i: 3.0, c: '#FFE6B8', hemi: .75, hc: ['#CFE4FF', '#6A7A4A'], fog: ['#C8DCEC', 160, 800], sky: 'day', tint: [1, 1, 1] },
     dusk: { off: [-60, 9, -36], i: 2.6, c: '#FF9A58', hemi: .55, hc: ['#B890C8', '#4A3A5A'], fog: ['#C89A9A', 120, 700], sky: 'dusk', tint: [1, .9, .86] },
-    night: { off: [30, 40, -24], i: .5, c: '#8AA0FF', hemi: .26, hc: ['#2A3A7A', '#0E1220'], fog: ['#141C3A', 60, 400], sky: 'night', tint: [.58, .62, .82] },
+    night: { rimK: 1.2, shadeK: .12, off: [30, 40, -24], i: .5, c: '#8AA0FF', hemi: .26, hc: ['#2A3A7A', '#0E1220'], fog: ['#141C3A', 60, 400], sky: 'night', tint: [.58, .62, .82] },
     village: { off: [-60, 8, -10], i: 1.9, c: '#FF9A58', hemi: .5, hc: ['#A890C8', '#4A3A3A'], fog: ['#7A6A8A', 60, 260], tint: [.92, .84, .82] },
     rhine: { off: [70, 11, -110], i: 3.0, c: '#FFC070', hemi: .7, hc: ['#CFE0F4', '#5A5A4A'], fog: ['#E8D8B8', 160, 800], tint: [1, .97, .92] },
-    inside: { off: [3, 8, 4], i: .5, c: '#FFE0B0', hemi: .45, hc: ['#FFE8C8', '#5A4A3A'], fog: ['#3A2E24', 20, 60], tint: [1, .9, .8] },
+    inside: { rimK: .7, shadeK: .14, off: [3, 8, 4], i: .5, c: '#FFE0B0', hemi: .45, hc: ['#FFE8C8', '#5A4A3A'], fog: ['#3A2E24', 20, 60], tint: [1, .9, .8] },
     paper: { off: [0, 10, 10], i: 1, c: '#FFFFFF', hemi: 1, hc: ['#FFFFFF', '#FFFFFF'], fog: ['#F2EAD6', 200, 900], tint: [1, 1, 1] },
   };
   const SETOF_L = { day: 'country', dusk: 'country', night: 'country' };

@@ -172,6 +172,11 @@ const POSES = {
   clap2:    { L: [190, 540], Le: [104, 610], R: [322, 540], Re: [408, 610] },   // hands apart
   fists2:   { L: [88, 430], Le: [36, 540], R: [424, 430], Re: [476, 540] },     // fists, pumped down
   shrug2:   { L: [70, 560], Le: [104, 620], R: [442, 560], Re: [408, 620] },    // shrug, shoulders dropping
+  // --- S08 (refs: specific gestures sell the beat) ---
+  salute:   { L: [104, 700], Le: [112, 590], R: [372, 168], Re: [486, 300] },   // military salute: fingertips at the right brow
+  listen:   { L: [104, 700], Le: [112, 590], R: [436, 276], Re: [488, 430] },   // hand cupped behind the ear
+  shush:    { L: [104, 700], Le: [112, 590], R: [262, 352], Re: [410, 520] },   // finger to the lips
+  flex:     { L: [104, 700], Le: [112, 590], R: [430, 300], Re: [500, 430] },   // one arm flexed up (strong!)
 };
 // partner pose for the cyclic arm animations (wave hand, cheer pumps, clapping, jabbing, talking hands)
 export const POSE_CYCLE = { wave: 'wave2', raise: 'raise2', point: 'point2', fists: 'fists2', clap: 'clap2', gesture: 'gesture3', shrug: 'shrug2', laugh: 'clap' };
@@ -625,7 +630,7 @@ export function charSVG(role, expr = 'neutral', pose = 'idle', o = {}) {
   s += face(expr, r, o);
   s += hat(r);
   // pose-specific front mitt (think: hand on chin over the head)
-  if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up')
+  if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up' || pose === 'salute' || pose === 'listen' || pose === 'shush')
     s += (pose === 'cheeks' || pose === 'fists' ? mitt(P.L[0], P.L[1], 17, purple) : '') + mitt(P.R[0], P.R[1], 17, purple);
   s += extras(expr, o.fx);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1024" viewBox="0 0 512 1024">${s}</svg>`;

@@ -138,9 +138,27 @@ export async function preloadCards(list, drawFn) {
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   })));
 }
+// S08 "premium" card light: the 2D cards get a soft lit side / shadow side gradient and a warm rim on the silhouette
+// edge that faces the sun (shared uniforms; the episode sets cardLight.dir (screen side of the sun, -1..1) per frame).
+export const cardLight = { dir: { value: 1 }, rim: { value: .0 }, shade: { value: .0 }, rimCol: { value: new THREE.Color('#FFE6B0') } };
+function cardShader(mat) {
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { cDir: cardLight.dir, cRim: cardLight.rim, cShade: cardLight.shade, cRimCol: cardLight.rimCol });
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float cDir, cRim, cShade; uniform vec3 cRimCol;\nvoid main() {')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+      #ifdef USE_MAP
+      { float side = (vMapUv.x - .5) * cDir;                       // +: towards the sun
+        diffuseColor.rgb *= 1. - cShade * smoothstep(.05, -.45, side);
+        float a2 = texture2D(map, vMapUv + vec2(.035 * cDir, .012)).a;
+        float rim = diffuseColor.a * (1. - a2) * smoothstep(-.1, .3, side + .25);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb + cRimCol * .55, cRim * rim); }
+      #endif`);
+  };
+}
 export function card(height = 1.7, aspect = .5) {
   const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.04, 1.04, 1.04) });
+  cardShader(mat);
   const m = new THREE.Mesh(geo, mat);
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
   m.castShadow = true; m.receiveShadow = false;

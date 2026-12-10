@@ -524,7 +524,7 @@ export function lpSVG(r, role, expr, pose, P, o = {}) {
   s += face(expr, r, { ...o, smile: seed % 3 === 0 }, skin);
   if (r.monocle) s += `<g>${poly(ring(CX + 62, HEAD.cy + 14, 36, 36, 10, 0), '#FFFFFF', 'fill-opacity=".2" ' + stroke(6))}${line([[CX + 96, HEAD.cy + 26], [CX + 120, HEAD.cy + 120], [CX + 110, HEAD.cy + 220]], 3, '#C9A24A')}</g>`;
   s += hat(r);
-  if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up')
+  if (pose === 'think' || pose === 'cheeks' || pose === 'pinch' || pose === 'fists' || pose === 'swing_up' || pose === 'salute' || pose === 'listen' || pose === 'shush')
     s += (pose === 'cheeks' || pose === 'fists' ? hand(P.L[0], P.L[1], skin) : '') + hand(P.R[0], P.R[1], skin);
   s += extras(expr, o.fx);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1024" viewBox="0 0 512 1024">${s}</svg>`;
