@@ -183,7 +183,8 @@ export function buildSets({ THREE, scene, core, TX }) {
   for (const [x, z] of [[-.95, -1.1], [.95, -1.1], [-.95, 1.2], [.95, 1.2]]) { const w = Cy(wagon, .6, .6, .1, woodM, x, .25, z, 12); w.rotation.z = PI / 2; }   // wheels half sunk
   wagon.rotation.z = -.08;
   const nb = new THREE.Group(); nb.position.set(-29, 0, -2.6); city.add(nb); Cy(nb, .05, .05, 1.8, woodM, 0, .9, 0, 5);
-  if (C.sign) { const s = C.sign('NO BOTTOM HERE', { w: 1.9, h: .5, bg: '#E8DCC0', fg: '#3A2418' }); s.position.set(0, 1.6, .06); s.rotation.z = .1; nb.add(s); }
+  { const tx = core.canvasTex(512, 160, (g, w, h) => { g.fillStyle = '#E8DCC0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3A2418'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = '#3A2418'; g.font = 'bold 64px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('NO BOTTOM', w / 2, 52); g.font = 'bold 50px serif'; g.fillText('HERE!', w / 2, 116); });
+    const sg = mesh(nb, new THREE.BoxGeometry(1.6, .5, .06), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: tx }), woodM], 0, 1.6, .06); sg.rotation.z = .1; }
   const barrel = (x, z, y = .35) => { const b = Cy(city, .32, .28, .8, MF('#7A5032'), x, y + .4, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .2, z, 10); Cy(city, .33, .33, .05, ironM, x, y + .62, z, 10); return b; };
   [[-60, -6.2], [-58.8, -6.6], [-20, 6.4], [-6, -6.8], [30, 6.0, G], [70, 6.2, .2], [118, 6.3, .2], [150, -6.6, .2]].forEach(a => barrel(a[0], a[1], a[2] ?? .35));
   // hitching posts + gas lamps + telegraph poles
