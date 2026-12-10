@@ -122,3 +122,12 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 21 | 08:25 | 7 | 7 | 6.5 | 7 | 7.5 | 7 | 7.5 | 7 | 6.5 |
 
 **R21 learnings:** The fill light on the head fixes the last grey cases (Light 7.5). Critics sometimes demand things outside the hard limits (e.g. a cut after the VO end), so filter them against the actual constraints before forwarding. Counting numbers on cards have to match what you see (icons ×1…×4 instead of a counter on a constant weight).
+| 22 (final) | 08:45 | 7 | 7 | 6.5 | 7 | 7.5 | 7 | 7.5 | 7.5 | **7** |
+
+**Gap to Miko (final critique):** Miko's characters act all the time (new pose ~every 0.5 s, squash and stretch, smears, lip sync). The camera moves constantly, with punch-ins on gags, and the sets are denser with contact shadows.
+**Top 5 for the full episode:**
+1. A pose library of 12 or more key poses, each with anticipation and overshoot.
+2. Every shot gets a push of at least 110 % or a dolly, plus a punch-in on each gag peak.
+3. No props clipping into each other; contact shadows on everything.
+4. Card layouts with no overlaps.
+5. Lip sync with at least 5 visemes, and side characters that blink and have secondary motion.
