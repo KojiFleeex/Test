@@ -219,6 +219,16 @@
 93. Low hero shots: check what stands between the lens and the subject (a camp table at .78 m became a black beam
     across the frame). Keep set dressing out of the camera axis or move it per shot.
 
+94. Vertical-frame maths (S09: the "framing emus" were invisible twice). Horizontal half-width at distance d is
+    d·tan(vfov/2)·0.5625. At 2.7 m and fov 38 that is only ±.49 m, so foreground framing objects must sit within ±.5 m.
+    Check with a still before you trust a layout.
+95. Paths vs lens: any walk/run path that crosses the camera position produces solid-colour frames. Before
+    rendering, compute the distance from each path line to the camera (> 2 m) and to the hidden characters (> 1.5 m).
+96. Euler order matters for raised limbs. With XYZ order, Rz (raise) then Rx: a NEGATIVE x sends a raised wing BACKWARD.
+    The forward salute needed x = +1.0. Verify limb directions with a still from the front.
+97. 3D critic loop S09: 5.0 → 5.5 → 6.0. Each round found NEW camera/clipping bugs introduced by the previous fixes.
+    Render 3+ stills per touched shot (start, middle, end) before each full render.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
