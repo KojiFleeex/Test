@@ -26,3 +26,8 @@ What moved the score most, in order: readable framing of the key image (hook lif
 removing dead/empty frames, labels inside the safe box, acting on the stressed word (specific poses: salute, listen,
 flex), lit-side/rim on cards, denser sets (nets, crates, vehicles), cumulus skies.
 Critic timestamps can be off by a shot — always verify with a still before changing.
+
+
+S09 (first 3D-character episode): 5.0 → 5.5 → 6.0 → 6.5 → 6.8 → 6.9 → 7.0 → 7.2 in 8 rounds. With 3D rigs most points
+were lost to staging bugs (camera inside props, paths through the lens, framing objects outside the narrow 9:16
+width, limbs bending the wrong way), not to design. Budget one stills pass per touched shot before every full render.

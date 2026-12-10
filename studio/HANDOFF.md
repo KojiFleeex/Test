@@ -311,6 +311,6 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   See skill SKILL.md §4b and LESSONS 86-97.
 - Sets (`sets.js`): wheat farm with weatherboard homestead, windmill, tank stand, gum trees, dune crest; earth dam;
   paddock track; army camp; explainer paper. Cheap merged-geometry CROWD emus (140) in world.js.
-- Process: 8 critic rounds on full renders (5.0 → 5.5 → 6.0 → 6.5 → 6.8 → 6.9 → 7.0 → …).
+- Process: 8 critic rounds on full renders (5.0 → 5.5 → 6.0 → 6.5 → 6.8 → 6.9 → 7.0 → 7.2), final v9.
 - Known leftovers: the salute pose barely reaches the brow (big chibi heads vs short arms; the right arm is stretched
   ×1.45 during the salute); emu wing salute is subtle; crowd emus are static silhouettes.
