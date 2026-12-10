@@ -10,6 +10,7 @@
 // Parallel back streets (z ±30) fill every wide shot with roofs, chimneys and smoke.
 import { makeNature } from '../../engine3d/nature.js';
 import { makeCity } from '../../engine3d/city.js';
+import { makeLandscape } from '../../engine3d/landscape.js';
 
 export const G = 1.4;                       // new street grade (≈ 4 ft 8 in)
 export const FN = -8.5, FS = 8.5;           // facade lines north / south
@@ -48,19 +49,35 @@ export function buildSets({ THREE, scene, core, TX }) {
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
-  N.sky(city, { r: 560, top: '#2A66C4', low: '#BCD6F2', ground: '#A8B8C0', sun: [.2, .5], bands: 10, bandCol: 'rgba(255,255,255,.55)' });
-  N.clouds(city, { n: 22, r: [140, 420], y: [60, 120] });
-  N.birds(city, { n: 10, c: [20, 30, 0], r: 40 });
-  const ground = mesh(city, new THREE.PlaneGeometry(1600, 1600), MF('#5E6A44'), 40, -.03, 0); ground.rotation.x = -PI / 2;
-  const marshW = mesh(city, new THREE.PlaneGeometry(90, 200), puddleM, -150, .02, 0); marshW.rotation.x = -PI / 2;
-  const pondM = noInk(new THREE.MeshStandardMaterial({ color: '#5A7A86', roughness: .06, metalness: .2, envMapIntensity: 1.5 }));
-  for (let i = 0; i < 34; i++) { const r = rng(900 + i), x = -78 - r() * 100, z = -90 + r() * 180; const p = mesh(city, new THREE.CircleGeometry(2 + r() * 7, 18), pondM, x, .04, z, false); p.rotation.x = -PI / 2; p.scale.y = .4 + r() * .6; }
-  const pondsAt = (x, z) => { for (let i = 0; i < 34; i++) { const r = rng(900 + i), px = -78 - r() * 100, pz = -90 + r() * 180, rr = 2 + r() * 7; if (Math.hypot(x - px, (z - pz) / .7) < rr) return true; } return false; };
-  N.reeds(city, { area: [-190, -100, -74, 100], n: 2600, exclude: (x, z) => Math.abs(z) < 4 || pondsAt(x, z) });
-  N.grass(city, { area: [-110, -120, 230, 120], n: 9000, exclude: (x, z) => !(Math.abs(z) > 47 || x < -76 || x > 214) });
-  const lake = mesh(city, new THREE.PlaneGeometry(700, 900), MS('#3A6A8A', { roughness: .08, metalness: .25, envMapIntensity: 1.3 }), 570, .0, 0); lake.rotation.x = -PI / 2; noInk(lake);
+  N.sky(city, { r: 1500, top: '#2457B8', low: '#F4DCB8', ground: '#C8B8A0', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
+  N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
+  N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
+  N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
+  // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
+  const RIVZ = x => 64 + 6 * Math.sin(x * .012);
+  const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 10, farRise: 34, seed: 18,
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
+    river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, farms: 22, groves: 30, windmills: 5 });
+  city.add(LS.group);
+  // plank causeway west through the marsh (the mud street continues as a corduroy road)
+  for (let x = -120; x < -72; x += .7) { const p = Bx(city, .5, .14, 7, woodM, x, .05 + .04 * Math.sin(x * 3), 0); p.rotation.z = .03 * Math.sin(x * 7); }
+  // bridges over the Chicago River + docks + river schooners
+  for (const bx of [8, 96, 176]) { const br = new THREE.Group(); br.position.set(bx, 0, RIVZ(bx)); city.add(br); uvb(Bx(br, 8, .5, 26, plankM, 0, .9, 0), 1.6); for (const s of [-1, 1]) { Bx(br, .2, 1, 26, woodM, s * 3.9, 1.6, 0); for (let k = -12; k <= 12; k += 3) Cy(br, .25, .3, 3.5, woodM, s * 3.6, -.8, k, 6); } }
+  for (let x = -60; x < 210; x += 2.2) Cy(city, .18, .2, 2.4, woodM, x, -.4, RIVZ(x) - 10.5, 6);
+  uvb(Bx(city, 270, .2, 3, plankM, 75, .5, 52.5), 2);
+  for (let i = 0; i < 6; i++) { const s = new THREE.Group(), r = rng(400 + i), x = -40 + i * 42 + r() * 10; s.position.set(x, -.55, RIVZ(x) + (i % 2 ? 3 : -3)); s.rotation.y = PI / 2 + (r() - .5) * .2; city.add(s);
+    Bx(s, 2.6, 1.6, 12, MF('#3A2A1E'), 0, .5, 0); Bx(s, 2.7, .3, 12.2, MF('#E8E0D0'), 0, 1.25, 0); for (const z of [-3, 2.5]) Cy(s, .12, .15, 12, woodM, 0, 7, z, 6);
+    for (const z of [-3, 2.5]) { const sl = noInk(mesh(s, new THREE.PlaneGeometry(4.2, 7), MS('#F2EAD8', { side: THREE.DoubleSide }), 0, 7, z + 1.1)); sl.rotation.y = PI / 2; } }
+  // warehouses + grain elevators along the river bank (south of the back streets)
+  for (let i = 0; i < 9; i++) { const r = rng(450 + i), x = -50 + i * 30 + r() * 8, w = 12 + r() * 8, h = 6 + r() * 10; const wh = new THREE.Group(); wh.position.set(x, 0, 49); city.add(wh);
+    const wm = uvb(Bx(wh, w, h, 7, i % 3 ? brickM : plankV, 0, h / 2, 0), 2.4); const rf = mesh(wh, new THREE.CylinderGeometry(.01, w * .62, 2.4, 4, 1), MF('#4A3A32'), 0, h + 1.2, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 7 / w * 1.3);
+    if (i % 3 === 1) { const el = uvb(Bx(wh, 8, h + 12, 8, plankV, w / 2 + 4, (h + 12) / 2, 0), 2); Bx(wh, 8.6, .6, 8.6, MF('#3A2E28'), w / 2 + 4, h + 12.3, 0); } }
+  // Lake Michigan: lighthouse on a pier, steamer with smoke, more sail
+  { const pier = new THREE.Group(); pier.position.set(224, 0, -40); city.add(pier); uvb(Bx(pier, 70, .6, 5, plankM, 35, .2, 0), 2); for (let x = 0; x < 70; x += 3) for (const z of [-2.2, 2.2]) Cy(pier, .2, .2, 4, woodM, x, -1.6, z, 6);
+    const lh = new THREE.Group(); lh.position.set(72, 0, 0); pier.add(lh); mesh(lh, new THREE.CylinderGeometry(1.4, 2.2, 12, 10), MF('#EEE8DC'), 0, 6.5, 0); for (let k = 0; k < 3; k++) mesh(lh, new THREE.CylinderGeometry(1.5 - k * .2, 1.6 - k * .2, 1.2, 10), MF('#B83A2A'), 0, 3 + k * 3.4, 0);
+    mesh(lh, new THREE.CylinderGeometry(1.1, 1.1, 1.6, 8), MS('#FFF2C8', { emissive: '#FFD07A', emissiveIntensity: .8 }), 0, 13.3, 0); mesh(lh, new THREE.ConeGeometry(1.5, 1.4, 8), MF('#2A2A2E'), 0, 14.8, 0); }
   for (let i = 0; i < 7; i++) {   // schooners on the lake
-    const s = new THREE.Group(), r = rng(300 + i); s.position.set(250 + r() * 200, 0, -120 + r() * 240); s.rotation.y = r() * TAU; city.add(s);
+    const s = new THREE.Group(), r = rng(300 + i); s.position.set(270 + r() * 220, -.3, -160 + r() * 320); s.rotation.y = r() * TAU; city.add(s);
     Bx(s, 2.2, 1.2, 9, MF('#3A2A1E'), 0, .5, 0); for (const z of [-2, 2]) Cy(s, .1, .12, 10, woodM, 0, 6, z, 6);
     for (const z of [-2, 2]) { const sl = noInk(mesh(s, new THREE.PlaneGeometry(3.8, 6.5), MS('#F2EAD8', { side: THREE.DoubleSide }), 0, 6, z + .9)); sl.rotation.y = PI / 2; }
   }
@@ -212,11 +229,37 @@ export function buildSets({ THREE, scene, core, TX }) {
   for (const x of [-7.5, 7.5]) for (const z of [-1, 1]) { const w = Cy(car, .45, .45, .2, ironM, x, .45, z * 1.05, 12); w.rotation.x = PI / 2; const w2 = Cy(car, .45, .45, .2, ironM, x + 1.3, .45, z * 1.05, 12); w2.rotation.x = PI / 2; }
   for (const x of [-10.4, 10.4]) Bx(car, .6, .2, 2.4, ironM, x, .9, 0);
 
+
+  // ---------------------------------------------------------------- horses + carriages (world drives them along lanes)
+  function horse(sd) { const r = rng(sd), g = new THREE.Group(), c = ['#6A4028', '#3A2A20', '#8A5A34', '#D8D0C4', '#5A4A40'][Math.floor(r() * 5)], cm = MF(c), dk = MF('#1E1812');
+    const body = mesh(g, new THREE.IcosahedronGeometry(.55, 1), cm, 0, 1.35, 0); body.scale.set(.85, .82, 1.85);
+    const neck = mesh(g, new THREE.CylinderGeometry(.2, .3, 1.0, 7), cm, 0, 1.85, .95); neck.rotation.x = .65;
+    const head = mesh(g, new THREE.BoxGeometry(.3, .32, .72), cm, 0, 2.2, 1.42); head.rotation.x = .55;
+    mesh(g, new THREE.BoxGeometry(.06, .5, .9), dk, 0, 2.05, .85).rotation.x = .65;
+    for (const s of [-1, 1]) { const e = mesh(g, new THREE.ConeGeometry(.05, .16, 4), cm, s * .1, 2.42, 1.3); e.rotation.x = -.2; mesh(g, new THREE.SphereGeometry(.035, 6, 4), dk, s * .15, 2.27, 1.55); }
+    const tail = mesh(g, new THREE.ConeGeometry(.12, .8, 5), dk, 0, 1.25, -1.1); tail.rotation.x = -2.6;
+    const legs = []; for (const [x, z] of [[-.24, .72], [.24, .72], [-.24, -.72], [.24, -.72]]) { const p = new THREE.Group(); p.position.set(x, 1.12, z); g.add(p); mesh(p, new THREE.CylinderGeometry(.08, .065, 1.0, 6), cm, 0, -.5, 0); mesh(p, new THREE.CylinderGeometry(.08, .09, .12, 6), dk, 0, -1.04, 0); legs.push(p); }
+    g.userData.legs = legs; return g; }
+  function carriage(sd, kind = 'buggy') { const r = rng(sd + 7), g = new THREE.Group(), hz = horse(sd); hz.position.z = 2.7; g.add(hz);
+    const bc = ['#1E1A1E', '#2A3A2A', '#5A2418', '#2A2A3A'][Math.floor(r() * 4)];
+    if (kind === 'wagon') { uvb(Bx(g, 1.7, .55, 3.2, plankV, 0, 1.05, -.2), 1); for (let k = 0; k < 3; k++) Bx(g, .5, .5, .5, MF(['#8A6A3A', '#6A4A2A', '#B89A60'][k]), -.3 + k * .3, 1.55, -1 + k * .8); }
+    else { Bx(g, 1.4, .7, 1.9, MS(bc, { roughness: .4 }), 0, 1.25, -.1); Bx(g, 1.3, .5, .2, MS(bc, { roughness: .4 }), 0, 1.85, -.95); const hood = mesh(g, new THREE.CylinderGeometry(.75, .75, 1.1, 10, 1, true, -PI / 2, PI), MS('#1A1418', { side: THREE.DoubleSide }), 0, 1.75, -.6); hood.rotation.z = PI / 2; hood.rotation.y = PI / 2; }
+    const wheels = []; for (const [x, z, rr] of [[-.85, -.8, .62], [.85, -.8, .62], [-.8, 1.0, .5], [.8, 1.0, .5]]) { const w = new THREE.Group(); w.position.set(x, rr, z); g.add(w); const t = mesh(w, new THREE.TorusGeometry(rr, .045, 5, 14), MF('#2A1E16'), 0, 0, 0); t.rotation.y = PI / 2; for (let k = 0; k < 6; k++) { const sp = mesh(w, new THREE.CylinderGeometry(.02, .02, rr * 2, 4), MF('#5A4030'), 0, 0, 0); sp.rotation.x = k * PI / 6; } wheels.push(w); }
+    for (const s of [-1, 1]) { const sh = Bx(g, .06, .06, 2.4, woodM, s * .38, 1.05, 1.9); }
+    { const d = new THREE.Group(); d.position.set(0, 1.6, .55); g.add(d); const coat = MF(['#2A2420', '#3A2E26', '#4A3A2A'][Math.floor(r() * 3)]); mesh(d, new THREE.CylinderGeometry(.2, .26, .7, 7), coat, 0, .35, 0); mesh(d, new THREE.IcosahedronGeometry(.17, 1), MF('#E8B48A'), 0, .85, 0); mesh(d, new THREE.CylinderGeometry(.12, .12, .26, 8), MF('#1A1414'), 0, 1.06, 0); mesh(d, new THREE.CylinderGeometry(.2, .2, .02, 10), MF('#1A1414'), 0, .94, 0); const arm = mesh(d, new THREE.CylinderGeometry(.05, .05, .5, 5), coat, 0, .45, .25); arm.rotation.x = 1.1; }
+    g.userData = { legs: hz.userData.legs, wheels }; return g; }
+  const CARTS2 = [], HORSES = [];
+  for (let i = 0; i < 12; i++) { const cg = carriage(600 + i * 13, i % 3 === 1 ? 'wagon' : 'buggy'); city.add(cg); CARTS2.push(cg); }
+  { const h = horse(77); h.position.set(-36, -.5, 4.4); h.rotation.set(0, 2.2, .06); city.add(h); HORSES.push(h); }   // horse stuck in the mud
+  // flags: hotel roof + a few blocks (33-star 1860 flag, painted)
+  const flagTex = core.canvasTex(256, 160, (gq, w, h) => { for (let i = 0; i < 13; i++) { gq.fillStyle = i % 2 ? '#F2EEE6' : '#B8322A'; gq.fillRect(0, i * h / 13, w, h / 13 + 1); } gq.fillStyle = '#2A3A6A'; gq.fillRect(0, 0, w * .42, h * 7 / 13); gq.fillStyle = '#FFFFFF'; for (let k = 0; k < 33; k++) { gq.beginPath(); gq.arc(8 + (k % 7) * 14.5, 8 + Math.floor(k / 7) * 15, 3, 0, TAU); gq.fill(); } });
+  const FLAGS = []; const flag = (p, x, y, z, s = 1) => { const fg = new THREE.Group(); fg.position.set(x, y, z); p.add(fg); Cy(fg, .05, .06, 6 * s, MS('#E8E4DA'), 0, 3 * s, 0, 6); const pl = noInk(mesh(fg, new THREE.PlaneGeometry(2.6 * s, 1.6 * s, 8, 1), MS('#ffffff', { map: flagTex, side: THREE.DoubleSide }), 1.3 * s, 5.2 * s, 0)); FLAGS.push(pl); return fg; };
   // ---------------------------------------------------------------- chimney smoke anchors (tops of a few roofs)
+  flag(hotel, 0, 4.4 + 5 * 3.2 + .7, -6); flag(hotel, -12, 4.4 + 5 * 3.2 + .7, -6, .8); flag(hotel, 12, 4.4 + 5 * 3.2 + .7, -6, .8); BLOCK.forEach((b, i) => { if (i % 2 === 0) flag(b, 0, b.userData.height + .5, -2, .7); });
   const SMOKE = [];
   [...lowN, ...lowS, ...BLOCK, ...backs].forEach((b, i) => { if (i % 5 === 0) SMOKE.push(new THREE.Vector3(b.position.x + (i % 3 - 1) * 2, (b.userData.height || 10) + 2.6, b.position.z + (b.userData.side > 0 ? -4 : 4))); });
 
   city.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.emissive && m.emissiveIntensity > .2 && m.emissiveIntensity < 1) m.emissiveIntensity *= .35; }); });
-  function update(t) { N.update(t); C.update(t); for (const it of items) it.fn(t); }
-  return { city, update, N, C, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
+  function update(t) { N.update(t); C.update(t); LS.update(t); FLAGS.forEach((f, i) => { const p = f.geometry.attributes.position; if (!f.userData.b) f.userData.b = p.array.slice(); const b = f.userData.b; for (let k = 0; k < p.count; k++) { const x = b[k * 3]; p.array[k * 3 + 2] = Math.sin(x * 2.2 - t * 6 + i) * .12 * (x + 1.3); } p.needsUpdate = true; }); for (const it of items) it.fn(t); }
+  return { city, update, N, C, LS, CARTS2, HORSES, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
 }

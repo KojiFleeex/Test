@@ -36,11 +36,11 @@ const K = {
 };
 
 // ================= lights: low golden afternoon sun from the south-west, cool sky fill =================
-const hemi = new THREE.HemisphereLight('#BFD6FF', '#8A7050', .9); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#FFF0DA', 3.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+const hemi = new THREE.HemisphereLight('#A8C8FF', '#7A6048', .85); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#FFE4BC', 3.7); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
-scene.fog = new THREE.Fog('#C8D6E6', 220, 1300); cam.far = 1500; cam.updateProjectionMatrix();
+scene.fog = new THREE.Fog('#D8DCE0', 420, 2600); cam.far = 2600; cam.updateProjectionMatrix();
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
 const LOOKS = [[0, { c: 1.16, s: 1.16, e: 1.06, tint: [1.03, 1.0, .96], sun: 1, fog: '#C8D6E6' }], [6.4, { c: 1.12, s: .92, e: .98, tint: [.96, 1.02, .96], sun: .75, fog: '#B8C4B0' }],
   [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.05, 1.0, .93], sun: 1, fog: '#D0D4D8' }], [17.6, { c: 1.2, s: 1.0, e: 1.0, tint: [.97, 1.0, 1.05], sun: .9, fog: '#C8D0DC' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
@@ -65,7 +65,8 @@ const PULLY = C3.person({ name: 'pullmanYoung', hat: 'bowler', hatCol: '#3A2E26'
 const PULLO = C3.person({ name: 'pullmanOld', hat: 'top', hatCol: '#141012', band: '#2A1A1A', shirt: '#1E1A22', pants: '#2A2A2E', beard: true, hair: '#7A6A5A', medal: true, seed: 74, h: 1.78, belly: 1 });
 const KEEP = C3.person({ name: 'shopkeeper', hat: 'none', shirt: '#F2EEE2', pants: '#3A3A44', mustache: true, hair: '#2A1E14', seed: 75, h: 1.66, belly: .9 });
 const STUCK = GENT[0];
-const ALL = [...WORK, ...GENT, FORE, GUEST, PULLY, PULLO, KEEP]; ALL.forEach(p => scene.add(p));
+const LADY = Array.from({ length: 6 }, (_, i) => C3.person({ name: 'lady' + i, dress: ['#6A2A4A', '#2A4A6A', '#7A5A2A', '#3A5A3A', '#8A3A2A', '#5A4A6A'][i], apron: i % 3 === 2 ? '#F2EEE6' : null, shirt: ['#E8D8C8', '#D8C8B8', '#F2E6D8'][i % 3], hat: 'bonnet', hatCol: ['#F2E6CC', '#D8C0A0', '#E8E0F0'][i % 3], band: ['#C83A4A', '#3A6AC8', '#4A8A4A'][i % 3], hair: ['#5A3A1A', '#2A1E14', '#B8803A', '#8A5A2A'][i % 4], seed: 90 + i, h: 1.6 + (i % 3) * .05, belly: 0, girth: .95 }));
+const ALL = [...WORK, ...GENT, ...LADY, FORE, GUEST, PULLY, PULLO, KEEP]; ALL.forEach(p => scene.add(p));
 // hand props
 const prop = (geo, col, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: .5, ...o })); m.castShadow = true; return m; };
 const cup = prop(new THREE.CylinderGeometry(.05, .04, .08, 10), '#F2EEE6'); GUEST.userData.rig.armR.wr.add(cup); cup.position.set(0, -.14, .07);
@@ -192,16 +193,17 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   hideAll(); grade(t); SETS.update(t);
   const W = world(t);
   // camera
-  const c = CAM(t); LOOK.copy(c.l);
+  const c = (() => { const acc = { p: V(0, 0, 0), l: V(0, 0, 0), fov: 0 }; let ws = 0; for (let k = -6; k <= 6; k++) { const dt = k * .075, wgt = Math.exp(-(dt * dt) / (2 * .22 * .22)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, wgt); acc.l.addScaledVector(s.l, wgt); acc.fov += s.fov * wgt; ws += wgt; }
+    acc.p.multiplyScalar(1 / ws); acc.l.multiplyScalar(1 / ws); acc.fov /= ws; return acc; })(); LOOK.copy(c.l);
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .6));
   // sun follows what we look at; shadow frustum grows with the shot size; time-lapse sweeps it once round the sky
   const dist = cam.position.distanceTo(LOOK), half = clamp(dist * .75, 14, 120);
-  const off = V(Math.sin(W.ang) * -55, 62, Math.cos(W.ang) * 50);
+  const off = V(Math.sin(W.ang) * -62, 46, Math.cos(W.ang) * 56);
   sun.position.copy(LOOK).add(off); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 260 }); sun.shadow.camera.updateProjectionMatrix();
   bounce.position.copy(LOOK).add(V(-off.x, 8, -off.z)); bounce.target.position.copy(LOOK); bounce.target.updateMatrixWorld();
   const night = W.u > 0 && W.u < 1 ? Math.pow(Math.max(0, -Math.cos(W.u * 5 * TAU)), 2) * .0 + .22 * Math.max(0, Math.sin(W.u * 5 * TAU)) : 0;
-  sun.intensity = 3.4 * (1 - night) * MOODK(t).sun; hemi.intensity = .9 * (1 - night * .6); bloom.strength = .14; bloom.threshold = .96;
+  sun.intensity = 3.7 * (1 - night) * MOODK(t).sun; hemi.intensity = .85 * (1 - night * .6); bloom.strength = .14; bloom.threshold = .96;
   cast(t, W);
   VFX.update(t, null);
   const focus = clamp(dist, 3, 60);
@@ -218,7 +220,7 @@ function cast(t, W) {
     GUEST.position.copy(bal); act(GUEST, t, { pose: [[0, 'hold'], [K.inside - .5, 'wave'], [K.city, 'hold'], [K.inside2 - .5, 'wave'], [K.inside2 + .5, 'hold']], expr: [[0, 'happy'], [K.inside - .3, 'laugh'], [K.city, 'happy'], [K.inside2 - .3, 'laugh']], face: .05, y: bal.y, look: cam.position });
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
-    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.next && i < 4)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
+    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
     for (let i = 1; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
@@ -263,6 +265,19 @@ function cast(t, W) {
   }
   // --- FINALE: the raised city is busy again (everyone strolls the sidewalks)
   if (t > K.end + .6) { const pool = [...WORK, ...GENT.slice(1)]; pool.forEach((c, i) => { const side = i % 2 ? 1 : -1, x0 = 96 + (i * 37 % 48), dir = i % 3 ? 1 : -1; c.position.set(x0 + dir * (t - K.end) * 1.2, 0, side * (6.2 + (i % 3) * .5)); act(c, t, { march: { cadence: 1.8 }, face: dir > 0 ? PI / 2 : -PI / 2, expr: 'happy', armSwing: true, y: .2 }); }); }
+  // --- traffic: buggies and wagons on the back streets + the east end of Lake Street (wheels + trotting legs)
+  SETS.CARTS2.forEach((cg, i) => { const lane = i < 5 ? [-60, 135, -30 + (i % 2 ? 1.8 : -1.8), .08] : i < 10 ? [-60, 135, 30 + (i % 2 ? 1.8 : -1.8), .08] : [142, 212, 3.0, .1];
+    const dir = i % 2 ? 1 : -1, v = 3.2 + (i % 4) * .5, L = lane[1] - lane[0], d = (i * 37.3 + v * t) % L, x = dir > 0 ? lane[0] + d : lane[1] - d;
+    cg.position.set(x, lane[3], lane[2]); cg.rotation.y = dir > 0 ? PI / 2 : -PI / 2; const dist = v * t + i * 3;
+    cg.userData.legs.forEach((lg, k) => lg.rotation.x = .55 * Math.sin(dist * 2.4 + (k === 0 || k === 3 ? 0 : PI))); cg.userData.wheels.forEach((w, k) => w.rotation.x = dist / (k < 2 ? .62 : .5)); });
+  SETS.HORSES.forEach(h => { h.userData.legs.forEach((lg, k) => lg.rotation.x = .25 * Math.sin(t * 5 + k)); h.rotation.z = .06 + .03 * Math.sin(t * 2.3); });
+  // --- ladies: shoppers on the walks near the camera's current beat (hotel crowd, stairs, block, finale)
+  LADY.forEach((c, i) => { let p = null;
+    if (t < K.city + .4 || near(t, K.next, K.cars)) p = [H0 - 12 + i * 4.8, 6.4 + (i % 2) * .6, PI + (i - 2.5) * .15, .2];
+    else if (near(t, K.so2, K.next + .5)) p = [60 + i * 6.8, 6.0 + (i % 2) * .6, PI, .2];
+    else if (near(t, K.problem - .5, K.so2 + .6) && i < 3) p = [28 + i * 8, 5.8, PI, G];
+    else if (near(t, K.city + 1.2, K.so + .5) && i < 2) p = [-44 + i * 22, 6.6, PI / 2, .35];
+    if (!p) return; c.position.set(p[0], 0, p[1]); act(c, t, { pose: [[0, i % 2 ? 'hips' : 'idle'], [K.four, 'cheer'], [K.inside2 - .3, 'cheeks'], [K.inside2 + .6, 'idle']], expr: t > K.four && t < K.next ? 'laugh' : (i % 3 ? 'happy' : 'surprised'), face: p[2], y: p[3], look: near(t, K.next, K.cars) ? V(H0, 6, FN) : null }); });
   // --- RAIL: older, richer Pullman by his sleeping car
   if (near(t, K.rich - .4, DUR)) {
     PULLO.position.set(RAILX - 3.5, 0, -12.6); act(PULLO, t, { pose: [[0, 'hips'], [K.cars - .25, 'point'], [K.end, 'hips']], expr: [[0, 'smug'], [K.cars, 'proud']], face: .35, y: .3, look: cam.position, hop: K.cars - .25 });
@@ -270,5 +285,13 @@ function cast(t, W) {
 }
 
 export const SHOTS = shots;
+// ground-truth ambient occlusion: contact shadows under eaves, awnings, in doorways and around feet (less "floaty", less cheap)
+export async function setupPost(core) {
+  const { GTAOPass } = await import('three/addons/postprocessing/GTAOPass.js');
+  const ao = new GTAOPass(core.scene, core.cam, 1080, 1920); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .85;
+  ao.updateGtaoMaterial({ radius: .9, distanceExponent: 1.4, thickness: 1.5, scale: 1.0, samples: 12, distanceFallOff: 1, screenSpaceRadius: false });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+  core.composer.insertPass(ao, 1);
+}
 export function neededCards() { return []; }
 window.SHOTLIST = shots.map(s => ({ start: 0, cut: true, name: s.name }));

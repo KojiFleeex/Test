@@ -123,6 +123,11 @@ export function makeChar3D(THREE, core = {}) {
       mesh(ank, new THREE.IcosahedronGeometry(.085 * s * PR.feet, 0), bootM, 0, -.03 * s, .17 * s * PR.feet).scale.set(1, .55, .8);
       R[side > 0 ? 'legL' : 'legR'] = { hip: L, knee, ank };
     }
+    if (o.dress) {   // 1860s hoop skirt: a wide bell from the waist to the ankles (funny silhouette), apron optional
+      const dm = M(o.dress), sk = mesh(hips, jit(new THREE.CylinderGeometry(.21 * s * G, .5 * s * G, legLen * .93, 10, 2), .01, o.seed + 9), dm, 0, -legLen * .44 + .04 * s, 0); R.skirt = sk;
+      mesh(hips, new THREE.CylinderGeometry(.505 * s * G, .51 * s * G, .05 * s, 10), M(shade(o.dress, .7)), 0, -legLen * .89 + .06 * s, 0);
+      if (o.apron) { const ap = mesh(hips, new THREE.BoxGeometry(.34 * s, legLen * .7, .02 * s), M(o.apron), 0, -legLen * .36, .3 * s * G); ap.rotation.x = -.36; }
+    }
     // spine / torso
     const spine = R.spine = grp(hips, 0, .08 * s, 0);
     const torso = mesh(spine, jit(new THREE.CylinderGeometry(.185 * s * G, .235 * s * G, torsoLen * .9, 7, 2), .012, o.seed + 3), shirtM, 0, torsoLen * .45, 0);
@@ -172,7 +177,7 @@ export function makeChar3D(THREE, core = {}) {
     if (o.mustache) { const big = o.mustache === 'big'; const m = mesh(head, jit(new THREE.BoxGeometry((big ? .26 : .17) * s, (big ? .055 : .04) * s, .045 * s), .01, o.seed), hairM); onFace(m, 0, -.085 * s, .016 * s); if (big) for (const sd of [1, -1]) { const tip = mesh(head, new THREE.ConeGeometry(.025 * s, .09 * s, 4), hairM); onFace(tip, sd * .15 * s, -.07 * s, .02 * s); tip.rotateZ(sd * 2.2); } }
     if (o.beard) { const b = mesh(head, jit(new THREE.IcosahedronGeometry(.2 * s, 1), .02, o.seed), hairM, 0, HC.y - .17 * s, .1 * s); b.scale.set(1.25, .8, .7); }
     // hair + hats
-    if (o.hat === 'none' || o.hairVisible) { const hc = mesh(head, jit(new THREE.IcosahedronGeometry(headR * 1.03, 1), .015, o.seed + 4), hairM, 0, HC.y + .03 * s, -.03 * s); hc.scale.set(1.02, .88, .98); }
+    if (o.hat === 'none' || o.hat === 'bonnet' || o.hairVisible) { const hc = mesh(head, jit(new THREE.IcosahedronGeometry(headR * 1.03, 1), .015, o.seed + 4), hairM, 0, HC.y + .03 * s, -.03 * s); hc.scale.set(1.02, .88, .98); }
     if (o.hat === 'slouch') {   // Australian slouch hat: one side of the brim pinned up, rising-sun badge, puggaree
       const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .6, 0); hat.rotation.z = .06; R.hat = hat;
       for (const sd of [1, -1]) { const st = mesh(hat, new THREE.BoxGeometry(.012 * s, .3 * s, .012 * s), M('#4A3624'), sd * .25 * s, -.16 * s, .04 * s, false); st.rotation.z = sd * -.15; }
@@ -196,6 +201,11 @@ export function makeChar3D(THREE, core = {}) {
       const c = mesh(hat, new THREE.SphereGeometry(.2 * s, 10, 6, 0, TAU, 0, PI / 2), hm, 0, .03 * s, 0); c.scale.set(1, 1.15, .95);
       mesh(hat, new THREE.CylinderGeometry(.203 * s, .203 * s, .05 * s, 10), bm, 0, .045 * s, 0);
       const b = mesh(hat, new THREE.CylinderGeometry(.29 * s, .29 * s, .022 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .85);
+    } else if (o.hat === 'bonnet') {   // 1860s bonnet: deep brim framing the face, ribbon bow under the chin
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .1, -.02 * s); R.hat = hat;
+      const shell = mesh(hat, new THREE.SphereGeometry(headR * 1.12, 10, 6, 0, TAU, 0, PI * .55), hm, 0, 0, -.02 * s); shell.rotation.x = -.5;
+      const brim = mesh(hat, new THREE.TorusGeometry(headR * 1.05, .045 * s, 5, 12), hm, 0, .02 * s, headR * .45); brim.scale.set(1, 1.08, 1);
+      const bow = mesh(hat, new THREE.IcosahedronGeometry(.05 * s, 0), bm, 0, -headR * 1.0, headR * .55); bow.scale.set(1.6, .8, .8);
     } else if (o.hat === 'cap') {
       const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .55, 0); R.hat = hat;
       const c = mesh(hat, new THREE.SphereGeometry(headR * 1.04, 8, 4, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .7, 1);
