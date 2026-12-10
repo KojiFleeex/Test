@@ -147,3 +147,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | F1 full cut (real VO) | 17:30 | 6 | 6 | 5 | 7 | 6 | 7 | 6 | 6 | **6** (Pilot 7 / A 6 / B 6, Sync 6) |
 
 **F1 learnings:** A constant 0.35 s gap between VO lines kills the punchlines. Now 0.55–0.9 s after jokes, plus 0.8 s tail. Cards and gags have to be anchored to the exact word ("Boop", "thirty-six"), not to the start of the line. Round the card numbers to what is spoken (≈30 instead of ×29).
+| F2 full cut + sound | 19:00 | 6 | 7 | 5 | 7 | 6 | 7 | 7 | 6 | **6.5** (Pilot 7 / A 7 / B 6, Sync 7, Sound 6) |
+
+**F2 learnings:** The mix length has to match the video length, otherwise the end sting gets cut off. The sound was clean but flat: ambience at −42 LUFS can't be heard, so ~−33 LUFS. Music needs swells in the pauses. Too many counter clicks drown out the important hits. Every SFX needs an on-screen action, otherwise it sounds like a mistake (sneeze launch, tape).
