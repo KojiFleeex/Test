@@ -115,7 +115,7 @@ function reset(t, light, at = null) {
   CY.liftTank.position.set(tankHome.x, 0, tankHome.z); CY.liftTank.rotation.copy(tankRot); CY.liftTank.userData.ao.visible = true; CY.liftTank.scale.setScalar(1); CY.liftTank.userData.inflate(1); CY.liftTank.userData.wobble(0, -9);
   CO.inflTank.userData.inflate(1); CO.inflTank.userData.wobble(0, -9); CO.popTruck.visible = CO.popCannon.visible = false;
   CO.army.forEach(o => { o.userData.wobble?.(0, -9); }); CO.tracks.userData.reveal(1); CO.dozer.position.set(-34, 0, 14);
-  [CY.bike1, CY.bike2].forEach(b => b.visible = light === 'day'); CY.liftTank.visible = light === 'day';
+  [CY.bike1, CY.bike2].forEach((b, i) => { b.visible = light === 'day'; b.position.set(cycX(i, 0), 0, cycZ(i)); b.rotation.y = PI; }); CY.liftTank.visible = light === 'day';
   CO.half.userData.horns.forEach((h, i) => { h.position.y = 2.55 + i * .02; });
   RH.guns.forEach(g => g.rotation.y = -PI / 2); RH.dummies.forEach(o => o.visible = true); RH.boats.forEach((b, i) => b.position.x = 125 + i * 9);
   IN.folder.userData.stamp(0);
