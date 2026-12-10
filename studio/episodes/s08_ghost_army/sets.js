@@ -261,7 +261,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   put(paperG, PA.weight.mesh, 0, 0, 0, 0, 1.25);
   // board 2: map — Normandy to the Rhine, 20+ shows
   PA.map = MI.paper(9, 16, (g, W, Hh, t) => {
-    const k0 = K ? K.from || 0 : 0, kT = K ? K.twenty || 0 : 0;
+    const k0 = K ? K.from || 0 : 0, kT = K ? (K.twenty || 0) - .25 : 0;
     // stylised coast + Rhine
     g.fillStyle = 'rgba(90,150,200,.35)'; g.fillRect(0, 0, W, 420); g.beginPath(); g.moveTo(0, 420); g.bezierCurveTo(200, 470, 260, 380, 420, 440); g.bezierCurveTo(560, 500, 700, 330, 1024, 300); g.lineTo(1024, 0); g.lineTo(0, 0); g.fill();
     inkLine(g, [[0, 420], [140, 455], [260, 400], [420, 440], [560, 480], [700, 340], [880, 310], [1024, 300]], 1, { w: 6, col: '#3A5A7A' });

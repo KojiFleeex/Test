@@ -238,7 +238,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 380; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
     const draw = k => { const c = cv.getContext('2d'), W = 512, H = 380; c.fillStyle = '#D8B878'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(120,80,30,.25)'; for (let i = 0; i < 40; i++) c.fillRect((i * 37) % W, (i * 53) % H, 60, 2);
       c.fillStyle = '#3A2A18'; c.font = 'bold 40px Courier New'; c.fillText(title, 40, 90); c.font = '24px Courier New'; c.fillText('23rd HQ SPECIAL TROOPS', 40, 140); c.fillText('1944 - 1945', 40, 175); c.fillRect(40, 195, 400, 3);
-      if (k > 0) { c.save(); c.translate(W / 2, 285); c.rotate(-.14); c.globalAlpha = Math.min(1, k * 1.5); c.strokeStyle = '#C8202A'; c.lineWidth = 9; c.strokeRect(-170, -44, 340, 88); c.fillStyle = '#C8202A'; c.font = 'bold 56px Arial'; c.textAlign = 'center'; c.fillText('TOP SECRET', 0, 24); c.restore(); }
+      if (k > 0) { c.save(); c.translate(W / 2, 285); c.rotate(-.14); c.globalAlpha = Math.min(1, k * 1.5); c.strokeStyle = '#C8202A'; c.lineWidth = 9; c.strokeRect(-186, -48, 372, 96); c.fillStyle = '#C8202A'; c.font = 'bold 56px Arial'; c.textAlign = 'center'; c.fillText('TOP SECRET', 0, 24); c.restore(); }
       tx.needsUpdate = true; };
     draw(0); mesh(g, new THREE.BoxGeometry(.9, .03, .66), [MF('#C8A868'), MF('#C8A868'), MS('#ffffff', { map: tx }), MF('#B89858'), MF('#C8A868'), MF('#C8A868')], 0, .015, 0);
     g.userData.stamp = k => { const q = Math.round(k * 10) / 10; if (q !== last) { last = q; draw(q); } };
