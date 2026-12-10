@@ -116,3 +116,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 19 | 08:00 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
 
 **R19 learnings:** The "cut in the middle of the gag" was not a cut. A hidden auto-framing helper (keepTuft) was pulling the camera back. When a fix doesn't show in the render after 3 rounds, look for hidden automatic camera or framing logic. A layering mistake (tuft over toaster) can be turned into a gag: the tuft pops out of the toaster slot like toast.
+| 20 | 08:10 | 7 | 7 | 6.5 | 7 | 7 | 7 | 7.5 | 7 | 6.5 |
+
+**R20 learnings:** The payoff works (Story 7.5). The structure: hop, then anticipation, arc, squash, overshoot, settle, a 14 f hold, and a surprise beat (the tuft popping). Every new gag element creates new continuity duties in the following shot (tuft position, pose, props). After a gag fix, always check the very next shot too.
