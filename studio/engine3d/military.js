@@ -115,6 +115,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
         const h = new THREE.Group(); h.position.set(-1.2 + (i - 1) * .1, 2.55 + i * .02, (i - 1) * .68); g.add(h);
         const cone = mesh(h, new THREE.CylinderGeometry(.42, .12, 1.3, 10, 1, true), MS('#8A8A7A', { side: THREE.DoubleSide, metalness: .35, roughness: .45 }), .65, 0, 0); cone.rotation.z = -PI / 2;
         const inside = noInk(mesh(h, new THREE.CircleGeometry(.4, 10), MS('#3A2A18', { emissive: '#FFB050', emissiveIntensity: .25 }), 1.29, 0, 0)); inside.rotation.y = PI / 2; mouths.push(inside);
+        const halo = noInk(new THREE.Sprite(new THREE.SpriteMaterial({ map: core.glowTex, color: '#FFA040', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }))); halo.position.set(1.4, 0, 0); halo.scale.setScalar(1.6); h.add(halo); inside.userData.halo = halo;
         h.rotation.y = .5 - i * .5; h.rotation.z = .12; horns.push(h);
       }
     }

@@ -148,7 +148,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const CY = {};
   CY.cyc1 = person(country, 22, .5, 'cyclist1', { h: 1.7 }); CY.cyc2 = person(country, 24, -.6, 'cyclist2', { h: 1.76 });
   CY.bike1 = put(country, MI.bicycle({ color: '#2A4A8A' }), 22, 0, .5, PI); CY.bike2 = put(country, MI.bicycle({ color: '#8A2A2A' }), 24, 0, -.6, PI);
-  CY.lifters = [[-3.5, -8.9], [1.5, -8.8], [-3.2, -10.2], [1.2, -10.1]].map(([x, z], i) => person(country, x, z, ['gi1', 'gi2', 'gi4', 'gi3'][i], { h: 1.74 + (i % 2) * .06 }));
+  CY.lifters = [[-3.5, -8.1], [1.5, -8.9], [-3.2, -10.9], [1.2, -10.1]].map(([x, z], i) => person(country, x, z, ['gi1', 'gi2', 'gi4', 'gi3'][i], { h: 1.74 + (i % 2) * .06 }));
   CY.liftTank = put(country, MI.sherman({ inflatable: true, num: 'A-7' }), LIFT[0], 2.05, LIFT[2], .08);
   CY.guard = person(country, 4.6, -2.0, 'guard', { h: 1.82 });
   CY.painter = person(cg, -3.8, 2.3, 'painter'); CY.designer = person(cg, -9.2, -3.6, 'designer'); CY.sketcher = person(cg, 2.4, 3.6, 'gi3');
