@@ -125,8 +125,8 @@ export function buildSets({ THREE, scene, core, TX }) {
     for (let i = 0; i < 10; i++) put(pad, gumTree({ h: 6 + i % 3, sd: 20 + i }), -100 + i * 22, 0, (i % 2 ? 1 : -1) * (28 + i * 3 % 10)); }
   // ---------------------------------------------------------------- CAMP (army tent)
   const camp = grp('camp', CAMP);
-  { put(camp, MI.tent({ w: 4.4, d: 5, h: 2.8, color: '#B8A878' }), 0, 0, -3); const tb = new THREE.Group(); tb.position.set(0, 0, 1.2); camp.add(tb); Bx(tb, 1.8, .06, .9, MF('#8A6A44'), 0, .78, 0); for (const [x, z] of [[-.8, -.38], [.8, -.38], [-.8, .38], [.8, .38]]) Cy(tb, .03, .03, .78, MF('#5A4A34'), x, .39, z, 4);
-    for (let i = 0; i < 5; i++) put(camp, ammoBox(), 2.2 + (i % 2) * .6, .16 + Math.floor(i / 2) * .32, -.4 + (i % 3) * .1, .1 * i); }
+  { put(camp, MI.tent({ w: 4.4, d: 5, h: 2.8, color: '#B8A878' }), 0, 0, -9); const tb = new THREE.Group(); tb.position.set(4.5, 0, -3); camp.add(tb); Bx(tb, 1.8, .06, .9, MF('#8A6A44'), 0, .78, 0); for (const [x, z] of [[-.8, -.38], [.8, -.38], [-.8, .38], [.8, .38]]) Cy(tb, .03, .03, .78, MF('#5A4A34'), x, .39, z, 4);
+    for (let i = 0; i < 5; i++) put(camp, ammoBox(), 6.2 + (i % 2) * .6, .16 + Math.floor(i / 2) * .32, -.4 + (i % 3) * .1, .1 * i); }
   // ---------------------------------------------------------------- PAPER board
   const paperG = grp('paper', PAPER);
 

@@ -114,10 +114,10 @@ export function makeChar3D(THREE, core = {}) {
       const L = grp(hips, side * .1 * s * G, 0, 0);
       mesh(L, seg(.088 * s, .078 * s, .27 * s), pantsM);
       const knee = grp(L, 0, -.26 * s, 0);
-      mesh(knee, seg(.076 * s, .068 * s, .2 * s), pantsM);
+      mesh(knee, seg(.076 * s, .068 * s, .2 * s), o.puttees ? M(o.puttees) : pantsM);
       const ank = grp(knee, 0, -.2 * s, 0);
       mesh(ank, new THREE.CylinderGeometry(.075 * s, .08 * s, .09 * s, 6), bootM, 0, -.02 * s, 0);
-      mesh(ank, jit(new THREE.BoxGeometry(.13 * s, .075 * s, .22 * s), .006, o.seed + side), bootM, 0, -.04 * s, .05 * s);
+      mesh(ank, jit(new THREE.BoxGeometry(.15 * s, .08 * s, .24 * s), .006, o.seed + side), bootM, 0, -.04 * s, .05 * s);
       R[side > 0 ? 'legL' : 'legR'] = { hip: L, knee, ank };
     }
     // spine / torso
@@ -131,6 +131,7 @@ export function makeChar3D(THREE, core = {}) {
     const chest = R.chest = grp(spine, 0, torsoLen * .88, 0);
     mesh(chest, new THREE.CylinderGeometry(.07 * s, .08 * s, .08 * s, 6), skinM, 0, .02 * s, 0);
     if (o.collar) mesh(chest, new THREE.CylinderGeometry(.13 * s, .17 * s, .06 * s, 7), M(o.collar), 0, -.01 * s, 0);
+    if (o.tabs) for (const sd of [1, -1]) mesh(chest, new THREE.BoxGeometry(.06 * s, .04 * s, .02 * s), M(o.tabs), sd * .09 * s, -.04 * s, .14 * s);
     // head
     const head = R.head = grp(chest, 0, .06 * s, 0);
     const hg = new THREE.IcosahedronGeometry(headR, 1); jit(hg, .012 * s, o.seed + 9);
@@ -150,29 +151,30 @@ export function makeChar3D(THREE, core = {}) {
       const pup = mesh(eg, new THREE.SphereGeometry(.036 * s, 10, 8), MB('#1A120E'), 0, 0, .024 * s, false); pup.scale.set(1, 1.15, .45);
       const glint = noInk(mesh(pup, new THREE.SphereGeometry(.012 * s, 6, 4), MB('#D8D8D8'), .014 * s, .018 * s, .02 * s, false));
       const arc = mesh(eg, new THREE.TorusGeometry(.05 * s, .011 * s, 3, 8, PI), MB('#1A120E'), 0, -.02 * s, .02 * s, false); arc.visible = false;
-      const brow = grp(head); onFace(brow, side * .105 * s, .135 * s, .012 * s);
-      mesh(brow, new THREE.BoxGeometry(.11 * s, .028 * s, .025 * s), M(o.brows || shade(o.hair, .8)), 0, 0, 0, false);
+      const brow = grp(head); onFace(brow, side * .11 * s, .15 * s, .014 * s);
+      mesh(brow, new THREE.BoxGeometry(.12 * s, .048 * s, .03 * s), M(o.brows || shade(o.hair, .7)), 0, 0, 0, false);
       eyes.push({ side, eg, white, pup, glint, arc, brow, brow0: brow.position.clone(), q0: brow.quaternion.clone() });
     }
     R.eyes = eyes;
     // blush
     R.blush = [1, -1].map(side => { const b = noInk(mesh(head, new THREE.CircleGeometry(.045 * s, 8), MB('#FF7A7A', { transparent: true, opacity: 0, depthWrite: false }), 0, 0, 0, false)); onFace(b, side * .15 * s, -.04 * s, .006 * s); b.scale.y = .6; return b; });
     // mouth
-    const mouth = R.mouth = grp(head); onFace(mouth, 0, -.12 * s, .006 * s);
+    const mouth = R.mouth = grp(head); onFace(mouth, 0, -.145 * s, .006 * s);
     const mouthM = MB('#3A1410', { side: THREE.DoubleSide }), teethM = MB('#E8E4DC', { side: THREE.DoubleSide }), tongueM = MB('#D8505A', { side: THREE.DoubleSide });
     R.mouths = {}; for (const k in MOUTH_GEO) { const g = grp(mouth); g.scale.setScalar(s * 1.35); const m = mesh(g, MOUTH_GEO[k], mouthM, 0, 0, 0, false);
       if (TEETH_GEO[k]) mesh(g, TEETH_GEO[k], teethM, 0, 0, .002, false); if (k === 'big' || k === 'open') mesh(g, TONGUE_GEO, tongueM, 0, k === 'open' ? .02 : 0, .001, false); g.visible = false; R.mouths[k] = g; }
     // facial hair
-    if (o.mustache) { const m = mesh(head, jit(new THREE.BoxGeometry(.17 * s, .04 * s, .04 * s), .008, o.seed), hairM); onFace(m, 0, -.075 * s, .015 * s); }
+    if (o.mustache) { const big = o.mustache === 'big'; const m = mesh(head, jit(new THREE.BoxGeometry((big ? .26 : .17) * s, (big ? .055 : .04) * s, .045 * s), .01, o.seed), hairM); onFace(m, 0, -.085 * s, .016 * s); if (big) for (const sd of [1, -1]) { const tip = mesh(head, new THREE.ConeGeometry(.025 * s, .09 * s, 4), hairM); onFace(tip, sd * .15 * s, -.07 * s, .02 * s); tip.rotateZ(sd * 2.2); } }
     if (o.beard) { const b = mesh(head, jit(new THREE.IcosahedronGeometry(.2 * s, 1), .02, o.seed), hairM, 0, HC.y - .17 * s, .1 * s); b.scale.set(1.25, .8, .7); }
     // hair + hats
     if (o.hat === 'none' || o.hairVisible) { const hc = mesh(head, jit(new THREE.IcosahedronGeometry(headR * 1.03, 1), .015, o.seed + 4), hairM, 0, HC.y + .03 * s, -.03 * s); hc.scale.set(1.02, .88, .98); }
     if (o.hat === 'slouch') {   // Australian slouch hat: one side of the brim pinned up, rising-sun badge, puggaree
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .72, 0); hat.rotation.z = .06; R.hat = hat;
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .6, 0); hat.rotation.z = .06; R.hat = hat;
+      for (const sd of [1, -1]) { const st = mesh(hat, new THREE.BoxGeometry(.012 * s, .3 * s, .012 * s), M('#4A3624'), sd * .25 * s, -.16 * s, .04 * s, false); st.rotation.z = sd * -.15; }
       mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .27 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
       mesh(hat, new THREE.CylinderGeometry(.272 * s, .275 * s, .06 * s, 8), bm, 0, .03 * s, 0);
       const brim = mesh(hat, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); brim.rotation.y = PI;   // right half flat (−x side)
-      const up = grp(hat, .24 * s, 0, 0); up.rotation.set(-.1, 0, 1.3); const ub = mesh(up, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); ub.scale.set(.42, 1, .75);
+      const up = grp(hat, .24 * s, 0, 0); up.rotation.set(-.1, 0, 1.3); const ub = mesh(up, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); ub.scale.set(.3, 1, .72);
       mesh(up, new THREE.CylinderGeometry(.045 * s, .045 * s, .015 * s, 10), M('#D8B848', { metalness: .3, roughness: .5 }), .09 * s, .022 * s, 0);
     } else if (o.hat === 'akubra' || o.hat === 'brim') {
       const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .7, 0); R.hat = hat;
@@ -186,7 +188,7 @@ export function makeChar3D(THREE, core = {}) {
     }
     // arms
     for (const side of [1, -1]) {
-      const sh = grp(chest, side * .245 * s * G, -.07 * s, 0);
+      const sh = grp(chest, side * .27 * s * G, -.07 * s, 0);
       mesh(sh, new THREE.IcosahedronGeometry(.085 * s, 0), shirtM, 0, -.02 * s, 0);
       mesh(sh, seg(.07 * s, .062 * s, .25 * s), shirtM);
       const el = grp(sh, 0, -.24 * s, 0);
@@ -275,7 +277,7 @@ export function makeChar3D(THREE, core = {}) {
     for (const e of R.eyes) {
       const arc = E.arc && blinkK > .5; e.arc.visible = arc; e.white.visible = e.pup.visible = !arc;
       const ls = Math.max(.06, lid * blinkK);
-      e.eg.scale.set(1.18 * E.es * change, 1.18 * E.es * change * ls, 1);
+      e.eg.scale.set(1.32 * E.es * change, 1.32 * E.es * change * ls, 1);
       // pupils: gaze within the eye
       let px = gz.includes('L') ? .018 : gz.includes('R') ? -.018 : 0, py = gz.includes('U') ? .02 : gz.includes('D') ? -.02 : 0;
       if (s.look) { px = clamp(hy * .03, -.02, .02); py = clamp(-hx * .03, -.02, .02); }
@@ -294,15 +296,16 @@ export function makeChar3D(THREE, core = {}) {
 
   // ---------------- EMU ----------------
   function emu(o = {}) {
-    o = { s: 1, seed: ++SEED, body: '#5E4A34', body2: '#4A3A28', neck: '#7E8CA6', head: '#2E2620', legs: '#6E6A62', ...o };
+    o = { s: 1, seed: ++SEED, body: '#6E5840', body2: '#56442E', neck: '#8A98B0', head: '#5A5048', legs: '#7A766C', ...o };
     const s = o.s, root = new THREE.Group(); root.userData.emu = true; root.hgt = 1.8 * s; const R = root.userData.rig = {}; root.userData.o = o;
     const bm = M(o.body), bm2 = M(o.body2), nm = M(o.neck), hm = M(o.head), lm = M(o.legs);
     const body = R.body = grp(root, 0, 1.0 * s, 0);
     const bg = jit(new THREE.IcosahedronGeometry(.46 * s, 1), .07 * s, o.seed); const bmesh = mesh(body, bg, bm, 0, 0, -.05 * s); bmesh.scale.set(.98, .82, 1.25);
     const top = jit(new THREE.IcosahedronGeometry(.36 * s, 1), .06 * s, o.seed + 2); mesh(body, top, bm2, 0, .14 * s, -.12 * s).scale.set(1, .6, 1.2);
     // shaggy feather skirt: hanging jagged cones around the back half
-    for (let i = 0; i < 11; i++) { const a = PI * .15 + i / 10 * PI * 1.7, r = .36 * s; const c = mesh(body, new THREE.ConeGeometry(.09 * s, .32 * s, 4), i % 2 ? bm2 : bm, Math.sin(a) * r * .9, -.2 * s, -.08 * s + Math.cos(a) * r * 1.05); c.rotation.set(PI + Math.cos(a) * .35, CA.hash(i + o.seed) * 2, -Math.sin(a) * .35); }
+    for (let i = 0; i < 16; i++) { const a = PI * .1 + i / 15 * PI * 1.8, r = .38 * s; const c = mesh(body, new THREE.ConeGeometry(.11 * s, .36 * s, 4), i % 2 ? bm2 : bm, Math.sin(a) * r * .9, -.2 * s, -.08 * s + Math.cos(a) * r * 1.05); c.rotation.set(PI + Math.cos(a) * .35, CA.hash(i + o.seed) * 2, -Math.sin(a) * .35); }
     const tail = mesh(body, new THREE.ConeGeometry(.16 * s, .4 * s, 5), bm2, 0, .02 * s, -.55 * s); tail.rotation.x = -1.9;
+    R.wings = [1, -1].map(side => { const w = grp(body, side * .4 * s, .12 * s, .12 * s); const f = mesh(w, new THREE.ConeGeometry(.09 * s, .34 * s, 4), bm2, 0, -.15 * s, 0); f.rotation.x = PI; f.scale.z = .45; w.rotation.z = side * .25; return { side, w }; });
     // neck chain (3 segments) + head
     const n0 = R.n0 = grp(body, 0, .16 * s, .32 * s);
     const n1 = R.n1 = grp(n0, 0, .26 * s, 0); const n2 = R.n2 = grp(n1, 0, .26 * s, 0);
@@ -311,15 +314,16 @@ export function makeChar3D(THREE, core = {}) {
     mesh(n1, new THREE.IcosahedronGeometry(.098 * s, 1), nm); mesh(n2, new THREE.IcosahedronGeometry(.083 * s, 1), nm);
     for (let i = 0; i < 5; i++) { const f = mesh(n0, new THREE.ConeGeometry(.05 * s, .14 * s, 4), bm2, Math.sin(i * 1.3) * .08 * s, .05 * s + i * .045 * s, -.04 * s); f.rotation.set(-2.2, i, 0); }
     const head = R.head = grp(n2, 0, .24 * s, 0); mesh(head, new THREE.IcosahedronGeometry(.08 * s, 1), hm, 0, -.02 * s, 0);
-    const hd = mesh(head, jit(new THREE.IcosahedronGeometry(.13 * s, 1), .012 * s, o.seed), hm, 0, .03 * s, .03 * s); hd.scale.set(.95, .92, 1.1);
-    const beak = mesh(head, new THREE.ConeGeometry(.055 * s, .21 * s, 5), M('#9A8C78'), 0, 0, .2 * s); beak.rotation.x = PI / 2; beak.scale.set(1.3, 1, .55);
+    const hd = mesh(head, jit(new THREE.IcosahedronGeometry(.17 * s, 1), .012 * s, o.seed), hm, 0, .04 * s, .04 * s); hd.scale.set(1, .92, 1.05);
+    const tuft = mesh(head, new THREE.ConeGeometry(.05 * s, .12 * s, 4), M('#2E2620'), 0, .2 * s, 0); tuft.rotation.x = -.4;
+    const beak = mesh(head, new THREE.ConeGeometry(.07 * s, .22 * s, 5), M('#C89A58'), 0, -.01 * s, .26 * s); beak.rotation.x = PI / 2; beak.scale.set(1.35, 1, .55);
     // cartoon eyes on the sides-front
-    R.eyes = [1, -1].map(side => { const eg = grp(head, side * .085 * s, .05 * s, .09 * s); eg.rotation.y = side * .42; eg.scale.setScalar(1.55);
+    R.eyes = [1, -1].map(side => { const eg = grp(head, side * .075 * s, .085 * s, .155 * s); eg.rotation.y = side * .32; eg.userData.k = 1.75;
       const w = mesh(eg, new THREE.SphereGeometry(.05 * s, 10, 8), MB('#E6E2DA'), 0, 0, 0, false); w.scale.set(1, 1.1, .5);
-      const iris = mesh(eg, new THREE.SphereGeometry(.032 * s, 10, 8), MB('#B8641E'), 0, 0, .018 * s, false); iris.scale.z = .4;
+      const iris = mesh(eg, new THREE.SphereGeometry(.028 * s, 10, 8), MB('#3A2414'), 0, 0, .02 * s, false); iris.scale.z = .4;
       const pup = mesh(iris, new THREE.SphereGeometry(.018 * s, 8, 6), MB('#140C08'), 0, 0, .012 * s, false);
       noInk(mesh(pup, new THREE.SphereGeometry(.007 * s, 6, 4), MB('#D8D8D8'), .007 * s, .008 * s, .008 * s, false));
-      const brow = mesh(eg, new THREE.BoxGeometry(.08 * s, .018 * s, .02 * s), MB('#14100C'), 0, .058 * s, .015 * s, false);
+      const brow = mesh(eg, new THREE.BoxGeometry(.085 * s, .022 * s, .02 * s), MB('#14100C'), 0, .062 * s, .015 * s, false);
       return { side, eg, iris, brow }; });
     // legs: hidden thigh in the feathers, long shank, foot with 3 toes
     for (const side of [1, -1]) {
@@ -355,11 +359,13 @@ export function makeChar3D(THREE, core = {}) {
     if (s.lean) bodyX += s.lean;
     R.body.position.y = bodyY; R.body.rotation.set(bodyX, 0, moving ? .05 * Math.sin(ph) : 0);
     R.n0.rotation.set(n0, 0, 0); R.n1.rotation.set(n1, hy * .3, 0); R.n2.rotation.set(n2, hy * .3, 0); R.head.rotation.set(hx, hy * .4, s.tilt || 0);
-    R.legL.hip.rotation.x = -thL - bodyX; R.legR.hip.rotation.x = -thR - bodyX; R.legL.knee.rotation.x = -knL; R.legR.knee.rotation.x = -knR;
-    R.legL.ank.rotation.x = knL + thL * .3; R.legR.ank.rotation.x = knR + thR * .3;
+    R.legL.hip.rotation.x = -thL - bodyX + .35; R.legR.hip.rotation.x = -thR - bodyX + .35; R.legL.knee.rotation.x = -knL - .45; R.legR.knee.rotation.x = -knR - .45;
+    R.legL.ank.rotation.x = knL + thL * .3 + .1; R.legR.ank.rotation.x = knR + thR * .3 + .1;
+    // wings: 0 folded, 'up' cheer flap, 'salute' right wing to the brow
+    for (const q of R.wings) { let a = q.side * .25, x = 0; if (s.wings === 'up') { a = q.side * (1.6 + .35 * Math.sin(t * 14 + q.side)); } else if (s.wings === 'salute' && q.side < 0) { a = -2.5; x = -.5; } else if (moving && mode === 'run') a = q.side * (.5 + .25 * Math.sin(ph * 2)); q.w.rotation.set(x, 0, a); }
     const ek = keyAt(s.expr ?? 'neutral', t), E = EMU_EXPR[ek.cur] || EMU_EXPR.neutral;
     const bl = CA.blinkAt(t, seed + 5, 'full', []); const blk = bl === 'closed' ? .1 : bl === 'half' ? .5 : 1;
-    for (const q of R.eyes) { q.eg.scale.set(E.es, E.es * Math.max(.08, E.lid * blk), 1); q.brow.rotation.z = -q.side * E.ba; q.brow.position.y = (.058 + (E.ba > 0 ? .01 : 0)) * sc;
+    for (const q of R.eyes) { const k0 = q.eg.userData.k || 1; q.eg.scale.set(k0 * E.es, k0 * E.es * Math.max(.08, E.lid * blk), k0); q.brow.rotation.z = -q.side * E.ba; q.brow.position.y = (.058 + (E.ba > 0 ? .01 : 0)) * sc;
       let px = 0, py = 0; if (s.pupils) { px = s.pupils[0]; py = s.pupils[1]; } q.iris.position.set(px * .015 * sc, py * .015 * sc, .018 * sc); }
     return { moving };
   }
