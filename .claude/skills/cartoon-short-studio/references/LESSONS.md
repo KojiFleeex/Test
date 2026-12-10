@@ -146,6 +146,17 @@
 67. Small round props flying (helmets) read as grenades without their silhouette detail (brim); add the one feature
     that identifies them.
 
+68. "Vanish" gags at 30 fps: every hidden/visible phase must last ≥ 4 frames (.13 s), and the last phase must hold
+    empty until the cut. 2-frame toggles read as a dropped-frame glitch. Mark each blink with a soft tinted
+    `VFX.screenFlash` (peak .4-.55, 0.25 s) so it reads as deliberate magic.
+69. Key-word labels must be roughly as big as the title label (size ≥ 1.2). Labels of .8 next to a 1.0 title read as
+    "small text" in review. Centre them; never park them at a frame edge.
+70. Paper/map inserts: put the payoff number ABOVE the caption band (canvas y ≈ .55 of height), at most ~85 % of the
+    frame width. Check it with a still, because the paper plane is cropped differently from the canvas.
+71. Under a big overhead prop (tank held aloft), pushing in or tilting down hides the holder's face behind the belly.
+    Keep the low wide angle and frame the faces with keepInFrame. Don't chase "bigger faces" there.
+72. Start the hook already close (≤ 4 m to the subject). A wide establishing frame at 0 s costs retention.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

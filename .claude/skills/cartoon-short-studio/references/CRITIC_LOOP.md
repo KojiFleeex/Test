@@ -16,7 +16,9 @@ Prompt template (general-purpose agent, run_in_background):
 > overall), what improved, the 8 most impactful remaining improvements ranked (timestamps + precise change),
 > anything broken in motion. Be honest if something got worse.
 
-Score history S08: stills 5 → 7; video 7.6 → 8.0 → 8.4 → 8.7 → 8.8 → 9.0.
+Score history S08: stills 5 → 7; video 7.6 → 8.0 → 8.4 → 8.7 → 8.8 → 9.0 → 9.1 → 9.2 → 9.3 → 9.3 → 9.35 → 9.4 → 9.45 (15 rounds).
+Late rounds (9.3+) are about motion glitches only visible at 30 fps: ask the critic to extract 10-30 fps around
+gags, not just 2 fps sheets.
 What moved the score most, in order: readable framing of the key image (hook lift), gags given time + anticipation,
 removing dead/empty frames, labels inside the safe box, acting on the stressed word (specific poses: salute, listen,
 flex), lit-side/rim on cards, denser sets (nets, crates, vehicles), cumulus skies.
