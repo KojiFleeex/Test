@@ -233,8 +233,8 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     // stick GI holding it up with one finger
     const gk = kk(t, k0 + .25, .12); inkLine(g, [[520, 1250], [520, 1050]], gk, { w: 9 }); inkLine(g, [[520, 1250], [460, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1250], [580, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1090], [600, 950], [600, 800]], gk, { w: 9 });
     if (gk > 0) { g.beginPath(); g.arc(520, 990, 62 * gk, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 9; g.strokeStyle = '#1E1A16'; g.stroke(); g.fillStyle = '#1E1A16'; g.beginPath(); g.arc(500, 980, 7, 0, TAU); g.arc(545, 980, 7, 0, TAU); g.fill(); inkLine(g, [[495, 1015], [520, 1028], [548, 1012]], gk, { w: 6 }); }
-    inkText(g, '93 LB', W * .5, 330, { size: 210, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
-    inkText(g, '(42 kg)', W * .5, 450, { size: 80, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
+    inkText(g, '93 LB', W * .5, 320, { size: 180, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
+    inkText(g, '(42 kg)', W * .5, 440, { size: 70, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
     inkText(g, 'REAL ONES: 30+ TONS', W * .5, 1480, { size: 64, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
     inkLine(g, [[640, 900], [700, 860]], kk(t, k1 + .2, .2), { w: 7, col: '#C8202A', dash: [18, 14] });
   });
@@ -246,7 +246,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     g.fillStyle = 'rgba(90,150,200,.35)'; g.fillRect(0, 0, W, 420); g.beginPath(); g.moveTo(0, 420); g.bezierCurveTo(200, 470, 260, 380, 420, 440); g.bezierCurveTo(560, 500, 700, 330, 1024, 300); g.lineTo(1024, 0); g.lineTo(0, 0); g.fill();
     inkLine(g, [[0, 420], [140, 455], [260, 400], [420, 440], [560, 480], [700, 340], [880, 310], [1024, 300]], 1, { w: 6, col: '#3A5A7A' });
     inkLine(g, [[880, 310], [860, 520], [900, 760], [870, 980], [920, 1240], [900, 1500], [940, 1820]], 1, { w: 14, col: '#4A8AC8' });
-    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 780, 1120, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 420, 1150, { size: 64, col: 'rgba(80,60,40,.5)' });
+    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 690, 990, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 400, 1010, { size: 64, col: 'rgba(80,60,40,.5)' });
     const route = [[220, 500], [300, 700], [260, 900], [420, 1000], [560, 880], [620, 1120], [760, 1050], [700, 760], [820, 640], [860, 900]];
     inkLine(g, route, kk(t, k0, 2.6), { w: 9, col: '#C8202A', dash: [26, 18] });
     const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [490, 940], [560, 880], [590, 1000], [620, 1120], [690, 1090], [760, 1050], [730, 900], [700, 760], [760, 700], [820, 640], [840, 760], [850, 840], [860, 900], [880, 980]];
