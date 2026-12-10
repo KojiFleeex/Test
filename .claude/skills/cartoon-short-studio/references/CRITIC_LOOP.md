@@ -16,7 +16,7 @@ Prompt template (general-purpose agent, run_in_background):
 > overall), what improved, the 8 most impactful remaining improvements ranked (timestamps + precise change),
 > anything broken in motion. Be honest if something got worse.
 
-Score history S08: stills 5 → 7; video 7.6 → 8.0 → 8.4 → 8.7 → 8.8 → 9.0 → 9.1 → 9.2 → 9.3 → 9.3 → 9.35 → 9.4 → 9.45 → 9.48 → 9.46 → 9.49 → 9.5 → 9.55 (20 rounds).
+Score history S08: stills 5 → 7; video 7.6 → 8.0 → 8.4 → 8.7 → 8.8 → 9.0 → 9.1 → 9.2 → 9.3 → 9.3 → 9.35 → 9.4 → 9.45 → 9.48 → 9.46 → 9.49 → 9.5 → 9.55 → 9.35 (regression) → 9.52 → 9.56 → 9.58 → 9.58 → 9.62 (26 rounds).
 Critics flip-flop on gag details across rounds (blinks vs. single vanish). Pin decisions in the brief
 ("earlier rounds flip-flopped on X, judge only whether it reads as deliberate"). From about 9.5 up, ask for a
 shot-by-shot comparison with the references (world richness, light mood, two-shots, transitions), not just fixes.

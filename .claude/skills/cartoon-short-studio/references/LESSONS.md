@@ -186,6 +186,14 @@
 83. A warm light needs a warm SKY too (a separate dome built with the 'dawn' palette) and warm lookfx haze. Changing only
     the key-light colour reads as "slightly darker", not "morning".
 
+84. COLD OPEN (+0.12 on hook): flash the payoff image for 0.45 s at frame 0, then cut to the story's first shot.
+    Wrap the payoff shot's body as `const H3 = (T, t) => {...}` and register `shot(0, (T, t) => H3(Tp, tp))`. Start
+    story shot 1 at .45 and shift its camera (`runCam(rig, T + .45, …)`) so its framing does not change. Add a boing at 0 and a
+    whoosh on the cut. Keep the cold open caption-free with `export const CAPTION_MIN_START = .45` (page.html clamps
+    the chunks), and give the prop a 3-frame pop so the SFX is visible.
+85. Remaining "wheel shimmer" on a held vehicle comes from the outline pass on small cylinders under sub-pixel
+    motion. Mipmaps don't help; calming the bob (no rotation.x) does.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math
