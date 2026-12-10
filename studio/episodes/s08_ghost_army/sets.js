@@ -17,6 +17,7 @@ export const LIFT = [-1, 0, -9.5], CAMP = [26, 0, -22], ARMY = [-36, 0, -32];
 export function buildSets({ THREE, scene, core, P, TX, K }) {
   const { canvasTex, card } = core;
   const PI = Math.PI, TAU = PI * 2; const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const OD_ = '#5E6B3A';
   const N = makeNature(808), C = makeCity(THREE, core, 81), MI = makeMil(THREE, core, TX, 82);
   const MF = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o });
   const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
@@ -57,6 +58,11 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const road = mesh(country, new THREE.PlaneGeometry(300, 4.2), dirtMat('road', '#A07E54', [40, 1]), 0, .03, 0); road.rotation.x = -PI / 2; noInk(road);
   for (const s of [-1, 1]) { const v = noInk(mesh(country, new THREE.PlaneGeometry(300, .9), MF('#7A8A44'), 0, .025, s * 2.5)); v.rotation.x = -PI / 2; }
   const CO = { skies: { day: skyDome(country, 'day'), dusk: skyDome(country, 'dusk'), night: skyDome(country, 'night') } };
+  { const cuTex = canvasTex(512, 256, (g, w, h) => { let q = 9; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 26; i++) { const x = w * (.15 + r() * .7), y = h * (.62 - r() * .35 * Math.sin((x / w) * PI)), rr = 30 + r() * 50; const gr = g.createRadialGradient(x, y - rr * .3, 4, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.75, 'rgba(244,248,255,.95)'); gr.addColorStop(1, 'rgba(220,230,245,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill(); }
+      const sh = g.createLinearGradient(0, h * .45, 0, h * .7); sh.addColorStop(0, 'rgba(160,180,210,0)'); sh.addColorStop(1, 'rgba(150,170,205,.55)'); g.globalCompositeOperation = 'source-atop'; g.fillStyle = sh; g.fillRect(0, 0, w, h); });
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + .3, R0 = 520, el = .1 + (i % 3) * .05; const sp = noInk(new THREE.Sprite(new THREE.SpriteMaterial({ map: cuTex, fog: false, depthWrite: false, transparent: true, toneMapped: false })));
+      sp.position.set(Math.cos(a) * R0, Math.sin(el) * R0 + 20, Math.sin(a) * R0 - 15); sp.scale.set(170 + (i % 4) * 30, 85 + (i % 4) * 15, 1); sp.renderOrder = -9; CO.skies.day.add(sp); } }
   // hedgerows (bocage): south side full, north side with a wide gap at the tank-lift spot
   MI.hedgerow(country, { a: [-150, 3.6], b: [150, 3.6], h: 2.4, sd: 5 });
   MI.hedgerow(country, { a: [-150, -3.6], b: [-8, -3.6], h: 2.4, sd: 6 }); MI.hedgerow(country, { a: [6, -3.6], b: [150, -3.6], h: 2.4, sd: 7 });
@@ -77,13 +83,26 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   CO.tents = [put(cg, MI.tent({ w: 4.4, d: 5.5, h: 2.8 }), 8, 0, -6, .1), put(cg, MI.tent({ w: 4, d: 5, h: 2.6, color: '#6E6E44' }), 14, 0, -1, -.3), put(cg, MI.tent({ w: 5, d: 6, h: 3 }), 3, 0, -13, .2)];
   CO.easels = [put(cg, MI.easel({ art: 'tank' }), -3.2, 0, 1.2, .5), put(cg, MI.easel({ art: 'sun' }), 1.6, 0, 2.6, -.4)];
   CO.compressor = put(cg, MI.compressor(), -6.5, 0, -2.5, .4);
-  CO.popTruck = put(cg, MI.truck(), -15.5, 0, -1.0, .9); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -5.2, 0, -1.2, -.9);
+  CO.popTruck = put(cg, MI.truck(), -15.5, 0, 2.6, .5); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -5.2, 0, -1.2, -.9);
   CO.inflTank = put(cg, MI.sherman({ inflatable: true, num: 'B-12' }), -11, 0, -5.5, .25);
   MI.hose(cg, [[-6.1, .9, -2.4], [-7.5, .1, -3.0], [-9, .1, -4.2], [-11.5, .6, -4.6]]);
   for (let i = 0; i < 7; i++) put(cg, MI.crate({ text: ['RUBBER', 'PAINT', 'TANK M4 (1)', 'RATIONS'][i % 4] }), 10 + (i % 3) * .85, (Math.floor(i / 3)) * .6, 4 + (i % 2) * .3, (i * .37) % .6);
   for (let i = 0; i < 4; i++) put(cg, MI.jerrycan(), 12 + i * .22, 0, 5.2, i * .1);
   CO.truck = put(cg, MI.truck(), 18, 0, 6, -.6);
   MI.sandbags(cg, { len: 6, rows: 3, x: 18, z: -8, ry: 1.2, curve: .05 });
+  // camo nets (painted canvas with leaf blobs) on poles, a jeep, barrels, stacked crates (refs: dense sets)
+  const netTex = MI.ctex('camonet', 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); let q = 3; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+    g.strokeStyle = 'rgba(40,40,30,.8)'; g.lineWidth = 2; for (let i = 0; i < w; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
+    for (let i = 0; i < 160; i++) { g.fillStyle = ['#4E5E30', '#6A7A40', '#3E4A28', '#7A6A40'][i % 4]; g.beginPath(); g.ellipse(r() * w, r() * h, 6 + r() * 10, 3 + r() * 6, r() * 3, 0, TAU); g.fill(); } });
+  for (const [x, z, w0, d0, ry] of [[-14, -14, 9, 7, .2], [12, -14, 7, 6, -.3]]) { const net = noInk(mesh(cg, new THREE.PlaneGeometry(w0, d0, 6, 6), MS('#ffffff', { map: netTex, transparent: true, alphaTest: .2, side: THREE.DoubleSide }), x, 2.6, z)); net.rotation.set(-PI / 2, 0, ry);
+    const p = net.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -Math.abs(Math.sin(p.getX(i) * .7) * Math.sin(p.getY(i) * .7)) * .6); net.geometry.computeVertexNormals();
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) Cy(cg, .05, .06, 2.6, MF('#6A5034'), x + a * w0 * .42, 1.3, z + b * d0 * .42, 5); }
+  put(cg, MI.truck(), -14, 0, -14.5, .2);
+  const jeep = new THREE.Group(); { const jm = MS('#ffffff', { map: MI.steelTex(OD_, { star: true, mud: .6, seams: 1 }), flatShading: true }); Bx(jeep, 3.2, .7, 1.6, jm, 0, .9, 0); Bx(jeep, 1.1, .45, 1.5, jm, 1.0, 1.4, 0); Bx(jeep, .08, .5, 1.5, MF('#2A2E22'), .4, 1.55, 0);
+    for (const [a, b] of [[1.1, .8], [1.1, -.8], [-1.1, .8], [-1.1, -.8]]) { const w = Cy(jeep, .38, .38, .3, MF('#1E1E1C'), a, .38, b, 10); w.rotation.x = PI / 2; } Cy(jeep, .35, .35, .2, MF('#1E1E1C'), -1.7, .95, 0, 10).rotation.z = PI / 2; }
+  put(cg, jeep, 6, 0, 7.5, -.4);
+  for (let i = 0; i < 5; i++) put(cg, P.barrel({ h: .9, r: .3, wood: '#4E5A34', hoop: '#2A2A26' }), 15.5 + (i % 3) * .7, 0, -5 + Math.floor(i / 3) * .7);
+  for (let i = 0; i < 6; i++) put(cg, MI.crate({ text: ['AMMO', 'RUBBER', 'SPARE'][i % 3], w: .9, h: .55, d: .6 }), -2 + (i % 3) * .95, Math.floor(i / 3) * .56, -11, (i * .3) % .4);
   CO.camp = cg;
   // the dummy army: rows of rubber tanks, trucks and guns; bulldozer tread marks between them
   const ag = new THREE.Group(); ag.position.set(...ARMY); country.add(ag); CO.army = [];
@@ -247,12 +266,12 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     g.fillStyle = 'rgba(90,150,200,.35)'; g.fillRect(0, 0, W, 420); g.beginPath(); g.moveTo(0, 420); g.bezierCurveTo(200, 470, 260, 380, 420, 440); g.bezierCurveTo(560, 500, 700, 330, 1024, 300); g.lineTo(1024, 0); g.lineTo(0, 0); g.fill();
     inkLine(g, [[0, 420], [140, 455], [260, 400], [420, 440], [560, 480], [700, 340], [880, 310], [1024, 300]], 1, { w: 6, col: '#3A5A7A' });
     inkLine(g, [[880, 310], [860, 520], [900, 760], [870, 980], [920, 1240], [900, 1500], [940, 1820]], 1, { w: 14, col: '#4A8AC8' });
-    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 690, 840, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 330, 820, { size: 64, col: 'rgba(80,60,40,.5)' });
-    const route = [[220, 500], [300, 700], [260, 900], [420, 1000], [560, 880], [620, 1120], [760, 1050], [700, 760], [820, 640], [860, 900]];
+    inkText(g, 'NORMANDY', 300, 560, { size: 54, col: '#4A3A2A' }); inkText(g, 'RHINE', 690, 840, { size: 54, col: '#2A5A8A' }); inkText(g, 'FRANCE', 520, 640, { size: 64, col: 'rgba(80,60,40,.5)' });
+    const route = [[220, 500], [300, 700], [260, 900], [420, 1000], [540, 880], [590, 1100], [700, 1040], [650, 760], [740, 640], [780, 880]];
     inkLine(g, route, kk(t, k0, 2.6), { w: 9, col: '#C8202A', dash: [26, 18] });
-    const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [490, 940], [560, 880], [590, 1000], [620, 1120], [690, 1090], [760, 1050], [730, 900], [700, 760], [760, 700], [820, 640], [840, 760], [850, 840], [860, 900], [880, 980]];
+    const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [480, 940], [540, 880], [565, 990], [590, 1100], [650, 1070], [700, 1040], [675, 900], [650, 760], [700, 700], [740, 640], [760, 740], [770, 820], [780, 880], [790, 960]];
     pins.forEach(([x, y], i) => { const kp = kk(t, k0 + i * .12, .15); if (kp <= 0) return; g.fillStyle = '#C8202A'; g.beginPath(); g.arc(x, y - 22 * kp, 16 * Math.min(1, kp * 1.4), 0, TAU); g.fill(); g.strokeStyle = '#1E1A16'; g.lineWidth = 4; g.stroke(); inkLine(g, [[x, y - 8 * kp], [x, y]], 1, { w: 4 }); });
-    inkText(g, '20+ SHOWS', W * .5, 1560, { size: 110, col: '#C8202A', k: kk(t, kT, .3), stroke: '#FFFFFF' });
+    inkText(g, '20+ SHOWS', W * .45, 1500, { size: 110, col: '#D8101A', k: Math.min(1, kk(t, kT, .3) * 2), stroke: '#FFFFFF' });
   });
   put(paperG, PA.map.mesh, 20, 0, 0, 0, 1.45);
 

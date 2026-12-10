@@ -637,6 +637,13 @@
    "_why": "confetti"
   },
   {
+   "word": "saved.a:saved",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "helmets tossed"
+  },
+  {
    "word": "saved.a:thousands",
    "off": 0.0,
    "sfx": "pop",
@@ -723,10 +730,17 @@
   },
   {
    "word": "end.a:tanks",
-   "off": 0.0,
+   "off": 0.35,
    "sfx": "laughs",
    "gain": 0.45,
    "_why": "cyclists laugh"
+  },
+  {
+   "word": "end.a:tanks",
+   "off": 0.9,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": "button"
   }
  ],
  "fx_gain": 1.0,
