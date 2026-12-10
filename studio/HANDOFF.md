@@ -302,3 +302,15 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
   See `.claude/skills/cartoon-short-studio/references/CRITIC_LOOP.md` and LESSONS 49-83.
 - Known leftovers: the final wide is still a little small on a phone (every 2D zoom cropped a cyclist); faint
   outline shimmer on the lifted tank's road wheels.
+
+## S09 — "The War Australia Lost to Birds" (Great Emu War 1932) — first episode with REAL 3D low-poly characters
+- Episode `episodes/s09_emu_war` (29 shots, 113 cues, 58.77 s, -14.1 LUFS). Out: `out/s09_emu_war_SHORT.mp4` (+ `_4K`).
+- New engine `engine3d/char3d.js`: procedural flat-shaded chibi PEOPLE (joint rig, pose keys with eased blends,
+  geometric faces with eyes/brows/10 mouth shapes/blush, talk/blink, walk/run, hop/shake/laugh/recoil, hats incl.
+  Australian slouch hat) and a 3D EMU (neck chain, cartoon eyes + lids, wings 'up'/'salute', run/peck/alert).
+  See skill SKILL.md §4b and LESSONS 86-97.
+- Sets (`sets.js`): wheat farm with weatherboard homestead, windmill, tank stand, gum trees, dune crest; earth dam;
+  paddock track; army camp; explainer paper. Cheap merged-geometry CROWD emus (140) in world.js.
+- Process: 8 critic rounds on full renders (5.0 → 5.5 → 6.0 → 6.5 → 6.8 → 6.9 → 7.0 → …).
+- Known leftovers: the salute pose barely reaches the brow (big chibi heads vs short arms; the right arm is stretched
+  ×1.45 during the salute); emu wing salute is subtle; crowd emus are static silhouettes.

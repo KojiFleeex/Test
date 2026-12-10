@@ -63,3 +63,8 @@ All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 - Music: "Big Band Jazz" by TheoTer — https://freesound.org/s/510802/ — CC0 1.0 (public domain). Excerpt 4.3–66.3 s,
   file `assets/openverse/music_bigband_theoter_bed.flac`.
 - Voice: Gemini TTS (Algenib). All visuals procedural (three.js), original characters.
+
+## S09 — The War Australia Lost to Birds (Great Emu War)
+- Music: "bird on a fence song - 120bpm" by elaineaeris — https://freesound.org/s/505686/ — CC0 1.0 (public domain),
+  file `assets/openverse/music_bird_on_a_fence_elaineaeris_bed60.flac` (reused from S05).
+- Voice: Gemini TTS (Algenib). All visuals procedural (three.js), original 3D low-poly characters (engine3d/char3d.js).
