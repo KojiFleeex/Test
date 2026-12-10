@@ -26,11 +26,13 @@ ap.add_argument("name"); ap.add_argument("clips")
 ap.add_argument("--tempo", type=float, default=1.0)
 ap.add_argument("--whisper-lib", default="")
 ap.add_argument("--gap", type=float, default=0.22, help="pause between lines (s)")
+ap.add_argument("--video", default="full", help="folder under src/video/ (full = Rome)")
 a = ap.parse_args()
+FULL = os.path.join(ROOT, "src/video", a.video)
 
 segs = json.load(open(f"{FULL}/segments.json"))
 shots = json.load(open(f"{FULL}/shots.json"))
-out_dir = f"{ROOT}/public/voice/{a.name}"; os.makedirs(f"{out_dir}/lines", exist_ok=True)
+out_dir = f"{ROOT}/public/voice/{a.name}" if a.video == "full" else f"{ROOT}/public/voice/{a.video}/{a.name}"; os.makedirs(f"{out_dir}/lines", exist_ok=True)
 
 def load(p):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -102,6 +104,6 @@ out[0]["start"] = 0
 for x, y in zip(out, out[1:]):  # keep order and a minimum shot length
     if y["start"] < x["start"] + 0.9: y["start"] = round(x["start"] + 0.9, 3)
 prev = json.load(open(f"{FULL}/shot_timing.json")) if os.path.exists(f"{FULL}/shot_timing.json") else {}
-json.dump({"voice": a.name, "total": total, "shots": out, "sfx": prev.get("sfx", {})}, open(f"{FULL}/shot_timing.json", "w"), indent=1)
+json.dump({"voice": a.name if a.video == "full" else f"{a.video}/{a.name}", "total": total, "shots": out, "sfx": prev.get("sfx", {})}, open(f"{FULL}/shot_timing.json", "w"), indent=1)
 d = [y["start"] - x["start"] for x, y in zip(out, out[1:])]
 print(f"voice '{a.name}': {total:.1f}s, {len(out)} shots, mean {np.mean(d):.2f}s, min {min(d):.2f}s, max {max(d):.2f}s, {len(words)} words")

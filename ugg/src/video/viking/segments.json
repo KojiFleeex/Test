@@ -1,0 +1,310 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "You think Vikings were dirty, smelly barbarians. Wrong. By the end of this video, you will know why a Viking could beat you in a grooming contest.",
+  "tt": "[narration] You think Vikings were dirty, smelly barbarians. Wrong. By the end of this video, you will know why a Viking could beat you in a grooming contest."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog Viking now. Krog wear big horn hat. Krog smell like swamp. Krog ready.",
+  "tt": "[happy] Krog Viking now. Krog wear big horn hat. Krog smell like swamp. Krog ready."
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog. Today he dresses as a Viking, which is a bold choice, because Krog has not washed since the last ice age. Today he learns how it is done.",
+  "tt": "[sarcastic] Meet Krog. Today he dresses as a Viking, which is a bold choice, because Krog has not washed since the last ice age. Today he learns how it is done."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Wash? Krog afraid of water. Water wet.",
+  "tt": "[surprised] Wash? Krog afraid of water. Water wet."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Here is the plan. Proof from their language, their graves, their makeup, and one very annoyed English chronicler. Then one twist, and a checklist you can steal.",
+  "tt": "[narration] Here is the plan. Proof from their language, their graves, their makeup, and one very annoyed English chronicler. Then one twist, and a checklist you can steal."
+ },
+ {
+  "id": "h06",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog like steal. Krog good at steal.",
+  "tt": "[happy] Krog like steal. Krog good at steal."
+ },
+ {
+  "id": "m01",
+  "chapter": "myth",
+  "speaker": "narrator",
+  "t": "But first, Krog, take off the hat. Vikings did not wear horned helmets. That image comes from the nineteenth century, from the costumes for Wagner's operas in 1876. The horns were theatre, not history.",
+  "tt": "[dramatic] But first, Krog, take off the hat. Vikings did not wear horned helmets. That image comes from the nineteenth century, from the costumes for Wagner's operas in 1876. The horns were theatre, not history."
+ },
+ {
+  "id": "m02",
+  "chapter": "myth",
+  "speaker": "krog",
+  "t": "Horns not real? Krog feel lied to. Krog cry little.",
+  "tt": "[surprised] Horns not real? Krog feel lied to. Krog cry little."
+ },
+ {
+  "id": "m03",
+  "chapter": "myth",
+  "speaker": "narrator",
+  "t": "Yes, Krog. The horns are fake. Now let us look at what is real, starting with the calendar.",
+  "tt": "[sarcastic] Yes, Krog. The horns are fake. Now let us look at what is real, starting with the calendar."
+ },
+ {
+  "id": "s01",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "In Old Norse, the word for Saturday was laugardagr. It means washing day, or bath day. Seriously. The week had one day named after getting clean.",
+  "tt": "[narration] In Old Norse, the word for Saturday was laugardagr. It means washing day, or bath day. Seriously. The week had one day named after getting clean."
+ },
+ {
+  "id": "s02",
+  "chapter": "p1",
+  "speaker": "krog",
+  "t": "Krog Saturday is Sit Day. Krog sit. Krog win Saturday.",
+  "tt": "[happy] Krog Saturday is Sit Day. Krog sit. Krog win Saturday."
+ },
+ {
+  "id": "s03",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "And the name survived. Modern Scandinavian languages still say lørdag or lördag. A thousand years later, a Swede still says bath day when he means Saturday.",
+  "tt": "[narration] And the name survived. Modern Scandinavian languages still say lørdag or lördag. A thousand years later, a Swede still says bath day when he means Saturday."
+ },
+ {
+  "id": "s04",
+  "chapter": "p1",
+  "speaker": "krog",
+  "t": "Krog have bath day too. Bath day is never. Never is day.",
+  "tt": "[chuckle] Krog have bath day too. Bath day is never. Never is day."
+ },
+ {
+  "id": "c01",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "Next proof: combs. Combs are among the most common finds in Viking graves. Antler combs, for men and for women, and they were often carried on the belt.",
+  "tt": "[narration] Next proof: combs. Combs are among the most common finds in Viking graves. Antler combs, for men and for women, and they were often carried on the belt."
+ },
+ {
+  "id": "c02",
+  "chapter": "p2",
+  "speaker": "krog",
+  "t": "Krog have comb. Krog use comb to scratch back.",
+  "tt": "[happy] Krog have comb. Krog use comb to scratch back."
+ },
+ {
+  "id": "c03",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "That is not what it is for, Krog. A comb on the belt means you cared how you looked. A Viking checked his hair the way you check your phone.",
+  "tt": "[sarcastic] That is not what it is for, Krog. A comb on the belt means you cared how you looked. A Viking checked his hair the way you check your phone."
+ },
+ {
+  "id": "c04",
+  "chapter": "p2",
+  "speaker": "krog",
+  "t": "Krog hair have bird. Bird live there. Bird not pay rent.",
+  "tt": "[surprised] Krog hair have bird. Bird live there. Bird not pay rent."
+ },
+ {
+  "id": "k01",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "It gets better. Archaeologists also find grooming kits. Tweezers. Tiny ear spoons, which are for cleaning your ears. And nail cleaners.",
+  "tt": "[narration] It gets better. Archaeologists also find grooming kits. Tweezers. Tiny ear spoons, which are for cleaning your ears. And nail cleaners."
+ },
+ {
+  "id": "k02",
+  "chapter": "p3",
+  "speaker": "krog",
+  "t": "Krog use ear spoon for soup. Soup good.",
+  "tt": "[happy] Krog use ear spoon for soup. Soup good."
+ },
+ {
+  "id": "k03",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "Not for soup, Krog. Look at the size of these tools. A Viking could carry his own bathroom on his belt.",
+  "tt": "[sarcastic] Not for soup, Krog. Look at the size of these tools. A Viking could carry his own bathroom on his belt."
+ },
+ {
+  "id": "k04",
+  "chapter": "p3",
+  "speaker": "krog",
+  "t": "Krog clean nail. Krog find old berry. Krog find lunch.",
+  "tt": "[chuckle] Krog clean nail. Krog find old berry. Krog find lunch."
+ },
+ {
+  "id": "l01",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Now the looks. Vikings used strong lye soap, and it did two jobs. It bleached hair and beards blond, and it helped against lice.",
+  "tt": "[narration] Now the looks. Vikings used strong lye soap, and it did two jobs. It bleached hair and beards blond, and it helped against lice."
+ },
+ {
+  "id": "l02",
+  "chapter": "p4",
+  "speaker": "krog",
+  "t": "Krog hair now yellow. Krog look like sun. Lice sad.",
+  "tt": "[happy] Krog hair now yellow. Krog look like sun. Lice sad."
+ },
+ {
+  "id": "l03",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Then there is makeup. The traveller al-Tartushi visited the Viking town of Hedeby in the tenth century. He wrote that men and women there wore eye makeup.",
+  "tt": "[narration] Then there is makeup. The traveller al-Tartushi visited the Viking town of Hedeby in the tenth century. He wrote that men and women there wore eye makeup."
+ },
+ {
+  "id": "l04",
+  "chapter": "p4",
+  "speaker": "krog",
+  "t": "Krog wear eye paint. Krog scary now. Krog also pretty.",
+  "tt": "[happy] Krog wear eye paint. Krog scary now. Krog also pretty."
+ },
+ {
+  "id": "l05",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "And the teeth. Some Viking men had horizontal grooves filed into their front teeth. Skeletons with them turn up in Sweden and on Gotland. Nobody knows why. Maybe status. Maybe intimidation.",
+  "tt": "[dramatic] And the teeth. Some Viking men had horizontal grooves filed into their front teeth. Skeletons with them turn up in Sweden and on Gotland. Nobody knows why. Maybe status. Maybe intimidation."
+ },
+ {
+  "id": "l06",
+  "chapter": "p4",
+  "speaker": "krog",
+  "t": "Krog not file teeth. Krog teeth already have grooves. From rock.",
+  "tt": "[chuckle] Krog not file teeth. Krog teeth already have grooves. From rock."
+ },
+ {
+  "id": "e01",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Now the best part. An English chronicle, attributed to John of Wallingford, written in the thirteenth century, complained about Danish men. They combed their hair every day. They bathed every Saturday. They changed their clothes often.",
+  "tt": "[narration] Now the best part. An English chronicle, attributed to John of Wallingford, written in the thirteenth century, complained about Danish men. They combed their hair every day. They bathed every Saturday. They changed their clothes often."
+ },
+ {
+  "id": "e02",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "This bad? Krog confused. This sound like good.",
+  "tt": "[surprised] This bad? Krog confused. This sound like good."
+ },
+ {
+  "id": "e03",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "The chronicler thought so too, and that was his problem. He claimed it helped the Danes win over English noblewomen.",
+  "tt": "[sarcastic] The chronicler thought so too, and that was his problem. He claimed it helped the Danes win over English noblewomen."
+ },
+ {
+  "id": "e04",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "So wash make girl like Krog? Krog want bath now.",
+  "tt": "[happy] So wash make girl like Krog? Krog want bath now."
+ },
+ {
+  "id": "e05",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "So an Englishman wrote down that Vikings were too clean, and it was unfair. Read that again. That is a complaint.",
+  "tt": "[sarcastic] So an Englishman wrote down that Vikings were too clean, and it was unfair. Read that again. That is a complaint."
+ },
+ {
+  "id": "t01",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Now the honest part. In 922, the Arab traveller Ibn Fadlan met Scandinavian traders, called the Rus, on the Volga. And he called them filthy.",
+  "tt": "[dramatic] Now the honest part. In 922, the Arab traveller Ibn Fadlan met Scandinavian traders, called the Rus, on the Volga. And he called them filthy."
+ },
+ {
+  "id": "t02",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Vikings dirty? Krog feel better. Krog not alone.",
+  "tt": "[surprised] Vikings dirty? Krog feel better. Krog not alone."
+ },
+ {
+  "id": "t03",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Here is what he saw. Every morning a servant brought one big bowl of water. Each man washed his face and hair in it, blew his nose, and spat in it. Then the bowl went to the next man.",
+  "tt": "[narration] Here is what he saw. Every morning a servant brought one big bowl of water. Each man washed his face and hair in it, blew his nose, and spat in it. Then the bowl went to the next man."
+ },
+ {
+  "id": "t04",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Ew. Krog want own bowl. Krog want small bowl.",
+  "tt": "[angry] Ew. Krog want own bowl. Krog want small bowl."
+ },
+ {
+  "id": "t05",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "He also called them tall as date palms. So, gross for us, clean for the nine hundreds. Same people, different standard. The routine was the point.",
+  "tt": "[narration] He also called them tall as date palms. So, gross for us, clean for the nine hundreds. Same people, different standard. The routine was the point."
+ },
+ {
+  "id": "x01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "So here is the Viking routine. Wash at least weekly. Comb daily. Wear clean clothes. Keep small grooming tools.",
+  "tt": "[narration] So here is the Viking routine. Wash at least weekly. Comb daily. Wear clean clothes. Keep small grooming tools."
+ },
+ {
+  "id": "x02",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog do all. Krog wash. Krog comb. Krog new Krog.",
+  "tt": "[happy] Krog do all. Krog wash. Krog comb. Krog new Krog."
+ },
+ {
+  "id": "x03",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "And notice what the English chronicler complained about. It made them more attractive. That is not a bug, Krog. That is the feature.",
+  "tt": "[sarcastic] And notice what the English chronicler complained about. It made them more attractive. That is not a bug, Krog. That is the feature."
+ },
+ {
+  "id": "x04",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog feature now.",
+  "tt": "[happy] Krog feature now."
+ },
+ {
+  "id": "z01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If you liked this, subscribe. Next time, we find out what else history lied to you about.",
+  "tt": "[narration] If you liked this, subscribe. Next time, we find out what else history lied to you about."
+ },
+ {
+  "id": "z02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog subscribe. Krog also keep bowl. Krog not share bowl.",
+  "tt": "[chuckle] Krog subscribe. Krog also keep bowl. Krog not share bowl."
+ },
+ {
+  "id": "z03",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Stay Krog.",
+  "tt": "[happy] Stay Krog."
+ }
+]
