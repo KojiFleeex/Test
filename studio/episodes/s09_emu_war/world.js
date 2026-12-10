@@ -138,8 +138,8 @@ L(K.bumpy, V(P0.x, 4.6, P0.z), 'TOO BUMPY', { size: 1.1, dur: .9, color: '#FF7A3
 L(K.six - .05, V(-1, 3.6, -1), 'DAY 6: RETREAT', { size: 1.0, dur: 1.4, color: '#FFFFFF', group: 'retreat' });
 L(K.five, V(0, 3.0, 10), '5 DAYS LATER', { size: .9, dur: 1.0, color: '#FFFFFF', group: 'return' });
 L(K.december - .05, V(0, 3.0, 10), 'UNTIL 10 DEC', { size: 1.0, dur: .9, group: 'return' });
-L(K.face - .1, V(-60, 2.25, 41.9), '"INVULNERABILITY', { size: 1.35, dur: 2.0, color: '#FFFFFF', group: 'quote1' });
-L(K.face + .2, V(-60, 1.0, 41.9), 'OF TANKS"', { size: 1.35, dur: 1.7, color: '#FFE14A', group: 'quote1' });
+L(K.invuln - .05, V(0, 3.4, -33), '"INVULNERABILITY', { size: 1.35, dur: K.tanks - K.invuln, color: '#FFFFFF', group: 'quote2' });
+L(K.tanks - .05, V(0, 3.0, -33), 'OF TANKS"', { size: 1.5, dur: 1.0, color: '#FFE14A', group: 'quote2' });
 L(K.great - .1, V(0, 4.2, -54), 'THE GREAT EMU WAR', { size: 1.3, dur: 1.6, group: 'end1' });
 const MUZ = V(D3.x - 13.25, .82, D3.z + 13.5);
 VFX.cartoonSmoke(K.jammed + .02, V(D3.x - 13.7, .95, D3.z + 14.05), { n: 5, size: .12, dur: .3, group: 'dam4' });
@@ -262,7 +262,7 @@ shot(K.day - .36, (T, t) => {
   GUN.position.set(0, 0, -20); act(GUN, t, { pose: 'aim', legs: 'crouch', expr: 'grit', face: PI }); SGT.position.set(1.4, 0, -20.4); act(SGT, t, { pose: 'binoc', expr: 'determined', face: PI });
   PR.gun1.visible = true; PR.gun1.position.set(-.02, .92, -20.75); PR.gun1.rotation.set(0, PI, 0);
   herd(t, EMUS, 0, -46, { spread: 9, mode: i => i % 3 ? 'peck' : 'idle', face: 0 });
-  const rig = mv([[2.7, 1.2, -17.2], [-.8, 1.0, -32], 40], [[2.4, 1.15, -17.7], [-.8, 1.0, -34], 37], { dur: 1.7 });
+  const rig = mv([[3.6, 1.25, -17.4], [-.4, 1.0, -32], 40], [[3.3, 1.2, -17.9], [-.4, 1.0, -34], 37], { dur: 1.7 });
   runCam(rig, T); post(t, 'first1'); return { focus: 20, fx: { ...OUT('#E8DCC8'), dof: { farK: .1, nearK: 1.4, maxBlur: 6 } } };
 }, { name: 'first1' });
 // 12) "…simply split into small groups and ran out of range." — AERIAL: the herd bursts outward in little packs
@@ -351,15 +351,15 @@ shot(K.ride - .14, (T, t) => {
 // 20) "After six days, the army pulled out." — the emus cheer, wings up; the ute retreats down the track behind them
 shot(K.six - .3, (T, t) => {
   reset(t, 'gold', 'farm', [0, 0, -4]);
-  const u = clamp((t - K.six + .5) / 2.6); placeUte(t, V(lerp(6.5, -4.5, u), 0, 3.6), .4, -PI / 2);
-  { const tr = PR.ute.userData.tray; [[SGT, -.35, 'sad'], [GUN, .35, 'exhausted']].forEach(([c, dx, ex]) => { const p = tr.localToWorld(V(dx, .05, -.3)); c.position.set(p.x, 0, p.z); act(c, t, { pose: 'idle', expr: ex, face: PI / 2 + .6, y: p.y }); }); }
+  const u = clamp((t - K.six + .5) / 2.9); placeUte(t, V(lerp(4.8, -3.8, u), 0, 3.6), .4, -PI / 2);
+  { const tr = PR.ute.userData.tray; [[SGT, -.35, 'scared', 'cheeks'], [GUN, .35, 'shocked', 'flail']].forEach(([c, dx, ex, po]) => { const p = tr.localToWorld(V(dx, .05, -.3)); c.position.set(p.x, 0, p.z); act(c, t, { pose: po, expr: ex, face: .25, y: p.y, shake: { t0: -1, t1: 1e9, amp: .01 } }); }); }
   EMUS.slice(0, 4).forEach((e, i) => { e.position.set(-1.2 + i * 1.7, 0, -1.4 - (i % 2) * 1.2); emu(e, t, { mode: 'idle', expr: 'happy', face: (i - 1.5) * .15, wings: t > K.six + .25 + i * .09 ? 'up' : null, hop: (() => { const t0 = K.six + .2 + i * .13; return t < t0 ? t0 : t - ((t - t0) % .55); })(), hopH: .45, tilt: .3 * Math.sin(t * 7 + i) }); });
   crowd(t, 30, i => [-12 + (i % 15) * 1.8, -5 - Math.floor(i / 15) * 2, 0, 0]);
-  const rig = mv([[3.6, 1.7, 10.4], [.6, 1.4, -1.4], 52], [[3.3, 1.7, 9.6], [.3, 1.45, -1.4], 48], { dur: 2.6 });
+  const rig = mv([[2.6, 1.5, 11.6], [.6, 1.6, -1.4], 56], [[2.4, 1.5, 11.0], [.4, 1.6, -1.4], 54], { dur: 2.6 });
   runCam(rig, T); post(t, 'retreat'); return { focus: 6, fx: OUT('#F2C8A0') };
 }, { name: 'retreat' });
 // 21) "Five days later they came back, and kept shooting until December." — heat: they trudge back in, sweating
-shot(K.five - .14, (T, t) => {
+shot(K.five + .1, (T, t) => {
   reset(t, 'heat', 'farm', [0, 0, 8]);
   const w0 = K.five - .1, w1 = K.december + .9;
   [[MAJ, -1.4, 'determined'], [SGT, 0, 'exhausted'], [GUN, 1.4, 'grit']].forEach(([c, x, ex], i) => act(c, t, { pose: c === GUN ? 'carry' : 'idle', expr: ex, walk: { from: [x - 3, 14], to: [x + 1.2, 6], t0: w0 + i * .1, t1: w1 }, armSwing: c !== GUN }));
