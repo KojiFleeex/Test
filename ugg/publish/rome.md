@@ -7,7 +7,10 @@ Alternativen:
 - The 5 Dumb Mistakes That ACTUALLY Killed Rome
 - Why Rome ACTUALLY Fell (it wasn't the barbarians)
 
-Thumbnail: `rome_thumbnail.png` (1920×1080) – "WHY ROME FELL", Krog als panischer Kaiser mit Fake-Münze, brennende Stadt, kaputte Säule.
+Thumbnails für YouTube „Test & Compare“ (beide hochladen, YouTube wählt den Gewinner):
+- A `rome_thumbnail.png`: „IT WASN'T THE BARBARIANS“, Vorher/Nachher: cooler Kaiser-Krog „117 AD“ vs. schwitzender Krog vor brennender Stadt „476 AD“.
+- B `rome_thumbnail_B.png`: „DON'T BE ROME“, Krog starrt trocken in die Kamera, Fake-Gold links, brennende Säule + Barbar rechts.
+Der Text wiederholt den Titel nicht, sondern liefert die zweite Hälfte (Twist/Befehl).
 
 ## Beschreibung
 Rome lasted over 1,000 years. Then it slowly fell apart, and nobody noticed for a while.
