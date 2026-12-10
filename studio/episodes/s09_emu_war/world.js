@@ -196,7 +196,7 @@ shot(K.machine - .3, (T, t) => {
   runCam(rig, T, null, { hh: .6 }, t, { t0: K.fight, amount: .12 }); post(t, 'hook2'); return { focus: 2.8, fx: { ...OUT('#F0D0B0'), dof: { farK: .7, nearK: 1.2, maxBlur: 14 } } };
 }, { name: 'hook2' });
 // C) "…to fight an army of twenty thousand." — ORBIT: over the shoulders at the emu crest, around the flank, onto the gulp
-const PATH_C = camPath([[K.fight - .3, [.6, 1.6, -57.4], [0, 1.6, -74], 42], [K.army + .1, [2.8, 1.6, -59.2], [-.3, 1.4, -66], 46], [K.twenty + .25, [2.6, 1.45, -66.4], [0, 1.35, -62.6], 40], [K.enemy - .14, [.6, 1.45, -67.4], [0, 1.35, -62.4], 36]]);
+const PATH_C = camPath([[K.fight - .3, [2.6, 2.5, -56.0], [-.4, 1.3, -66], 44], [K.army + .1, [3.6, 2.1, -58.0], [-.6, 1.3, -66], 46], [K.twenty + .25, [2.6, 1.45, -66.4], [0, 1.35, -62.6], 40], [K.enemy - .14, [.6, 1.45, -67.4], [0, 1.35, -62.4], 36]]);
 shot(K.fight - .3, (T, t) => {
   reset(t, 'dawn', 'farm', [0, 0, -66]);
   MAJ.position.set(-1.4, 0, -62.4); SGT.position.set(1.4, 0, -62.7); GUN.position.set(0, 0, -62.0);
@@ -212,7 +212,7 @@ shot(K.enemy - .14, (T, t) => {
   reset(t, 'dawn', 'farm', [0, 0, -78]);
   HERO.position.set(0, 0, -78); emu(HERO, t, { mode: t < K.emus ? 'alert' : 'idle', expr: [[0, 'curious'], [K.emus, 'smug']], face: .55, scan: false, tilt: t > K.emus ? .25 : 0, hop: K.emus - .02 });
   EMUS.slice(1, 7).forEach((e, i) => { e.position.set((i < 3 ? -7 : 4) + i * 1.8, 0, -84 - (i % 2) * 1.2); emu(e, t, { mode: 'idle', face: 0 }); });
-  const rig = mv([[1.0, 1.85, -75.4], [.15, 1.85, -77.7], 34], [[.8, 1.9, -75.8], [.15, 1.9, -77.7], 30], { dur: 1.3 });
+  const rig = mv([[2.2, 1.6, -76.2], [.1, 1.85, -77.7], 34], [[2.0, 1.65, -76.4], [.1, 1.9, -77.7], 30], { dur: 1.3 });
   runCam(rig, T, null, { hh: .5 }, t, { t0: K.emus, amount: .15 }); post(t, 'hook4'); return { focus: 3.5, fx: { ...OUT('#F0D0B0'), dof: { farK: .5, maxBlur: 12 } } };
 }, { name: 'hook4' });
 // E) "And the emus won." — CRANE UP AND BACK from the jaw-drop until the whole victorious army fills the frame
@@ -227,7 +227,7 @@ shot(K.and - .1, (T, t) => {
 }, { name: 'hook5' });
 // F) FARM — ONE LONG TAKE (9.7–17 s): crane down the windmill onto the veteran, pan to the fence as heads pop up,
 //    arc around the pecking chaos, whip onto the emu that bursts through the fence past him.
-const PATH_F = camPath([[K.after - .14, [7, 8.5, 9.5], [2, 5.5, -2], 46], [K.veterans - .05, [2.5, 1.75, 6.4], [.3, 1.55, 1.2], 44], [K.then, [2.0, 1.65, 5.5], [.3, 1.5, 1.2], 40], [K.arrived + .35, [3.4, 1.85, 6.3], [-.8, 1.4, -5], 48], [K.ate + .1, [-2.4, 1.6, 5.4], [-.6, 1.2, -4], 48], [K.smashed - .15, [4.4, 1.25, 5.6], [1.3, 1.0, -2], 46], [K.so - .14, [5.4, 1.15, 6.6], [1.4, 1.0, 1.4], 44]]);
+const PATH_F = camPath([[K.after - .14, [7, 8.5, 9.5], [2, 5.5, -2], 46], [K.veterans - .05, [2.5, 1.75, 6.4], [.3, 1.55, 1.2], 44], [K.then, [2.0, 1.65, 5.5], [.3, 1.5, 1.2], 40], [K.arrived + .35, [3.4, 1.85, 6.3], [-.8, 1.4, -5], 48], [K.ate + .1, [-2.4, 1.6, 5.4], [-.6, 1.2, -4], 48], [K.smashed - .15, [4.4, 1.9, 7.0], [1.3, 1.0, -2], 46], [K.so - .14, [4.6, 2.6, 8.4], [.4, .9, -.2], 48]]);
 shot(K.after - .14, (T, t) => {
   reset(t, 'day', 'farm', [0, 0, -4]);
   const turn = ease(clamp((t - K.arrived - .1) / .25)), hit = t - K.smashed;
@@ -252,7 +252,7 @@ shot(K.so - .14, (T, t) => {
   runPath(PATH_G, t, T); post(t, 'army'); return { focus: 5, fx: OUT('#E8D8C0') };
 }, { name: 'army' });
 // H) DAY ONE — ONE TAKE: over the gunner's shoulder at the grazing herd, rising into an aerial as the packs scatter
-const PATH_H = camPath([[K.day - .36, [1.7, 2.0, -15.4], [-.6, .9, -32], 42], [K.split, [3.2, 3.2, -19.5], [0, .6, -40], 46], [K.range - .1, [.5, 9.5, -29.5], [0, 0, -46], 56], [K.twoDays - .14, [0, 11, -30.5], [0, 0, -47], 58]]);
+const PATH_H = camPath([[K.day - .36, [2.6, 2.3, -14.8], [-.8, .8, -34], 42], [K.split, [2.6, 4.2, -17], [0, .4, -42], 48], [K.range - .1, [0, 15, -23], [0, 0, -48], 56], [K.twoDays - .14, [0, 16.5, -22], [0, 0, -49], 58]]);
 shot(K.day - .36, (T, t) => {
   reset(t, 'day', 'farm', [0, 0, -40]);
   GUN.position.set(0, 0, -20); act(GUN, t, { pose: 'aim', legs: 'crouch', expr: [[0, 'grit'], [K.ran, 'confused']], face: PI });
@@ -267,7 +267,7 @@ shot(K.day - .36, (T, t) => {
 //    strolls past them, then swing round to the gunner's front for the burst.
 const hide = t => [[MAJ, -17.4, 15.2], [SGT, -15.6, 16.0], [GUN, -14.4, 14.8]];
 function gunAtDam() { PR.gun1.visible = true; PR.gun1.position.set(D3.x - 13.9, .78, D3.z + 14.2); PR.gun1.rotation.set(0, 2.37, 0); }
-const PATH_I = camPath([[K.twoDays - .14, [D3.x - 48, 17, D3.z + 42], [D3.x - 6, 0, D3.z + 2], 40], [K.ambush + .25, [D3.x - 27, 4.6, D3.z + 23], [D3.x - 14, 1, D3.z + 14], 42], [K.thousand3, [D3.x - 19.6, 1.7, D3.z + 12.4], [D3.x - 11, 1, D3.z + 10.5], 48], [K.gun - .15, [D3.x - 18.0, 1.5, D3.z + 11.4], [D3.x - 9.5, 1, D3.z + 9.5], 48], [K.fired + .05, [D3.x - 12.4, 1.3, D3.z + 13.4], [D3.x - 14.5, 1.0, D3.z + 14.9], 42], [K.jammed - .2, [D3.x - 12.0, 1.25, D3.z + 13.9], [D3.x - 14.5, .95, D3.z + 14.9], 40]]);
+const PATH_I = camPath([[K.twoDays - .14, [D3.x - 48, 17, D3.z + 42], [D3.x - 6, 0, D3.z + 2], 40], [K.ambush + .25, [D3.x - 27, 4.6, D3.z + 23], [D3.x - 14, 1, D3.z + 14], 42], [K.thousand3, [D3.x - 19.6, 1.3, D3.z + 12.4], [D3.x - 11, 1.4, D3.z + 10.5], 52], [K.gun - .15, [D3.x - 18.0, 1.3, D3.z + 11.4], [D3.x - 9.5, 1.3, D3.z + 9.5], 52], [K.fired + .05, [D3.x - 12.4, 1.3, D3.z + 13.4], [D3.x - 14.5, 1.0, D3.z + 14.9], 42], [K.jammed - .2, [D3.x - 12.0, 1.25, D3.z + 13.9], [D3.x - 14.5, .95, D3.z + 14.9], 40]]);
 shot(K.twoDays - .14, (T, t) => {
   reset(t, 'day', 'dam', DAM);
   herd(t, EMUS.slice(0, 16), D3.x - 4.5, D3.z + 8.5, { spread: 3.6, walk: [15.7, -16.2, K.thousand3 - 1.9, K.gun + .2], mode: t > K.fired ? 'alert' : 'idle', face: 2.37, expr: [[0, 'curious'], [K.fired + .1, 'shocked']] });
@@ -283,8 +283,8 @@ shot(K.jammed - .2, (T, t) => {
   reset(t, 'day', 'dam', DAM);
   GUN.position.set(D3.x - 14.4, 0, D3.z + 14.8); act(GUN, t, { pose: [[0, 'aim'], [K.jammed + .12, 'cheeks']], legs: 'crouch', expr: [[0, 'grit'], [K.jammed + .02, 'shocked']], face: 2.37, hop: K.jammed + .1 });
   gunAtDam();
-  const rig = mv([[D3.x - 12.7, 1.35, D3.z + 15.5], [D3.x - 14.1, .9, D3.z + 14.5], 44], [[D3.x - 12.8, 1.35, D3.z + 15.5], [D3.x - 14.1, .9, D3.z + 14.5], 41], { dur: .7 });
-  runCam(rig, T, null, { hh: .4 }, t, { t0: K.jammed, amount: .15 }); VFX.applyCam(cam, VFX.screenShake(t, [K.jammed], { amp: .02 })); post(t, 'dam4'); return { focus: 1.4, fx: { ...OUT('#E8DCC8'), dof: { farK: .7, maxBlur: 14 } } };
+  const rig = mv([[D3.x - 12.0, 1.6, D3.z + 12.6], [D3.x - 14.2, 1.0, D3.z + 14.6], 46], [[D3.x - 12.2, 1.55, D3.z + 12.9], [D3.x - 14.2, 1.0, D3.z + 14.6], 43], { dur: .7 });
+  runCam(rig, T, null, { hh: .4 }, t, { t0: K.jammed, amount: .15 }); VFX.applyCam(cam, VFX.screenShake(t, [K.jammed], { amp: .02 })); post(t, 'dam4'); return { focus: 2.8, fx: { ...OUT('#E8DCC8'), dof: { farK: .5, maxBlur: 10 } } };
 }, { name: 'dam4' });
 // 16b) the emus on the far shore all turn to stare at the lens… then bolt in a cloud of dust
 shot(K.jammed + .4, (T, t) => {
@@ -314,11 +314,11 @@ shot(T0, (T, t) => {
 // 20) "After six days, the army pulled out." — the emus cheer, wings up; the ute retreats down the track behind them
 shot(K.six - .3, (T, t) => {
   reset(t, 'gold', 'farm', [0, 0, -4]);
-  const u = clamp((t - K.six + .5) / 2.9); placeUte(t, V(lerp(4.8, -3.8, u), 0, 3.6), .4, -PI / 2);
+  const u = clamp((t - K.six + .5) / 2.9); placeUte(t, V(lerp(3.0, -4.5, u), 0, 3.6), .4, -PI / 2);
   { const tr = PR.ute.userData.tray; [[SGT, -.35, 'scared', 'cheeks'], [GUN, .35, 'shocked', 'flail']].forEach(([c, dx, ex, po]) => { const p = tr.localToWorld(V(dx, .05, -.3)); c.position.set(p.x, 0, p.z); act(c, t, { pose: po, expr: ex, face: .25, y: p.y, shake: { t0: -1, t1: 1e9, amp: .01 } }); }); }
   EMUS.slice(0, 4).forEach((e, i) => { e.position.set(-1.2 + i * 1.7, 0, -1.4 - (i % 2) * 1.2); emu(e, t, { mode: 'idle', expr: 'happy', face: (i - 1.5) * .15, wings: t > K.six + .25 + i * .09 ? 'up' : null, hop: (() => { const t0 = K.six + .2 + i * .13; return t < t0 ? t0 : t - ((t - t0) % .55); })(), hopH: .45, tilt: .3 * Math.sin(t * 7 + i) }); });
   crowd(t, 30, i => [-12 + (i % 15) * 1.8, -5 - Math.floor(i / 15) * 2, 0, 0]);
-  const rig = mv([[2.6, 1.5, 11.6], [.6, 1.6, -1.4], 56], [[2.4, 1.5, 11.0], [.4, 1.6, -1.4], 54], { dur: 2.6 });
+  const rig = mv([[1.0, 2.6, 14.0], [.3, 1.2, 0], 50], [[.6, 4.6, 15.5], [0, 1.0, -.5], 52], { dur: 2.6 });
   runCam(rig, T); post(t, 'retreat'); return { focus: 6, fx: OUT('#F2C8A0') };
 }, { name: 'retreat' });
 // 21) "Five days later they came back, and kept shooting until December." — heat: they trudge back in, sweating
@@ -346,13 +346,13 @@ const PAPERB = SETS.MI.paper(9, 16, (c, W, H, t) => {
   for (let i = 0; i < Math.round(14 * k(K.nine2, .6)); i++) { const bx = W * .12 + (i % 5) * 30 + (Math.floor(i / 5) % 2) * 15, by = 920 - Math.floor(i / 5) * 26; c.fillStyle = '#C8A048'; c.strokeStyle = '#1E1A16'; c.lineWidth = 4; c.beginPath(); c.roundRect(bx - 9, by - 30, 18, 34, 4); c.fill(); c.stroke(); c.fillStyle = '#8A6A3A'; c.beginPath(); c.arc(bx, by - 30, 9, PI, 0); c.fill(); c.stroke(); }
   inkText(c, 'BULLETS', W * .56, 960, { size: 86, k: k(K.bullets4 - .2) });
   inkLine(c, [[W * .2, 1020], [W * .8, 1020]], k(K.ten4 - .3), { w: 8, col: '#C8302A' });
-  { const u = clamp((t - K.ten4) / 1.2); if (u > 0 && u < 1) { const ex = 120 + u * (W - 240), ey = 1235 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.strokeStyle = 'rgba(30,26,22,.5)'; c.lineWidth = 5; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(ex - 90 - k * 30, ey - 20 + k * 14); c.lineTo(ex - 60 - k * 30, ey - 20 + k * 14); c.stroke(); } c.translate(ex, ey); c.scale(1.05, 1.05); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
-  const sk = k(K.ten4, .16); if (sk > 0) { c.save(); c.translate(W / 2, 1110); c.rotate(-.12); const sc = 1 + 1.4 * (1 - sk) * (1 - sk); c.scale(sc, sc); c.globalAlpha = Math.min(1, sk * 1.5); c.strokeStyle = '#C8302A'; c.lineWidth = 12; c.strokeRect(-340, -95, 680, 190); c.fillStyle = '#C8302A'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10 PER BIRD', 0, 6); c.restore(); }
+  { const u = clamp((t - K.ten4) / 1.2); if (u > 0 && u < 1) { const ex = 120 + u * (W - 240), ey = 1175 + 18 * Math.abs(Math.sin(u * 40)); c.save(); c.strokeStyle = 'rgba(30,26,22,.5)'; c.lineWidth = 5; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(ex - 90 - k * 30, ey - 20 + k * 14); c.lineTo(ex - 60 - k * 30, ey - 20 + k * 14); c.stroke(); } c.translate(ex, ey); c.scale(1.05, 1.05); c.fillStyle = '#5E4A34'; c.strokeStyle = '#1E1A16'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 60, 40, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 14; c.strokeStyle = '#7E8CA6'; c.beginPath(); c.moveTo(40, -15); c.lineTo(60, -110); c.stroke(); c.fillStyle = '#4A4038'; c.beginPath(); c.arc(62, -118, 22, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = '#1E1A16'; const ph = Math.sin(u * 40); c.beginPath(); c.moveTo(-15, 35); c.lineTo(-15 + 25 * ph, 95); c.moveTo(15, 35); c.lineTo(15 - 25 * ph, 95); c.stroke(); c.restore(); } }
+  const sk = k(K.ten4, .16); if (sk > 0) { c.save(); c.translate(W / 2, 1075); c.rotate(-.12); c.scale(.85, .85); const sc = 1 + 1.4 * (1 - sk) * (1 - sk); c.scale(sc, sc); c.globalAlpha = Math.min(1, sk * 1.5); c.strokeStyle = '#C8302A'; c.lineWidth = 12; c.strokeRect(-340, -95, 680, 190); c.fillStyle = '#C8302A'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('10 PER BIRD', 0, 6); c.restore(); }
 }, { px: 1024 });
 SETS.sets.paper.add(PAPERB.mesh);
 shot(K.final - .14, (T, t) => {
   reset(t, 'paper', 'paper', PAPER); PAPERB.update(t); bloom.strength = 0;
-  const P = V(...PAPER); const rig = mv([[P.x, P.y + .2, P.z + 21.5], [P.x, P.y, P.z], 42], [[P.x, P.y + .1, P.z + 20.3], [P.x, P.y - .1, P.z], 42], { dur: 6.5 });
+  const P = V(...PAPER); const rig = mv([[P.x, P.y + .2, P.z + 21.9], [P.x, P.y, P.z], 42], [[P.x, P.y + .1, P.z + 21.1], [P.x, P.y - .1, P.z], 42], { dur: 6.5 });
   runCam(rig, T, null, { hh: .3 }); post(t, 'tally'); return { focus: 15, fx: { fog: { enabled: false }, dof: { enabled: false } } };
 }, { name: 'tally' });
 // 23) "Meredith said the emus could face machine guns…" — the Major at his camp table, talking to the press
