@@ -362,7 +362,7 @@ export function makeChar3D(THREE, core = {}) {
     R.legL.hip.rotation.x = -thL - bodyX + .35; R.legR.hip.rotation.x = -thR - bodyX + .35; R.legL.knee.rotation.x = -knL - .45; R.legR.knee.rotation.x = -knR - .45;
     R.legL.ank.rotation.x = knL + thL * .3 + .1; R.legR.ank.rotation.x = knR + thR * .3 + .1;
     // wings: 0 folded, 'up' cheer flap, 'salute' right wing to the brow
-    for (const q of R.wings) { let a = q.side * .25, x = 0; if (s.wings === 'up') { a = q.side * (1.6 + .35 * Math.sin(t * 14 + q.side)); } else if (s.wings === 'salute' && q.side < 0) { a = -2.5; x = 1.0; q.w.scale.setScalar(1.5); } else if (moving && mode === 'run') a = q.side * (.5 + .25 * Math.sin(ph * 2)); q.w.rotation.set(x, 0, a); if (s.wings !== 'salute') q.w.scale.setScalar(1); }
+    for (const q of R.wings) { let a = q.side * .25, x = 0; if (s.wings === 'up') { a = q.side * (1.6 + .35 * Math.sin(t * 14 + q.side)); } else if (s.wings === 'salute' && q.side < 0) { a = -2.85; x = .7; q.w.scale.setScalar(1.5); } else if (moving && mode === 'run') a = q.side * (.5 + .25 * Math.sin(ph * 2)); q.w.rotation.set(x, 0, a); if (s.wings !== 'salute') q.w.scale.setScalar(1); }
     const ek = keyAt(s.expr ?? 'neutral', t), E = EMU_EXPR[ek.cur] || EMU_EXPR.neutral;
     const bl = CA.blinkAt(t, seed + 5, 'full', []); const blk = bl === 'closed' ? .1 : bl === 'half' ? .5 : 1;
     for (const q of R.eyes) { const k0 = q.eg.userData.k || 1; q.eg.scale.set(k0 * E.es, k0 * E.es * Math.max(.08, E.lid * blk), k0); q.brow.rotation.z = -q.side * E.ba; q.brow.position.y = (.058 + (E.ba > 0 ? .01 : 0)) * sc;

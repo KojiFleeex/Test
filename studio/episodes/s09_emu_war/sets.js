@@ -82,8 +82,8 @@ export function buildSets({ THREE, scene, core, TX }) {
   // ---------------------------------------------------------------- FARM
   const farm = grp('farm', FARM);
   const skyDay = N.sky(farm, { r: 520, top: '#2E78D8', low: '#BFE0F8', ground: '#D8B878', bands: 14 });
-  const skyDawn = N.sky(farm, { r: 515, top: '#3A6AC8', low: '#FFD6A0', ground: '#D8A868', sun: [.28, .44], bands: 10, bandCol: 'rgba(255,210,170,.6)' });
-  const skyGold = N.sky(farm, { r: 510, top: '#3A70C8', low: '#FFC888', ground: '#C89058', sun: [.7, .42], bands: 12, bandCol: 'rgba(255,220,180,.55)' });
+  const skyDawn = N.sky(farm, { r: 515, top: '#2E6AD0', low: '#FFD8A8', ground: '#D8A868', sun: [.28, .44], bands: 10, bandCol: 'rgba(255,210,170,.6)' });
+  const skyGold = N.sky(farm, { r: 510, top: '#2E66C8', low: '#FFCC90', ground: '#C89058', sun: [.7, .42], bands: 12, bandCol: 'rgba(255,220,180,.55)' });
   const skies = { day: skyDay, dawn: skyDawn, gold: skyGold };
   N.clouds(farm, { n: 9, r: [120, 260], y: [40, 70], size: [6, 11] });
   const terr = N.terrain(farm, { size: 520, seg: 110, amp: .22, freq: .025, y0: -.05, colors: ['#C8A050', '#D8B060', '#C89848', '#B88A40'] });
