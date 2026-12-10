@@ -32,6 +32,6 @@ Krog the caveman puts on the Viking costume (no horns) and finally takes a bath.
 
 Subscribe if you want Krog to find out what else history lied to you about.
 
-Sources: Ibn Fadlan, Risala (922) · al-Tartushi on Hedeby (10th c.) · chronicle attributed to John of Wallingford (13th c.) · Neil Price, The Children of Ash and Elm · Steven P. Ashby, A Viking Way of Life: combs and identity.
+Sources: Ibn Fadlan, Risala (922) · al-Tartushi on Hedeby (10th c.) · chronicle attributed to John of Wallingford (13th c.) · Neil Price, The Children of Ash and Elm · Steven P. Ashby, A Viking Way of Life: Combs and Communities in Early Medieval Britain.
 
 #history #vikings #caveman
