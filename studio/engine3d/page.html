@@ -24,7 +24,7 @@ try {
     if (r.focus != null) fx.focusOn(r.focus); else fx.autoFocus(core.scene);
     fx.setTime(t);
   }; });
-  const chunks = core.buildCaptionChunks(window.TL);
+  const chunks = core.buildCaptionChunks(window.TL); if (world.CAPTION_MIN_START) chunks.forEach(c => { c.start = Math.max(c.start, world.CAPTION_MIN_START); });
   const dur = window.TL.duration;
   // dry pass: collect every character look used
   for (let t = 0; t < dur; t += 1 / 30) { const i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start)); shots[Math.max(0, i)].fn(t - shots[Math.max(0, i)].start, t);

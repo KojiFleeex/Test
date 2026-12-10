@@ -19,6 +19,7 @@ const PI = Math.PI, TAU = PI * 2;
 
 // ================= timeline helpers (word-keyed) =================
 export const TL = window.TL;
+export const CAPTION_MIN_START = .45;   // keep the cold-open image caption-free
 export const OUTLINE = { thickness: 3.4, minAlpha: .7, fadeNear: 10, fadeFar: 90, thinFar: .8, depthK: .025, normalK: .18 };
 const segOf = (sb) => { const [s, b = 'a'] = sb.split('.'); const g = TL.segments.find(x => x.scene === s && x.beat === b); if (!g) throw new Error('no segment ' + sb); return g; };
 const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
@@ -231,7 +232,7 @@ function lifters(t, o = {}) { CY.liftTank.userData.ao.visible = false; const swa
 
 // 1) "In 1944, two Frenchmen on bicycles..." — LOW in the verge grass, the bikes roll past the lens (whoosh).
 // 0) COLD OPEN: 0.45 s flash of the payoff image (four GIs holding a tank overhead) before the story starts.
-shot(0, (T, t) => H3(K.lift + .45 + T - (K.saw - .12), K.lift + .45 + T), { name: 'cold' });
+shot(0, (T, t) => { const r = H3(K.lift + .45 + T - (K.saw - .12), K.lift + .45 + T); const p = T < .12 ? Math.sin(T / .12 * PI) : 0; CY.liftTank.position.y += .12 * p; CY.liftTank.scale.set(1 + .03 * p, 1 - .04 * p, 1 + .03 * p); return r; }, { name: 'cold' });
 shot(.45, (T, t) => {
   reset(t, 'morning', [10, 0, 0]); bikes(t); lifters(t);
   const rig = DR.arcMove({ pos: [8.4, .6, 1.5], look: [12, 1.15, 1.1], fov: 42 }, { pos: [4.0, .75, 2.4], look: [3.5, 1.15, -2.5], fov: 46 }, { arc: -.8, rise: .1, dur: K.saw + .2 });
