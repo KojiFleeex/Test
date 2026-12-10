@@ -230,6 +230,12 @@
     not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
     within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
 99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
+100. Long-take rework S09 v10→v12: 7.2 → 6.8 (!) → 7.0 → 7.4. The first long-take pass scored LOWER because spline
+    moves drift onto empty ground between keys. Rules: (a) every key must frame the subject, a move is only allowed
+    to change angle and scale, never to leave the actors; (b) an OTS camera at least 3.5 m behind and 2.5 m up, 30° off
+    the back; (c) no low camera with a road or bare sand in the lower half — raise the look target instead; (d) scatter
+    and run paths short enough that the actors stay inside the final key's frame; (e) labels sit above the heads.
+    Open next time: a static stat card of 6.5 s is too long, the same shrug pose repeats, and actors in wide shots are specks (add a foreground actor).
 97. 3D critic loop S09: 5.0 → 5.5 → 6.0. Each round found NEW camera/clipping bugs introduced by the previous fixes.
     Render 3+ stills per touched shot (start, middle, end) before each full render.
 

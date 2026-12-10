@@ -314,3 +314,8 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 - Process: 8 critic rounds on full renders (5.0 → 5.5 → 6.0 → 6.5 → 6.8 → 6.9 → 7.0 → 7.2), final v9.
 - Known leftovers: the salute pose barely reaches the brow (big chibi heads vs short arms; the right arm is stretched
   ×1.45 during the salute); emu wing salute is subtle; crowd emus are static silhouettes.
+
+### S09 v12 (long-take rework)
+Spline `camPath` long takes (17 cuts instead of 29), wide crane shots, a fuller world (tree belts, telegraph line, stooks, shed, barn,
+termite mounds), funny proportions (long torso, legs .42, arms 1.42, hands 1.7, boots 1.8, neck stalk), hat lag, emu head bob.
+Critic: v10 6.8 → v11 7.0 → v12 7.4. Open points: dam 28 s still has a lot of sand, the stat card is long, Meredith's camp is bare, shrug poses repeat.
