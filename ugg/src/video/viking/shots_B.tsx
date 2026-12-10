@@ -477,7 +477,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<div style={{marginTop: 40}}><Comb w={720} /></div>
 				</Board>
 			</At>
-			<Krog x={1700} y={1420} h={920} p={V({right: 'point', shades: true, mouth: 'grin', flip: true})} />
+			<Krog x={1700} y={1330} h={920} p={V({right: "point", shades: true, mouth: "grin", flip: true})} />
 		</BG>
 	),
 	// "Antler combs, for men and for women,"
