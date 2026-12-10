@@ -274,7 +274,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
       g.save(); g.translate(x, y - 26); g.fillStyle = '#5E6B3A'; g.strokeStyle = '#1E1A16'; g.lineWidth = 5; g.beginPath(); g.roundRect(-34, -12, 68, 26, 6); g.fill(); g.stroke(); g.beginPath(); g.roundRect(-14, -28, 30, 18, 5); g.fill(); g.stroke(); g.beginPath(); g.moveTo(14, -20); g.lineTo(48, -24); g.stroke(); g.restore(); } }
     const pins = [[220, 500], [260, 620], [300, 700], [270, 820], [260, 900], [340, 960], [420, 1000], [480, 940], [540, 880], [565, 990], [590, 1100], [650, 1070], [700, 1040], [675, 900], [650, 760], [700, 700], [740, 640], [760, 740], [770, 820], [780, 880], [790, 960]];
     pins.forEach(([x, y], i) => { const kp = kk(t, k0 + i * .12, .15); if (kp <= 0) return; g.fillStyle = '#C8202A'; g.beginPath(); g.arc(x, y - 22 * kp, 16 * Math.min(1, kp * 1.4), 0, TAU); g.fill(); g.strokeStyle = '#1E1A16'; g.lineWidth = 4; g.stroke(); inkLine(g, [[x, y - 8 * kp], [x, y]], 1, { w: 4 }); });
-    inkText(g, '20+ SHOWS', W * .45, 1500, { size: 120, col: '#FFD23A', k: Math.min(1, kk(t, kT, .3) * 2), stroke: '#1E1A16' });
+    inkText(g, '20+ SHOWS', W * .5, 1060, { size: 112, col: '#FFD23A', k: Math.min(1, kk(t, kT, .3) * 2), stroke: '#1E1A16' });
   });
   put(paperG, PA.map.mesh, 20, 0, 0, 0, 1.45);
 
