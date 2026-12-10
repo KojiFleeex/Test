@@ -58,3 +58,8 @@ All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 
 ## S07 — The Man Who Sold the Eiffel Tower
 - Music bed: "Accordion-music-clean.wav" by eyenorth, freesound 482213 (https://freesound.org/people/eyenorth/sounds/482213/), CC BY 4.0. Excerpt 47–107 s → `assets/openverse/music_accordion_eyenorth_bed.flac`.
+
+## S08 — The Army Made of Air (Ghost Army)
+- Music: "Big Band Jazz" by TheoTer — https://freesound.org/s/510802/ — CC0 1.0 (public domain). Excerpt 4.3–66.3 s,
+  file `assets/openverse/music_bigband_theoter_bed.flac`.
+- Voice: Gemini TTS (Algenib). All visuals procedural (three.js), original characters.

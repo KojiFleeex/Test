@@ -286,3 +286,14 @@ then one clean full render, glitch scan, mux −14 LUFS (CRF 16 slow), 4K lanczo
 - QA: two full renders found camera snaps (keep-list switching, point-lerp to a far target, a target behind the lens);
   all fixed in the engine (lessons 44-48); final = 3rd full render + 2 spliced shots, qa_scan clean except intended cuts.
 - Output (not committed): out/s07_eiffel_con_SHORT(.mp4|_4K.mp4), −13.8 LUFS. Music: eyenorth (CC BY 4.0).
+
+## S08 — "The Army Made of Air" (US Ghost Army 1944-45, delivered 2026-12-10)
+- Episode `episodes/s08_ghost_army` (27 shots, 101 cues, 60.05 s, -14.1 LUFS). Out: `out/s08_ghost_army_SHORT.mp4` + `_4K`.
+- New engine: `engine3d/military.js` (vehicles incl. inflatable sherman with inflate/wobble, half-track speakers,
+  bulldozer + tread decals, camp kit, bocage hedgerows, stone farmhouse, paper explainer boards with ink drawing),
+  WWII cast (GIs, general, radioman, cyclists, scouts) + hats m1/stahl/garrison/headset/flatcap, costume fatigues.
+  vfx.js labels: font shrinks to fit, clamped to a title-safe box, minimum readable size.
+- Process: reference study (`.claude/skills/cartoon-short-studio/references/REF_STUDY.md`), 5 critic rounds vs the
+  user's refs (stills 5 → 7, video 7.6 → 8.0 → 8.4), 4 full renders (~12 min each).
+- Known leftovers: boat crossing still a little glary; binocular POV short; low-poly "premium" ideas (AO, per-face
+  jitter, rim light on cards) noted in REF_STUDY but not built.
