@@ -105,7 +105,7 @@ export function makeMil(THREE, core, TX, seed = 41) {
     mesh(g, ext([[-2.6, .6], [1.0, .6], [1.0, 1.75], [-2.6, 1.75]], 2.1, .03), m);                 // armoured box
     mesh(g, ext([[1.0, .6], [2.9, .6], [2.95, 1.25], [2.3, 1.45], [1.0, 1.75]], 1.6, .03), m);      // hood
     Bx(g, .1, .55, 2.0, MF('#2A2E22'), 1.05, 2.05, 0);                                               // windshield frame
-    const ws = mesh(g, new THREE.PlaneGeometry(1.9, .45), MF('#8FB8CC'), 1.125, 2.05, 0); ws.rotation.y = PI / 2;
+    const ws = mesh(g, new THREE.PlaneGeometry(1.9, .45), MF('#3E4C5C'), 1.125, 2.05, 0); ws.rotation.y = PI / 2; { const gl = mesh(g, new THREE.PlaneGeometry(.18, .5), MF('#B8D0DC'), 1.13, 2.05, .3); gl.rotation.set(0, PI / 2, .6); gl.userData.noOutline = true; }
     const wl = [wheel(g, .48, .3, 2.2, .48, 1.0), wheel(g, .48, .3, 2.2, .48, -1.0), ...trackRun(g, 3.0, .85, .5, 1.05).concat(trackRun(g, 3.0, .85, .5, -1.05))];
     wl.slice(2).forEach(w => w.position.x -= 1.0); g.children.filter(o => o.geometry?.type === 'ExtrudeGeometry' && o.material.map && o.material.map.image && o.material.map.repeat).forEach(() => {});
     const horns = [], mouths = [];
