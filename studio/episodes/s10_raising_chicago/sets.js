@@ -44,26 +44,26 @@ export function buildSets({ THREE, scene, core, TX }) {
     g.strokeStyle = 'rgba(25,15,8,.5)'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + r() * 10, x + 80, y - r() * 10, x + 140, y + r() * 8); g.stroke(); }   // wheel ruts
   });
   mudTex.repeat.set(1, 1);
-  const mudM = MS('#ffffff', { map: mudTex, roughness: .55, metalness: .05 });
+  const mudM = MS('#ffffff', { map: mudTex, roughness: .5, metalness: 0 });
   const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#2E2618', roughness: .04, metalness: .3, envMapIntensity: 1.4 }));
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
-  N.sky(city, { r: 1500, top: '#2457B8', low: '#F4DCB8', ground: '#C8B8A0', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
+  N.sky(city, { r: 1500, top: '#1E56C0', low: '#D2E4F6', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
   N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
   N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
-  const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 10, farRise: 34, seed: 18,
-    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
+  const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#3A4A44', depth: -.62, reeds: 9000, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
     river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
-  for (let x = -120; x < -72; x += .7) { const p = Bx(city, .5, .14, 7, woodM, x, .05 + .04 * Math.sin(x * 3), 0); p.rotation.z = .03 * Math.sin(x * 7); }
+  for (let x = -110; x < -72; x += .7) { const p = Bx(city, .5, .1, 6, woodM, x, .06, 0); }
   // bridges over the Chicago River + docks + river schooners
   for (const bx of [8, 96, 176]) { const br = new THREE.Group(); br.position.set(bx, 0, RIVZ(bx)); city.add(br); uvb(Bx(br, 8, .5, 26, plankM, 0, .9, 0), 1.6); for (const s of [-1, 1]) { Bx(br, .2, 1, 26, woodM, s * 3.9, 1.6, 0); for (let k = -12; k <= 12; k += 3) Cy(br, .25, .3, 3.5, woodM, s * 3.6, -.8, k, 6); } }
-  for (let x = -60; x < 210; x += 2.2) Cy(city, .18, .2, 2.4, woodM, x, -.4, RIVZ(x) - 10.5, 6);
+  for (let x = -10; x < 210; x += 2.2) Cy(city, .12, .14, 2.4, woodM, x, -.4, RIVZ(x) - 10.5, 6);
   uvb(Bx(city, 270, .2, 3, plankM, 75, .5, 52.5), 2);
   for (let i = 0; i < 6; i++) { const s = new THREE.Group(), r = rng(400 + i), x = -40 + i * 42 + r() * 10; s.position.set(x, -.55, RIVZ(x) + (i % 2 ? 3 : -3)); s.rotation.y = PI / 2 + (r() - .5) * .2; city.add(s);
     Bx(s, 2.6, 1.6, 12, MF('#3A2A1E'), 0, .5, 0); Bx(s, 2.7, .3, 12.2, MF('#E8E0D0'), 0, 1.25, 0); for (const z of [-3, 2.5]) Cy(s, .12, .15, 12, woodM, 0, 7, z, 6);
@@ -85,7 +85,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   // ---------------------------------------------------------------- streets
   // mud street + sewer section (old grade)
   const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .01, 0); mud.rotation.x = -PI / 2; mud.material.map.repeat.set(97 / 8, 10 / 8);
-  for (let i = 0; i < 26; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .025, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
+  for (let i = 0; i < 60; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .025, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
   // raised street from x 25 to 100 (top = G), with a ramp down to old grade at 100..106
   const raised = uvb(Bx(city, 29, G, 10, blockM, 39.5, G / 2, 0), 2);
   const ramp = uvb(mesh(city, new THREE.BoxGeometry(6.2, .3, 10), blockM, 57, G / 2 - .1, 0), 2); ramp.rotation.z = -Math.atan2(G, 6);
@@ -167,8 +167,8 @@ export function buildSets({ THREE, scene, core, TX }) {
 
   // ---------------------------------------------------------------- TREMONT HOUSE
   const hotel = new THREE.Group(); hotel.position.set((HOTEL[0] + HOTEL[1]) / 2, 0, FN); city.add(hotel);
-  const hb = C.building(hotel, { x: 0, z: 0, w: 32, d: 16, floors: 5, floorH: 3.2, groundH: 4.4, style: 'plaster', wall: '#D8C8A8', roof: 'flat', shop: false, sd: 777 });
-  for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, MS('#3A2A1E', { emissive: '#C88A3A', emissiveIntensity: .55, roughness: .3 }), x, 1.9, .05); uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
+  const hb = C.building(hotel, { x: 0, z: 0, w: 32, d: 16, floors: 5, floorH: 3.2, groundH: 4.4, style: 'plaster', wall: '#E2D2B2', roof: 'flat', shop: false, shutter: null, sd: 777 });
+  for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .25, roughness: .15, metalness: .3 }), x, 1.9, .05); Bx(hotel, 1.2, 1.8, .13, MS('#C8A070', { roughness: .8 }), x - .45, 2.0, .06).scale.x = .3; uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
   Bx(hotel, 2.6, 3.2, .1, MS('#2A1A12', { roughness: .5 }), 0, 1.6, .05); for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
   uvb(Bx(hotel, 32.6, .6, 16.4, stoneM, 0, -.3 + .01, -8.1), 2);   // plinth (rises with the hotel)
   const hsign = C.sign ? C.sign('TREMONT HOUSE', { w: 14, h: 1.6, bg: '#1E2A22', fg: '#F2D27A' }) : null; if (hsign) { hsign.position.set(0, 4.4 + 5 * 3.2 + 1.4, .4); hotel.add(hsign); }

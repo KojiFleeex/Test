@@ -14,7 +14,7 @@ function rng(sd = 1) { return () => ((sd = (sd * 16807) % 2147483647) / 21474836
 const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 export function makeLandscape(THREE, core, N, o = {}) {
-  o = { size: 2200, seg: 190, center: [60, 0], flat: [], blend: 28, hillAmp: 9, farRise: 26, seed: 7,
+  o = { size: 2200, seg: 190, center: [60, 0], flat: [], blend: 28, hillAmp: 9, farRise: 12, seed: 7,
     marsh: null,            // { x0, x1, z0, z1, water: -.12 }
     river: null,            // { z: f(x) centre line, w: half width, x0, x1, depth, water }
     lake: null,             // { x: shore x (lake toward +x), water: -.35, color }
@@ -35,7 +35,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
     let h = (fbm(x * .011, z * .011) - .45) * o.hillAmp + (fbm(x * .045 + 3, z * .045) - .5) * 1.6 + sstep(120, 700, fd) * o.farRise * (.55 + .45 * fbm(x * .004 + 7, z * .004));
     h = Math.max(h, -1.2) * k;
     if (o.marsh) { const M = o.marsh; const dx = Math.max(M.x0 - x, 0, x - M.x1), dz = Math.max(M.z0 - z, 0, z - M.z1); const mk = 1 - sstep(0, 26, Math.hypot(dx, dz));
-      const mh = -.42 + fbm(x * .09, z * .09) * .62 + (fbm(x * .02 + 9, z * .02) - .5) * .5; h = h * (1 - mk) + mh * mk * (k > .02 ? 1 : .5); }
+      const mh = (M.depth ?? -.42) + fbm(x * .09, z * .09) * .62 + (fbm(x * .02 + 9, z * .02) - .5) * .5; h = h * (1 - mk) + mh * mk * (k > .02 ? 1 : .5); }
     if (o.river) { const Rv = o.river; if (x > Rv.x0 - 40 && x < Rv.x1 + 40) { const dz = Math.abs(z - Rv.z(x)), ex = sstep(Rv.x0 - 40, Rv.x0, x) * (1 - sstep(Rv.x1, Rv.x1 + 40, x));
       const rk = (1 - sstep(Rv.w * .7, Rv.w + 7, dz)) * ex; h = h * (1 - rk) + (-Rv.depth) * rk; } }
     if (o.lake) { const L = o.lake; const lk = sstep(L.x - 2, L.x + 26, x + (fbm(z * .01, 3) - .5) * 14); h = h * (1 - lk) + (-4.5) * lk; }
@@ -64,15 +64,15 @@ export function makeLandscape(THREE, core, N, o = {}) {
 
   // ---------------------------------------------------------------- water
   const waterM = (c, r = .06) => noInk(new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: .2, envMapIntensity: 1.5, flatShading: false }));
-  if (o.marsh) { const M = o.marsh, w = M.x1 - M.x0 + 60, d = M.z1 - M.z0 + 60; const m = mesh(g, new THREE.PlaneGeometry(w, d), waterM(M.color || '#4E6E6A'), (M.x0 + M.x1) / 2, M.water ?? -.12, (M.z0 + M.z1) / 2, false); m.rotation.x = -PI / 2; m.receiveShadow = true; out.marshWater = m; }
+  if (o.marsh) { const M = o.marsh, w = M.x1 - M.x0 + 60, d = M.z1 - M.z0 + 60; const m = mesh(g, new THREE.PlaneGeometry(w, d), waterM(M.color || '#4E6E6A', .03), (M.x0 + M.x1) / 2, M.water ?? -.12, (M.z0 + M.z1) / 2, false); m.rotation.x = -PI / 2; m.receiveShadow = true; out.marshWater = m; }
   if (o.river) { const Rv = o.river, pts = []; for (let x = Rv.x0 - 30; x <= Rv.x1 + 30; x += 6) pts.push([x, Rv.z(x)]);
     const shape = new THREE.Shape(); pts.forEach(([x, z], i) => i ? shape.lineTo(x, -(z - Rv.w - 2)) : shape.moveTo(x, -(z - Rv.w - 2))); pts.slice().reverse().forEach(([x, z]) => shape.lineTo(x, -(z + Rv.w + 2)));
     const rg = new THREE.ShapeGeometry(shape); rg.rotateX(-PI / 2); const m = mesh(g, rg, waterM(Rv.color || '#3E6478', .05), 0, Rv.water ?? -.5, 0, false); m.receiveShadow = true; out.river = m; }
   if (o.lake) { const L = o.lake; out.lake = N.ocean(g, { size: 900, seg: 64, center: [L.x + 450, 0], y: L.water ?? -.35, color: L.color || '#3E86B0', deep: L.deep || '#1E4E7A', amp: .22 }); }
 
   // ---------------------------------------------------------------- distant ridges (atmospheric perspective)
-  if (o.ridges) N.ridges(g, { center: o.center, haze: '#B8CCE0', arc: o.ridgeArc || [0, TAU], layers: [
-    { r: 820, n: 34, h: [28, 60], color: '#6E8A62', hazeK: .45 }, { r: 1000, n: 30, h: [50, 95], color: '#6A7E78', hazeK: .62 }, { r: 1180, n: 26, h: [70, 130], color: '#7A8A96', hazeK: .78 }] });
+  if (o.ridges) N.ridges(g, { center: o.center, haze: '#B8CCE0', arc: o.ridgeArc || (o.lake ? [.75, TAU - .75] : [0, TAU]), layers: [
+    { r: 820, n: 40, h: [8, 16], w: 90, color: '#6E8A52', hazeK: .45 }, { r: 1000, n: 36, h: [10, 22], w: 120, color: '#6A8064', hazeK: .62 }, { r: 1180, n: 30, h: [14, 30], w: 160, color: '#7A8C90', hazeK: .78 }] });
 
   // ---------------------------------------------------------------- free spots on the prairie
   const free = (x, z, pad = 10) => flatD(x, z) > o.blend + pad && height(x, z) > .3 && !(o.lake && x > o.lake.x - 8) && !(o.river && Math.abs(z - o.river.z(x)) < o.river.w + 12) &&

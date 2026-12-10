@@ -40,11 +40,12 @@ const hemi = new THREE.HemisphereLight('#A8C8FF', '#7A6048', .85); scene.add(hem
 const sun = new THREE.DirectionalLight('#FFE4BC', 3.7); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
-scene.fog = new THREE.Fog('#D8DCE0', 420, 2600); cam.far = 2600; cam.updateProjectionMatrix();
+scene.fog = new THREE.Fog('#C4D4E8', 420, 2600); cam.far = 2600; cam.updateProjectionMatrix();
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
-const LOOKS = [[0, { c: 1.16, s: 1.16, e: 1.06, tint: [1.03, 1.0, .96], sun: 1, fog: '#C8D6E6' }], [6.4, { c: 1.12, s: .92, e: .98, tint: [.96, 1.02, .96], sun: .75, fog: '#B8C4B0' }],
-  [11.5, { c: 1.16, s: 1.1, e: 1.04, tint: [1.05, 1.0, .93], sun: 1, fog: '#D0D4D8' }], [17.6, { c: 1.2, s: 1.0, e: 1.0, tint: [.97, 1.0, 1.05], sun: .9, fog: '#C8D0DC' }], [23.4, { c: 1.18, s: 1.18, e: 1.06, tint: [1.02, 1.0, .97], sun: 1.05, fog: '#C8D6E6' }],
-  [39.4, { c: 1.2, s: 1.22, e: 1.04, tint: [1.07, 1.0, .9], sun: 1, fog: '#E8D2B4' }], [53.0, { c: 1.2, s: 1.24, e: 1.08, tint: [1.09, 1.0, .88], sun: 1.1, fog: '#E8D2B4' }]];
+const LOOKS = [[0, { c: 1.16, s: 1.28, e: 1.06, tint: [1.02, 1.0, .98], sun: 1, fog: '#C4D4E8' }], [6.4, { c: 1.14, s: 1.2, e: 1.02, tint: [.98, 1.02, 1.0], sun: .9, fog: '#BCCCDC' }],
+  [11.5, { c: 1.18, s: 1.28, e: 1.04, tint: [1.03, 1.0, .97], sun: 1, fog: '#C4D4E8' }], [17.6, { c: 1.2, s: 1.24, e: 1.02, tint: [.98, 1.0, 1.04], sun: .95, fog: '#C0D0E4' }],
+  [23.4, { c: 1.2, s: 1.3, e: 1.06, tint: [1.02, 1.0, .98], sun: 1.05, fog: '#C4D4E8' }], [39.4, { c: 1.22, s: 1.32, e: 1.05, tint: [1.04, 1.0, .96], sun: 1, fog: '#C8D6E8' }],
+  [53.0, { c: 1.2, s: 1.34, e: 1.07, tint: [1.04, 1.0, .96], sun: 1.05, fog: '#C4D4E8' }]];
 function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
   const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
   return { c: m(a.c, b.c), s: m(a.s, b.s), e: m(a.e, b.e), tint: a.tint.map((v, j) => m(v, b.tint[j])), sun: m(a.sun, b.sun), fog: k < .5 ? a.fog : b.fog }; }
@@ -152,39 +153,44 @@ function camPath(keys) {
 }
 const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
-  [0, [H0 - 17, .7, -7.25], [H0 - 7, 1.0, -8.9], 52],
-  [K.lifted, [H0 - 12.5, 1.0, -7.2], [H0 - 4, 1.8, -8.9], 52],
-  [K.air, [H0 - 2, 4.2, 2.0], [H0 + 2, 5.6, FN], 50],
-  [K.inside, [H0 + 3.0, 8.0, -1.0], [H0 + 4, 7.6, FN], 44],
-  [K.city + .2, [H0 - 30, 30, 16], [20, 2, -6], 52],
-  [K.swamp + .1, [-25, 27, 20], [-100, 0, -6], 56],
-  [K.mud - .1, [-25, 5, 4.4], [-37, .6, 0], 50],
-  [K.drain, [-27, 2.6, 4.2], [-34, .6, -1], 48],
-  [K.pipes, [-8, 5.6, 4.5], [2, 0, -1], 52],
-  [K.top + .2, [5, 6, 4.5], [11, 0, -1], 52],
-  [K.tons + .2, [14, 6.8, 4.5], [14.5, .3, -1.4], 56],
-  [K.problem + .2, [24, 5.4, 2], [33, .8, -7], 54],
-  [K.doors, [33.4, 4.6, -3.7], [34, .5, -8.3], 50],
-  [K.climbed + .2, [43, 1.7, -7.25], [37, 1.1, -7.1], 54],
-  [K.block, [44.8, 1.9, -7.0], [38, 1.5, -7.1], 54],
-  [K.up, [52, 2.3, 1.6], [58, 7.5, -9], 56],
-  [K.men, [61, 5, 4.6], [70, 2.5, -9], 58],
-  [K.jack + .2, [67.5, 1.5, -3.0], [71.5, .8, -8], 46],
-  [K.whistle, [75.4, 2.0, -2.6], [77.9, 1.9, -5.9], 42],
-  [K.turn, [72.0, 1.5, -5.4], [73.9, 1.0, -7.8], 46],
-  [K.again2 + .1, [56.5, 2.8, 4.4], [57, 5.6, -8.5], 62],
-  [K.four, [56.3, 2.9, 4.6], [57, 6.2, -8.5], 64],
-  [K.closed, [84, 2.9, -.5], [86, 2.4, -8], 48],
-  [K.tremont + .1, [100, 4.6, 4.4], [H0, 7, FN], 54],
-  [K.giant + .3, [H0 - 9, .55, -3.0], [H0 - 4, .9, FN - .2], 54],
-  [K.inside2, [H0 + 1, 3.2, 3.6], [H0 + 3, 3.6, FN], 56],
-  [K.steps, [H0 - 5.5, 1.9, -1.2], [H0, 1.3, -6.4], 48],
-  [K.every2, [H0 - 5.8, 2.0, -1.6], [H0, 1.7, -6.6], 46],
-  [K.pullman, [H0 + 6, 2.1, 2.2], [H0 + 8.6, 1.7, -4.5], 42],
-  [K.rich, [H0 + 19, 3.2, -3], [RAILX - 2, 2.4, -15.5], 48],
-  [K.cars, [RAILX - 6.5, 2.0, -6.2], [RAILX - 2.6, 1.9, -14], 50],
-  [K.end + .4, [RAILX - 8, 5.5, -3.5], [RAILX - 3.5, 1.4, -12.6], 50],
-  [DUR, [RAILX + 6, 30, 0], [40, 2, -2], 54],
+  [0, [H0 - 4, 2.2, 4.5], [H0 + 1, 3.0, FN], 56],
+  [K.lifted, [H0 - 1, 3.0, 1.5], [H0 + 2, 4.6, FN], 48],
+  [K.air, [H0 + 2, 6.0, -.5], [H0 + 4, 7.6, FN], 40],
+  [K.inside, [H0 + 2.5, 6.8, -1.5], [H0 + 4, 7.7, FN], 38],
+  [K.inside + .45, [H0 + 1, 9, 0], [H0 - 20, 6, -2], 46],
+  [K.city + .4, [98, 30, 2], [-100, 0, -4], 46],
+  [K.swamp, [48, 42, 2], [-100, 0, -4], 40],
+  [K.streets + .2, [0, 34, 2], [-60, 0, -2], 44],
+  [K.mud + .2, [-24, 6, 4.5], [-35, .6, -.5], 50],
+  [K.mud + .6, [-29.5, 1.5, 2.6], [-33.4, .7, -1.2], 42],
+  [K.drain, [-30.6, 1.1, 1.4], [-33.3, .6, -1.4], 36],
+  [K.so + .4, [-20, 4.5, 4], [-2, .6, -.5], 48],
+  [K.pipes, [-12, 1.5, 2.4], [6, .6, -.4], 40],
+  [K.buried, [0, 2.2, 2.8], [14, .6, -1.2], 44],
+  [K.dirt, [12, 5, 4.2], [16, .6, -2.5], 52],
+  [K.higher + .3, [34, 4.0, -1], [36, 1.2, -8.3], 44],
+  [K.peopleS, [37, 2.8, -4.8], [36, 1.0, -8.3], 42],
+  [K.stairs, [40, 2.4, -5.4], [56, 2.5, -8], 44],
+  [K.up, [50, 6, 3], [72, 5, -8.5], 52],
+  [K.men, [66, 3, 5.5], [74, 2, -8.5], 50],
+  [K.jack + .2, [69, 1.2, -3.6], [73, .9, -8], 44],
+  [K.whistle, [75.6, 1.8, -3.2], [77.9, 1.9, -5.9], 40],
+  [K.turn, [73, 1.3, -5.2], [74.5, .9, -7.8], 42],
+  [K.again2, [76, 2.4, 0], [76, 1.6, -8.2], 50],
+  [K.five + .3, [92, 3.4, 5.5], [86, 2.6, -8.5], 60],
+  [K.shops2, [86, 3.2, 5.5], [84, 2.6, -8.5], 60],
+  [K.closed, [88, 2.6, -1], [88, 2.2, -8], 46],
+  [K.tremont, [H0 - 1, 2.2, 4.5], [H0 + 3, 8, FN], 62],
+  [K.giant, [H0 - 2, 1.6, 1.5], [H0, 1.6, FN], 50],
+  [K.inside2, [H0 + 2, 6.5, -1], [H0 + 4, 7.7, FN], 40],
+  [K.steps, [H0, 1.4, -1.5], [H0, 1.8, FN + .4], 44],
+  [K.every2, [H0, 1.2, -2.4], [H0, 2.2, FN + .4], 40],
+  [K.george, [127.4, 1.7, -2.9], [128.6, 1.6, -6.1], 42],
+  [K.pullman + .5, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
+  [K.sleeping, [150, 1.8, -11], [162, 2.2, -15.4], 46],
+  [K.leave, [156, 6, -6], [150, 3, -6], 50],
+  [K.climbed2, [150, 24, 4], [90, 4, -4], 52],
+  [DUR, [170, 48, 6], [60, 0, -6], 50],
 ]);
 
 // ================= the one shot =================
@@ -198,7 +204,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .6));
   // sun follows what we look at; shadow frustum grows with the shot size; time-lapse sweeps it once round the sky
   const dist = cam.position.distanceTo(LOOK), half = clamp(dist * .75, 14, 120);
-  const off = V(Math.sin(W.ang) * -62, 46, Math.cos(W.ang) * 56);
+  const off = V(Math.sin(W.ang) * -70, 34, Math.cos(W.ang) * 50);
   sun.position.copy(LOOK).add(off); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 260 }); sun.shadow.camera.updateProjectionMatrix();
   bounce.position.copy(LOOK).add(V(-off.x, 8, -off.z)); bounce.target.position.copy(LOOK); bounce.target.updateMatrixWorld();
@@ -220,13 +226,13 @@ function cast(t, W) {
     GUEST.position.copy(bal); act(GUEST, t, { pose: [[0, 'hold'], [K.inside - .5, 'wave'], [K.city, 'hold'], [K.inside2 - .5, 'wave'], [K.inside2 + .5, 'hold']], expr: [[0, 'happy'], [K.inside - .3, 'laugh'], [K.city, 'happy'], [K.inside2 - .3, 'laugh']], face: .05, y: bal.y, look: cam.position });
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
-    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
+    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && i === 5)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
     for (let i = 1; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
   // --- MUD: stuck gent sinking, worker pushing the wagon
   if (near(t, K.city + 1.2, K.so + .5)) {
-    STUCK.position.set(-33.2, 0, -1.4); act(STUCK, t, { pose: [[0, 'flail'], [K.drain - .4, 'facepalm']], expr: [[0, 'worried'], [K.mud, 'scared'], [K.drain - .4, 'exhausted']], face: .7, y: -.55 - .08 * ease(clamp((t - K.mud) / 2)) });
+    STUCK.position.set(-33.2, 0, -1.4); act(STUCK, t, { y: -.8, pose: [[0, 'flail'], [K.drain - .4, 'facepalm']], expr: [[0, 'worried'], [K.mud, 'scared'], [K.drain - .4, 'exhausted']], face: .7 });
     const w = WORK[0]; w.position.set(-37.4, 0, 3.4); act(w, t, { pose: 'reach', legs: 'wide', expr: 'grit', face: PI + .25, shake: { t0: 0, t1: 1e9, amp: .006 }, y: -.2 });
     const g1 = GENT[1]; pathWalk(g1, t, [[-22, -.38, -1.6], [-29, -.38, -3.2]], K.city + 1, K.so + .8, { expr: 'exhausted', pose: 'hold' }); g1.position.y = -.38;
     const w3 = WORK[11]; w3.position.set(-21, 0, 2.6); act(w3, t, { pose: 'carry', expr: 'grit', face: -PI / 2, march: { cadence: 1.2 }, y: -.3 });
