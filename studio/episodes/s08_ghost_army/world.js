@@ -192,9 +192,9 @@ VFX.label(K.chatter, W(INSIDE, .4, 2.0, -1.3), '"TANKS MOVING NORTH!"', { ss: 10
 VFX.iconPop(K.faked + .05, W(INSIDE, .4, 1.4, -2.2), 'bolt', { size: .25, dur: .8, group: 'radio' });
 VFX.label(K.generals + .05, W(VILLAGE, -1.3, 2.3, -3.0), 'GENERAL?', { ss: 10, size: .8, dur: 1.0, color: '#FFE14A', group: 'cafe' });
 VFX.emphasis(K.loudly, W(VILLAGE, 3.8, 2.2, -4.5), 'exclaim', { size: .3, dur: .8, group: 'cafe' });
-VFX.label(K.march, W(RHINE, 0, 26, -30), 'MARCH 1945', { ss: 10, size: .9, dur: 1.4, color: '#FFFFFF', group: 'rhine1' });
-VFX.label(K.rhine2, W(RHINE, 0, 14, -39), 'THE RHINE', { ss: 10, size: .7, dur: 1.0, color: '#B8E0FF', group: 'rhine1' });
-VFX.label(K.two, W(RHINE, 0, 6, 14), '2 DIVISIONS', { ss: 10, size: .75, dur: 1.2, color: '#FFE14A', group: 'rhine2' });
+VFX.label(K.march, W(RHINE, 0, 26, -30), 'MARCH 1945', { ss: 10, size: .9, dur: 1.15, color: '#FFFFFF', group: 'rhine1' });
+VFX.label(K.rhine2 - .2, W(RHINE, 0, 14, -39), 'THE RHINE', { ss: 10, size: .8, dur: 1.0, color: '#B8E0FF', group: 'rhine1' });
+VFX.label(K.faked2 + .28, W(RHINE, 0, 6, 14), '2 DIVISIONS', { ss: 10, size: .75, dur: 1.2, color: '#FFE14A', group: 'rhine2' });
 VFX.emphasis(K.defenses + .2, W(RHINE, 11.3, 4.6, -79.4), 'question', { size: .45, dur: .9, group: 'guns' });
 VFX.label(K.balloons, W(RHINE, 10.8, 4.8, -76), 'BALLOONS?!', { ss: 10, size: 1.0, dur: 1.0, color: '#FF4A3A', group: 'guns' });
 VFX.label(K.real, W(RHINE, 128, 3.4, -24), 'THE REAL ARMY →', { ss: 10, size: .8, dur: 1.4, color: '#7CFF6A', group: 'boats' });
@@ -232,6 +232,8 @@ shot(0, (T, t) => {
 // 2) "...saw four American soldiers lift..." — swing round behind the cyclists: across the gap, GIs carry a TANK.
 shot(K.saw - .12, (T, t) => {
   reset(t, 'day', [2, 0, -5]); bikes(t); lifters(t, { expr: ['happy', 'smug', 'happy', 'proud'] });
+  CY.cyc1.visible = false; CY.bike1.visible = false; CY.bike2.position.set(5.6, 0, -2.4); CY.bike2.rotation.y = PI + .9;
+  act(CY.cyc2, t, { expr: t < K.lift - .05 ? 'surprised' : 'shocked', pose: t < K.lift - .05 ? 'idle' : 'cheeks', gaze: 'L', shake: { t0: K.lift, t1: K.lift + .5, amp: .012 }, hop: { t0: K.lift, h: .05 } }); CY.cyc2.position.set(5.45, .3, -2.25);
   const rig = DR.arcMove({ pos: [8.0, 1.1, 1.9], look: [-1, 1.6, -9.5], fov: 34 }, { pos: [7.4, 1.0, 1.6], look: [-1, 1.7, -9.5], fov: 31 }, { arc: .3, rise: 0, dur: K.forty - K.saw });
   runCam(rig, T, null, { hh: .6 }); post(t, 'hook2'); return { focus: 12, fx: { ...DAY_FX, dof: { farK: .22, nearK: 1.4, maxBlur: 8 } } };
 }, { name: 'hook2' });
@@ -264,7 +266,7 @@ shot(K.reveal - .14, (T, t) => {
 
 // 6) "It weighed ninety-three pounds." — PAPER insert: ink drawing of the tank on one finger, 93 LB.
 shot(K.weighed - .1, (T, t) => {
-  reset(t, 'paper'); PA.weight.update(t);
+  reset(t, 'paper'); PA.weight.update(t); bloom.strength = 0;
   const rig = dollyS({ pos: W(PAPER, 0, .9, 23).toArray(), look: W(PAPER, 0, .9, 0).toArray(), fov: 40 }, 1.03, 1.6);
   runCam(rig, T, null, { hh: .3 }); post(t, 'paper1'); return { focus: 22, fx: PAPER_FX };
 }, { name: 'paper1', fx: 'off' });
@@ -273,8 +275,8 @@ shot(K.weighed - .1, (T, t) => {
 shot(K.these - .12, (T, t) => {
   reset(t, 'day', [CAMP[0] - 20, 0, CAMP[2] - 4]); DR.crowdAct(act, CY.campers, t, { expr: ['happy', 'smug', 'determined'] }); DR.crowdAct(act, CY.armyGIs, t, { expr: ['happy', 'neutral'] }); DR.crowdAct(act, CY.rows, t, { expr: ['proud', 'happy', 'smug'], hopAt: K.eleven, pose: t > K.eleven - .1 ? 'salute' : 'idle' });
   act(CY.painter, t, { expr: 'happy', pose: 'hold' }); act(CY.designer, t, { expr: 'determined', pose: 'hold_out' }); act(CY.sketcher, t, { expr: 'proud', pose: 'hold' });
-  const rig = DR.arcMove({ pos: W(CAMP, 6, 9, 13).toArray(), look: W(CAMP, -24, 0, -14).toArray(), fov: 48 }, { pos: W(CAMP, 3, 2.4, 8.5).toArray(), look: W(CAMP, -18, 1.2, -12).toArray(), fov: 50 }, { arc: -1.5, rise: 0, dur: K.artists - K.these });
-  runCam(rig, T); post(t, 'ghost'); return { focus: 14, fx: DAY_FX };
+  const rig = DR.arcMove({ pos: W(CAMP, 6, 9, 13).toArray(), look: W(CAMP, -24, 0, -14).toArray(), fov: 48 }, { pos: W(CAMP, 0, 2.1, 5.2).toArray(), look: W(CAMP, -18, 1.2, -12).toArray(), fov: 50 }, { arc: -1.5, rise: 0, dur: K.artists - K.these });
+  runCam(rig, T); post(t, 'ghost'); return { focus: 8, fx: { ...DAY_FX, dof: { farK: .18, maxBlur: 5 } } };
 }, { name: 'ghost' });
 
 // 8) "...many of them artists, painters and fashion designers." — MACRO on the easel → pull back: painter at work,
@@ -386,7 +388,7 @@ shot(K.actors - .12, (T, t) => {
 
 // 17) "From Normandy to the Rhine, they staged more than twenty shows." — PAPER map, red route, pins pop.
 shot(K.from - .12, (T, t) => {
-  reset(t, 'paper'); PA.map.update(t);
+  reset(t, 'paper'); PA.map.update(t); bloom.strength = 0;
   const rig = DR.arcMove({ pos: W(PAPER, 19.4, 1.6, 19).toArray(), look: W(PAPER, 19.6, 1.8, 0).toArray(), fov: 46 }, { pos: W(PAPER, 20, -1.2, 22).toArray(), look: W(PAPER, 20, -1.0, 0).toArray(), fov: 46 }, { arc: .6, rise: 0, dur: K.biggest0 - K.from });
   runCam(rig, T, null, { hh: .3 }); post(t, 'map'); return { focus: 20, fx: PAPER_FX };
 }, { name: 'map', fx: 'off' });
@@ -394,12 +396,13 @@ shot(K.from - .12, (T, t) => {
 // 18) "Their biggest: March 1945. On the Rhine," — AERIAL dawn over the river; crane down onto the rubber divisions.
 shot(K.biggest0 - .12, (T, t) => {
   reset(t, 'rhine', W(RHINE, 0, 0, -10).toArray()); RH.gis.forEach((c, i) => act(c, t, { expr: ['happy', 'smug', 'determined'][i], pose: i === 2 ? 'point' : 'idle', lod: true }));
+  bloom.strength = .2; bloom.threshold = .97;
   const rig = DR.arcMove({ pos: W(RHINE, -46, 30, 46).toArray(), look: W(RHINE, 0, 0, -40).toArray(), fov: 46 }, { pos: W(RHINE, -24, 7, 26).toArray(), look: W(RHINE, 4, 1.5, -30).toArray(), fov: 50 }, { arc: 1.2, rise: 0, dur: K.faked2 - K.biggest0 });
   runCam(rig, T); post(t, 'rhine1'); return { focus: 50, fx: DAWN_FX };
 }, { name: 'rhine1' });
 
 // 19) "...they faked two whole divisions." — low lateral dolly along the rows; pennants 30 / 79 flap.
-shot(K.faked2 - .2, (T, t) => {
+shot(K.faked2 + .2, (T, t) => {
   reset(t, 'rhine', W(RHINE, 0, 0, 0).toArray()); RH.gis.forEach((c, i) => act(c, t, { expr: ['proud', 'laugh', 'smug'][i], pose: ['hips', 'clap', 'point'][i], pump: { hz: 2 }, hop: { t0: K.divisions + i * .07, h: .05 }, lod: true }));
   RH.dummies.forEach((o, i) => { o.userData.wobble?.(t, K.two + i * .04, .5); if (o.userData.kind === 'truck' && o.position.z < 3) o.visible = false; });
   const rig = DR.arcMove({ pos: W(RHINE, -26, 4.2, -16).toArray(), look: W(RHINE, -10, 1.2, 10).toArray(), fov: 50 }, { pos: W(RHINE, -2, 5.0, -17).toArray(), look: W(RHINE, 8, 1.2, 12).toArray(), fov: 50 }, { arc: .6, rise: .3, dur: 2.2 });
@@ -474,8 +477,8 @@ shot(K.turns - .12, (T, t) => {
 shot(K.just - .1, (T, t) => {
   reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
   CY.liftTank.userData.ao.visible = false; const x8 = clamp((t - K.not + .05) / .9), k = x8 < .65 ? 1 - .92 * ease(x8 / .65) : .08 - .08 * bounce((x8 - .65) / .35); CY.liftTank.userData.inflate(Math.max(.06, k)); if (t < K.not - .05) CY.liftTank.userData.wobble(t, K.not - .4, 1.6);
-  CY.liftTank.position.set(-1, lerp(1.38, 1.62, k), -6.75); CY.liftTank.rotation.set((1 - k) * .42, .1, (1 - k) * .06); if (k < .7) { CY.guard.renderOrder = 5; CY.guard.material.depthTest = false; }
-  CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not ? 'proud' : t < K.tanksE ? 'surprised' : 'worried', pose: t < K.not ? 'raise' : 'shrug', gaze: 'U', shake: { t0: K.not, t1: K.not + .5, amp: .015 } });
+  const wob = (1 - k) * Math.sin((t - K.not) * 18) * Math.exp(-Math.max(0, t - K.not - .3) * 3) * .06; CY.liftTank.position.set(-1, lerp(1.86, 1.62, k), -6.55); CY.liftTank.rotation.set(wob, .1, -wob * .8 + (1 - k) * .03);
+  CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not ? 'proud' : t < K.tanksE ? 'surprised' : 'worried', pose: t < K.not + .2 ? 'raise' : 'shrug', gaze: 'U', shake: { t0: K.not, t1: K.not + .5, amp: .015 } });
   act(CY.cyc1, t, { expr: t < K.not ? 'shocked' : 'laugh', pose: t < K.not ? 'cheeks' : 'laugh', laugh: { t0: K.not + .3, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not ? 'surprised' : 'laugh', pose: t < K.not ? 'idle' : 'laugh', laugh: { t0: K.not + .4, t1: DUR } });
   const rig = dollyS({ pos: [-1, 1.5, 1.8], look: [-1, 1.4, -6.4], fov: 58 }, 1.06, 2.0);
   runCam(rig, T, [CY.guard], { x: [.12, .88], y: [.08, .74] }, t, { t0: K.not, amount: .2 }); post(t, 'end2'); return { focus: 7, fx: DAY_FX };
@@ -483,11 +486,12 @@ shot(K.just - .1, (T, t) => {
 
 // 27) final beat: the cyclists laugh (guard in his rubber tutu behind them)
 shot(K.not + .78, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.position.set(-1, 1.38, -6.75); CY.liftTank.rotation.set(.42, .1, .06); CY.guard.renderOrder = 5; CY.guard.material.depthTest = false;
+  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.position.set(-1, 1.86, -6.55); CY.liftTank.rotation.set(0, .1, .03);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not + 1.2 ? 'worried' : 'happy', pose: t < K.not + 1.2 ? 'shrug' : 'idle', gaze: 'R' });
   act(CY.cyc1, t, { expr: t < K.not + 1.0 ? 'shocked' : 'laugh', pose: t < K.not + 1.0 ? 'cheeks' : 'laugh', laugh: { t0: K.not + 1.0, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not + 1.05 ? 'surprised' : 'laugh', pose: t < K.not + 1.05 ? 'idle' : 'laugh', laugh: { t0: K.not + 1.05, t1: DUR }, hop: { t0: K.not + 1.05, h: .04 } });
-  const rig = dollyS({ pos: [-1, 1.5, 1.6], look: [-1, 1.3, -5.8], fov: 62 }, 1.08, 1.8);
-  runCam(rig, T, [CY.cyc1, CY.cyc2], { x: [.04, .96], y: [.08, .72] }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
+  CY.cyc1.position.set(-2.15, 0, -5.3); CY.cyc2.position.set(.15, 0, -5.5); CY.bike1.visible = CY.bike2.visible = false;
+  const rig = dollyS({ pos: [-1, 1.6, -.6], look: [-1, 1.5, -5.7], fov: 56 }, 1.1, 1.4);
+  runCam(rig, T, [CY.cyc1, CY.cyc2], { x: [.05, .95], y: [.1, .72], maxFov: 62 }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
 }, { name: 'end3' });
 
 shots.sort((a, b) => a.start - b.start);

@@ -253,7 +253,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     // stick GI holding it up with one finger
     const gk = kk(t, k0 + .25, .12); inkLine(g, [[520, 1250], [520, 1050]], gk, { w: 9 }); inkLine(g, [[520, 1250], [460, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1250], [580, 1400]], gk, { w: 9 }); inkLine(g, [[520, 1090], [600, 950], [600, 800]], gk, { w: 9 });
     if (gk > 0) { g.beginPath(); g.arc(520, 990, 62 * gk, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 9; g.strokeStyle = '#1E1A16'; g.stroke(); g.fillStyle = '#1E1A16'; g.beginPath(); g.arc(500, 980, 7, 0, TAU); g.arc(545, 980, 7, 0, TAU); g.fill(); inkLine(g, [[495, 1015], [520, 1028], [548, 1012]], gk, { w: 6 }); }
-    inkText(g, '93 LB', W * .5, 320, { size: 180, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
+    inkText(g, '93 LB', W * .5, 320, { size: 180, col: '#E0101A', k: kk(t, k1, .3), stroke: '#1E1A16' });
     inkText(g, '(42 kg)', W * .5, 440, { size: 70, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
     inkText(g, 'REAL ONES: 30+ TONS', W * .5, 1480, { size: 54, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
     inkLine(g, [[640, 900], [700, 860]], kk(t, k1 + .2, .2), { w: 7, col: '#C8202A', dash: [18, 14] });
