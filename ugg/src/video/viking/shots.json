@@ -1,0 +1,1092 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "You think Vikings",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm shrug, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog scratching with dirt flies, thought bubble shows a hairy Viking man with a stink cloud",
+  "text": "VIKING = DIRTY?",
+  "gag": ""
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "Wrong.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big red stamp WRONG over the stink Viking",
+  "text": "WRONG",
+  "gag": "stamp slams down"
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "you will know why",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Tiny YOU figure on a podium next to a taller Viking man on the gold podium with a comb",
+  "text": "GROOMING CONTEST",
+  "gag": "you lose to a Viking"
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Krog Viking now",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, hat horns, costume viking, extras dirt",
+  "desc": "Krog in a tunic and belt wearing a big horned helmet, stink lines and flies around him",
+  "text": "KROG VIKING",
+  "gag": ""
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Krog smell like swamp",
+  "framing": "close",
+  "krog": "mouth grin, eyes small, brows normal, hat horns, extras dirt",
+  "desc": "Krog proudly smiling while green stink lines and a fly circle his horn",
+  "text": "",
+  "gag": "fly landed on the horn"
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "Meet Krog",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Viking passport card: name KROG, last wash: ICE AGE",
+  "text": "LAST WASH: ICE AGE",
+  "gag": "mock ID card"
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "Today he dresses",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth smirk, eyes side, hat horns, costume viking, extras dirt",
+  "desc": "Krog in the Viking costume, tiny label with arrow pointing at the helmet",
+  "text": "BOLD CHOICE",
+  "gag": ""
+ },
+ {
+  "k": "h03_3",
+  "seg": "h03",
+  "cue": "Today he learns",
+  "framing": "close",
+  "krog": "right arm chin, mouth o, eyes wide, brows raised, hat horns",
+  "desc": "Krog curious head tilted, small bubble with a soap bar",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "Wash?",
+  "framing": "wide",
+  "krog": "mouth o, eyes wide, brows worried, hat horns, extras dirt",
+  "desc": "Krog horrified, sweat drops, ?? above him",
+  "text": "??",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog afraid of water",
+  "framing": "medium",
+  "krog": "right arm hang, left arm shrug, mouth frown, eyes side, brows worried, hat horns, costume viking",
+  "desc": "Krog backs away from a single blue puddle with a sign WARNING WET",
+  "text": "WARNING: WET",
+  "gag": ""
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Here is the plan",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Checklist board with five empty boxes: LANGUAGE, GRAVES, MAKEUP, A MONK, A TWIST",
+  "text": "THE PLAN",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "and one very annoyed",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "English monk with scroll and a vein on his forehead, steam from the head",
+  "text": "ANNOYED MONK",
+  "gag": "steam"
+ },
+ {
+  "k": "h05_3",
+  "seg": "h05",
+  "cue": "a checklist you can steal",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Checkbox list on a board, hand reaches in to take it, a tiny thief mask",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h06_1",
+  "seg": "h06",
+  "cue": "Krog like steal",
+  "framing": "close",
+  "krog": "mouth grin, eyes side, brows raised, hat horns, extras dirt",
+  "desc": "Krog grins sneakily, carries a stolen board checklist and a rock",
+  "text": "",
+  "gag": "he stole the whole board"
+ },
+ {
+  "k": "h06_2",
+  "seg": "h06",
+  "cue": "Krog good at steal",
+  "framing": "medium",
+  "krog": "right arm thumb, mouth smirk, eyes normal, hat horns, costume viking",
+  "desc": "Krog holds a bag marked LOOT, tiny coin falling out",
+  "text": "LOOT: 1 ROCK",
+  "gag": "only loot is a rock"
+ },
+ {
+  "k": "m01_1",
+  "seg": "m01",
+  "cue": "But first, Krog",
+  "framing": "wide",
+  "krog": "right arm hang, mouth o, eyes wide, hat horns, costume viking",
+  "desc": "Narrator hand points at Krog's horned helmet, sweat drops",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "m01_2",
+  "seg": "m01",
+  "cue": "Vikings did not wear horned helmets",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Horned helmet with a huge red X over it",
+  "text": "NO HORNS",
+  "gag": ""
+ },
+ {
+  "k": "m01_3",
+  "seg": "m01",
+  "cue": "Wagner's operas in 1876",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Poster of opera with date 1876 and a horned helmet drawing",
+  "text": "WAGNER, 1876",
+  "gag": ""
+ },
+ {
+  "k": "m01_4",
+  "seg": "m01",
+  "cue": "The horns were theatre",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Horned helmet on a theatre prop table next to a paper sword",
+  "text": "PROP",
+  "gag": "it is a prop"
+ },
+ {
+  "k": "m02_1",
+  "seg": "m02",
+  "cue": "Horns not real?",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows worried, hat horns",
+  "desc": "Krog touching his horn, ?? above",
+  "text": "??",
+  "gag": ""
+ },
+ {
+  "k": "m02_2",
+  "seg": "m02",
+  "cue": "Krog cry little",
+  "framing": "wide",
+  "krog": "mouth frown, eyes closed, brows worried, hat none, costume viking",
+  "desc": "Krog crying one tiny tear into a puddle, round Viking helmet beside him",
+  "text": "1 TEAR",
+  "gag": ""
+ },
+ {
+  "k": "m03_1",
+  "seg": "m03",
+  "cue": "Yes, Krog",
+  "framing": "medium",
+  "krog": "right arm shrug, mouth flat, eyes normal, hat none, costume viking, extras dirt",
+  "desc": "Krog without helmet, round plain helmet held out to him by a hand",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "m03_2",
+  "seg": "m03",
+  "cue": "starting with the calendar",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Big wall calendar with seven days, Saturday circled",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s01_1",
+  "seg": "s01",
+  "cue": "In Old Norse",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Viking man figure and woman figure next to a runic stone, tiny longship",
+  "text": "OLD NORSE",
+  "gag": ""
+ },
+ {
+  "k": "s01_2",
+  "seg": "s01",
+  "cue": "laugardagr",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Handwritten word laugardagr with Saturday under it and arrow",
+  "text": "LAUGARDAGR = SATURDAY",
+  "gag": ""
+ },
+ {
+  "k": "s01_3",
+  "seg": "s01",
+  "cue": "washing day, or bath day",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Viking man figure in a wooden bathtub with a rubber duck",
+  "text": "BATH DAY",
+  "gag": "a rubber duck in the year 900"
+ },
+ {
+  "k": "s02_1",
+  "seg": "s02",
+  "cue": "Krog Saturday is Sit Day",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes normal, hat none, costume viking, extras dirt",
+  "desc": "Krog sits on his rock over a calendar with SIT DAY on all days",
+  "text": "SIT DAY",
+  "gag": ""
+ },
+ {
+  "k": "s02_2",
+  "seg": "s02",
+  "cue": "Krog win Saturday",
+  "framing": "wide",
+  "krog": "right arm fistUp, mouth grin, eyes normal, extras dirt",
+  "desc": "Krog with a cardboard medal, trophy marked SAT",
+  "text": "1ST: SAT",
+  "gag": ""
+ },
+ {
+  "k": "s03_1",
+  "seg": "s03",
+  "cue": "And the name survived",
+  "framing": "multi",
+  "krog": "none",
+  "desc": "Map of Scandinavia with three flags: Denmark, Norway, Sweden",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s03_2",
+  "seg": "s03",
+  "cue": "lørdag or lördag",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Two handwritten words side by side, lørdag and lördag, with a soap bar between",
+  "text": "LØRDAG / LÖRDAG",
+  "gag": ""
+ },
+ {
+  "k": "s03_3",
+  "seg": "s03",
+  "cue": "when he means Saturday",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Speech bubble with the word BATH DAY and a tiny shower head",
+  "text": "SAT = BATH DAY",
+  "gag": "everyone says it every week"
+ },
+ {
+  "k": "s04_1",
+  "seg": "s04",
+  "cue": "Krog have bath day too",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, costume viking, extras dirt",
+  "desc": "Krog proudly points at a calendar with a single day circled",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s04_2",
+  "seg": "s04",
+  "cue": "Never is day",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm shrug, mouth flat, eyes up",
+  "desc": "Calendar with NEVER written on a day that does not exist, ?? above",
+  "text": "??",
+  "gag": "calendar day invented"
+ },
+ {
+  "k": "c01_1",
+  "seg": "c01",
+  "cue": "Next proof: combs",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big handwritten title card COMBS with a large antler comb",
+  "text": "PROOF #2: COMBS",
+  "gag": ""
+ },
+ {
+  "k": "c01_2",
+  "seg": "c01",
+  "cue": "Antler combs, for men and for women",
+  "framing": "multi",
+  "krog": "none",
+  "desc": "Viking man and Viking woman figure side by side, each holding an antler comb",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c01_3",
+  "seg": "c01",
+  "cue": "carried on the belt",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Viking belt with a comb hanging off it like a keychain",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c02_1",
+  "seg": "c02",
+  "cue": "Krog have comb",
+  "framing": "medium",
+  "krog": "right arm point, mouth grin, eyes normal, costume viking, extras dirt",
+  "desc": "Krog holds up a huge comb proudly",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c02_2",
+  "seg": "c02",
+  "cue": "Krog use comb to scratch back",
+  "framing": "wide",
+  "krog": "right arm club, left arm hang, mouth o, eyes up, extras dirt",
+  "desc": "Krog reaches behind with the comb and scratches his back, stars of relief",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c03_1",
+  "seg": "c03",
+  "cue": "That is not what it is for",
+  "framing": "close",
+  "krog": "mouth flat, eyes side, brows worried",
+  "desc": "Krog caught, comb hidden behind head",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c03_2",
+  "seg": "c03",
+  "cue": "the way you check your phone",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Viking man figure admiring his hair in a mirror, small phone icon beside",
+  "text": "CHECKING HAIR: 9X/DAY",
+  "gag": "mock stat"
+ },
+ {
+  "k": "c04_1",
+  "seg": "c04",
+  "cue": "Krog hair have bird",
+  "framing": "close",
+  "krog": "right arm hang, mouth o, eyes up, brows raised, extras dirt",
+  "desc": "Krog with a bird nest in his hair, tiny bird looks out",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c04_2",
+  "seg": "c04",
+  "cue": "Bird not pay rent",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Rent notice nailed to the nest: 0 WORMS PAID",
+  "text": "RENT: 0 WORMS",
+  "gag": "bird skips rent"
+ },
+ {
+  "k": "k01_1",
+  "seg": "k01",
+  "cue": "It gets better",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Archaeologist cartoon figure holding up a tiny bag in a small trench, caption",
+  "text": "GRAVE FIND",
+  "gag": ""
+ },
+ {
+  "k": "k01_2",
+  "seg": "k01",
+  "cue": "Tiny ear spoons",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Tiny ear spoon with a gold glint, arrow labeled EAR",
+  "text": "EAR SPOON",
+  "gag": "ear spoon labeled twice"
+ },
+ {
+  "k": "k01_3",
+  "seg": "k01",
+  "cue": "nail cleaners",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Open leather pouch with tweezers, ear spoon and nail cleaner",
+  "text": "GROOMING KIT",
+  "gag": ""
+ },
+ {
+  "k": "k02_1",
+  "seg": "k02",
+  "cue": "Krog use ear spoon for soup",
+  "framing": "close",
+  "krog": "right arm point, mouth grin, eyes normal, extras dirt",
+  "desc": "Krog holds a tiny ear spoon over a huge bowl of soup",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "k02_2",
+  "seg": "k02",
+  "cue": "Soup good",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth o, eyes wide, brows raised",
+  "desc": "Krog slurps from the ear spoon, three drops of soup, hearts",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "k03_1",
+  "seg": "k03",
+  "cue": "Not for soup, Krog",
+  "framing": "close",
+  "krog": "right arm shrug, mouth frown, eyes side, brows worried, extras dirt",
+  "desc": "Hand points at the ear spoon, Krog looks guilty",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "k03_2",
+  "seg": "k03",
+  "cue": "carry his own bathroom",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Viking man with a belt hung with comb, tweezers and ear spoon, tiny bathroom door icon",
+  "text": "MOBILE BATHROOM",
+  "gag": "bathroom on a belt"
+ },
+ {
+  "k": "k04_1",
+  "seg": "k04",
+  "cue": "Krog clean nail",
+  "framing": "close",
+  "krog": "right arm point, mouth o, eyes squint, brows worried, extras dirt",
+  "desc": "Krog cleaning a fingernail with a nail cleaner, one fly leaves",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "k04_2",
+  "seg": "k04",
+  "cue": "Krog find old berry",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "One shriveled berry on the tip of the nail cleaner",
+  "text": "BERRY: 3 YEARS OLD",
+  "gag": "old berry"
+ },
+ {
+  "k": "k04_3",
+  "seg": "k04",
+  "cue": "Krog find lunch",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, hat none, costume viking",
+  "desc": "Krog eats the berry, thumbs up, 1 fly less around him",
+  "text": "FLIES: 3 -> 2",
+  "gag": "fly count drops"
+ },
+ {
+  "k": "l01_1",
+  "seg": "l01",
+  "cue": "strong lye soap",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Big soap bar with a skull-and-crossbones style warning: STRONG",
+  "text": "LYE SOAP: STRONG",
+  "gag": ""
+ },
+ {
+  "k": "l01_2",
+  "seg": "l01",
+  "cue": "bleached hair and beards blond",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Viking man with a dark beard becoming yellow half way, bucket with soap",
+  "text": "BEFORE / AFTER",
+  "gag": "half dark, half blond beard"
+ },
+ {
+  "k": "l01_3",
+  "seg": "l01",
+  "cue": "helped against lice",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Tiny lice running away carrying suitcases from a Viking head",
+  "text": "LICE: LEAVING",
+  "gag": ""
+ },
+ {
+  "k": "l02_1",
+  "seg": "l02",
+  "cue": "Krog hair now yellow",
+  "framing": "medium",
+  "krog": "right arm point, mouth grin, eyes normal, brows raised, costume viking",
+  "desc": "Krog with bright yellow hair, flies fewer",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "l02_2",
+  "seg": "l02",
+  "cue": "Krog look like sun",
+  "framing": "close",
+  "krog": "mouth grin, eyes closed, extras shades",
+  "desc": "Krog with shades, glow lines behind head",
+  "text": "",
+  "gag": "head is a sun"
+ },
+ {
+  "k": "l03_1",
+  "seg": "l03",
+  "cue": "al-Tartushi",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Arab traveller figure with a turban and notebook, small walking stick",
+  "text": "AL-TARTUSHI, 10TH C.",
+  "gag": ""
+ },
+ {
+  "k": "l03_2",
+  "seg": "l03",
+  "cue": "men and women there wore eye makeup",
+  "framing": "multi",
+  "krog": "none",
+  "desc": "Viking man and woman both with thick black eyeliner, notebook note: EYES!!",
+  "text": "EYE MAKEUP: BOTH",
+  "gag": "notebook scribbles"
+ },
+ {
+  "k": "l04_1",
+  "seg": "l04",
+  "cue": "Krog wear eye paint",
+  "framing": "close",
+  "krog": "mouth smirk, eyes wide, brows raised, extras none",
+  "desc": "Krog with thick black eyeliner, one eyelash flourish",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "l04_2",
+  "seg": "l04",
+  "cue": "Krog scary now",
+  "framing": "medium",
+  "krog": "right arm fistUp, mouth grin, eyes squint, brows angry, costume viking",
+  "desc": "Krog in round Viking helmet, axe up, eyeliner on",
+  "text": "SCARY",
+  "gag": ""
+ },
+ {
+  "k": "l04_3",
+  "seg": "l04",
+  "cue": "Krog also pretty",
+  "framing": "wide",
+  "krog": "right arm hang, mouth smirk, eyes normal, brows raised",
+  "desc": "Krog with hearts around his head and a bird flying by in love",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "l05_1",
+  "seg": "l05",
+  "cue": "horizontal grooves",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Close-up of a mouth with front teeth carrying horizontal lines like a barcode",
+  "text": "FILED GROOVES",
+  "gag": ""
+ },
+ {
+  "k": "l05_2",
+  "seg": "l05",
+  "cue": "Sweden and on Gotland",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Map of Scandinavia with two dots, Sweden and Gotland, each with a skull",
+  "text": "SWEDEN + GOTLAND",
+  "gag": ""
+ },
+ {
+  "k": "l05_3",
+  "seg": "l05",
+  "cue": "Nobody knows why",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Researcher cartoon with magnifying glass, ?? above",
+  "text": "WHY? NOBODY KNOWS",
+  "gag": "??"
+ },
+ {
+  "k": "l06_1",
+  "seg": "l06",
+  "cue": "Krog not file teeth",
+  "framing": "close",
+  "krog": "right arm hang, mouth open, eyes wide, brows worried",
+  "desc": "Krog showing teeth, hand holds a file, Krog shakes his head",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "l06_2",
+  "seg": "l06",
+  "cue": "Krog teeth already have grooves",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes small",
+  "desc": "Krog points into his mouth, tiny rocks stuck in the grooves",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e01_1",
+  "seg": "e01",
+  "cue": "An English chronicle",
+  "framing": "close",
+  "krog": "none",
+  "desc": "English monk at a desk with a quill, huge scroll running to the floor",
+  "text": "JOHN OF WALLINGFORD",
+  "gag": ""
+ },
+ {
+  "k": "e01_2",
+  "seg": "e01",
+  "cue": "combed their hair every day",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Three Danish men in a row all combing, each with a comb, list board",
+  "text": "COMB: DAILY",
+  "gag": ""
+ },
+ {
+  "k": "e01_3",
+  "seg": "e01",
+  "cue": "They bathed every Saturday",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Danish man in a bathtub, calendar Saturday circled, bubbles",
+  "text": "BATH: SATURDAY",
+  "gag": ""
+ },
+ {
+  "k": "e02_1",
+  "seg": "e02",
+  "cue": "This bad?",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows raised",
+  "desc": "Krog confused, ?? above, scroll in his hand",
+  "text": "??",
+  "gag": ""
+ },
+ {
+  "k": "e02_2",
+  "seg": "e02",
+  "cue": "This sound like good",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm shrug, mouth grin, eyes normal, costume viking",
+  "desc": "Krog thumbs up next to the monk's scroll labeled COMPLAINT",
+  "text": "COMPLAINT? SOUNDS GOOD",
+  "gag": "complaint reads like a CV"
+ },
+ {
+  "k": "e03_1",
+  "seg": "e03",
+  "cue": "The chronicler thought so too",
+  "framing": "close",
+  "krog": "none",
+  "desc": "English monk fuming with steam, a vein, a quill snapped in two",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e03_2",
+  "seg": "e03",
+  "cue": "win over English noblewomen",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Danish man with combed hair and an English noblewoman figure with hearts, English man in the background sulking",
+  "text": "NOBLEWOMEN: LOST",
+  "gag": "hearts for the wrong man"
+ },
+ {
+  "k": "e04_1",
+  "seg": "e04",
+  "cue": "So wash make girl like Krog",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows raised, extras dirt",
+  "desc": "Krog struck by an idea, lightbulb above",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e04_2",
+  "seg": "e04",
+  "cue": "Krog want bath now",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes wide, costume viking",
+  "desc": "Krog runs toward a wooden bathtub, sweat shed",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e05_1",
+  "seg": "e05",
+  "cue": "an Englishman wrote down",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "English monk writing furiously on scroll titled TOO CLEAN, UNFAIR",
+  "text": "TOO CLEAN. UNFAIR.",
+  "gag": ""
+ },
+ {
+  "k": "e05_2",
+  "seg": "e05",
+  "cue": "That was a complaint",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Stamp COMPLAINT approved with a small gold star",
+  "text": "COMPLAINT: ACCEPTED",
+  "gag": "stamp"
+ },
+ {
+  "k": "t01_1",
+  "seg": "t01",
+  "cue": "Now the honest part",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card THE HONEST PART with a magnifying glass",
+  "text": "THE TWIST",
+  "gag": ""
+ },
+ {
+  "k": "t01_2",
+  "seg": "t01",
+  "cue": "met Scandinavian traders",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Longboat on a river with traders, Arab traveller waving from the bank, label VOLGA",
+  "text": "RIVER VOLGA",
+  "gag": ""
+ },
+ {
+  "k": "t01_3",
+  "seg": "t01",
+  "cue": "And he called them filthy",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Arab traveller holding his nose, flies, thought bubble with a dirty trader",
+  "text": "FILTHY",
+  "gag": "two flies"
+ },
+ {
+  "k": "t02_1",
+  "seg": "t02",
+  "cue": "Vikings dirty?",
+  "framing": "medium",
+  "krog": "mouth o, eyes wide, brows raised, extras none",
+  "desc": "Krog gasps, hands up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t02_2",
+  "seg": "t02",
+  "cue": "Krog feel better",
+  "framing": "close",
+  "krog": "right arm thumb, mouth grin, eyes closed, costume viking",
+  "desc": "Krog relieved, relaxed, a single small sparkle",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t03_1",
+  "seg": "t03",
+  "cue": "Every morning a servant",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Servant walking with a huge bowl toward a row of men",
+  "text": "SERVANT: 1 BOWL",
+  "gag": ""
+ },
+ {
+  "k": "t03_2",
+  "seg": "t03",
+  "cue": "blew his nose, and spat in it",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Rus man blowing his nose over the bowl, steam lines",
+  "text": "",
+  "gag": "bubbles"
+ },
+ {
+  "k": "t03_3",
+  "seg": "t03",
+  "cue": "the bowl went to the next man",
+  "framing": "multi",
+  "krog": "none",
+  "desc": "Four men in a line, the bowl passed along, water turns darker with each man",
+  "text": "BOWL USERS: 4",
+  "gag": "water darkens"
+ },
+ {
+  "k": "t04_1",
+  "seg": "t04",
+  "cue": "Ew",
+  "framing": "close",
+  "krog": "right arm hang, mouth frown, eyes squint, brows angry, costume viking",
+  "desc": "Krog disgusted, stink lines",
+  "text": "EW",
+  "gag": ""
+ },
+ {
+  "k": "t04_2",
+  "seg": "t04",
+  "cue": "Krog want own bowl",
+  "framing": "medium",
+  "krog": "right arm point, left arm shrug, mouth open, eyes wide, brows worried",
+  "desc": "Krog hugging his own tiny bowl",
+  "text": "MY BOWL",
+  "gag": ""
+ },
+ {
+  "k": "t05_1",
+  "seg": "t05",
+  "cue": "tall as date palms",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Giant Rus man next to a date palm, the man the same height",
+  "text": "TALL AS DATE PALMS",
+  "gag": ""
+ },
+ {
+  "k": "t05_2",
+  "seg": "t05",
+  "cue": "gross for us",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Split scene: left, a Viking washing in a bowl; right, a modern shower, both with labels",
+  "text": "900s: CLEAN / NOW: GROSS",
+  "gag": "labels flip meaning"
+ },
+ {
+  "k": "t05_3",
+  "seg": "t05",
+  "cue": "The routine was the point",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Handwritten line on a calendar with Saturday soap bar icons",
+  "text": "THE ROUTINE WAS THE POINT",
+  "gag": ""
+ },
+ {
+  "k": "x01_1",
+  "seg": "x01",
+  "cue": "Wash at least weekly",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Calendar with a soap bar and a checkmark on Saturday",
+  "text": "WASH: WEEKLY",
+  "gag": ""
+ },
+ {
+  "k": "x01_2",
+  "seg": "x01",
+  "cue": "Comb daily",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Antler comb with a checkmark and a sun",
+  "text": "COMB: DAILY",
+  "gag": ""
+ },
+ {
+  "k": "x01_3",
+  "seg": "x01",
+  "cue": "Wear clean clothes",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Folded clean tunic with a checkmark",
+  "text": "CLEAN CLOTHES",
+  "gag": ""
+ },
+ {
+  "k": "x01_4",
+  "seg": "x01",
+  "cue": "small grooming tools",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Open pouch with tweezers, ear spoon, nail cleaner and a checkmark",
+  "text": "SMALL TOOLS",
+  "gag": ""
+ },
+ {
+  "k": "x02_1",
+  "seg": "x02",
+  "cue": "Krog do all",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, costume viking",
+  "desc": "Krog proud next to a checklist with all four boxes ticked",
+  "text": "4/4",
+  "gag": ""
+ },
+ {
+  "k": "x02_2",
+  "seg": "x02",
+  "cue": "Krog wash",
+  "framing": "close",
+  "krog": "mouth grin, eyes closed, brows normal",
+  "desc": "Krog scrubbing his face, bubbles",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x02_3",
+  "seg": "x02",
+  "cue": "Krog new Krog",
+  "framing": "wide",
+  "krog": "right arm thumb, mouth smirk, eyes normal, extras shades",
+  "desc": "Clean Krog with sparkles, shades, perfect hair, comb in the belt, no flies",
+  "text": "FLIES: 0",
+  "gag": "sparkle everywhere"
+ },
+ {
+  "k": "x03_1",
+  "seg": "x03",
+  "cue": "complained about",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "English monk grumbling over a scroll marked COMPLAINT, steam",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x03_2",
+  "seg": "x03",
+  "cue": "more attractive",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Mock UI bar: ATTRACTIVENESS 100%",
+  "text": "ATTRACTIVENESS: 100%",
+  "gag": "mock UI meter"
+ },
+ {
+  "k": "x03_3",
+  "seg": "x03",
+  "cue": "That is not a bug",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Two signs next to a Viking man: BUG crossed out, FEATURE circled",
+  "text": "FEATURE",
+  "gag": "one label crossed out"
+ },
+ {
+  "k": "x04_1",
+  "seg": "x04",
+  "cue": "Krog feature now",
+  "framing": "close",
+  "krog": "right arm point, mouth smirk, eyes wide, extras shades, hearts",
+  "desc": "Clean Krog with shades, hearts, small sparkle",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "x04_2",
+  "seg": "x04",
+  "cue": "Krog feature now",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm fistUp, mouth grin, eyes normal, costume viking, hat viking",
+  "desc": "Krog in round Viking helmet, glowing, comb on his belt",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "z01_1",
+  "seg": "z01",
+  "cue": "If you liked this",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Subscribe button with a bell and a soap bar logo",
+  "text": "SUBSCRIBE",
+  "gag": ""
+ },
+ {
+  "k": "z01_2",
+  "seg": "z01",
+  "cue": "what else history lied",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Giant question mark next to a closed history book, a sneaky smile on the book",
+  "text": "",
+  "gag": "the book looks guilty"
+ },
+ {
+  "k": "z02_1",
+  "seg": "z02",
+  "cue": "Krog subscribe",
+  "framing": "close",
+  "krog": "mouth grin, eyes normal, brows raised, hat viking, extras shades",
+  "desc": "Krog pressing a huge button with his thumb",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "z02_2",
+  "seg": "z02",
+  "cue": "Krog also keep bowl",
+  "framing": "medium",
+  "krog": "right arm hang, mouth smirk, eyes side, hat viking, costume viking",
+  "desc": "Krog hugs a wooden bowl labeled MY BOWL",
+  "text": "MY BOWL",
+  "gag": ""
+ },
+ {
+  "k": "z02_3",
+  "seg": "z02",
+  "cue": "Krog not share bowl",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Bowl with sign DO NOT SHARE and a tiny spit warning",
+  "text": "DO NOT SHARE",
+  "gag": "sign taped on bowl"
+ },
+ {
+  "k": "z03_1",
+  "seg": "z03",
+  "cue": "Stay Krog",
+  "framing": "medium",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, hat viking, costume viking, extras shades",
+  "desc": "Clean Krog waving goodbye next to the longship, hearts and sparkle",
+  "text": "STAY KROG",
+  "gag": ""
+ }
+]

@@ -126,9 +126,9 @@ export const Rock: React.FC<{s?: number; label?: string}> = ({s = 1, label}) => 
 );
 
 // generic Roman: bean body, round head. kind changes outfit.
-export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine';
+export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine' | 'viking' | 'vikingWoman' | 'monk' | 'traveller' | 'modern';
 export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'; run?: boolean}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down', run}) => {
-	const toga = kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
+	const toga = kind === 'viking' ? '#3F6E8C' : kind === 'vikingWoman' ? '#4E8A55' : kind === 'monk' ? '#6B4A2E' : kind === 'traveller' ? '#F3EBD3' : kind === 'modern' ? '#9AA3AA' : kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
 	const s = h / 300;
 	const ex = (x: number) => {
 		if (eyes === 'x') return <path d={`M${x - 9},104 l18,18 M${x + 9},104 l-18,18`} stroke={INK} strokeWidth={6} />;
@@ -193,6 +193,37 @@ export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'screa
 						<path d="M60,62 C70,20 130,20 140,62" fill={kind === 'general2' ? '#2D6CC0' : '#C8202A'} stroke={INK} strokeWidth={6} />
 					</g>
 				)}
+				{kind === 'viking' && (
+					<g>
+						<rect x={60} y={226} width={80} height={12} rx={4} fill="#6B4226" stroke={INK} strokeWidth={4} />
+						<path d="M64,160 C62,208 138,208 136,160 C126,178 74,178 64,160 Z" fill="#E8C35A" stroke={INK} strokeWidth={5} />
+						<path d="M46,104 C40,40 160,40 154,104 Z" fill="#9AA3AA" stroke={INK} strokeWidth={6} />
+						<path d="M94,96 L106,96 L104,132 L96,132 Z" fill="#9AA3AA" stroke={INK} strokeWidth={4} />
+					</g>
+				)}
+				{kind === 'vikingWoman' && (
+					<g>
+						<path d="M48,120 C40,50 160,50 152,120 C146,90 54,90 48,120 Z" fill="#E8C35A" stroke={INK} strokeWidth={6} />
+						<path d="M50,110 C36,150 40,200 52,230 M150,110 C164,150 160,200 148,230" fill="none" stroke={INK} strokeWidth={22} />
+						<path d="M50,110 C36,150 40,200 52,230 M150,110 C164,150 160,200 148,230" fill="none" stroke="#E8C35A" strokeWidth={12} strokeDasharray="12 5" />
+						<circle cx={70} cy={196} r={9} fill="#C8A23A" stroke={INK} strokeWidth={4} />
+						<circle cx={130} cy={196} r={9} fill="#C8A23A" stroke={INK} strokeWidth={4} />
+					</g>
+				)}
+				{kind === 'monk' && (
+					<g>
+						<path d="M46,112 C46,76 70,60 100,60 C130,60 154,76 154,112" fill="none" stroke="#6B4A2E" strokeWidth={18} /><ellipse cx={100} cy={64} rx={30} ry={9} fill={F.skin} stroke={INK} strokeWidth={4} />
+						<rect x={64} y={226} width={72} height={8} rx={4} fill={F.bone} stroke={INK} strokeWidth={3} />
+					</g>
+				)}
+				{kind === 'traveller' && (
+					<g>
+						<path d="M42,96 C36,40 164,40 158,96 C140,84 60,84 42,96 Z" fill="#FFFFFF" stroke={INK} strokeWidth={6} />
+						<path d="M60,70 C90,58 120,58 150,74" fill="none" stroke={INK} strokeWidth={4} />
+						<path d="M68,166 C74,214 126,214 132,166 C118,180 82,180 68,166 Z" fill="#3A2A1E" stroke={INK} strokeWidth={5} />
+					</g>
+				)}
+				{kind === 'modern' && <path d="M48,96 C40,46 160,46 152,96 C130,76 70,76 48,96 Z" fill="#3A2A1E" stroke={INK} strokeWidth={6} />}
 				{kind === 'barbarian' && <path d="M46,100 C40,40 160,40 154,100 L140,84 L128,98 L114,80 L100,96 L86,80 L72,98 L60,84 Z" fill="#B07A45" stroke={INK} strokeWidth={6} />}
 				{kind === 'barbarian' && <path d="M70,150 C80,190 120,190 130,150" fill="#B07A45" stroke={INK} strokeWidth={5} />}
 				{(kind === 'historian' || kind === 'senator') && <path d="M50,80 C60,40 140,40 150,80" fill="#E8E8E8" stroke={INK} strokeWidth={6} />}
