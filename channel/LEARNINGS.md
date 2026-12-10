@@ -30,3 +30,18 @@
   - Small objects under large foreground objects (bench press under the bus) need a tighter shot.
   - The end card needs a push-in on the hero.
 - Delivery: re-encode the master (670 MB) to 3.4 Mbit/s (~94 MB) so it fits under GitHub's 100 MB limit.
+
+## Overnight loop video 04 (shrink pilot, R1–R22)
+- Setup: 1 persistent builder agent plus a FRESH critic agent every round (frame sheets at 4 fps + 12 fps preview), with fixed numerical rules (RULES.md). Without fixed rules the critics flip-flop between contradictory targets.
+- Biggest gains:
+  - Structure (cut rate ~2 s, coverage) and faces visible in every beat.
+  - Reusable helpers instead of per-shot patches: liftBeat, the idle layer, the HUD counter.
+  - Gag anatomy: hop → anticipation 6 f → arc → squash → overshoot → settle → ≥12 f hold → surprise beat.
+- Hero colours (white head, yellow tuft) get their OWN toon step. Global look passes must not touch them. Plus a head fill of about 0.4 from the camera side.
+- Night reads only through 3 things together: no sun shaft, a dark blue window, and a warm lamp point light on the face.
+- Never blur a face (no rack focus away from the hero).
+- When a fix doesn't show in the render after 3 rounds, look for hidden automatic logic (keepTuft auto-framing). Builder reports ≠ render: check stills every 2 f around the cut.
+- Every gag fix creates continuity duties in the NEXT shot (pose, prop position, tuft).
+- Card numbers must match what is shown (icons ×1…×4 instead of a counter on a constant weight).
+- Check my own design rules after every look change; the critic doesn't catch everything (grey head in R9 and R15).
+- Filter critic demands against hard limits (VO end, stretch cap) before forwarding them.
