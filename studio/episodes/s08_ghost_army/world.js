@@ -475,34 +475,34 @@ function finaleCyc(t) { [CY.bike1, CY.bike2].forEach((b, i) => { b.position.set(
   CY.cyc1.position.set(-2.7, 0, -5.2); CY.cyc2.position.set(.8, 0, -5.5); CY.bike1.position.set(-3.2, 0, -5.0); CY.bike2.position.set(1.3, 0, -5.4); }
 // 25) "Turns out the Americans really were very strong." — callback: the guard alone holds the tank overhead.
 shot(K.turns - .12, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
+  reset(t, 'morning', [-1, 0, -5]); finaleCyc(t);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.really ? 'determined' : t < K.strong2 ? 'smug' : 'proud', pose: 'raise', gaze: 'D', hop: { t0: K.strong2, h: .03 }, shake: { t0: K.turns, t1: K.really, amp: .006 } });
   CY.liftTank.userData.ao.visible = false; CY.liftTank.position.set(-1, 1.62 + Math.sin(t * 3) * .05, -6.9); CY.liftTank.rotation.set(Math.sin(t * 1.9) * .025, .1, Math.sin(t * 2.4) * .035);
   act(CY.cyc1, t, { expr: t < K.strong2 ? 'shocked' : 'dizzy', pose: 'cheeks', gaze: 'U', shake: { t0: K.really, t1: K.really + .6, amp: .01 } }); act(CY.cyc2, t, { expr: t < K.very ? 'surprised' : 'excited', pose: t < K.strong2 ? 'idle' : 'raise', pump: { hz: 2 }, gaze: 'U' });
   const rig = dollyS({ pos: [-1.2, 1.05, 2.3], look: [-1, 1.95, -6.5], fov: 62 }, 1.16, 2.6);
-  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.2, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .64 * 1920 - h * .64, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...DAY_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
+  runCam(rig, T, [CY.guard, CY.cyc1, CY.cyc2], { x: [.06, .94], y: [.1, .74], maxFov: 66, extra: [V(-1, 3.3, -6.9)], extraW: 1 }); { const z = 1.2, w = 1080 / z, h = 1920 / z; cam.setViewOffset(1080, 1920, .5 * 1080 - w * .5, .64 * 1920 - h * .64, w, h); } post(t, 'end1'); return { focus: 8.4, fx: { ...MORN_FX, dof: { farK: .25, nearK: 1.6, maxBlur: 6 } } };
 }, { name: 'end1' });
 
 // 26) "Just not the tanks." — PSSSH: the tank deflates and flops over him like a blanket. Hold.
 shot(K.just - .1, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t);
+  reset(t, 'morning', [-1, 0, -5]); finaleCyc(t);
   CY.liftTank.userData.ao.visible = false; const x8 = clamp((t - K.not + .05) / .9), k = x8 < .65 ? 1 - .92 * ease(x8 / .65) : .08 - .08 * bounce((x8 - .65) / .35); CY.liftTank.userData.inflate(Math.max(.06, k)); if (t < K.not - .05) CY.liftTank.userData.wobble(t, K.not - .4, 1.6);
   const wob = (1 - k) * Math.sin((t - K.not) * 18) * Math.exp(-Math.max(0, t - K.not - .3) * 3) * .06, sc = lerp(.13, 1, Math.pow(k, .7)), land = t - (K.not + .62), sq = land > 0 && land < .4 ? 1 + .35 * Math.sin(land / .4 * PI) * (1 - land / .4) : 1;
   CY.liftTank.scale.set(sc * sq, sc / sq, sc * sq); CY.liftTank.position.set(-1, lerp(2.12, 1.62, Math.sqrt(k)), lerp(-6.45, -6.55, k)); CY.liftTank.rotation.set(wob + (1 - k) * .8, .1, -wob * .8 + (1 - k) * .08);
   CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not ? 'proud' : t < K.not + .62 ? 'surprised' : 'worried', pose: t < K.not + .2 ? 'raise' : 'shrug', hop: { t0: K.not + .62, h: -.03 }, gaze: 'U', shake: { t0: K.not, t1: K.not + .5, amp: .015 } });
   act(CY.cyc1, t, { expr: t < K.not ? 'shocked' : 'laugh', pose: t < K.not ? 'cheeks' : 'laugh', laugh: { t0: K.not + .3, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not ? 'surprised' : 'laugh', pose: t < K.not ? 'idle' : 'laugh', laugh: { t0: K.not + .4, t1: DUR } });
   const rig = DR.arcMove({ pos: [-.6, 1.15, -.2], look: [-1, 1.8, -6.4], fov: 56 }, { pos: [-.8, 1.75, -2.4], look: [-1, 1.6, -6.4], fov: 50 }, { arc: 0, rise: 0, dur: K.not - K.just + .5 });
-  runCam(rig, T, [CY.guard], { x: [.12, .88], y: [.08, .74] }, t, { t0: K.not, amount: .1 }); post(t, 'end2'); return { focus: 4.4, fx: DAY_FX };
+  runCam(rig, T, [CY.guard], { x: [.12, .88], y: [.08, .74] }, t, { t0: K.not, amount: .1 }); post(t, 'end2'); return { focus: 4.4, fx: MORN_FX };
 }, { name: 'end2' });
 
 // 27) final beat: the cyclists laugh (guard in his rubber tutu behind them)
 shot(K.not + .95, (T, t) => {
-  reset(t, 'day', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); CY.liftTank.scale.set(.15, .3, .15); CY.liftTank.position.set(-1, 1.84, -6.35); CY.liftTank.rotation.set(1.0, .69, .2, 'YXZ');
-  CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not + 1.2 ? 'worried' : 'happy', pose: t < K.not + 1.2 ? 'shrug' : 'idle', gaze: 'U' });
+  reset(t, 'morning', [-1, 0, -5]); finaleCyc(t); CY.liftTank.userData.ao.visible = false; CY.liftTank.userData.inflate(.06); { const q = t - (K.not + 1.55), sq = q > 0 && q < .3 ? 1 - .35 * Math.sin(q / .3 * PI) : 1; CY.liftTank.scale.set(.15 * (2 - sq), .3 * sq, .15 * (2 - sq)); } CY.liftTank.position.set(-1, 1.84, -6.35); CY.liftTank.rotation.set(1.0, .69, .2, 'YXZ');
+  CY.guard.position.set(-1, 0, -6.5); act(CY.guard, t, { expr: t < K.not + 1.2 ? 'worried' : t < K.not + 1.55 ? 'happy' : 'laugh', pose: t < K.not + 1.2 ? 'shrug' : t < K.not + 1.55 ? 'idle' : 'laugh', gaze: 'U', hop: { t0: K.not + 1.55, h: .04 }, laugh: { t0: K.not + 1.6, t1: DUR } });
   act(CY.cyc1, t, { expr: t < K.not + 1.0 ? 'shocked' : 'laugh', pose: t < K.not + 1.0 ? 'cheeks' : 'laugh', laugh: { t0: K.not + 1.0, t1: DUR } }); act(CY.cyc2, t, { expr: t < K.not + 1.05 ? 'surprised' : 'laugh', pose: t < K.not + 1.05 ? 'idle' : 'laugh', laugh: { t0: K.not + 1.05, t1: DUR }, hop: { t0: K.not + 1.05, h: .04 } });
   CY.cyc1.position.set(-2.25, 0, -5.3); CY.cyc2.position.set(.75, 0, -5.4); CY.bike1.visible = CY.bike2.visible = false;
   const rig = dollyS({ pos: [2.4, 1.25, -1.6], look: [-1.1, 1.15, -5.8], fov: 54 }, 1.1, 1.4);
-  runCam(rig, T, [CY.cyc1, CY.cyc2, CY.guard], { x: [.16, .84], y: [.1, .72], maxFov: 64 }); post(t, 'end3'); return { focus: 4, fx: DAY_FX };
+  runCam(rig, T, [CY.cyc1, CY.cyc2, CY.guard], { x: [.16, .84], y: [.1, .72], maxFov: 64 }); post(t, 'end3'); return { focus: 4, fx: MORN_FX };
 }, { name: 'end3' });
 
 shots.sort((a, b) => a.start - b.start);

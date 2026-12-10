@@ -42,7 +42,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     if (kind === 'night') { for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(255,255,${220 + r() * 35},${.3 + r() * .7})`; const y = r() * h * .46; c.fillRect(r() * w, y, r() < .1 ? 2.4 : 1.3, r() < .1 ? 2.4 : 1.3); }
       const mx = w * .62, my = h * .2; const mg = c.createRadialGradient(mx, my, 4, mx, my, 90); mg.addColorStop(0, 'rgba(230,235,255,.9)'); mg.addColorStop(.2, 'rgba(180,200,255,.35)'); mg.addColorStop(1, 'rgba(120,140,220,0)'); c.fillStyle = mg; c.fillRect(mx - 100, my - 100, 200, 200);
       c.fillStyle = '#F4F2E4'; c.beginPath(); c.arc(mx, my, 16, 0, TAU); c.fill(); c.fillStyle = 'rgba(180,180,170,.5)'; c.beginPath(); c.arc(mx - 5, my - 3, 4, 0, TAU); c.arc(mx + 6, my + 5, 3, 0, TAU); c.fill(); }
-    else { const sx = kind === 'day' ? w * .3 : kind === 'dusk' ? w * .82 : w * .12, sy = kind === 'day' ? h * .14 : h * .43; const sg = c.createRadialGradient(sx, sy, 2, sx, sy, kind === 'day' ? 90 : 220); sg.addColorStop(0, 'rgba(255,248,220,1)'); sg.addColorStop(.07, 'rgba(255,240,200,.8)'); sg.addColorStop(.3, 'rgba(255,200,140,.35)'); sg.addColorStop(1, 'rgba(255,190,130,0)'); c.fillStyle = sg; c.fillRect(0, 0, w, h * .5);
+    else { const sx = kind === 'day' ? w * .3 : kind === 'dusk' ? w * .82 : kind === 'dawn' ? w * .5 : w * .12, sy = kind === 'day' ? h * .14 : h * .43; const sg = c.createRadialGradient(sx, sy, 2, sx, sy, kind === 'day' ? 90 : 220); sg.addColorStop(0, 'rgba(255,248,220,1)'); sg.addColorStop(.07, 'rgba(255,240,200,.8)'); sg.addColorStop(.3, 'rgba(255,200,140,.35)'); sg.addColorStop(1, 'rgba(255,190,130,0)'); c.fillStyle = sg; c.fillRect(0, 0, w, h * .5);
       // painted cumulus (refs: big readable cloud forms, lit top / shaded base)
       for (let i = 0; i < (kind === 'day' ? 9 : 7); i++) { const cx = r() * w, cy = h * (.22 + r() * .2), cw = 26 + r() * 46; for (let k = 0; k < 6; k++) { const px = cx + (k - 3) * cw * .3 + r() * 20, py = cy - Math.sin(k / 5 * PI) * cw * .25, pr = cw * (.25 + r() * .2);
         c.fillStyle = kind === 'day' ? 'rgba(255,255,255,.92)' : kind === 'dusk' ? 'rgba(255,190,170,.8)' : 'rgba(255,220,210,.85)'; c.beginPath(); c.arc(px, py, pr, 0, TAU); c.fill(); }
@@ -77,8 +77,8 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   for (const [x, z] of [[-12, 14], [-50, -12], [40, -48], [-8, -52]]) put(country, MI.haystack({ r: 1.4 }), x, 0, z);
   MI.fence(country, [-34, 10], [-12, 10]); MI.fence(country, [-12, 10], [-12, 28]);
   // north skyline behind the finale/cheer field: red-roof barn, haystacks, fence line, a village steeple in the trees
-  put(country, MI.farmhouse({ w: 9, d: 6, floors: 1, wall: '#C8B08A', roof: '#A8442E' }), 9, 0, -42, -.25);
-  for (const [x, z] of [[-7, -27], [14, -31], [3, -36]]) put(country, MI.haystack({ r: 1.2 }), x, 0, z);
+  put(country, MI.farmhouse({ w: 9, d: 6, floors: 1, wall: '#C8B08A', roof: '#A8442E' }), -2, 0, -47, -.15);
+  for (const [x, z] of [[-7, -27], [-15, -33], [3, -36]]) put(country, MI.haystack({ r: 1.2 }), x, 0, z);
   MI.fence(country, [-16, -21.5], [6, -21.5]);
   { const st = new THREE.Group(); st.position.set(30, 0, -84); country.add(st); const sm = MF('#D4C8B0'); Bx(st, 3.4, 13, 3.4, sm, 0, 6.5, 0); Bx(st, 8, 6, 10, sm, 0, 3, 6); mesh(st, new THREE.ConeGeometry(2.6, 7, 4), MF('#5A4A54'), 0, 16.5, 0).rotation.y = PI / 4; }
   // pump + cart by the farm, a bike against the wall
