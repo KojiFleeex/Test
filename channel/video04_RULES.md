@@ -8,3 +8,7 @@
 - Arm stretch during lifts: max 115-130 %, elbows bend, hands visible.
 - Time of day must read: night = blue + lamp light, morning = warm sun shaft.
 - Continuity: same materials for the same location in every shot.
+- Props released from a hand need a physics beat (drop 4 f, bounce ~3 cm 3 f, settle). Props never appear from nowhere: establish them, then 6 f reach.
+- 2D face cards (dog etc.) stay within +-15 deg of the camera axis (yaw them toward the camera).
+- The day/height counter is on screen in every shot from Day 0 on.
+- Shadows: no acne/banding (bias ~-0.0005, normalBias ~0.02, map 2048).

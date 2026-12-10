@@ -9,6 +9,7 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 3 | 02:55 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5+** |
 | 4 | 02:13 | 5 | 6 | 5 | 6 | 5 | 5 | 6 | 6 | **5** |
 | 5 | 02:36 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
+| 6 | 03:09 | 5 | 6 | 5 | 6 | 5 | 6 | 6 | 6 | **5** |
 
 ## Round 1: main criticisms
 - Toaster lift: no hand contact and no anticipation.
@@ -45,3 +46,10 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 - The scale ladder (cereal box, toaster, fruit bowl in one shot) makes the shrinking readable: world building +1.
 - The critiques kept contradicting each other (cards 56 % → 35 %), so the overall score stagnated. There is now a fixed rule book (`video04_RULES.md`) with number ranges that both the builder and the critic follow.
 - A lift has to happen on screen: anticipation, push, overshoot. Arm stretch of at most 130 %, with bent elbows.
+
+## Round 6: Learning
+- Light has stayed at 5 since round 1, our weakest constant. Next push: a lighting plan per location (key:fill 3:1, rim light on the silhouette, motivated sources, visible sun shafts).
+- Physics continuity:
+  - A released prop needs a fall/bounce beat.
+  - Props never appear out of nowhere.
+- The toaster can't be lifted overhead with Zed's short arms, so it's carried on the shoulder instead (decided by me).
