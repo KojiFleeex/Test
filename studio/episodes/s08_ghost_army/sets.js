@@ -77,7 +77,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   CO.tents = [put(cg, MI.tent({ w: 4.4, d: 5.5, h: 2.8 }), 8, 0, -6, .1), put(cg, MI.tent({ w: 4, d: 5, h: 2.6, color: '#6E6E44' }), 14, 0, -1, -.3), put(cg, MI.tent({ w: 5, d: 6, h: 3 }), 3, 0, -13, .2)];
   CO.easels = [put(cg, MI.easel({ art: 'tank' }), -3.2, 0, 1.2, .5), put(cg, MI.easel({ art: 'sun' }), 1.6, 0, 2.6, -.4)];
   CO.compressor = put(cg, MI.compressor(), -6.5, 0, -2.5, .4);
-  CO.popTruck = put(cg, MI.truck(), -16, 0, -8.5, .5); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -6.5, 0, -9.5, -.3);
+  CO.popTruck = put(cg, MI.truck(), -14.5, 0, -2.0, .9); CO.popCannon = put(cg, MI.cannon({ inflatable: true }), -8.2, 0, -7.2, -.5);
   CO.inflTank = put(cg, MI.sherman({ inflatable: true, num: 'B-12' }), -11, 0, -5.5, .25);
   MI.hose(cg, [[-6.1, .9, -2.4], [-7.5, .1, -3.0], [-9, .1, -4.2], [-11.5, .6, -4.6]]);
   for (let i = 0; i < 7; i++) put(cg, MI.crate({ text: ['RUBBER', 'PAINT', 'TANK M4 (1)', 'RATIONS'][i % 4] }), 10 + (i % 3) * .85, (Math.floor(i / 3)) * .6, 4 + (i % 2) * .3, (i * .37) % .6);
@@ -109,8 +109,8 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   // nature dressing
   const busy = (x, z) => onRoad(x, z) || Math.abs(z) < 4.2 || (x > CAMP[0] - 16 && x < CAMP[0] + 22 && z < CAMP[2] + 10 && z > CAMP[2] - 18);
   function onRoad(x, z) { return Math.abs(z) < 2.6; }
-  N.grass(country, { area: [-110, -70, 110, 50], n: 16000, y: Y, exclude: (x, z) => onRoad(x, z) || (Math.abs(x - LIFT[0]) < 4.5 && Math.abs(z - LIFT[2]) < 4), h: [.28, .55] });
-  N.grass(country, { area: [-14, -8, 14, 2.6], n: 2600, y: Y, exclude: (x, z) => onRoad(x, z), h: [.25, .5] });   // dense verge at the hero spot (foreground framing)
+  N.grass(country, { area: [-110, -70, 110, 50], n: 16000, y: Y, exclude: (x, z) => onRoad(x, z) || (Math.abs(x - LIFT[0]) < 4.5 && Math.abs(z - LIFT[2]) < 4) || (x > -6 && x < 4 && z > -13 && z < -2.8 && Math.hypot(x + 2, z + 3.9) < 3.2), h: [.28, .55] });
+  N.grass(country, { area: [-14, -8, 14, 2.6], n: 2600, y: Y, exclude: (x, z) => onRoad(x, z) || Math.hypot(x + 2, z + 3.9) < 3.2, h: [.25, .5] });   // dense verge at the hero spot (foreground framing)
   N.flowers(country, { area: [-90, -60, 90, 40], n: 900, y: Y, exclude: busy });
   MI.poppies(country, { area: [-60, -12, 60, 12], n: 700, y: Y, exclude: onRoad, sd: 9 });
   MI.poppies(country, { area: [-70, -60, 55, -8], n: 900, y: Y, exclude: busy, sd: 11 });
@@ -129,11 +129,12 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
   const CY = {};
   CY.cyc1 = person(country, 22, .5, 'cyclist1', { h: 1.7 }); CY.cyc2 = person(country, 24, -.6, 'cyclist2', { h: 1.76 });
   CY.bike1 = put(country, MI.bicycle({ color: '#2A4A8A' }), 22, 0, .5, PI); CY.bike2 = put(country, MI.bicycle({ color: '#8A2A2A' }), 24, 0, -.6, PI);
-  CY.lifters = [[-3.0, -8.4], [1.2, -8.2], [-3.4, -10.8], [.8, -10.9]].map(([x, z], i) => person(country, x, z, ['gi1', 'gi2', 'gi4', 'gi3'][i], { h: 1.74 + (i % 2) * .06 }));
+  CY.lifters = [[-3.5, -8.9], [1.5, -8.8], [-3.2, -10.2], [1.2, -10.1]].map(([x, z], i) => person(country, x, z, ['gi1', 'gi2', 'gi4', 'gi3'][i], { h: 1.74 + (i % 2) * .06 }));
   CY.liftTank = put(country, MI.sherman({ inflatable: true, num: 'A-7' }), LIFT[0], 2.05, LIFT[2], .08);
   CY.guard = person(country, 4.6, -2.0, 'guard', { h: 1.82 });
   CY.painter = person(cg, -3.8, 2.3, 'painter'); CY.designer = person(cg, -9.2, -3.6, 'designer'); CY.sketcher = person(cg, 2.4, 3.6, 'gi3');
   CY.sarge = person(country, -14, -14.5, 'sarge', { h: 1.86 });
+  CY.rows = [...crowd(core, cg, { n: 7, line: [-1, 3, -11, -5, .3], roles: ['gi1', 'gi2', 'gi4', 'gi3'], h: [1.7, 1.86], seed: 21, prefix: 'rowA' }), ...crowd(core, cg, { n: 7, line: [-3, 5.5, -13, -2.5, .3], roles: ['gi2', 'gi4', 'gi1', 'painter'], h: [1.7, 1.86], seed: 22, prefix: 'rowB' })];
   CY.campers = crowd(core, cg, { n: 7, area: [-4, -9, 12, 0], roles: ['gi1', 'gi2', 'gi4', 'gi3', 'painter'], h: [1.68, 1.86], seed: 8, prefix: 'camp' });
   CY.armyGIs = crowd(core, ag, { n: 8, area: [-26, -20, 28, 14], roles: ['gi1', 'gi2', 'gi4', 'gi3'], h: [1.7, 1.86], seed: 9, prefix: 'army' });
   CY.halfGI = person(country, -6.6, -13.6, 'gi4'); CY.halfGI2 = person(country, -10.2, -14.2, 'gi2');
@@ -235,7 +236,7 @@ export function buildSets({ THREE, scene, core, P, TX, K }) {
     if (gk > 0) { g.beginPath(); g.arc(520, 990, 62 * gk, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 9; g.strokeStyle = '#1E1A16'; g.stroke(); g.fillStyle = '#1E1A16'; g.beginPath(); g.arc(500, 980, 7, 0, TAU); g.arc(545, 980, 7, 0, TAU); g.fill(); inkLine(g, [[495, 1015], [520, 1028], [548, 1012]], gk, { w: 6 }); }
     inkText(g, '93 LB', W * .5, 320, { size: 180, col: '#C8202A', k: kk(t, k1, .3), stroke: '#FFFFFF' });
     inkText(g, '(42 kg)', W * .5, 440, { size: 70, col: '#4A3A2A', k: kk(t, k1 + .15, .3) });
-    inkText(g, 'REAL ONES: 30+ TONS', W * .5, 1480, { size: 64, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
+    inkText(g, 'REAL ONES: 30+ TONS', W * .5, 1480, { size: 54, col: '#1E1A16', k: kk(t, k1 + .35, .3) });
     inkLine(g, [[640, 900], [700, 860]], kk(t, k1 + .2, .2), { w: 7, col: '#C8202A', dash: [18, 14] });
   });
   put(paperG, PA.weight.mesh, 0, 0, 0, 0, 1.25);
