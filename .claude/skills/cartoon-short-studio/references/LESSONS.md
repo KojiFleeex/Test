@@ -157,6 +157,19 @@
     Keep the low wide angle and frame the faces with keepInFrame. Don't chase "bigger faces" there.
 72. Start the hook already close (≤ 4 m to the subject). A wide establishing frame at 0 s costs retention.
 
+73. World ink outlines: the default outline pass fades with distance (fadeFar 40), so mid and far props lose
+    their contours and the cards look pasted onto a plain 3D scene. In world.js, `export const OUTLINE = { thickness: 3.4,
+    minAlpha: .7, fadeNear: 10, fadeFar: 90, thinFar: .8, depthK: .025, normalK: .18 }`; page.html merges it.
+    The critic rated this the biggest light/world gap compared with the references.
+74. 2D zoom (`cam.setViewOffset`, anchored on a face) is a cheap "bigger face" fix when a 3D push-in would hide
+    the face. Clear it in reset(). The NEXT shot must be a clearly different framing (cut-in or reverse).
+    A same-angle cut without the zoom reads as a camera snap.
+75. Coplanar glass on a box face (windshield) z-fights into a moiré at a distance. Offset it ≥ .02 and give it a flat
+    material.
+76. A flattened prop seen edge-on reads as a stick or rotor. Turn its face to the camera (rotation 'YXZ',
+    yaw = atan2(dx,dz) toward the camera, pitch ~1 rad) so the silhouette and the star stay readable.
+77. "Poof" flashes: 2-3 frames of white at most (hold .033, fade .07, peak ≤ .45). A 0.25 s milky fade reads as a glitch.
+
 ## Cue generator pattern (S03, deterministic ticks synced to the animation)
 ```python
 import json, math

@@ -244,3 +244,7 @@ stronger idle/anticipation, saturated skies, travel camera, removing occluders.
 ## Hard rules
 Original characters/stories only; never copy ref shots or name the ref channel; refs are private study material
 (never commit ref frames/videos). Facts must be accurate. Music CC0/CC-BY only. No sad music. Keep the low-poly look.
+
+
+### World outlines (S08 round 17)
+Every episode should `export const OUTLINE = {...}` from world.js (see LESSONS 73). Without it, distant props lose their ink lines.
