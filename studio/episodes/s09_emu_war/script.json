@@ -1,0 +1,123 @@
+{
+ "title": "The War Australia Lost to Birds",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 182,
+  "facts": "Great Emu War, Campion district, Western Australia, 2 Nov - 10 Dec 1932. ~20,000 emus (estimate) moved onto wheat farms after breeding season; many farmers were WWI veterans (soldier settlement); emus ate crops and damaged fences. Defence Minister Sir George Pearce sent Major G.P.W. Meredith (Royal Australian Artillery) with Sgt S. McMurray and Gunner J. O'Halloran, two Lewis guns, 10,000 rounds. 2 Nov: emus split up and ran out of range. 4 Nov: ambush of ~1,000 emus at a dam, gun jammed after ~12 killed. Gun mounted on a truck: could not keep up (emus ~50 km/h), too rough to aim. Withdrawn 8 Nov, resumed 13 Nov, ended 10 Dec; Meredith reported 986 kills with 9,860 rounds (10 per bird) and claimed ~2,500 wounded died. Quote: emus could 'face machine guns with the invulnerability of tanks'. Later bounties were more effective. Sources: Britannica 'Emu War'; Wikipedia 'Emu War'; National Geographic 'The bizarre story of when Australia went to war with emus'; Scientific American blog; History Hit."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In nineteen thirty-two, Australia sent soldiers with machine guns to fight an army of twenty thousand.",
+   "gap": 0.3,
+   "visual": "Wheat field at dawn: a line of emus rises over the crest; three soldiers with a Lewis gun gulp.",
+   "words": 16
+  },
+  {
+   "scene": "hook",
+   "beat": "b",
+   "text": "The enemy? Emus. And the emus won.",
+   "gap": 0.3,
+   "visual": "Close-up emu, smug blink; soldiers' jaws drop.",
+   "words": 7
+  },
+  {
+   "scene": "farm",
+   "beat": "a",
+   "text": "After World War One, veterans had become wheat farmers in Western Australia.",
+   "gap": 0.3,
+   "visual": "Farmer veteran with medal in golden wheat, proud.",
+   "words": 12
+  },
+  {
+   "scene": "farm",
+   "beat": "b",
+   "text": "Then the emus arrived. They ate the wheat and smashed the fences.",
+   "gap": 0.3,
+   "visual": "Emus stream through a broken fence, gobbling wheat; farmer panics.",
+   "words": 12
+  },
+  {
+   "scene": "army",
+   "beat": "a",
+   "text": "So the army sent Major Meredith, two soldiers, two machine guns and ten thousand bullets.",
+   "gap": 0.3,
+   "visual": "Major with slouch hat salutes; ammo boxes stack up with counter.",
+   "words": 15
+  },
+  {
+   "scene": "first",
+   "beat": "a",
+   "text": "On day one, the emus simply split into small groups and ran out of range.",
+   "gap": 0.3,
+   "visual": "Soldiers aim; emus scatter in all directions; soldiers confused.",
+   "words": 15
+  },
+  {
+   "scene": "dam",
+   "beat": "a",
+   "text": "Two days later, an ambush at a dam. A thousand emus walked right in.",
+   "gap": 0.3,
+   "visual": "Soldiers hide behind bush at a dam; huge emu crowd strolls in.",
+   "words": 14
+  },
+  {
+   "scene": "dam",
+   "beat": "b",
+   "text": "The gun fired a few shots... and jammed.",
+   "gap": 0.3,
+   "visual": "Gun clicks, smoke puff; emus look at soldiers, then bolt.",
+   "words": 8
+  },
+  {
+   "scene": "truck",
+   "beat": "a",
+   "text": "So they mounted a gun on a truck. But emus run fifty kilometres an hour, and the ride was too bumpy to aim.",
+   "gap": 0.3,
+   "visual": "Truck bounces over field chasing emus; gunner bounced around; emus leave it in dust.",
+   "words": 23
+  },
+  {
+   "scene": "retreat",
+   "beat": "a",
+   "text": "After six days, the army pulled out.",
+   "gap": 0.3,
+   "visual": "Truck drives away; emus cheer on the crest.",
+   "words": 7
+  },
+  {
+   "scene": "return",
+   "beat": "a",
+   "text": "Five days later they came back, and kept shooting until December.",
+   "gap": 0.3,
+   "visual": "Calendar pages flip; soldiers back, sweaty heat.",
+   "words": 11
+  },
+  {
+   "scene": "tally",
+   "beat": "a",
+   "text": "Final count: nine hundred eighty-six emus, for nine thousand eight hundred sixty bullets. Ten bullets per bird.",
+   "gap": 0.3,
+   "visual": "Paper insert ledger: 986 vs 9,860, '10 per bird' stamp.",
+   "words": 17
+  },
+  {
+   "scene": "quote",
+   "beat": "a",
+   "text": "Meredith said the emus could face machine guns with the invulnerability of tanks.",
+   "gap": 0.3,
+   "visual": "Emu walks toward camera in slow motion like a tank, wind.",
+   "words": 13
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "History calls it the Great Emu War. The emus? They're still there.",
+   "gap": 0.3,
+   "visual": "Emu wearing the Major's slouch hat stands on the ammo box; salutes with wing.",
+   "words": 12
+  }
+ ]
+}
