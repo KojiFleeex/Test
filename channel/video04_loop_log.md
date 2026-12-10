@@ -107,3 +107,6 @@ The critic is our own Opus agent, which compares against the Miko analyses. Gemi
 | 16 | 06:50 | 6.5 | 7 | 6.5 | 7 | 6.5 | 7 | 7 | 7 | 6.5 |
 
 **R16 learnings:** A separate toon step for hero colours fixed the white head (Look +0.5). Rack focus in the hook blurred Zed's face, so focus effects must never leave the main face. An animation beat that plays across a cut is invisible: the whole beat has to stay inside one shot.
+| 17 | 07:20 | 6.5 | 7 | 6.5 | 7 | 7 | 7 | 7 | 7 | 6.5 |
+
+**R17 learnings:** Night now reads through 3 things together: no sun shaft, a dark blue window, and a warm lamp point light on the face (Light 6.5→7). Frame counts that look right in the code can still be too short on screen, so check every gag's real duration in seconds; at least 0.7–1.2 s for a payoff. Numbers on cards have to match the props (2 kg vs 4.4 kg).
