@@ -152,6 +152,11 @@ cheeks swing_up swing_down hold_out pinch. Exprs: neutral happy smug angry worri
   - Cast added: guard gi1-4 sarge painter designer radioman general cyclist1/2 scout scout2 villager spy; hats m1
     (net, m1gen stars) stahl garrison headset flatcap; costume `fatigues` (pockets, belt, stripes, medals).
   - Sky: dome `depthWrite:false` (else lookfx hazes it grey), ≤9 small painted clouds.
+  - Premium card light (core.js `cardLight`): every card gets a lit side / shadow side (shade ~.16) and a warm rim on
+    the sun-facing silhouette; the episode's post() sets `cardLight.dir` from the sun direction in screen space and
+    `rim` stronger when back-lit (S08 world.js post()). Set `rimCol` to the set's sun colour; paper inserts: rim 0.
+  - Poses added for specific beats: `salute`, `listen` (hand cupped at the ear), `shush` (finger on lips), `flex`.
+    Use the most specific gesture per beat (scout hears → listen, 1,100 men → salute, "very strong" → flex).
   - Review loop: stills → critic agent compares with ref frames → fix top-10 → repeat (3 rounds) → render.
 - **Camera tools** (`engine3d/camrig.js` as R): `R.frameAt(point,{size,frac,fov,yaw,dy,screen})`,
   `R.frameChar` via the world.js helper `fc(pos,h,{size:'mcu'|'ms'|'cu'|'fs'|'ws', yaw, x, eyeY, height, fov})`, `dolly({from,look,fov0,scale,dur,ease})`, `flyTo(A,B,{dur,ease,drift})`,
