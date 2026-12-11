@@ -12,6 +12,6 @@
 | 7 | The Year People DANCED Themselves to Death (1518) | DANCE PLAGUE | Krog tanzt verschwitzt in Menge, Musiker links, Arzt mit Kopfschütteln rechts | "One woman started dancing. A month later, hundreds couldn't stop." |
 | 8 | Cleopatra Lived Closer to the iPhone Than to the Pyramids | TIME IS FAKE | Split: Pyramide links, Cleopatra-Krog mittig, Handy rechts, Zeitstrahl-Pfeil | "When Cleopatra was born, the pyramids were already ancient ruins." |
 | 9 | Ancient Egyptians Had PREGNANCY TESTS (and they worked) | PEE ON GRAIN | Krog verdutzt mit Getreidesäckchen, Weizen sprießt, Fragezeichen | "Pee on two bags of grain. Wait. The ancient test that science checked in 1963." |
-| 10 | How to Survive as a Spartan Kid (you wouldn't) | SPARTAN MODE | Split: Kind-Krog mit Brei vs. Krog im Fuchsfell, roter Umhang | "Age seven. No shoes. One cloak a year. Stealing food is homework." |
+| 10 ✅ | How to Survive as a Spartan Kid (you wouldn't) | SPARTAN MODE | Split: Kind-Krog mit Brei vs. Krog im Fuchsfell, roter Umhang | "Age seven. No shoes. One cloak a year. Stealing food is homework." |
 
 Reihenfolge: 1 → 4 → 3 → 5 (alte Liste), neu: 6 → 8 → 7 → 9 → 10. Fakten vor dem Skript prüfen.
