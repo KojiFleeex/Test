@@ -43,10 +43,10 @@ sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; sc
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
 scene.fog = new THREE.Fog('#C4D4E8', 420, 2600); cam.far = 2600; cam.updateProjectionMatrix();
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
-const LOOKS = [[0, { c: 1.16, s: 1.33, e: 1.06, tint: [1.02, 1.0, .98], sun: 1, fog: '#C4D4E8' }], [6.4, { c: 1.14, s: 1.25, e: 1.02, tint: [.98, 1.02, 1.0], sun: .9, fog: '#BCCCDC' }],
-  [11.5, { c: 1.18, s: 1.33, e: 1.04, tint: [1.03, 1.0, .97], sun: 1, fog: '#C4D4E8' }], [17.6, { c: 1.2, s: 1.29, e: 1.02, tint: [.98, 1.0, 1.04], sun: .95, fog: '#C0D0E4' }],
-  [23.4, { c: 1.2, s: 1.35, e: 1.06, tint: [1.02, 1.0, .98], sun: 1.05, fog: '#C4D4E8' }], [39.4, { c: 1.22, s: 1.37, e: 1.05, tint: [1.04, 1.0, .96], sun: 1, fog: '#C8D6E8' }],
-  [53.0, { c: 1.2, s: 1.39, e: 1.07, tint: [1.04, 1.0, .96], sun: 1.05, fog: '#C4D4E8' }]];
+const LOOKS = [[0, { c: 1.06, s: 1.04, e: 1.06, tint: [1.02, 1.0, .98], sun: 1, fog: '#C4D4E8' }], [6.4, { c: 1.06, s: 1.04, e: 1.02, tint: [.98, 1.02, 1.0], sun: .9, fog: '#BCCCDC' }],
+  [11.5, { c: 1.06, s: 1.04, e: 1.04, tint: [1.03, 1.0, .97], sun: 1, fog: '#C4D4E8' }], [17.6, { c: 1.06, s: 1.04, e: 1.02, tint: [.98, 1.0, 1.04], sun: .95, fog: '#C0D0E4' }],
+  [23.4, { c: 1.06, s: 1.04, e: 1.06, tint: [1.02, 1.0, .98], sun: 1.05, fog: '#C4D4E8' }], [39.4, { c: 1.06, s: 1.04, e: 1.05, tint: [1.04, 1.0, .96], sun: 1, fog: '#C8D6E8' }],
+  [53.0, { c: 1.06, s: 1.04, e: 1.07, tint: [1.04, 1.0, .96], sun: 1.05, fog: '#C4D4E8' }]];
 function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
   const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
   return { c: m(a.c, b.c), s: m(a.s, b.s), e: m(a.e, b.e), tint: a.tint.map((v, j) => m(v, b.tint[j])), sun: m(a.sun, b.sun), fog: k < .5 ? a.fog : b.fog }; }
@@ -58,7 +58,11 @@ const PT = await loadPhoto(THREE, ['muddy_tracks', 'brown_mud_leaves_01', 'old_w
 const SETS = buildSets({ THREE, scene, core, TX, PT });
 SETS.city.traverse(o => { if (o.isMesh || o.isInstancedMesh || o.isSprite) { o.userData.noOutline = true; for (const m of [].concat(o.material)) if (m) m.userData.noToon = true; } });
 // image-based light from OUR sky (blue zenith, warm horizon) instead of the grey studio room: water, glass and wet mud reflect the real sky
-{ const pm = new THREE.PMREMGenerator(renderer), sk = new THREE.Scene(); const s2 = SETS.SKY.clone(); s2.scale.setScalar(.05); sk.add(s2); scene.environment = pm.fromScene(sk, 0, .1, 200).texture; scene.environmentIntensity = .8; }
+// REAL SKY: CC0 Poly Haven HDRI (kloofendal_48d_partly_cloudy_puresky) = background + image-based light for the whole world
+const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
+const HDR = await new RGBELoader().loadAsync('../assets/hdri/sky_partly_cloudy_2k.hdr'); HDR.mapping = THREE.EquirectangularReflectionMapping;
+{ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(HDR).texture; scene.environmentIntensity = .7; scene.background = HDR; scene.backgroundIntensity = .55; scene.backgroundRotation = new THREE.Euler(0, 1.2, 0); scene.environmentRotation = new THREE.Euler(0, 1.2, 0);
+  SETS.SKY.visible = false; (SETS.CLOUDS || []).forEach(c => c.visible = false); }
 cam.near = .15; cam.updateProjectionMatrix();
 VFX.init(scene, cam);
 const C3 = makeChar3D(THREE, core);

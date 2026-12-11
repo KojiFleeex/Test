@@ -60,7 +60,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
     for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const tm = new THREE.MeshStandardMaterial({ vertexColors: !o.groundTex, color: o.groundTex ? (o.groundTint || '#C4D49A') : '#ffffff', flatShading: !o.groundTex, roughness: 1 });
+  const tm = new THREE.MeshStandardMaterial({ vertexColors: true, color: '#ffffff', flatShading: !o.groundTex, roughness: 1 });
   if (o.groundTex) { // real photo ground (grass/soil) tiled every ~5 m; planar UVs in metres
     const uv = geo.attributes.uv; for (let i = 0; i < pp.count; i++) uv.setXY(i, pp.getX(i) / 5, pp.getZ(i) / 5); uv.needsUpdate = true;
     tm.map = o.groundTex.map; tm.normalMap = o.groundTex.normalMap; tm.roughnessMap = o.groundTex.roughnessMap; for (const k of ['map', 'normalMap', 'roughnessMap']) if (tm[k]) tm[k].repeat.set(1, 1); tm.normalScale = new THREE.Vector2(1, 1); tm.userData.noToon = true; geo.computeVertexNormals(); }
@@ -93,7 +93,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
   for (let i = 0; i < o.groves; i++) { const rr = rng(500 + i), s = spot(rr, 70, 560, 6); if (!s) continue; const n = 5 + Math.floor(rr() * 14), rad = 8 + rr() * 22;
     N.trees(g, { n, area: [s[0] - rad, s[1] - rad, s[0] + rad, s[1] + rad], h: [5, 11], kind: rr() < .3 ? 'pine' : 'round', colors: ['#4E7A3A', '#5E8A44', '#3E6A36', '#6E8E48', '#7A8A40'], exclude: (x, z) => !free(x, z, 0), y: height }); }
   // farms: house + barn + fence + striped fields + haystacks
-  const wood = MF('#8A6A48'), red = MF('#9A3A2A'), white = MF('#E8E0D0'), roof = MF('#4A3A32'), hay = MF('#D8B860');
+  const wood = MF('#7A6450'), red = MF('#6E5644'), white = MF('#B8AE9C'), roof = MF('#4A4440'), hay = MF('#C8AE70');
   const fieldCols = ['#C8B058', '#A8B858', '#8AA048', '#B89A50', '#D0C070', '#7E9A44'];
   for (let i = 0; i < o.farms; i++) { const rr = rng(700 + i), s = spot(rr, 80, 520, 30); if (!s) continue; const [fx, fz] = s, y = height(fx, fz), f = new THREE.Group(); f.position.set(fx, y, fz); f.rotation.y = rr() * TAU; g.add(f);
     // fields: long strips laid on the terrain (thin boxes) with crop rows

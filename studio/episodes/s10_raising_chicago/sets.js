@@ -45,20 +45,21 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     g.strokeStyle = 'rgba(25,15,8,.5)'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + r() * 10, x + 80, y - r() * 10, x + 140, y + r() * 8); g.stroke(); }   // wheel ruts
   });
   mudTex.repeat.set(1, 1);
-  const mudM = PT.mat('muddy_tracks', { rx: 97 / 6, ry: 10 / 6, normalScale: 1.6, roughness: .9 }); mudM.map.rotation = PI / 2; mudM.normalMap.rotation = PI / 2;
+  const mudM = PT.mat('muddy_tracks', { rx: 97 / 4, ry: 10 / 4, normalScale: 1.8, roughness: 1, useRough: true, envMapIntensity: .8 });
   const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#1E1A14', roughness: .03, metalness: .1, envMapIntensity: 1.6 }));
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
   const SKY = N.sky(city, { r: 1500, top: '#1342B0', low: '#C4DAF2', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
-  N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
-  N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
-  N.clouds(city, { n: 18, center: [40, 0], r: [140, 260], y: [26, 42], size: [5, 10], color: '#FFFFFF', shade: '#CCD6E6' });
+  const CLOUDS = [];
+  CLOUDS.push(N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] }));
+  CLOUDS.push(N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' }));
+  CLOUDS.push(N.clouds(city, { n: 18, center: [40, 0], r: [140, 260], y: [26, 42], size: [5, 10], color: '#FFFFFF', shade: '#CCD6E6' }));
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
   const LS = makeLandscape(THREE, core, N, { seg: 300, center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
-    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, snags: 0, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#34443C', depth: -.62, reeds: 15000, snags: 0, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
     river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, groundTex: PT.mat('leafy_grass', { normalScale: 1 }), farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
@@ -72,7 +73,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     for (const z of [-3, 2.5]) { const sl = noInk(mesh(s, new THREE.PlaneGeometry(4.2, 7), MS('#F2EAD8', { side: THREE.DoubleSide }), 0, 7, z + 1.1)); sl.rotation.y = PI / 2; } }
   // warehouses + grain elevators along the river bank (south of the back streets)
   for (let i = 0; i < 9; i++) { const r = rng(450 + i), x = -50 + i * 30 + r() * 8, w = 12 + r() * 8, h = 6 + r() * 10; const wh = new THREE.Group(); wh.position.set(x, 0, 49); city.add(wh);
-    const wm = uvb(Bx(wh, w, h, 7, i % 3 ? brickM : plankV, 0, h / 2, 0), 2.4); const rf = mesh(wh, new THREE.CylinderGeometry(.01, w * .62, 2.4, 4, 1), MF('#4A3A32'), 0, h + 1.2, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 7 / w * 1.3);
+    const wm = uvb(Bx(wh, w, h, 7, i % 3 ? brickM : plankV, 0, h / 2, 0), 2.4); const rf = mesh(wh, new THREE.CylinderGeometry(.01, w * .62, 2.4, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2 }), 0, h + 1.2, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 7 / w * 1.3);
     if (i % 3 === 1) { const el = uvb(Bx(wh, 8, h + 12, 8, plankV, w / 2 + 4, (h + 12) / 2, 0), 2); Bx(wh, 8.6, .6, 8.6, MF('#3A2E28'), w / 2 + 4, h + 12.3, 0); } }
   // Lake Michigan: lighthouse on a pier, steamer with smoke, more sail
   { const pier = new THREE.Group(); pier.position.set(224, 0, -40); city.add(pier); uvb(Bx(pier, 70, .6, 5, plankM, 35, .2, 0), 2); for (let x = 0; x < 70; x += 3) for (const z of [-2.2, 2.2]) Cy(pier, .2, .2, 4, woodM, x, -1.6, z, 6);
@@ -87,7 +88,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   // ---------------------------------------------------------------- streets
   // mud street + sewer section (old grade)
   const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .03, 0); mud.rotation.x = -PI / 2; 
-  for (let i = 0; i < 60; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .05, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
+  for (let i = 0; i < 90; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .05, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
   // raised street from x 25 to 100 (top = G), with a ramp down to old grade at 100..106
   const raised = uvb(Bx(city, 29, G, 10, blockM, 39.5, G / 2, 0), 2);
   const ramp = uvb(mesh(city, new THREE.BoxGeometry(6.2, .3, 10), blockM, 57, G / 2 - .1, 0), 2); ramp.rotation.z = -Math.atan2(G, 6);
@@ -170,7 +171,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   // ---------------------------------------------------------------- TREMONT HOUSE
   const hotel = new THREE.Group(); hotel.position.set((HOTEL[0] + HOTEL[1]) / 2, 0, FN); city.add(hotel);
   const hb = C.building(hotel, { x: 0, z: 0, w: 32, d: 16, floors: 5, floorH: 3.2, groundH: 4.4, style: 'plaster', wall: '#E2D2B2', roof: 'flat', shop: false, shutter: null, sd: 777 });
-  for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .25, roughness: .15, metalness: .3 }), x, 1.9, .05); Bx(hotel, 1.2, 1.8, .13, MS('#C8A070', { roughness: .8 }), x - .45, 2.0, .06).scale.x = .3; uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
+  for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, new THREE.MeshPhysicalMaterial({ color: '#1A2228', roughness: .05, metalness: 0, envMapIntensity: 1.6, clearcoat: 1 }), x, 1.9, .05); Bx(hotel, 1.2, 1.8, .13, MS('#C8A070', { roughness: .8 }), x - .45, 2.0, .06).scale.x = .3; uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
   Bx(hotel, 2.6, 3.2, .1, MS('#1E140E', { roughness: .8 }), 0, 1.6, -.9); { const lamp = mesh(hotel, new THREE.SphereGeometry(.25, 10, 8), MS('#FFF2C8', { emissive: '#FFC870', emissiveIntensity: 1.4 }), 0, 2.6, -.7); lamp.userData.noOutline = true; for (const sd of [-1, 1]) { const lf = new THREE.Group(); lf.position.set(sd * 1.25, 0, -.2); lf.rotation.y = sd * 1.1; hotel.add(lf); Bx(lf, 1.2, 3.0, .08, MS('#5A3018', { roughness: .5 }), -sd * .6, 1.5, 0); Bx(lf, .8, 1.2, .09, MS('#2E3E58', { roughness: .15, metalness: .3 }), -sd * .6, 2.1, 0); } } for (const x of [-1.35, 1.35]) Bx(hotel, .12, 3.2, .4, stoneM, x, 1.6, -.05); Bx(hotel, 2.8, .14, .4, stoneM, 0, 3.25, -.05);
   { const ht = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#1E2A22'; q.fillRect(0, 0, w, h); q.strokeStyle = '#C9A24A'; q.lineWidth = 6; q.strokeRect(4, 4, w - 8, h - 8); q.fillStyle = '#F2D27A'; q.font = 'bold 58px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('TREMONT HOUSE', w / 2, h / 2 + 3); });
     mesh(hotel, new THREE.BoxGeometry(6, 1.0, .12), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: ht }), woodM], 0, 3.75, .92); } for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
@@ -178,9 +179,9 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   const hsign = C.sign ? C.sign('TREMONT HOUSE', { w: 14, h: 1.6, bg: '#1E2A22', fg: '#F2D27A' }) : null; if (hsign) { hsign.position.set(0, 4.4 + 5 * 3.2 + 1.4, .4); hotel.add(hsign); }
   for (const x of [-14, 14]) { const p = uvb(Bx(hotel, 1.1, 4.4, .8, stoneM, x, 2.2, .3), 1.5); }
   { hb.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return; const { width: w, height: h, depth: d } = o.geometry.parameters;
-    const mk = (rx, ry) => PT.mat('damaged_plaster', { rx, ry, tint: '#F4ECDC' });
+    const mk = (rx, ry) => PT.mat('large_sandstone_blocks', { rx: rx * 1.5, ry: ry * 1.5, tint: '#E8DCC4' });
     const mx = mk(d / 3, h / 3), mz = mk(w / 3, h / 3); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; });
-    for (const sd of [-1, 1]) for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) Bx(hotel, .1, 1.6, 1.1, MS('#2E3E58', { roughness: .2, metalness: .3 }), sd * 16.05, 4.4 + 1.5 + f * 3.2, -2.5 - k * 3.6); }
+    for (const sd of [-1, 1]) for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) Bx(hotel, .1, 1.6, 1.1, new THREE.MeshPhysicalMaterial({ color: '#1A2228', roughness: .05, metalness: 0, envMapIntensity: 1.6, clearcoat: 1 }), sd * 16.05, 4.4 + 1.5 + f * 3.2, -2.5 - k * 3.6); }
   const STEPS = new THREE.Group(); STEPS.position.set(hotel.position.x, .2, FN + .1); city.add(STEPS);   // front steps: world scales y
   const stepM = PT.mat('large_sandstone_blocks'); for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stepM, 0, (k + .5) / 6, 2.4 - k * .42), 1.2);
   for (const x of [-2.75, 2.75]) uvb(Bx(STEPS, .3, 1, 2.6, stoneM, x, .5, 1.3), 1.2);
@@ -227,7 +228,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   for (let x = 141; x < 214; x += .9) uvb(Bx(city, .3, .1, 2.4, plankM, x, .18, -15.45), .8);
   uvb(Bx(city, 34, .55, 3.2, plankM, 160, .28, -12.2), 1.6); for (let x = 144; x < 177; x += 3.2) Cy(city, .08, .08, 4, woodM, x, 2.3, -10.4, 5);
   uvb(Bx(city, 34, .15, 4.2, plankV, 160, 4.3, -11.6), 1.6);
-  { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), MF('#4A3A32'), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
+  { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2 }), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
     const dt = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#2A3A2A'; q.fillRect(0, 0, w, h); q.fillStyle = '#F2D27A'; q.font = 'bold 54px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('ILLINOIS CENTRAL R.R.', w / 2, h / 2 + 3); });
     mesh(dp, new THREE.BoxGeometry(10, 1.2, .1), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: dt }), woodM], 0, 4.3, 3.06); for (let k = -3; k <= 3; k++) if (k) Bx(dp, 1.1, 1.8, .1, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .3 }), k * 2.2, 2.2, 3.03); }
   for (const [z0, z1] of [[-45, -5], [5, 45]]) uvb(Bx(city, 74, .02, z1 - z0, dirtM, 177, .015, (z0 + z1) / 2, false), 3);
@@ -237,7 +238,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     for (let i = 0; i < 12; i++) { const x = 40 + i * 80; g.fillStyle = '#C9A24A'; g.fillRect(x - 4, 34, 52, 62); g.fillStyle = '#F2D08A'; g.fillRect(x, 38, 44, 54); g.fillStyle = '#8A4A2A'; g.fillRect(x, 64, 44, 4); }
     g.fillStyle = '#E8C86A'; g.font = 'bold 34px serif'; g.textAlign = 'center'; g.fillText('PULLMAN  SLEEPING  CAR', w / 2, 132);
   });
-  const carM = MS('#ffffff', { map: carTex, roughness: .5, emissive: '#C88A3A', emissiveIntensity: .35 });
+  const carM = MS('#ffffff', { map: carTex, roughness: .75, emissive: '#000000', emissiveIntensity: 0 });
   mesh(car, new THREE.BoxGeometry(20, 3.2, 3.2), [MS('#5A2418'), MS('#5A2418'), MS('#3A2A22'), MS('#3A2A22'), carM, carM], 0, 2.3, 0);
   Bx(car, 20.4, .25, 3.5, MS('#3A2A22'), 0, 4, 0); Bx(car, 16, .6, 2, MS('#4A2A1E'), 0, 4.4, 0); Bx(car, 16.4, .12, 2.3, MS('#3A2A22'), 0, 4.75, 0);
   for (const x of [-7.5, 7.5]) for (const z of [-1, 1]) { const w = Cy(car, .45, .45, .2, ironM, x, .45, z * 1.05, 12); w.rotation.x = PI / 2; const w2 = Cy(car, .45, .45, .2, ironM, x + 1.3, .45, z * 1.05, 12); w2.rotation.x = PI / 2; }
@@ -275,5 +276,5 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
 
   city.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.emissive && m.emissiveIntensity > .2 && m.emissiveIntensity < 1) m.emissiveIntensity *= .35; }); });
   function update(t) { N.update(t); C.update(t); LS.update(t); FLAGS.forEach((f, i) => { const p = f.geometry.attributes.position; if (!f.userData.b) f.userData.b = p.array.slice(); const b = f.userData.b; for (let k = 0; k < p.count; k++) { const x = b[k * 3]; p.array[k * 3 + 2] = Math.sin(x * 2.2 - t * 6 + i) * .12 * (x + 1.3); } p.needsUpdate = true; }); for (const it of items) it.fn(t); }
-  return { city, update, N, C, LS, SKY, CARTS2, HORSES, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
+  return { city, update, N, C, LS, SKY, CLOUDS, CARTS2, HORSES, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
 }
