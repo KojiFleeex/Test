@@ -8,6 +8,7 @@ import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, T
 import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
+import {SpartanVideo, SPARTAN_TOTAL} from './video/spartan/SpartanVideo';
 import {RomeVideo, TOTAL} from './video/Video';
 
 export const Root: React.FC = () => (
@@ -37,5 +38,6 @@ export const Root: React.FC = () => (
 		<Composition id="CostumeSheet" component={CostumeSheet} durationInFrames={1} fps={30} width={1920} height={560} />
 		<Composition id="Full" component={FullVideo} durationInFrames={FULL_TOTAL} fps={30} width={1920} height={1080} />
 		<Composition id="Viking" component={VikingVideo} durationInFrames={VIKING_TOTAL} fps={30} width={1920} height={1080} />
+		<Composition id="Spartan" component={SpartanVideo} durationInFrames={SPARTAN_TOTAL} fps={30} width={1920} height={1080} />
 	</>
 );
