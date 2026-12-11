@@ -155,7 +155,7 @@ function camPath(keys) {
 const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
   [0, [H0 - 4, 2.2, 4.5], [H0 + 1, 3.0, FN], 56],
-  [K.lifted, [H0 - 3, 1.4, 2.5], [H0 - 7, .8, FN], 50],
+  [K.lifted, [H0 - 3, 1.8, 2.5], [H0 - 7, .9, FN], 50],
   [K.air, [H0 + 8, 6.4, -2.5], [H0 + 4, 7.6, FN], 40],
   [K.inside, [H0 + 8.5, 7.2, -3.2], [H0 + 4, 7.7, FN], 38],
   [K.inside + 1.4, [H0 + 4, 14, -1], [H0 - 16, 7, -4], 46],
