@@ -1,0 +1,324 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Age seven. No shoes. One cloak a year. Stealing food is homework. Welcome to Sparta, where childhood was a competitive sport, and most of the kids were losing.",
+  "tt": "[dramatic] Age seven. No shoes. One cloak a year. Stealing food is homework. Welcome to Sparta, where childhood was a competitive sport, and most of the kids were losing."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog Spartan now. Krog get red cloak. Krog love homework.",
+  "tt": "[happy] Krog Spartan now. Krog get red cloak. Krog love homework."
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog. Today he becomes a Spartan recruit, which is bold, because Krog's previous education was licking a rock. Today he goes to school.",
+  "tt": "[sarcastic] Meet Krog. Today he becomes a Spartan recruit, which is bold, because Krog's previous education was licking a rock. Today he goes to school."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "School? Krog hear school. Krog hide in bush.",
+  "tt": "[surprised] School? Krog hear school. Krog hide in bush."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Here is the plan. Five rules of survival, from the day you are born to the day they stop hitting you. Then one twist that ruins half of what you thought you knew.",
+  "tt": "[narration] Here is the plan. Five rules of survival, from the day you are born to the day they stop hitting you. Then one twist that ruins half of what you thought you knew."
+ },
+ {
+  "id": "b01",
+  "chapter": "birth",
+  "speaker": "narrator",
+  "t": "Rule one. Pass the inspection. According to Plutarch, a newborn Spartan was carried to a council of elders, who looked him over. Healthy babies went home. Weak ones, the story goes, did not.",
+  "tt": "[narration] Rule one. Pass the inspection. According to Plutarch, a newborn Spartan was carried to a council of elders, who looked him over. Healthy babies went home. Weak ones, the story goes, did not."
+ },
+ {
+  "id": "b02",
+  "chapter": "birth",
+  "speaker": "krog",
+  "t": "Baby Krog pass. Baby Krog very round.",
+  "tt": "[happy] Baby Krog pass. Baby Krog very round."
+ },
+ {
+  "id": "b03",
+  "chapter": "birth",
+  "speaker": "narrator",
+  "t": "Even if you passed, your father did not raise you. At age seven, the state took you. Your mother waved goodbye. Nobody wrote down how she felt about it.",
+  "tt": "[sarcastic] Even if you passed, your father did not raise you. At age seven, the state took you. Your mother waved goodbye. Nobody wrote down how she felt about it."
+ },
+ {
+  "id": "b04",
+  "chapter": "birth",
+  "speaker": "krog",
+  "t": "Krog mama cry. Krog cry more. Krog cry in cave.",
+  "tt": "[surprised] Krog mama cry. Krog cry more. Krog cry in cave."
+ },
+ {
+  "id": "a01",
+  "chapter": "agoge",
+  "speaker": "narrator",
+  "t": "Rule two. Learn to live with nothing. The training system was called the agoge. Boys lived in barracks with other boys, ate with other boys, and were bossed around by slightly older boys.",
+  "tt": "[narration] Rule two. Learn to live with nothing. The training system was called the agoge. Boys lived in barracks with other boys, ate with other boys, and were bossed around by slightly older boys."
+ },
+ {
+  "id": "a02",
+  "chapter": "agoge",
+  "speaker": "krog",
+  "t": "Krog want bed. Krog want pillow. Krog want mama.",
+  "tt": "[surprised] Krog want bed. Krog want pillow. Krog want mama."
+ },
+ {
+  "id": "a03",
+  "chapter": "agoge",
+  "speaker": "narrator",
+  "t": "There is no bed. Your head is shaved, your feet are bare, and you get one cloak for the whole year. Summer, winter, same cloak. Fashion is not a priority.",
+  "tt": "[sarcastic] There is no bed. Your head is shaved, your feet are bare, and you get one cloak for the whole year. Summer, winter, same cloak. Fashion is not a priority."
+ },
+ {
+  "id": "a04",
+  "chapter": "agoge",
+  "speaker": "krog",
+  "t": "Krog cloak red. Krog look good. Krog also cold.",
+  "tt": "[happy] Krog cloak red. Krog look good. Krog also cold."
+ },
+ {
+  "id": "a05",
+  "chapter": "agoge",
+  "speaker": "narrator",
+  "t": "At night you sleep on reeds. You pick them yourself, by hand, from the banks of the river Eurotas. Plutarch says no knife allowed. It hurts. That is the point.",
+  "tt": "[narration] At night you sleep on reeds. You pick them yourself, by hand, from the banks of the river Eurotas. Plutarch says no knife allowed. It hurts. That is the point."
+ },
+ {
+  "id": "a06",
+  "chapter": "agoge",
+  "speaker": "krog",
+  "t": "Krog pick reed. Krog find frog. Krog sleep on frog.",
+  "tt": "[happy] Krog pick reed. Krog find frog. Krog sleep on frog."
+ },
+ {
+  "id": "s01",
+  "chapter": "steal",
+  "speaker": "narrator",
+  "t": "Rule three. Be hungry. The boys were fed too little on purpose, so they would learn to steal food. Xenophon says this made them resourceful.",
+  "tt": "[narration] Rule three. Be hungry. The boys were fed too little on purpose, so they would learn to steal food. Xenophon says this made them resourceful."
+ },
+ {
+  "id": "s02",
+  "chapter": "steal",
+  "speaker": "krog",
+  "t": "Krog already pro. Krog steal since birth.",
+  "tt": "[happy] Krog already pro. Krog steal since birth."
+ },
+ {
+  "id": "s03",
+  "chapter": "steal",
+  "speaker": "narrator",
+  "t": "But here is the catch. Stealing was fine. Getting caught was the crime. You were punished, not for theft, but for being bad at it.",
+  "tt": "[dramatic] But here is the catch. Stealing was fine. Getting caught was the crime. You were punished, not for theft, but for being bad at it."
+ },
+ {
+  "id": "s04",
+  "chapter": "steal",
+  "speaker": "krog",
+  "t": "Krog never caught. Krog just look innocent. Krog sweat.",
+  "tt": "[surprised] Krog never caught. Krog just look innocent. Krog sweat."
+ },
+ {
+  "id": "s05",
+  "chapter": "steal",
+  "speaker": "narrator",
+  "t": "Plutarch tells of a boy who stole a young fox and hid it under his cloak. Questioned, he denied everything, while the fox clawed at him. A moral tale, not a news report.",
+  "tt": "[sarcastic] Plutarch tells of a boy who stole a young fox and hid it under his cloak. Questioned, he denied everything, while the fox clawed at him. A moral tale, not a news report."
+ },
+ {
+  "id": "s06",
+  "chapter": "steal",
+  "speaker": "krog",
+  "t": "Krog not steal fox. Krog steal bread. Fox bad snack.",
+  "tt": "[happy] Krog not steal fox. Krog steal bread. Fox bad snack."
+ },
+ {
+  "id": "s07",
+  "chapter": "steal",
+  "speaker": "narrator",
+  "t": "Then dinner. The famous black broth, made of pork, blood and vinegar. The joke goes that a visitor tried it and said he now understood why Spartans do not fear death.",
+  "tt": "[narration] Then dinner. The famous black broth, made of pork, blood and vinegar. The joke goes that a visitor tried it and said he now understood why Spartans do not fear death."
+ },
+ {
+  "id": "s08",
+  "chapter": "steal",
+  "speaker": "krog",
+  "t": "Krog taste. Krog say hmm. Krog say bleh.",
+  "tt": "[surprised] Krog taste. Krog say hmm. Krog say bleh."
+ },
+ {
+  "id": "l01",
+  "chapter": "laconic",
+  "speaker": "narrator",
+  "t": "Rule four. Say less. The region was called Laconia, which is why short speech is called laconic. Spartans were proud of it, and mocked anyone who talked too much.",
+  "tt": "[narration] Rule four. Say less. The region was called Laconia, which is why short speech is called laconic. Spartans were proud of it, and mocked anyone who talked too much."
+ },
+ {
+  "id": "l02",
+  "chapter": "laconic",
+  "speaker": "krog",
+  "t": "Krog say nothing. Krog best Spartan.",
+  "tt": "[happy] Krog say nothing. Krog best Spartan."
+ },
+ {
+  "id": "l03",
+  "chapter": "laconic",
+  "speaker": "narrator",
+  "t": "The classic story. Philip the Second of Macedon sent a threat: if I enter Laconia, I will raze Sparta. The Spartans, we are told, answered with one word. If.",
+  "tt": "[dramatic] The classic story. Philip the Second of Macedon sent a threat: if I enter Laconia, I will raze Sparta. The Spartans, we are told, answered with one word. If."
+ },
+ {
+  "id": "l04",
+  "chapter": "laconic",
+  "speaker": "krog",
+  "t": "If. If what? Krog confuse.",
+  "tt": "[surprised] If. If what? Krog confuse."
+ },
+ {
+  "id": "l05",
+  "chapter": "laconic",
+  "speaker": "narrator",
+  "t": "That is the idea. Why waste words on a king? A good Spartan answer was short, sharp and slightly rude.",
+  "tt": "[sarcastic] That is the idea. Why waste words on a king? A good Spartan answer was short, sharp and slightly rude."
+ },
+ {
+  "id": "o01",
+  "chapter": "orthia",
+  "speaker": "narrator",
+  "t": "Rule five. Endure the whipping. At the sanctuary of Artemis Orthia, boys were whipped at the altar to show they could take pain. Ancient writers claim some did not survive.",
+  "tt": "[dramatic] Rule five. Endure the whipping. At the sanctuary of Artemis Orthia, boys were whipped at the altar to show they could take pain. Ancient writers claim some did not survive."
+ },
+ {
+  "id": "o02",
+  "chapter": "orthia",
+  "speaker": "krog",
+  "t": "Krog say no. Krog hide behind rock.",
+  "tt": "[surprised] Krog say no. Krog hide behind rock."
+ },
+ {
+  "id": "o03",
+  "chapter": "orthia",
+  "speaker": "narrator",
+  "t": "The goal was silence. Crying meant failure. Silence meant glory, and a very sore back.",
+  "tt": "[sarcastic] The goal was silence. Crying meant failure. Silence meant glory, and a very sore back."
+ },
+ {
+  "id": "o04",
+  "chapter": "orthia",
+  "speaker": "krog",
+  "t": "Krog cry. Krog cry very quiet.",
+  "tt": "[surprised] Krog cry. Krog cry very quiet."
+ },
+ {
+  "id": "t01",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Now the twist. Remember the weak babies? The story says they were thrown off a cliff near Mount Taygetus. Every documentary shows it. Every documentary might be wrong.",
+  "tt": "[dramatic] Now the twist. Remember the weak babies? The story says they were thrown off a cliff near Mount Taygetus. Every documentary shows it. Every documentary might be wrong."
+ },
+ {
+  "id": "t02",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog dig hole. Krog find bones. Krog scared.",
+  "tt": "[surprised] Krog dig hole. Krog find bones. Krog scared."
+ },
+ {
+  "id": "t03",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "In two thousand seven, the archaeologist Theodoros Pitsios published his study of the pit at Keadas, near Taygetus. He found the bones of teenagers and adults, aged roughly eighteen to thirty-five. No infant bones were found.",
+  "tt": "[narration] In two thousand seven, the archaeologist Theodoros Pitsios published his study of the pit at Keadas, near Taygetus. He found the bones of teenagers and adults, aged roughly eighteen to thirty-five. No infant bones were found."
+ },
+ {
+  "id": "t04",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "No baby? Krog happy. Krog still scared.",
+  "tt": "[surprised] No baby? Krog happy. Krog still scared."
+ },
+ {
+  "id": "t05",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "So the baby story is probably wrong. And here is the bigger problem. Most of what we know comes from Plutarch, who wrote about five hundred years after Sparta's glory days.",
+  "tt": "[sarcastic] So the baby story is probably wrong. And here is the bigger problem. Most of what we know comes from Plutarch, who wrote about five hundred years after Sparta's glory days."
+ },
+ {
+  "id": "t06",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog know. Old story grow. Like fish Krog catch.",
+  "tt": "[happy] Krog know. Old story grow. Like fish Krog catch."
+ },
+ {
+  "id": "t07",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Worse, by Roman times the whipping at Artemis Orthia had become a tourist show. The Romans built a stone amphitheatre, so visitors could sit and watch. Ancient dinner theatre, with extra whipping.",
+  "tt": "[dramatic] Worse, by Roman times the whipping at Artemis Orthia had become a tourist show. The Romans built a stone amphitheatre, so visitors could sit and watch. Ancient dinner theatre, with extra whipping."
+ },
+ {
+  "id": "c01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Time for the scorecard. Rule one, pass the inspection. Rule two, sleep on reeds with one cloak. Rule three, steal food, but do not get caught.",
+  "tt": "[narration] Time for the scorecard. Rule one, pass the inspection. Rule two, sleep on reeds with one cloak. Rule three, steal food, but do not get caught."
+ },
+ {
+  "id": "c02",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Rule four, say little. Krog say little. Krog got four.",
+  "tt": "[happy] Rule four, say little. Krog say little. Krog got four."
+ },
+ {
+  "id": "c03",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Rule five, stay silent while sore. And remember the cliff story is shaky and the sources are late. Verdict: you would not survive. Neither would your feet.",
+  "tt": "[sarcastic] Rule five, stay silent while sore. And remember the cliff story is shaky and the sources are late. Verdict: you would not survive. Neither would your feet."
+ },
+ {
+  "id": "c04",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog score one. Krog still alive. Krog winner.",
+  "tt": "[happy] Krog score one. Krog still alive. Krog winner."
+ },
+ {
+  "id": "x01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If you liked this, subscribe. Next time, we find out what else history got wrong.",
+  "tt": "[narration] If you liked this, subscribe. Next time, we find out what else history got wrong."
+ },
+ {
+  "id": "x02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog subscribe. Krog also keep shield. Krog not share shield.",
+  "tt": "[happy] Krog subscribe. Krog also keep shield. Krog not share shield."
+ },
+ {
+  "id": "x03",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "Stay Krog.",
+  "tt": "[sarcastic] Stay Krog."
+ }
+]

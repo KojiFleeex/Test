@@ -1,0 +1,1152 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "Age seven. No shoes.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Small boy figure holding a big sign with the number seven, his bare feet visible",
+  "text": "AGE 7",
+  "gag": "no shoes, no problem"
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "One cloak a year.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan boy with a shaved head wearing a red cloak, a twelve-page calendar pinned to the cloak",
+  "text": "ONE CLOAK / 12 MONTHS",
+  "gag": ""
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "Stealing food is homework.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Notebook page with a bread loaf drawn on it and a red check mark",
+  "text": "HOMEWORK: STEAL BREAD",
+  "gag": ""
+ },
+ {
+  "k": "h01_4",
+  "seg": "h01",
+  "cue": "Welcome to Sparta",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Stone gate with two columns and a red banner, a row of tiny kids lying flat on the ground in front",
+  "text": "SPARTA",
+  "gag": "kids 0, Sparta 1"
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Krog Spartan now.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, costume pelt",
+  "desc": "Krog in his pelt proudly holding a folded red cloak",
+  "text": "KROG = SPARTAN",
+  "gag": ""
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Krog love homework.",
+  "framing": "close",
+  "krog": "mouth grin, eyes closed, brows normal, costume pelt",
+  "desc": "Krog hugging a giant notebook with a rock drawn on the cover, hearts above",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "Meet Krog.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Recruitment card: name KROG, education LICKED A ROCK",
+  "text": "EDUCATION: LICKED ROCK",
+  "gag": "mock ID card"
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "Today he becomes a Spartan recruit",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Spartan elder with white beard points a scroll at Krog in his pelt",
+  "text": "RECRUIT",
+  "gag": ""
+ },
+ {
+  "k": "h03_3",
+  "seg": "h03",
+  "cue": "Krog's previous education was licking a rock",
+  "framing": "close",
+  "krog": "mouth open, eyes squint, hold rock, costume pelt",
+  "desc": "Krog licking a big rock, label arrow pointing at it",
+  "text": "PREVIOUS EDUCATION",
+  "gag": ""
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "School?",
+  "framing": "wide",
+  "krog": "mouth o, eyes wide, brows worried, costume pelt",
+  "desc": "Krog small in the middle of the frame with several question marks around him, sweat drops",
+  "text": "??",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog hide in bush.",
+  "framing": "close",
+  "krog": "mouth frown, eyes side, brows worried, costume pelt",
+  "desc": "Krog peeking out of a leafy bush, only his face visible",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Here is the plan.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Checklist board with five empty boxes: BIRTH, BAREFOOT, HUNGER, SILENCE, PAIN",
+  "text": "THE PLAN",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "Then one twist",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Road sign shaped like a pretzel with an arrow pointing ahead",
+  "text": "TWIST AHEAD",
+  "gag": ""
+ },
+ {
+  "k": "b01_1",
+  "seg": "b01",
+  "cue": "Rule one.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big number one next to a magnifying glass",
+  "text": "RULE 1: PASS INSPECTION",
+  "gag": ""
+ },
+ {
+  "k": "b01_2",
+  "seg": "b01",
+  "cue": "a council of elders, who looked him over",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Three elders with white beards and magnifying glasses stand over a tiny baby on a table",
+  "text": "COUNCIL OF ELDERS",
+  "gag": ""
+ },
+ {
+  "k": "b01_3",
+  "seg": "b01",
+  "cue": "Healthy babies went home.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Baby basket with a green check mark and a little house next to it",
+  "text": "",
+  "gag": "check mark"
+ },
+ {
+  "k": "b01_4",
+  "seg": "b01",
+  "cue": "Weak ones, the story goes",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Empty basket with a big question mark above it and a small caption tag",
+  "text": "THE STORY GOES",
+  "gag": "source: later writers"
+ },
+ {
+  "k": "b02_1",
+  "seg": "b02",
+  "cue": "Baby Krog pass.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, costume pelt",
+  "desc": "Krog in his pelt next to a green PASS stamp and a pacifier",
+  "text": "PASS",
+  "gag": ""
+ },
+ {
+  "k": "b02_2",
+  "seg": "b02",
+  "cue": "Baby Krog very round.",
+  "framing": "close",
+  "krog": "mouth grin, eyes small, brows normal, costume pelt",
+  "desc": "Krog with round cheeks, an elder measuring his belly with a tape",
+  "text": "",
+  "gag": "tape snaps"
+ },
+ {
+  "k": "b03_1",
+  "seg": "b03",
+  "cue": "Even if you passed",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Spartan father with a shield standing next to an empty cradle with a red X",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b03_2",
+  "seg": "b03",
+  "cue": "At age seven, the state took you.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Big stamp STATE PROPERTY over a small pair of boy footprints",
+  "text": "STATE PROPERTY",
+  "gag": "mock stamp"
+ },
+ {
+  "k": "b03_3",
+  "seg": "b03",
+  "cue": "Your mother waved goodbye.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Mother in a doorway waving a cloth, a small boy walking away with a Spartan soldier",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b04_1",
+  "seg": "b04",
+  "cue": "Krog mama cry.",
+  "framing": "close",
+  "krog": "mouth frown, eyes closed, brows worried, costume pelt",
+  "desc": "Krog with a thought bubble showing a smaller cavewoman waving, tear drops",
+  "text": "",
+  "gag": "tears"
+ },
+ {
+  "k": "a01_1",
+  "seg": "a01",
+  "cue": "Rule two.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big number two beside an empty box",
+  "text": "RULE 2: LIVE WITH NOTHING",
+  "gag": ""
+ },
+ {
+  "k": "a01_2",
+  "seg": "a01",
+  "cue": "The training system was called the agoge",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Stone slab with carved sign AGOGE",
+  "text": "THE AGOGE",
+  "gag": ""
+ },
+ {
+  "k": "a01_3",
+  "seg": "a01",
+  "cue": "Boys lived in barracks",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Long stone barracks with many identical doors, boys' heads popping out of each",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a02_1",
+  "seg": "a02",
+  "cue": "Krog want bed.",
+  "framing": "close",
+  "krog": "mouth frown, eyes wide, brows worried, costume spartan",
+  "desc": "Krog with shaved head, thought bubble with a bed and a pillow",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a02_2",
+  "seg": "a02",
+  "cue": "Krog want mama.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm scratch, mouth frown, eyes up, brows worried, costume spartan",
+  "desc": "Krog in red cloak, thought bubble with mama waving, a sweat drop",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "a03_1",
+  "seg": "a03",
+  "cue": "There is no bed.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Bare dirt floor with a crossed-out bed drawing on the wall",
+  "text": "NO BED",
+  "gag": ""
+ },
+ {
+  "k": "a03_2",
+  "seg": "a03",
+  "cue": "Your head is shaved",
+  "framing": "close",
+  "krog": "mouth flat, eyes side, brows normal, costume spartan",
+  "desc": "Krog bald with a razor and a small pile of hair on the floor",
+  "text": "HEAD: SHAVED",
+  "gag": ""
+ },
+ {
+  "k": "a03_3",
+  "seg": "a03",
+  "cue": "your feet are bare",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Two bare feet on pebbles, one tiny thorn",
+  "text": "BARE FEET",
+  "gag": ""
+ },
+ {
+  "k": "a03_4",
+  "seg": "a03",
+  "cue": "Fashion is not a priority.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth smirk, eyes normal, extras shades, costume spartan",
+  "desc": "Krog in the red cloak wearing shades, a small fashion rating sign",
+  "text": "FASHION: 0",
+  "gag": "one cloak, no feedback"
+ },
+ {
+  "k": "a04_1",
+  "seg": "a04",
+  "cue": "Krog cloak red.",
+  "framing": "close",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, costume spartan",
+  "desc": "Krog pointing at his red cloak with a label arrow",
+  "text": "RED CLOAK",
+  "gag": ""
+ },
+ {
+  "k": "a04_2",
+  "seg": "a04",
+  "cue": "Krog also cold.",
+  "framing": "wide",
+  "krog": "mouth frown, eyes squint, brows worried, costume spartan",
+  "desc": "Krog shivering in the red cloak, snowflakes and an icicle on his nose",
+  "text": "",
+  "gag": "icicle"
+ },
+ {
+  "k": "a05_1",
+  "seg": "a05",
+  "cue": "At night you sleep on reeds.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan boy with shaved head lying on a pile of reeds, eyes closed",
+  "text": "",
+  "gag": "zzz"
+ },
+ {
+  "k": "a05_2",
+  "seg": "a05",
+  "cue": "from the banks of the river Eurotas",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "River with a label EUROTAS, a small boy pulling reeds out of the bank with bare hands",
+  "text": "EUROTAS",
+  "gag": ""
+ },
+ {
+  "k": "a06_1",
+  "seg": "a06",
+  "cue": "Krog pick reed.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm fistUp, mouth grin, eyes normal, costume spartan",
+  "desc": "Krog by the river holding up a reed, more reeds around him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a06_2",
+  "seg": "a06",
+  "cue": "Krog sleep on frog.",
+  "framing": "wide",
+  "krog": "mouth flat, eyes closed, brows normal, costume spartan",
+  "desc": "Krog asleep on a pile of reeds with a frog sitting on his belly looking annoyed",
+  "text": "",
+  "gag": "zzz"
+ },
+ {
+  "k": "s01_1",
+  "seg": "s01",
+  "cue": "Rule three.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big number three next to an empty bowl",
+  "text": "RULE 3: BE HUNGRY",
+  "gag": ""
+ },
+ {
+  "k": "s01_2",
+  "seg": "s01",
+  "cue": "fed too little on purpose",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Huge spoon holding one single pea in a tiny bowl",
+  "text": "DINNER",
+  "gag": "serving: one pea"
+ },
+ {
+  "k": "s01_3",
+  "seg": "s01",
+  "cue": "so they would learn to steal food",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan boy tiptoeing with a bread loaf hidden behind his back, whistling",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s02_1",
+  "seg": "s02",
+  "cue": "Krog already pro.",
+  "framing": "close",
+  "krog": "right arm thumb, mouth smirk, eyes side, brows normal, costume spartan",
+  "desc": "Krog with a loaf of bread sticking out of his cloak",
+  "text": "PRO",
+  "gag": ""
+ },
+ {
+  "k": "s02_2",
+  "seg": "s02",
+  "cue": "Krog steal since birth.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Framed baby picture of Krog holding a stolen rattle",
+  "text": "AGE ZERO: STEALING",
+  "gag": ""
+ },
+ {
+  "k": "s03_1",
+  "seg": "s03",
+  "cue": "But here is the catch.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Giant fish hook with a bread loaf as bait, a boy tiptoeing toward it",
+  "text": "THE CATCH",
+  "gag": ""
+ },
+ {
+  "k": "s03_2",
+  "seg": "s03",
+  "cue": "Stealing was fine.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Two columns: STEALING with a green check, GETTING CAUGHT with a red X",
+  "text": "STEALING: OK / CAUGHT: NO",
+  "gag": ""
+ },
+ {
+  "k": "s03_3",
+  "seg": "s03",
+  "cue": "You were punished",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan elder with a stick looking disappointed at a boy with bread behind his back",
+  "text": "BAD AT STEALING",
+  "gag": "feedback: poor stealth"
+ },
+ {
+  "k": "s04_1",
+  "seg": "s04",
+  "cue": "Krog never caught.",
+  "framing": "close",
+  "krog": "mouth o, eyes up, brows normal, right arm hang, costume spartan",
+  "desc": "Krog whistling innocently, bread falling out of his cloak behind him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s05_1",
+  "seg": "s05",
+  "cue": "Plutarch tells of a boy",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Plutarch writing at a desk with a quill, a boy doodle on the scroll",
+  "text": "PLUTARCH",
+  "gag": ""
+ },
+ {
+  "k": "s05_2",
+  "seg": "s05",
+  "cue": "hid it under his cloak",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Red cloak with fox ears and a bushy tail poking out",
+  "text": "WHAT FOX?",
+  "gag": ""
+ },
+ {
+  "k": "s05_3",
+  "seg": "s05",
+  "cue": "the fox clawed at him",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Stiff boy with a straight face, cloak shaking, an elder frowning at him, scratch marks in the air",
+  "text": "",
+  "gag": "stars"
+ },
+ {
+  "k": "s06_1",
+  "seg": "s06",
+  "cue": "Krog not steal fox.",
+  "framing": "close",
+  "krog": "mouth o, eyes side, hold fox, costume spartan",
+  "desc": "Krog holding a fox by the scruff, the fox glares at him",
+  "text": "",
+  "gag": "said he did not steal it"
+ },
+ {
+  "k": "s06_2",
+  "seg": "s06",
+  "cue": "Fox bad snack.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Fox drawing with a thumbs-down and a review card",
+  "text": "FOX: 0 STARS",
+  "gag": ""
+ },
+ {
+  "k": "s07_1",
+  "seg": "s07",
+  "cue": "Then dinner.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Long stone table with rows of boys and a pot in the middle",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s07_2",
+  "seg": "s07",
+  "cue": "The famous black broth",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Bowl of black soup with green stink lines",
+  "text": "BLACK BROTH",
+  "gag": ""
+ },
+ {
+  "k": "s07_3",
+  "seg": "s07",
+  "cue": "a visitor tried it",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Athenian visitor in a robe holding a spoon, green face, sweat drop",
+  "text": "VISITOR",
+  "gag": ""
+ },
+ {
+  "k": "s08_1",
+  "seg": "s08",
+  "cue": "Krog taste.",
+  "framing": "wide",
+  "krog": "right arm hang, mouth grin, eyes normal, hold bowl, costume spartan",
+  "desc": "Krog holding a bowl of black soup, spoon in the other hand",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "s08_2",
+  "seg": "s08",
+  "cue": "Krog say bleh.",
+  "framing": "close",
+  "krog": "mouth open, eyes squint, brows angry, costume spartan",
+  "desc": "Krog with tongue out, green tint, sweat",
+  "text": "",
+  "gag": "steam"
+ },
+ {
+  "k": "l01_1",
+  "seg": "l01",
+  "cue": "Rule four.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big number four with a tiny speech bubble holding one dot",
+  "text": "RULE 4: SAY LESS",
+  "gag": ""
+ },
+ {
+  "k": "l01_2",
+  "seg": "l01",
+  "cue": "The region was called Laconia",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Coloured southern Greece peninsula with a red pin in the south",
+  "text": "LACONIA",
+  "gag": ""
+ },
+ {
+  "k": "l01_3",
+  "seg": "l01",
+  "cue": "mocked anyone who talked too much",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan soldier rolling eyes at a man with a giant speech bubble full of scribbles",
+  "text": "TOO MANY WORDS",
+  "gag": ""
+ },
+ {
+  "k": "l02_1",
+  "seg": "l02",
+  "cue": "Krog say nothing.",
+  "framing": "close",
+  "krog": "mouth flat, eyes normal, brows normal, costume spartan",
+  "desc": "Krog silent, a small bubble with three dots",
+  "text": "",
+  "gag": "..."
+ },
+ {
+  "k": "l02_2",
+  "seg": "l02",
+  "cue": "Krog best Spartan.",
+  "framing": "wide",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes closed, costume spartan",
+  "desc": "Krog on a podium with a tiny medal on his cloak",
+  "text": "1ST",
+  "gag": ""
+ },
+ {
+  "k": "l03_1",
+  "seg": "l03",
+  "cue": "The classic story.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Old scroll banner with a title",
+  "text": "THE CLASSIC STORY",
+  "gag": ""
+ },
+ {
+  "k": "l03_2",
+  "seg": "l03",
+  "cue": "Philip the Second of Macedon",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Philip II as a king with a crown and a vein on his forehead, holding a letter",
+  "text": "PHILIP II",
+  "gag": "vein"
+ },
+ {
+  "k": "l03_3",
+  "seg": "l03",
+  "cue": "I will raze Sparta",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Scroll letter with a tiny flame icon",
+  "text": "I WILL RAZE SPARTA",
+  "gag": ""
+ },
+ {
+  "k": "l03_4",
+  "seg": "l03",
+  "cue": "answered with one word",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Spartan soldier with a calm face and a speech bubble holding one word",
+  "text": "IF.",
+  "gag": "undercut"
+ },
+ {
+  "k": "l04_1",
+  "seg": "l04",
+  "cue": "If. If what?",
+  "framing": "medium",
+  "krog": "right arm hang, left arm scratch, mouth o, eyes up, brows raised, costume spartan",
+  "desc": "Krog scratching his head with a big question mark bubble",
+  "text": "??",
+  "gag": ""
+ },
+ {
+  "k": "l04_2",
+  "seg": "l04",
+  "cue": "Krog confuse.",
+  "framing": "wide",
+  "krog": "mouth frown, eyes side, brows worried, costume spartan",
+  "desc": "Krog small in the center with many question marks floating around him",
+  "text": "",
+  "gag": "??"
+ },
+ {
+  "k": "l05_1",
+  "seg": "l05",
+  "cue": "That is the idea.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Spartan soldier smirking with arms crossed",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "l05_2",
+  "seg": "l05",
+  "cue": "Why waste words on a king?",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Philip with a crown, a Spartan soldier turning his back to him",
+  "text": "WORDS: SAVED",
+  "gag": ""
+ },
+ {
+  "k": "o01_1",
+  "seg": "o01",
+  "cue": "Rule five.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big number five next to a small stone altar",
+  "text": "RULE 5: ENDURE",
+  "gag": ""
+ },
+ {
+  "k": "o01_2",
+  "seg": "o01",
+  "cue": "the sanctuary of Artemis Orthia",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Small stone temple with an altar and a wooden statue, sign above",
+  "text": "ARTEMIS ORTHIA",
+  "gag": ""
+ },
+ {
+  "k": "o01_3",
+  "seg": "o01",
+  "cue": "whipped at the altar",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Boy standing very straight at an altar with a thin switch held by an adult, one tiny star",
+  "text": "",
+  "gag": "stars"
+ },
+ {
+  "k": "o02_1",
+  "seg": "o02",
+  "cue": "Krog say no.",
+  "framing": "close",
+  "krog": "mouth frown, eyes wide, brows worried, costume spartan",
+  "desc": "Krog with both hands up, sweat drops",
+  "text": "NO",
+  "gag": ""
+ },
+ {
+  "k": "o02_2",
+  "seg": "o02",
+  "cue": "Krog hide behind rock.",
+  "framing": "wide",
+  "krog": "eyes side, brows worried, mouth frown, costume spartan",
+  "desc": "Big rock with only Krog's eyes and a red cloak corner visible",
+  "text": "KROG (NOT HERE)",
+  "gag": ""
+ },
+ {
+  "k": "o03_1",
+  "seg": "o03",
+  "cue": "The goal was silence.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Spartan boy with a zipper drawn over his mouth",
+  "text": "",
+  "gag": "zipper"
+ },
+ {
+  "k": "o04_1",
+  "seg": "o04",
+  "cue": "Krog cry.",
+  "framing": "wide",
+  "krog": "mouth open, eyes closed, brows worried, costume spartan",
+  "desc": "Krog crying, two thin streams of tears",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o04_2",
+  "seg": "o04",
+  "cue": "Krog cry very quiet.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Tiny speech bubble with dots and two big tears underneath",
+  "text": "",
+  "gag": "..."
+ },
+ {
+  "k": "t01_1",
+  "seg": "t01",
+  "cue": "Now the twist.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Spiral pretzel drawing with a bold title",
+  "text": "THE TWIST",
+  "gag": ""
+ },
+ {
+  "k": "t01_2",
+  "seg": "t01",
+  "cue": "the weak babies",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Empty basket with a question mark",
+  "text": "WEAK BABIES?",
+  "gag": ""
+ },
+ {
+  "k": "t01_3",
+  "seg": "t01",
+  "cue": "thrown off a cliff near Mount Taygetus",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Tall mountain with a cliff, a fenced pit at the bottom and a sign",
+  "text": "TAYGETUS",
+  "gag": ""
+ },
+ {
+  "k": "t01_4",
+  "seg": "t01",
+  "cue": "Every documentary might be wrong.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "TV showing a cliff drawing with a big red question mark stamp",
+  "text": "MAYBE WRONG",
+  "gag": ""
+ },
+ {
+  "k": "t02_1",
+  "seg": "t02",
+  "cue": "Krog dig hole.",
+  "framing": "close",
+  "krog": "mouth open, eyes squint, brows normal, extras dirt, costume spartan",
+  "desc": "Krog digging, dirt flying",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t02_2",
+  "seg": "t02",
+  "cue": "Krog find bones.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "One bone in the dirt with ?? above it",
+  "text": "",
+  "gag": "??"
+ },
+ {
+  "k": "t03_1",
+  "seg": "t03",
+  "cue": "In two thousand seven",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Calendar page with a book icon",
+  "text": "2007: PUBLISHED",
+  "gag": ""
+ },
+ {
+  "k": "t03_2",
+  "seg": "t03",
+  "cue": "the archaeologist Theodoros Pitsios",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Archaeologist in a hat with a brush kneeling at a dig site, label arrow",
+  "text": "THEODOROS PITSIOS",
+  "gag": ""
+ },
+ {
+  "k": "t03_3",
+  "seg": "t03",
+  "cue": "the bones of teenagers and adults",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Tray of bones with a label card",
+  "text": "AGE: ABOUT 18 TO 35",
+  "gag": ""
+ },
+ {
+  "k": "t03_4",
+  "seg": "t03",
+  "cue": "No infant bones were found.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Empty small box with a big zero",
+  "text": "INFANT BONES: 0",
+  "gag": ""
+ },
+ {
+  "k": "t04_1",
+  "seg": "t04",
+  "cue": "No baby? Krog happy.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, costume spartan",
+  "desc": "Krog cheering, a single sweat drop",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "t04_2",
+  "seg": "t04",
+  "cue": "Krog still scared.",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows worried, costume spartan",
+  "desc": "Krog shaking, motion lines",
+  "text": "",
+  "gag": "shake"
+ },
+ {
+  "k": "t05_1",
+  "seg": "t05",
+  "cue": "So the baby story is probably wrong.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Big red stamp PROBABLY WRONG over a cliff drawing",
+  "text": "PROBABLY WRONG",
+  "gag": "stamp slams down"
+ },
+ {
+  "k": "t05_2",
+  "seg": "t05",
+  "cue": "the bigger problem",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Giant boulder labelled BIGGER PROBLEM next to a tiny boulder labelled BABY STORY",
+  "text": "BIGGER PROBLEM",
+  "gag": ""
+ },
+ {
+  "k": "t05_3",
+  "seg": "t05",
+  "cue": "Most of what we know comes from Plutarch",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Plutarch at a desk surrounded by a pile of scrolls",
+  "text": "PLUTARCH",
+  "gag": ""
+ },
+ {
+  "k": "t05_4",
+  "seg": "t05",
+  "cue": "about five hundred years after",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline bar with a small column on the left and Plutarch on the right, arrow between",
+  "text": "~500 YEARS LATER",
+  "gag": ""
+ },
+ {
+  "k": "t06_1",
+  "seg": "t06",
+  "cue": "Krog know. Old story grow.",
+  "framing": "close",
+  "krog": "right arm chin, mouth smirk, eyes up, costume spartan",
+  "desc": "Krog thinking, thought bubble with a small fish becoming a huge fish",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t06_2",
+  "seg": "t06",
+  "cue": "Like fish Krog catch.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm fistUp, mouth grin, eyes normal, costume spartan",
+  "desc": "Krog with a tiny fish, speech bubble shows a giant fish",
+  "text": "",
+  "gag": "fish: huge"
+ },
+ {
+  "k": "t07_1",
+  "seg": "t07",
+  "cue": "Worse, by Roman times",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Laurel wreath and eagle icon",
+  "text": "ROMAN TIMES",
+  "gag": ""
+ },
+ {
+  "k": "t07_2",
+  "seg": "t07",
+  "cue": "a stone amphitheatre",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Stone seating steps around a small round arena",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t07_3",
+  "seg": "t07",
+  "cue": "so visitors could sit and watch",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Roman tourist in a toga with a souvenir foam finger",
+  "text": "TOURIST",
+  "gag": ""
+ },
+ {
+  "k": "t07_4",
+  "seg": "t07",
+  "cue": "Ancient dinner theatre",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Menu card reading dinner and a show",
+  "text": "DINNER + SHOW",
+  "gag": "extra whipping"
+ },
+ {
+  "k": "c01_1",
+  "seg": "c01",
+  "cue": "Time for the scorecard.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Scoreboard with five empty rows",
+  "text": "SURVIVAL SCORECARD",
+  "gag": ""
+ },
+ {
+  "k": "c01_2",
+  "seg": "c01",
+  "cue": "Rule one, pass the inspection.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Scoreboard row one with a green check",
+  "text": "1. INSPECTION: PASS",
+  "gag": ""
+ },
+ {
+  "k": "c01_3",
+  "seg": "c01",
+  "cue": "sleep on reeds with one cloak",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Bundle of reeds and a single red cloak with a check mark",
+  "text": "2. REEDS + CLOAK",
+  "gag": ""
+ },
+ {
+  "k": "c02_1",
+  "seg": "c02",
+  "cue": "Rule four, say little.",
+  "framing": "close",
+  "krog": "mouth flat, eyes normal, brows normal, hat spartan, costume spartan",
+  "desc": "Krog with crested helmet, three dots bubble",
+  "text": "",
+  "gag": "..."
+ },
+ {
+  "k": "c02_2",
+  "seg": "c02",
+  "cue": "Krog got four.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, hat spartan, costume spartan",
+  "desc": "Krog holding a sticky note with a large number four",
+  "text": "4",
+  "gag": ""
+ },
+ {
+  "k": "c03_1",
+  "seg": "c03",
+  "cue": "Rule five, stay silent while sore.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Scoreboard row five with a zipper icon and a bandage",
+  "text": "5. SILENT + SORE",
+  "gag": ""
+ },
+ {
+  "k": "c03_2",
+  "seg": "c03",
+  "cue": "the cliff story is shaky",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Cliff standing on wobbly stilts, sign",
+  "text": "SHAKY",
+  "gag": ""
+ },
+ {
+  "k": "c03_3",
+  "seg": "c03",
+  "cue": "Verdict: you would not survive.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Judge stamp reading NOPE over a tiny you figure",
+  "text": "VERDICT: NOPE",
+  "gag": ""
+ },
+ {
+  "k": "c03_4",
+  "seg": "c03",
+  "cue": "Neither would your feet.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Pair of bare feet with a tiny bandage and a sad face",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "c04_1",
+  "seg": "c04",
+  "cue": "Krog score one.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, hat spartan, costume spartan",
+  "desc": "Krog pointing at a scoreboard",
+  "text": "KROG: 1",
+  "gag": ""
+ },
+ {
+  "k": "c04_2",
+  "seg": "c04",
+  "cue": "Krog winner.",
+  "framing": "wide",
+  "krog": "right arm fistUp, left arm fistUp, mouth grin, eyes closed, hat spartan, costume spartan",
+  "desc": "Krog standing on a gold podium holding up both arms",
+  "text": "1ST",
+  "gag": "stars"
+ },
+ {
+  "k": "x01_1",
+  "seg": "x01",
+  "cue": "If you liked this, subscribe.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Red subscribe button with a bell and a mouse cursor",
+  "text": "SUBSCRIBE",
+  "gag": "subscribers: 1"
+ },
+ {
+  "k": "x01_2",
+  "seg": "x01",
+  "cue": "what else history got wrong",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Bookshelf of history books with one book sliding off, red X on it",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x02_1",
+  "seg": "x02",
+  "cue": "Krog subscribe.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, hat spartan, costume spartan",
+  "desc": "Krog giving a thumbs up next to a subscribe button",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x03_1",
+  "seg": "x03",
+  "cue": "Stay Krog.",
+  "framing": "close",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, hat spartan, costume spartan",
+  "desc": "Krog waving goodbye",
+  "text": "STAY KROG",
+  "gag": ""
+ }
+]
