@@ -61,10 +61,10 @@ export function buildSets({ THREE, scene, core, PT }) {
     triplanar: { grass: PT.tex('leafy_grass'), rock: PT.tex('gray_rocks'), snow: PT.tex('snow_02'), scale: [5, 14, 9], snowLine: 120, rockSlope: .3, tint: '#AECB8E', rockTint: '#D0D0CC' } });
   world.add(LS.group);
   const TU = LS.terrain.material.userData.uni;
-  TU.fieldsX = { value: 250 };
+  TU.fieldsX = { value: 165 };
   LS.terrain.material.onBeforeCompile = ((prev) => sh => { prev(sh); sh.uniforms.fieldsX = TU.fieldsX;
     sh.fragmentShader = sh.fragmentShader.replace('uniform vec3 tint;', 'uniform vec3 tint; uniform float fieldsX;').replace('vec3 c = mix(g, r, rk);', `vec3 c = mix(g, r, rk);
-      { float fk = smoothstep(fieldsX - 30.0, fieldsX + 30.0, vWP.x) * (1.0 - smoothstep(14.0, 30.0, vWP.y)) * (1.0 - smoothstep(380.0, 470.0, vWP.z));
+      { float fk = smoothstep(fieldsX - 30.0, fieldsX + 30.0, vWP.x) * (1.0 - smoothstep(34.0, 52.0, vWP.y)) * (1.0 - smoothstep(380.0, 470.0, vWP.z));
         vec2 cell = floor(vec2(vWP.x / 46.0 + floor(vWP.z / 70.0) * .37, vWP.z / 70.0)); float hh = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
         vec3 fc = hh < .25 ? vec3(.86, .74, .42) : hh < .5 ? vec3(.62, .74, .36) : hh < .7 ? vec3(.78, .64, .40) : hh < .85 ? vec3(.50, .64, .30) : vec3(.92, .82, .55);
         float rows = .9 + .1 * sin(vWP.x * 1.6 + hh * 6.0); vec2 e = abs(fract(vec2(vWP.x / 46.0 + floor(vWP.z / 70.0) * .37, vWP.z / 70.0)) - .5); float edge = smoothstep(.47, .5, max(e.x, e.y));
@@ -79,7 +79,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   const WATERS = [];
   const water = (w, d, x, y, z, col, rep) => { const n = ripple.clone(); n.needsUpdate = true; n.repeat.set(rep, rep * d / w); const m = new THREE.MeshStandardMaterial({ color: col, roughness: .05, metalness: 0, envMapIntensity: 1.4, normalMap: n, normalScale: new THREE.Vector2(.5, .5) });
     const p = mesh(world, new THREE.PlaneGeometry(w, d), m, x, y, z, false); p.rotation.x = -PI / 2; p.receiveShadow = true; WATERS.push(n); return p; };
-  water(110, 1400, -175, -.6, 0, '#3E5A58', 2.5);           // Rhône
+  water(110, 1400, -175, -.6, 0, '#3E5A58', 2.5).material.normalScale.set(.22, .22);           // Rhône
   water(3000, 1400, 150, -1.2, 1260, '#2E5A78', 60);       // sea
   water(900, 26, 450, 1.0, 150, '#3E5A58', 30);            // the Po (a flat ribbon across the plain)
 
@@ -87,7 +87,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   const okTree = (x, z, lo, hi) => { const y = H(x, z); if (y < lo || y > hi) return false; const e = 2; const sl = Math.hypot(H(x + e, z) - H(x - e, z), H(x, z + e) - H(x, z - e)) / (2 * e); return sl < .7 && Math.abs(z - PZ(x)) > 20 && Math.abs(x - RX(z)) > 48; };
   N.trees(world, { n: 1400, kind: 'pine', area: [-140, -340, 230, 400], h: [7, 15], colors: ['#2E4A2E', '#36543A', '#2A4230', '#3E5A3A'], exclude: (x, z) => !okTree(x, z, 4, 120) || fbm(x * .02, z * .02) < .42, y: H });
   N.trees(world, { n: 500, kind: 'round', area: [-420, -340, -110, 400], h: [6, 12], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E', '#6A7A3A'], exclude: (x, z) => !okTree(x, z, -1, 30) || fbm(x * .03 + 7, z * .03) < .45, y: H });
-  N.trees(world, { n: 420, kind: 'round', area: [230, -300, 900, 420], h: [6, 11], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E'], exclude: (x, z) => !okTree(x, z, -1, 40) || fbm(x * .03 + 3, z * .03) < .5, y: H });
+  N.trees(world, { n: 420, kind: 'round', area: [230, -300, 900, 420], h: [6, 11], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E'], exclude: (x, z) => Math.hypot(x - WINTER[0] - 4, z - WINTER[2] - 6) < 34 || Math.hypot(x - BATTLE[0] - 10, z - BATTLE[2] - 10) < 30 || !okTree(x, z, -1, 40) || fbm(x * .03 + 3, z * .03) < .5, y: H });
   N.grass(world, { area: [-250, -50, -100, 50], n: 7000, h: [.3, .6], colors: ['#6E8A3E', '#7E9A48', '#5E7A36'], exclude: (x, z) => Math.abs(x - RX(z)) < 44, y: H });
   N.grass(world, { area: [70, -10, 110, 40], n: 1200, h: [.2, .4], colors: ['#7E8A5A', '#8E9A68'], exclude: (x, z) => Math.abs(z - PZ(x)) < 6, y: H });
   N.grass(world, { area: [270, -60, 450, 90], n: 6000, h: [.35, .7], colors: ['#6E9A3E', '#86AA4A', '#5E8A36'], y: H });
@@ -122,7 +122,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   // Italian villages (stone houses with terracotta roofs) + Roman camp
   const stoneM = PT.mat('stone_wall', { tint: '#E8DCC8' }), roofM = MS('#A8503A', { roughness: .8 });
   const VILL = [];
-  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = 250 + r() * 380, cz = -120 + r() * 340; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g);
+  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = v < 2 ? [178, 205][v] : 250 + r() * 380, cz = v < 2 ? [52, -40][v] : -120 + r() * 340; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g);
       const b = Bx(g, w, h, d, stoneM, 0, h / 2, 0); TXw(b, 2.2); const rf = mesh(g, new THREE.CylinderGeometry(.01, Math.hypot(w, d) * .55, 2, 4, 1), roofM, 0, h + 1, 0); rf.rotation.y = PI / 4; rf.scale.set(w / Math.hypot(w, d) * 1.45, 1, d / Math.hypot(w, d) * 1.45); VILL.push(new THREE.Vector3(x + w * .3, y + h + 2, z)); } }
   // Roman camp tents near the battlefield
   for (let i = 0; i < 18; i++) { const r = rng(500 + i), x = BATTLE[0] + 40 + (i % 6) * 7, z = BATTLE[2] - 30 + Math.floor(i / 6) * 8, y = H(x, z); const t = mesh(world, new THREE.ConeGeometry(2.2, 2.6, 4), MS('#E8DCC0', { roughness: .9 }), x, y + 1.3, z); t.rotation.y = PI / 4; }

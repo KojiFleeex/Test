@@ -64,7 +64,7 @@ const MOODS = [   // [start, mood, fade-in seconds before start]
   [23.4, { sky: 4, az: 2.3, el: .6, sc: '#FFF0DC', si: 2.6, hemi: .95, exp: 1.0, fog: '#B8C8DA', den: .0014, sat: 1.02, tint: [1.0, 1.0, 1.01] }, 1.4],   // high Alps
   [29.6, { sky: 2, az: 2.4, el: .5, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0024, sat: .94, tint: [.97, 1.0, 1.03] }, 1.4],   // snow squall
   [34.6, { sky: 3, az: 2.0, el: .5, sc: '#8AA0D8', si: .4, hemi: .22, exp: 1.0, fog: '#1E2638', den: .0020, sat: .92, tint: [.9, .96, 1.1] }, 2.4],     // night (fire lights the scene)
-  [41.4, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0011, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.2],  // golden sunrise on the pass, Italy below
+  [41.0, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0006, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.3],  // golden sunrise on the pass, Italy below
   [47.6, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }, 1.6], // bright Italy
   [53.0, { sky: 1, az: 4.2, el: .18, sc: '#FFC090', si: 2.4, hemi: .65, exp: .98, fog: '#C8C4C8', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
 ];
@@ -85,7 +85,7 @@ const HANNIBAL = add(C3.person({ name: 'hannibal', hat: 'helm', crest: '#C83A2A'
 const HORSE = C3.horse({ col: '#8A5A34', saddle: '#6A2A5A', seed: 1 }); scene.add(HORSE);
 const SOLD = Array.from({ length: 10 }, (_, i) => add(C3.person({ name: 's' + i, hat: i % 3 ? 'helm' : 'cap', hatCol: i % 3 ? '#A8803A' : '#6A5A44', crest: i % 4 === 0 ? '#E8DCC0' : null, shirt: ['#E8E0D0', '#C8B890', '#9A3A2A', '#D8C8A8'][i % 4], pants: '#5A4A3A', beard: i % 3 === 1, mustache: i % 4 === 2 ? 'big' : false, skin: ['#C8946A', '#E8B48A', '#A8704A', '#D8A07A'][i % 4], seed: 210 + i, h: 1.65 + (i % 3) * .07, belly: i % 5 === 1 ? .7 : 0 })));
 const GAULS = Array.from({ length: 3 }, (_, i) => add(C3.person({ name: 'gaul' + i, hat: 'none', hair: ['#B8603A', '#D8A050', '#8A5A2A'][i], beard: true, mustache: 'big', shirt: ['#3A6A3A', '#6A3A2A', '#4A5A8A'][i], pants: '#7A5A3A', skin: '#F0C8A0', seed: 230 + i, h: 1.85, girth: 1.15 })));
-GAULS.forEach(g => g.scale.setScalar(1.6));
+GAULS.forEach(g => g.scale.setScalar(2.3));
 const ROMANS = Array.from({ length: 5 }, (_, i) => add(C3.person({ name: 'rom' + i, hat: 'helm', hatCol: '#B8B0A0', crest: '#B82A22', shirt: '#A83A2A', pants: '#6A4A3A', skin: '#E8B48A', seed: 240 + i, h: 1.72 })));
 const ELE = Array.from({ length: 9 }, (_, i) => { const e = C3.elephant({ s: .9 + (i % 3) * .06, seed: 300 + i, blanket: ['#6A2A5A', '#9A3A2A', '#2A4A6A'][i % 3], trim: '#C9A24A' }); e.userData.sc = .9 + (i % 3) * .06; scene.add(e); return e; });
 const SURUS = ELE[0];
@@ -150,13 +150,14 @@ L(K.alps - .05 + (K.then - K.alps) + .6, V(...P(-30, 18, -10)), 'THE ALPS', { si
 L(K.vinegar - .05, V(...P(35, 3.6, 1.5)), 'VINEGAR', { size: .9, dur: 1.0 });
 L(K.cracked, V(...P(36, 5.2, 0)), 'CRACK!', { size: 1.2, dur: .8, color: '#FF9A3A', tilt: .1 });
 L(K.italy - .2, V(250, 28, 0), 'ITALY', { size: 1.5, dur: 1.6, color: '#FFE14A' });
-L(K.half - .1, V(...P(176, 9, 0)), '−HALF THE ARMY', { size: .8, dur: 1.4, color: '#FF7A6A' });
+L(K.half - .1, V(...P(176, 9, 0)), 'HALF THE ARMY LOST', { size: .8, dur: 1.4, color: '#FF7A6A' });
 L(K.fifteen - .1, V(BATTLE[0] + 10, GY(BATTLE[0], BATTLE[2]) + 12, BATTLE[2] - 14), '15 YEARS IN ITALY', { size: .75, dur: 1.6 });
 L(K.legend2 + .2, V(WINTER[0] + 2.5, GY(WINTER[0], WINTER[2]) + 5.8, WINTER[2] + 3.5), 'SURUS', { size: .8, dur: .75, color: '#FFE14A' });
 L(K.one + .1, V(WINTER[0] + 1, GY(WINTER[0], WINTER[2]) + 7, WINTER[2]), '1 SURVIVOR', { size: 1.0, dur: 1.4 });
 VFX.ambient('snow', new THREE.Box3(V(-25, PY(-25) - 10, -20), V(40, PY(40) + 30, 40)), { n: 3000, w: .03, t0: K.snow - .8, t1: K.after - .5 });
 VFX.ambient('snow', new THREE.Box3(V(WINTER[0] - 40, GY(WINTER[0], WINTER[2]) - 5, WINTER[2] - 40), V(WINTER[0] + 40, GY(WINTER[0], WINTER[2]) + 30, WINTER[2] + 40)), { n: 2000, w: .03, t0: K.stayed, t1: DUR });
 VFX.ambient('embers', new THREE.Box3(V(ROCK[0] - 5, PY(ROCK[0]), PZ(ROCK[0])), V(ROCK[0] - 2, PY(ROCK[0]) + 6, PZ(ROCK[0]) + 4)), { n: 90, t0: K.when - .2, t1: K.after + .5 });
+VFX.cartoonSmoke(K.slipped + .3, V(...P(12, -3, 9)), { n: 8, size: .5, spread: 2.5, dur: .6, life: 1.2, fill: '#E8E4DC', shade: '#A8A49C' });
 VFX.cartoonSmoke(K.slipped - .2, V(...P(12, .3, 4)), { n: 7, size: .35, spread: 1.5, dur: .5, life: 1.0, fill: '#FFFFFF', shade: '#C8D0DC' });
 VFX.cartoonSmoke(K.cracked + .02, V(...P(36, 2.5, 1)), { n: 8, size: .4, spread: 2.5, dur: .3, life: 1.0, fill: '#C8C0B0', shade: '#8A847C' });
 VFX.steamPuffs(K.vinegar, K.cracked, V(...P(36, 2.6, 1.8)), { mode: 'head', width: 1.2, size: .45, period: .2, life: 1.2, fill: '#F0F0F0', shade: '#B8BCC4' });
@@ -180,8 +181,8 @@ const CAM = camPath([
   [K.alps, P(27, 6, 13), P(-20, 4, 6), 46],
   
   [K.hannibal, P(37.5, 3.0, 3.6), P(34, 2.7, 0), 38],
-  [K.behind, P(40, 5, 9), P(35.3, 3, 0), 44],
-  [K.behind + 1.2, P(46, 38, 30), [40, 10, 200], 50],
+  [K.behind, P(40, 3.6, 8), P(35.3, 3, 0), 44],
+  [K.behind + 1.0, P(45, 30, 28), [40, 55, 200], 50],
   [K.sea, [40, 135, 60], [40, 0, 640], 50],
   [(K.sea + K.mountains - .4) / 2, [10, 150, 70], [300, 60, 40], 52],
   [K.mountains - .4, [-20, 150, 60], [22, 160, -300], 52],
@@ -191,14 +192,14 @@ const CAM = camPath([
   [K.boats + .3, G(-204, 3.6, -26), G(-215, 2.2, -9), 46],
   [K.rafts, [-186, 10, -32], [-196, 1, -4], 50],
   [K.thought, [-180, 3.6, -16], [-186, 2.4, -6], 42],
-  [K.land + .2, [-168, 12, -24], [-120, 25, 0], 48],
-  [K.then + .2, [-130, 35, -20], [-90, 15, 0], 50],
+  [K.land + .2, [-172, 9, -22], [-182, 1.5, -4], 48],
+  [K.then + .4, [-128, 55, -24], [-80, 20, 0], 50],
   [K.narrow + .4, P(-44, 6, 15), P(-10, 7, 2), 46],
-  [K.rockslides, P(-19, 6.5, 11), P(-6, 10, -14), 54],
+  [K.rockslides, P(-12, 6, 7), P(-4, 12, -15), 52],
   [K.above, P(-10, 2.4, 6), [-4, PY(-4) + 13, PZ(-4) - 15], 54],
   [K.snow, P(2, 3, 9), P(10, 1.6, 0), 48],
-  [K.slipped - .7, P(5.5, 2.2, 7.4), P(16, -2, 9), 50],
-  [K.cliffs + .1, P(6.5, 2.6, 8.4), P(16, -4, 12), 52],
+  [K.slipped - .7, P(8, -3, 12.5), P(12.5, .5, 4), 52],
+  [K.cliffs + .1, P(8.5, -4, 13.5), P(12.5, -3, 8), 54],
   [K.when, P(25, 3.2, 9.5), P(35, 2.3, 0), 46],
   [K.fire, P(27.5, 2.3, 9), P(32.6, 1.3, 2.5), 42],
   [K.vinegar, P(31, 2.7, 10.5), P(35.2, 2.0, 3.5), 44],
@@ -208,7 +209,7 @@ const CAM = camPath([
   [K.showed, P(77.5, 4.2, .9), [200, 52, 9], 48],
   [K.italy - .3, P(76.6, 4.7, 1.0), [240, 34, 8], 50],
   
-  [K.half + .3, [132, 62, 30], P(185, 0, 0), 48],
+  [K.half + .3, [128, 98, 26], P(178, 0, 0), 48],
   [K.worked, G(232, 40, 40), G(300, 0, -10), 52],
   [K.romans + .5, G(312, 4.5, 14), G(303, 2, -8), 48],
   [K.stayed, G(315, 24, 36), G(328, 2, -20), 54],
@@ -226,7 +227,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   hideAll(); SETS.update(t);
   // mood: HDRI cross-fade, sun, hemi, fog, grade
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
-  skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); skyMat.uniforms.gain.value = m(a.sky === 3 ? .3 : .62, b.sky === 3 ? .3 : .62);
+  skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); const G0 = x => x === 3 ? .3 : x === 1 ? .5 : .62; skyMat.uniforms.gain.value = m(G0(a.sky), G0(b.sky));
   scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .25 : .75, b.sky === 3 ? .25 : .75) * (a.sky === b.sky ? 1 : .3 + .7 * Math.abs(2 * k - 1));
   const c = (() => { const acc = { p: V(0, 0, 0), d: V(0, 0, 0), ld: 0, fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.d.addScaledVector(s.dir, w); acc.ld += Math.log(s.dist) * w; acc.fov += s.fov * w; ws += w; }
     acc.p.multiplyScalar(1 / ws); acc.fov /= ws; acc.l = acc.p.clone().addScaledVector(acc.d.normalize(), Math.exp(acc.ld / ws)); return acc; })();
@@ -239,7 +240,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = 1.06; u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .14; bloom.threshold = .95;
   const fogc = new THREE.Color(a.fog).lerp(new THREE.Color(b.fog), k); scene.fog.color.copy(fogc);
   // winter: snow line drops to the plains
-  SETS.TU.snowLine.value = 120 - 52 * ease(clamp((t - K.snow + .8) / 1.6)) + 52 * ease(clamp((t - K.crossing) / 2.2)) - 132 * ease(clamp((t - K.stayed + .2) / 2.6));
+  SETS.TU.snowLine.value = 120 - 52 * ease(clamp((t - K.snow + .8) / 1.6)) + 52 * ease(clamp((t - K.crossing) / 2.2)) - 132 * ease(clamp((t - K.stayed + .9) / 3.2));
   world(t);
   VFX.update(t, null);
   return { focus: clamp(dist, 3, 80), fx: { fog: { color: '#' + fogc.getHexString(), density: m(a.den, b.den) * (dist > 60 ? .6 : 1), start: 30, max: .5, skyFog: .0, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 40 ? .04 : .25, nearK: 1.0, maxBlur: dist > 40 ? 3 : 8 } } };
@@ -259,7 +260,7 @@ function world(t) {
     b.position.set(x, Math.max(y, -40), z); b.rotation.set(u * 12, 0, u * 7); b.visible = t > t0 - 1 && t < K.snow + .5; });
   // rafts crossing the Rhône (with elephants + polers)
   SETS.RAFTS.forEach((r, i) => { const u = clamp((t - K.so + .6 - i * .5) / 14); const x = lerp(-206 + i * 2, -142, u), z = -6 + i * 15; r.position.set(x, -.35 + .06 * Math.sin(t * 1.7 + i), z); r.rotation.set(.012 * Math.sin(t * 1.3 + i), .05 * Math.sin(t * .4 + i), .015 * Math.sin(t * 1.9 + i)); });
-  army(t, t < K.rome - .5 ? 'path' : t < K.first ? 'none' : t < K.then + .4 ? 'bank' : t < K.when - .3 ? 'path' : t < K.after + .2 ? 'camp' : t < K.crossing - .3 ? 'pass' : t < K.worked ? 'descent' : t < K.and - .4 ? 'battle' : 'none', t > K.crossing - .2 && t < K.worked ? 210 : ARMY_N);
+  army(t, t < K.rome - .5 ? 'path' : t < K.first ? 'none' : t < K.then + .4 ? 'bank' : t < K.when - .3 ? 'path' : t < K.after + .2 ? 'camp' : t < K.crossing - .3 ? 'none' : t < K.worked ? 'descent' : t < K.and - .4 ? 'battle' : 'none', t > K.crossing - .2 && t < K.worked ? 210 : ARMY_N);
   cast(t);
 }
 function cast(t) {
@@ -271,9 +272,9 @@ function cast(t) {
     const hx = alpsA ? 34 + t * .15 : 30 + (t - K.then) * .9; const hp = onPath(hx, 0); HORSE.position.copy(hp); HORSE.visible = true; C3.horseAct(HORSE, t, { march: { cadence: 1.2 }, face: PI / 2, y: hp.y });
     rider(HANNIBAL, HORSE, t, { pose: [[0, 'hold'], [K.attack - .2, 'point'], [K.behind + .4, 'hold']], expr: [[0, 'determined'], [K.hannibal, 'smug']], look: alpsA ? cam.position : null });
     if (alpsB) { // Gauls on the wall top pushing boulders, soldiers ducking, one slipping off the cliff at "slipped"
-      GAULS.forEach((g, i) => { const x = -7 + i * 3.4, z = PZ(x) - 15.5; g.position.set(x, 0, z); act(g, t, { pose: [[0, 'idle'], [K.rolling - .2, 'reach'], [K.above, 'cheer']], expr: [[0, 'smug'], [K.rolling, 'laugh']], y: GY(x, z), face: 0, legs: 'wide' }); });
+      GAULS.forEach((g, i) => { const x = -7 + i * 3.4, z = PZ(x) - 15.5; g.position.set(x, 0, z); act(g, t, { pose: [[0, 'idle'], [K.rolling - .2, 'reach'], [K.above, 'cheer']], expr: [[0, 'smug'], [K.rolling, 'laugh']], y: GY(x, z), face: 0, legs: 'wide'  g.scale.setScalar(2.3); }); });
       SOLD.slice(0, 6).forEach((c, i) => { const x = -10 + i * 2.6, p = onPath(x, (i % 2 ? .9 : -.9)); c.position.set(p.x, 0, p.z); act(c, t, { pose: t > K.rolling ? 'cover' : 'idle', expr: t > K.rolling ? 'scared' : 'determined', y: p.y, face: PI / 2, march: t < K.rolling ? { cadence: 1.8 } : null }); });
-      act(SOLD[5], t, { pose: t > K.slipped - .2 ? 'reach' : 'hold', expr: t > K.slipped - .2 ? 'shocked' : 'determined', y: onPath(10.4, 1.2).y, face: PI * .8 }); SOLD[5].position.set(10.4, 0, PZ(10.4) + 1.2);
+      [[SOLD[5], 10.8, 4.6], [SOLD[4], 13.4, 4.8]].forEach(([c, x, dz]) => { act(c, t, { pose: t > K.slipped - .2 ? 'reach' : 'hold', expr: t > K.slipped - .2 ? 'shocked' : 'determined', y: onPath(x, dz).y, face: 0, lean: t > K.slipped ? { deg: 20, t0: K.slipped, dur: .3 } : null }); c.position.set(x, 0, PZ(x) + dz); });
       const sl = SOLD[6], u = clamp((t - K.slipped + .25) / 1.7), x = 12, z = PZ(x) + 3 + u * u * 14; sl.position.set(x, 0, z); act(sl, t, { pose: u > 0 ? 'flail' : 'hold', expr: u > 0 ? 'shocked' : 'worried', y: GY(x, z) + .15 + Math.abs(Math.sin(u * 9)) * .5 * u, face: PI / 2 + u * 2.5 }); sl.rotation.z = u * .9;
     }
   }
@@ -312,7 +313,7 @@ function cast(t) {
   // --- winter: the others lie down in the snow one by one; Surus walks forward alone with his rider
   if (t > K.and - .9) {
     ELE.slice(1, 6).forEach((e, i) => { const x = WINTER[0] - 12 + i * 5.5, z = WINTER[2] - 6 + (i % 2) * 5; e.position.set(x, 0, z); const ld = ease(clamp((t - K.died - i * .25) / .9));
-      C3.elephantAct(e, t, { face: PI / 2 + i * .9, trunk: 'down', expr: 'sad', y: GY(x, z) - .35 - ld * .5, flap: 0 }); e.rotation.order = 'YXZ'; e.rotation.z = ld * 1.35 + (1 - ld) * .025 * Math.sin(t * 38 + i); e.visible = true; });
+      C3.elephantAct(e, t, { face: PI / 2 + i * .9, trunk: 'down', expr: 'sad', y: GY(x, z) - .35 + ld * 1.0, flap: 0 }); e.rotation.order = 'YXZ'; e.rotation.z = ld * 1.35 + (1 - ld) * .025 * Math.sin(t * 38 + i); e.visible = true; });
     const x0 = WINTER[0] - 2, z0 = WINTER[2] - 1, wu = ease(clamp((t - K.legend2) / 1.8)), x = lerp(x0, WINTER[0] + 2.5, wu), z = lerp(z0, WINTER[2] + 3.5, wu);
     SURUS.position.set(x, 0, z); C3.elephantAct(SURUS, t, { face: Math.atan2(4.5, 4.5), march: wu > 0 && wu < 1 ? { cadence: .9 } : null, trunk: t > K.one ? 'up' : 'sway', expr: t > K.one ? 'happy' : 'sad', y: GY(x, z) }); SURUS.visible = true;
     const mh = MAHOUT[0]; SURUS.updateMatrixWorld(true); const q = SURUS.localToWorld(V(0, 3.05 * SURUS.userData.sc, .7)); mh.position.set(q.x, 0, q.z); act(mh, t, { pose: t > K.survived ? 'cheer' : 'hold', legs: 'wide', expr: t > K.one ? 'happy' : 'worried', y: q.y - .8, face: SURUS.rotation.y });
