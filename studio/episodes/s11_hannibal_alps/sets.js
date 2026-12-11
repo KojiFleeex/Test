@@ -39,7 +39,7 @@ export function H(x, z) {
     const k = 1 - ss(4.5, 9, ad); const zone = ss(-140, -120, x) * (1 - ss(215, 245, x));
     // ledge cut into the mountainside: rising slope north, falling slope south, blending back into the natural massif within ~70 m
     const open = ss(40, 66, x) * (1 - ss(105, 135, x));   // the pass: an open saddle (wide view east), not a trench
-    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(lerp(.85, 2.1, ss(-25, -8, x) * (1 - ss(28, 42, x))), .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
+    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(lerp(.85, 3.6, ss(-25, -8, x) * (1 - ss(28, 42, x))), .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
     const cw = (1 - ss(10, lerp(80, 140, open), ad)) * zone; h = lerp(h, sideC, cw);
     h = h * (1 - k * zone) + (py + fbm(x * .2, z * .2) * .25) * k * zone; }
   return h;
@@ -66,7 +66,7 @@ export function buildSets({ THREE, scene, core, PT }) {
     sh.fragmentShader = sh.fragmentShader.replace('uniform vec3 tint;', 'uniform vec3 tint; uniform float fieldsX;').replace('vec3 c = mix(g, r, rk);', `vec3 c = mix(g, r, rk);
       { float fk = smoothstep(fieldsX - 30.0, fieldsX + 30.0, vWP.x) * (1.0 - smoothstep(34.0, 52.0, vWP.y)) * (1.0 - smoothstep(380.0, 470.0, vWP.z));
         vec2 cell = floor(vec2(vWP.x / 46.0 + floor(vWP.z / 70.0) * .37, vWP.z / 70.0)); float hh = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
-        vec3 fc = hh < .25 ? vec3(.86, .74, .42) : hh < .5 ? vec3(.62, .74, .36) : hh < .7 ? vec3(.78, .64, .40) : hh < .85 ? vec3(.50, .64, .30) : vec3(.92, .82, .55);
+        vec3 fc = hh < .25 ? vec3(.80, .74, .42) : hh < .5 ? vec3(.55, .78, .36) : hh < .7 ? vec3(.62, .76, .38) : hh < .85 ? vec3(.46, .70, .30) : vec3(.88, .80, .50);
         float rows = .9 + .1 * sin(vWP.x * 1.6 + hh * 6.0); vec2 e = abs(fract(vec2(vWP.x / 46.0 + floor(vWP.z / 70.0) * .37, vWP.z / 70.0)) - .5); float edge = smoothstep(.47, .5, max(e.x, e.y));
         c = mix(c, c * fc * 1.5 * rows, fk * (1.0 - edge * .7)); }`); })(LS.terrain.material.onBeforeCompile);
   LS.terrain.material.customProgramCacheKey = () => 'tri3f';
