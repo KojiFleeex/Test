@@ -34,3 +34,21 @@ export const VikingProps: React.FC = () => (
 		<Comb w={220} /><Bowl w={300} dirty /><Longship w={500} /><Helmet w={160} horns /><Helmet w={160} />
 	</AbsoluteFill>
 );
+
+const SP: KrogFlatProps[] = [
+	{costume: 'spartan', right: 'fistUp', hold: 'spear', mouth: 'grin', brow: 'angry'},
+	{costume: 'spartan', hat: 'spartan', right: 'thumb', hold: 'shield', mouth: 'smirk'},
+	{costume: 'spartan', hold: 'fox', eyes: 'side', mouth: 'flat', brow: 'worried'},
+	{costume: 'spartan', right: 'shrug', hold: 'bowl', mouth: 'frown', eyes: 'squint'},
+	{right: 'wave', mouth: 'grin'},
+];
+export const SpartanSheet: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		{SP.map((p, i) => <div key={i} style={{width: 340, height: 400}}><KrogFlat {...p} /></div>)}
+	</AbsoluteFill>
+);
+export const SpartanPeople: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		<Roman kind="spartan" h={300} eyes="angry" arm="stab" /><Roman kind="spartanBoy" h={220} mouth="o" /><Roman kind="elder" h={300} /><Roman kind="archaeologist" h={300} mouth="smile" /><Roman kind="athenian" h={300} mouth="smile" /><Roman kind="king" h={300} eyes="angry" />
+	</AbsoluteFill>
+);

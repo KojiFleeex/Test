@@ -126,9 +126,9 @@ export const Rock: React.FC<{s?: number; label?: string}> = ({s = 1, label}) => 
 );
 
 // generic Roman: bean body, round head. kind changes outfit.
-export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine' | 'viking' | 'vikingWoman' | 'monk' | 'traveller' | 'modern';
+export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine' | 'viking' | 'vikingWoman' | 'monk' | 'traveller' | 'modern' | 'spartan' | 'spartanBoy' | 'elder' | 'archaeologist' | 'athenian' | 'king';
 export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'; run?: boolean}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down', run}) => {
-	const toga = kind === 'viking' ? '#3F6E8C' : kind === 'vikingWoman' ? '#4E8A55' : kind === 'monk' ? '#6B4A2E' : kind === 'traveller' ? '#F3EBD3' : kind === 'modern' ? '#9AA3AA' : kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
+	const toga = kind === 'spartan' || kind === 'spartanBoy' ? '#B8332B' : kind === 'elder' ? '#E9E1C8' : kind === 'archaeologist' ? '#C2A878' : kind === 'athenian' ? '#7FA7C9' : kind === 'king' ? '#7B3FA0' : kind === 'viking' ? '#3F6E8C' : kind === 'vikingWoman' ? '#4E8A55' : kind === 'monk' ? '#6B4A2E' : kind === 'traveller' ? '#F3EBD3' : kind === 'modern' ? '#9AA3AA' : kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
 	const s = h / 300;
 	const ex = (x: number) => {
 		if (eyes === 'x') return <path d={`M${x - 9},104 l18,18 M${x + 9},104 l-18,18`} stroke={INK} strokeWidth={6} />;
@@ -223,6 +223,33 @@ export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'screa
 						<path d="M68,166 C74,214 126,214 132,166 C118,180 82,180 68,166 Z" fill="#3A2A1E" stroke={INK} strokeWidth={5} />
 					</g>
 				)}
+				{(kind === 'spartan' || kind === 'spartanBoy') && <circle cx={72} cy={190} r={9} fill="#C9A13B" stroke={INK} strokeWidth={4} />}
+				{kind === 'spartan' && (
+					<g>
+						<path d="M60,72 C70,26 130,26 140,72 C124,56 76,56 60,72 Z" fill="#C8202A" stroke={INK} strokeWidth={5} />
+						<path d="M42,120 C36,46 164,46 158,120 L158,164 L142,164 L142,100 C124,90 76,90 58,100 L58,164 L42,164 Z" fill="#C9A13B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M95,94 L105,94 L104,128 L96,128 Z" fill="#C9A13B" stroke={INK} strokeWidth={4} />
+					</g>
+				)}
+				{kind === 'spartanBoy' && <path d="M52,96 C58,62 142,62 148,96" fill="none" stroke="#9C8A78" strokeWidth={4} strokeDasharray="2 7" strokeLinecap="round" />}
+				{kind === 'elder' && (
+					<g>
+						<path d="M46,110 C40,86 52,72 60,80 M154,110 C160,86 148,72 140,80" fill="none" stroke="#EEEEEE" strokeWidth={14} strokeLinecap="round" />
+						<path d="M66,160 C70,224 130,224 134,160 C120,176 80,176 66,160 Z" fill="#F2F2F2" stroke={INK} strokeWidth={5} />
+						<path d="M70,100 L90,104 M130,100 L110,104" stroke="#BBBBBB" strokeWidth={8} strokeLinecap="round" />
+					</g>
+				)}
+				{kind === 'archaeologist' && (
+					<g>
+						<ellipse cx={100} cy={72} rx={86} ry={14} fill="#B89A62" stroke={INK} strokeWidth={5} />
+						<path d="M54,72 C56,26 144,26 146,72 Z" fill="#B89A62" stroke={INK} strokeWidth={6} />
+						<path d="M56,62 L144,62" stroke="#6B4226" strokeWidth={8} />
+					</g>
+				)}
+				{kind === 'athenian' && <path d="M46,100 C40,44 160,44 154,100 C140,80 60,80 46,100 Z" fill="#3A2A1E" stroke={INK} strokeWidth={6} />}
+				{kind === 'athenian' && <path d="M68,160 C72,206 128,206 132,160 C118,176 82,176 68,160 Z" fill="#3A2A1E" stroke={INK} strokeWidth={5} />}
+				{kind === 'king' && <path d="M58,72 L54,28 L78,52 L92,18 L100,48 L108,18 L122,52 L146,28 L142,72 Z" fill="#E8B923" stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+				{kind === 'king' && <path d="M66,160 C70,216 130,216 134,160 C120,176 80,176 66,160 Z" fill="#3A2A1E" stroke={INK} strokeWidth={5} />}
 				{kind === 'modern' && <path d="M48,96 C40,46 160,46 152,96 C130,76 70,76 48,96 Z" fill="#3A2A1E" stroke={INK} strokeWidth={6} />}
 				{kind === 'barbarian' && <path d="M46,100 C40,40 160,40 154,100 L140,84 L128,98 L114,80 L100,96 L86,80 L72,98 L60,84 Z" fill="#B07A45" stroke={INK} strokeWidth={6} />}
 				{kind === 'barbarian' && <path d="M70,150 C80,190 120,190 130,150" fill="#B07A45" stroke={INK} strokeWidth={5} />}

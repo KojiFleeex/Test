@@ -43,9 +43,9 @@ export type KrogFlatProps = {
 	bob?: number; // 0..1 idle phase
 	blink?: number; // 0..1
 	lean?: number; // degrees, body tilt
-	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll' | 'comb' | 'axe' | 'soap'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
-	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking';
-	costume?: 'toga' | 'armor' | 'emperor' | 'viking';
+	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll' | 'comb' | 'axe' | 'soap' | 'spear' | 'shield' | 'fox' | 'bowl'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
+	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan';
+	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan'; // spartan = red cloak, shaved head
 	dirt?: boolean; // mud smudges + stink lines + flies // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
@@ -301,7 +301,12 @@ const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 's
 };
 
 // ---------- legs / boots ----------
-const Boot: React.FC<{x: number; y: number; m?: 1 | -1}> = ({x, y, m = 1}) => (
+const Boot: React.FC<{x: number; y: number; m?: 1 | -1; bare?: boolean}> = ({x, y, m = 1, bare}) => bare ? (
+	<g transform={`translate(${x} ${y}) scale(${m} 1)`}>
+		<P d="M-34,0 C-40,30 -42,54 -30,64 C-16,72 34,72 58,66 C78,60 74,46 56,42 C46,38 40,28 38,0 Z" fill={F.skin} />
+		<Line d="M46,46 v14 M60,48 v12" w={4} />
+	</g>
+) : (
 	<g transform={`translate(${x} ${y}) scale(${m} 1)`}>
 		<P d="M-38,0 C-44,26 -46,52 -34,64 C-20,72 30,72 52,68 C78,64 80,44 60,36 C50,32 42,26 40,0 Z" fill={F.boot} />
 		<P d="M-48,10 C-60,0 -50,-18 -36,-14 C-32,-28 -12,-28 -6,-16 C2,-28 22,-28 26,-14 C38,-24 56,-12 48,4 C58,14 46,26 32,20 C20,30 -2,30 -10,20 C-22,30 -44,26 -48,10 Z" fill={F.fur} />
@@ -388,6 +393,13 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 					</g>
 				</g>
 			)}
+			{costume === 'spartan' && (
+				<g>
+					<path d="M136,300 C160,250 220,226 262,236 C300,262 360,262 398,236 C440,226 484,252 492,300 L474,540 L446,580 L410,556 L370,588 L330,560 L290,590 L252,558 L214,586 L184,552 L156,560 Z" fill="#B8332B" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+					<path d="M262,236 C250,330 236,430 226,540 M398,236 C410,330 424,430 434,540" fill="none" stroke="#8E2420" strokeWidth={8} />
+					<circle cx={262} cy={252} r={16} fill="#C9A13B" stroke={F.ink} strokeWidth={5} />
+				</g>
+			)}
 			{/* bone necklace (shows under the chin) */}
 			<Line d="M262,300 C286,334 310,346 330,346 C352,346 372,330 392,300" w={4} />
 			<g transform="translate(330 356) rotate(-10)">
@@ -398,7 +410,7 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 			{left !== 'scratch' && <ArmDraw a={LA} />}
 			{right !== 'chin' && <ArmDraw a={RA} />}
 			<g transform={headT}>
-				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} tuft={!hat || hat === 'laurel'} />
+				<Head mouth={mouth} eyes={eyes} brow={brow} shades={shades} glasses={glasses} blink={blink} tuft={(!hat || hat === 'laurel') && costume !== 'spartan'} />
 				{hat === 'laurel' && (
 					<g>
 						{[-1, 1].map((d) => (
@@ -431,6 +443,16 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 						<path d="M282,166 C276,84 428,84 422,166 Z" fill="#9AA3AA" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
 						<path d="M352,92 L352,164 M284,140 C320,130 384,130 420,140" fill="none" stroke={F.ink} strokeWidth={5} />
 						<path d="M342,160 L362,160 L360,214 L344,214 Z" fill="#9AA3AA" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
+					</g>
+				)}
+				{hat === 'spartan' && (
+					<g>
+						<path d="M300,122 C300,58 404,58 404,122 C386,96 318,96 300,122 Z" fill="#C8202A" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
+						<path d="M304,114 v-20 M326,92 v-18 M352,86 v-18 M378,92 v-18 M400,114 v-20" stroke={F.ink} strokeWidth={4} />
+						<rect x={344} y={104} width={16} height={18} fill="#8A6A2A" stroke={F.ink} strokeWidth={4} />
+						<path d="M280,172 C272,92 432,92 424,172 L424,236 L398,236 L394,190 C380,176 324,176 310,190 L306,236 L280,236 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M344,180 L360,180 L358,222 L346,222 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
+						<path d="M290,140 C320,128 384,128 414,140" fill="none" stroke={F.ink} strokeWidth={4} />
 					</g>
 				)}
 				{dirt && (
@@ -494,6 +516,35 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 					<circle cx={30} cy={-62} r={10} fill="#DDEFF8" stroke={F.ink} strokeWidth={4} />
 				</g>
 			)}
+			{hold === 'spear' && (
+				<g>
+					<rect x={542} y={-150} width={18} height={250} rx={6} fill={F.club} stroke={F.ink} strokeWidth={6} />
+					<path d="M551,-220 L578,-146 L524,-146 Z" fill="#B9C2C8" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+				</g>
+			)}
+			{hold === 'shield' && (
+				<g transform="translate(150 380)">
+					<circle r={150} fill="#C9A13B" stroke={F.ink} strokeWidth={8} />
+					<circle r={120} fill="none" stroke={F.ink} strokeWidth={4} />
+					<path d="M-58,70 L0,-74 L58,70" fill="none" stroke="#B8332B" strokeWidth={30} strokeLinejoin="round" />
+				</g>
+			)}
+			{hold === 'fox' && (
+				<g transform="translate(330 420)">
+					<path d="M-70,10 C-80,-40 -50,-70 -40,-96 L-20,-56 C-6,-62 6,-62 20,-56 L40,-96 C50,-70 80,-40 70,10 C50,46 -50,46 -70,10 Z" fill="#E07A2E" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+					<path d="M-34,14 C-20,30 20,30 34,14 C20,40 -20,40 -34,14 Z" fill="#FFF4E0" stroke={F.ink} strokeWidth={4} />
+					<circle cx={-24} cy={-14} r={7} fill={F.ink} /><circle cx={24} cy={-14} r={7} fill={F.ink} />
+					<ellipse cx={0} cy={14} rx={9} ry={6} fill={F.ink} />
+					<path d="M-8,26 l4,10 l4,-10 M4,26 l4,10 l4,-10" fill="#fff" stroke={F.ink} strokeWidth={2} />
+				</g>
+			)}
+			{hold === 'bowl' && (
+				<g transform="translate(640 292)">
+					<path d="M-74,-14 C-70,40 70,40 74,-14 Z" fill="#8A5A34" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+					<ellipse cx={0} cy={-14} rx={74} ry={16} fill="#2A2420" stroke={F.ink} strokeWidth={6} />
+					<path d="M-24,-40 c-12,-14 12,-24 0,-40 M20,-40 c-12,-14 12,-24 0,-40" fill="none" stroke="#9AA3AA" strokeWidth={5} strokeLinecap="round" />
+				</g>
+			)}
 			{hold === 'bigRock' && (
 				<g transform="translate(310 -40)">
 					<P d="M-300,110 C-320,20 -220,-110 -40,-120 C140,-128 300,-60 300,60 C300,120 220,128 0,128 C-180,128 -290,128 -300,110 Z" fill={F.rock} />
@@ -513,19 +564,19 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 						<g transform={`translate(0 ${bodyY}) rotate(${lean} 310 560)`}>{upper}</g>
 						{/* far leg hangs down the rock front */}
 						<P d={blob([[250, 600], [236, 652]], [34, 30])} fill={F.skin} />
-						<Boot x={232} y={650} m={-1} />
+						<Boot x={232} y={650} m={-1} bare={costume === 'spartan'} />
 						{/* near thigh horizontal, knee up, shin down */}
 						<P d={blob([[340, 590], [420, 580], [478, 572]], [44, 42, 38])} fill={F.skin} />
 						<P d={blob([[484, 586], [492, 648]], [32, 28])} fill={F.skin} />
-						<Boot x={496} y={648} />
+						<Boot x={496} y={648} bare={costume === 'spartan'} />
 						<g transform={`translate(0 ${bodyY})`}>{right === 'chin' && <ArmDraw a={RA} />}</g>
 					</g>
 				) : (
 					<g>
 						<P d={blob([[250, 530], [226, 604]], [32, 28])} fill={F.skin} />
 						<P d={blob([[372, 530], [394, 604]], [32, 28])} fill={F.skin} />
-						<Boot x={222} y={600} m={-1} />
-						<Boot x={398} y={600} />
+						<Boot x={222} y={600} m={-1} bare={costume === 'spartan'} />
+						<Boot x={398} y={600} bare={costume === 'spartan'} />
 						<g transform={`rotate(${lean} 310 560)`}>
 							{upper}
 							{right === 'chin' && <ArmDraw a={RA} />}

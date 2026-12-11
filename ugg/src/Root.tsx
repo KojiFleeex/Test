@@ -5,7 +5,7 @@ import {KrogSheet} from './KrogSheet';
 import {FlatSheet} from './FlatSheet';
 import {Profile, Banner} from './Branding';
 import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC} from "./Thumb";
-import {CostumeSheet, VikingSheet, VikingProps} from './CostumeSheet';
+import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
 import {RomeVideo, TOTAL} from './video/Video';
@@ -31,6 +31,8 @@ export const Root: React.FC = () => (
 		<Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
 		<Composition id="Rome" component={RomeVideo} durationInFrames={TOTAL} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
 		<Composition id="VikingProps" component={VikingProps} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="SpartanSheet" component={SpartanSheet} durationInFrames={1} fps={30} width={1920} height={560} />
+		<Composition id="SpartanPeople" component={SpartanPeople} durationInFrames={1} fps={30} width={1920} height={420} />
 		<Composition id="VikingSheet" component={VikingSheet} durationInFrames={1} fps={30} width={1920} height={560} />
 		<Composition id="CostumeSheet" component={CostumeSheet} durationInFrames={1} fps={30} width={1920} height={560} />
 		<Composition id="Full" component={FullVideo} durationInFrames={FULL_TOTAL} fps={30} width={1920} height={1080} />
