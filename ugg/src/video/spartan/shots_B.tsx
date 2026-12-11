@@ -718,7 +718,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Pop at={4} x={px} y={py + 10}><Pin s={1.2} /></Pop>
 				<Label text="LACONIA" x={px + 270} y={py - 40} size={84} />
 				<Label text="Sparta" x={px - 190} y={py - 70} size={60} />
-				<Pop at={106} x={px + 290} y={py + 110}><Word text="→ laconic" x={0} y={0} size={72} /></Pop>
+				<Pop at={106} x={px + 340} y={py + 110}><Word text="→ laconic" x={0} y={0} size={72} /></Pop>
 				<Label text="Greece" x={mx + 330 * k} y={my + 80 * k} size={64} />
 			</BG>
 		);
@@ -962,7 +962,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		const [sx, sy] = kh(x, y, h, 420, 130);
 		return (
 			<BG>
-				<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: 'ellipse(104px 130px at 948px 500px)'}}>
+				<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: 'ellipse(122px 130px at 948px 500px)'}}>
 					<Krog x={x} y={y} h={h} p={S({eyes: 'side', brow: 'worried', mouth: 'frown'})} />
 				</div>
 				<Base x={1470} y={1050} rot={-20}>
