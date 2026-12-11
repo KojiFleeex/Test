@@ -42,10 +42,10 @@ sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; sc
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
 scene.fog = new THREE.Fog('#C4D4E8', 420, 2600); cam.far = 2600; cam.updateProjectionMatrix();
 // per-beat looks: bright hook → grey-green swamp/mud → warm work → crisp bright block → golden hotel → bright finale
-const LOOKS = [[0, { c: 1.16, s: 1.28, e: 1.06, tint: [1.02, 1.0, .98], sun: 1, fog: '#C4D4E8' }], [6.4, { c: 1.14, s: 1.2, e: 1.02, tint: [.98, 1.02, 1.0], sun: .9, fog: '#BCCCDC' }],
-  [11.5, { c: 1.18, s: 1.28, e: 1.04, tint: [1.03, 1.0, .97], sun: 1, fog: '#C4D4E8' }], [17.6, { c: 1.2, s: 1.24, e: 1.02, tint: [.98, 1.0, 1.04], sun: .95, fog: '#C0D0E4' }],
-  [23.4, { c: 1.2, s: 1.3, e: 1.06, tint: [1.02, 1.0, .98], sun: 1.05, fog: '#C4D4E8' }], [39.4, { c: 1.22, s: 1.32, e: 1.05, tint: [1.04, 1.0, .96], sun: 1, fog: '#C8D6E8' }],
-  [53.0, { c: 1.2, s: 1.34, e: 1.07, tint: [1.04, 1.0, .96], sun: 1.05, fog: '#C4D4E8' }]];
+const LOOKS = [[0, { c: 1.16, s: 1.33, e: 1.06, tint: [1.02, 1.0, .98], sun: 1, fog: '#C4D4E8' }], [6.4, { c: 1.14, s: 1.25, e: 1.02, tint: [.98, 1.02, 1.0], sun: .9, fog: '#BCCCDC' }],
+  [11.5, { c: 1.18, s: 1.33, e: 1.04, tint: [1.03, 1.0, .97], sun: 1, fog: '#C4D4E8' }], [17.6, { c: 1.2, s: 1.29, e: 1.02, tint: [.98, 1.0, 1.04], sun: .95, fog: '#C0D0E4' }],
+  [23.4, { c: 1.2, s: 1.35, e: 1.06, tint: [1.02, 1.0, .98], sun: 1.05, fog: '#C4D4E8' }], [39.4, { c: 1.22, s: 1.37, e: 1.05, tint: [1.04, 1.0, .96], sun: 1, fog: '#C8D6E8' }],
+  [53.0, { c: 1.2, s: 1.39, e: 1.07, tint: [1.04, 1.0, .96], sun: 1.05, fog: '#C4D4E8' }]];
 function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][0]) i++; const a = LOOKS[i][1], b = LOOKS[Math.min(i + 1, LOOKS.length - 1)][1], t1 = LOOKS[Math.min(i + 1, LOOKS.length - 1)][0];
   const k = i === LOOKS.length - 1 ? 0 : ease(clamp((t - (t1 - .8)) / .8)); const m = (x, y) => lerp(x, y, k);
   return { c: m(a.c, b.c), s: m(a.s, b.s), e: m(a.e, b.e), tint: a.tint.map((v, j) => m(v, b.tint[j])), sun: m(a.sun, b.sun), fog: k < .5 ? a.fog : b.fog }; }
@@ -134,7 +134,7 @@ L(K.shops2 - .35, V(57, 8.6, -7.4), '+4 FT 8 IN', { size: 1.05, dur: 1.4 });
 L(K.closed - .1, V(86, 3.4, -7), 'OPEN', { size: .9, dur: 1.0, color: '#7AE07A' });
 L(K.inside2 - .3, V(124, 7.6, -7), 'STILL INSIDE', { size: .9, dur: 1.2 });
 L(K.steeper - .1, V(120, 3.6, -5.5), 'STEEPER…', { size: .9, dur: 1.2, color: '#FFFFFF' });
-L(K.george - .05, V(128.6, 3.3, -6), 'GEORGE PULLMAN', { size: .9, dur: 1.4 });
+L(K.george - .05, V(128.6, 3.3, -6), 'GEORGE PULLMAN', { size: .9, dur: K.later - K.george - .1 });
 L(K.end - .05, V(70, 22, -10), 'THE RAISING OF CHICAGO', { size: 1.4, dur: 3.0, color: '#FFFFFF' });
 VFX.emphasis(K.whistle, V(77.9, 2.3, -5.9), 'shock', { size: .35, dur: .5 });
 VFX.emphasis(K.inside + .05, V(124, 9.3, -7.5), 'stars', { size: .3, dur: .6 });
@@ -234,7 +234,7 @@ function cast(t, W) {
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
     for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && (i === 5 || i === 7))) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
-    if (t < K.city) [[GENT[1], H0 - 2.6, -3.6, 2.6], [LADY[0], H0 - 4.6, -4.2, 3.0], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
+    if (t < K.city) [[GENT[1], H0 - 6.4, -4.6, 2.4], [LADY[0], H0 - 4.6, -4.2, 3.0], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
     for (let i = 3; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
     if (t > K.one - .5 && t < K.cars) [[WORK[4], 125.6, -6.0, .6], [WORK[6], 131.4, -6.2, -.5], [WORK[7], 133.0, -5.6, -.9]].filter(([c]) => !(c === WORK[7] && t > K.pullman)).forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
     if (t > K.next && t < K.supposedly - .4) { const dp = SETS.hotel.localToWorld(V(-1.9, 0, .6)); DOOR.position.set(dp.x, 0, dp.z); act(DOOR, t, { pose: [[0, 'hold'], [K.guests, 'raise']], expr: [[0, 'proud'], [K.guests, 'happy']], face: .2, y: dp.y }); }
