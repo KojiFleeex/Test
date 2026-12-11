@@ -66,8 +66,9 @@ const PULLY = C3.person({ name: 'pullmanYoung', hat: 'bowler', hatCol: '#3A2E26'
 const PULLO = C3.person({ name: 'pullmanOld', hat: 'top', hatCol: '#141012', band: '#2A1A1A', shirt: '#1E1A22', pants: '#2A2A2E', beard: true, hair: '#7A6A5A', medal: true, seed: 74, h: 1.78, belly: 1 });
 const KEEP = C3.person({ name: 'shopkeeper', hat: 'none', shirt: '#F2EEE2', pants: '#3A3A44', mustache: true, hair: '#2A1E14', seed: 75, h: 1.66, belly: .9 });
 const STUCK = GENT[0];
-const LADY = Array.from({ length: 6 }, (_, i) => C3.person({ name: 'lady' + i, dress: ['#6A2A4A', '#2A4A6A', '#7A5A2A', '#3A5A3A', '#8A3A2A', '#5A4A6A'][i], apron: i % 3 === 2 ? '#F2EEE6' : null, shirt: ['#E8D8C8', '#D8C8B8', '#F2E6D8'][i % 3], hat: 'bonnet', hatCol: ['#F2E6CC', '#D8C0A0', '#E8E0F0'][i % 3], band: ['#C83A4A', '#3A6AC8', '#4A8A4A'][i % 3], hair: ['#5A3A1A', '#2A1E14', '#B8803A', '#8A5A2A'][i % 4], seed: 90 + i, h: 1.6 + (i % 3) * .05, belly: 0, girth: .95 }));
-const ALL = [...WORK, ...GENT, ...LADY, FORE, GUEST, PULLY, PULLO, KEEP]; ALL.forEach(p => scene.add(p));
+const LADY = Array.from({ length: 6 }, (_, i) => C3.person({ name: 'lady' + i, dress: ['#6A2A4A', '#2A4A6A', '#7A5A2A', '#5A2A3A', '#8A3A2A', '#5A4A6A'][i], apron: i % 3 === 2 ? '#F2EEE6' : null, shirt: ['#E8D8C8', '#D8C8B8', '#F2E6D8'][i % 3], hat: 'bonnet', hatCol: ['#F2E6CC', '#D8C0A0', '#E8E0F0'][i % 3], band: ['#C83A4A', '#3A6AC8', '#4A8A4A'][i % 3], hair: ['#5A3A1A', '#2A1E14', '#B8803A', '#8A5A2A'][i % 4], seed: 90 + i, h: 1.6 + (i % 3) * .05, belly: 0, girth: .95 }));
+const DOOR = C3.person({ name: 'doorman', hat: 'top', hatCol: '#3A2A20', band: '#C9A24A', shirt: '#2A3A5A', pants: '#2A2A30', mustache: 'big', seed: 99, h: 1.85, belly: .6 });
+const ALL = [...WORK, ...GENT, ...LADY, FORE, GUEST, PULLY, PULLO, KEEP, DOOR]; ALL.forEach(p => scene.add(p));
 // hand props
 const prop = (geo, col, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: .5, ...o })); m.castShadow = true; return m; };
 const cup = prop(new THREE.CylinderGeometry(.05, .04, .08, 10), '#F2EEE6'); GUEST.userData.rig.armR.wr.add(cup); cup.position.set(0, -.14, .07);
@@ -158,11 +159,12 @@ const CAM = camPath([
   [K.air, [H0 + 8, 6.4, -2.5], [H0 + 4, 7.6, FN], 40],
   [K.inside, [H0 + 8.5, 7.2, -3.2], [H0 + 4, 7.7, FN], 38],
   [K.inside + 1.4, [H0 + 4, 14, -1], [H0 - 16, 7, -4], 46],
-  [K.city + .8, [96, 26, 2], [-100, 0, -4], 46],
-  [K.swamp, [70, 36, 2], [-100, 0, -4], 40],
-  [K.streets - .3, [22, 33, 2], [-70, 0, -3], 44],
-  [K.mud - .7, [-14, 13, 4.2], [-33, 1, -1.4], 48],
-  [K.mud + .6, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
+  [K.city + .8, [115, 20, 1], [-100, 0, -4], 46],
+  [K.swamp, [88, 32, 2], [-100, 0, -4], 42],
+  [K.streets, [52, 36, 2], [-90, 0, -3], 42],
+  [K.mud - .6, [6, 26, 3], [-40, 0, -1.5], 46],
+  [K.mud, [-18, 13, 4.4], [-34, .8, -1.4], 46],
+  [K.mud + .7, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
   [K.sewage + .3, [-33, 1.6, 3.6], [-33.2, .7, -1.4], 42],
   [K.drain, [-33, 1.2, 2.8], [-33.2, .6, -1.4], 36],
   [K.so + .8, [-24, 3.4, 3.8], [-12, .6, -6], 46],
@@ -182,17 +184,18 @@ const CAM = camPath([
   [K.shops2, [86, 3.2, 5.5], [84, 2.6, -8.5], 60],
   [K.closed - .2, [92, 3.2, 1.5], [90, 2.2, -8], 50],
   [K.next + .8, [99, 4.6, 3], [104, 5, FN], 56],
-  [K.tremont + .7, [108, 7, 4.2], [H0, 9, FN], 60],
+  [K.tremont + .7, [108, 7, 5.0], [H0, 9, FN], 62],
   [K.they, [H0 - 2, 1.6, 1.5], [H0, 1.6, FN], 50],
   [K.inside2, [H0 + 2, 6.5, -1], [H0 + 4, 7.7, FN], 40],
   [K.steps, [H0, 1.4, -1.5], [H0, 1.8, FN + .4], 44],
   [K.every2, [H0, 1.2, -2.4], [H0, 2.2, FN + .4], 40],
+  [K.one + .4, [H0 + 4, 2.1, -.6], [H0 + 8.5, 1.5, -5.2], 46],
   [K.george, [127.4, 1.7, -2.9], [128.6, 1.6, -6.1], 42],
   [K.pullman + .3, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
   [K.sleeping, [142, 3.4, -3.5], [160, 2, -15.4], 40],
   [K.cars, [143, 3.2, -4.5], [160, 2, -15.4], 40],
   [K.leave, [150, 8, -1], [152, 2, -15], 48],
-  [K.climbed2, [160, 26, 10], [120, 4, -12], 50],
+  [K.climbed2, [160, 28, 12], [120, 4, -12], 50],
   [DUR, [175, 50, 14], [40, 0, -4], 50],
 ]);
 
@@ -232,7 +235,8 @@ function cast(t, W) {
     for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && i === 5)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
     if (t < K.city) [[GENT[1], H0 - 2.6, -3.6, 2.6], [LADY[0], H0 - 1.2, -2.6, 3.2], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
     for (let i = 3; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
-    if (t > K.one - .5 && t < K.cars) [[WORK[4], 125.2, -6.6, .5], [WORK[6], 131.8, -6.4, -.6], [WORK[7], 133.6, -5.6, -.9]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
+    if (t > K.one - .5 && t < K.cars) [[WORK[4], 126.0, -4.8, .6], [WORK[6], 129.6, -4.2, -.5], [WORK[7], 131.0, -5.0, -.9]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
+    if (t > K.next && t < K.supposedly - .4) { const dp = SETS.hotel.localToWorld(V(-1.9, 0, .6)); DOOR.position.set(dp.x, 0, dp.z); act(DOOR, t, { pose: [[0, 'hold'], [K.guests, 'raise']], expr: [[0, 'proud'], [K.guests, 'happy']], face: .2, y: dp.y }); }
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
   // --- MUD: stuck gent sinking, worker pushing the wagon
