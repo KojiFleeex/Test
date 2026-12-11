@@ -1,6 +1,6 @@
 # words.json -> captions.ass (1-3 word chunks, punch words yellow, pop-in)
 import json, re
-W = json.load(open("../voice/words.json"))
+W = json.load(open("../voice2/words.json"))
 # merge whisper split "one" "-star"
 ws = []
 for w in W:

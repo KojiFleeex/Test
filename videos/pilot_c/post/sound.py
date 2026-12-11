@@ -1,13 +1,15 @@
 # synthesized SFX + ambience, mixed under voice.wav -> mix.wav (48 kHz)
-import numpy as np, soundfile as sf
+import numpy as np, soundfile as sf, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "blender"))
+import timemap
 SR = 48000
-v, vsr = sf.read("../voice/voice.wav")
+v, vsr = sf.read("../voice2/voice.wav")
 v = np.interp(np.arange(0, len(v), vsr / SR), np.arange(len(v)), v)
-DUR = 924 / 24; N = int(DUR * SR)
+DUR = timemap.NEW_FRAMES / 24; N = int(DUR * SR)
 voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
 rng = np.random.default_rng(7)
 fx = np.zeros(N); amb = np.zeros(N)
-F = lambda f: f / 24.0
+F = lambda f: timemap.sec(f)
 def add(buf, t, s, g=1.0):
     i = int(t * SR); j = min(N, i + len(s))
     if i < N: buf[i:j] += g * s[: j - i]
@@ -55,7 +57,7 @@ tt = np.arange(N) / SR
 drone = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 82.4 * tt) + 0.25 * np.sin(2 * np.pi * 110 * tt + 0.3 * np.sin(2 * np.pi * 0.2 * tt)))
 wind = lp(rng.standard_normal(N), 0.02) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.13 * tt))
 amb = drone * 0.05 + wind * 0.25
-gate = np.ones(N); a, b = int(31.65 * SR), int(32.5 * SR); gate[a:] = 0.0
+gate = np.ones(N); a, b = int(F(31.65 * 24) * SR), int(F(32.5 * 24) * SR); gate[a:] = 0.0
 gate[a - int(0.3 * SR):a] = np.linspace(1, 0, int(0.3 * SR))
 amb *= gate
 # --- events (frame numbers from scenes.py)
@@ -74,7 +76,7 @@ for f in range(519, 582, 12): add(fx, F(f + 2), thump(55, 0.3), 0.9); add(fx, F(
 add(fx, F(575), ding() * 0.4, 0.5)           # thought bubble pop
 add(fx, F(595), hiss(4.0), 1.0)               # natron pouring
 add(fx, F(801), ding(), 0.9)                  # review card pops
-add(fx, 35.2, crickets(3.3), 1.0)             # crickets: no reply
+add(fx, F(35.2 * 24), crickets(2.6), 1.0)             # crickets: no reply
 mix_bg = fx * 0.55 + amb
 mix = voice * 1.0 + mix_bg
 # duck bg under voice

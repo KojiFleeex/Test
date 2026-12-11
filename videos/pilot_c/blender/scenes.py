@@ -12,8 +12,8 @@ os.makedirs(OUT, exist_ok=True)
 # ---------- materials ----------
 def M():
     return dict(
-        stone=mat("Stone", (0.62, 0.48, 0.32), rough=0.85, bump=0.35, bumpscale=25),
-        linen=mat("Linen", (0.80, 0.74, 0.62), rough=0.95, bump=0.25, bumpscale=180),
+        stone=mat("Stone", (0.50, 0.35, 0.21), rough=0.85, bump=0.35, bumpscale=25),
+        linen=mat("Linen", (0.68, 0.56, 0.40), rough=0.95, bump=0.25, bumpscale=180),
         bronze=mat("Bronze", (0.72, 0.45, 0.20), rough=0.32, metal=1.0),
         brain=brain_mat(),
         sand=mat("Studio", (0.030, 0.150, 0.165), rough=0.45),
@@ -164,8 +164,8 @@ def bowl(m, loc, r=0.11):
     o.scale = (1, 1, 0.55)
     so = o.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.006
     o.data.materials.append(m['bronze']); bpy.ops.object.shade_smooth()
-    bl = mat("Blood", (0.16, 0.004, 0.006), rough=0.04, sss=0.1)
-    pd = prim('cylinder', loc=(loc[0] + 0.004, loc[1] - 0.006, loc[2] - r * 0.55 + 0.012), scale=(0.062, 0.05, 0.002), m=bl, name="Puddle", vertices=48)
+    bl = mat("Blood", (0.12, 0.003, 0.005), rough=0.22, sss=0.1)
+    pd = prim('uv_sphere', loc=(loc[0], loc[1], loc[2] - r * 0.55 + 0.010), scale=(0.058, 0.05, 0.006), m=bl, name="Puddle", vertices=48)
     dd = pd.modifiers.new("d", 'DISPLACE'); t = bpy.data.textures.new("pd", 'CLOUDS'); t.noise_scale = 0.03; dd.texture = t; dd.strength = 0.004
     pd.parent = o; pd.matrix_parent_inverse = o.matrix_world.inverted()
     return o
