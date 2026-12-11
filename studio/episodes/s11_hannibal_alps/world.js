@@ -69,7 +69,7 @@ const MOODS = [   // [start, mood, fade-in seconds before start]
   [53.0, { sky: 1, az: 4.2, el: .18, sc: '#FFC090', si: 2.4, hemi: .65, exp: .98, fog: '#C8C4C8', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
 ];
 const SKYROT = [1.2, 2.4, .6, 0, .5, 1.2];
-function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0] - MOODS[i + 1][2]) i++; const nx = MOODS[Math.min(i + 1, MOODS.length - 1)];
+function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0]) i++; if (i < MOODS.length - 1 && t < MOODS[i + 1][0] - MOODS[i + 1][2]) { /* hold */ } const nx = MOODS[Math.min(i + 1, MOODS.length - 1)];
   const k = i === MOODS.length - 1 ? 0 : ease(clamp((t - (nx[0] - nx[2])) / nx[2])); return { a: MOODS[i][1], b: nx[1], k }; }
 const nightK = t => { const n = MOODS[4], d = MOODS[5]; return ease(clamp((t - (n[0] - n[2])) / n[2])) * (1 - ease(clamp((t - (d[0] - d[2])) / d[2]))); };
 
@@ -217,7 +217,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   // mood: HDRI cross-fade, sun, hemi, fog, grade
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
   skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); skyMat.uniforms.gain.value = m(a.sky === 3 ? .3 : .62, b.sky === 3 ? .3 : .62);
-  scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .25 : .75, b.sky === 3 ? .25 : .75);
+  scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .25 : .75, b.sky === 3 ? .25 : .75) * (a.sky === b.sky ? 1 : .3 + .7 * Math.abs(2 * k - 1));
   const c = (() => { const acc = { p: V(0, 0, 0), l: V(0, 0, 0), fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.l.addScaledVector(s.l, w); acc.fov += s.fov * w; ws += w; } acc.p.multiplyScalar(1 / ws); acc.l.multiplyScalar(1 / ws); acc.fov /= ws; return acc; })();
   LOOK.copy(c.l);
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .5));
@@ -241,7 +241,7 @@ function world(t) {
   SETS.fireLight.intensity = (60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29)) * nk; SETS.FIRE.visible = night || t > K.after;
   SETS.FLAMES.forEach((f, i) => { const fl = 1 + .25 * Math.sin(t * 13 + i * 2) + .15 * Math.sin(t * 23 + i); f.scale.set(.7, night ? fl * .75 * Math.max(.05, nk) : .01, .7); f.material.blending = THREE.AdditiveBlending; f.material.opacity = .75; f.rotation.y = t * (1 + i * .3); f.visible = night; });
   // rock + crack
-  const cr = t > K.cracked; SETS.crack.visible = t > K.vinegar + .3 && !cr; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (.62 + u * 1.9); h.rotation.z = sdir * u * .35; });
+  const cr = t > K.cracked; SETS.crack.visible = false; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (.62 + u * 1.9); h.rotation.z = sdir * u * .35; });
   SETS.ROCKG.visible = t > K.when - 2;
   // boulders roll off the north wall across the path and over the cliff
   SETS.BOULDERS.forEach((b, i) => { const t0 = K.rolling + .2 + i * .35, u = clamp((t - t0) / 1.6); const x = -6 + i * 3.2; const z0 = PZ(x) - 15, z1 = PZ(x) + 30; const z = lerp(z0, z1, u); const y = u <= 0 ? GY(x, z0) + 1.2 : GY(x, z) + 1.2 + (u > .45 ? -(u - .45) * 30 : 0);

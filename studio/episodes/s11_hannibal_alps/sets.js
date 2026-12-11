@@ -84,7 +84,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   water(900, 26, 450, 1.0, 150, '#3E5A58', 30);            // the Po (a flat ribbon across the plain)
 
   // ---------------------------------------------------------------- forests (pines on foothills + valleys, broadleaf near the Rhône & Italy)
-  const okTree = (x, z, lo, hi) => { const y = H(x, z); if (y < lo || y > hi) return false; const e = 2; const sl = Math.hypot(H(x + e, z) - H(x - e, z), H(x, z + e) - H(x, z - e)) / (2 * e); return sl < .7 && Math.abs(z - PZ(x)) > 11 && Math.abs(x - RX(z)) > 48; };
+  const okTree = (x, z, lo, hi) => { const y = H(x, z); if (y < lo || y > hi) return false; const e = 2; const sl = Math.hypot(H(x + e, z) - H(x - e, z), H(x, z + e) - H(x, z - e)) / (2 * e); return sl < .7 && Math.abs(z - PZ(x)) > 20 && Math.abs(x - RX(z)) > 48; };
   N.trees(world, { n: 1400, kind: 'pine', area: [-140, -340, 230, 400], h: [7, 15], colors: ['#2E4A2E', '#36543A', '#2A4230', '#3E5A3A'], exclude: (x, z) => !okTree(x, z, 4, 120) || fbm(x * .02, z * .02) < .42, y: H });
   N.trees(world, { n: 500, kind: 'round', area: [-420, -340, -110, 400], h: [6, 12], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E', '#6A7A3A'], exclude: (x, z) => !okTree(x, z, -1, 30) || fbm(x * .03 + 7, z * .03) < .45, y: H });
   N.trees(world, { n: 420, kind: 'round', area: [230, -300, 900, 420], h: [6, 11], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E'], exclude: (x, z) => !okTree(x, z, -1, 40) || fbm(x * .03 + 3, z * .03) < .5, y: H });
