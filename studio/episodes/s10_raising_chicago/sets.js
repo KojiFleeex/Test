@@ -16,9 +16,10 @@ export const G = 1.4;                       // new street grade (≈ 4 ft 8 in)
 export const FN = -8.5, FS = 8.5;           // facade lines north / south
 export const LAKE = [54, 100], HOTEL = [104, 136], RAILX = 160;
 
-export function buildSets({ THREE, scene, core, TX }) {
+export function buildSets({ THREE, scene, core, TX, PT }) {
   const PI = Math.PI, TAU = PI * 2;
-  const N = makeNature(1860), C = makeCity(THREE, core, 60);
+  const N = makeNature(1860);
+  const stoneCache = new Map(); const C = makeCity(THREE, core, 60, { photo: { brick: PT.img.brick_wall_001, plaster: PT.img.damaged_plaster, pxPerM: 41 }, mats: { stone: hex => { const k = hex.slice(0, 5); if (!stoneCache.has(k)) stoneCache.set(k, PT.mat('stone_wall', { rx: 3, ry: 1.2, tint: '#' + new THREE.Color(hex).lerp(new THREE.Color('#ffffff'), .45).getHexString() })); return stoneCache.get(k); }, roof: PT.mat('tarred_gravel', { rx: 4, ry: 4 }) } });
   const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
   const MF = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .95, flatShading: true, ...o });
   const mesh = (g, geo, m, x = 0, y = 0, z = 0, sh = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = sh; g.add(o); return o; };
@@ -32,39 +33,39 @@ export function buildSets({ THREE, scene, core, TX }) {
   const city = new THREE.Group(); city.name = 'city'; scene.add(city);
 
   // ---------------------------------------------------------------- materials (PBR textures, metres-true UVs)
-  const plankM = tex(TX.woodPlanks({ base: '#7A5A3C', base2: '#94704A', planks: 6, worn: .4, seed: 61 }), { roughness: .9 });
-  const plankV = tex(TX.woodPlanks({ base: '#6A4A30', base2: '#86603E', planks: 5, vertical: true, worn: .5, seed: 62 }), { roughness: .9 });
-  const blockM = tex(TX.woodPlanks({ base: '#5E4632', base2: '#76583C', planks: 10, segs: 6, worn: .55, seed: 63 }), { roughness: .92 });   // Nicholson wood-block pavement
-  const brickM = tex(TX.brickWall({ base: '#8E4434', base2: '#AA5A40', grime: .45, seed: 64 }), { roughness: .9 });
-  const stoneM = tex(TX.stoneWall({ base: '#8A8278', base2: '#A49A8A', rows: 6, grime: .5, seed: 65 }), { roughness: .9 });
-  const dirtM = tex(TX.plaster({ base: '#6E5236', base2: '#5A4028', ink: '#2A1A10', cracks: 10, grime: .6, patches: .6, seed: 66 }), { roughness: 1 });
+  const plankM = PT.mat('old_wood_floor', { normalScale: 1.2 });
+  const plankV = PT.mat('brown_planks_07', { normalScale: 1.2 });
+  const blockM = PT.mat('old_wood_floor', { normalScale: 1.4, tint: '#E0D0B8' });
+  const brickM = PT.mat('brick_wall_001');
+  const stoneM = PT.mat('stone_wall');
+  const dirtM = PT.mat('mud_forest', { normalScale: 1.3 });
   const mudTex = core.canvasTex(512, 512, (g, w, h) => {
     const r = rng(9); g.fillStyle = '#4E3A26'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${30 + r() * 60},${20 + r() * 40},${10 + r() * 25},${.15 + r() * .3})`; g.beginPath(); g.ellipse(r() * w, r() * h, 2 + r() * 14, 1 + r() * 6, r() * PI, 0, TAU); g.fill(); }
     g.strokeStyle = 'rgba(25,15,8,.5)'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + r() * 10, x + 80, y - r() * 10, x + 140, y + r() * 8); g.stroke(); }   // wheel ruts
   });
   mudTex.repeat.set(1, 1);
-  const mudM = MS('#ffffff', { map: mudTex, roughness: .5, metalness: 0 });
-  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#2E2618', roughness: .04, metalness: .3, envMapIntensity: 1.4 }));
+  const mudM = PT.mat('muddy_tracks', { rx: 97 / 6, ry: 10 / 6, normalScale: 1.6, roughness: .9 }); mudM.map.rotation = PI / 2; mudM.normalMap.rotation = PI / 2;
+  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#1E1A14', roughness: .03, metalness: .1, envMapIntensity: 1.6 }));
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
-  N.sky(city, { r: 1500, top: '#1342B0', low: '#C4DAF2', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
+  const SKY = N.sky(city, { r: 1500, top: '#1342B0', low: '#C4DAF2', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
   N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
   N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
   N.clouds(city, { n: 18, center: [40, 0], r: [140, 260], y: [26, 42], size: [5, 10], color: '#FFFFFF', shade: '#CCD6E6' });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
-  const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
-    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
-    river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, farms: 22, groves: 30, windmills: 5 });
+  const LS = makeLandscape(THREE, core, N, { seg: 300, center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, snags: 0, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
+    river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, groundTex: PT.mat('leafy_grass', { normalScale: 1 }), farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
   
   // bridges over the Chicago River + docks + river schooners
   for (const bx of [8, 96, 176]) { const br = new THREE.Group(); br.position.set(bx, 0, RIVZ(bx)); city.add(br); uvb(Bx(br, 8, .5, 26, plankM, 0, .9, 0), 1.6); for (const s of [-1, 1]) { Bx(br, .2, 1, 26, woodM, s * 3.9, 1.6, 0); for (let k = -12; k <= 12; k += 3) Cy(br, .25, .3, 3.5, woodM, s * 3.6, -.8, k, 6); } }
-  for (let x = -10; x < 210; x += 2.2) Cy(city, .12, .14, 2.4, woodM, x, -.4, RIVZ(x) - 10.5, 6);
+
   uvb(Bx(city, 270, .2, 3, plankM, 75, .5, 52.5), 2);
   for (let i = 0; i < 6; i++) { const s = new THREE.Group(), r = rng(400 + i), x = -40 + i * 42 + r() * 10; s.position.set(x, -.55, RIVZ(x) + (i % 2 ? 3 : -3)); s.rotation.y = PI / 2 + (r() - .5) * .2; city.add(s);
     Bx(s, 2.6, 1.6, 12, MF('#3A2A1E'), 0, .5, 0); Bx(s, 2.7, .3, 12.2, MF('#E8E0D0'), 0, 1.25, 0); for (const z of [-3, 2.5]) Cy(s, .12, .15, 12, woodM, 0, 7, z, 6);
@@ -85,8 +86,8 @@ export function buildSets({ THREE, scene, core, TX }) {
 
   // ---------------------------------------------------------------- streets
   // mud street + sewer section (old grade)
-  const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .01, 0); mud.rotation.x = -PI / 2; mud.material.map.repeat.set(97 / 8, 10 / 8);
-  for (let i = 0; i < 60; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .025, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
+  const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .03, 0); mud.rotation.x = -PI / 2; 
+  for (let i = 0; i < 60; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .05, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
   // raised street from x 25 to 100 (top = G), with a ramp down to old grade at 100..106
   const raised = uvb(Bx(city, 29, G, 10, blockM, 39.5, G / 2, 0), 2);
   const ramp = uvb(mesh(city, new THREE.BoxGeometry(6.2, .3, 10), blockM, 57, G / 2 - .1, 0), 2); ramp.rotation.z = -Math.atan2(G, 6);
@@ -133,12 +134,11 @@ export function buildSets({ THREE, scene, core, TX }) {
   const eastS = row(106, 140, FS, -1, { floors: [3, 5], sd: 13 });
 
   // realistic side/back walls: textured brick or plaster instead of flat colour (metres-true repeats per face)
-  { const bS = TX.brickWall({ base: '#8E4434', base2: '#A85A40', grime: .5, seed: 81 }), pS = TX.plaster({ base: '#CDBB9E', base2: '#B8A688', grime: .5, bottomGrime: .6, seed: 82 });
-    const mk = (set, col, rx, ry) => { const m = new THREE.MeshStandardMaterial({ roughness: .92 }); TX.applyTex(m, set, { normalScale: 1, tint: col }); for (const k of ['map', 'normalMap', 'roughnessMap']) { m[k] = m[k].clone(); m[k].needsUpdate = true; m[k].wrapS = m[k].wrapT = THREE.RepeatWrapping; m[k].repeat.set(rx, ry); } return m; };
+  { const mk = (set, col, rx, ry) => PT.mat(set === 'b' ? 'brick_wall_001' : 'damaged_plaster', { rx, ry, tint: col });
     const all = [...lowN, ...lowS, ...BLOCK, ...backs, ...eastS];
     all.forEach(b => b.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return;
       const { width: w, height: h, depth: d } = o.geometry.parameters, c = o.material[0].color, brick = c.r > c.g * 1.22;
-      const set = brick ? bS : pS, tint = brick ? '#ffffff' : '#' + c.clone().lerp(new THREE.Color('#ffffff'), .25).getHexString(), sc = brick ? 2.2 : 3;
+      const set = brick ? 'b' : 'p', tint = brick ? '#ffffff' : '#' + c.clone().lerp(new THREE.Color('#ffffff'), .45).getHexString(), sc = brick ? 2 : 3;
       const mx = mk(set, tint, d / sc, h / sc), mz = mk(set, tint, w / sc, h / sc); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; })); }
   const backStreet = (z) => { const s = uvb(Bx(city, 284, .08, 10, dirtM, 72, .04, z), 3); return s; };
   backStreet(-30); backStreet(30);
@@ -177,12 +177,12 @@ export function buildSets({ THREE, scene, core, TX }) {
   uvb(Bx(hotel, 32.6, .6, 16.4, stoneM, 0, -.3 + .01, -8.1), 2);   // plinth (rises with the hotel)
   const hsign = C.sign ? C.sign('TREMONT HOUSE', { w: 14, h: 1.6, bg: '#1E2A22', fg: '#F2D27A' }) : null; if (hsign) { hsign.position.set(0, 4.4 + 5 * 3.2 + 1.4, .4); hotel.add(hsign); }
   for (const x of [-14, 14]) { const p = uvb(Bx(hotel, 1.1, 4.4, .8, stoneM, x, 2.2, .3), 1.5); }
-  { const pS2 = TX.plaster({ base: '#D8C8A8', base2: '#C4B496', grime: .5, bottomGrime: .6, seed: 83 }); hb.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return; const { width: w, height: h, depth: d } = o.geometry.parameters;
-    const mk = (rx, ry) => { const m = new THREE.MeshStandardMaterial({ roughness: .92 }); TX.applyTex(m, pS2, { normalScale: 1, tint: '#F2EAD8' }); for (const k of ['map', 'normalMap', 'roughnessMap']) { m[k] = m[k].clone(); m[k].needsUpdate = true; m[k].wrapS = m[k].wrapT = THREE.RepeatWrapping; m[k].repeat.set(rx, ry); } return m; };
+  { hb.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return; const { width: w, height: h, depth: d } = o.geometry.parameters;
+    const mk = (rx, ry) => PT.mat('damaged_plaster', { rx, ry, tint: '#F4ECDC' });
     const mx = mk(d / 3, h / 3), mz = mk(w / 3, h / 3); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; });
     for (const sd of [-1, 1]) for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) Bx(hotel, .1, 1.6, 1.1, MS('#2E3E58', { roughness: .2, metalness: .3 }), sd * 16.05, 4.4 + 1.5 + f * 3.2, -2.5 - k * 3.6); }
   const STEPS = new THREE.Group(); STEPS.position.set(hotel.position.x, .2, FN + .1); city.add(STEPS);   // front steps: world scales y
-  for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stoneM, 0, (k + .5) / 6, 2.4 - k * .42), 1.2);
+  const stepM = PT.mat('large_sandstone_blocks'); for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stepM, 0, (k + .5) / 6, 2.4 - k * .42), 1.2);
   for (const x of [-2.75, 2.75]) uvb(Bx(STEPS, .3, 1, 2.6, stoneM, x, .5, 1.3), 1.2);
   // hotel jacks (row along the plinth)
   const HJACKS = []; for (let x = HOTEL[0] + 1; x < HOTEL[1] - .5; x += 1.6) { if (Math.abs(x - hotel.position.x) < 3) continue; const j = new THREE.Group(); j.position.set(x, 0, FN + .4); city.add(j); Cy(j, .14, .18, .4, ironM, 0, .2, 0, 8); const scr = Cy(j, .07, .07, 1, ironM, 0, .5, 0, 6); HJACKS.push({ g: j, scr }); }
@@ -275,5 +275,5 @@ export function buildSets({ THREE, scene, core, TX }) {
 
   city.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.emissive && m.emissiveIntensity > .2 && m.emissiveIntensity < 1) m.emissiveIntensity *= .35; }); });
   function update(t) { N.update(t); C.update(t); LS.update(t); FLAGS.forEach((f, i) => { const p = f.geometry.attributes.position; if (!f.userData.b) f.userData.b = p.array.slice(); const b = f.userData.b; for (let k = 0; k < p.count; k++) { const x = b[k * 3]; p.array[k * 3 + 2] = Math.sin(x * 2.2 - t * 6 + i) * .12 * (x + 1.3); } p.needsUpdate = true; }); for (const it of items) it.fn(t); }
-  return { city, update, N, C, LS, CARTS2, HORSES, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
+  return { city, update, N, C, LS, SKY, CARTS2, HORSES, HCRIB, NEEDLE, BLOCK, lowN, lowS, backs, JACKS, CRIB, BRIDGES, hotel, STEPS, HJACKS, GUESTWIN, PIPES, FILL, CARTS, wagon, car, SMOKE, STAIRS };
 }

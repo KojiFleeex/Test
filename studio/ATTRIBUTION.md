@@ -72,3 +72,6 @@ All S06 sound effects are synthesized (`engine/sfx2.py`). Credit text: `episodes
 ## S10 — The City That Lifted Itself
 | Background music (0–58.9 s, ~20 LU under voice) | MM Project - 3 Old Marvel Player Piano | RTB45 | **CC BY 4.0** | https://freesound.org/s/368760/ (via Openverse) |
 SFX: synthesized (engine/sfx2.py, new 'whistle').
+
+## Photo textures (S10 v14+) — Poly Haven, CC0 (no attribution required, credited anyway)
+https://polyhaven.com — muddy_tracks, brown_mud_leaves_01, old_wood_floor, brown_planks_07, dark_wooden_planks, brick_wall_001, damaged_plaster, stone_wall, large_sandstone_blocks, roof_slates_02, tarred_gravel, sparse_grass, leafy_grass, gravel_floor, coast_sand_01, mud_forest (1k JPG, re-encoded) in studio/assets/textures/.

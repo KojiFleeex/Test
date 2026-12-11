@@ -8,6 +8,7 @@ import * as VFX from '../../engine3d/vfx.js';
 import * as R from '../../engine3d/camrig.js';
 import * as TX from '../../engine3d/textures.js';
 import { buildSets, G, FN, LAKE, HOTEL, RAILX } from './sets.js';
+import { loadPhoto } from '../../engine3d/phototex.js';
 
 const { THREE, scene, cam, bloom, renderer, clamp, lerp, ease, V } = core;
 const PI = Math.PI, TAU = PI * 2;
@@ -36,7 +37,7 @@ const K = {
 };
 
 // ================= lights: low golden afternoon sun from the south-west, cool sky fill =================
-const hemi = new THREE.HemisphereLight('#A8C8FF', '#7A6048', .85); scene.add(hemi);
+const hemi = new THREE.HemisphereLight('#C8DCFF', '#9A7858', 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#FFE4BC', 3.7); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 3; scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#FFB880', .35); scene.add(bounce); scene.add(bounce.target);   // warm street bounce from the opposite side
@@ -52,7 +53,13 @@ function MOODK(t) { let i = 0; while (i < LOOKS.length - 1 && t >= LOOKS[i + 1][
 function grade(t) { const g = MOODK(t), u = core.grade.uniforms; renderer.toneMappingExposure = g.e; u.contrast.value = g.c; u.sat.value = g.s; u.gain.value = 1; u.lift.value = 0; u.vignette.value = .22; u.tint.value.set(...g.tint); }
 
 // ================= sets + cast =================
-const SETS = buildSets({ THREE, scene, core, TX });
+// REALISM (S10 v14): real CC0 photo textures for the whole world; only the characters stay toon low-poly with ink lines
+const PT = await loadPhoto(THREE, ['muddy_tracks', 'brown_mud_leaves_01', 'old_wood_floor', 'brown_planks_07', 'dark_wooden_planks', 'brick_wall_001', 'damaged_plaster', 'stone_wall', 'large_sandstone_blocks', 'roof_slates_02', 'tarred_gravel', 'sparse_grass', 'gravel_floor', 'coast_sand_01', 'mud_forest', 'leafy_grass']);
+const SETS = buildSets({ THREE, scene, core, TX, PT });
+SETS.city.traverse(o => { if (o.isMesh || o.isInstancedMesh || o.isSprite) { o.userData.noOutline = true; for (const m of [].concat(o.material)) if (m) m.userData.noToon = true; } });
+// image-based light from OUR sky (blue zenith, warm horizon) instead of the grey studio room: water, glass and wet mud reflect the real sky
+{ const pm = new THREE.PMREMGenerator(renderer), sk = new THREE.Scene(); const s2 = SETS.SKY.clone(); s2.scale.setScalar(.05); sk.add(s2); scene.environment = pm.fromScene(sk, 0, .1, 200).texture; scene.environmentIntensity = .8; }
+cam.near = .15; cam.updateProjectionMatrix();
 VFX.init(scene, cam);
 const C3 = makeChar3D(THREE, core);
 const SHIRTS = ['#E8E2D2', '#8AA0C0', '#B8483A', '#C8B890', '#7A8A6A', '#D8C8A8', '#9A6A4A', '#5A6A8A'];
@@ -211,12 +218,12 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .6));
   // sun follows what we look at; shadow frustum grows with the shot size; time-lapse sweeps it once round the sky
   const dist = cam.position.distanceTo(LOOK), half = clamp(dist * .75, 14, 120);
-  const off = V(Math.sin(W.ang) * -70, 34, Math.cos(W.ang) * 50);
+  const a2 = W.ang + .6, off = V(Math.cos(a2) * 56, 46, 24 + Math.sin(a2) * 26);   // sun from the south-east, raking down the street axis
   sun.position.copy(LOOK).add(off); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 260 }); sun.shadow.camera.updateProjectionMatrix();
   bounce.position.copy(LOOK).add(V(-off.x, 8, -off.z)); bounce.target.position.copy(LOOK); bounce.target.updateMatrixWorld();
   const night = W.u > 0 && W.u < 1 ? Math.pow(Math.max(0, -Math.cos(W.u * 5 * TAU)), 2) * .0 + .22 * Math.max(0, Math.sin(W.u * 5 * TAU)) : 0;
-  sun.intensity = 3.7 * (1 - night) * MOODK(t).sun; hemi.intensity = .85 * (1 - night * .6); bloom.strength = .14; bloom.threshold = .96;
+  sun.intensity = 3.7 * (1 - night) * MOODK(t).sun; hemi.intensity = 1.0 * (1 - night * .6); bloom.strength = .14; bloom.threshold = .96;
   cast(t, W);
   VFX.update(t, null);
   const focus = clamp(dist, 3, 60);

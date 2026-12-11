@@ -19,7 +19,11 @@ function shade(hex, k) {
   return '#' + [m(r), m(g), m(b)].map(c => c.toString(16).padStart(2, '0')).join('');
 }
 
-export function makeCity(THREE, core, seed = 11) {
+export function makeCity(THREE, core, seed = 11, opts = {}) {
+  // opts.photo = { brick: HTMLImage, plaster: HTMLImage, pxPerM: 41 } → facades painted over real photo walls (S10 v14 realism)
+  // opts.mats = { stone: (wallHex) => Material, roof: Material } → photo materials for ground floors and flat roofs
+  const PHOTO = opts.photo || null, PM = opts.mats || null;
+  const photoTile = {}; const tileOf = (style) => { const im = PHOTO && (PHOTO[style] || (style === 'haussmann' ? PHOTO.plaster : null)); if (!im) return null; if (!photoTile[style]) { const px = Math.round((PHOTO.pxPerM || 41) * (style === 'brick' ? 2 : 3)); const c = document.createElement('canvas'); c.width = c.height = px; c.getContext('2d').drawImage(im, 0, 0, px, px); photoTile[style] = c; } return photoTile[style]; };
   const R = rng(seed);
   const items = [];
   const texCache = new Map();
@@ -40,7 +44,9 @@ export function makeCity(THREE, core, seed = 11) {
     return ctex(['fac', style, floors, bays, wall, shutter, sd].join('|'), W, H, (g) => {
       const r = rng(sd * 97 + floors * 7 + bays);
       g.fillStyle = wall; g.fillRect(0, 0, W, H);
-      if (style === 'brick') {
+      const tile = tileOf(style);
+      if (tile) { g.save(); g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'multiply'; g.fillStyle = shade(wall, style === 'brick' ? 1.25 : 1.12); g.fillRect(0, 0, W, H); g.restore(); }
+      else if (style === 'brick') {
         for (let y = 0; y < H; y += 12) for (let x = -((y / 12) % 2) * 14; x < W; x += 28) { g.fillStyle = shade(wall, .86 + r() * .22); g.fillRect(x + 1, y + 1, 26, 10); }
         g.fillStyle = 'rgba(60,30,20,.25)'; for (let y = 0; y < H; y += 12) g.fillRect(0, y, W, 1.5);
       } else if (style === 'haussmann') {
@@ -143,7 +149,7 @@ export function makeCity(THREE, core, seed = 11) {
     const side = MS(shade(wall, .88));
     // upper body (front face textured) + ground floor block
     const ub = mesh(g, new THREE.BoxGeometry(w, up, d), [side, side, side, side, fac, side], 0, groundH + up / 2, -d / 2);
-    const stone = MS(shade(wall, style === 'brick' ? .6 : .82));
+    const stone = PM && PM.stone ? PM.stone(shade(wall, style === 'brick' ? .75 : .92)) : MS(shade(wall, style === 'brick' ? .6 : .82));
     Bx(g, w, groundH, d, stone, 0, groundH / 2, -d / 2 - .02);
     // cornices: over the ground floor, over floor 1 (big balcony line), at the top
     const corn = MS(shade(wall, 1.06));
@@ -183,7 +189,7 @@ export function makeCity(THREE, core, seed = 11) {
         const cap = mesh(dg, new THREE.ConeGeometry(.8, .6, 4), sl, 0, .95, 0); cap.rotation.y = PI / 4; cap.scale.set(1, 1, .9); }
       for (let i = 0; i < 2 + Math.floor(r() * 2); i++) { const cx = -w / 2 + .8 + r() * (w - 1.6); Bx(g, .7, 2.2, .9, MS('#B86A4A'), cx, Ht + 3.6, -d / 2 + r() * 2 - 1); for (let k = 0; k < 3; k++) Cy(g, .09, .11, .45, MS('#C87A4A'), cx - .2 + k * .2, Ht + 4.9, -d / 2 + .2); }
     } else {
-      Bx(g, w + .2, .5, d + .2, MS('#6A5A5A'), 0, Ht + .35, -d / 2);
+      Bx(g, w + .2, .5, d + .2, PM && PM.roof ? PM.roof : MS('#6A5A5A'), 0, Ht + .35, -d / 2);
       for (let i = 0; i < 2; i++) Bx(g, .6, 1.4, .6, MS('#8A5A4A'), -w / 3 + i * w / 1.6, Ht + 1.1, -d / 2);
     }
     g.userData.height = Ht; g.userData.w = w;

@@ -34,10 +34,10 @@ export function makeLandscape(THREE, core, N, o = {}) {
     const fd = flatD(x, z), k = sstep(0, o.blend, fd);
     let h = (fbm(x * .011, z * .011) - .45) * o.hillAmp + (fbm(x * .045 + 3, z * .045) - .5) * 1.6 + sstep(120, 700, fd) * o.farRise * (.55 + .45 * fbm(x * .004 + 7, z * .004));
     h = Math.max(h, -1.2) * k;
-    if (o.marsh) { const M = o.marsh; const dx = Math.max(M.x0 - x, 0, x - M.x1), dz = Math.max(M.z0 - z, 0, z - M.z1); const mk = 1 - sstep(0, 26, Math.hypot(dx, dz));
+    if (o.marsh) { const M = o.marsh; const dx = Math.max(M.x0 - x, 0, x - M.x1), dz = Math.max(M.z0 - z, 0, z - M.z1); const mk = 1 - sstep(0, M.blend ?? 90, Math.hypot(dx, dz));
       const mh = (M.depth ?? -.42) + fbm(x * .09, z * .09) * .62 + (fbm(x * .02 + 9, z * .02) - .5) * .5; h = h * (1 - mk) + mh * mk * (k > .02 ? 1 : .5); }
     if (o.river) { const Rv = o.river; if (x > Rv.x0 - 40 && x < Rv.x1 + 40) { const dz = Math.abs(z - Rv.z(x)), ex = sstep(Rv.x0 - 40, Rv.x0, x) * (1 - sstep(Rv.x1, Rv.x1 + 40, x));
-      const rk = (1 - sstep(Rv.w * .7, Rv.w + 7, dz)) * ex; h = h * (1 - rk) + (-Rv.depth) * rk; } }
+      const rk = (1 - sstep(Rv.w * .6, Rv.w + 22, dz)) * ex; h = h * (1 - rk) + (-Rv.depth) * rk; } }
     if (o.lake) { const L = o.lake; const lk = sstep(L.x - 2, L.x + 26, x + (fbm(z * .01, 3) - .5) * 14); h = h * (1 - lk) + (-4.5) * lk; }
     return h;
   }
@@ -56,19 +56,30 @@ export function makeLandscape(THREE, core, N, o = {}) {
     if (o.river && Math.abs(z - o.river.z(x)) < o.river.w + 9 && y < .6) c.lerp(MUD, .6);
     c.lerp(ROCK, Math.min(.5, slope * 2)); c.lerp(FAR, sstep(300, 900, fd) * .45);
     c.offsetHSL(0, 0, (hsh(Math.floor(x), Math.floor(z)) - .5) * .05);
+    if (o.groundTex) { c.lerp(new THREE.Color('#ffffff'), .4); c.multiplyScalar(1.7); }
     for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const terrain = noInk(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }))); terrain.receiveShadow = true; g.add(terrain);
+  const tm = new THREE.MeshStandardMaterial({ vertexColors: !o.groundTex, color: o.groundTex ? (o.groundTint || '#C4D49A') : '#ffffff', flatShading: !o.groundTex, roughness: 1 });
+  if (o.groundTex) { // real photo ground (grass/soil) tiled every ~5 m; planar UVs in metres
+    const uv = geo.attributes.uv; for (let i = 0; i < pp.count; i++) uv.setXY(i, pp.getX(i) / 5, pp.getZ(i) / 5); uv.needsUpdate = true;
+    tm.map = o.groundTex.map; tm.normalMap = o.groundTex.normalMap; tm.roughnessMap = o.groundTex.roughnessMap; for (const k of ['map', 'normalMap', 'roughnessMap']) if (tm[k]) tm[k].repeat.set(1, 1); tm.normalScale = new THREE.Vector2(1, 1); tm.userData.noToon = true; geo.computeVertexNormals(); }
+  const terrain = noInk(new THREE.Mesh(geo, tm)); terrain.receiveShadow = true; g.add(terrain);
   const out = { group: g, y: height, terrain, update: () => {} };
 
   // ---------------------------------------------------------------- water
-  const waterM = (c, r = .06) => noInk(new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: .2, envMapIntensity: 1.5, flatShading: false }));
-  if (o.marsh) { const M = o.marsh, w = M.x1 - M.x0 + 60, d = M.z1 - M.z0 + 60; const m = mesh(g, new THREE.PlaneGeometry(w, d), waterM(M.color || '#4E6E6A', .03), (M.x0 + M.x1) / 2, M.water ?? -.12, (M.z0 + M.z1) / 2, false); m.rotation.x = -PI / 2; m.receiveShadow = true; out.marshWater = m; }
+  const ripple = (() => { const N2 = 256, cv = document.createElement('canvas'); cv.width = cv.height = N2; const q = cv.getContext('2d'), im = q.createImageData(N2, N2), H = new Float32Array(N2 * N2);
+    for (let y = 0; y < N2; y++) for (let x = 0; x < N2; x++) { let h = 0; for (let k = 1; k <= 5; k++) h += Math.sin((x * (k * 1.7) + y * (6 - k) * .9) / N2 * TAU * 2 + k * 1.3) / k + Math.sin((y * k * 1.3 - x * .7 * k) / N2 * TAU * 3 + k) / (k * 1.6); H[y * N2 + x] = h; }
+    for (let y = 0; y < N2; y++) for (let x = 0; x < N2; x++) { const dx = H[y * N2 + (x + 1) % N2] - H[y * N2 + (x + N2 - 1) % N2], dy = H[((y + 1) % N2) * N2 + x] - H[((y + N2 - 1) % N2) * N2 + x]; const nx = -dx * .35, ny = -dy * .35, nz = 1, l = Math.hypot(nx, ny, nz), i = (y * N2 + x) * 4;
+      im.data[i] = (nx / l * .5 + .5) * 255; im.data[i + 1] = (ny / l * .5 + .5) * 255; im.data[i + 2] = (nz / l * .5 + .5) * 255; im.data[i + 3] = 255; }
+    q.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  const waters = [];
+  const waterM = (c, r = .06, rep = 30) => { const n = ripple.clone(); n.needsUpdate = true; n.repeat.set(rep, rep); const m = noInk(new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: .05, envMapIntensity: 1.6, normalMap: n, normalScale: new THREE.Vector2(.35, .35) })); m.userData.noToon = true; waters.push(n); return m; };
+  if (o.marsh) { const M = o.marsh; const m = mesh(g, new THREE.PlaneGeometry(o.size, o.size), waterM(M.color || '#4E6E6A', .03, 240), o.center[0], M.water ?? -.12, o.center[1], false); /* one sheet everywhere: low ground floods naturally, no straight plane edge (sawtooth bug) */ m.rotation.x = -PI / 2; m.receiveShadow = false; out.marshWater = m; }
   if (o.river) { const Rv = o.river, pts = []; for (let x = Rv.x0 - 30; x <= Rv.x1 + 30; x += 6) pts.push([x, Rv.z(x)]);
     const shape = new THREE.Shape(); pts.forEach(([x, z], i) => i ? shape.lineTo(x, -(z - Rv.w - 2)) : shape.moveTo(x, -(z - Rv.w - 2))); pts.slice().reverse().forEach(([x, z]) => shape.lineTo(x, -(z + Rv.w + 2)));
-    const rg = new THREE.ShapeGeometry(shape); rg.rotateX(-PI / 2); const m = mesh(g, rg, waterM(Rv.color || '#3E6478', .05), 0, Rv.water ?? -.5, 0, false); m.receiveShadow = true; out.river = m; }
-  if (o.lake) { const L = o.lake; out.lake = N.ocean(g, { size: 900, seg: 64, center: [L.x + 450, 0], y: L.water ?? -.35, color: L.color || '#3E86B0', deep: L.deep || '#1E4E7A', amp: .22 }); }
+    const rg = new THREE.ShapeGeometry(shape); rg.rotateX(-PI / 2); const m = mesh(g, rg, waterM(Rv.color || '#3E6478', .05, .12), 0, Rv.water ?? -.5, 0, false); m.receiveShadow = true; out.river = m; }
+  if (o.lake) { const L = o.lake; out.lake = N.ocean(g, { size: 900, seg: 64, center: [L.x + 450, 0], y: L.water ?? -.35, color: L.color || '#3E86B0', deep: L.deep || '#1E4E7A', amp: .22 }); const lm = out.lake.mesh.material; lm.flatShading = false; lm.roughness = .07; lm.metalness = .05; lm.envMapIntensity = 1.5; const rn = ripple.clone(); rn.needsUpdate = true; rn.repeat.set(60, 60); lm.normalMap = rn; lm.normalScale = new THREE.Vector2(.4, .4); lm.userData.noToon = true; lm.needsUpdate = true; waters.push(rn); }
 
   // ---------------------------------------------------------------- distant ridges (atmospheric perspective)
   if (o.ridges) N.ridges(g, { center: o.center, haze: '#B8CCE0', arc: o.ridgeArc || (o.lake ? [.75, TAU - .75] : [0, TAU]), layers: [
@@ -113,7 +124,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
     ct.forEach(([x, y, z, h, tl], i) => { q.setFromEuler(new THREE.Euler(tl, 0, tl * .7)); mm.compose(pv.set(x, y, z), q, sc.set(1, h, 1)); stalk.setMatrixAt(i, mm); const tip = new THREE.Vector3(0, h - .25, 0).applyQuaternion(q); mm.compose(pv.set(x + tip.x, y + tip.y, z + tip.z), q, sc.set(1, 1, 1)); head.setMatrixAt(i, mm); });
     noInk(stalk); noInk(head); stalk.castShadow = true; g.add(stalk); g.add(head);
     // dead snags (grey, branched)
-    const snagM = MF('#8E887C'); for (let i = 0; i < 26; i++) { const r2 = rng(950 + i), x = M.x0 + r2() * (M.x1 - M.x0), z = M.z0 + r2() * (M.z1 - M.z0); if (M.exclude && M.exclude(x, z)) continue; const sg = new THREE.Group(); sg.position.set(x, Math.max(height(x, z), wl), z); g.add(sg);
+    const snagM = MF('#8E887C'); for (let i = 0; i < (M.snags ?? 26); i++) { const r2 = rng(950 + i), x = M.x0 + r2() * (M.x1 - M.x0), z = M.z0 + r2() * (M.z1 - M.z0); if (M.exclude && M.exclude(x, z)) continue; const sg = new THREE.Group(); sg.position.set(x, Math.max(height(x, z), wl), z); g.add(sg);
       const h = 4 + r2() * 6; const tr = mesh(sg, new THREE.CylinderGeometry(.12, .3, h, 5), snagM, 0, h / 2, 0); tr.rotation.z = (r2() - .5) * .2;
       for (let k = 0; k < 3; k++) { const b = mesh(sg, new THREE.CylinderGeometry(.05, .1, 2 + r2() * 2, 4), snagM, 0, h * (.5 + k * .15), 0); b.rotation.z = (r2() < .5 ? 1 : -1) * (.7 + r2() * .5); b.rotation.y = r2() * 3; b.position.x += Math.sin(b.rotation.z) * -1; } }
     // lily pads on open water
@@ -122,8 +133,8 @@ export function makeLandscape(THREE, core, N, o = {}) {
     // low mist banks (soft sprites, slow drift)
     const mt = core.canvasTex(256, 128, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
     const mm2 = new THREE.SpriteMaterial({ map: mt, transparent: true, depthWrite: false, opacity: .35, fog: true, color: '#F2F4EC' });
-    for (let i = 0; i < 40; i++) { const r4 = rng(990 + i); const s = new THREE.Sprite(mm2); const x = M.x0 + r4() * (M.x1 - M.x0), z = M.z0 + r4() * (M.z1 - M.z0); if (M.exclude && M.exclude(x, z)) continue; s.position.set(x, wl + .9 + r4() * .8, z); s.scale.set(26 + r4() * 20, 4 + r4() * 3, 1); s.userData.noOutline = true; s.userData.x0 = x; s.userData.ph = r4() * TAU; g.add(s); mist.push(s); } }
-  out.update = t => { mills.forEach((h, i) => h.rotation.z = t * (.6 + i * .1)); mist.forEach(s => s.position.x = s.userData.x0 + 2.5 * Math.sin(t * .15 + s.userData.ph)); };
+    for (let i = 0; i < 0; i++) { const r4 = rng(990 + i); const s = new THREE.Sprite(mm2); const x = M.x0 + r4() * (M.x1 - M.x0), z = M.z0 + r4() * (M.z1 - M.z0); if (M.exclude && M.exclude(x, z)) continue; s.position.set(x, wl + .9 + r4() * .8, z); s.scale.set(26 + r4() * 20, 4 + r4() * 3, 1); s.userData.noOutline = true; s.userData.x0 = x; s.userData.ph = r4() * TAU; g.add(s); mist.push(s); } }
+  out.update = t => { waters.forEach((n, i) => { n.offset.set(t * .01 * (i + 1), t * .006); }); mills.forEach((h, i) => h.rotation.z = t * (.6 + i * .1)); mist.forEach(s => s.position.x = s.userData.x0 + 2.5 * Math.sin(t * .15 + s.userData.ph)); };
   out.free = free; out.flatD = flatD;
   return out;
 }

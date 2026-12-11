@@ -189,7 +189,7 @@ export function addOutlinePass(composer, scene, camera, opts = {}) {
 // ---------- toon shading ----------
 // 3 soft bands on direct diffuse light (shadow included); spec softened. Works on Standard/Physical/Lambert/Phong.
 export function toonify(material, { bands = [0.18, 0.55], levels = [0.35, 0.75, 1.0], soft = 0.06, spec = 0.5 } = {}) {
-  if (material.userData.toon) return material;
+  if (material.userData.toon || material.userData.noToon) return material;
   material.userData.toon = true;
   const prev = material.onBeforeCompile;
   material.onBeforeCompile = (sh, r) => {
