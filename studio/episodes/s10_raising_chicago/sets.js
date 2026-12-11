@@ -57,7 +57,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
   const LS = makeLandscape(THREE, core, N, { center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
-    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, exclude: (x, z) => Math.abs(z) < 7 && x > -120 },
+    marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#4A6274', depth: -.62, reeds: 15000, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
     river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
@@ -225,8 +225,8 @@ export function buildSets({ THREE, scene, core, TX }) {
   const gravel = uvb(Bx(city, 74, .08, 9, dirtM, 177, .12, -16), 2);
   for (const z of [-14.7, -16.2]) Bx(city, 74, .1, .1, ironM, 177, .27, z);
   for (let x = 141; x < 214; x += .9) uvb(Bx(city, .3, .1, 2.4, plankM, x, .18, -15.45), .8);
-  uvb(Bx(city, 34, .55, 3.2, plankM, 160, .28, -12.2), 1.6); for (let x = 144; x < 177; x += 3.2) Cy(city, .08, .08, 3.4, woodM, x, 2, -11.2, 5);
-  uvb(Bx(city, 34, .15, 4.2, plankV, 160, 3.7, -12.2), 1.6);
+  uvb(Bx(city, 34, .55, 3.2, plankM, 160, .28, -12.2), 1.6); for (let x = 144; x < 177; x += 3.2) Cy(city, .08, .08, 4, woodM, x, 2.3, -10.4, 5);
+  uvb(Bx(city, 34, .15, 4.2, plankV, 160, 4.3, -11.6), 1.6);
   { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), MF('#4A3A32'), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
     const dt = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#2A3A2A'; q.fillRect(0, 0, w, h); q.fillStyle = '#F2D27A'; q.font = 'bold 54px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('ILLINOIS CENTRAL R.R.', w / 2, h / 2 + 3); });
     mesh(dp, new THREE.BoxGeometry(10, 1.2, .1), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: dt }), woodM], 0, 4.3, 3.06); for (let k = -3; k <= 3; k++) if (k) Bx(dp, 1.1, 1.8, .1, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .3 }), k * 2.2, 2.2, 3.03); }

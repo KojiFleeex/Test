@@ -124,8 +124,8 @@ export function makeChar3D(THREE, core = {}) {
       R[side > 0 ? 'legL' : 'legR'] = { hip: L, knee, ank };
     }
     if (o.dress) {   // 1860s hoop skirt: a wide bell from the waist to the ankles (funny silhouette), apron optional
-      const dm = M(o.dress), sk = mesh(hips, jit(new THREE.CylinderGeometry(.21 * s * G, .5 * s * G, legLen * .93, 10, 2), .01, o.seed + 9), dm, 0, -legLen * .44 + .04 * s, 0); R.skirt = sk;
-      mesh(hips, new THREE.CylinderGeometry(.505 * s * G, .51 * s * G, .05 * s, 10), M(shade(o.dress, .7)), 0, -legLen * .89 + .06 * s, 0);
+      const dm = M(o.dress), sk = mesh(hips, jit(new THREE.CylinderGeometry(.21 * s * G, .42 * s * G, legLen * .93, 10, 2), .01, o.seed + 9), dm, 0, -legLen * .44 + .04 * s, 0); R.skirt = sk;
+      mesh(hips, new THREE.CylinderGeometry(.425 * s * G, .43 * s * G, .05 * s, 10), M(shade(o.dress, .7)), 0, -legLen * .89 + .06 * s, 0);
       if (o.apron) { const ap = mesh(hips, new THREE.BoxGeometry(.34 * s, legLen * .7, .02 * s), M(o.apron), 0, -legLen * .36, .3 * s * G); ap.rotation.x = -.36; }
     }
     // spine / torso

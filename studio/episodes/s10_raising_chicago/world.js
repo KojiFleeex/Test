@@ -164,7 +164,7 @@ const CAM = camPath([
   [K.streets, [52, 36, 2], [-90, 0, -3], 42],
   [K.mud - .6, [6, 26, 3], [-40, 0, -1.5], 46],
   [K.mud, [-18, 13, 4.4], [-34, .8, -1.4], 46],
-  [K.mud + .7, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
+  [K.mud + .9, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
   [K.sewage + .3, [-33, 1.6, 3.6], [-33.2, .7, -1.4], 42],
   [K.drain, [-33, 1.2, 2.8], [-33.2, .6, -1.4], 36],
   [K.so + .8, [-24, 3.4, 3.8], [-12, .6, -6], 46],
@@ -192,6 +192,7 @@ const CAM = camPath([
   [K.one + .4, [H0 + 4, 2.1, -.6], [H0 + 8.5, 1.5, -5.2], 46],
   [K.george, [127.4, 1.7, -2.9], [128.6, 1.6, -6.1], 42],
   [K.pullman + .3, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
+  [K.later, [130, 4.6, -.6], [150, 2, -14], 44],
   [K.sleeping, [142, 3.4, -3.5], [160, 2, -15.4], 40],
   [K.cars, [143, 3.2, -4.5], [160, 2, -15.4], 40],
   [K.leave, [150, 8, -1], [152, 2, -15], 48],
@@ -232,10 +233,10 @@ function cast(t, W) {
     GUEST.position.copy(bal); act(GUEST, t, { pose: [[0, 'hold'], [K.inside - .5, 'wave'], [K.city, 'hold'], [K.inside2 - .5, 'wave'], [K.inside2 + .5, 'hold']], expr: [[0, 'happy'], [K.inside - .3, 'laugh'], [K.city, 'happy'], [K.inside2 - .3, 'laugh']], face: .05, y: bal.y, look: cam.position });
     // at "supposedly…" the guest is (also) at the front door looking down the ever-taller steps
     if (t > K.supposedly - .3 && t < K.pullman) { GUEST.position.set(H0 - .3, 0, FN + .4); act(GUEST, t, { pose: [[0, 'hold'], [K.noticed, 'think'], [K.steeper, 'cheeks']], expr: [[0, 'neutral'], [K.noticed, 'confused'], [K.steeper, 'shocked']], face: 0, y: .6 + hh, gaze: 'D', hop: K.steeper }); }
-    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && i === 5)) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
-    if (t < K.city) [[GENT[1], H0 - 2.6, -3.6, 2.6], [LADY[0], H0 - 1.2, -2.6, 3.2], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
+    for (let i = 0; i < 8; i++) { if ((t < K.city && i < 3) || (t > K.supposedly - .4 && t < K.pullman + .5 && i < 4) || (t > K.next && i < 2) || (t > K.one - .6 && (i === 5 || i === 7))) continue; const w = WORK[i], x = HOTEL[0] + 2 + i * 3.8 + (i > 3 ? 2.6 : 0); w.position.set(x, 0, FN + 2.5); act(w, t, { pose: 'reach', expr: i % 3 ? 'determined' : 'grit', face: PI, legs: 'crouch', y: .2 }); w.rotation.x = .05 * Math.sin(t * 6 + i); }
+    if (t < K.city) [[GENT[1], H0 - 2.6, -3.6, 2.6], [LADY[0], H0 - 4.6, -4.2, 3.0], [GENT[2], H0 + 6.5, -3.4, -2.7]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheeks' : 'pointUp', expr: k === 1 ? 'shocked' : 'excited', face: f, y: .1, look: V(H0 + 4, 7.5, FN) }); });
     for (let i = 3; i < 6; i++) { const g = GENT[i]; g.position.set(H0 - 10 + i * 4.2, 0, 5.8 + (i % 2) * 1.1); act(g, t, { pose: i % 2 ? 'cheeks' : 'pointUp', expr: i % 2 ? 'shocked' : 'excited', face: PI + (i - 3) * .12, y: .2, look: V(H0, 6, FN) }); }
-    if (t > K.one - .5 && t < K.cars) [[WORK[4], 126.0, -4.8, .6], [WORK[6], 129.6, -4.2, -.5], [WORK[7], 131.0, -5.0, -.9]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
+    if (t > K.one - .5 && t < K.cars) [[WORK[4], 125.6, -6.0, .6], [WORK[6], 131.4, -6.2, -.5], [WORK[7], 133.0, -5.6, -.9]].filter(([c]) => !(c === WORK[7] && t > K.pullman)).forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k === 1 ? 'cheer' : 'hips', expr: k === 1 ? 'laugh' : 'proud', face: f, y: .2, look: PULLY.position.clone().setY(1.6) }); });
     if (t > K.next && t < K.supposedly - .4) { const dp = SETS.hotel.localToWorld(V(-1.9, 0, .6)); DOOR.position.set(dp.x, 0, dp.z); act(DOOR, t, { pose: [[0, 'hold'], [K.guests, 'raise']], expr: [[0, 'proud'], [K.guests, 'happy']], face: .2, y: dp.y }); }
     if (t > K.next) { PULLY.position.set(H0 + 8.6, 0, FN + 2.4); act(PULLY, t, { pose: [[0, 'hips'], [K.pullman - .1, 'point'], [K.later, 'hips']], expr: [[0, 'proud'], [K.pullman, 'smug']], face: -.35, y: .2, look: cam.position, hop: K.pullman - .1 }); }
   }
