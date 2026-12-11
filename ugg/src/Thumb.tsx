@@ -4,6 +4,7 @@ import '@fontsource/permanent-marker';
 import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire, MedMap, Rock} from './video/full/common';
 import {BIG} from './fonts';
 import {Comb, Helmet} from './video/viking/props';
+import {Broth, Reeds, Fox, Bread, Baby} from './video/spartan/props';
 
 const INK = '#1E1A17';
 const RED = '#C8202A';
@@ -244,6 +245,39 @@ export const ThumbVikingC: React.FC = () => (
 		<Krog x={480} y={1420} h={1100} p={{eyes: 'side', brow: 'worried', mouth: 'o', hat: 'horns', dirt: true, right: 'hang', left: 'hang'}} />
 		<Krog x={1440} y={1290} h={1100} p={{eyes: 'normal', brow: 'raised', mouth: 'smirk', costume: 'viking', hat: 'viking', right: 'thumb', left: 'hang'}} />
 		<At x={1760} y={430}><Spark s={1.0} /></At>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+
+// Spartan A: hero centre, flanking props (broth + reeds left, fox + bread right)
+export const ThumbSpartanA: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={200}>SPARTAN MODE</Big>
+		<Krog x={960} y={1330} h={1120} p={{eyes: 'normal', brow: 'angry', mouth: 'grin', costume: 'spartan', hat: 'spartan', right: 'thumb', hold: 'shield', left: 'hang'}} />
+		<At x={290} y={1060} anchor="bottom"><Broth w={440} /></At>
+		<At x={1720} y={1070} anchor="bottom"><Fox w={360} angry /></At>
+	</AbsoluteFill>
+);
+
+// Spartan B: guilty Krog, fox in the cloak, whistling
+export const ThumbSpartanB: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={190}>DON'T GET CAUGHT</Big>
+		<Krog x={1000} y={1290} h={1200} p={{eyes: 'side', brow: 'worried', mouth: 'o', costume: 'spartan', hold: 'fox', right: 'hang', left: 'hang'}} />
+		<At x={1440} y={330}><Sym kind="sweat" s={1.4} /></At>
+	</AbsoluteFill>
+);
+
+// Spartan C: two halves YOU | AGE 7
+export const ThumbSpartanC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#F3E2B3'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#E9C9C0'}} />
+		<Big x={480} y={130} size={210}>YOU</Big>
+		<Big x={1440} y={130} size={210}>AGE 7</Big>
+		<Krog x={350} y={1330} h={1000} p={{eyes: 'closed', brow: 'normal', mouth: 'grin', right: 'shrug', left: 'hang', hold: 'rock'}} />
+		<Krog x={1330} y={1330} h={1000} p={{eyes: 'wide', brow: 'worried', mouth: 'frown', costume: 'spartan', right: 'shrug', hold: 'bowl', left: 'hang'}} />
+		<At x={1120} y={420}><Sym kind="sweat" s={1.2} /></At>
 		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
 	</AbsoluteFill>
 );
