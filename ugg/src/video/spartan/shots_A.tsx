@@ -74,7 +74,7 @@ const LyingBoy: React.FC<{h: number; closed?: boolean; mouth?: RMouth}> = ({h, c
 	const k = h / 300;
 	return (
 		<div style={{position: 'relative', width: 300 * k, height: 160 * k, overflow: 'visible'}}>
-			<div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(0px, ${200 * k}px) rotate(-90deg)`, marginTop: -40 * k}}>
+			<div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(0px, ${200 * k}px) rotate(-90deg)`}}>
 				<Boy h={h} closed={closed} mouth={mouth} />
 			</div>
 		</div>
@@ -342,8 +342,8 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// "One cloak a year."
 	h01_2: () => (
 		<BG>
-			<Base x={860} y={1100}><Boy h={780} mouth="flat" /></Base>
-			<At x={860} y={890} rot={6}>
+			<Base x={860} y={1070}><Boy h={780} mouth="flat" /></Base>
+			<At x={860} y={860} rot={6}>
 				<div style={{position: 'relative'}}>
 					<Calendar text="12" s={0.85} />
 					<div style={{position: 'absolute', left: 74, top: 8, width: 22, height: 22, borderRadius: '50%', background: BRONZE, border: `5px solid ${INK}`}} />
@@ -381,10 +381,10 @@ export const SHOTS_A: Record<string, React.FC> = {
 					<div style={{position: 'absolute', left: 0, top: 40, width: 460, textAlign: 'center', fontFamily: BIG, fontSize: 104, color: '#fff', WebkitTextStroke: `5px ${INK}`, paintOrder: 'stroke fill'}}>SPARTA</div>
 				</div>
 			</At>
-			{[620, 830, 1040, 1250].map((x, i) => (
+			{[540, 820, 1100, 1380].map((x, i) => (
 				<React.Fragment key={x}>
-					<Base x={x} y={1000}><LyingBoy h={210} closed={i % 2 === 0} /></Base>
-					<At x={x - 50} y={860}>{i % 2 === 0 ? <Sym kind="zzz" s={0.45} /> : <Sym kind="stars" s={0.45} />}</At>
+					<Base x={x} y={1000}><LyingBoy h={260} closed={i % 2 === 0} /></Base>
+					<At x={x - 60} y={840}>{i % 2 === 0 ? <Sym kind="zzz" s={0.6} /> : <Sym kind="stars" s={0.6} />}</At>
 				</React.Fragment>
 			))}
 			<T text="KIDS 0 : SPARTA 1" y={110} />
@@ -403,7 +403,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 						<path d="M40,46 H260 M30,106 H270" stroke="#8E2420" strokeWidth={5} />
 					</Svg>
 				</Base>
-				<T text="KROG = SPARTAN" x={1450} y={560} size={100} />
+				<T text="KROG = SPARTAN" x={1520} y={640} size={100} />
 			</BG>
 		);
 	},
@@ -464,12 +464,12 @@ export const SHOTS_A: Record<string, React.FC> = {
 		return (
 			<BG>
 				<CloseK x={640} p={{right: 'shrug', mouth: 'open', eyes: 'squint'}} />
-				<Base x={mx + 300} y={my + 150}><Rock s={2.4} /></Base>
+				<Base x={mx + 300} y={my + 110}><Rock s={2.4} /></Base>
 				<At x={mx + 70} y={my + 20}>
 					<Svg w={170} h={60}><path d="M0,10 C60,0 130,6 160,26 C150,50 90,56 0,44 Z" fill="#E86A7A" stroke={INK} strokeWidth={6} /></Svg>
 				</At>
 				<Label text="PREVIOUS EDUCATION" x={1380} y={200} size={86} />
-				<Ptr x1={1400} y1={270} x2={1420} y2={560} />
+				<Ptr x1={1330} y1={270} x2={mx + 320} y2={my - 110} />
 			</BG>
 		);
 	},
@@ -489,7 +489,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 	h04_2: () => (
 		<BG>
 			<CloseK x={900} talk p={{mouth: 'frown', eyes: 'side', brow: 'worried'}} />
-			<At x={960} y={1120}>
+			<At x={960} y={1000}>
 				<Svg w={2100} h={520}>
 					<path d="M40,520 C0,380 120,300 230,340 C240,200 420,180 480,270 C560,140 760,170 780,280 C860,250 900,300 920,330 C1000,300 1100,300 1160,320 C1220,200 1420,180 1460,290 C1540,170 1760,200 1760,320 C1880,270 2080,330 2060,520 Z" fill="#5E9E45" stroke={INK} strokeWidth={10} />
 					{[[300, 380], [620, 330], [1000, 400], [1380, 360], [1700, 390], [820, 450], [1200, 460]].map(([x, y], i) => <path key={i} d={`M${x},${y} q20,-24 40,0`} fill="none" stroke="#3F7A2E" strokeWidth={8} />)}
@@ -518,7 +518,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// "Then one twist that ruins half of what you thought you knew."
 	h05_2: () => (
 		<BG>
-			<Base x={760} y={1090}><Road /></Base>
+			<Base x={700} y={1090} s={1.5}><Road /></Base>
 			<Base x={1260} y={1020}>
 				<div style={{position: 'relative', width: 420, height: 700}}>
 					<Svg w={420} h={700}>
@@ -595,11 +595,15 @@ export const SHOTS_A: Record<string, React.FC> = {
 				<Krog x={700} y={1550} h={1300} talk p={{mouth: 'grin', eyes: 'small', brow: 'normal'}} />
 				<At x={c1x} y={c1y}><div style={{width: 70, height: 44, borderRadius: '50%', background: '#E8728A', opacity: 0.7}} /></At>
 				<At x={c2x} y={c2y}><div style={{width: 70, height: 44, borderRadius: '50%', background: '#E8728A', opacity: 0.7}} /></At>
-				<Base x={1600} y={1100}><Roman kind="elder" h={620} flip arm="out" mouth="o" eyes="wide" /></Base>
-				<At x={1300} y={980}>
-					<Svg w={260} h={40}><rect x={0} y={4} width={240} height={32} fill="#FFD23F" stroke={INK} strokeWidth={5} />{[30, 60, 90, 120, 150, 180, 210].map((x) => <path key={x} d={`M${x},6 v14`} stroke={INK} strokeWidth={4} />)}<path d="M240,4 l20,10 l-14,8 l16,12" fill="none" stroke={INK} strokeWidth={5} /></Svg>
-				</At>
-				<Pop at={8} x={1240} y={920} origin="50% 50%"><Word text="SNAP!" x={0} y={0} size={110} color={RED} rot={-8} /></Pop>
+				<Base x={1700} y={1100}><Roman kind="elder" h={620} flip arm="out" mouth="o" eyes="wide" /></Base>
+				{/* tape: one piece from Krog's belly, one in the elder's hand, snapped in between */}
+				<div style={{position: 'absolute', left: 1120, top: 856}}>
+					<Svg w={180} h={36}><path d="M0,2 H160 L172,10 L160,18 L176,26 L160,34 H0 Z" fill="#FFD23F" stroke={INK} strokeWidth={5} />{[30, 60, 90, 120].map((x) => <path key={x} d={`M${x},4 v12`} stroke={INK} strokeWidth={4} />)}</Svg>
+				</div>
+				<div style={{position: 'absolute', left: 1360, top: 856}}>
+					<Svg w={130} h={36}><path d="M130,2 H16 L4,10 L16,18 L0,26 L16,34 H130 Z" fill="#FFD23F" stroke={INK} strokeWidth={5} />{[40, 70, 100].map((x) => <path key={x} d={`M${x},4 v12`} stroke={INK} strokeWidth={4} />)}</Svg>
+				</div>
+				<Word at={4} text="SNAP!" x={1340} y={760} size={110} color={RED} rot={-8} />
 			</BG>
 		);
 	},
@@ -642,8 +646,8 @@ export const SHOTS_A: Record<string, React.FC> = {
 		return (
 			<BG>
 				<CloseK x={560} talk p={{mouth: 'frown', eyes: 'closed', brow: 'worried'}} />
-				<At x={ex - 40} y={ey + 70}><Tear s={1.6} /></At>
-				<At x={fx + 30} y={fy + 110}><Tear s={1.4} /></At>
+				<At x={ex - 50} y={ey + 90}><Tear s={1.6} /></At>
+				<At x={fx + 90} y={fy + 120}><Tear s={1.4} /></At>
 				<At x={1420} y={360}>
 					<Bubble text="" w={680} think tail="left">
 						<div style={{marginTop: 40}}><Woman h={300} cave arm="up" mouth="smile" /></div>
@@ -687,7 +691,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 					</Svg>
 				</At>
 				{doors.map((d, i) => (
-					<Pop key={d} at={i * 3} x={d - 50} y={560} origin="50% 100%">
+					<Pop key={d} at={i * 3} x={d + 50} y={820} origin="50% 100%">
 						<BoyHead s={1.05} />
 					</Pop>
 				))}
@@ -739,11 +743,11 @@ export const SHOTS_A: Record<string, React.FC> = {
 	),
 	// "Your head is shaved,"
 	a03_2: () => {
-		const [fx, fy] = kp(860, 1720, 1520, 550, 84);
-		const [px, py] = kp(860, 1720, 1520, 0, 334);
+		const [fx, fy] = kp(960, 1720, 1520, 550, 84);
+		const [px, py] = kp(960, 1720, 1520, 0, 334);
 		return (
 			<BG>
-				<CloseK x={860} p={{...SP, right: 'fistUp', left: 'shrug', mouth: 'flat', eyes: 'side', brow: 'normal'}} />
+				<CloseK x={960} p={{...SP, right: 'fistUp', left: 'shrug', mouth: 'flat', eyes: 'side', brow: 'normal'}} />
 				<Base x={fx} y={fy - 40} rot={20}>
 					<Svg w={80} h={260}>
 						<rect x={26} y={150} width={28} height={110} rx={8} fill={WOOD} stroke={INK} strokeWidth={6} />
@@ -752,11 +756,12 @@ export const SHOTS_A: Record<string, React.FC> = {
 				</Base>
 				<Base x={px - 10} y={py - 30}>
 					<Svg w={200} h={90}>
-						<path d="M10,86 C20,30 60,10 100,10 C140,10 180,30 190,86 Z" fill="#3A2618" stroke={INK} strokeWidth={6} />
-						<path d="M60,40 l-10,-16 M100,30 l0,-18 M140,40 l10,-16" stroke="#3A2618" strokeWidth={6} />
+						{[[40, 70], [70, 50], [100, 64], [130, 46], [160, 70], [90, 30], [120, 76], [60, 80]].map(([x, y], i) => (
+							<path key={i} d={`M${x - 26},${y + 10} C${x - 14},${y - 24} ${x + 4},${y + 24} ${x + 26},${y - 10}`} fill="none" stroke="#3A2618" strokeWidth={9} />
+						))}
 					</Svg>
 				</Base>
-				<T text="HEAD: SHAVED" x={560} y={140} size={110} />
+				<T text="HEAD: SHAVED" x={620} y={170} size={110} />
 			</BG>
 		);
 	},
@@ -795,9 +800,9 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// KROG: "Krog cloak red. Krog look good."
 	a04_1: () => (
 		<BG>
-			<CloseK x={820} talk p={{...SP, right: 'thumb', left: 'hang', mouth: 'grin', eyes: 'normal'}} />
-			<Label text="RED CLOAK" x={300} y={520} size={100} />
-			<Ptr x1={320} y1={600} x2={420} y2={930} />
+			<Krog x={760} y={1162} h={1300} talk p={{...SP, right: 'thumb', left: 'hang', mouth: 'grin', eyes: 'normal'}} />
+			<Label text="RED CLOAK" x={1560} y={800} size={100} />
+			<Ptr x1={1320} y1={800} x2={kp(760, 1162, 1300, 440, 450)[0]} y2={kp(760, 1162, 1300, 440, 450)[1]} />
 		</BG>
 	),
 	// KROG: "Krog also cold."
@@ -820,7 +825,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 		<BG>
 			<Base x={960} y={1010}><Reeds w={1200} bed /></Base>
 			<Base x={940} y={900}><LyingBoy h={640} closed /></Base>
-			<At x={560} y={420}><Sym kind="zzz" s={1.1} /></At>
+			<At x={860} y={480}><Sym kind="zzz" s={1.1} /></At>
 		</BG>
 	),
 	// "You pick them yourself, by hand, from the banks of the river Eurotas. Plutarch says no knife allowed. It hurts."
@@ -850,19 +855,12 @@ export const SHOTS_A: Record<string, React.FC> = {
 	// KROG: "Krog sleep on frog."
 	a06_2: () => {
 		const h = 600;
-		const w = (h * 600) / 700;
 		return (
 			<BG>
 				<Base x={960} y={1010}><Reeds w={1100} bed /></Base>
-				<At x={960} y={720}>
-					<div style={{width: h, height: w, position: 'relative'}}>
-						<div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `translate(0px, ${w}px) rotate(-90deg)`}}>
-							<Krog x={w / 2} y={(h * 665) / 700} h={h} p={{...SP, mouth: 'flat', eyes: 'closed', brow: 'normal'}} />
-						</div>
-					</div>
-				</At>
-				<Base x={980} y={560}><Frog s={1.1} /></Base>
-				<At x={560} y={420}><Sym kind="zzz" s={1} /></At>
+				<Krog x={960} y={900} h={h} p={{...SP, sit: true, mouth: 'flat', eyes: 'closed', brow: 'normal'}} />
+				<Base x={kp(960, 900, h, 330, 560)[0]} y={kp(960, 900, h, 330, 560)[1]}><Frog s={0.9} /></Base>
+				<At x={1260} y={330}><Sym kind="zzz" s={1} /></At>
 			</BG>
 		);
 	},
