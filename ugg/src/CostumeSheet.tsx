@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {KrogFlat, KrogFlatProps} from './KrogFlat';
 import {Roman} from './video/kit';
 import {Comb, Bowl, Longship, Helmet} from './video/viking/props';
+import {Baby, Basket, Reeds, Fox, Broth, Bread, Shield, Bones, Mountain, Altar, Amphi} from './video/spartan/props';
 const L: KrogFlatProps[] = [
 	{costume: 'toga', hat: 'laurel', mouth: 'smirk'},
 	{costume: 'emperor', hat: 'crown', right: 'shrug', hold: 'coin', mouth: 'grin'},
@@ -50,5 +51,11 @@ export const SpartanSheet: React.FC = () => (
 export const SpartanPeople: React.FC = () => (
 	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
 		<Roman kind="spartan" h={300} eyes="angry" arm="stab" /><Roman kind="spartanBoy" h={220} mouth="o" /><Roman kind="elder" h={300} /><Roman kind="archaeologist" h={300} mouth="smile" /><Roman kind="athenian" h={300} mouth="smile" /><Roman kind="king" h={300} eyes="angry" />
+	</AbsoluteFill>
+);
+export const SpartanProps: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30, flexWrap: 'wrap', gap: 20}}>
+		<Baby w={180} /><Basket w={240} baby /><Basket w={200} /><Reeds w={120} /><Reeds w={300} bed /><Fox w={220} /><Broth w={240} /><Bread w={180} /><Shield w={180} />
+		<Bones w={260} /><Mountain w={520} pit /><Altar w={220} /><Amphi w={560} />
 	</AbsoluteFill>
 );
