@@ -135,3 +135,42 @@ cd ../post && python3 sound.py && python3 captions.py && ./assemble.sh
 4. **Organe in der Montage:** fallen bisher als unscharfe Kleckse.
 5. **Ton:** Laut Referenz besser mit einer durchgehenden, beat-getriebenen Musik plus SFX-Akzenten.
 6. **Danach:** fertig rendern (am besten auf TMJ), dann entscheidet der Nutzer die Humor-Härte.
+
+## 12. Videos & Titel
+
+### Eigene Videos (Ordner `videos/`)
+| Datei | Was | Status |
+|---|---|---|
+| `Pilot C v1 - erste 19s (alte Stimme).mp4` | erste Fassung: Sandstein-Look, Kokoro-Stimme | vom Nutzer abgelehnt (Stimme, Kontrast, Gehirn, Kamera) |
+| `Pilot C v1 - Standbilder.jpg` | 7 Standbilder aus v1 | Referenz, „so nicht“ |
+| `Pilot C v2 - Hook (erste 2s).mp4` | v2: Türkis-Look, Adam-Stimme, Hook-Pull-out, DoF und Bewegungsunschärfe (Render bei Bild 51 abgebrochen) | Zwischenstand |
+| `Pilot C v2 - Standbilder aller Szenen.jpg` | Testbilder aller 12 Szenen von v2 (vor der Leinen- und Blutlache-Korrektur) | Zwischenstand |
+| `Pilot C - Stimme Adam (final).mp3` | fertiges Voiceover von Pilot C (32,6 s, schneller Shorts-Schnitt) | vom Nutzer gewählt |
+
+Die Referenzvideos (Zack D. Films: *How Long Are Your Blood Vessels?*, *How Splinters Get Unstuck*, *How Stitches Work*) sind fremdes Material. Sie liegen absichtlich **nicht** im Repo. Ihre Analyse steht in Abschnitt 3.
+
+### Titel-Stil (nach Zack D. Films / Zeck Felms)
+- Eine Frage, 3–7 Wörter, Title Case, **ein Emoji am Ende** (😳 🤔 😨 🧠).
+- Muster: „Why Did …?“, „How Did … Work?“, „What Happens If You …?“, „Could … Really …?“
+
+### Die 15 Titel (Details, Prämissen und Pilot-Skripte: `Titel und Skripte.md`)
+| # | Titel | Pointe | Status |
+|---|---|---|---|
+| 1 | Why Doctors Wore Bird Masks? 🐦 | Running Gag | Idee |
+| 2 | Why Romans Taxed Urine? 😳 | Twist | Idee |
+| 3 | How Did Trial By Water Work? 😨 | Loop | **Pilot B** – Skript fertig |
+| 4 | Why Did Henry VIII Need A Toilet Assistant? 🚽 | Running Gag | Idee |
+| 5 | Why Egyptians Threw Away The Brain? 🧠 | Twist | **Pilot C** – in Produktion (v2) |
+| 6 | Why Was Mummy Powder Sold As Medicine? 😳 | Twist | Idee |
+| 7 | Why Did People Drill Holes In Skulls? 🤔 | Running Gag | Idee |
+| 8 | Could Knights Really Not Get Up? 🤔 | Loop | Idee |
+| 9 | Why Doesn't Your Stomach Digest Itself? 😳 | Running Gag | **Pilot A** – Skript fertig |
+| 10 | Why Do Fingers Wrinkle In Water? 🤔 | Twist | Idee |
+| 11 | What Happens If You Hold A Sneeze? 🤧 | Twist | Idee |
+| 12 | What Happens If You Never Sleep? 😴 | Running Gag | Idee |
+| 13 | What Is Your Appendix For? 🤔 | Loop | Idee |
+| 14 | How Long Does Swallowed Gum Stay? 😳 | Twist | Idee |
+| 15 | Why Does Your Funny Bone Hurt? ⚡ | Loop | Idee |
+
+### Pilot C – finales Voiceover-Skript (Adam)
+> If you wake up on this table in ancient Egypt, you're about to lose your brain. / First, a long hook goes up your nose. / It cracks through a thin bone, and your brain comes out in pieces. / Then they throw it away, because they thought it was useless. / Next, a cut in your left side. Liver, lungs, stomach and intestines go straight into jars. / But the heart stays, because they believed it did the thinking. / Then you're buried in natron, a natural salt, for forty days. / Seventy days later, you're done. / *(Pause)* Norm left a one-star review. / *(Pause)* Egypt still hasn't replied.
