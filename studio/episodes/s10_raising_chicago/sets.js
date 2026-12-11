@@ -52,6 +52,7 @@ export function buildSets({ THREE, scene, core, TX }) {
   N.sky(city, { r: 1500, top: '#1342B0', low: '#C4DAF2', ground: '#B8C4C8', sun: [.2, .42], sunCol: 'rgba(255,236,200,1)', bands: 12, bandCol: 'rgba(255,240,220,.5)' });
   N.clouds(city, { n: 26, r: [220, 520], y: [80, 140], size: [10, 22] });
   N.clouds(city, { n: 16, r: [120, 300], y: [45, 70], size: [6, 12], color: '#FFFFFF', shade: '#C8D2E2' });
+  N.clouds(city, { n: 18, center: [40, 0], r: [140, 260], y: [26, 42], size: [5, 10], color: '#FFFFFF', shade: '#CCD6E6' });
   N.birds(city, { n: 10, c: [20, 30, 0], r: 40 }); N.birds(city, { n: 8, c: [240, 18, -20], r: 30, color: '#F2F2F2' }); N.birds(city, { n: 6, c: [-140, 12, 10], r: 26 });
   // LANDSCAPE (S10 v6): non-flat prairie with farms, groves, windmills, Chicago River, real marsh, Lake Michigan shore, ridges
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
@@ -170,12 +171,16 @@ export function buildSets({ THREE, scene, core, TX }) {
   const hotel = new THREE.Group(); hotel.position.set((HOTEL[0] + HOTEL[1]) / 2, 0, FN); city.add(hotel);
   const hb = C.building(hotel, { x: 0, z: 0, w: 32, d: 16, floors: 5, floorH: 3.2, groundH: 4.4, style: 'plaster', wall: '#E2D2B2', roof: 'flat', shop: false, shutter: null, sd: 777 });
   for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; if (Math.abs(x) < 2) continue; const wn = Bx(hotel, 1.5, 2.4, .12, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .25, roughness: .15, metalness: .3 }), x, 1.9, .05); Bx(hotel, 1.2, 1.8, .13, MS('#C8A070', { roughness: .8 }), x - .45, 2.0, .06).scale.x = .3; uvb(Bx(hotel, 1.9, .3, .3, stoneM, x, 3.25, .12), 1); }
-  Bx(hotel, 2.6, 3.2, .1, MS('#5A3418', { roughness: .5, emissive: '#E8A050', emissiveIntensity: .55 }), 0, 1.6, .05);
+  Bx(hotel, 2.6, 3.2, .1, MS('#3A2214', { roughness: .5, emissive: '#C88040', emissiveIntensity: .22 }), 0, 1.6, -.25); for (const x of [-1.35, 1.35]) Bx(hotel, .12, 3.2, .4, stoneM, x, 1.6, -.05); Bx(hotel, 2.8, .14, .4, stoneM, 0, 3.25, -.05);
   { const ht = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#1E2A22'; q.fillRect(0, 0, w, h); q.strokeStyle = '#C9A24A'; q.lineWidth = 6; q.strokeRect(4, 4, w - 8, h - 8); q.fillStyle = '#F2D27A'; q.font = 'bold 58px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('TREMONT HOUSE', w / 2, h / 2 + 3); });
-    mesh(hotel, new THREE.BoxGeometry(8, 1.5, .12), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: ht }), woodM], 0, 4.9, .5); } for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
+    mesh(hotel, new THREE.BoxGeometry(6, 1.0, .12), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: ht }), woodM], 0, 3.75, .92); } for (const x of [-1.7, 1.7]) uvb(Cy(hotel, .22, .26, 3.6, stoneM, x, 1.8, .4, 10), 1.2); uvb(Bx(hotel, 4.4, .5, .9, stoneM, 0, 3.85, .4), 1);
   uvb(Bx(hotel, 32.6, .6, 16.4, stoneM, 0, -.3 + .01, -8.1), 2);   // plinth (rises with the hotel)
   const hsign = C.sign ? C.sign('TREMONT HOUSE', { w: 14, h: 1.6, bg: '#1E2A22', fg: '#F2D27A' }) : null; if (hsign) { hsign.position.set(0, 4.4 + 5 * 3.2 + 1.4, .4); hotel.add(hsign); }
   for (const x of [-14, 14]) { const p = uvb(Bx(hotel, 1.1, 4.4, .8, stoneM, x, 2.2, .3), 1.5); }
+  { const pS2 = TX.plaster({ base: '#D8C8A8', base2: '#C4B496', grime: .5, bottomGrime: .6, seed: 83 }); hb.traverse(o => { if (!o.isMesh || !Array.isArray(o.material) || o.material.length !== 6 || !o.geometry.parameters) return; const { width: w, height: h, depth: d } = o.geometry.parameters;
+    const mk = (rx, ry) => { const m = new THREE.MeshStandardMaterial({ roughness: .92 }); TX.applyTex(m, pS2, { normalScale: 1, tint: '#F2EAD8' }); for (const k of ['map', 'normalMap', 'roughnessMap']) { m[k] = m[k].clone(); m[k].needsUpdate = true; m[k].wrapS = m[k].wrapT = THREE.RepeatWrapping; m[k].repeat.set(rx, ry); } return m; };
+    const mx = mk(d / 3, h / 3), mz = mk(w / 3, h / 3); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; });
+    for (const sd of [-1, 1]) for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) Bx(hotel, .1, 1.6, 1.1, MS('#2E3E58', { roughness: .2, metalness: .3 }), sd * 16.05, 4.4 + 1.5 + f * 3.2, -2.5 - k * 3.6); }
   const STEPS = new THREE.Group(); STEPS.position.set(hotel.position.x, .2, FN + .1); city.add(STEPS);   // front steps: world scales y
   for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stoneM, 0, (k + .5) / 6, 2.4 - k * .42), 1.2);
   for (const x of [-2.75, 2.75]) uvb(Bx(STEPS, .3, 1, 2.6, stoneM, x, .5, 1.3), 1.2);
@@ -231,7 +236,7 @@ export function buildSets({ THREE, scene, core, TX }) {
     for (let i = 0; i < 12; i++) { const x = 40 + i * 80; g.fillStyle = '#C9A24A'; g.fillRect(x - 4, 34, 52, 62); g.fillStyle = '#F2D08A'; g.fillRect(x, 38, 44, 54); g.fillStyle = '#8A4A2A'; g.fillRect(x, 64, 44, 4); }
     g.fillStyle = '#E8C86A'; g.font = 'bold 34px serif'; g.textAlign = 'center'; g.fillText('PULLMAN  SLEEPING  CAR', w / 2, 132);
   });
-  const carM = MS('#ffffff', { map: carTex, roughness: .5, emissive: '#3A2410', emissiveIntensity: .25 });
+  const carM = MS('#ffffff', { map: carTex, roughness: .5, emissive: '#C88A3A', emissiveIntensity: .35 });
   mesh(car, new THREE.BoxGeometry(20, 3.2, 3.2), [MS('#5A2418'), MS('#5A2418'), MS('#3A2A22'), MS('#3A2A22'), carM, carM], 0, 2.3, 0);
   Bx(car, 20.4, .25, 3.5, MS('#3A2A22'), 0, 4, 0); Bx(car, 16, .6, 2, MS('#4A2A1E'), 0, 4.4, 0); Bx(car, 16.4, .12, 2.3, MS('#3A2A22'), 0, 4.75, 0);
   for (const x of [-7.5, 7.5]) for (const z of [-1, 1]) { const w = Cy(car, .45, .45, .2, ironM, x, .45, z * 1.05, 12); w.rotation.x = PI / 2; const w2 = Cy(car, .45, .45, .2, ironM, x + 1.3, .45, z * 1.05, 12); w2.rotation.x = PI / 2; }

@@ -154,13 +154,13 @@ function camPath(keys) {
 const H0 = (HOTEL[0] + HOTEL[1]) / 2;
 const CAM = camPath([
   [0, [H0 - 4, 2.2, 4.5], [H0 + 1, 3.0, FN], 56],
-  [K.lifted, [H0 - 1, 3.0, 1.5], [H0 + 2, 4.6, FN], 48],
+  [K.lifted, [H0 - 3, 1.4, 2.5], [H0 - 7, .8, FN], 50],
   [K.air, [H0 + 8, 6.4, -2.5], [H0 + 4, 7.6, FN], 40],
   [K.inside, [H0 + 8.5, 7.2, -3.2], [H0 + 4, 7.7, FN], 38],
-  [K.inside + 1.1, [H0 + 4, 14, -1], [H0 - 16, 7, -4], 46],
+  [K.inside + 1.4, [H0 + 4, 14, -1], [H0 - 16, 7, -4], 46],
   [K.city + .8, [96, 26, 2], [-100, 0, -4], 46],
   [K.swamp, [70, 36, 2], [-100, 0, -4], 40],
-  [K.streets + .2, [20, 32, 2], [-45, 0, -1.5], 44],
+  [K.streets - .3, [22, 33, 2], [-70, 0, -3], 44],
   [K.mud - .7, [-14, 13, 4.2], [-33, 1, -1.4], 48],
   [K.mud + .6, [-31, 4, 4.5], [-33.2, .7, -1.4], 46],
   [K.sewage + .3, [-33, 1.6, 3.6], [-33.2, .7, -1.4], 42],
@@ -180,8 +180,8 @@ const CAM = camPath([
   [K.again2, [80, 2.6, 1.5], [78, 1.6, -8.2], 50],
   [K.rose, [90, 3.4, 5.0], [86, 2.6, -8.5], 60],
   [K.shops2, [86, 3.2, 5.5], [84, 2.6, -8.5], 60],
-  [K.closed - .2, [92, 3.2, 1.5], [87, 2.2, -8], 50],
-  [K.next + .8, [99, 4.6, 3], [110, 5.5, FN], 56],
+  [K.closed - .2, [92, 3.2, 1.5], [90, 2.2, -8], 50],
+  [K.next + .8, [99, 4.6, 3], [104, 5, FN], 56],
   [K.tremont + .7, [108, 7, 4.2], [H0, 9, FN], 60],
   [K.they, [H0 - 2, 1.6, 1.5], [H0, 1.6, FN], 50],
   [K.inside2, [H0 + 2, 6.5, -1], [H0 + 4, 7.7, FN], 40],
@@ -191,9 +191,9 @@ const CAM = camPath([
   [K.pullman + .3, [127.2, 1.75, -2.7], [128.6, 1.6, -6.1], 42],
   [K.sleeping, [142, 3.4, -3.5], [160, 2, -15.4], 40],
   [K.cars, [143, 3.2, -4.5], [160, 2, -15.4], 40],
-  [K.leave, [148, 6, -2], [162, 2, -15], 48],
-  [K.climbed2, [140, 22, 8], [200, 0, -20], 50],
-  [DUR, [125, 44, 14], [240, 0, -30], 50],
+  [K.leave, [150, 8, -1], [152, 2, -15], 48],
+  [K.climbed2, [160, 26, 10], [120, 4, -12], 50],
+  [DUR, [175, 50, 14], [40, 0, -4], 50],
 ]);
 
 // ================= the one shot =================
@@ -289,6 +289,7 @@ function cast(t, W) {
     else if (near(t, K.problem - .5, K.so2 + .6) && i < 3) p = [28 + i * 8, 5.8, PI, G];
     else if (near(t, K.city + 1.2, K.so + .5) && i < 2) p = [-44 + i * 22, 6.6, PI / 2, .35];
     if (!p) return; c.position.set(p[0], 0, p[1]); act(c, t, { pose: [[0, i % 2 ? 'hips' : 'idle'], [K.four, 'cheer'], [K.inside2 - .3, 'cheeks'], [K.inside2 + .6, 'idle']], expr: t > K.four && t < K.next ? 'laugh' : (i % 3 ? 'happy' : 'surprised'), face: p[2], y: p[3], look: near(t, K.next, K.cars) ? V(H0, 6, FN) : null }); });
+  if (near(t, K.rich - .4, DUR)) [[LADY[3], 152, -12.4, 1.2], [GENT[3], 155, -12.0, 2.0], [LADY[4], 166, -12.5, -1.4], [GENT[4], 169, -11.9, -2.2], [LADY[5], 171, -12.3, 2.4]].forEach(([c, x, z, f], k) => { c.position.set(x, 0, z); act(c, t, { pose: k % 2 ? 'wave' : 'hips', expr: 'happy', face: f, y: .55 }); });
   // --- RAIL: older, richer Pullman by his sleeping car
   if (near(t, K.rich - .4, DUR)) {
     PULLO.position.set(RAILX - 3.5, 0, -12.6); act(PULLO, t, { pose: [[0, 'hips'], [K.cars - .25, 'point'], [K.end, 'hips']], expr: [[0, 'smug'], [K.cars, 'proud']], face: .35, y: .3, look: cam.position, hop: K.cars - .25 });
