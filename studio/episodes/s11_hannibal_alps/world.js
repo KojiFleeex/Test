@@ -170,8 +170,8 @@ const CAM = camPath([
   [K.mountains - .4, [-20, 150, 60], [-150, 40, 200], 52],
   [K.first + .15, [-100, 90, 38], [-175, 0, 0], 50],
   [K.rhone + .6, [-185, 22, 18], [-205, 0, -6], 50],
-  [K.refuse, G(-209, 3.2, -3.5), G(-218, 1.8, -12), 44],
-  [K.boats, G(-208, 3.4, -2.5), G(-218, 1.8, -11), 42],
+  [K.refuse, G(-208, 3.0, -21), G(-217, 1.8, -11), 44],
+  [K.boats, G(-207.5, 3.2, -20), G(-217, 1.8, -10.5), 42],
   [K.rafts, [-189, 9, 22], [-196, 1, -6], 50],
   [K.thought, [-179, 3.4, 6], [-185.5, 2.4, -6], 42],
   [K.then + .2, [-125, 35, 30], [-120, 15, -10], 50],
@@ -227,7 +227,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
 const near = (t, a, b) => t > a - .8 && t < b + .8;
 function world(t) {
   const night = t > K.when - .3 && t < K.after + .3;
-  SETS.fireLight.intensity = night ? 60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29) : 0; SETS.FIRE.visible = night || t > K.after;
+  SETS.fireLight.intensity = night ? (60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29)) * ease(clamp((t - K.when + .3) / 1.4)) * (1 - ease(clamp((t - K.after + .5) / .8))) : 0; SETS.FIRE.visible = night || t > K.after;
   SETS.FLAMES.forEach((f, i) => { const fl = 1 + .25 * Math.sin(t * 13 + i * 2) + .15 * Math.sin(t * 23 + i); f.scale.set(.7, night ? fl * .75 : .01, .7); f.material.blending = THREE.AdditiveBlending; f.material.opacity = .75; f.rotation.y = t * (1 + i * .3); f.visible = night; });
   // rock + crack
   const cr = t > K.cracked; SETS.crack.visible = t > K.vinegar + .3 && !cr; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (1.0 + u * 1.6); h.rotation.z = sdir * u * .35; });
