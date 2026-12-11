@@ -29,7 +29,7 @@ const K = {
   when: segStart('rock.a'), giant: word('rock.a', 'giant'), blocked: word('rock.a', 'blocked'), legend: word('rock.a', 'legend'), heated: word('rock.a', 'heated'), fire: word('rock.a', 'fire'), poured: word('rock.a', 'poured'), vinegar: word('rock.a', 'vinegar'), cracked: word('rock.a', 'cracked'),
   after: segStart('top.a'), hann2: word('top.a', 'hannibal'), stood: word('top.a', 'stood'), showed: word('top.a', 'showed'), green: word('top.a', 'green'), italy: word('top.a', 'italy'),
   crossing: segStart('cost.a'), half: word('cost.a', 'half'), army: word('cost.a', 'army'),
-  but: segStart('win.a'), worked: word('win.a', 'worked'), beat: word('win.a', 'beat'), romans: word('win.a', 'romans'), stayed: word('win.a', 'stayed'), fifteen: word('win.a', 'fifteen'),
+  but: segStart('win.a'), worked: word('win.a', 'worked'), beat: word('win.a', 'beat'), romans: word('win.a', 'romans'), stayed: word('win.a', 'stayed'), again1: word('win.a', 'again'), again2: word('win.a', 'again', 2), fifteen: word('win.a', 'fifteen'),
   and: segStart('end.a'), eleph3: word('end.a', 'elephants'), died: word('end.a', 'died'), winter: word('end.a', 'winter'), legend2: word('end.a', 'legend'), one: word('end.a', 'one'), survived: word('end.a', 'survived'),
   rome2: segStart('end.b'), forgot: word('end.b', 'forgot'), sent: word('end.b', 'sent'),
 };
@@ -58,18 +58,20 @@ const hemi = new THREE.HemisphereLight('#C8DCFF', '#6A5A48', .8); scene.add(hemi
 const sun = new THREE.DirectionalLight('#FFE8C8', 3.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#B8C4D0', 600, 5200);
 // mood table per beat: sky index, sun dir (azimuth, elevation), sun colour/intensity, hemi, exposure, fog, grade
-const MOODS = [
-  [0, { sky: 0, az: 2.2, el: .9, sc: '#DCE4EC', si: 1.6, hemi: 1.05, exp: 1.0, fog: '#AEB8C2', den: .0016, sat: 1.0, tint: [.97, 1.0, 1.04] }],     // overcast Alps
-  [12.9, { sky: 1, az: 3.9, el: .26, sc: '#FFC890', si: 3.4, hemi: .8, exp: 1.04, fog: '#E8C8A8', den: .0011, sat: 1.08, tint: [1.06, 1.0, .93] }],  // sunrise Rhône
-  [22.4, { sky: 2, az: 2.4, el: .55, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0022, sat: .94, tint: [.96, 1.0, 1.04] }],   // misty high Alps
-  [32.8, { sky: 3, az: 2.0, el: .5, sc: '#7A90C8', si: .25, hemi: .08, exp: .9, fog: '#141A2A', den: .0022, sat: .9, tint: [.88, .95, 1.12] }],     // night (fire lights the scene)
-  [39.0, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0012, sat: 1.12, tint: [1.08, 1.0, .9] }],   // golden sunrise on the pass, Italy below
-  [46.9, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }],  // bright Italy
-  [52.2, { sky: 5, az: 4.2, el: .16, sc: '#FFB888', si: 2.0, hemi: .6, exp: .97, fog: '#AEB4C2', den: .0016, sat: .9, tint: [1.01, 1.0, 1.02] }],  // winter dusk
+const MOODS = [   // [start, mood, fade-in seconds before start]
+  [0, { sky: 4, az: 2.3, el: .75, sc: '#FFF0DC', si: 2.9, hemi: .95, exp: 1.02, fog: '#B8CCE0', den: .0012, sat: 1.06, tint: [1.0, 1.0, 1.0] }, 0],      // crisp blue-sky Alps
+  [13.6, { sky: 1, az: 5.3, el: .32, sc: '#FFC890', si: 3.2, hemi: .85, exp: 1.0, fog: '#E0C8B0', den: .0010, sat: 1.08, tint: [1.05, 1.0, .94] }, 1.6], // sunrise Rhône (sun to the side)
+  [23.4, { sky: 4, az: 2.3, el: .6, sc: '#FFF0DC', si: 2.6, hemi: .95, exp: 1.0, fog: '#B8C8DA', den: .0014, sat: 1.02, tint: [1.0, 1.0, 1.01] }, 1.4],   // high Alps
+  [29.6, { sky: 2, az: 2.4, el: .5, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0024, sat: .94, tint: [.97, 1.0, 1.03] }, 1.4],   // snow squall
+  [34.6, { sky: 3, az: 2.0, el: .5, sc: '#8AA0D8', si: .4, hemi: .22, exp: 1.0, fog: '#1E2638', den: .0020, sat: .92, tint: [.9, .96, 1.1] }, 2.4],     // night (fire lights the scene)
+  [40.6, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0011, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.0],  // golden sunrise on the pass, Italy below
+  [47.6, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }, 1.6], // bright Italy
+  [53.0, { sky: 1, az: 4.2, el: .18, sc: '#FFC090', si: 2.4, hemi: .65, exp: .98, fog: '#C8C4C8', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
 ];
-const SKYROT = [1.2, 2.4, .6, 0, .5, 1.2, 3.8];
-function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0]) i++; const a = MOODS[i][1], b = MOODS[Math.min(i + 1, MOODS.length - 1)][1], t1 = MOODS[Math.min(i + 1, MOODS.length - 1)][0];
-  const k = i === MOODS.length - 1 ? 0 : ease(clamp((t - (t1 - .9)) / .9)); return { a, b, k }; }
+const SKYROT = [1.2, 2.4, .6, 0, .5, 1.2];
+function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0] - MOODS[i + 1][2]) i++; const nx = MOODS[Math.min(i + 1, MOODS.length - 1)];
+  const k = i === MOODS.length - 1 ? 0 : ease(clamp((t - (nx[0] - nx[2])) / nx[2])); return { a: MOODS[i][1], b: nx[1], k }; }
+const nightK = t => { const n = MOODS[4], d = MOODS[5]; return ease(clamp((t - (n[0] - n[2])) / n[2])) * (1 - ease(clamp((t - (d[0] - d[2])) / d[2]))); };
 
 // ================= sets + cast =================
 const SETS = buildSets({ THREE, scene, core, PT });
@@ -80,9 +82,10 @@ const C3 = makeChar3D(THREE, core);
 const ALL = [];
 const add = c => { scene.add(c); ALL.push(c); return c; };
 const HANNIBAL = add(C3.person({ name: 'hannibal', hat: 'helm', crest: '#C83A2A', shirt: '#5A2A5A', pants: '#4A3A2A', beard: true, hair: '#2A1E14', skin: '#C8946A', seed: 201, h: 1.8, medal: true }));
-const HORSE = C3.horse({ col: '#3A2A20', saddle: '#6A2A5A', seed: 1 }); scene.add(HORSE);
+const HORSE = C3.horse({ col: '#8A5A34', saddle: '#6A2A5A', seed: 1 }); scene.add(HORSE);
 const SOLD = Array.from({ length: 10 }, (_, i) => add(C3.person({ name: 's' + i, hat: i % 3 ? 'helm' : 'cap', hatCol: i % 3 ? '#A8803A' : '#6A5A44', crest: i % 4 === 0 ? '#E8DCC0' : null, shirt: ['#E8E0D0', '#C8B890', '#9A3A2A', '#D8C8A8'][i % 4], pants: '#5A4A3A', beard: i % 3 === 1, mustache: i % 4 === 2 ? 'big' : false, skin: ['#C8946A', '#E8B48A', '#A8704A', '#D8A07A'][i % 4], seed: 210 + i, h: 1.65 + (i % 3) * .07, belly: i % 5 === 1 ? .7 : 0 })));
 const GAULS = Array.from({ length: 3 }, (_, i) => add(C3.person({ name: 'gaul' + i, hat: 'none', hair: ['#B8603A', '#D8A050', '#8A5A2A'][i], beard: true, mustache: 'big', shirt: ['#3A6A3A', '#6A3A2A', '#4A5A8A'][i], pants: '#7A5A3A', skin: '#F0C8A0', seed: 230 + i, h: 1.85, girth: 1.15 })));
+GAULS.forEach(g => g.scale.setScalar(1.6));
 const ROMANS = Array.from({ length: 5 }, (_, i) => add(C3.person({ name: 'rom' + i, hat: 'helm', hatCol: '#B8B0A0', crest: '#B82A22', shirt: '#A83A2A', pants: '#6A4A3A', skin: '#E8B48A', seed: 240 + i, h: 1.72 })));
 const ELE = Array.from({ length: 9 }, (_, i) => { const e = C3.elephant({ s: .9 + (i % 3) * .06, seed: 300 + i, blanket: ['#6A2A5A', '#9A3A2A', '#2A4A6A'][i % 3], trim: '#C9A24A' }); e.userData.sc = .9 + (i % 3) * .06; scene.add(e); return e; });
 const SURUS = ELE[0];
@@ -93,6 +96,7 @@ const shieldGeo = new THREE.CylinderGeometry(.42, .42, .06, 14); shieldGeo.rotat
 SOLD.forEach((c, i) => { const sh = new THREE.Mesh(shieldGeo, new THREE.MeshStandardMaterial({ color: i % 2 ? '#B8893A' : '#7A2A2A', metalness: .4, roughness: .45 })); c.userData.rig.armL.wr.add(sh); sh.position.set(.05, -.15, .12); sh.castShadow = true;
   const sp = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 2.4, 5), new THREE.MeshStandardMaterial({ color: '#6A4A30' })); c.userData.rig.armR.wr.add(sp); sp.position.set(0, -.1, .05); });
 const amph = SETS.AMPH;
+const BAN = ['carth', 'carth', 'rome', 'rome'].map(k => { const b = SETS.banner(k); scene.add(b); b.visible = false; return b; });
 
 // ================= the marching army: 420 instanced low-poly soldiers (vertex colours, merged) =================
 const LITE = (() => { const parts = [], col = (g, c) => { const cc = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = cc.r; a[i * 3 + 1] = cc.g; a[i * 3 + 2] = cc.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
@@ -105,25 +109,29 @@ const LITE = (() => { const parts = [], col = (g, c) => { const cc = new THREE.C
 const ARMY_N = 420;
 const ARMY = new THREE.InstancedMesh(LITE, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9 }), ARMY_N); ARMY.castShadow = true; ARMY.receiveShadow = true; ARMY.frustumCulled = false; ARMY.userData.noOutline = false; scene.add(ARMY);
 { const c = new THREE.Color(); for (let i = 0; i < ARMY_N; i++) { c.setHSL(.07 + (i % 7) * .01, .15, .75 + (i % 5) * .05); ARMY.setColorAt(i, c); } ARMY.instanceColor.needsUpdate = true; }
-const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3();
+const _c = new THREE.Color(), ROMC = new THREE.Color('#E86A5A'), CARC = Array.from({ length: 7 }, (_, i) => new THREE.Color().setHSL(.07 + i * .01, .15, .75 + (i % 5) * .05)); const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3();
 function army(t, mode, n = ARMY_N) {
   for (let i = 0; i < ARMY_N; i++) { let x, z, yaw = PI / 2, show = i < n, y;
     const lane = (i % 3) - 1, row = Math.floor(i / 3), bob = .05 * Math.abs(Math.sin(t * 6 + i));
     if (mode === 'path') { x = 30 - row * 1.6 + t * .9 - 22 + ((i * 7) % 3) * .2; z = PZ(x) + lane * 1.2; y = GY(x, z); if (x > 34 && x < 40) show = false; }
     else if (mode === 'bank') { x = -232 - (row % 14) * 1.7 - Math.floor(row / 14) * 0; z = -25 + Math.floor(row / 14) * 1.5 + lane * .5; y = GY(x, z); yaw = PI / 2 + .1; }
     else if (mode === 'camp') { const a = i * 2.39996, r = 5 + Math.sqrt(i) * 1.1; x = ROCK[0] - 14 + Math.cos(a) * r * .5; z = PZ(x) + Math.sin(a) * 2.2; y = GY(x, z) - .35; yaw = a; show = i < 120; }
-    else if (mode === 'descent') { x = 262 - row * 1.5; z = PZ(x) + lane * 1.2; y = GY(x, z); }
+    else if (mode === 'descent') { x = 190 - row * 1.5; z = PZ(x) + lane * 1.2; y = GY(x, z); }
     else if (mode === 'pass') { x = PASS[0] - 6 - row * 1.5; z = PZ(x) + lane * 1.2; y = GY(x, z); }
-    else if (mode === 'battle') { x = BATTLE[0] - 56 + (i % 30) * 1.6; z = BATTLE[2] - 12 + Math.floor(i / 30) * 1.8; y = GY(x, z); yaw = PI / 2 + .15 * Math.sin(i); }
+    else if (mode === 'battle') { if (i < 150) { const b = i % 3, j = Math.floor(i / 3), tf = [K.beat, K.again1, K.again2][b], u = clamp((t - tf) / 2.6);
+        x = BATTLE[0] + 10 + (j % 10) * 1.5 + u * u * 34 + (u > 0 ? Math.sin(i * 7.1) * 2 * u : 0); z = BATTLE[2] - 16 + b * 9 + Math.floor(j / 10) * 1.6 + Math.sin(i * 3.3) * u * 3; yaw = u > .05 ? PI / 2 + Math.sin(i) * .3 : -PI / 2; }
+      else { const k = i - 150; x = BATTLE[0] - 34 + (k % 27) * 1.5 + clamp((t - K.beat) / 4) * 6; z = BATTLE[2] - 16 + Math.floor(k / 27) * 2.4; }
+      y = GY(x, z); }
     else show = false;
     if (!show) { _m.makeScale(0, 0, 0); ARMY.setMatrixAt(i, _m); continue; }
-    _q.setFromEuler(new THREE.Euler(0, yaw, 0)); _m.compose(_p.set(x, y + bob, z), _q, _s); ARMY.setMatrixAt(i, _m); }
-  ARMY.instanceMatrix.needsUpdate = true;
+    _q.setFromEuler(new THREE.Euler(0, yaw, 0)); _m.compose(_p.set(x, y + bob, z), _q, _s); ARMY.setMatrixAt(i, _m);
+    _c.copy(mode === 'battle' && i < 150 ? ROMC : CARC[i % 7]); ARMY.setColorAt(i, _c); }
+  ARMY.instanceMatrix.needsUpdate = true; ARMY.instanceColor.needsUpdate = true;
 }
 
 // ================= state helpers =================
 const act = (c, t, spec) => { c.visible = true; C3.act(c, t, { talk: null, ...spec }); };
-function hideAll() { for (const c of ALL) { c.visible = false; c.position.set(0, -50, 0); } ELE.forEach(e => { e.visible = false; }); HORSE.visible = false; amph.visible = false; }
+function hideAll() { BAN.forEach(b => b.visible = false); for (const c of ALL) { c.visible = false; c.position.set(0, -50, 0); } ELE.forEach(e => { e.visible = false; }); HORSE.visible = false; amph.visible = false; }
 const P = (x, dy = 0, dz = 0) => [x, PY(x) + dy, PZ(x) + dz];
 const G = (x, dy, z) => [x, GY(x, z) + dy, z];
 const onPath = (x, dz = 0) => V(x, GY(x, PZ(x) + dz), PZ(x) + dz);
@@ -135,16 +143,17 @@ L(K.two - .1, V(...P(10, 9, -2)), '218 BC', { size: 1.3, dur: 2.2, color: '#FFFF
 L(K.hannibal, V(...P(34, 4.2, 0)), 'HANNIBAL', { size: 1.1, dur: 1.6 });
 L(K.sea - .3, V(60, 2, 640), 'ROME RULES THE SEA', { size: 1.3, dur: 1.6, color: '#FFFFFF' });
 L(K.rhone - .1, V(-175, 8, 0), 'RHÔNE', { size: 1.2, dur: 1.2, color: '#FFFFFF' });
-L(K.refuse, V(-218, 4.6, -12), 'NOPE!', { size: .9, dur: 1.0, color: '#FF7A3A', tilt: -.08 });
-L(K.dirt - .1, V(-187, 5, -6), 'FAKE GROUND', { size: 1.0, dur: 1.6 });
+L(K.refuse, V(-218, 6.2, -12), 'NOPE!', { size: 1.0, dur: 1.2, color: '#FF5A2A', tilt: -.08 });
+L(K.dirt - .1, V(-190, 6.5, -6), 'FAKE GROUND', { size: .8, dur: 1.6 });
 L(K.alps - .05 + (K.then - K.alps) + .6, V(...P(-30, 18, -10)), 'THE ALPS', { size: 1.3, dur: 1.4, color: '#FFFFFF' });
 L(K.vinegar - .05, V(...P(35, 3.6, 1.5)), 'VINEGAR', { size: .9, dur: 1.0 });
 L(K.cracked, V(...P(36, 5.2, 0)), 'CRACK!', { size: 1.2, dur: .8, color: '#FF9A3A', tilt: .1 });
-L(K.italy - .2, V(330, 40, 0), 'ITALY', { size: 1.5, dur: 1.6, color: '#FFFFFF' });
-L(K.half - .1, V(...P(246, 6, 0)), '−HALF THE ARMY', { size: 1.0, dur: 1.4, color: '#FF7A6A' });
-L(K.fifteen - .1, V(BATTLE[0] + 20, 9, BATTLE[2] - 20), '15 YEARS IN ITALY', { size: 1.0, dur: 1.6 });
-L(K.one, V(WINTER[0] + 1, 5.5, WINTER[2]), '1 SURVIVOR', { size: 1.0, dur: 1.4 });
-VFX.ambient('snow', new THREE.Box3(V(-40, 0, -30), V(70, 190, 30)), { n: 1400, t0: K.snow - .6, t1: K.when - .3 });
+L(K.italy - .2, V(250, 28, 0), 'ITALY', { size: 1.5, dur: 1.6, color: '#FFFFFF' });
+L(K.half - .1, V(...P(176, 9, 0)), '−HALF THE ARMY', { size: .8, dur: 1.4, color: '#FF7A6A' });
+L(K.fifteen - .1, V(BATTLE[0] + 10, GY(BATTLE[0], BATTLE[2]) + 12, BATTLE[2] - 14), '15 YEARS IN ITALY', { size: .75, dur: 1.6 });
+L(K.legend2 + .2, V(WINTER[0] + 2.5, GY(WINTER[0], WINTER[2]) + 5.8, WINTER[2] + 3.5), 'SURUS', { size: .8, dur: .75, color: '#FFFFFF' });
+L(K.one + .1, V(WINTER[0] + 1, GY(WINTER[0], WINTER[2]) + 7, WINTER[2]), '1 SURVIVOR', { size: 1.0, dur: 1.4 });
+VFX.ambient('snow', new THREE.Box3(V(-25, PY(-25) - 10, -20), V(40, PY(40) + 30, 40)), { n: 3000, t0: K.snow - .8, t1: K.after - .5 });
 VFX.ambient('snow', new THREE.Box3(V(WINTER[0] - 40, 0, WINTER[2] - 40), V(WINTER[0] + 40, 30, WINTER[2] + 40)), { n: 1200, t0: K.and - .3, t1: DUR });
 VFX.ambient('embers', new THREE.Box3(V(ROCK[0] - 5, PY(ROCK[0]), PZ(ROCK[0])), V(ROCK[0] - 2, PY(ROCK[0]) + 6, PZ(ROCK[0]) + 4)), { n: 90, t0: K.when - .2, t1: K.after + .5 });
 VFX.cartoonSmoke(K.cracked + .02, V(...P(36, 2.5, 1)), { n: 8, size: .4, spread: 2.5, dur: .3, life: 1.0, fill: '#C8C0B0', shade: '#8A847C' });
@@ -160,42 +169,44 @@ function camPath(keys) {
     const f = (i + u) / n; return { p: Pc.getPoint(f), l: Lk.getPoint(f), fov: lerp(keys[i][3], keys[i + 1][3], u) }; };
 }
 const CAM = camPath([
-  [0, P(18, 2.4, 3.6), P(14, 2.6, 0), 40],
-  [K.elephants, P(26, 7, 30), P(-6, 12, -16), 50],
-  [K.alps + .5, P(31, 5, 9), P(34, 2.4, 0), 46],
+  [0, P(30, 7, 12), P(-30, -2, 14), 46],
+  [K.elephants, P(21, 3.2, 6.5), P(10, 2.6, -1), 44],
+  [K.alps, P(27, 6, 13), P(-20, 4, 6), 46],
+  
   [K.hannibal, P(37.5, 3.0, 3.6), P(34, 2.7, 0), 38],
-  [K.behind, P(41, 9, 13), P(33, 2.4, 0), 46],
+  [K.behind, P(40, 7, 11), P(34, 3, 0), 46],
   [(K.behind + K.sea) / 2, P(44, 45, 35), [38, 5, 160], 50],
   [K.sea, [40, 135, 60], [40, 0, 640], 50],
-  [K.mountains - .4, [-20, 150, 60], [-150, 40, 200], 52],
+  [K.mountains - .4, [-20, 150, 60], [-140, 60, -40], 52],
   [K.first + .15, [-100, 90, 38], [-175, 0, 0], 50],
-  [K.rhone + .6, [-185, 22, 18], [-205, 0, -6], 50],
-  [K.refuse, G(-208, 3.0, -21), G(-217, 1.8, -11), 44],
-  [K.boats, G(-207.5, 3.2, -20), G(-217, 1.8, -10.5), 42],
-  [K.rafts, [-189, 9, 22], [-196, 1, -6], 50],
-  [K.thought, [-179, 3.4, 6], [-185.5, 2.4, -6], 42],
-  [K.then + .2, [-125, 35, 30], [-120, 15, -10], 50],
+  [K.rhone + .6, [-192, 24, -40], [-215, 0, -12], 50],
+  [K.refuse, G(-206, 3.4, -28), G(-219, 2.6, -13), 46],
+  [K.boats + .3, G(-204, 3.6, -26), G(-215, 2.2, -9), 46],
+  [K.rafts, [-186, 10, -32], [-196, 1, -4], 50],
+  [K.thought, [-180, 3.6, -16], [-186, 2.4, -6], 42],
+  [K.then + .2, [-130, 35, -20], [-90, 15, 0], 50],
   [K.narrow + .4, P(-44, 6, 15), P(-10, 7, 2), 46],
-  [K.rockslides, P(-14, 2.2, 5), P(-6, 10, -14), 54],
+  [K.rockslides, P(-17, 3, 7.5), P(-6, 10, -14), 54],
   [K.above, P(-10, 2.4, 6), [-4, PY(-4) + 13, PZ(-4) - 15], 54],
   [K.snow, P(2, 3, 9), P(10, 1.6, 0), 48],
-  [K.slipped, P(14, 1, 24), P(12, 1, 5), 50],
+  [K.slipped, P(17.5, -1, 15), P(12, -1.5, 8), 50],
   [K.when, P(25, 3.2, 9.5), P(35, 2.3, 0), 46],
   [K.fire, P(27.5, 2.3, 9), P(32.6, 1.3, 2.5), 42],
   [K.vinegar, P(31, 2.7, 10.5), P(35.2, 2.0, 3.5), 44],
   [K.cracked + .2, P(28.5, 3.4, 9.5), P(36, 2.4, 0), 50],
-  [K.after + .2, [62, 105, 28], P(84, 2, 0), 52],
-  [K.hann2 + .5, P(79.5, 2.8, 5), P(84, 2.6, 0), 40],
-  [K.showed, P(78.5, 3.4, 1.8), [180, 52, 12], 50],
-  [K.italy, [200, 70, 12], [430, 0, 0], 54],
-  [K.half, [205, 45, 40], P(252, 0, 0), 48],
-  [K.worked, G(360, 35, 40), G(430, 0, -10), 52],
-  [K.romans + .5, G(442, 4.5, 14), G(433, 2, -8), 48],
-  [K.stayed, G(445, 24, 36), G(458, 2, -20), 54],
-  [K.eleph3, G(552, 4.4, 44), G(558, 1.6, 30), 48],
-  [K.one, G(567, 3.4, 39), G(561.5, 2.8, 30), 40],
-  [K.forgot, G(590, 34, 64), G(520, 4, 0), 52],
-  [DUR, G(660, 150, 130), [60, 130, 0], 52],
+  [K.after + .2, [64, 100, 14], P(84, 2, 0), 52],
+  [K.hann2 + .6, P(79.5, 3.8, 3.2), P(84, 2.7, 0), 40],
+  [K.showed, P(77.5, 4.2, .9), [200, 52, 9], 48],
+  [K.italy - .3, P(76.6, 4.7, 1.0), [240, 34, 8], 50],
+  
+  [K.half + .3, [132, 62, 30], P(185, 0, 0), 48],
+  [K.worked, G(232, 40, 40), G(300, 0, -10), 52],
+  [K.romans + .5, G(312, 4.5, 14), G(303, 2, -8), 48],
+  [K.stayed, G(315, 24, 36), G(328, 2, -20), 54],
+  [K.eleph3, G(392, 4.4, 44), G(398, 1.6, 30), 48],
+  [K.one, G(407, 3.4, 39), G(401.5, 2.8, 30), 40],
+  [K.forgot, G(430, 34, 64), G(360, 4, 0), 52],
+  [DUR, G(500, 150, 130), [40, 130, -40], 52],
 ]);
 
 // ================= the one shot =================
@@ -205,16 +216,16 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   hideAll(); SETS.update(t);
   // mood: HDRI cross-fade, sun, hemi, fog, grade
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
-  skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); skyMat.uniforms.gain.value = m(a.sky === 3 ? .22 : .6, b.sky === 3 ? .22 : .6);
-  scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .12 : .75, b.sky === 3 ? .12 : .75);
-  const c = (() => { const acc = { p: V(0, 0, 0), l: V(0, 0, 0), fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .075, w = Math.exp(-(dt * dt) / (2 * .22 * .22)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.l.addScaledVector(s.l, w); acc.fov += s.fov * w; ws += w; } acc.p.multiplyScalar(1 / ws); acc.l.multiplyScalar(1 / ws); acc.fov /= ws; return acc; })();
+  skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); skyMat.uniforms.gain.value = m(a.sky === 3 ? .3 : .62, b.sky === 3 ? .3 : .62);
+  scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .25 : .75, b.sky === 3 ? .25 : .75);
+  const c = (() => { const acc = { p: V(0, 0, 0), l: V(0, 0, 0), fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.l.addScaledVector(s.l, w); acc.fov += s.fov * w; ws += w; } acc.p.multiplyScalar(1 / ws); acc.l.multiplyScalar(1 / ws); acc.fov /= ws; return acc; })();
   LOOK.copy(c.l);
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .5));
   const az = m(a.az, b.az), el = m(a.el, b.el), dist = cam.position.distanceTo(LOOK), half = clamp(dist * .8, 14, 160);
   sun.position.copy(LOOK).add(V(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(260)); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 700 }); sun.shadow.camera.updateProjectionMatrix();
   sun.color.set(a.sc).lerp(new THREE.Color(b.sc), k); sun.intensity = m(a.si, b.si); hemi.intensity = m(a.hemi, b.hemi);
-  const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = 1.06; u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .22; bloom.threshold = .9;
+  const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = 1.06; u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .14; bloom.threshold = .95;
   const fogc = new THREE.Color(a.fog).lerp(new THREE.Color(b.fog), k); scene.fog.color.copy(fogc);
   // winter: snow line drops to the plains
   SETS.TU.snowLine.value = t > K.and - .4 ? lerp(120, -12, ease(clamp((t - K.and + .4) / 1.2))) : (t > K.snow - .5 && t < K.after ? 66 : t > K.snow ? 82 : 120);
@@ -226,11 +237,11 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
 // ================= what happens where (pure functions of t) =================
 const near = (t, a, b) => t > a - .8 && t < b + .8;
 function world(t) {
-  const night = t > K.when - .3 && t < K.after + .3;
-  SETS.fireLight.intensity = night ? (60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29)) * ease(clamp((t - K.when + .3) / 1.4)) * (1 - ease(clamp((t - K.after + .5) / .8))) : 0; SETS.FIRE.visible = night || t > K.after;
-  SETS.FLAMES.forEach((f, i) => { const fl = 1 + .25 * Math.sin(t * 13 + i * 2) + .15 * Math.sin(t * 23 + i); f.scale.set(.7, night ? fl * .75 : .01, .7); f.material.blending = THREE.AdditiveBlending; f.material.opacity = .75; f.rotation.y = t * (1 + i * .3); f.visible = night; });
+  const nk = nightK(t), night = nk > .02;
+  SETS.fireLight.intensity = (60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29)) * nk; SETS.FIRE.visible = night || t > K.after;
+  SETS.FLAMES.forEach((f, i) => { const fl = 1 + .25 * Math.sin(t * 13 + i * 2) + .15 * Math.sin(t * 23 + i); f.scale.set(.7, night ? fl * .75 * Math.max(.05, nk) : .01, .7); f.material.blending = THREE.AdditiveBlending; f.material.opacity = .75; f.rotation.y = t * (1 + i * .3); f.visible = night; });
   // rock + crack
-  const cr = t > K.cracked; SETS.crack.visible = t > K.vinegar + .3 && !cr; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (1.0 + u * 1.6); h.rotation.z = sdir * u * .35; });
+  const cr = t > K.cracked; SETS.crack.visible = t > K.vinegar + .3 && !cr; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (.62 + u * 1.9); h.rotation.z = sdir * u * .35; });
   SETS.ROCKG.visible = t > K.when - 2;
   // boulders roll off the north wall across the path and over the cliff
   SETS.BOULDERS.forEach((b, i) => { const t0 = K.rolling + .2 + i * .35, u = clamp((t - t0) / 1.6); const x = -6 + i * 3.2; const z0 = PZ(x) - 15, z1 = PZ(x) + 30; const z = lerp(z0, z1, u); const y = u <= 0 ? GY(x, z0) + 1.2 : GY(x, z) + 1.2 + (u > .45 ? -(u - .45) * 30 : 0);
@@ -251,12 +262,12 @@ function cast(t) {
     if (alpsB) { // Gauls on the wall top pushing boulders, soldiers ducking, one slipping off the cliff at "slipped"
       GAULS.forEach((g, i) => { const x = -7 + i * 3.4, z = PZ(x) - 15.5; g.position.set(x, 0, z); act(g, t, { pose: [[0, 'idle'], [K.rolling - .2, 'reach'], [K.above, 'cheer']], expr: [[0, 'smug'], [K.rolling, 'laugh']], y: GY(x, z), face: 0, legs: 'wide' }); });
       SOLD.slice(0, 6).forEach((c, i) => { const x = -10 + i * 2.6, p = onPath(x, (i % 2 ? .9 : -.9)); c.position.set(p.x, 0, p.z); act(c, t, { pose: t > K.rolling ? 'cover' : 'idle', expr: t > K.rolling ? 'scared' : 'determined', y: p.y, face: PI / 2, march: t < K.rolling ? { cadence: 1.8 } : null }); });
-      const sl = SOLD[6], u = clamp((t - K.slipped) / 1.1), x = 12, z = PZ(x) + 3 + u * 10; sl.position.set(x, 0, z); act(sl, t, { pose: u > 0 ? 'flail' : 'hold', expr: u > 0 ? 'shocked' : 'worried', y: u > 0 ? GY(x, PZ(x) + 2) - u * u * 30 : GY(x, PZ(x) + 2), face: PI / 2 + u * 2 }); sl.rotation.z = u * 1.2;
+      const sl = SOLD[6], u = clamp((t - K.slipped + .25) / 1.7), x = 12, z = PZ(x) + 3 + u * u * 14; sl.position.set(x, 0, z); act(sl, t, { pose: u > 0 ? 'flail' : 'hold', expr: u > 0 ? 'shocked' : 'worried', y: GY(x, z) + .15 + Math.abs(Math.sin(u * 9)) * .5 * u, face: PI / 2 + u * 2.5 }); sl.rotation.z = u * .9;
     }
   }
   // --- Rhône: elephant refusing a boat on the west bank; rafts with elephants + polers; army waiting on the bank
   if (near(t, K.first, K.then + .3)) {
-    const e0 = ELE[6]; e0.position.set(-218, GY(-218, -12), -12); C3.elephantAct(e0, t, { face: PI / 2 + .6, trunk: t > K.refuse ? 'up' : 'sway', expr: t > K.refuse ? 'scared' : 'neutral', y: GY(-218, -12) }); e0.visible = true; e0.rotation.z = t > K.refuse && t < K.so ? .05 * Math.sin(t * 9) : 0;
+    const e0 = ELE[6]; e0.position.set(-218, GY(-218, -12), -12); C3.elephantAct(e0, t, { face: PI / 2 + .6, trunk: t > K.refuse ? 'up' : 'sway', expr: t > K.refuse ? 'scared' : 'neutral', y: GY(-218, -12) }); e0.visible = true; const rear = Math.sin(PI * clamp((t - K.refuse + .1) / 1.1)); e0.rotation.order = 'YXZ'; e0.rotation.y += .9 * ease(clamp((t - K.refuse) / .6)) * (1 - ease(clamp((t - K.so) / .6))); e0.rotation.x = -.42 * rear; e0.position.y += .7 * rear; e0.rotation.z = 0;
     const eng = SOLD[0]; eng.position.set(-214.5, 0, -9); act(eng, t, { pose: [[0, 'point'], [K.refuse + .2, 'shrug']], expr: [[0, 'determined'], [K.refuse + .2, 'confused']], y: GY(-214.5, -9), face: -2.2 });
     SETS.RAFTS.forEach((r, i) => { r.updateMatrixWorld(true); const e = ELE[7 + (i % 2)]; if (i < 2) { const q = r.localToWorld(V(0, .6, 0)); e.position.copy(q); C3.elephantAct(e, t, { face: PI / 2, trunk: t > K.thought ? 'up' : 'sway', expr: t > K.thought ? 'happy' : 'neutral', y: q.y }); e.visible = true; }
       const pl = SOLD[1 + i]; const q2 = r.localToWorld(V(-4.2, .6, 4.6)); pl.position.set(q2.x, 0, q2.z); act(pl, t, { pose: 'reach', expr: 'grit', y: q2.y, face: PI / 2, lean: { deg: 15, t0: 0, dur: .1 } }); });
@@ -282,12 +293,17 @@ function cast(t) {
     ROMANS.forEach((c, i) => { const x0 = BATTLE[0] + 6 + i * 1.6, z0 = BATTLE[2] - 2 + (i % 2) * 2; const u = clamp((t - K.beat) / 3); const x = x0 + u * 26; c.position.set(x, 0, z0 - u * 4); act(c, t, { pose: 'flail', expr: 'scared', y: GY(x, z0), face: PI / 2 + .2, march: { cadence: 3 } }); });
     SOLD.slice(0, 5).forEach((c, i) => { const x = BATTLE[0] - 2 + i * 1.8, z = BATTLE[2] + 3 + (i % 2) * 1.5; c.position.set(x, 0, z); act(c, t, { pose: i % 2 ? 'cheer' : 'pointUp', expr: 'laugh', y: GY(x, z), face: PI / 2 + (i - 2) * .25, hop: K.beat + i * .12 }); });
     ELE.slice(0, 2).forEach((e, i) => { const x = BATTLE[0] - 8 - i * 7, z = BATTLE[2] + 8; e.position.set(x, 0, z); C3.elephantAct(e, t, { face: PI / 2, trunk: 'up', expr: 'happy', y: GY(x, z) }); e.visible = true; });
+    BAN.forEach((b, i) => { const rom = i > 1, u = rom ? clamp((t - (i === 2 ? K.beat : K.again2)) / 2.6) : 0; const x = rom ? BATTLE[0] + 13 + u * u * 30 : BATTLE[0] - 20 + i * 12 + clamp((t - K.beat) / 4) * 6, z = rom ? BATTLE[2] - 12 + (i - 2) * 16 : BATTLE[2] - 17;
+      b.position.set(x, GY(x, z), z); b.rotation.set(0, rom ? PI : 0, rom ? -1.2 * ease(clamp((t - (i === 2 ? K.again1 : K.again2) - .4) / .6)) : 0); b.visible = true; });
     const hx = BATTLE[0] - 4, hz = BATTLE[2] + 9; HORSE.position.set(hx, GY(hx, hz), hz); HORSE.visible = true; C3.horseAct(HORSE, t, { face: PI / 2, y: GY(hx, hz) }); rider(HANNIBAL, HORSE, t, { pose: 'cheer', expr: 'laugh' });
   }
-  // --- winter: the elephants lie in the snow; one (Surus) still stands
+  // --- winter: the others lie down in the snow one by one; Surus walks forward alone with his rider
   if (t > K.and - .9) {
-    ELE.slice(1, 6).forEach((e, i) => { const x = WINTER[0] - 12 + i * 5.5, z = WINTER[2] - 4 + (i % 2) * 6; e.position.set(x, 0, z); C3.elephantAct(e, t, { face: PI / 2 + i * .9, trunk: 'down', expr: 'sad', y: GY(x, z) - .35, flap: 0 }); e.rotation.z = .025 * Math.sin(t * 38 + i); e.visible = true; });
-    const x = WINTER[0] + 1.5, z = WINTER[2]; SURUS.position.set(x, 0, z); C3.elephantAct(SURUS, t, { face: .6, trunk: t > K.one ? 'up' : 'sway', expr: t > K.one ? 'happy' : 'sad', y: GY(x, z) }); SURUS.visible = true;
+    ELE.slice(1, 6).forEach((e, i) => { const x = WINTER[0] - 12 + i * 5.5, z = WINTER[2] - 6 + (i % 2) * 5; e.position.set(x, 0, z); const ld = ease(clamp((t - K.died - i * .25) / .9));
+      C3.elephantAct(e, t, { face: PI / 2 + i * .9, trunk: 'down', expr: 'sad', y: GY(x, z) - .35 - ld * .5, flap: 0 }); e.rotation.order = 'YXZ'; e.rotation.z = ld * 1.35 + (1 - ld) * .025 * Math.sin(t * 38 + i); e.visible = true; });
+    const x0 = WINTER[0] - 2, z0 = WINTER[2] - 1, wu = ease(clamp((t - K.legend2) / 1.8)), x = lerp(x0, WINTER[0] + 2.5, wu), z = lerp(z0, WINTER[2] + 3.5, wu);
+    SURUS.position.set(x, 0, z); C3.elephantAct(SURUS, t, { face: Math.atan2(4.5, 4.5), march: wu > 0 && wu < 1 ? { cadence: .9 } : null, trunk: t > K.one ? 'up' : 'sway', expr: t > K.one ? 'happy' : 'sad', y: GY(x, z) }); SURUS.visible = true;
+    const mh = MAHOUT[0]; SURUS.updateMatrixWorld(true); const q = SURUS.localToWorld(V(0, 3.05 * SURUS.userData.sc, .7)); mh.position.set(q.x, 0, q.z); act(mh, t, { pose: t > K.survived ? 'cheer' : 'hold', legs: 'wide', expr: t > K.one ? 'happy' : 'worried', y: q.y - .8, face: SURUS.rotation.y });
   }
 }
 

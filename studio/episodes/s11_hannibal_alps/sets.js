@@ -11,9 +11,9 @@ import { makeLandscape } from '../../engine3d/landscape.js';
 
 export const PZ = x => 9 * Math.sin(x * .021);                       // path centre line (z) through the Alps
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-export const PY = x => x < -120 ? 0 : x < 60 ? 72 * ss(-120, 60, x) : x < 110 ? 72 : x < 300 ? 72 - 64 * ss(110, 300, x) : 8 - 6 * ss(300, 520, x);
+export const PY = x => x < -120 ? 0 : x < 60 ? 72 * ss(-120, 60, x) : x < 110 ? 72 : x < 220 ? 72 - 64 * ss(110, 220, x) : 8 - 6 * ss(220, 440, x);
 export const RX = z => -175 + 8 * Math.sin(z * .012);              // Rhône centre line (x as a function of z)
-export const PASS = [84, 72, PZ(84)], ROCK = [36, 0, PZ(36)], RAFT = [-175, 0, 0], BATTLE = [430, 0, -10], WINTER = [560, 0, 30];
+export const PASS = [84, 72, PZ(84)], ROCK = [36, 0, PZ(36)], RAFT = [-175, 0, 0], BATTLE = [300, 0, -10], WINTER = [400, 0, 30];
 
 // ---------------------------------------------------------------- height field
 const hsh = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7 + 18.7) * 43758.5453; return s - Math.floor(s); };
@@ -23,23 +23,23 @@ const fbm = (x, z, o = 5) => { let s = 0, a = .5, f = 1; for (let i = 0; i < o; 
 const ridged = (x, z) => { let s = 0, a = .55, f = 1; for (let i = 0; i < 5; i++) { const v = nz(x * f, z * f) * 2 - 1; s += a * (1 - Math.sqrt(v * v + .012)) ** 2; a *= .5; f *= 2.1; } return s; };
 export function H(x, z) {
   // macro: plains + alpine massif (peaks up to ~300 m) centred on the pass, fading west/east
-  const xw = x + 45 * Math.sin(z * .009) + 25 * Math.sin(z * .023 + 1); const alp = ss(-150, -30, xw) * (1 - ss(150, 420, xw)) * (1 - ss(140, 330, z)) * (1 - ss(320, 520, -z) * .5);
+  const xw = x + 45 * Math.sin(z * .009) + 25 * Math.sin(z * .023 + 1); const alp = ss(-150, -30, xw) * (1 - ss(120, 250, xw)) * (1 - ss(140, 330, z)) * (1 - ss(320, 520, -z) * .5);
   const m = ridged(x * .0026 + 3, z * .0026 + 1.7);   // long-wavelength massif (broad mountains, no spikes)
   let h = 1.5 + (fbm(x * .006, z * .006) - .4) * 10 + alp * (Math.pow(m, 1.5) * 270 + 18 + (fbm(x * .03, z * .03) - .5) * 10 * m);
   h = Math.max(h, -2);
   // Italy plains: gentle
-  const it = ss(260, 420, x); h = h * (1 - it * .92) + it * (fbm(x * .01, z * .01) * 8);
+  const it = ss(180, 280, x); h = h * (1 - it * .92) + it * (fbm(x * .01, z * .01) * 8);
   // Rhône: flat banks + river bed
   const rk = 1 - ss(0, 90, Math.abs(x - RX(z))) * 1; h = h * (1 - rk) + rk * (Math.max(0, (Math.abs(x - RX(z)) - 40) * .02) + fbm(x * .05, z * .05) * .6);
   const bed = 1 - ss(30, 42, Math.abs(x - RX(z))); h = h * (1 - bed) + bed * -3.2;
   // sea far south
   const sea = ss(430, 560, z); h = h * (1 - sea) + sea * -9;
   // the path: carved ledge with rock wall (north) and cliff (south) through the Alps
-  if (x > -140 && x < 330) { const pz = PZ(x), py = PY(x), d = z - pz, ad = Math.abs(d);
-    const k = 1 - ss(4.5, 9, ad); const zone = ss(-140, -120, x) * (1 - ss(300, 330, x));
+  if (x > -140 && x < 250) { const pz = PZ(x), py = PY(x), d = z - pz, ad = Math.abs(d);
+    const k = 1 - ss(4.5, 9, ad); const zone = ss(-140, -120, x) * (1 - ss(215, 245, x));
     // ledge cut into the mountainside: rising slope north, falling slope south, blending back into the natural massif within ~70 m
     const open = ss(40, 66, x) * (1 - ss(105, 135, x));   // the pass: an open saddle (wide view east), not a trench
-    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.05, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(.85, .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
+    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(.85, .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
     const cw = (1 - ss(10, lerp(80, 140, open), ad)) * zone; h = lerp(h, sideC, cw);
     h = h * (1 - k * zone) + (py + fbm(x * .2, z * .2) * .25) * k * zone; }
   return h;
@@ -58,10 +58,10 @@ export function buildSets({ THREE, scene, core, PT }) {
 
   // ---------------------------------------------------------------- terrain (triplanar photo grass/rock/snow + procedural fields in Italy)
   const LS = makeLandscape(THREE, core, N, { size: 2100, seg: 560, center: [150, 60], heightFn: (x, z) => H(x, z), ridges: false, farms: 0, groves: 0, windmills: 0,
-    triplanar: { grass: PT.tex('leafy_grass'), rock: PT.tex('gray_rocks'), snow: PT.tex('snow_02'), scale: [5, 14, 9], snowLine: 120, rockSlope: .5, tint: '#C8D0A0', rockTint: '#D0D0CC' } });
+    triplanar: { grass: PT.tex('leafy_grass'), rock: PT.tex('gray_rocks'), snow: PT.tex('snow_02'), scale: [5, 14, 9], snowLine: 120, rockSlope: .4, tint: '#AECB8E', rockTint: '#D0D0CC' } });
   world.add(LS.group);
   const TU = LS.terrain.material.userData.uni;
-  TU.fieldsX = { value: 330 };
+  TU.fieldsX = { value: 250 };
   LS.terrain.material.onBeforeCompile = ((prev) => sh => { prev(sh); sh.uniforms.fieldsX = TU.fieldsX;
     sh.fragmentShader = sh.fragmentShader.replace('uniform vec3 tint;', 'uniform vec3 tint; uniform float fieldsX;').replace('vec3 c = mix(g, r, rk);', `vec3 c = mix(g, r, rk);
       { float fk = smoothstep(fieldsX - 30.0, fieldsX + 30.0, vWP.x) * (1.0 - smoothstep(14.0, 30.0, vWP.y)) * (1.0 - smoothstep(380.0, 470.0, vWP.z));
@@ -81,16 +81,16 @@ export function buildSets({ THREE, scene, core, PT }) {
     const p = mesh(world, new THREE.PlaneGeometry(w, d), m, x, y, z, false); p.rotation.x = -PI / 2; p.receiveShadow = true; WATERS.push(n); return p; };
   water(110, 1400, -175, -.6, 0, '#3E5A58', 8);           // Rhône
   water(3000, 1400, 150, -1.2, 1260, '#2E5A78', 60);       // sea
-  water(900, 26, 560, 1.0, 150, '#3E5A58', 30);            // the Po (a flat ribbon across the plain)
+  water(900, 26, 450, 1.0, 150, '#3E5A58', 30);            // the Po (a flat ribbon across the plain)
 
   // ---------------------------------------------------------------- forests (pines on foothills + valleys, broadleaf near the Rhône & Italy)
   const okTree = (x, z, lo, hi) => { const y = H(x, z); if (y < lo || y > hi) return false; const e = 2; const sl = Math.hypot(H(x + e, z) - H(x - e, z), H(x, z + e) - H(x, z - e)) / (2 * e); return sl < .7 && Math.abs(z - PZ(x)) > 11 && Math.abs(x - RX(z)) > 48; };
-  N.trees(world, { n: 1400, kind: 'pine', area: [-140, -340, 300, 400], h: [7, 15], colors: ['#2E4A2E', '#36543A', '#2A4230', '#3E5A3A'], exclude: (x, z) => !okTree(x, z, 4, 120) || fbm(x * .02, z * .02) < .42, y: H });
+  N.trees(world, { n: 1400, kind: 'pine', area: [-140, -340, 230, 400], h: [7, 15], colors: ['#2E4A2E', '#36543A', '#2A4230', '#3E5A3A'], exclude: (x, z) => !okTree(x, z, 4, 120) || fbm(x * .02, z * .02) < .42, y: H });
   N.trees(world, { n: 500, kind: 'round', area: [-420, -340, -110, 400], h: [6, 12], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E', '#6A7A3A'], exclude: (x, z) => !okTree(x, z, -1, 30) || fbm(x * .03 + 7, z * .03) < .45, y: H });
-  N.trees(world, { n: 420, kind: 'round', area: [300, -300, 900, 420], h: [6, 11], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E'], exclude: (x, z) => !okTree(x, z, -1, 40) || fbm(x * .03 + 3, z * .03) < .5, y: H });
+  N.trees(world, { n: 420, kind: 'round', area: [230, -300, 900, 420], h: [6, 11], colors: ['#4E6A34', '#5E7A3A', '#3E5A2E'], exclude: (x, z) => !okTree(x, z, -1, 40) || fbm(x * .03 + 3, z * .03) < .5, y: H });
   N.grass(world, { area: [-250, -50, -100, 50], n: 7000, h: [.3, .6], colors: ['#6E8A3E', '#7E9A48', '#5E7A36'], exclude: (x, z) => Math.abs(x - RX(z)) < 44, y: H });
   N.grass(world, { area: [70, -10, 110, 40], n: 1200, h: [.2, .4], colors: ['#7E8A5A', '#8E9A68'], exclude: (x, z) => Math.abs(z - PZ(x)) < 6, y: H });
-  N.grass(world, { area: [400, -60, 600, 90], n: 6000, h: [.35, .7], colors: ['#6E9A3E', '#86AA4A', '#5E8A36'], y: H });
+  N.grass(world, { area: [270, -60, 450, 90], n: 6000, h: [.35, .7], colors: ['#6E9A3E', '#86AA4A', '#5E8A36'], y: H });
   N.rocks(world, { area: [-60, -40, 130, 50], n: 110, size: [.3, 1.0], colors: ['#7E7A72', '#8E887C', '#6A665E'], exclude: (x, z) => Math.abs(z - PZ(x)) < 5.5, y: H });
 
   // ---------------------------------------------------------------- props
@@ -122,7 +122,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   // Italian villages (stone houses with terracotta roofs) + Roman camp
   const stoneM = PT.mat('stone_wall', { tint: '#E8DCC8' }), roofM = MS('#A8503A', { roughness: .8 });
   const VILL = [];
-  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = 360 + r() * 380, cz = -120 + r() * 340; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g);
+  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = 250 + r() * 380, cz = -120 + r() * 340; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g);
       const b = Bx(g, w, h, d, stoneM, 0, h / 2, 0); TXw(b, 2.2); const rf = mesh(g, new THREE.CylinderGeometry(.01, Math.hypot(w, d) * .55, 2, 4, 1), roofM, 0, h + 1, 0); rf.rotation.y = PI / 4; rf.scale.set(w / Math.hypot(w, d) * 1.45, 1, d / Math.hypot(w, d) * 1.45); VILL.push(new THREE.Vector3(x + w * .3, y + h + 2, z)); } }
   // Roman camp tents near the battlefield
   for (let i = 0; i < 18; i++) { const r = rng(500 + i), x = BATTLE[0] + 40 + (i % 6) * 7, z = BATTLE[2] - 30 + Math.floor(i / 6) * 8, y = H(x, z); const t = mesh(world, new THREE.ConeGeometry(2.2, 2.6, 4), MS('#E8DCC0', { roughness: .9 }), x, y + 1.3, z); t.rotation.y = PI / 4; }
