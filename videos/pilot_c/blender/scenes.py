@@ -4,6 +4,7 @@ import sys, os, math, random
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
+import timemap
 R = math.radians
 OUT = os.path.join(HERE, "..", "frames")
 os.makedirs(OUT, exist_ok=True)
@@ -15,7 +16,7 @@ def M():
         linen=mat("Linen", (0.80, 0.74, 0.62), rough=0.95, bump=0.25, bumpscale=180),
         bronze=mat("Bronze", (0.72, 0.45, 0.20), rough=0.32, metal=1.0),
         brain=brain_mat(),
-        sand=mat("Sand", (0.80, 0.60, 0.36), rough=0.95, bump=0.25, bumpscale=60),
+        sand=mat("Studio", (0.030, 0.150, 0.165), rough=0.45),
         jar=mat("Alabaster", (0.90, 0.84, 0.70), rough=0.4, sss=0.2),
         red=mat("Cut", (0.45, 0.02, 0.02), rough=0.3),
         salt=mat("Natron", (0.95, 0.95, 0.97), rough=0.55, bump=0.8, bumpscale=400),
@@ -27,24 +28,48 @@ def M():
     )
 
 def lights():
-    light('AREA', (0.9, -0.9, 1.4), 110, size=1.4, look=(0, -0.3, 0), name="Key")
-    light('AREA', (-1.2, -0.4, 0.8), 22, size=2.0, color=(0.85, 0.9, 1.0), look=(0, -0.3, 0), name="Fill")
-    light('AREA', (0.0, 1.2, 0.9), 70, size=1.0, color=(1, 0.85, 0.65), look=(0, -0.2, 0), name="Rim")
+    light('AREA', (0.9, -0.9, 1.4), 100, size=1.2, color=(1, 0.90, 0.78), look=(0, -0.3, 0), name="Key")
+    light('AREA', (-1.2, -0.4, 0.8), 12, size=2.0, color=(0.6, 0.85, 1.0), look=(0, -0.3, 0), name="Fill")
+    light('AREA', (-0.3, 1.2, 0.9), 110, size=0.8, color=(0.65, 0.95, 1.0), look=(0, -0.2, 0), name="Rim")
 
 def nose_tip(h):
     bpy.context.view_layer.update()
     me = h.data; mw = h.matrix_world
     return max((mw @ v.co for v in me.vertices), key=lambda p: p.z)
 
-def brain_mat():
-    b = mat("Brain", (0.80, 0.45, 0.48), rough=0.35, sss=0.3); nt = b.node_tree; p = nt.nodes['Principled BSDF']
-    wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 6; wv.inputs['Distortion'].default_value = 14
-    wv.inputs['Detail'].default_value = 3; wv.inputs['Detail Scale'].default_value = 1.5
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.004
-    nt.links.new(wv.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs[0], p.inputs['Normal'])
-    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.45, 0.18, 0.22, 1); cr.color_ramp.elements[1].color = (0.88, 0.55, 0.56, 1)
-    cr.color_ramp.elements[0].position = 0.25; cr.color_ramp.elements[1].position = 0.55
-    nt.links.new(wv.outputs['Fac'], cr.inputs[0]); nt.links.new(cr.outputs[0], p.inputs['Base Color'])
+def brain_mat(gyri=2.6, name="Brain"):
+    """v2: wet brain tissue: ridged-noise sulci as true displacement, red crevices, pink-beige gyri,
+    clear wet coat, SSS, blood smears."""
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    b = mat(name, (0.66, 0.42, 0.40), rough=0.38, sss=0.3); nt = b.node_tree; p = nt.nodes['Principled BSDF']
+    p.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.25); p.inputs['Subsurface Scale'].default_value = 0.004
+    p.inputs['Coat Weight'].default_value = 0.55; p.inputs['Coat Roughness'].default_value = 0.07
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = gyri
+    nz.inputs['Detail'].default_value = 2.5; nz.inputs['Distortion'].default_value = 0.6
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    sb = nt.nodes.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[1].default_value = 0.5
+    ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'
+    nt.links.new(nz.outputs['Fac'], sb.inputs[0]); nt.links.new(sb.outputs[0], ab.inputs[0])
+    rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs[1].default_value = 0.0; rr.inputs[2].default_value = 0.16
+    rr.interpolation_type = 'SMOOTHSTEP'; nt.links.new(ab.outputs[0], rr.inputs[0])   # 0 = sulcus, 1 = gyrus
+    dp = nt.nodes.new('ShaderNodeDisplacement'); dp.space = 'OBJECT'
+    dp.inputs['Scale'].default_value = 0.11; dp.inputs['Midlevel'].default_value = 1.0
+    nt.links.new(rr.outputs[0], dp.inputs['Height']); nt.links.new(dp.outputs[0], nt.nodes['Material Output'].inputs['Displacement'])
+    cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements
+    e[0].position = 0.0; e[0].color = (0.20, 0.03, 0.04, 1); e[1].position = 0.8; e[1].color = (0.70, 0.46, 0.44, 1)
+    m2 = cr.color_ramp.elements.new(0.4); m2.color = (0.55, 0.24, 0.25, 1)
+    nt.links.new(rr.outputs[0], cr.inputs[0])
+    # blood smears
+    bn = nt.nodes.new('ShaderNodeTexNoise'); bn.inputs['Scale'].default_value = 1.6; bn.inputs['Detail'].default_value = 4
+    nt.links.new(tc.outputs['Object'], bn.inputs['Vector'])
+    bm_ = nt.nodes.new('ShaderNodeMapRange'); bm_.inputs[1].default_value = 0.56; bm_.inputs[2].default_value = 0.66
+    nt.links.new(bn.outputs['Fac'], bm_.inputs[0])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    nt.links.new(bm_.outputs[0], mx.inputs['Factor']); nt.links.new(cr.outputs[0], mx.inputs[6])
+    mx.inputs[7].default_value = (0.28, 0.015, 0.02, 1)
+    nt.links.new(mx.outputs[2], p.inputs['Base Color'])
+    b.displacement_method = 'BOTH'
     return b
 
 # ---------- set pieces ----------
@@ -104,8 +129,31 @@ def blob(loc, scale, m, seed=0, strength=0.25, size=0.35, name="Blob", subdiv=3)
     s = o.modifiers.new("s", 'SUBSURF'); s.levels = 1; s.render_levels = 1
     o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
 
+def tissue(name, scale, m, seed=0, subdiv=5, crag=0.22, lump=0.25):
+    """irregular torn brain chunk; displacement in LOCAL coords so the shape is stable while it moves"""
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdiv, radius=1.0)
+    o = bpy.context.active_object; o.name = name; o.scale = scale
+    t1 = bpy.data.textures.new(name + "c", 'CLOUDS'); t1.noise_scale = 0.9; t1.noise_depth = 2
+    d1 = o.modifiers.new("lump", 'DISPLACE'); d1.texture = t1; d1.strength = lump; d1.texture_coords = 'LOCAL'
+    d1.mid_level = 0.5
+    t2 = bpy.data.textures.new(name + "v", 'VORONOI'); t2.noise_scale = 0.75; t2.distance_metric = 'DISTANCE'
+    d2 = o.modifiers.new("crag", 'DISPLACE'); d2.texture = t2; d2.strength = -crag; d2.texture_coords = 'LOCAL'
+    for d in (d1, d2):  # per-chunk variation: offset texture space via a hidden empty
+        e = bpy.data.objects.new(name + "e", None); bpy.context.collection.objects.link(e)
+        e.location = (seed * 3.1, seed * 1.7, seed * 2.3); e.parent = o
+        d.texture_coords = 'OBJECT'; d.texture_coords_object = e
+    o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+
 def brain(m, loc, s=1.0):
-    return blob(loc, (0.075 * s, 0.085 * s, 0.062 * s), m['brain'], seed=1, strength=0.18, size=0.12, name="Brain", subdiv=5)
+    """two hemispheres with a central fissure, real gyri via displacement"""
+    bm = brain_mat(2.4, "BrainWhole")
+    a = tissue("Brain", (0.036 * s, 0.085 * s, 0.060 * s), bm, seed=1, crag=0.0, lump=0.08)
+    a.location = (loc[0] - 0.038 * s, loc[1], loc[2])
+    b = tissue("BrainR", (1, 1, 1), bm, seed=2, crag=0.0, lump=0.08)
+    b.parent = a; b.location = (2.1, 0, 0); b.rotation_euler = (0, 0, R(180))
+    piv = bpy.data.objects.new("BrainPiv", None); bpy.context.collection.objects.link(piv); piv.location = loc
+    bpy.context.view_layer.update(); a.parent = piv; a.matrix_parent_inverse = piv.matrix_world.inverted()
+    return piv
 
 def bowl(m, loc, r=0.11):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=48, ring_count=24)
@@ -115,7 +163,12 @@ def bowl(m, loc, r=0.11):
     bm.to_mesh(o.data); bm.free()
     o.scale = (1, 1, 0.55)
     so = o.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.006
-    o.data.materials.append(m['bronze']); bpy.ops.object.shade_smooth(); return o
+    o.data.materials.append(m['bronze']); bpy.ops.object.shade_smooth()
+    bl = mat("Blood", (0.16, 0.004, 0.006), rough=0.04, sss=0.1)
+    pd = prim('cylinder', loc=(loc[0] + 0.004, loc[1] - 0.006, loc[2] - r * 0.55 + 0.012), scale=(0.062, 0.05, 0.002), m=bl, name="Puddle", vertices=48)
+    dd = pd.modifiers.new("d", 'DISPLACE'); t = bpy.data.textures.new("pd", 'CLOUDS'); t.noise_scale = 0.03; dd.texture = t; dd.strength = 0.004
+    pd.parent = o; pd.matrix_parent_inverse = o.matrix_world.inverted()
+    return o
 
 def hook(m, name="Hook"):
     rod = prim('cylinder', loc=(0, 0, 0), scale=(0.0028, 0.0028, 0.17), m=m['bronze'], name=name, vertices=16)
@@ -160,9 +213,18 @@ def text(body, loc, size, m, rot=(0, 0, 0), align='CENTER'):
     t.data.size = size; t.data.extrude = 0.0008; t.data.materials.append(m); return t
 
 def camkeys(c, keys):
+    """keys: (frame, loc, look[, lens]). Also animates a focus empty at the look point (DoF target)."""
+    fo = bpy.data.objects.get("Focus")
+    if fo is None:
+        fo = bpy.data.objects.new("Focus", None); bpy.context.collection.objects.link(fo)
     for f, loc, look, *lens in keys:
         c.location = loc; aim(c, look); c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f)
+        fo.location = look; fo.keyframe_insert('location', frame=f)
         if lens: c.data.lens = lens[0]; c.data.keyframe_insert('lens', frame=f)
+    f0, loc0, look0, *l0 = keys[0]
+    d = (mathutils.Vector(loc0) - mathutils.Vector(look0)).length; fl = (l0[0] if l0 else c.data.lens) / 1000
+    c.data.dof.use_dof = True; c.data.dof.focus_object = fo
+    c.data.dof.aperture_fstop = max(2.8, 0.15 * fl * fl / (2 * 0.00003 * d))  # depth of field ~15% of distance
 
 def shake(c, f, amp=0.006, n=7):
     bpy.context.scene.frame_set(f)
@@ -198,9 +260,10 @@ def S1():  # 0-129 wake up on table
     sc = reset(); m = M(); lights(); table(m); sheet(m); badge(m); norm_on_table(m)
     for x in (-0.30, 0.30):
         lathe(JAR, m['jar'], (x, 0.36, -0.14))
-    c = cam((0.70, -1.25, 0.95), (0, -0.35, 0), lens=40)
-    camkeys(c, [(0, (0.70, -1.25, 0.95), (0, -0.35, 0)), (95, (0.38, -0.55, 0.55), (0, -0.05, 0.03)),
-                (129, (0.30, -0.42, 0.42), (0, 0.0, 0.05))])
+    c = cam((0.10, -0.16, 0.26), (0, 0.0, 0.07), lens=50)
+    camkeys(c, [(0, (0.10, -0.16, 0.26), (0, 0.0, 0.07), 50), (52, (0.72, -1.30, 0.92), (0, -0.40, 0.0), 40),
+                (100, (0.42, -0.62, 0.58), (0, -0.08, 0.03), 40), (106, (0.40, -0.58, 0.55), (0, -0.02, 0.04), 40),
+                (113, (0.36, -0.50, 0.48), (0, 0.0, 0.05), 62), (129, (0.33, -0.46, 0.45), (0, 0.0, 0.05), 64)])
     smooth_all2(); return sc, (0, 129)
 
 def S2():  # 130-193 hook up the nose
@@ -225,10 +288,10 @@ def S3a():  # 194-247 x-ray: bone breaks, brain comes out
     hk = hook(m); dirv = mathutils.Vector((0, 0.75, -0.25)).normalized(); hk.rotation_euler = dirv.to_track_quat('Z', 'Y').to_euler()
     lock(hk, 194, location=nost + dirv * 0.03 - dirv * 0.17); lock(hk, 199, location=nost + dirv * 0.075 - dirv * 0.17)
     for i in range(8):
-        p = blob((0, 0, 0), (0.012,) * 3, m['brain'], seed=i + 3, strength=0.3, name="P%d" % i, subdiv=2)
+        p = tissue("P%d" % i, (0.012, 0.009, 0.008), m['brain'], seed=i + 3, subdiv=4)
         f0 = 222 + i * 3
         p.location = (0, 0.06, 0.0); p.scale = (0, 0, 0); p.keyframe_insert('location', frame=f0); p.keyframe_insert('scale', frame=f0)
-        scalek(p, f0 + 2, (0.012,) * 3)
+        scalek(p, f0 + 2, (0.012, 0.009, 0.008))
         lock(p, f0 + 14, location=nost + mathutils.Vector((0.0, -0.06 - 0.01 * i, 0.05)))
     c = cam((0.55, 0.02, 0.12), (0, 0.04, 0.03), lens=60)
     camkeys(c, [(194, (0.55, 0.02, 0.12), (0, 0.04, 0.03)), (247, (0.47, -0.02, 0.14), (0, 0.03, 0.04))])
@@ -238,9 +301,10 @@ def S3a():  # 194-247 x-ray: bone breaks, brain comes out
 def chunk_set(m, n=9):
     out = []
     for i in range(n):
-        a = random.Random(i).uniform(0, 6.28); r = random.Random(i + 9).uniform(0, 0.05)
-        p = blob((0, 0, 0), (0.02,) * 3, m['brain'], seed=i + 20, strength=0.35, name="C%d" % i, subdiv=3)
-        out.append((p, (r * math.cos(a), r * math.sin(a), 0.05 + 0.012 * (i // 3)), a))
+        a = random.Random(i).uniform(0, 6.28); r = random.Random(i + 9).uniform(0.015, 0.06)
+        rr = random.Random(i + 40)
+        p = tissue("C%d" % i, (rr.uniform(0.022, 0.03), rr.uniform(0.016, 0.022), rr.uniform(0.012, 0.017)), m['brain'], seed=i + 20)
+        out.append((p, (r * math.cos(a), r * math.sin(a), 0.028 + 0.010 * (i // 4)), a))
     return out
 
 def S3b():  # 248-298 pieces fall into a bowl
@@ -334,18 +398,18 @@ def S5b():  # 425-518 montage: organs into jars, lids
     for i, l in enumerate(lids):
         lock(l, 493 + i * 2, location=(JX[i], JY[i], 0.6)); lock(l, 499 + i * 2, location=(JX[i], JY[i], 0.235))
     c = cam((0, -0.5, 0.4), (0, 0, 0.15), lens=50)
-    starts = [425, 440, 462, 473]; ends = [439, 461, 472, 489]
+    starts = [425, 440, 462, 473]; ends = [439, 461, 472, 489]; ks = []
     for i in range(4):
-        x = JX[i]; side = 1 if i % 2 else -1
+        x = JX[i]; side = 1 if i % 2 else -1; y = JY[i]
         for f, d in ((starts[i], 0.0), (ends[i], 1.0)):
-            y = JY[i]; c.location = (x + side * (0.10 - 0.02 * d), y - 0.34 + 0.04 * d, 0.34 - 0.03 * d); aim(c, (x, y, 0.2)); c.data.lens = 50
-            c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f); c.data.keyframe_insert('lens', frame=f)
-    camkeys(c, [(490, (0, -0.62, 0.62), (0, 0.09, 0.14), 45), (518, (0, -0.52, 0.55), (0, 0.09, 0.15), 45)])
+            ks.append((f, (x + side * (0.10 - 0.035 * d), y - 0.34 + 0.07 * d, 0.34 - 0.05 * d), (x, y, 0.18 - 0.03 * d), 50))
+    ks += [(490, (0, -0.66, 0.66), (0, 0.09, 0.14), 45), (518, (0, -0.50, 0.53), (0, 0.09, 0.15), 45)]
+    camkeys(c, ks)
     smooth_all2()
     for fc in fcurves(c) + fcurves_data(c):
         for kp in fc.keyframe_points:
             if int(round(kp.co.x)) in ends: kp.interpolation = 'CONSTANT'
-            else: kp.interpolation = 'LINEAR'
+            else: kp.interpolation = 'CUBIC'; kp.easing = 'EASE_OUT'
     return sc, (425, 518)
 
 def fcurves_data(c):
@@ -469,6 +533,34 @@ def S10():  # 848-923 Egypt still hasn't replied
     camkeys(c, [(848, (0.02, -1.42, 0.52), (0, -0.5, 0.34)), (923, (0, -1.22, 0.47), (0, -0.5, 0.34))])
     smooth_all2(); return sc, (848, 923)
 
+def all_fcurves():
+    out = []
+    for o in bpy.data.objects:
+        out += fcurves(o)
+        if o.type == 'CAMERA': out += fcurves_data(o)
+    return out
+
+def finish(sc, name):
+    """v2 camera grammar + retime: cuts land mid-move (ease-out), handheld micro-sway, new voice timing."""
+    c = sc.camera
+    if name != "S5b":
+        for fc in fcurves(c) + fcurves_data(c):
+            for kp in fc.keyframe_points: kp.interpolation = 'CUBIC'; kp.easing = 'EASE_OUT'
+        fo = bpy.data.objects.get("Focus")
+        if fo:
+            for fc in fcurves(fo):
+                for kp in fc.keyframe_points: kp.interpolation = 'CUBIC'; kp.easing = 'EASE_OUT'
+    for fc in all_fcurves():
+        for kp in fc.keyframe_points:
+            kp.co.x = timemap.frame(kp.co.x)
+            kp.handle_left.x = timemap.frame(kp.handle_left.x); kp.handle_right.x = timemap.frame(kp.handle_right.x)
+    if not c.animation_data: c.keyframe_insert('rotation_euler', frame=0)
+    for fc in fcurves(c):
+        if fc.data_path == 'rotation_euler':
+            nm = fc.modifiers.new('NOISE'); nm.scale = 38; nm.strength = 0.007; nm.phase = 7.3 * fc.array_index + len(name)
+        if fc.data_path == 'location':
+            nm = fc.modifiers.new('NOISE'); nm.scale = 55; nm.strength = 0.0025; nm.phase = 3.1 * fc.array_index + len(name)
+
 SHOTS = dict(S1=S1, S2=S2, S3a=S3a, S3b=S3b, S4=S4, S5a=S5a, S5b=S5b, S6=S6, S7=S7, S8=S8, S9=S9, S10=S10)
 
 if __name__ == "__main__":
@@ -479,9 +571,11 @@ if __name__ == "__main__":
         random.seed(1)
         sc, (f0, f1) = SHOTS[n]()
         sc.render.fps = 24
+        finish(sc, n)
+        f0, f1 = int(round(timemap.frame(f0))), int(round(timemap.frame(f1 + 1))) - 1
         if mode == "still":
             sc.render.resolution_percentage = 50; sc.cycles.samples = 12
-            for f in (f0 + (f1 - f0) // 3, f1 - 2):
+            for f in (f0 + 2, f0 + (f1 - f0) // 2, f1 - 2):
                 still(os.path.join(HERE, "..", "stills", "%s_%04d.png" % (n, f)), f)
         else:
             if len(argv) > 2: sc.cycles.samples = int(argv[2])

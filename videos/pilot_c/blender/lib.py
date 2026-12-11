@@ -16,23 +16,38 @@ def reset(fps=30):
     sc.render.fps=fps
     sc.view_settings.view_transform='AgX'
     sc.view_settings.look='AgX - Punchy'
+    sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=0.5
     world(sc)
     return sc
 
-def world(sc, top=(1.0,0.72,0.38), bot=(0.78,0.38,0.11), strength=1.0):
+BG_TOP=(0.010,0.060,0.075); BG_MID=(0.060,0.330,0.360); BG_BOT=(0.004,0.030,0.040)
+
+def world(sc, strength=1.0):
+    """v2: deep teal studio void (complementary to warm skin/organs): dark top, bright glow behind
+    the subject (~55% height), dark floor end, radial vignette. Camera rays only; cool fill otherwise."""
     w=bpy.data.worlds.new("W"); sc.world=w; w.use_nodes=True
     nt=w.node_tree; n=nt.nodes; l=nt.links; n.clear()
     out=n.new('ShaderNodeOutputWorld'); bg=n.new('ShaderNodeBackground')
     tc=n.new('ShaderNodeTexCoord'); sep=n.new('ShaderNodeSeparateXYZ'); ramp=n.new('ShaderNodeValToRGB')
-    mp=n.new('ShaderNodeMapRange'); mp.inputs[1].default_value=-0.6; mp.inputs[2].default_value=0.8
-    l.new(tc.outputs['Generated'] if False else tc.outputs['Window'], sep.inputs[0])
-    l.new(sep.outputs['Y'], ramp.inputs[0])
-    ramp.color_ramp.elements[0].color=(*bot,1); ramp.color_ramp.elements[1].color=(*top,1)
-    # camera-ray: use lightpath to show gradient only to camera, neutral warm light otherwise
+    l.new(tc.outputs['Window'], sep.inputs[0]); l.new(sep.outputs['Y'], ramp.inputs[0])
+    cr=ramp.color_ramp; cr.interpolation='EASE'
+    cr.elements[0].position=0.0; cr.elements[0].color=(*BG_BOT,1)
+    cr.elements[1].position=1.0; cr.elements[1].color=(*BG_TOP,1)
+    e=cr.elements.new(0.55); e.color=(*BG_MID,1)
+    # radial vignette: distance of window coord from (0.5,0.55)
+    vx=n.new('ShaderNodeMath'); vx.operation='SUBTRACT'; vx.inputs[1].default_value=0.5
+    vy=n.new('ShaderNodeMath'); vy.operation='SUBTRACT'; vy.inputs[1].default_value=0.55
+    l.new(sep.outputs['X'], vx.inputs[0]); l.new(sep.outputs['Y'], vy.inputs[0])
+    cmb=n.new('ShaderNodeCombineXYZ'); l.new(vx.outputs[0], cmb.inputs[0]); l.new(vy.outputs[0], cmb.inputs[1])
+    ln=n.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; l.new(cmb.outputs[0], ln.inputs[0])
+    vr=n.new('ShaderNodeMapRange'); vr.inputs[1].default_value=0.25; vr.inputs[2].default_value=0.75
+    vr.inputs[3].default_value=1.0; vr.inputs[4].default_value=0.35; l.new(ln.outputs['Value'], vr.inputs[0])
+    vm=n.new('ShaderNodeMixRGB'); vm.blend_type='MULTIPLY'; vm.inputs[0].default_value=1.0
+    l.new(ramp.outputs[0], vm.inputs[1]); l.new(vr.outputs[0], vm.inputs[2])
     lp=n.new('ShaderNodeLightPath'); mix=n.new('ShaderNodeMixRGB')
-    mix.inputs[2].default_value=(0.85,0.75,0.62,1)
     l.new(lp.outputs['Is Camera Ray'], mix.inputs[0])
-    l.new(ramp.outputs[0], mix.inputs[2]); mix.inputs[1].default_value=(0.20,0.17,0.14,1)
+    mix.inputs[1].default_value=(0.10,0.17,0.19,1)   # cool teal ambient for lighting/reflections
+    l.new(vm.outputs[0], mix.inputs[2])
     l.new(mix.outputs[0], bg.inputs[0]); bg.inputs[1].default_value=strength
     l.new(bg.outputs[0], out.inputs[0])
 
