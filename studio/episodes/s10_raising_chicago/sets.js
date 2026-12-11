@@ -45,8 +45,9 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     g.strokeStyle = 'rgba(25,15,8,.5)'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + r() * 10, x + 80, y - r() * 10, x + 140, y + r() * 8); g.stroke(); }   // wheel ruts
   });
   mudTex.repeat.set(1, 1);
-  const mudM = PT.mat('muddy_tracks', { rx: 97 / 4, ry: 10 / 4, normalScale: .9, roughness: .55, useRough: true, envMapIntensity: .9, tint: '#8A7660' });
-  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#3A3630', roughness: .08, metalness: 0, envMapIntensity: 1.5 }));
+  const mudM = PT.mat('muddy_tracks', { rx: 97 / 4, ry: 10 / 4, normalScale: .9, roughness: .9, useRough: false, envMapIntensity: .15, tint: '#9A7C60' });
+  const pudAlpha = core.canvasTex(128, 128, (q, w, h) => { const gr = q.createRadialGradient(w / 2, h / 2, w * .2, w / 2, h / 2, w / 2); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.75, '#c0c0c0'); gr.addColorStop(1, '#000000'); q.fillStyle = gr; q.fillRect(0, 0, w, h); }); pudAlpha.colorSpace = THREE.NoColorSpace;
+  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#2A2620', roughness: .05, metalness: 0, envMapIntensity: 1.2, transparent: true, alphaMap: pudAlpha, depthWrite: false }));
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
@@ -90,9 +91,9 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .03, 0); mud.rotation.x = -PI / 2; 
   const puddleGeo = sd => { const r = rng(sd), g2 = new THREE.CircleGeometry(1, 20), p = g2.attributes.position; for (let k = 1; k < p.count; k++) { const f = .65 + r() * .55; p.setXY(k, p.getX(k) * f, p.getY(k) * f); } return g2; };
   puddleM.polygonOffset = true; puddleM.polygonOffsetFactor = -2;
-  const PUD = [...Array.from({ length: 70 }, (_, i) => { const r = rng(40 + i); return [-70 + r() * 92, -4 + r() * 8, .6 + r() * 1.6]; }), [-31.5, .2, 1.6], [-34.8, -2.8, 1.2], [-30.2, 2.6, 1.1], [-36.5, .9, .9], [-12, 1.5, 1.4], [-6, -2.5, 1.2]];
+  const PUD = [...Array.from({ length: 70 }, (_, i) => { const r = rng(40 + i); return [-70 + r() * 92, -4 + r() * 8, .5 + r() * 1.2]; }), [-31.6, .6, .9], [-35, -2.9, .8], [-30.2, 2.7, .7], [-36.4, 1, .6], [-12, 1.5, 1], [-6, -2.5, .9]];
   PUD.forEach(([x, z, rad], i) => { const p = mesh(city, puddleGeo(700 + i), puddleM, x, .045, z, false); p.rotation.x = -PI / 2; p.scale.set(rad, rad * (.5 + (i % 5) * .1), 1); });
-  { const wet = mesh(city, puddleGeo(999), new THREE.MeshStandardMaterial({ color: '#2A2016', roughness: .15, transparent: true, opacity: .6, polygonOffset: true, polygonOffsetFactor: -1 }), -33.2, .04, -1.4, false); wet.rotation.x = -PI / 2; wet.scale.set(1.5, 1.3, 1); }
+  { const wet = mesh(city, puddleGeo(999), new THREE.MeshStandardMaterial({ color: '#2A2016', roughness: .15, transparent: true, alphaMap: pudAlpha, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), -33.2, .04, -1.4, false); wet.rotation.x = -PI / 2; wet.scale.set(1.1, 1.0, 1); }
   // raised street from x 25 to 100 (top = G), with a ramp down to old grade at 100..106
   const raised = uvb(Bx(city, 29, G, 10, blockM, 39.5, G / 2, 0), 2);
   const ramp = uvb(mesh(city, new THREE.BoxGeometry(6.2, .3, 10), blockM, 57, G / 2 - .1, 0), 2); ramp.rotation.z = -Math.atan2(G, 6);
