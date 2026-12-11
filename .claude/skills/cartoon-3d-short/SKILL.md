@@ -101,3 +101,16 @@ All animation is a pure function of the frame (Remotion renders out of order). S
 - v1 disk rules still apply: render with TEMP/TMP on a big drive; delete `remotion-webpack-bundle-*` when done.
 - v1 readability traps still apply (two-rope swings, period-correct flags, no cut-off foreground blobs,
   rails crossing legs not torsos).
+
+## Lessons from the v2 demo (self-correction loop, 2026-12-11)
+- Round 1 → 3 on the snow demo: lookcheck FIX count 7 → 4 (snow preset: envI .9, sunI 5, exposure 1.12,
+  sat 1.32, contrast 1.13, warmHi .3, coolLo .11). Over-correcting in one round (envI 1.15 → .8) made it too
+  dark: change 2-3 knobs per round, by half the suggested step if the last round overshot.
+- `detail` and `sky_blue` FIXes are SCENE problems (bare snow plane, camera tilted down), not light problems:
+  add props/rocks/footprints/grass and tilt wides up - do not try to fix them with the grade.
+- motion_profile flagged a "cut" that was the shadow frustum switching shots: glide shadowFocus/radius.
+- It also flagged a camera diving through the rails: never `blend` two moving rigs across a distance; start the
+  next move from the previous rig's state at the hand-over frame (`move(prevRig(f0), target, f0, dur, e, arc)`)
+  with `blend: 0`, and use `arc` to swoop OVER the scene.
+- Optical flow under-reads on featureless snow/sky (hold % too high): check fast moves by eye as well.
+- Bug fixed: re-baking the env map whenever the camera yaw changed cost ~50 s/frame. Only re-bake on preset change.

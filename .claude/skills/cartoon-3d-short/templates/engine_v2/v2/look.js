@@ -36,12 +36,12 @@ export const LOOKS = {
     bloom: { threshold: 0.85, intensity: 0.7 }, godrays: 0.55, sunDisc: 1.0,
   },
   snow: {       // cold blue ambient, warm lamps, lavender shadows on snow
-    sunAz: 210, relAz: 55, sunEl: 18, sunColor: "#ffd9b8", sunI: 2.6,
+    sunAz: 210, relAz: 55, sunEl: 18, sunColor: "#ffcf9a", sunI: 5.0,
     skyTop: "#3a5ea8", skyMid: "#7d9bd2", skyHor: "#dfe7f5", ground: "#cfd8ea",
     clouds: 0.25, cloudScale: 1.3, cloudLit: "#f6f4ff", cloudShade: "#8d9ac4",
-    envI: 1.15, hemiI: 0.0, fog: "#c9d5ee", fogDensity: 0.0035,
-    exposure: 0.95, shadowSoft: 10, ao: { radius: 2.5, intensity: 3.5 },
-    grade: { sat: 1.05, contrast: 1.04, lift: [0.0, 0.01, 0.05], gain: [1.02, 1.0, 1.0], warmHi: 0.08, coolLo: 0.16 },
+    envI: 0.9, hemiI: 0.0, fog: "#c9d5ee", fogDensity: 0.0035,
+    exposure: 1.12, shadowSoft: 10, ao: { radius: 2.5, intensity: 3.8 },
+    grade: { sat: 1.32, contrast: 1.13, lift: [0.01, 0.02, 0.06], gain: [1.07, 1.01, 0.95], warmHi: 0.3, coolLo: 0.11 },
     bloom: { threshold: 0.8, intensity: 0.8 }, godrays: 0.25, sunDisc: 0.0,
   },
   overcast: {

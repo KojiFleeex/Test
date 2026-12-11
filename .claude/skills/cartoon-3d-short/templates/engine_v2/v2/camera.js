@@ -52,10 +52,13 @@ export function hold({ pos, look, fov = 40, roll = 0, push = 0.25, drift = [0, 0
   };
 }
 /** A→B move. ease 'outExpo' = reference burst (fast start, long settle); 'smoother' = classic glide */
-export function move(a, b, f0, dur, e = "outExpo") {
+/** arc (m): lift the path in the middle (swoops over the scene instead of cutting through it). a may be a rig
+ *  state taken from the previous rig, e.g. move(prevRig(f0), target, f0, dur) - then use blend 0 in sequence(). */
+export function move(a, b, f0, dur, e = "outExpo", arc = 0) {
   return (f) => {
     const t = (ease[e] || e)(clamp01((f - f0) / dur));
-    return { pos: lerp3(a.pos, b.pos, t), look: lerp3(a.look, b.look, t), fov: lerp(a.fov ?? 40, b.fov ?? 40, t), roll: lerp(a.roll ?? 0, b.roll ?? 0, t) };
+    const p = lerp3(a.pos, b.pos, t); p[1] += Math.sin(Math.PI * t) * arc;
+    return { pos: p, look: lerp3(a.look, b.look, t), fov: lerp(a.fov ?? 40, b.fov ?? 40, t), roll: lerp(a.roll ?? 0, b.roll ?? 0, t) };
   };
 }
 /** FPV fly-through along a path: looks ahead along the path, banks into turns. heightAt(x,z) keeps min clearance. */

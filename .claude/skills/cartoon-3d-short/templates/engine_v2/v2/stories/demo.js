@@ -52,17 +52,22 @@ export async function build({ scene, look }) {
 
   const locoAt = (f) => [0, y0 + 2.2, trainZ(f)];
   const W = (x, y, z) => [x, y0 + y, z];
+  const trainCam = follow(locoAt, { offset: [-9, 9, 12], lookOffset: [0, -0.5, -4], lag: 4, fov: 50, orbitDeg: 30 });
+  const SHOT2 = { pos: W(8.5, 1.1, 5.5), look: W(3.4, 1.4, -1.2), fov: 38 };
   const rig = withShake(sequence([
-    { f: 0, rig: follow(locoAt, { offset: [-9, 9, 12], lookOffset: [0, -0.5, -4], lag: 4, fov: 50, orbitDeg: 14 }) },
-    { f: 52, blend: 30, rig: move({ pos: W(-3, 7, 14), look: W(1, 1, -2), fov: 46 }, { pos: W(8.5, 1.1, 5.5), look: W(3.4, 1.4, -1.2), fov: 38 }, 52, 40, "outExpo") },
-    { f: 92, blend: 10, rig: hold({ pos: W(8.5, 1.1, 5.5), look: W(3.4, 1.4, -1.2), fov: 38, push: 0.3 }, 92) },
-    { f: 118, blend: 4, rig: whipPan({ pos: W(8.5, 1.1, 5.5), look: W(3.4, 1.4, -1.2), fov: 38 }, W(0, 3, -44), 118, 12) },
+    { f: 0, rig: trainCam },
+    // hand-over starts EXACTLY where the follow cam is at f52 (no blend through the scene), swoops up and down
+    { f: 52, blend: 0, rig: move(trainCam(52), SHOT2, 52, 40, "inOutSine", 9) },
+    { f: 92, blend: 0, rig: hold({ ...SHOT2, push: 0.9, drift: [-0.03, 0, 0] }, 92) },
+    { f: 116, blend: 3, rig: whipPan({ pos: W(7.4, 1.1, 4.8), look: W(3.4, 1.4, -1.2), fov: 38 }, W(0, 3, -44), 116, 12) },
+    { f: 128, blend: 4, rig: move({ pos: W(7.4, 1.1, 4.8), look: W(0, 3, -44), fov: 38 }, { pos: W(2.5, 2.4, -14), look: W(0, 2.6, -44), fov: 42 }, 128, 40, "outCubic") },
   ]), [{ f: 104, amp: 0.05 }]);
 
   return {
     rig,
-    shadowFocus: (f) => (f < 70 ? [0, y0, trainZ(f) - 6] : [3, y0, -4]),
-    shadowRadius: (f) => (f < 70 ? 30 : 22),
+    // shadow area glides with the shot (a hard switch pops every shadow = reads as a cut)
+    shadowFocus: (f) => { const k = Math.min(1, Math.max(0, (f - 50) / 40)); return [3 * k, y0, (trainZ(f) - 6) * (1 - k) - 4 * k]; },
+    shadowRadius: (f) => 30 - 8 * Math.min(1, Math.max(0, (f - 50) / 40)),
     dofAt: (f) => (f > 80 && f < 118 ? { focus: 6.8, range: 4, bokeh: 1.6 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: () => 0.5,
     update(f, cam) {
