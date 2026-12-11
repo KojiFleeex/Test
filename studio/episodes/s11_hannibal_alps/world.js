@@ -64,13 +64,13 @@ const MOODS = [   // [start, mood, fade-in seconds before start]
   [23.4, { sky: 4, az: 2.3, el: .6, sc: '#FFF0DC', si: 2.6, hemi: .95, exp: 1.0, fog: '#B8C8DA', den: .0014, sat: 1.02, tint: [1.0, 1.0, 1.01] }, 1.4],   // high Alps
   [29.6, { sky: 2, az: 2.4, el: .5, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0024, sat: .94, tint: [.97, 1.0, 1.03] }, 1.4],   // snow squall
   [34.6, { sky: 3, az: 2.0, el: .5, sc: '#8AA0D8', si: .4, hemi: .22, exp: 1.0, fog: '#1E2638', den: .0020, sat: .92, tint: [.9, .96, 1.1] }, 2.4],     // night (fire lights the scene)
-  [41.0, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0006, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.3],  // golden sunrise on the pass, Italy below
+  [41.8, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0006, sat: 1.12, tint: [1.07, 1.0, .91] }, 3.2],  // golden sunrise on the pass, Italy below
   [47.6, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }, 1.6], // bright Italy
-  [53.0, { sky: 0, az: 4.2, el: .3, sc: '#FFE0C0', si: 1.8, hemi: .8, exp: .92, fog: '#BEC4CC', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
+  [53.0, { sky: 0, con: 1.16, az: 4.2, el: .3, sc: '#FFE0C0', si: 1.8, hemi: .75, exp: .9, fog: '#A8B2C0', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
 ];
 const SKYROT = [1.2, 2.4, .6, 0, .5, 1.2];
 function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0]) i++; if (i < MOODS.length - 1 && t < MOODS[i + 1][0] - MOODS[i + 1][2]) { /* hold */ } const nx = MOODS[Math.min(i + 1, MOODS.length - 1)];
-  const k = i === MOODS.length - 1 ? 0 : ease(clamp((t - (nx[0] - nx[2])) / nx[2])); return { a: MOODS[i][1], b: nx[1], k }; }
+  const kr = clamp((t - (nx[0] - nx[2])) / nx[2]), k = i === MOODS.length - 1 ? 0 : nx[2] >= 3 ? kr : ease(kr); return { a: MOODS[i][1], b: nx[1], k }; }
 const nightK = t => { const n = MOODS[4], d = MOODS[5]; return ease(clamp((t - (n[0] - n[2])) / n[2])) * (1 - ease(clamp((t - (d[0] - d[2])) / d[2]))); };
 
 // ================= sets + cast =================
@@ -113,7 +113,7 @@ const ARMY = new THREE.InstancedMesh(LITE, new THREE.MeshStandardMaterial({ vert
 const _c = new THREE.Color(), ROMC = new THREE.Color('#F07060'), CARC = Array.from({ length: 7 }, (_, i) => new THREE.Color().setHSL(.07 + i * .01, .15, .75 + (i % 5) * .05)); const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3();
 function army(t, mode, n = ARMY_N) {
   for (let i = 0; i < ARMY_N; i++) { let x, z, yaw = PI / 2, show = i < n, y;
-    const lane = (i % 3) - 1, row = Math.floor(i / 3), bob = .05 * Math.abs(Math.sin(t * 6 + i));
+    const lane = (i % 3) - 1, row = Math.floor(i / 3), bob = .11 * Math.abs(Math.sin(t * 6 + i));
     if (mode === 'path') { x = 30 - row * 1.6 + t * .9 - 22 + ((i * 7) % 3) * .2; z = PZ(x) + lane * 1.2; y = GY(x, z); if (x > 34 && x < 40) show = false; }
     else if (mode === 'bank') { x = -232 - (row % 14) * 1.7 - Math.floor(row / 14) * 0; z = -25 + Math.floor(row / 14) * 1.5 + lane * .5; y = GY(x, z); yaw = PI / 2 + .1; }
     else if (mode === 'camp') { const a = i * 2.39996, r = 5 + Math.sqrt(i) * 1.1; x = ROCK[0] - 14 + Math.cos(a) * r * .5; z = PZ(x) + Math.sin(a) * 2.2; y = GY(x, z) - .35; yaw = a; show = i < 120; }
@@ -194,9 +194,9 @@ const CAM = camPath([
   [K.rafts, [-186, 10, -32], [-196, 1, -4], 50],
   [K.thought, [-180, 3.6, -16], [-186, 2.4, -6], 42],
   [K.land + .2, [-172, 9, -22], [-182, 1.5, -4], 48],
-  [K.then + .4, [-128, 55, -24], [0, 90, -60], 50],
+  [K.then + .4, [-128, 55, -24], P(-20, 5, 0), 50],
   [K.narrow + .4, P(-44, 6, 15), P(-10, 7, 2), 46],
-  [K.rockslides, P(-12, 6, 7), P(-4, 12, -15), 52],
+  [K.rockslides, P(-12, 6, 7), P(-4, 5, -6), 54],
   [K.above, P(-10, 2.4, 6), [-4, PY(-4) + 13, PZ(-4) - 15], 54],
   [K.snow, P(2, 3, 9), P(10, 1.6, 0), 48],
   [K.slipped - .7, P(8, -3, 12.5), P(12.5, .5, 4), 52],
@@ -205,10 +205,10 @@ const CAM = camPath([
   [K.fire, P(27.5, 2.3, 9), P(32.6, 1.3, 2.5), 42],
   [K.vinegar, P(31, 2.7, 10.5), P(35.2, 2.0, 3.5), 44],
   [K.cracked + .2, P(28.5, 3.4, 9.5), P(36, 2.4, 0), 50],
-  [K.after + .2, [64, 100, 14], P(84, 2, 0), 52],
+  [K.after + .2, P(58, 10, 15), P(84, 5, 0), 50],
   [K.hann2 + .6, P(79.5, 3.8, 3.2), P(84, 2.7, 0), 40],
-  [K.showed, P(77.5, 4.2, .9), [200, 28, 9], 48],
-  [K.italy - .3, P(76.6, 4.7, 1.0), [220, 12, 8], 50],
+  [K.showed, P(78, 3.6, .9), [200, 42, 9], 48],
+  [K.italy - .3, P(77, 4.0, 1.0), [220, 30, 8], 50],
   
   [K.half + .3, [128, 98, 26], P(178, 0, 0), 48],
   [K.worked, G(232, 40, 40), G(300, 0, -10), 52],
@@ -218,7 +218,8 @@ const CAM = camPath([
   [K.one, G(407, 3.4, 39), G(401.5, 2.8, 31), 40],
   [K.survived + .5, G(408, 5, 42), G(401.5, 3, 32), 44],
   [K.forgot + .6, G(414, 9, 52), G(398, 8, 22), 50],
-  [DUR, G(450, 15, 54), [60, 95, -80], 46],
+  [DUR - .8, G(450, 6.5, 54), [60, 95, -80], 46],
+  [DUR, G(452, 7, 55), [60, 95, -80], 46],
 ]);
 
 // ================= the one shot =================
@@ -229,7 +230,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   // mood: HDRI cross-fade, sun, hemi, fog, grade
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
   skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); const G0 = x => x === 3 ? .3 : x === 1 ? .5 : .62; skyMat.uniforms.gain.value = m(G0(a.sky), G0(b.sky));
-  scene.environment = ENV[4]; scene.environmentIntensity = m(a.sky === 3 ? .1 : .75, b.sky === 3 ? .1 : .75);
+  scene.environment = ENV[4]; scene.environmentIntensity = (x => x)(((x, y) => x * Math.pow(y / x, k))(a.sky === 3 ? .1 : .75, b.sky === 3 ? .1 : .75));
   const c = (() => { const acc = { p: V(0, 0, 0), d: V(0, 0, 0), ld: 0, fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.d.addScaledVector(s.dir, w); acc.ld += Math.log(s.dist) * w; acc.fov += s.fov * w; ws += w; }
     acc.p.multiplyScalar(1 / ws); acc.fov /= ws; acc.l = acc.p.clone().addScaledVector(acc.d.normalize(), Math.exp(acc.ld / ws)); return acc; })();
   LOOK.copy(c.l);
@@ -237,8 +238,8 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   const az = m(a.az, b.az), el = m(a.el, b.el), dist = cam.position.distanceTo(LOOK), half = clamp(dist * .8, 14, 160);
   sun.position.copy(LOOK).add(V(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).multiplyScalar(260)); sun.target.position.copy(LOOK); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 700 }); sun.shadow.camera.updateProjectionMatrix();
-  sun.color.set(a.sc).lerp(new THREE.Color(b.sc), k); sun.intensity = m(a.si, b.si); hemi.intensity = m(a.hemi, b.hemi);
-  const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = 1.06; u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .14; bloom.threshold = .95;
+  sun.color.set(a.sc).lerp(new THREE.Color(b.sc), k); const gm = (x, y) => x * Math.pow(y / x, k); sun.intensity = gm(a.si, b.si); hemi.intensity = gm(a.hemi, b.hemi);
+  const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = m(a.con ?? 1.06, b.con ?? 1.06); u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .14; bloom.threshold = .95;
   const fogc = new THREE.Color(a.fog).lerp(new THREE.Color(b.fog), k); scene.fog.color.copy(fogc);
   // winter: snow line drops to the plains
   SETS.TU.snowLine.value = 120 - 52 * ease(clamp((t - K.snow + .8) / 1.6)) + 52 * ease(clamp((t - K.crossing) / 2.2)) - 90 * ease(clamp((t - K.stayed + 1.6) / 1.6)) - 42 * clamp((t - K.stayed) / 3.4);
