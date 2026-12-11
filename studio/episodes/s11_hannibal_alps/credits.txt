@@ -1,0 +1,6 @@
+The General Who Brought Elephants Over the Alps — credits
+Voice: Google Gemini TTS (voice "Algenib").
+Music: "Epic Orchestral Adventure Theme" by humanoide9000 — https://freesound.org/people/humanoide9000/sounds/674139 — CC BY 4.0.
+Skies (HDRI) and photo textures: Poly Haven (CC0) — kloofendal_overcast, qwantani_sunrise, kloofendal_28d_misty, qwantani_night, qwantani_dusk_2, kloofendal_48d_partly_cloudy; gray_rocks, rock_face, snow_02, leafy_grass, forrest_ground_01 and others.
+SFX: synthesized in-house (engine/sfx2.py).
+Sources: Polybius, Histories 3.33-3.56 ; Livy, Ab Urbe Condita 21.31-21.38 (vinegar legend) ; https://en.wikipedia.org/wiki/Hannibal%27s_crossing_of_the_Alps ; https://en.wikipedia.org/wiki/Surus

@@ -1,0 +1,396 @@
+{
+ "duck": 0.5,
+ "music": [],
+ "sfx": [
+  {
+   "word": "hook.a:in",
+   "off": -0.2,
+   "sfx": "steps",
+   "gain": 0.3,
+   "_why": "army marching",
+   "dur": 4.6
+  },
+  {
+   "word": "hook.a:eighteen",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "218 BC"
+  },
+  {
+   "word": "hook.a:elephants",
+   "off": 0.0,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": "elephant trumpets/reveal"
+  },
+  {
+   "word": "hook.a:alps",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "",
+   "dur": 0.8
+  },
+  {
+   "word": "set.a:hannibal",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "HANNIBAL label"
+  },
+  {
+   "word": "set.a:behind",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.4,
+   "_why": "crane up"
+  },
+  {
+   "word": "set.b:sea",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "label"
+  },
+  {
+   "word": "set.b:mountains",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": "turn to the mountains"
+  },
+  {
+   "word": "river.a:first",
+   "off": -0.2,
+   "sfx": "whoosh_down",
+   "gain": 0.45,
+   "_why": "dive to the Rh\u00f4ne"
+  },
+  {
+   "word": "river.a:rh",
+   "off": 0.0,
+   "sfx": "bubbles",
+   "gain": 0.3,
+   "_why": "river"
+  },
+  {
+   "word": "river.a:refuse",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.4,
+   "_why": "NOPE"
+  },
+  {
+   "word": "river.a:refuse",
+   "off": 0.15,
+   "sfx": "boing",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "river.b:engineers",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.3,
+   "_why": "raft building"
+  },
+  {
+   "word": "river.b:dirt",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.3,
+   "_why": "FAKE GROUND"
+  },
+  {
+   "word": "river.b:thought",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": "smug engineer"
+  },
+  {
+   "word": "river.b:land",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "alps.a:then",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.4,
+   "_why": "fly into the Alps"
+  },
+  {
+   "word": "alps.a:narrow",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "THE ALPS"
+  },
+  {
+   "word": "alps.a:rockslides",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.4,
+   "_why": "",
+   "dur": 1.4
+  },
+  {
+   "word": "alps.a:rolling",
+   "off": 0.3,
+   "sfx": "boom",
+   "gain": 0.4,
+   "_why": "boulders"
+  },
+  {
+   "word": "alps.a:boulders",
+   "off": 0.0,
+   "sfx": "rubble",
+   "gain": 0.45,
+   "_why": "",
+   "dur": 1.6
+  },
+  {
+   "word": "alps.a:tribes",
+   "off": 0.6,
+   "sfx": "laughs",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "alps.b:snow",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.2,
+   "_why": "",
+   "dur": 1.2
+  },
+  {
+   "word": "alps.b:slipped",
+   "off": 0.0,
+   "sfx": "whoosh_down",
+   "gain": 0.4,
+   "_why": "soldier slides"
+  },
+  {
+   "word": "alps.b:cliffs",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "rock.a:when",
+   "off": 0.0,
+   "sfx": "sizzle",
+   "gain": 0.25,
+   "_why": "campfire",
+   "dur": 5.0
+  },
+  {
+   "word": "rock.a:blocked",
+   "off": 0.0,
+   "sfx": "clunk",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "rock.a:fire",
+   "off": 0.0,
+   "sfx": "sizzle",
+   "gain": 0.35,
+   "_why": "",
+   "dur": 1.2
+  },
+  {
+   "word": "rock.a:vinegar",
+   "off": 0.0,
+   "sfx": "sizzle",
+   "gain": 0.45,
+   "_why": "vinegar hiss",
+   "dur": 1.2
+  },
+  {
+   "word": "rock.a:vinegar",
+   "off": 0.05,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": "label"
+  },
+  {
+   "word": "rock.a:cracked",
+   "off": 0.0,
+   "sfx": "crack",
+   "gain": 0.6,
+   "_why": "CRACK"
+  },
+  {
+   "word": "rock.a:cracked",
+   "off": 0.1,
+   "sfx": "rubble",
+   "gain": 0.4,
+   "_why": "",
+   "dur": 1.0
+  },
+  {
+   "word": "rock.a:cracked",
+   "off": 0.3,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "cheer"
+  },
+  {
+   "word": "top.a:after",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.35,
+   "_why": "dawn crane",
+   "dur": 1.6
+  },
+  {
+   "word": "top.a:showed",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "top.a:green",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.35,
+   "_why": "Italy reveal"
+  },
+  {
+   "word": "top.a:italy",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "cost.a:half",
+   "off": 0.0,
+   "sfx": "fail",
+   "gain": 0.25,
+   "_why": "HALF lost"
+  },
+  {
+   "word": "cost.a:half",
+   "off": 0.0,
+   "sfx": "pop",
+   "gain": 0.25,
+   "_why": ""
+  },
+  {
+   "word": "win.a:worked",
+   "off": -0.1,
+   "sfx": "whoosh",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "win.a:beat",
+   "off": 0.0,
+   "sfx": "boom",
+   "gain": 0.45,
+   "_why": "battle"
+  },
+  {
+   "word": "win.a:romans",
+   "off": 0.0,
+   "sfx": "laughs",
+   "gain": 0.3,
+   "_why": "Carthage cheers"
+  },
+  {
+   "word": "win.a:again",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "win.a:again#2",
+   "off": 0.0,
+   "sfx": "clang",
+   "gain": 0.35,
+   "_why": ""
+  },
+  {
+   "word": "win.a:fifteen",
+   "off": 0.0,
+   "sfx": "counter",
+   "gain": 0.35,
+   "_why": "15 YEARS",
+   "dur": 0.6
+  },
+  {
+   "word": "end.a:and",
+   "off": -0.2,
+   "sfx": "whoosh",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "end.a:winter",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.2,
+   "_why": "",
+   "dur": 1.0
+  },
+  {
+   "word": "end.a:one",
+   "off": 0.0,
+   "sfx": "sparkle",
+   "gain": 0.35,
+   "_why": "1 SURVIVOR"
+  },
+  {
+   "word": "end.a:survived",
+   "off": 0.0,
+   "sfx": "chime",
+   "gain": 0.3,
+   "_why": ""
+  },
+  {
+   "word": "end.b:rome",
+   "off": 0.0,
+   "sfx": "riser",
+   "gain": 0.3,
+   "_why": "crane up",
+   "dur": 2.0
+  },
+  {
+   "word": "end.b:elephants",
+   "off": 0.1,
+   "sfx": "chime",
+   "gain": 0.4,
+   "_why": "end sting"
+  }
+ ],
+ "fx_gain": 1.0,
+ "music_bed": {
+  "file": "assets/openverse/music_epic_orchestral_adventure_humanoide9000_bed.mp3",
+  "trim": 0.0,
+  "lu_re_voice": -18,
+  "duck_db": 3,
+  "tail_s": 4,
+  "tail_db": 4,
+  "fade_out": 0.5,
+  "hpf": 90,
+  "peq": [
+   [
+    2500,
+    2,
+    0.8
+   ]
+  ],
+  "level": 0.2,
+  "_why": "S11: 'Epic Orchestral Adventure Theme' by humanoide9000 (CC BY 4.0, freesound 674139) - heroic march for an army crossing the Alps; looped with a 3 s crossfade to 68 s."
+ }
+}

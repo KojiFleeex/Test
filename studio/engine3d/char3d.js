@@ -201,6 +201,14 @@ export function makeChar3D(THREE, core = {}) {
       const c = mesh(hat, new THREE.SphereGeometry(.2 * s, 10, 6, 0, TAU, 0, PI / 2), hm, 0, .03 * s, 0); c.scale.set(1, 1.15, .95);
       mesh(hat, new THREE.CylinderGeometry(.203 * s, .203 * s, .05 * s, 10), bm, 0, .045 * s, 0);
       const b = mesh(hat, new THREE.CylinderGeometry(.29 * s, .29 * s, .022 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .85);
+    } else if (o.hat === 'helm') {   // bronze Montefortino-style helmet (Carthage/Rome): dome + knob + neck guard + cheek plates + optional crest
+      const hm = M(o.hatCol || '#B8893A', { metalness: .55, roughness: .35 }); const hat = grp(head, 0, HC.y + headR * .25, -.01 * s); R.hat = hat;
+      mesh(hat, new THREE.SphereGeometry(headR * 1.1, 12, 7, 0, TAU, 0, PI * .5), hm, 0, 0, 0);
+      mesh(hat, new THREE.CylinderGeometry(headR * 1.14, headR * 1.18, .05 * s, 12), hm, 0, .0, 0);
+      mesh(hat, new THREE.ConeGeometry(.04 * s, .09 * s, 6), hm, 0, headR * 1.12, 0);
+      const ng = mesh(hat, new THREE.BoxGeometry(headR * 1.6, .03 * s, headR * .5), hm, 0, -.02 * s, -headR * .95); ng.rotation.x = .35;
+      for (const sd of [-1, 1]) { const ch = mesh(hat, new THREE.BoxGeometry(.03 * s, headR * .8, headR * .5), hm, sd * headR * 1.08, -headR * .45, headR * .25); ch.rotation.z = sd * .12; }
+      if (o.crest) { const cm = M(o.crest); for (let k = 0; k < 7; k++) { const a = -1.1 + k * .37; const f = mesh(hat, new THREE.BoxGeometry(.05 * s, .16 * s, .1 * s), cm, 0, headR * 1.15 + Math.cos(a) * .12 * s, Math.sin(a) * headR * .95); f.rotation.x = a; } }
     } else if (o.hat === 'bonnet') {   // 1860s bonnet: deep brim framing the face, ribbon bow under the chin
       const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .1, -.02 * s); R.hat = hat;
       const shell = mesh(hat, new THREE.SphereGeometry(headR * 1.12, 10, 6, 0, TAU, 0, PI * .55), hm, 0, 0, -.02 * s); shell.rotation.x = -.5;
@@ -398,5 +406,68 @@ export function makeChar3D(THREE, core = {}) {
     return { moving };
   }
 
-  return { person, act, emu, emuAct, POSES, EXPR, keyAt };
+  // ---------------------------------------------------------------- ELEPHANT (S11): body, head with flapping ears, 5-segment trunk, tusks, columnar legs
+  function elephant(o = {}) {
+    o = { s: 1, seed: ++SEED, skin: '#8C8882', skin2: '#7A766F', tusk: '#F2EAD8', blanket: null, ...o };
+    const s = o.s, root = new THREE.Group(); root.userData.eleph = true; root.hgt = 3.2 * s; const R = root.userData.rig = {};
+    const sk = M(o.skin), sk2 = M(o.skin2), tm = M(o.tusk), dk = M('#1E1A18');
+    const body = R.body = grp(root, 0, 2.05 * s, 0);
+    const bg = jit(new THREE.IcosahedronGeometry(1.0 * s, 2), .05 * s, o.seed); mesh(body, bg, sk).scale.set(.95, .88, 1.35);
+    mesh(body, jit(new THREE.IcosahedronGeometry(.7 * s, 1), .04 * s, o.seed + 1), sk2, 0, .45 * s, -.2 * s).scale.set(1.05, .55, 1.4);
+    if (o.blanket) {   // draped saddle cloth: a spherical cap hugging the back (trim peeks out below)
+      const cap = (r, th, c) => { const m = mesh(body, new THREE.SphereGeometry(r * s, 20, 8, 0, TAU, 0, PI * th), M(c, { side: THREE.DoubleSide })); m.scale.set(.95, .88, 1.2); return m; };
+      cap(1.035, .40, o.trim || '#C9A24A'); cap(1.05, .36, o.blanket); }
+    const head = R.head = grp(body, 0, .45 * s, 1.25 * s);
+    mesh(head, jit(new THREE.IcosahedronGeometry(.62 * s, 1), .03 * s, o.seed + 2), sk).scale.set(.95, 1.0, .85);
+    mesh(head, new THREE.IcosahedronGeometry(.32 * s, 1), sk, 0, .38 * s, -.05 * s).scale.set(1.3, .6, 1);
+    R.ears = [1, -1].map(sd => { const e = grp(head, sd * .48 * s, .1 * s, -.15 * s); const ear = mesh(e, jit(new THREE.CircleGeometry(.62 * s, 9), .03 * s, o.seed + sd), M(o.skin2, { side: THREE.DoubleSide }), sd * .42 * s, -.1 * s, -.05 * s); ear.rotation.y = sd * 1.35; ear.scale.set(1, 1.15, 1); return { e, sd }; });
+    R.eyes = [1, -1].map(sd => { const eg = grp(head, sd * .33 * s, .2 * s, .42 * s); const w = mesh(eg, new THREE.SphereGeometry(.1 * s, 10, 8), MB('#F2F0EA'), 0, 0, 0, false); const pu = mesh(eg, new THREE.SphereGeometry(.055 * s, 8, 6), MB('#141010'), 0, 0, .06 * s, false); const br = mesh(eg, new THREE.BoxGeometry(.2 * s, .035 * s, .04 * s), dk, 0, .13 * s, .04 * s); return { eg, pu, br, sd }; });
+    for (const sd of [-1, 1]) { const tk = mesh(head, new THREE.ConeGeometry(.06 * s, .75 * s, 7), tm, sd * .22 * s, -.42 * s, .38 * s); tk.rotation.set(1.9, 0, -sd * .25); }
+    const trunk = R.trunk = []; let par = grp(head, 0, -.15 * s, .52 * s);
+    for (let i = 0; i < 6; i++) { const r0 = (.22 - i * .028) * s, len = .34 * s; const sg = grp(par, 0, i ? -len : 0, 0); const g = new THREE.CylinderGeometry(r0 * .88, r0, len, 8); g.translate(0, -len / 2, 0); mesh(sg, g, sk); trunk.push(sg); par = sg; }
+    R.legs = []; for (const [x, z] of [[-.55, .75], [.55, .75], [-.55, -.8], [.55, -.8]]) { const lg = grp(root, x * s, 1.75 * s, z * s); const g = new THREE.CylinderGeometry(.27 * s, .3 * s, 1.72 * s, 9); g.translate(0, -.86 * s, 0); mesh(lg, g, sk); mesh(lg, new THREE.CylinderGeometry(.33 * s, .34 * s, .14 * s, 9), M('#B8B0A0'), 0, -1.68 * s, 0); R.legs.push(lg); }
+    const tail = R.tail = grp(body, 0, .2 * s, -1.3 * s); const tg = new THREE.CylinderGeometry(.03 * s, .05 * s, .9 * s, 5); tg.translate(0, -.45 * s, 0); mesh(tail, tg, sk); mesh(tail, new THREE.ConeGeometry(.08 * s, .2 * s, 5), dk, 0, -.95 * s, 0).rotation.x = PI;
+    const blob = noInk(mesh(root, new THREE.CircleGeometry(1.4 * s, 16), MB('#1A1410', { transparent: true, opacity: .3, depthWrite: false }), 0, .02, 0, false)); blob.rotation.x = -PI / 2; blob.scale.y = 1.4;
+    return root;
+  }
+  // elephantAct(e, t, { walk:{from,to,t0,t1}, march:{cadence}, face, trunk:'sway'|'up'|'curl'|'down', expr:'neutral'|'happy'|'scared'|'sad', flap, y, tilt, lie })
+  function elephantAct(e, t, s = {}) {
+    const R = e.userData.rig, sd = e.userData.seed ?? (e.userData.seed = Math.random() * 0 + (e.id % 7));
+    let moving = false, steps = 0, yaw = typeof s.face === 'number' ? s.face : e.rotation.y;
+    if (s.walk) { const w = s.walk, u = clamp((t - w.t0) / (w.t1 - w.t0)); e.position.x = lerp(w.from[0], w.to[0], u); e.position.z = lerp(w.from[1], w.to[1], u); moving = t > w.t0 && t < w.t1; yaw = Math.atan2(w.to[0] - w.from[0], w.to[1] - w.from[1]); steps = Math.max(0, t - w.t0) * 1.1; }
+    if (s.march) { moving = true; steps = t * (s.march.cadence ?? 1.1) + sd; }
+    e.rotation.set(s.tilt || 0, yaw, s.lie ? 1.35 : 0); e.position.y = s.y ?? 0;
+    const ph = steps * PI * 2, A = moving ? .32 : 0;
+    R.legs.forEach((lg, i) => { lg.rotation.x = A * Math.sin(ph + (i === 0 || i === 3 ? 0 : PI)); });
+    R.body.position.y = 2.05 * (e.userData.sc || 1) + (moving ? .05 * Math.abs(Math.sin(ph)) : .02 * Math.sin(t * 1.3 + sd));
+    R.body.rotation.z = moving ? .03 * Math.sin(ph) : 0;
+    const flap = (s.flap ?? 1) * (.25 + .2 * Math.sin(t * 2.4 + sd)); R.ears.forEach(({ e: ee, sd: q }) => ee.rotation.y = q * flap);
+    const mode = s.trunk || 'sway'; R.trunk.forEach((g, i) => { let rx = 0, rz = 0;
+      if (mode === 'sway') { rx = .12 + .06 * Math.sin(t * 1.6 + i * .7 + sd); rz = .08 * Math.sin(t * 1.1 + i * .5 + sd); }
+      if (mode === 'up') { rx = -(.35 + i * .02) - .05 * Math.sin(t * 6 + i); }
+      if (mode === 'curl') { rx = .35 + i * .05; }
+      if (mode === 'down') rx = .03;
+      g.rotation.set(i === 0 ? rx * .6 + (mode === 'up' ? -.5 : .25) : rx, 0, rz); });
+    R.tail.rotation.z = .2 * Math.sin(t * 2.2 + sd); R.tail.rotation.x = .25;
+    const ex = s.expr || 'neutral'; R.eyes.forEach(({ eg, pu, br, sd: q }) => { const k = ex === 'scared' ? 1.35 : ex === 'sad' ? .85 : 1; eg.scale.setScalar(k); br.rotation.z = q * (ex === 'scared' ? .5 : ex === 'sad' ? -.45 : ex === 'happy' ? -.15 : 0); br.position.y = (ex === 'scared' ? .17 : .13) * (e.userData.sc || 1); pu.position.y = ex === 'sad' ? -.03 : 0; });
+    if (s.blink !== false && ((t * 1.3 + sd) % 3.1) < .12) R.eyes.forEach(({ eg }) => eg.scale.y = .1);
+  }
+  // ---------------------------------------------------------------- HORSE (S11; same build as the S10 carriage horse, with a rider seat)
+  function horse(o = {}) { o = { col: ['#6A4028', '#3A2A20', '#8A5A34', '#D8D0C4', '#5A4A40'][Math.floor(Math.random() * 0 + (o.seed || 0) % 5)], saddle: '#7A2A1E', ...o };
+    const g = new THREE.Group(), cm = M(o.col), dk = M('#1E1812'); const R = g.userData.rig = {};
+    const body = mesh(g, new THREE.IcosahedronGeometry(.55, 1), cm, 0, 1.35, 0); body.scale.set(.85, .82, 1.85);
+    const neck = mesh(g, new THREE.CylinderGeometry(.2, .3, 1.0, 7), cm, 0, 1.85, .95); neck.rotation.x = .65;
+    const head = mesh(g, new THREE.BoxGeometry(.3, .32, .72), cm, 0, 2.2, 1.42); head.rotation.x = .55;
+    mesh(g, new THREE.BoxGeometry(.06, .5, .9), dk, 0, 2.05, .85).rotation.x = .65;
+    for (const sd of [-1, 1]) { mesh(g, new THREE.ConeGeometry(.05, .16, 4), cm, sd * .1, 2.42, 1.3); mesh(g, new THREE.SphereGeometry(.035, 6, 4), MB('#0E0A08'), sd * .15, 2.27, 1.55, false); }
+    mesh(g, new THREE.ConeGeometry(.12, .8, 5), dk, 0, 1.25, -1.1).rotation.x = -2.6;
+    mesh(g, new THREE.BoxGeometry(.75, .12, .8), M(o.saddle), 0, 1.82, -.05);
+    R.legs = []; for (const [x, z] of [[-.24, .72], [.24, .72], [-.24, -.72], [.24, -.72]]) { const p = grp(g, x, 1.12, z); const lg = new THREE.CylinderGeometry(.08, .065, 1.0, 6); lg.translate(0, -.5, 0); mesh(p, lg, cm); mesh(p, new THREE.CylinderGeometry(.08, .09, .12, 6), dk, 0, -1.04, 0); R.legs.push(p); }
+    const blob = noInk(mesh(g, new THREE.CircleGeometry(.7, 14), MB('#1A1410', { transparent: true, opacity: .3, depthWrite: false }), 0, .02, 0, false)); blob.rotation.x = -PI / 2; blob.scale.y = 1.6;
+    return g; }
+  function horseAct(h, t, s = {}) { const R = h.userData.rig; let moving = !!s.march, steps = s.march ? t * (s.march.cadence ?? 1.6) : 0;
+    if (s.walk) { const w = s.walk, u = clamp((t - w.t0) / (w.t1 - w.t0)); h.position.x = lerp(w.from[0], w.to[0], u); h.position.z = lerp(w.from[1], w.to[1], u); moving = t > w.t0 && t < w.t1; h.rotation.y = Math.atan2(w.to[0] - w.from[0], w.to[1] - w.from[1]); steps = Math.max(0, t - w.t0) * 1.6; }
+    else if (typeof s.face === 'number') h.rotation.y = s.face; h.position.y = s.y ?? h.position.y;
+    R.legs.forEach((lg, k) => lg.rotation.x = (moving ? .5 : .04) * Math.sin(steps * PI * 2 + (k === 0 || k === 3 ? 0 : PI) + (moving ? 0 : t)) ); }
+  return { person, act, emu, emuAct, elephant, elephantAct, horse, horseAct, POSES, EXPR, keyAt };
 }

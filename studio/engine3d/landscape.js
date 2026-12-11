@@ -31,6 +31,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
   // distance to the nearest flat rect (0 inside)
   const flatD = (x, z) => { let d = 1e9; for (const [x0, z0, x1, z1] of o.flat) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); d = Math.min(d, Math.hypot(dx, dz)); } return o.flat.length ? d : 1e9; };
   function height(x, z) {
+    if (o.heightFn) return o.heightFn(x, z, flatD(x, z));
     const fd = flatD(x, z), k = sstep(0, o.blend, fd);
     let h = (fbm(x * .011, z * .011) - .45) * o.hillAmp + (fbm(x * .045 + 3, z * .045) - .5) * 1.6 + sstep(120, 700, fd) * o.farRise * (.55 + .45 * fbm(x * .004 + 7, z * .004));
     h = Math.max(h, -1.2) * k;
@@ -44,7 +45,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
   // ---------------------------------------------------------------- terrain mesh (vertex colours by height/slope/zone)
   const G = new THREE.PlaneGeometry(o.size, o.size, o.seg, o.seg); G.rotateX(-PI / 2);
   const P = G.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i) + o.center[0], z = P.getZ(i) + o.center[1]; P.setXYZ(i, x, height(x, z), z); }
-  const geo = G.toNonIndexed(); geo.computeVertexNormals();
+  let geo; if (o.triplanar) { G.computeVertexNormals(); geo = G.toNonIndexed(); } else { geo = G.toNonIndexed(); geo.computeVertexNormals(); }   // triplanar = realistic → smooth normals
   const pp = geo.attributes.position, nn = geo.attributes.normal, col = [];
   const C = c => new THREE.Color(c), PR = [C('#7E9A48'), C('#94A852'), C('#A8AE5E'), C('#6E8E42'), C('#B8A862')], MARSH = C('#5E7448'), MUD = C('#6A5A3E'), SAND = C('#D8C48E'), ROCK = C('#8A8270'), FAR = C('#7E9070');
   for (let t = 0; t < pp.count; t += 3) {   // one colour per face (flat, painterly patches)
@@ -64,6 +65,22 @@ export function makeLandscape(THREE, core, N, o = {}) {
   if (o.groundTex) { // real photo ground (grass/soil) tiled every ~5 m; planar UVs in metres
     const uv = geo.attributes.uv; for (let i = 0; i < pp.count; i++) uv.setXY(i, pp.getX(i) / 5, pp.getZ(i) / 5); uv.needsUpdate = true;
     tm.map = o.groundTex.map; tm.normalMap = o.groundTex.normalMap; tm.roughnessMap = o.groundTex.roughnessMap; for (const k of ['map', 'normalMap', 'roughnessMap']) if (tm[k]) tm[k].repeat.set(1, 1); tm.normalScale = new THREE.Vector2(1, 1); tm.userData.noToon = true; geo.computeVertexNormals(); }
+  if (o.triplanar) {   // S11: real mountains — triplanar photo grass / rock (steep) / snow (high), no stretching on cliffs
+    const T = o.triplanar; tm.vertexColors = false; tm.map = null; tm.normalMap = null; tm.roughnessMap = null; tm.flatShading = false; tm.color.set('#ffffff'); tm.userData.noToon = true;
+    tm.userData.uni = { tG: { value: T.grass }, tR: { value: T.rock }, tS: { value: T.snow }, sc: { value: new THREE.Vector3(...(T.scale || [6, 14, 9])) }, snowLine: { value: T.snowLine ?? 120 }, rockSlope: { value: T.rockSlope ?? .38 }, tint: { value: new THREE.Color(T.tint || '#ffffff') }, rtint: { value: new THREE.Color(T.rockTint || '#ffffff') } };
+    tm.onBeforeCompile = sh => { Object.assign(sh.uniforms, tm.userData.uni);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP; varying vec3 vWN; uniform sampler2D tG, tR, tS; uniform vec3 sc; uniform float snowLine, rockSlope; uniform vec3 tint; uniform vec3 rtint;
+vec3 tri(sampler2D t, float s, vec3 bw) { return texture2D(t, vWP.zy / s).rgb * bw.x + texture2D(t, vWP.xz / s).rgb * bw.y + texture2D(t, vWP.xy / s).rgb * bw.z; }`)
+      .replace('#include <map_fragment>', `{ vec3 n = normalize(vWN); vec3 bw = pow(abs(n), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+  float macro = texture2D(tG, vWP.xz / 260.0).g; float slope = 1.0 - n.y;
+  vec3 g = tri(tG, sc.x, bw) * mix(0.82, 1.18, macro * 1.6) * tint; vec3 r = mix(tri(tR, sc.y, bw), tri(tR, sc.y * 3.7, bw), 0.45) * rtint; vec3 sn = tri(tS, sc.z, bw) * 1.08;
+  float rk = smoothstep(rockSlope, rockSlope + 0.18, slope + (macro - 0.4) * 0.15);
+  float sk = smoothstep(snowLine - 12.0, snowLine + 12.0, vWP.y + (macro - 0.4) * 40.0) * (1.0 - smoothstep(0.62, 0.85, slope));
+  vec3 c = mix(g, r, rk); c = mix(c, sn, sk); diffuseColor.rgb *= c; }`); };
+    tm.customProgramCacheKey = () => 'tri3';
+  }
   const terrain = noInk(new THREE.Mesh(geo, tm)); terrain.receiveShadow = true; g.add(terrain);
   const out = { group: g, y: height, terrain, update: () => {} };
 

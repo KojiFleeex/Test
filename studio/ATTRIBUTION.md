@@ -76,3 +76,8 @@ SFX: synthesized (engine/sfx2.py, new 'whistle').
 ## Photo textures (S10 v14+) — Poly Haven, CC0 (no attribution required, credited anyway)
 https://polyhaven.com — muddy_tracks, brown_mud_leaves_01, old_wood_floor, brown_planks_07, dark_wooden_planks, brick_wall_001, damaged_plaster, stone_wall, large_sandstone_blocks, roof_slates_02, tarred_gravel, sparse_grass, leafy_grass, gravel_floor, coast_sand_01, mud_forest (1k JPG, re-encoded) in studio/assets/textures/.
 HDRI: kloofendal_48d_partly_cloudy_puresky (Poly Haven, CC0) — studio/assets/hdri/sky_partly_cloudy_2k.hdr
+
+## S11 "The General Who Brought Elephants Over the Alps"
+- Music: "Epic Orchestral Adventure Theme" by humanoide9000 — CC BY 4.0 — https://freesound.org/people/humanoide9000/sounds/674139 (looped with a crossfade, EQ'd, ducked under the voice)
+- HDRIs (Poly Haven, CC0): kloofendal_overcast_puresky, qwantani_sunrise_puresky, kloofendal_28d_misty_puresky, qwantani_night_puresky, qwantani_dusk_2_puresky
+- Photo textures (Poly Haven, CC0): gray_rocks, rock_face, snow_02, forrest_ground_01, aerial_grass_rock (+ S10 set)
