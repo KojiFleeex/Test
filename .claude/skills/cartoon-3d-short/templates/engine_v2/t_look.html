@@ -1,0 +1,23 @@
+<!--#importmap-->
+<body style="margin:0"><script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { Look, makeRenderer, mat, shadows } from "/v2/look.js";
+import { makePost } from "/v2/post.js";
+const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h"), preset = q.get("look") || "day";
+const r = makeRenderer(); r.setSize(W, H); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.2, 3000);
+const look = new Look(r, preset).attach(scene);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat("#5f8f3a")); g.rotation.x = -Math.PI / 2; scene.add(g);
+const box = new THREE.Mesh(new RoundedBoxGeometry(3, 4, 3, 4, 0.15), mat("#b9a38a")); box.position.set(-2, 2, 0); scene.add(box);
+const roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2, 4), mat("#c0392b")); roof.position.set(-2, 5, 0); roof.rotation.y = Math.PI / 4; scene.add(roof);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 48, 24), mat("#d9b23a", { rough: 0.35, metal: 0.6 })); ball.position.set(1.5, 0.8, 1.5); scene.add(ball);
+for (let i = 0; i < 30; i++) { const t = new THREE.Mesh(new THREE.ConeGeometry(1.2, 4, 8), mat("#2f6b35")); t.position.set(Math.sin(i * 7.1) * 40, 2, -20 - (i * 9.7 % 80)); scene.add(t); }
+shadows(scene);
+cam.position.set(7, 3, 12); cam.lookAt(-1, 2.5, 0);
+const post = makePost(r, scene, cam, look, W, H);
+look.update(cam, new THREE.Vector3(0, 0, 0), 25);
+post.update({ focus: 9, bokeh: 0 });
+post.render();
+window.__done = true;
+</script>

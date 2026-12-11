@@ -1,0 +1,103 @@
+---
+name: cartoon-3d-short
+description: Make a ~55-70 s vertical cartoon story short - 2D bean-head stick-figure characters in a lush, softly lit 3D game-engine-style world (PBR + sky light + soft shadows + AO, rolling terrain with dense grass, detailed bevelled buildings and vehicles, drone/FPV camera flights with motion blur, no hard cuts) rendered with three.js inside Remotion. v2 (2026-12) replaces the v1 toon/ink look. Use when the user asks for a history/science story short with cartoon characters in 3D, "like the bridge video", "like those Segment-Zero-style shorts", or says "use the cartoon short skill".
+---
+
+# Cartoon 3D story short - v2 "soft game-engine" look
+
+v2 was built 2026-12-11 after measuring two new reference shorts (snow railway loop, war-cart army) against v1.
+Measured gap (`scripts/lookcheck.py`, references vs the v1 look):
+
+| metric | new refs | v1 | meaning |
+|---|---|---|---|
+| luma mean | .48 | .37 | v1 too dark |
+| saturation | .36 | .46 | v1 over-saturated paint |
+| shadow blue-red | +.056 | +.005 | v1 shadows brown, refs lavender/blue |
+| micro detail | 7.9 | 4.9 | v1 blocky, refs grass/bevels/textures |
+| camera hold | 15-24 % | ~80 % | v1 static, refs fly constantly |
+| hard cuts | 0 | some | refs: every change is a camera flight |
+
+So v2 changes the RENDER CORE (`templates/v2/`) and keeps the script formula, voice, sound and QA of v1.
+v1 (`templates/bridge/`, toon + ink) stays available for the flat "storybook" look if the user asks for it.
+
+Rules that still apply (user):
+- English voice, one steady tone; jokes are researched real facts; no captions unless asked.
+- Mix: music +3 dB, SFX -6 dB, voice unchanged. Final 2K vertical 1440x2560 (`--scale 1.3333`).
+- Story, characters and voice are always OUR OWN. Reference videos are private study material: never upload them,
+  never copy their scripts/characters/shots, never say a channel name in voice-over or description.
+- Save after every step. "Just do it" once the script is approved.
+
+## Modules (`templates/v2/`, plain three.js r170 ES modules - same code in harness and Remotion)
+| file | what | key API |
+|---|---|---|
+| `look.js` | sky dome (gradient + sun + fbm clouds), sun with SOFT VSM shadows fitted to the camera focus, IBL env map baked from our own sky, exp fog (aerial perspective), presets `day golden snow overcast night interior` | `new Look(renderer,'day').attach(scene)`, `look.apply({sunEl:8})`, `look.update(cam, focus, radius, t)`, `look.addLamp(parent,pos)`, `mat(color,{rough,metal})`, `shadows(obj)` |
+| `post.js` | N8AO ambient occlusion → DOF → camera motion blur (depth reprojection) → god rays + bloom → AgX → split-tone grade → vignette. **No world ink.** | `makePost(renderer,scene,cam,look,w,h)`, `post.update({focus,range,bokeh,prevVP,mb})` |
+| `camera.js` | continuous camera language: `hold` (always creeps), `move` (outExpo burst), `flyThrough(Path)` (FPV, banks into turns), `drone`, `follow` (analytic lag), `orbit`, `whipPan`, `crane`, `dollyZoom`, `sequence` (blended hand-overs, no dead stops), `withShake`, `auditRig` | `sequence([{f:0,rig},{f:90,rig,blend:20}])`, `applyCam`, `vpAt` |
+| `terrain.js` | FBM hills, flattened stages (`flat`), carved roads/rails/dirt tracks (`paths`, optional fences), biomes `meadow farmland snow desert`, per-pixel field/snow/rock texturing, dense wind-swayed grass (sector areas in front of the lens), soft trees (pine/broadleaf/snowpine/poplar, `points` for hand placement), far ridges | `makeTerrain` → `{group, heightAt, normalAt, pathAt, inFlat}`, `scatterGrass(ter,{area:{x,z,r,angle,spread}}).update(t)`, `scatterTrees`, `makeRidges({look}).update(cam)`, `scatterRocks` |
+| `props.js` | bevelled, detailed assets (instanced masonry, planks, rivets): `stoneWall tower gate house cabin tunnelPortal track locomotive railCar cart kitchen lantern barrel crate fence bench`; helpers `rbox M rng shadowAll` | `locomotive().userData.animate(t,speed)` (+`headlampPos`, `smokeOrigin`), `tunnelPortal().userData.lampPositions` (local: add the object's transform), `house/cabin({lit}).userData.setLit(k)`, `track().userData.railTop` |
+| `rig2d.js` | 2D puppet characters on lit camera-facing cards with silhouette shadows: 2-bone IK, curved tapered limbs, analytic springs (anticipation, overshoot, hat/hair lag), walk/run with planted feet, 13 actions (`idle walk run talk point shrug cheer facepalm shock sit hold push climb`), 8 emotions, blinks, eye darts, talk flaps; outfits overalls/plaid/armour/tunic/suit/tshirt, hats, hair, beard | `new Puppet(spec)`; per frame FIRST `p.update(cam, look.sunDir())` THEN `p.pose(t,{action,emotion,actionStart,prev,talk,lookAt,speed,dist,heading,turn})`; `p.anchor('handA')` for props |
+| `engine.js` | renderer + scene + look + post + story → `renderFrame(f)` | `createEngine(canvas, story, {w,h})` |
+| `remotion/V2Short.tsx` | Remotion composition: plain canvas, `delayRender` per frame | see file header |
+
+All animation is a pure function of the frame (Remotion renders out of order). Seed every random.
+
+## Pipeline
+1. **Topic + facts** (`SCRIPT.md`, sources on top) - one surprising true story with a physical cause → effect.
+2. **Script** ~3.7 words/s, 55-70 s: hook paradox → setting → 3-6 escalation beats → "You see," mechanism with an
+   everyday analogy → ironic payoff (see `references/STYLE_BIBLE.md`).
+3. **Voice** `voice.wav` + word timings `words.json` (hand-fixed) + per-frame loudness for mouth flaps
+   (`python3 scripts/voice_env.py voice.wav talk.json`).
+4. **Shot plan = camera plan.** Write `src/stories/<name>.js` (copy `templates/v2/stories/demo.js`):
+   - one continuous `sequence()` for the whole short - **no hard cuts**. Place changes are camera flights:
+     fly through a gate/tunnel/window, follow the moving object (train, cart, arrow) to the next subject,
+     rise-and-drop over a wall, whip pan (8-14 f) with motion blur.
+   - Speed budget (reference): hold <1.5 px/f only ~20 % of frames, slow creep ~20 %, fast (>12 px/f) ~30-40 %,
+     push-in on ~40 % of frames, 2-4 camera moves per 10 s, ~60 % of moves peak in their first third (`outExpo`).
+   - Check with `auditRig(rig, 0, frames, camera)` before rendering anything.
+   - Every visual reaction lands 0-3 frames before its word.
+5. **World**: `makeTerrain` + `props.js` builders + `scatterGrass/Trees` where the camera actually looks.
+   Low camera heights (0.4-1.6 m) through grass for character shots; 15-40 m drone passes for establishing.
+   One light preset per beat via `lookAt(f)` (day → golden → night for the explanation, like the refs).
+6. **Characters**: one `Puppet` per role; drive `pose(t,{action,emotion,talk,lookAt,actionStart})` from the word
+   timeline. Gestures land on the punch word with anticipation 3-5 f before.
+7. **Look check + self-correction loop** (mandatory, max 4 rounds per shot):
+   1. Reference frames or mp4s in `refs/` (user supplies them; private, git-ignored).
+   2. Render 1 still per shot (`harness/run_seq.sh` on the story page, or `npx remotion still`).
+   3. `python3 scripts/lookcheck.py --ref refs/* --ours out/<name>/stills/*.png` → numbers + concrete knobs.
+   4. `python3 scripts/sbs_sheet.py out.jpg --ours ... --ref ...` and LOOK at it (Read tool / eyes skill).
+   5. Apply the knobs (`look.apply`, preset values, AO, grade, prop density), re-render, repeat until lookcheck
+      passes AND the side-by-side looks right. Report the final table (ref / ours / status) to the user.
+   6. Motion: render the whole short at 0.5 scale, `python3 scripts/motion_profile.py ours.mp4` vs the refs;
+      fix the camera plan if hold % > 30 or fast % < 20.
+8. **Sound** (unchanged from v1, `templates/audio/`): event table → synthesized SFX + original score, ducked.
+9. **Final render** 2K, mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, deep visual audit, deliver.
+
+## Look recipe (why v2 looks expensive - keep these when tuning)
+- **Light = sun + sky.** Warm sun (#fff1dc day, #ffbe7a golden), camera-relative `relAz` ~35° (front-3/4 key)
+  for character shots, backlight (`relAz` 140-160) for golden drama; IBL from our own sky makes shade blue.
+- **Soft shadows** (VSM radius 7-14) + **AO** (N8AO radius ~2 m outdoors, ~0.9 m interiors) ground everything.
+- **No world ink lines.** Edges come from bevels (RoundedBox / extrude bevel), AO and shadow, not from outlines.
+  Only the 2D characters carry their own thin ink.
+- **Aerial perspective**: fog colour = horizon colour, density .004-.008; far ridges fade into the sky.
+- **Moderate saturation** (refs .36): richness comes from light, texture and detail, not from paint.
+- **Detail density**: grass blades in every low shot, planks/stones/rivets on every asset, props in foreground.
+- **Bloom** only on HDR sources (sun disc, lamps, windows at night), god rays at golden/snow.
+- **Motion blur** on all fast moves (strength .5 = 180° shutter) - sells speed, hides aliasing.
+- **DOF** only on close-ups/medium shots (focus on the eyes); establishing shots and flights stay sharp.
+
+## Reference numbers (measured 2026-12-11)
+- Colour (top 60 % of frame): YAVG 116-122/255, YLOW 57, YHIGH 181-187, SATAVG 17-22 (ffmpeg signalstats).
+- lookcheck medians: Y .48, p10 .18, p90 .75, sat .36, shadow_cool +.056, hi_warm +.083, detail 7.9, sky .48.
+- Motion: hold 15-24 %, creep 17-20 %, fast 29-41 %, median 5.5-7.8 px/f (1080 w), max 91-113,
+  moves 1.7-3.6 per 10 s, zoom-in frames 27-53 %, hard cuts 0.
+
+## Gotchas
+- GPU-less renders need ANGLE/SwiftShader (`--gl=angle`); expect seconds per frame there. On a GPU box it is fast.
+- Remotion renders frames out of order: no state carried between frames. Springs/lag = analytic functions of t.
+- Motion blur needs the PREVIOUS camera: `vpAt(rig, f-1, camera)` - never cache the last rendered frame.
+- VSM shadow light-bleed on thin overhangs: raise `normalBias` or lower `shadowSoft` for that shot.
+- The env map re-bakes only when the preset changes (look.apply) - cheap, but not per frame.
+- Grass counts explode render time: scatter only inside the camera's view corridor (area param).
+- v1 disk rules still apply: render with TEMP/TMP on a big drive; delete `remotion-webpack-bundle-*` when done.
+- v1 readability traps still apply (two-rope swings, period-correct flags, no cut-off foreground blobs,
+  rails crossing legs not torsos).

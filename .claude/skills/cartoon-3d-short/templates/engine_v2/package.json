@@ -1,0 +1,6 @@
+{
+  "name": "cartoon-short-engine-v2",
+  "private": true,
+  "description": "v2 render core (three.js) + headless test harness. Copy v2/ into your Remotion project's src/.",
+  "dependencies": { "three": "0.170.0", "postprocessing": "6.36.4", "n8ao": "1.9.4", "simplex-noise": "4.0.3" }
+}
