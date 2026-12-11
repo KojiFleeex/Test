@@ -42,3 +42,21 @@ Format pro Eintrag:
 - Größte Hebel laut Abschluss-Bewerter: Kontaktschatten unter JEDER Figur/Prop sichtbar machen; satter Kobalt-Himmel,
   Dunst nur auf Fernbergen; dichtes Set-Dressing ohne sichtbare Asset-Wiederholung; Dialog-Beats mit 3-5 Figuren auf
   Augenhöhe; Neben-Bewegung aller Figuren; kurzes Settle (hold) auf jeder Pointe (Ziel hold ~24 %).
+
+## 2026-12-11 – Pisa v2: echte 3D-Low-Poly-Figuren + Licht (Nutzer: "die Figuren sind 2D, wir hatten doch unsere 3D low poly Figuren")
+- Nutzer-Regel: **Standard-Cast = 3D-Low-Poly (`cast3d.js`/`char3d.js`)**, keine 2D-Karten mehr (rig2d nur noch auf Wunsch).
+- `char3d.js` (aus Branch keen-davinci, studio/engine3d) + `charanim.js` nach v2 kopiert; `cast3d.js` = Brücke mit der
+  rig2d-API -> Story-Umstieg = 1 Import-Zeile. Neue Hüte `beanie`, `hardhat`. envMapIntensity .55 (sonst Schattenseite schwarz).
+- Ohne `heading` drehen sich 3D-Figuren 3/4 zur Kamera (2D-Karten schauten immer in die Linse - sonst Rücken/Profil).
+- 3D-Figuren sind kleiner/schmaler als Karten: Zäune/Props verdecken sie -> Stellplätze prüfen (Bauer hinter Zaun).
+- Gegenlicht nachts: kleine warme Key-PointLight vor der Figur, sonst ist das Gesicht eine Silhouette.
+- Licht v2: Himmel kobalt (#1b58cc/#4a8be2), Sonne 32° (lange klare Schatten), shadowSoft 2.2, envI .62, fog .0009,
+  Bergringe hazeNear .25/hazeFar .55 -> Berge nicht mehr milchig (Abschluss-Bewerter Runde 4: "sky milky, mountains washed out").
+- motion_profile bei 540 px meldet schnelle Fahrten über kontrastreiche Steine als "cuts" (42) - per Frame-Paar prüfen:
+  es waren durchgehende Fahrten; am 2K-Endvideo messen.
+- Bewerter (frisch, Opus) mit 3D-Cast + neuem Licht: Licht 6 · Schatten 4 · Farbe 6 · Terrain 5 · Hintergrund 6 · Props 6 ·
+  Kamerafahrten 5 · Winkel 5 · Bewegung 6 · Figuren-Animation 4 (vorher 6/4/6/4/5/7/6/5/7/4 - Streuung ±1).
+  lookcheck ALL PASS (Encode: unsharp + milder curves + colorbalance rh -.04 bh +.03), motion 1 Sprung, -15 LUFS.
+- Offen laut Bewerter: Turm-Schlagschatten im Weitwinkel nicht lesbar (Schattenkamera-Radius zu klein für Totale ->
+  shadowRadius je Shot an Bildgröße koppeln), dunkle Frames 28 s / 31-32 s / Nacht-Grube, Posen-Wiederholung
+  (Arme-auf/T-Pose) -> pro Short eine Posenliste, jede Pose max. 2x; 61-64 s Standbild durch Orbit ersetzen.

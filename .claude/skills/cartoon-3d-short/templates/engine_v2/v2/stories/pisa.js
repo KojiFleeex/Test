@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { makeTerrain, scatterGrass, scatterTrees, scatterRocks, makeRidges } from "../terrain.js";
 import * as P from "../props.js";
-import { Puppet } from "../rig2d.js";
+import { Puppet } from "../cast3d.js";   // real 3D low-poly figures (was ../rig2d.js 2D cards)
 import { ease } from "../camera.js";
 import { LOOKS } from "../look.js";
 
@@ -223,9 +223,9 @@ export async function build({ scene, look, camera }) {
   scene.add(scatterTrees(ter, { kind: "broadleaf", count: 90, area: { x: 0, z: 0, r: 380 }, minDist: 12, seed: 6 }));
   scene.add(scatterTrees(ter, { kind: "poplar", points: [[-30, 22, 1.2], [26, -30, 1.15], [92, -48, 1.1], [52, 12, 1.1], [-34, 28, 1.05]], avoidFlat: false }));
   scene.add(scatterRocks(ter, { count: 40, area: { x: 0, z: 0, r: 150 }, color: "#a89f8f" }));
-  const ridges = makeRidges({ look, layers: 3, distance: 640, height: 110, color: "#5b7f6a", color2: "#9db4cc", snowLine: 2 }); scene.add(ridges);
+  const ridges = makeRidges({ look, layers: 3, distance: 640, height: 110, color: "#4f7a68", color2: "#7f9cc2", snowLine: 2, hazeNear: 0.25, hazeFar: 0.55, baseHaze: 0.6 }); scene.add(ridges);
   // green mid-ground hill band between the plain and the blue mountains (depth layering like the refs)
-  const hills = makeRidges({ look, layers: 1, distance: 300, height: 34, color: "#4f8a3a", color2: "#79a35e", snowLine: 9, seed: 9, sharp: 0.05 }); scene.add(hills);
+  const hills = makeRidges({ look, layers: 1, distance: 300, height: 34, color: "#4f8a3a", color2: "#79a35e", snowLine: 9, seed: 9, sharp: 0.05, hazeNear: 0.12, hazeFar: 0.3, baseHaze: 0.35 }); scene.add(hills);
   const grass = [
     scatterGrass(ter, { area: { x: 6, z: 24, r: 22 }, count: 160000, seed: 3 }),
     scatterGrass(ter, { area: { x: 24, z: 31, r: 16 }, count: 90000, seed: 4 }),
@@ -268,6 +268,8 @@ export async function build({ scene, look, camera }) {
     const ln2 = P.lantern({}); ln2.position.set(8.6, 2.4, 15.2); scene.add(ln2); lampAt(V(8.6, 2.95, 15.2), "#ffb45e", 40, 16); }
 
   const pitFill = new THREE.PointLight("#ffe2b8", 0, 14, 1.6); pitFill.position.set(0.5, -1.2, 12.4); scene.add(pitFill);
+  // warm key on the sponge kid at night (the post lantern sits behind him: without this his face is a silhouette)
+  const kidKey = new THREE.PointLight("#ffd2a0", 0, 9, 1.5); kidKey.position.set(9.4, 2.3, 19.6); scene.add(kidKey);
   // ---------------- cast
   const tun = (c, c2) => ({ kind: "tunic", color: c, color2: c2 });
   const bruno = new Puppet({ outfit: tun("#7b5a3a", "#5a3f28"), hair: { kind: "short", color: "#3a2a22" }, facial: "beard", seed: 11 });
@@ -335,8 +337,8 @@ export async function build({ scene, look, camera }) {
     [880, S([45, 1.5, 47], [22, 3, 22], 46, 0), "inOutSine", 8],
     [944, (f) => { const k = kidPos(0, f); return S([k[0] + 2.7, 1.0, k[2] + 2.4], [k[0] - 4, 3.0, k[2] - 4.5], 46, 0); }, "linear"],
     [994, S([31, 1.6, 41], [8, 16, 6], 48, -3), "inOutSine"],
-    [1008, S([22.6, 0.38, 32.2], [16, 2.6, 25.8], 44, 4), "outExpo"],
-    [1068, S([21.6, 0.42, 31.0], [16, 2.6, 25.8], 42, 5), "linear"],
+    [1008, S([22.0, 0.55, 31.8], [16.6, 2.2, 25.6], 44, 4), "outExpo"],
+    [1068, S([21.1, 0.6, 30.7], [16.6, 2.2, 25.6], 42, 5), "linear"],
     [1090, S([26, 6, 50], [0, 18, 0], 48, 0), "outExpo"],
     [1190, (f) => { const top = T.userData.storeyTop(Math.max(0, Math.floor(towerAt(f).built) - 1)); return S([top.x + 30, top.y * 0.75 + 4, top.z + 48], [top.x * 0.5, top.y * 0.62, 0], 48, 0); }, "inOutSine"],
     [1262, S([16, 26, 102], [-8, 25, 0], 44, 0), "outExpo"],
@@ -364,7 +366,7 @@ export async function build({ scene, look, camera }) {
   // ---------------- light per beat
   const NIGHT0 = 1358, NIGHT1 = 1640;
   // look-check round 2 (green targets): deeper darks, richer colour, warmer highlights
-  const DAYX = { relAz: undefined, sunAz: 38, sunEl: 40, envI: 0.7, fogDensity: 0.0011, shadowSoft: 3, bloom: { threshold: 1.3, intensity: 0.25 }, skyTop: "#2a66d0", skyHor: "#c6def6", fog: "#b9d3ee", sunColor: "#ffe0b8", sunI: 3.6, ao: { radius: 2.2, intensity: 3.8 },
+  const DAYX = { relAz: undefined, sunAz: 38, sunEl: 32, envI: 0.62, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
     grade: { sat: 1.14, contrast: 1.11, lift: [0.0, 0.0, 0.016], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
   const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
@@ -414,7 +416,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 80 * nk);
+      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 50 * nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
@@ -501,7 +503,7 @@ export async function build({ scene, look, camera }) {
         });
       }
       if (f >= 996 && f < 1075) {
-        show(farmer, 16.2, 0, 25.6);
+        show(farmer, 17.4, 0, 26.9);
         farmer.pose(t, { action: f < 1040 ? "talk" : "point", emotion: "angry", actionStart: f < 1040 ? 998 / 30 : 1040 / 30, talk: f < 1066 ? talkAt(f) * 1.1 : 0, lookAt: f < 1040 ? { x: 1, y: 0 } : { x: -1, y: 0.6 }, prev: { action: "talk", actionStart: 998 / 30 } });
         holdIn(fork, farmer, "handB", -0.1, -0.5, cam);
       }

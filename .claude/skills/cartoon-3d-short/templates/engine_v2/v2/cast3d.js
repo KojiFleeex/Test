@@ -1,0 +1,59 @@
+// cast3d.js - drop-in replacement for rig2d.js Puppet: the SAME story API (new Puppet(spec), .object, .update(cam, sunDir),
+// .pose(t, {action, emotion, actionStart, prev, talk, lookAt, speed, dist, heading}), .anchor('handA'|'handB', outV3))
+// but the figure is our REAL 3D low-poly character (char3d.js: faceted chibi, joint rig, geometric faces, mouth shapes).
+// Swap a story from 2D cards to 3D figures by changing one import:  import { Puppet } from "../cast3d.js";
+import * as THREE from "three";
+import { makeChar3D } from "./char3d.js";
+
+let C3 = null;
+const ACTION = { idle: "idle", walk: "idle", run: "idle", talk: "idle", point: "point", shrug: "shrug", cheer: "cheer",
+  facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think" };
+const EMOTION = { neutral: "neutral", happy: "happy", smug: "smug", angry: "angry", scared: "scared", surprised: "surprised",
+  sad: "sad", deadpan: "exhausted", shocked: "shocked", laugh: "laugh", determined: "determined", worried: "worried" };
+const HATS = { none: "none", cap: "cap", beanie: "beanie", helmet: "helm", hardhat: "hardhat", tophat: "top", conductor: "cap" };
+
+/** map a rig2d spec ({outfit:{kind,color,color2}, hat:{kind,color}, hair:{kind,color}, facial, height, seed, skin}) to char3d */
+function toPerson(sp) {
+  const of = sp.outfit || {}, kind = of.kind || "tunic", c1 = of.color || "#7b5a3a", c2 = of.color2 || "#5a3f28";
+  const o = { h: sp.height || 1.7, seed: sp.seed, skin: sp.skin || "#F1C39A", hat: HATS[sp.hat?.kind || "none"] || "none", hatCol: sp.hat?.color || "#8a6a3a",
+    hair: sp.hair?.color || "#4a3222", mustache: sp.facial === "mustache", beard: sp.facial === "beard", belt: "#4a3424", boots: "#3e2c20" };
+  if (kind === "overalls") Object.assign(o, { shirt: c2, pants: c1, apron: c1, sleeves: true });
+  else if (kind === "suit") Object.assign(o, { shirt: c1, pants: c1, collar: c2 });
+  else Object.assign(o, { shirt: c1, pants: c2 });   // tunic / plaid / armour / tshirt
+  if (sp.hair?.kind === "bald") o.hair = o.skin;
+  return o;
+}
+
+export class Puppet {
+  constructor(spec = {}) {
+    if (!C3) C3 = makeChar3D(THREE, {});
+    this.spec = spec;
+    this.object = C3.person(toPerson(spec));
+    this.object.traverse((m) => { if (m.isMesh && m.material?.isMeshStandardMaterial) m.material.envMapIntensity = 0.55; });   // v2 IBL fill
+    this.camYaw = 0; this.H = spec.height || 1.7;
+  }
+  /** keep the rig2d call order; 3D figures need no billboard - we only remember where the camera is */
+  update(cam) { const d = new THREE.Vector3(); cam.getWorldPosition(d); this.camYaw = Math.atan2(d.x - this.object.position.x, d.z - this.object.position.z); }
+  pose(t, s = {}) {
+    const action = s.action || "idle", start = s.actionStart ?? 0;
+    const cur = ACTION[action] || "idle", prev = s.prev ? (ACTION[s.prev.action] || "idle") : null;
+    const pose = prev ? [[s.prev.actionStart ?? 0, prev], [start, cur]] : [[start, cur]];
+    const moving = action === "walk" || action === "run";
+    const spec = { pose, expr: [[start, EMOTION[s.emotion] || "neutral"]], y: this.object.position.y };
+    // heading: given -> use it; otherwise turn 3/4 toward the camera (2D cards always faced the lens)
+    spec.face = s.heading ?? (this.camYaw + (this.spec.seed % 2 ? 0.35 : -0.35));
+    if (moving) { const stride = action === "run" ? 0.62 : 0.42; spec.march = { run: action === "run", cadence: Math.max(0.01, (s.dist ?? t * (s.speed || 1)) / stride) / Math.max(0.05, t) }; }
+    if ((s.talk || 0) > 0.06 || action === "talk") spec.talk = true;
+    if (s.lookAt) { const x = s.lookAt.x || 0, y = s.lookAt.y || 0; spec.gaze = (x > 0.3 ? "L" : x < -0.3 ? "R" : "") + (y > 0.3 ? "U" : y < -0.3 ? "D" : ""); }
+    if (action === "climb") spec.legs = "crouch";
+    if (action === "sit") spec.legs = "sit";
+    if (action === "cheer") spec.hop = { t0: start + 0.05, h: 0.1 };
+    if (action === "shock") spec.recoil = [start];
+    C3.act(this.object, t, spec);
+  }
+  /** world position of a hand (handA = character's right hand, handB = left) */
+  anchor(which = "handA", out = new THREE.Vector3()) {
+    const R = this.object.userData.rig, arm = which === "handB" ? R.armL : R.armR;
+    this.object.updateMatrixWorld(true); const h = arm.wr.children[0] || arm.wr; return h.getWorldPosition(out);
+  }
+}
