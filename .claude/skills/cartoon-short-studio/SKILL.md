@@ -79,6 +79,18 @@ a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-
   handK:1.4, footK:1.4, neckK:1.7, belly:0..1})` are the defaults: a long pear torso on stubby legs, ape arms, mitten hands,
   clown boots and a neck stalk. Vary them per character (tall thin sergeant = torsoK 1.8, round gunner = belly .8) so the
   silhouettes differ. The hat lags on hops and bobs while running; emus pigeon-bob their head while walking.
+- **REALISTIC WORLD + low-poly characters (user S10: "Figuren 3D low poly, aber in einer realistischen Welt")**:
+  - Textures: CC0 Poly Haven photo PBR in `studio/assets/textures` (hosts api.polyhaven.com + dl.polyhaven.org are allowed).
+    `const PT = await loadPhoto(THREE, names)` (`engine3d/phototex.js`, top-level await in world.js), then `PT.mat(name, {rx, ry, tint})`.
+    Use one GPU texture per image (clones share the Source). Leave the roughness map OFF by default (Poly Haven floors are glossy and mirror
+    the sky at grazing angles = white/blue streets) and get the wet look from puddles instead.
+  - Facades: `makeCity(..., { photo: { brick, plaster }, mats: { stone, roof } })` paints windows over a real photo wall.
+  - Sky: a CC0 HDRI (`assets/hdri`, RGBELoader) as `scene.background` (backgroundIntensity ~.55) AND the PMREM environment. Hide the
+    cartoon sky dome and clouds. Use NO ridge cones (they look like snowy mountains) and a natural grade (contrast ~1.06, saturation ~1.04).
+  - Outlines and toon shading on characters ONLY: traverse the set and set `userData.noOutline = true` and `material.userData.noToon = true`
+    (stylize.toonify respects noToon).
+  - Flicker from above = z-fighting: set `cam.near = .15` (not .01), keep decals ≥3 cm above the ground, and use polygonOffset on puddles.
+  - Never use Sprites over water or ground: the post passes render them as dark slabs.
 - **LANDSCAPE IN EVERY EPISODE (user S10: "von oben sieht man nur grün = nichts; immer flache Fläche ist langweilig")**:
   `makeLandscape(THREE, core, N, { flat: [[x0,z0,x1,z1],…], marsh, river, lake, farms, groves, windmills })`
   (`engine3d/landscape.js`) keeps the set areas flat and surrounds them with rolling hills rising toward the horizon,

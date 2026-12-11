@@ -230,6 +230,10 @@
     not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
     within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
 99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
+103. S10 realism pass (v14→v17): world realism 4 → 5.5 → 5 → 6, overall 6 → 6.5 → 6 → 7. The biggest single wins were the HDRI sky
+    and photo facades. The traps were glossy roughness maps on the ground (v16 regression), texture rotation swapping the repeat axes
+    (mud became 57 m × 0.6 m tiles), vertex colours lifted ×1.7 turning the prairie into desert, and mist sprites that rendered as dark slabs.
+    The open cartoon tells are reed billboards, glowing shop cards, plastic awnings and the plain railway car.
 102. S10 overnight polish (v6→v12): 8.0 → 7.3 (!) → 7.6 → 8.0 → 8.3 → 8.4 → 8.5. Landscape + city life first DROPPED the
     score because new keys added whips and clips. What made it work:
     (a) MEASURE the camera every round with a script that evaluates the real camPath + smoothing (scratchpad camcheck/cam.mjs):
