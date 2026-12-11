@@ -712,7 +712,7 @@ export function label(t0, pos, text, opts = {}) {
           let hw = sc * 4 * .44 / (dist * th * CAM.aspect), hh = sc * .3 / (dist * th);
           if (o.minH !== 0 && hh < (o.minH ?? .032)) { const k = (o.minH ?? .032) / hh; sc *= k; hw *= k; hh *= k; }   // S08 review: never a phone-unreadable label
           if (hw > .88) { const k = .88 / hw; sc *= k; hw *= k; hh *= k; }
-          q.x = clamp(q.x, -.92 + hw, .92 - hw); q.y = clamp(q.y, -.86 + hh, .9 - hh); p.copy(q.unproject(CAM)); } }
+          const mx = o.marginX ?? .92, by = o.band || [-.86, .9]; q.x = clamp(q.x, -mx + hw, mx - hw); q.y = clamp(q.y, by[0] + hh, by[1] - hh); /* S11: o.band = NDC y range, keeps labels out of the caption band */ p.copy(q.unproject(CAM)); } }
       pool.set(0, p, sc * 4, sc, (o.tilt || 0) + Math.sin(d * 10) * .04 * (1 - clamp(d / .4)), out); },
     hide() { pool.hide(); } }, o);
 }

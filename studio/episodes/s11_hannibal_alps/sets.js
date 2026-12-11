@@ -39,7 +39,7 @@ export function H(x, z) {
     const k = 1 - ss(4.5, 9, ad); const zone = ss(-140, -120, x) * (1 - ss(215, 245, x));
     // ledge cut into the mountainside: rising slope north, falling slope south, blending back into the natural massif within ~70 m
     const open = ss(40, 66, x) * (1 - ss(105, 135, x));   // the pass: an open saddle (wide view east), not a trench
-    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(.85, .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
+    const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(lerp(.85, 2.1, ss(-25, -8, x) * (1 - ss(28, 42, x))), .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
     const cw = (1 - ss(10, lerp(80, 140, open), ad)) * zone; h = lerp(h, sideC, cw);
     h = h * (1 - k * zone) + (py + fbm(x * .2, z * .2) * .25) * k * zone; }
   return h;
@@ -58,7 +58,7 @@ export function buildSets({ THREE, scene, core, PT }) {
 
   // ---------------------------------------------------------------- terrain (triplanar photo grass/rock/snow + procedural fields in Italy)
   const LS = makeLandscape(THREE, core, N, { size: 2100, seg: 560, center: [150, 60], heightFn: (x, z) => H(x, z), ridges: false, farms: 0, groves: 0, windmills: 0,
-    triplanar: { grass: PT.tex('leafy_grass'), rock: PT.tex('gray_rocks'), snow: PT.tex('snow_02'), scale: [5, 14, 9], snowLine: 120, rockSlope: .4, tint: '#AECB8E', rockTint: '#D0D0CC' } });
+    triplanar: { grass: PT.tex('leafy_grass'), rock: PT.tex('gray_rocks'), snow: PT.tex('snow_02'), scale: [5, 14, 9], snowLine: 120, rockSlope: .3, tint: '#AECB8E', rockTint: '#D0D0CC' } });
   world.add(LS.group);
   const TU = LS.terrain.material.userData.uni;
   TU.fieldsX = { value: 250 };
@@ -79,7 +79,7 @@ export function buildSets({ THREE, scene, core, PT }) {
   const WATERS = [];
   const water = (w, d, x, y, z, col, rep) => { const n = ripple.clone(); n.needsUpdate = true; n.repeat.set(rep, rep * d / w); const m = new THREE.MeshStandardMaterial({ color: col, roughness: .05, metalness: 0, envMapIntensity: 1.4, normalMap: n, normalScale: new THREE.Vector2(.5, .5) });
     const p = mesh(world, new THREE.PlaneGeometry(w, d), m, x, y, z, false); p.rotation.x = -PI / 2; p.receiveShadow = true; WATERS.push(n); return p; };
-  water(110, 1400, -175, -.6, 0, '#3E5A58', 8);           // Rhône
+  water(110, 1400, -175, -.6, 0, '#3E5A58', 2.5);           // Rhône
   water(3000, 1400, 150, -1.2, 1260, '#2E5A78', 60);       // sea
   water(900, 26, 450, 1.0, 150, '#3E5A58', 30);            // the Po (a flat ribbon across the plain)
 

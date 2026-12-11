@@ -60,11 +60,11 @@ scene.fog = new THREE.Fog('#B8C4D0', 600, 5200);
 // mood table per beat: sky index, sun dir (azimuth, elevation), sun colour/intensity, hemi, exposure, fog, grade
 const MOODS = [   // [start, mood, fade-in seconds before start]
   [0, { sky: 4, az: 2.3, el: .75, sc: '#FFF0DC', si: 2.9, hemi: .95, exp: 1.02, fog: '#B8CCE0', den: .0012, sat: 1.06, tint: [1.0, 1.0, 1.0] }, 0],      // crisp blue-sky Alps
-  [13.6, { sky: 1, az: 5.3, el: .32, sc: '#FFC890', si: 3.2, hemi: .85, exp: 1.0, fog: '#E0C8B0', den: .0010, sat: 1.08, tint: [1.05, 1.0, .94] }, 1.6], // sunrise Rhône (sun to the side)
+  [13.6, { sky: 1, az: 5.3, el: .32, sc: '#FFC890', si: 2.8, hemi: .75, exp: .82, fog: '#E0C8B0', den: .0010, sat: 1.08, tint: [1.05, 1.0, .94] }, 1.6], // sunrise Rhône (sun to the side)
   [23.4, { sky: 4, az: 2.3, el: .6, sc: '#FFF0DC', si: 2.6, hemi: .95, exp: 1.0, fog: '#B8C8DA', den: .0014, sat: 1.02, tint: [1.0, 1.0, 1.01] }, 1.4],   // high Alps
   [29.6, { sky: 2, az: 2.4, el: .5, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0024, sat: .94, tint: [.97, 1.0, 1.03] }, 1.4],   // snow squall
   [34.6, { sky: 3, az: 2.0, el: .5, sc: '#8AA0D8', si: .4, hemi: .22, exp: 1.0, fog: '#1E2638', den: .0020, sat: .92, tint: [.9, .96, 1.1] }, 2.4],     // night (fire lights the scene)
-  [40.6, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0011, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.0],  // golden sunrise on the pass, Italy below
+  [41.4, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0011, sat: 1.12, tint: [1.07, 1.0, .91] }, 2.2],  // golden sunrise on the pass, Italy below
   [47.6, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }, 1.6], // bright Italy
   [53.0, { sky: 1, az: 4.2, el: .18, sc: '#FFC090', si: 2.4, hemi: .65, exp: .98, fog: '#C8C4C8', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
 ];
@@ -96,6 +96,7 @@ const shieldGeo = new THREE.CylinderGeometry(.42, .42, .06, 14); shieldGeo.rotat
 SOLD.forEach((c, i) => { const sh = new THREE.Mesh(shieldGeo, new THREE.MeshStandardMaterial({ color: i % 2 ? '#B8893A' : '#7A2A2A', metalness: .4, roughness: .45 })); c.userData.rig.armL.wr.add(sh); sh.position.set(.05, -.15, .12); sh.castShadow = true;
   const sp = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 2.4, 5), new THREE.MeshStandardMaterial({ color: '#6A4A30' })); c.userData.rig.armR.wr.add(sp); sp.position.set(0, -.1, .05); });
 const amph = SETS.AMPH;
+const ROCKW = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 2), SETS.halves[0].material); ROCKW.scale.set(1.12, 1.1, 1.15); ROCKW.position.set(0, 2.2, 0); ROCKW.castShadow = ROCKW.receiveShadow = true; SETS.ROCKG.add(ROCKW);
 const BAN = ['carth', 'carth', 'rome', 'rome'].map(k => { const b = SETS.banner(k); scene.add(b); b.visible = false; return b; });
 
 // ================= the marching army: 420 instanced low-poly soldiers (vertex colours, merged) =================
@@ -103,13 +104,13 @@ const LITE = (() => { const parts = [], col = (g, c) => { const cc = new THREE.C
   const ad = (g, c, x, y, z, rx = 0, rz = 0) => { g = g.toNonIndexed(); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z); g.deleteAttribute('uv'); parts.push(col(g, c)); };
   for (const x of [-.1, .1]) ad(new THREE.CylinderGeometry(.07, .06, .75, 5), '#4A3A2A', x, .38, 0);
   ad(new THREE.CylinderGeometry(.2, .26, .75, 7), '#E0D6C4', 0, 1.1, 0); ad(new THREE.IcosahedronGeometry(.2, 1), '#D8A07A', 0, 1.65, 0);
-  ad(new THREE.SphereGeometry(.22, 8, 4, 0, TAU, 0, PI / 2), '#A8803A', 0, 1.7, 0); ad(new THREE.CylinderGeometry(.34, .34, .05, 10), '#8A2A2A', -.26, 1.05, .1, 0, PI / 2);
+  ad(new THREE.SphereGeometry(.22, 8, 4, 0, TAU, 0, PI / 2), '#A8803A', 0, 1.7, 0); ad(new THREE.CylinderGeometry(.34, .34, .05, 10), '#C89A4A', -.26, 1.05, .1, 0, PI / 2);
   ad(new THREE.CylinderGeometry(.018, .018, 2.3, 4), '#6A4A30', .25, 1.4, .05); ad(new THREE.ConeGeometry(.04, .16, 4), '#C8C0B0', .25, 2.6, .05);
   return mergeGeometries(parts); })();
 const ARMY_N = 420;
 const ARMY = new THREE.InstancedMesh(LITE, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9 }), ARMY_N); ARMY.castShadow = true; ARMY.receiveShadow = true; ARMY.frustumCulled = false; ARMY.userData.noOutline = false; scene.add(ARMY);
 { const c = new THREE.Color(); for (let i = 0; i < ARMY_N; i++) { c.setHSL(.07 + (i % 7) * .01, .15, .75 + (i % 5) * .05); ARMY.setColorAt(i, c); } ARMY.instanceColor.needsUpdate = true; }
-const _c = new THREE.Color(), ROMC = new THREE.Color('#E86A5A'), CARC = Array.from({ length: 7 }, (_, i) => new THREE.Color().setHSL(.07 + i * .01, .15, .75 + (i % 5) * .05)); const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3();
+const _c = new THREE.Color(), ROMC = new THREE.Color('#F07060'), CARC = Array.from({ length: 7 }, (_, i) => new THREE.Color().setHSL(.07 + i * .01, .15, .75 + (i % 5) * .05)); const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3();
 function army(t, mode, n = ARMY_N) {
   for (let i = 0; i < ARMY_N; i++) { let x, z, yaw = PI / 2, show = i < n, y;
     const lane = (i % 3) - 1, row = Math.floor(i / 3), bob = .05 * Math.abs(Math.sin(t * 6 + i));
@@ -138,58 +139,66 @@ const onPath = (x, dz = 0) => V(x, GY(x, PZ(x) + dz), PZ(x) + dz);
 function rider(c, h, t, spec) { h.updateMatrixWorld(true); const p = h.localToWorld(V(0, 1.72, -.05)); c.position.set(p.x, 0, p.z); act(c, t, { legs: 'wide', ...spec, y: p.y - .85, face: h.rotation.y }); }
 
 // ================= labels / FX =================
-const L = (t0, p, text, o = {}) => VFX.label(t0, p, text, { ss: 10, size: 1.0, dur: 1.3, color: '#FFE14A', ...o });
-L(K.two - .1, V(...P(10, 9, -2)), '218 BC', { size: 1.3, dur: 2.2, color: '#FFFFFF' });
+const L = (t0, p, text, o = {}) => VFX.label(t0, p, text, { ss: 10, size: 1.0, dur: 1.5, color: '#FFE14A', ...o, band: [.4, .78], marginX: .83 });
+L(K.two - .1, V(...P(10, 9, -2)), '218 BC', { size: 1.3, dur: 2.2, color: '#FFE14A' });
 L(K.hannibal, V(...P(34, 4.2, 0)), 'HANNIBAL', { size: 1.1, dur: 1.6 });
-L(K.sea - .3, V(60, 2, 640), 'ROME RULES THE SEA', { size: 1.3, dur: 1.6, color: '#FFFFFF' });
-L(K.rhone - .1, V(-175, 8, 0), 'RHÔNE', { size: 1.2, dur: 1.2, color: '#FFFFFF' });
+L(K.sea - .3, V(60, 2, 640), 'ROME RULES THE SEA', { size: 1.3, dur: 1.2, color: '#FFE14A' });
+L(K.rhone - .1, V(-175, 8, 0), 'RHÔNE', { size: 1.2, dur: 1.2, color: '#FFE14A' });
 L(K.refuse, V(-218, 6.2, -12), 'NOPE!', { size: 1.0, dur: 1.2, color: '#FF5A2A', tilt: -.08 });
 L(K.dirt - .1, V(-190, 6.5, -6), 'FAKE GROUND', { size: .8, dur: 1.6 });
-L(K.alps - .05 + (K.then - K.alps) + .6, V(...P(-30, 18, -10)), 'THE ALPS', { size: 1.3, dur: 1.4, color: '#FFFFFF' });
+L(K.alps - .05 + (K.then - K.alps) + .6, V(...P(-30, 18, -10)), 'THE ALPS', { size: 1.3, dur: 1.4, color: '#FFE14A' });
 L(K.vinegar - .05, V(...P(35, 3.6, 1.5)), 'VINEGAR', { size: .9, dur: 1.0 });
 L(K.cracked, V(...P(36, 5.2, 0)), 'CRACK!', { size: 1.2, dur: .8, color: '#FF9A3A', tilt: .1 });
-L(K.italy - .2, V(250, 28, 0), 'ITALY', { size: 1.5, dur: 1.6, color: '#FFFFFF' });
+L(K.italy - .2, V(250, 28, 0), 'ITALY', { size: 1.5, dur: 1.6, color: '#FFE14A' });
 L(K.half - .1, V(...P(176, 9, 0)), '−HALF THE ARMY', { size: .8, dur: 1.4, color: '#FF7A6A' });
 L(K.fifteen - .1, V(BATTLE[0] + 10, GY(BATTLE[0], BATTLE[2]) + 12, BATTLE[2] - 14), '15 YEARS IN ITALY', { size: .75, dur: 1.6 });
-L(K.legend2 + .2, V(WINTER[0] + 2.5, GY(WINTER[0], WINTER[2]) + 5.8, WINTER[2] + 3.5), 'SURUS', { size: .8, dur: .75, color: '#FFFFFF' });
+L(K.legend2 + .2, V(WINTER[0] + 2.5, GY(WINTER[0], WINTER[2]) + 5.8, WINTER[2] + 3.5), 'SURUS', { size: .8, dur: .75, color: '#FFE14A' });
 L(K.one + .1, V(WINTER[0] + 1, GY(WINTER[0], WINTER[2]) + 7, WINTER[2]), '1 SURVIVOR', { size: 1.0, dur: 1.4 });
-VFX.ambient('snow', new THREE.Box3(V(-25, PY(-25) - 10, -20), V(40, PY(40) + 30, 40)), { n: 3000, t0: K.snow - .8, t1: K.after - .5 });
-VFX.ambient('snow', new THREE.Box3(V(WINTER[0] - 40, 0, WINTER[2] - 40), V(WINTER[0] + 40, 30, WINTER[2] + 40)), { n: 1200, t0: K.and - .3, t1: DUR });
+VFX.ambient('snow', new THREE.Box3(V(-25, PY(-25) - 10, -20), V(40, PY(40) + 30, 40)), { n: 3000, w: .03, t0: K.snow - .8, t1: K.after - .5 });
+VFX.ambient('snow', new THREE.Box3(V(WINTER[0] - 40, GY(WINTER[0], WINTER[2]) - 5, WINTER[2] - 40), V(WINTER[0] + 40, GY(WINTER[0], WINTER[2]) + 30, WINTER[2] + 40)), { n: 2000, w: .03, t0: K.stayed, t1: DUR });
 VFX.ambient('embers', new THREE.Box3(V(ROCK[0] - 5, PY(ROCK[0]), PZ(ROCK[0])), V(ROCK[0] - 2, PY(ROCK[0]) + 6, PZ(ROCK[0]) + 4)), { n: 90, t0: K.when - .2, t1: K.after + .5 });
+VFX.cartoonSmoke(K.slipped - .2, V(...P(12, .3, 4)), { n: 7, size: .35, spread: 1.5, dur: .5, life: 1.0, fill: '#FFFFFF', shade: '#C8D0DC' });
 VFX.cartoonSmoke(K.cracked + .02, V(...P(36, 2.5, 1)), { n: 8, size: .4, spread: 2.5, dur: .3, life: 1.0, fill: '#C8C0B0', shade: '#8A847C' });
 VFX.steamPuffs(K.vinegar, K.cracked, V(...P(36, 2.6, 1.8)), { mode: 'head', width: 1.2, size: .45, period: .2, life: 1.2, fill: '#F0F0F0', shade: '#B8BCC4' });
+[K.beat, K.again1, K.again2].forEach((tb, b) => VFX.cartoonSmoke(tb, V(BATTLE[0] + 9, GY(BATTLE[0] + 9, BATTLE[2] - 14 + b * 9) + .6, BATTLE[2] - 14 + b * 9), { n: 9, size: .9, spread: 6, dur: .4, life: 1.4, fill: '#D8C8A0', shade: '#A89870' }));
 SETS.VILL.forEach((p, i) => { if (i % 3 === 0) VFX.steamPuffs(0, DUR, p, { mode: 'head', width: .5, size: .6, period: .6, life: 2.4, fill: '#E0DCD6', shade: '#A8A29C' }); });
 for (let k = 0; k < 4; k++) VFX.cartoonSmoke(K.rolling + .3 + k * .35, V(-5 + k * 3, PY(-5) + 2, PZ(-5) + 2), { n: 5, size: .35, spread: 2, dur: .25, life: .8, fill: '#B8B0A0', shade: '#8A847C' });
 
 // ================= ONE CAMERA =================
-function camPath(keys) {
-  const Pc = new THREE.CatmullRomCurve3(keys.map(k => V(...k[1])), false, 'centripetal'), Lk = new THREE.CatmullRomCurve3(keys.map(k => V(...k[2])), false, 'centripetal'), n = keys.length - 1;
+function camPath(keys) {   // S11: interpolate look DIRECTION + log-distance, not look points (far/near targets averaged into the ground)
+  const D = keys.map(k => V(...k[2]).sub(V(...k[1]))), LD = D.map(d => Math.log(Math.max(1, d.length())));
+  const Pc = new THREE.CatmullRomCurve3(keys.map(k => V(...k[1])), false, 'centripetal'), Dc = new THREE.CatmullRomCurve3(D.map(d => d.clone().normalize().multiplyScalar(10)), false, 'centripetal'), n = keys.length - 1;
   return t => { let i = 0; while (i < n - 1 && t >= keys[i + 1][0]) i++; let u = clamp((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
     const smu = u * u * (3 - 2 * u); u = i === 0 ? 2 * u * u - u * u * u : i === n - 1 ? u + u * u - u * u * u : lerp(u, smu, .35);
-    const f = (i + u) / n; return { p: Pc.getPoint(f), l: Lk.getPoint(f), fov: lerp(keys[i][3], keys[i + 1][3], u) }; };
+    const f = (i + u) / n, p = Pc.getPoint(f), dir = Dc.getPoint(f).normalize(), dist = Math.exp(lerp(LD[i], LD[i + 1], u));
+    return { p, l: p.clone().addScaledVector(dir, dist), dir, dist, fov: lerp(keys[i][3], keys[i + 1][3], u) }; };
 }
+
 const CAM = camPath([
   [0, P(30, 7, 12), P(-30, -2, 14), 46],
   [K.elephants, P(21, 3.2, 6.5), P(10, 2.6, -1), 44],
   [K.alps, P(27, 6, 13), P(-20, 4, 6), 46],
   
   [K.hannibal, P(37.5, 3.0, 3.6), P(34, 2.7, 0), 38],
-  [K.behind, P(40, 7, 11), P(34, 3, 0), 46],
-  [(K.behind + K.sea) / 2, P(44, 45, 35), [38, 5, 160], 50],
+  [K.behind, P(40, 5, 9), P(35.3, 3, 0), 44],
+  [K.behind + 1.2, P(46, 38, 30), [40, 10, 200], 50],
   [K.sea, [40, 135, 60], [40, 0, 640], 50],
-  [K.mountains - .4, [-20, 150, 60], [-140, 60, -40], 52],
+  [(K.sea + K.mountains - .4) / 2, [10, 150, 70], [300, 60, 40], 52],
+  [K.mountains - .4, [-20, 150, 60], [22, 160, -300], 52],
   [K.first + .15, [-100, 90, 38], [-175, 0, 0], 50],
   [K.rhone + .6, [-192, 24, -40], [-215, 0, -12], 50],
   [K.refuse, G(-206, 3.4, -28), G(-219, 2.6, -13), 46],
   [K.boats + .3, G(-204, 3.6, -26), G(-215, 2.2, -9), 46],
   [K.rafts, [-186, 10, -32], [-196, 1, -4], 50],
   [K.thought, [-180, 3.6, -16], [-186, 2.4, -6], 42],
+  [K.land + .2, [-168, 12, -24], [-120, 25, 0], 48],
   [K.then + .2, [-130, 35, -20], [-90, 15, 0], 50],
   [K.narrow + .4, P(-44, 6, 15), P(-10, 7, 2), 46],
-  [K.rockslides, P(-17, 3, 7.5), P(-6, 10, -14), 54],
+  [K.rockslides, P(-19, 6.5, 11), P(-6, 10, -14), 54],
   [K.above, P(-10, 2.4, 6), [-4, PY(-4) + 13, PZ(-4) - 15], 54],
   [K.snow, P(2, 3, 9), P(10, 1.6, 0), 48],
-  [K.slipped, P(17.5, -1, 15), P(12, -1.5, 8), 50],
+  [K.slipped - .7, P(5.5, 2.2, 7.4), P(16, -2, 9), 50],
+  [K.cliffs + .1, P(6.5, 2.6, 8.4), P(16, -4, 12), 52],
   [K.when, P(25, 3.2, 9.5), P(35, 2.3, 0), 46],
   [K.fire, P(27.5, 2.3, 9), P(32.6, 1.3, 2.5), 42],
   [K.vinegar, P(31, 2.7, 10.5), P(35.2, 2.0, 3.5), 44],
@@ -204,8 +213,9 @@ const CAM = camPath([
   [K.romans + .5, G(312, 4.5, 14), G(303, 2, -8), 48],
   [K.stayed, G(315, 24, 36), G(328, 2, -20), 54],
   [K.eleph3, G(392, 4.4, 44), G(398, 1.6, 30), 48],
-  [K.one, G(407, 3.4, 39), G(401.5, 2.8, 30), 40],
-  [K.forgot, G(430, 34, 64), G(360, 4, 0), 52],
+  [K.one, G(407, 3.4, 39), G(401.5, 2.8, 31), 40],
+  [K.survived + .5, G(408, 5, 42), G(401.5, 3, 32), 44],
+  [K.forgot + .6, G(430, 34, 64), G(360, 4, 0), 52],
   [DUR, G(500, 150, 130), [40, 130, -40], 52],
 ]);
 
@@ -218,7 +228,8 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
   skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); skyMat.uniforms.gain.value = m(a.sky === 3 ? .3 : .62, b.sky === 3 ? .3 : .62);
   scene.environment = ENV[k < .5 ? a.sky : b.sky]; scene.environmentIntensity = m(a.sky === 3 ? .25 : .75, b.sky === 3 ? .25 : .75) * (a.sky === b.sky ? 1 : .3 + .7 * Math.abs(2 * k - 1));
-  const c = (() => { const acc = { p: V(0, 0, 0), l: V(0, 0, 0), fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.l.addScaledVector(s.l, w); acc.fov += s.fov * w; ws += w; } acc.p.multiplyScalar(1 / ws); acc.l.multiplyScalar(1 / ws); acc.fov /= ws; return acc; })();
+  const c = (() => { const acc = { p: V(0, 0, 0), d: V(0, 0, 0), ld: 0, fov: 0 }; let ws = 0; for (let j = -6; j <= 6; j++) { const dt = j * .1, w = Math.exp(-(dt * dt) / (2 * .3 * .3)), s = CAM(clamp(t + dt, 0, DUR)); acc.p.addScaledVector(s.p, w); acc.d.addScaledVector(s.dir, w); acc.ld += Math.log(s.dist) * w; acc.fov += s.fov * w; ws += w; }
+    acc.p.multiplyScalar(1 / ws); acc.fov /= ws; acc.l = acc.p.clone().addScaledVector(acc.d.normalize(), Math.exp(acc.ld / ws)); return acc; })();
   LOOK.copy(c.l);
   R.run(cam, () => R.state(c.p.toArray(), c.l.toArray(), c.fov), t, R.handheld(t + 3.1, R.DEFAULTS.handheld.amp * .5));
   const az = m(a.az, b.az), el = m(a.el, b.el), dist = cam.position.distanceTo(LOOK), half = clamp(dist * .8, 14, 160);
@@ -228,7 +239,7 @@ const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t)
   const u = core.grade.uniforms; renderer.toneMappingExposure = m(a.exp, b.exp); u.contrast.value = 1.06; u.sat.value = m(a.sat, b.sat); u.lift.value = 0; u.vignette.value = .2; u.tint.value.set(...a.tint.map((v, j) => m(v, b.tint[j]))); bloom.strength = .14; bloom.threshold = .95;
   const fogc = new THREE.Color(a.fog).lerp(new THREE.Color(b.fog), k); scene.fog.color.copy(fogc);
   // winter: snow line drops to the plains
-  SETS.TU.snowLine.value = t > K.and - .4 ? lerp(120, -12, ease(clamp((t - K.and + .4) / 1.2))) : (t > K.snow - .5 && t < K.after ? 66 : t > K.snow ? 82 : 120);
+  SETS.TU.snowLine.value = 120 - 52 * ease(clamp((t - K.snow + .8) / 1.6)) + 52 * ease(clamp((t - K.crossing) / 2.2)) - 132 * ease(clamp((t - K.stayed + .2) / 2.6));
   world(t);
   VFX.update(t, null);
   return { focus: clamp(dist, 3, 80), fx: { fog: { color: '#' + fogc.getHexString(), density: m(a.den, b.den) * (dist > 60 ? .6 : 1), start: 30, max: .5, skyFog: .0, sunColor: '#3A2A1A', sunPow: 8 }, dof: { farK: dist > 40 ? .04 : .25, nearK: 1.0, maxBlur: dist > 40 ? 3 : 8 } } };
@@ -241,7 +252,7 @@ function world(t) {
   SETS.fireLight.intensity = (60 + 12 * Math.sin(t * 17) + 8 * Math.sin(t * 29)) * nk; SETS.FIRE.visible = night || t > K.after;
   SETS.FLAMES.forEach((f, i) => { const fl = 1 + .25 * Math.sin(t * 13 + i * 2) + .15 * Math.sin(t * 23 + i); f.scale.set(.7, night ? fl * .75 * Math.max(.05, nk) : .01, .7); f.material.blending = THREE.AdditiveBlending; f.material.opacity = .75; f.rotation.y = t * (1 + i * .3); f.visible = night; });
   // rock + crack
-  const cr = t > K.cracked; SETS.crack.visible = false; SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (.62 + u * 1.9); h.rotation.z = sdir * u * .35; });
+  const cr = t > K.cracked; SETS.crack.visible = false; ROCKW.visible = !cr; SETS.halves.forEach(h => h.visible = cr); SETS.halves.forEach((h, i) => { const sdir = i ? 1 : -1, u = ease(clamp((t - K.cracked) / .5)); h.position.x = sdir * (.62 + u * 1.9); h.rotation.z = sdir * u * .35; });
   SETS.ROCKG.visible = t > K.when - 2;
   // boulders roll off the north wall across the path and over the cliff
   SETS.BOULDERS.forEach((b, i) => { const t0 = K.rolling + .2 + i * .35, u = clamp((t - t0) / 1.6); const x = -6 + i * 3.2; const z0 = PZ(x) - 15, z1 = PZ(x) + 30; const z = lerp(z0, z1, u); const y = u <= 0 ? GY(x, z0) + 1.2 : GY(x, z) + 1.2 + (u > .45 ? -(u - .45) * 30 : 0);
@@ -262,6 +273,7 @@ function cast(t) {
     if (alpsB) { // Gauls on the wall top pushing boulders, soldiers ducking, one slipping off the cliff at "slipped"
       GAULS.forEach((g, i) => { const x = -7 + i * 3.4, z = PZ(x) - 15.5; g.position.set(x, 0, z); act(g, t, { pose: [[0, 'idle'], [K.rolling - .2, 'reach'], [K.above, 'cheer']], expr: [[0, 'smug'], [K.rolling, 'laugh']], y: GY(x, z), face: 0, legs: 'wide' }); });
       SOLD.slice(0, 6).forEach((c, i) => { const x = -10 + i * 2.6, p = onPath(x, (i % 2 ? .9 : -.9)); c.position.set(p.x, 0, p.z); act(c, t, { pose: t > K.rolling ? 'cover' : 'idle', expr: t > K.rolling ? 'scared' : 'determined', y: p.y, face: PI / 2, march: t < K.rolling ? { cadence: 1.8 } : null }); });
+      act(SOLD[5], t, { pose: t > K.slipped - .2 ? 'reach' : 'hold', expr: t > K.slipped - .2 ? 'shocked' : 'determined', y: onPath(10.4, 1.2).y, face: PI * .8 }); SOLD[5].position.set(10.4, 0, PZ(10.4) + 1.2);
       const sl = SOLD[6], u = clamp((t - K.slipped + .25) / 1.7), x = 12, z = PZ(x) + 3 + u * u * 14; sl.position.set(x, 0, z); act(sl, t, { pose: u > 0 ? 'flail' : 'hold', expr: u > 0 ? 'shocked' : 'worried', y: GY(x, z) + .15 + Math.abs(Math.sin(u * 9)) * .5 * u, face: PI / 2 + u * 2.5 }); sl.rotation.z = u * .9;
     }
   }
@@ -285,7 +297,7 @@ function cast(t) {
   if (near(t, K.after, K.worked)) {
     const hp = onPath(PASS[0], 0); HORSE.position.copy(hp); HORSE.visible = true; C3.horseAct(HORSE, t, { face: PI / 2 + .25, y: hp.y });
     rider(HANNIBAL, HORSE, t, { pose: [[0, 'hold'], [K.showed - .3, 'point']], expr: [[0, 'determined'], [K.green, 'proud']], look: V(400, 20, 0) });
-    SOLD.slice(0, 5).forEach((c, i) => { const p = onPath(PASS[0] - 3 - i * 1.4, (i % 2 ? 1.1 : -1.1)); c.position.set(p.x, 0, p.z); act(c, t, { pose: [[0, 'cover'], [K.green, i % 2 ? 'cheer' : 'pointL']], expr: [[0, 'exhausted'], [K.green, 'excited']], y: p.y, face: PI / 2 + (i - 2) * .2, hop: K.green + i * .1 }); });
+    SOLD.slice(0, 4).forEach((c, i) => { const p = onPath(PASS[0] + .5 + i * .9, [-2.4, 2.6, -3.6, 3.4][i]); c.position.set(p.x, 0, p.z); act(c, t, { pose: [[0, 'cover'], [K.green, i % 2 ? 'cheer' : 'pointL']], expr: [[0, 'exhausted'], [K.green, 'excited']], y: p.y, face: PI / 2 + (i - 2) * .2, hop: K.green + i * .1 }); });
     ELE.slice(0, 3).forEach((e, i) => { const p = onPath(PASS[0] - 10 - i * 7, 0); e.position.copy(p); C3.elephantAct(e, t, { face: PI / 2, trunk: t > K.green ? 'up' : 'sway', expr: t > K.green ? 'happy' : 'sad', y: p.y }); e.visible = true; });
   }
   // --- Italy: Romans flee, Carthaginians cheer

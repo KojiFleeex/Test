@@ -462,7 +462,7 @@ export function makeChar3D(THREE, core = {}) {
     for (const sd of [-1, 1]) { mesh(g, new THREE.ConeGeometry(.05, .16, 4), cm, sd * .1, 2.42, 1.3); mesh(g, new THREE.SphereGeometry(.035, 6, 4), MB('#0E0A08'), sd * .15, 2.27, 1.55, false); }
     mesh(g, new THREE.ConeGeometry(.12, .8, 5), dk, 0, 1.25, -1.1).rotation.x = -2.6;
     mesh(g, new THREE.BoxGeometry(.75, .12, .8), M(o.saddle), 0, 1.82, -.05);
-    R.legs = []; for (const [x, z] of [[-.24, .72], [.24, .72], [-.24, -.72], [.24, -.72]]) { const p = grp(g, x, 1.12, z); const lg = new THREE.CylinderGeometry(.08, .065, 1.0, 6); lg.translate(0, -.5, 0); mesh(p, lg, cm); mesh(p, new THREE.CylinderGeometry(.08, .09, .12, 6), dk, 0, -1.04, 0); R.legs.push(p); }
+    R.legs = []; for (const [x, z] of [[-.24, .72], [.24, .72], [-.24, -.72], [.24, -.72]]) { const p = grp(g, x, 1.12, z); const lg = new THREE.CylinderGeometry(.13, .1, 1.0, 7); lg.translate(0, -.5, 0); mesh(p, lg, cm); mesh(p, new THREE.CylinderGeometry(.08, .09, .12, 6), dk, 0, -1.04, 0); R.legs.push(p); }
     const blob = noInk(mesh(g, new THREE.CircleGeometry(.7, 14), MB('#1A1410', { transparent: true, opacity: .3, depthWrite: false }), 0, .02, 0, false)); blob.rotation.x = -PI / 2; blob.scale.y = 1.6;
     return g; }
   function horseAct(h, t, s = {}) { const R = h.userData.rig; let moving = !!s.march, steps = s.march ? t * (s.march.cadence ?? 1.6) : 0;
