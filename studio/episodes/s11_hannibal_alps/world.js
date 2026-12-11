@@ -64,9 +64,9 @@ const MOODS = [   // [start, mood, fade-in seconds before start]
   [23.4, { sky: 4, az: 2.3, el: .6, sc: '#FFF0DC', si: 2.6, hemi: .95, exp: 1.0, fog: '#B8C8DA', den: .0014, sat: 1.02, tint: [1.0, 1.0, 1.01] }, 1.4],   // high Alps
   [29.6, { sky: 2, az: 2.4, el: .5, sc: '#E8ECF0', si: 1.4, hemi: 1.0, exp: .98, fog: '#B8C0C8', den: .0024, sat: .94, tint: [.97, 1.0, 1.03] }, 1.4],   // snow squall
   [34.6, { sky: 3, az: 2.0, el: .5, sc: '#8AA0D8', si: .4, hemi: .22, exp: 1.0, fog: '#1E2638', den: .0020, sat: .92, tint: [.9, .96, 1.1] }, 2.4],     // night (fire lights the scene)
-  [41.8, { sky: 1, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0006, sat: 1.12, tint: [1.07, 1.0, .91] }, 3.2],  // golden sunrise on the pass, Italy below
+  [41.8, { sky: 4, az: .9, el: .22, sc: '#FFB878', si: 3.8, hemi: .85, exp: 1.06, fog: '#F0C8A0', den: .0006, sat: 1.12, tint: [1.07, 1.0, .91] }, 3.2],  // golden sunrise on the pass, Italy below
   [47.6, { sky: 4, az: 2.6, el: .85, sc: '#FFF2DC', si: 3.2, hemi: .9, exp: 1.04, fog: '#C4D4E8', den: .0009, sat: 1.08, tint: [1.02, 1.0, .97] }, 1.6], // bright Italy
-  [53.0, { sky: 0, con: 1.16, az: 4.2, el: .3, sc: '#FFE0C0', si: 1.8, hemi: .75, exp: .9, fog: '#A8B2C0', den: .0016, sat: .92, tint: [1.03, 1.0, .98] }, 1.6], // winter, low golden sun
+  [53.0, { sky: 4, con: 1.16, az: 4.2, el: .3, sc: '#FFE0C0', si: 1.8, hemi: .75, exp: .9, fog: '#A8B2C0', den: .0016, sat: .92, tint: [.95, .98, 1.06] }, 1.6], // winter, low golden sun
 ];
 const SKYROT = [1.2, 2.4, .6, 0, .5, 1.2];
 function moodAt(t) { let i = 0; while (i < MOODS.length - 1 && t >= MOODS[i + 1][0]) i++; if (i < MOODS.length - 1 && t < MOODS[i + 1][0] - MOODS[i + 1][2]) { /* hold */ } const nx = MOODS[Math.min(i + 1, MOODS.length - 1)];
@@ -132,7 +132,7 @@ function army(t, mode, n = ARMY_N) {
 
 // ================= state helpers =================
 const act = (c, t, spec) => { c.visible = true; C3.act(c, t, { talk: null, ...spec }); };
-function hideAll() { BAN.forEach(b => b.visible = false); for (const c of ALL) { c.visible = false; c.position.set(0, -50, 0); } ELE.forEach(e => { e.visible = false; }); HORSE.visible = false; amph.visible = false; }
+function hideAll() { SETS.HOUSES.forEach(h => h.visible = !(h.userData.vill < 2 && TNOW > K.and - .5)); BAN.forEach(b => b.visible = false); for (const c of ALL) { c.visible = false; c.position.set(0, -50, 0); } ELE.forEach(e => { e.visible = false; }); HORSE.visible = false; amph.visible = false; }
 const P = (x, dy = 0, dz = 0) => [x, PY(x) + dy, PZ(x) + dz];
 const G = (x, dy, z) => [x, GY(x, z) + dy, z];
 const onPath = (x, dz = 0) => V(x, GY(x, PZ(x) + dz), PZ(x) + dz);
@@ -155,7 +155,7 @@ L(K.fifteen - .1, V(BATTLE[0] + 10, GY(BATTLE[0], BATTLE[2]) + 12, BATTLE[2] - 1
 L(K.legend2 + .2, V(WINTER[0] + 2.5, GY(WINTER[0], WINTER[2]) + 5.8, WINTER[2] + 3.5), 'SURUS', { size: .8, dur: .75, color: '#FFE14A' });
 L(K.one + .1, V(WINTER[0] + 1, GY(WINTER[0], WINTER[2]) + 7, WINTER[2]), '1 SURVIVOR', { size: 1.0, dur: 1.4 });
 VFX.ambient('snow', new THREE.Box3(V(-25, PY(-25) - 10, -20), V(40, PY(40) + 30, 40)), { n: 3000, w: .045, t0: K.snow - .8, t1: K.after - .5 });
-VFX.ambient('snow', new THREE.Box3(V(BATTLE[0] - 30, GY(BATTLE[0], BATTLE[2]) - 5, BATTLE[2] - 40), V(BATTLE[0] + 60, GY(BATTLE[0], BATTLE[2]) + 35, BATTLE[2] + 50)), { n: 2500, w: .05, t0: K.stayed - 1.0, t1: K.and + 1 });
+VFX.ambient('snow', new THREE.Box3(V(BATTLE[0] - 30, GY(BATTLE[0], BATTLE[2]) - 5, BATTLE[2] - 40), V(BATTLE[0] + 60, GY(BATTLE[0], BATTLE[2]) + 35, BATTLE[2] + 50)), { n: 2500, w: .05, t0: K.fifteen - .3, t1: K.and + 1 });
 VFX.ambient('snow', new THREE.Box3(V(WINTER[0] - 40, GY(WINTER[0], WINTER[2]) - 5, WINTER[2] - 40), V(WINTER[0] + 40, GY(WINTER[0], WINTER[2]) + 30, WINTER[2] + 40)), { n: 3000, w: .05, t0: K.and - 1, t1: DUR });
 VFX.ambient('embers', new THREE.Box3(V(ROCK[0] - 5, PY(ROCK[0]), PZ(ROCK[0])), V(ROCK[0] - 2, PY(ROCK[0]) + 6, PZ(ROCK[0]) + 4)), { n: 90, t0: K.when - .2, t1: K.after + .5 });
 VFX.cartoonSmoke(K.slipped + .3, V(...P(12, -3, 9)), { n: 8, size: .5, spread: 2.5, dur: .6, life: 1.2, fill: '#E8E4DC', shade: '#A8A49C' });
@@ -194,9 +194,9 @@ const CAM = camPath([
   [K.rafts, [-186, 10, -32], [-196, 1, -4], 50],
   [K.thought, [-180, 3.6, -16], [-186, 2.4, -6], 42],
   [K.land + .2, [-172, 9, -22], [-182, 1.5, -4], 48],
-  [K.then + .4, [-128, 55, -24], P(-20, 5, 0), 50],
+  [K.then + .4, [-128, 68, -24], P(-20, 5, 0), 50],
   [K.narrow + .4, P(-44, 6, 15), P(-10, 7, 2), 46],
-  [K.rockslides, P(-12, 6, 7), P(-4, 5, -6), 54],
+  [K.rockslides, P(-15, 7.5, 10), P(-3, 6, -6), 56],
   [K.above, P(-10, 2.4, 6), [-4, PY(-4) + 13, PZ(-4) - 15], 54],
   [K.snow, P(2, 3, 9), P(10, 1.6, 0), 48],
   [K.slipped - .7, P(8, -3, 12.5), P(12.5, .5, 4), 52],
@@ -218,15 +218,15 @@ const CAM = camPath([
   [K.one, G(407, 3.4, 39), G(401.5, 2.8, 31), 40],
   [K.survived + .5, G(408, 5, 42), G(401.5, 3, 32), 44],
   [K.forgot + .6, G(414, 9, 52), G(398, 8, 22), 50],
-  [DUR - .8, G(450, 6.5, 54), [60, 95, -80], 46],
-  [DUR, G(452, 7, 55), [60, 95, -80], 46],
+  [DUR - .8, G(437, 5.5, 47), [60, 95, -80], 44],
+  [DUR, G(438, 6, 48), [60, 95, -80], 44],
 ]);
 
 // ================= the one shot =================
-let LOOK = V(0, 0, 0);
+let LOOK = V(0, 0, 0), TNOW = 0;
 const LOOKS_T = MOODS;
 const shots = [{ start: 0, cut: true, fx: 'exteriorDay', name: 'one', fn: (T, t) => {
-  hideAll(); SETS.update(t);
+  TNOW = t; hideAll(); SETS.update(t);
   // mood: HDRI cross-fade, sun, hemi, fog, grade
   const { a, b, k } = moodAt(t), m = (x, y) => lerp(x, y, k);
   skyMat.uniforms.A.value = HDR[a.sky]; skyMat.uniforms.B.value = HDR[b.sky]; skyMat.uniforms.k.value = k; skyMat.uniforms.rot.value = m(SKYROT[a.sky], SKYROT[b.sky]); const G0 = x => x === 3 ? .3 : x === 1 ? .5 : .62; skyMat.uniforms.gain.value = m(G0(a.sky), G0(b.sky));

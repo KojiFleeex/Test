@@ -11,7 +11,7 @@ import { makeLandscape } from '../../engine3d/landscape.js';
 
 export const PZ = x => 9 * Math.sin(x * .021);                       // path centre line (z) through the Alps
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-export const PY = x => x < -120 ? 0 : x < 60 ? 72 * ss(-120, 60, x) : x < 110 ? 72 : x < 220 ? 72 - 64 * ss(110, 220, x) : 8 - 6 * ss(220, 440, x);
+export const PY = x => x < -120 ? 0 : x < 60 ? 72 * ss(-120, 60, x) : x < 92 ? 72 : x < 160 ? 72 - 60 * ss(92, 160, x) : x < 220 ? 12 - 4 * ss(160, 220, x) : 8 - 6 * ss(220, 440, x);
 export const RX = z => -175 + 8 * Math.sin(z * .012);              // Rhône centre line (x as a function of z)
 export const PASS = [84, 72, PZ(84)], ROCK = [36, 0, PZ(36)], RAFT = [-175, 0, 0], BATTLE = [300, 0, -10], WINTER = [400, 0, 30];
 
@@ -38,7 +38,7 @@ export function H(x, z) {
   if (x > -140 && x < 250) { const pz = PZ(x), py = PY(x), d = z - pz, ad = Math.abs(d);
     const k = 1 - ss(4.5, 9, ad); const zone = ss(-140, -120, x) * (1 - ss(215, 245, x));
     // ledge cut into the mountainside: rising slope north, falling slope south, blending back into the natural massif within ~70 m
-    const open = ss(40, 66, x) * (1 - ss(105, 135, x));   // the pass: an open saddle (wide view east), not a trench
+    const open = ss(40, 66, x) * (1 - ss(96, 120, x));   // the pass: an open saddle (wide view east), not a trench
     const side = d < 0 ? py + Math.max(0, -d - 5) * lerp(1.5, .32, open) + fbm(x * .12, z * .12) * 4 : py - Math.max(0, d - 6) * lerp(lerp(.85, 3.6, ss(-25, -8, x) * (1 - ss(28, 42, x))), .28, open) - fbm(x * .1, z * .1) * 3; const sideC = Math.max(side, Math.min(py, 1));
     const cw = (1 - ss(10, lerp(80, 140, open), ad)) * zone; h = lerp(h, sideC, cw);
     h = h * (1 - k * zone) + (py + fbm(x * .2, z * .2) * .25) * k * zone; }
@@ -121,8 +121,8 @@ export function buildSets({ THREE, scene, core, PT }) {
     for (let k = 0; k < 10; k++) for (const sd of [-1, 1]) { const o = Cy(g, .05, .05, 5, darkWood, sd * 3.6, .4, -10 + k * 2.2, 4); o.rotation.z = sd * 1.1; } }
   // Italian villages (stone houses with terracotta roofs) + Roman camp
   const stoneM = PT.mat('stone_wall', { tint: '#E8DCC8' }), roofM = MS('#A8503A', { roughness: .8 });
-  const VILL = [];
-  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = v < 2 ? [165, 192][v] : 250 + r() * 380, cz = v < 2 ? [30, -25][v] : -120 + r() * 340; if (v >= 2 && Math.hypot(cx - WINTER[0], cz - WINTER[2]) < 260) continue; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g);
+  const VILL = []; const HOUSES = [];
+  for (let v = 0; v < 7; v++) { const r = rng(300 + v), cx = v < 2 ? [165, 192][v] : 250 + r() * 380, cz = v < 2 ? [30, -25][v] : -120 + r() * 340; if (v >= 2 && Math.hypot(cx - WINTER[0], cz - WINTER[2]) < 260) continue; for (let k = 0; k < 6 + Math.floor(r() * 6); k++) { const x = cx + (r() - .5) * 46, z = cz + (r() - .5) * 46; if (Math.abs(z - 150) < 20) continue; const w = 5 + r() * 4, d = 4 + r() * 3, h = 3 + r() * 2.5, y = H(x, z), g = new THREE.Group(); g.position.set(x, y - .3, z); g.rotation.y = r() * TAU; world.add(g); HOUSES.push(g); g.userData.vill = v;
       const b = Bx(g, w, h, d, stoneM, 0, h / 2, 0); TXw(b, 2.2); const rf = mesh(g, new THREE.CylinderGeometry(.01, Math.hypot(w, d) * .55, 2, 4, 1), roofM, 0, h + 1, 0); rf.rotation.y = PI / 4; rf.scale.set(w / Math.hypot(w, d) * 1.45, 1, d / Math.hypot(w, d) * 1.45); VILL.push(new THREE.Vector3(x + w * .3, y + h + 2, z)); } }
   // Roman camp tents near the battlefield
   for (let i = 0; i < 18; i++) { const r = rng(500 + i), x = BATTLE[0] + 40 + (i % 6) * 7, z = BATTLE[2] - 30 + Math.floor(i / 6) * 8, y = H(x, z); const t = mesh(world, new THREE.ConeGeometry(2.2, 2.6, 4), MS('#E8DCC0', { roughness: .9 }), x, y + 1.3, z); t.rotation.y = PI / 4; }
@@ -132,5 +132,5 @@ export function buildSets({ THREE, scene, core, PT }) {
   function banner(kind) { const g = new THREE.Group(); Cy(g, .05, .05, 5.5, darkWood, 0, 2.75, 0, 6); const f = mesh(g, new THREE.PlaneGeometry(1.4, 2.1, 6, 1), new THREE.MeshStandardMaterial({ map: BANNERS[kind], side: THREE.DoubleSide, roughness: .9 }), .7, 4.3, 0, false); Bx(g, 1.6, .06, .06, darkWood, .7, 5.4, 0); g.userData.cloth = f; return g; }
 
   function update(t) { N.update(t); LS.update(t); WATERS.forEach((n, i) => n.offset.set(t * (i === 0 ? .0 : .004), t * (i === 0 ? .03 : .003))); }
-  return { world, update, N, LS, H, TU, RAFTS, BOULDERS, ROCKG, halves, crack, FIRE, FLAMES, fireLight, AMPH, VILL, banner };
+  return { world, update, N, LS, H, TU, RAFTS, BOULDERS, ROCKG, halves, crack, FIRE, FLAMES, fireLight, AMPH, VILL, HOUSES, banner };
 }
