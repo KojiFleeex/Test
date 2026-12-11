@@ -239,9 +239,9 @@ const ThumbDown: React.FC<{s?: number}> = ({s = 1}) => (
 
 // long stone table seen from the front
 const LongTable: React.FC<{w?: number}> = ({w = 1600}) => (
-	<Svg w={w} h={300} vb={`0 0 ${w} 300`}>
-		<path d={`M60,120 V300 M${w - 60},120 V300`} stroke={INK} strokeWidth={60} />
-		<path d={`M60,120 V300 M${w - 60},120 V300`} stroke={STONE} strokeWidth={44} />
+	<Svg w={w} h={220} vb={`0 0 ${w} 220`}>
+		<path d={`M80,120 V214 M${w - 80},120 V214`} stroke={INK} strokeWidth={60} />
+		<path d={`M80,120 V214 M${w - 80},120 V214`} stroke={STONE} strokeWidth={44} />
 		<rect x={0} y={0} width={w} height={60} rx={10} fill={STONE} stroke={INK} strokeWidth={LW} />
 		<rect x={20} y={60} width={w - 40} height={80} fill="#B8B09E" stroke={INK} strokeWidth={LW} />
 	</Svg>
@@ -258,8 +258,8 @@ const Pot: React.FC<{w?: number}> = ({w = 300}) => (
 // Peloponnese / southern Greece cartoon map
 const GreeceMap: React.FC<{w?: number}> = ({w = 1240}) => {
 	const main = 'M-10,-10 H1010 V150 C950,160 900,172 864,204 C842,240 826,276 806,300 C790,270 776,236 756,212 C724,186 684,178 650,178 C616,178 592,186 580,198 L556,196 C530,176 470,166 410,166 C350,164 300,172 262,186 C226,174 160,154 100,154 C60,154 20,160 -10,166 Z';
-	const pelo = 'M560,192 C580,200 596,212 612,226 C632,246 652,262 684,282 L746,322 C724,338 694,332 672,318 L642,304 C628,324 632,362 650,402 C668,450 688,520 700,580 L722,642 C694,654 662,632 642,602 C616,562 592,524 572,512 C552,532 542,572 532,622 L516,684 C494,664 484,612 470,562 C456,522 440,504 420,504 C400,522 390,562 376,602 L356,644 C330,624 316,584 302,542 C286,482 252,432 232,382 C216,332 190,292 176,252 L150,216 C190,204 232,212 272,208 C332,194 402,204 452,198 C502,192 532,188 560,192 Z';
-	const kythera = 'M690,690 C700,676 726,676 730,690 C726,704 700,706 690,690 Z';
+	const pelo = 'M560,200 C600,215 625,240 650,262 C690,285 730,300 770,318 C750,340 700,338 668,326 C650,322 640,330 640,345 C650,400 680,450 700,510 C715,560 725,610 735,660 C705,680 670,660 655,620 C640,580 620,545 600,535 C580,545 570,590 560,630 C552,660 540,690 525,692 C500,690 495,650 490,610 C485,570 470,545 450,540 C428,545 418,580 405,620 C395,650 380,670 362,665 C335,640 315,600 300,560 C290,520 270,480 240,450 C210,420 180,400 175,370 C172,340 185,320 180,290 C175,260 165,235 160,215 C200,205 240,215 280,212 C340,206 400,210 460,205 C510,200 535,196 560,200 Z';
+	const kythera = 'M748,690 C758,676 784,676 788,690 C784,704 758,706 748,690 Z';
 	const lands = [main, pelo, kythera];
 	return (
 		<Svg w={w} h={w * 0.72} vb="0 0 1000 720">
@@ -270,10 +270,12 @@ const GreeceMap: React.FC<{w?: number}> = ({w = 1240}) => {
 				<rect x={0} y={0} width={1000} height={720} fill={SEA} />
 				{lands.map((d, i) => <path key={'s' + i} d={d} fill="none" stroke={INK} strokeWidth={14} />)}
 				{lands.map((d, i) => <path key={'f' + i} d={d} fill={LAND} />)}
-				{/* Laconia tinted */}
-				<path d="M600,330 C630,330 650,380 660,420 C672,470 690,540 700,590 L722,642 C694,654 662,632 642,602 C616,562 592,524 572,512 C552,532 542,572 532,622 L516,684 C494,664 484,612 480,572 C478,520 500,450 520,400 C540,360 570,330 600,330 Z" fill="#E09A6A" opacity={0.85} />
-				<path d="M600,330 C570,330 540,360 520,400 C500,450 478,520 480,572" fill="none" stroke={INK} strokeWidth={4} strokeDasharray="14 10" />
-				<path d="M600,330 C630,330 650,380 660,420" fill="none" stroke={INK} strokeWidth={4} strokeDasharray="14 10" />
+				{/* Laconia tinted (clipped to the land) */}
+				<defs><clipPath id="peloB"><path d={pelo} /></clipPath></defs>
+				<g clipPath="url(#peloB)">
+					<path d="M540,360 L800,360 L800,720 L470,720 L500,560 Z" fill="#E09A6A" />
+					<path d="M540,360 L500,560 L470,720" fill="none" stroke={INK} strokeWidth={4} strokeDasharray="14 10" />
+				</g>
 				{/* re-draw the coast on top of the tint */}
 				<path d={pelo} fill="none" stroke={INK} strokeWidth={7} />
 			</g>
@@ -403,7 +405,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		<BG>
 			<Word text="3" x={620} y={600} size={560} big color={RED} />
 			<Base x={1260} y={860}><EmptyBowl w={560} /></Base>
-			<Pop at={6} x={1290} y={640}><Word text="empty" x={0} y={0} size={70} /></Pop>
+			<Pop at={6} x={1260} y={560}><Word text="empty" x={0} y={0} size={70} /></Pop>
 			<T text="RULE 3: BE HUNGRY" y={130} size={110} />
 		</BG>
 	),
@@ -415,8 +417,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<Svg w={70} h={70} vb="0 0 70 70"><circle cx={35} cy={35} r={28} fill="#7FB069" stroke={INK} strokeWidth={6} /><circle cx={26} cy={26} r={6} fill="#fff" /></Svg>
 			</At>
 			<Base x={760} y={1030}><EmptyBowl w={260} /></Base>
-			<Label text="serving: one pea" x={1260} y={850} size={76} />
-			<At x={930} y={690} rot={-140}><Arrow w={200} /></At>
+			<Label text="serving: one pea" x={1240} y={830} size={76} />
+			<At x={960} y={640} rot={-136}><Arrow w={330} /></At>
 			<T text="DINNER" y={110} size={110} />
 		</BG>
 	),
@@ -437,13 +439,16 @@ export const SHOTS_B: Record<string, React.FC> = {
 	},
 	// KROG: "Krog already pro."
 	s02_1: () => {
-		const x = 820, y = 1660, h = 1520;
-		const [bx, by] = kp(x, y, h, 210, 300);
+		const x = 820, y = 1560, h = 1520;
+		const [bx, by] = kp(x, y, h, 250, 420);
 		const [tx] = kp(x, y, h, 612, 352);
 		return (
 			<BG>
-				<Base x={bx} y={by + 120} rot={-35}><Bread w={330} /></Base>
 				<Krog x={x} y={y} h={h} talk p={S({right: 'thumb', mouth: 'smirk', eyes: 'side'})} />
+				<Base x={bx} y={by + 40} rot={-60}><Bread w={360} /></Base>
+				<Layer>
+					<path d={`M${bx - 170},${by + 70} C${bx - 80},${by + 40} ${bx + 60},${by + 30} ${bx + 170},${by + 50} L${bx + 190},1090 L${bx - 190},1090 Z`} fill={RED} stroke={INK} strokeWidth={8} />
+				</Layer>
 				<Word text="PRO" x={Math.min(tx, 1640)} y={330} size={200} big color={GOLD} />
 			</BG>
 		);
@@ -455,7 +460,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<div style={{width: 720, height: 560, background: GOLD, border: `10px solid ${INK}`, borderRadius: 18, padding: 34, boxSizing: 'border-box'}}>
 					<div style={{width: '100%', height: '100%', background: '#CFE7F2', border: `8px solid ${INK}`, position: 'relative'}}>
 						<div style={{position: 'absolute', left: 90, top: 150}}><Baby w={420} /></div>
-						<div style={{position: 'absolute', left: 340, top: 40, transform: 'rotate(25deg)'}}><Rattle s={1.1} /></div>
+						<div style={{position: 'absolute', left: 330, top: 120, transform: 'rotate(30deg)'}}><Rattle s={1.1} /></div>
 					</div>
 				</div>
 			</At>
@@ -516,16 +521,15 @@ export const SHOTS_B: Record<string, React.FC> = {
 	// KROG: "Krog never caught. Krog just look innocent. Krog sweat."
 	s04_1: () => {
 		const x = 860, y = 1700, h = 1520;
-		const [mx, my] = kh(x, y, h, 356, 252);
-		const [sx, sy] = kh(x, y, h, 300, 140);
+				const [sx, sy] = kh(x, y, h, 300, 140);
 		return (
 			<BG>
 				<Base x={x + 470} y={1090} rot={50}><Bread w={300} /></Base>
 				<Krog x={x} y={y} h={h} talk p={S({right: 'hang', mouth: 'o', eyes: 'up'})} />
 				<At x={1600} y={560} rot={-30}><Bread w={240} /></At>
 				<At x={1600} y={380}><Svg w={140} h={120} vb="0 0 140 120"><path d="M20,10 V90 M70,0 V70 M120,10 V90" stroke={INK} strokeWidth={8} /></Svg></At>
-				<At x={mx - 420} y={my - 160}><Notes s={1.1} /></At>
-				<At x={mx - 560} y={my - 300}><Notes s={0.8} /></At>
+				<At x={330} y={470}><Notes s={1.1} /></At>
+				<At x={200} y={320}><Notes s={0.8} /></At>
 				<Pop at={118} x={sx - 60} y={sy + 20}><Sym kind="sweat" s={0.9} /></Pop>
 			</BG>
 		);
@@ -533,10 +537,10 @@ export const SHOTS_B: Record<string, React.FC> = {
 	// "Plutarch tells of a boy who stole a young fox"
 	s05_1: () => {
 		const h = 760, x = 760;
-		const [hx, hy] = rp(x, 1050, h, 205, 190);
+		const [hx, hy] = rp(x, 990, h, 205, 190);
 		return (
 			<BG>
-				<RX x={x} y={1050} h={h} r={{kind: 'historian', arm: 'out', mouth: 'smile', eyes: 'dot'}} />
+				<RX x={x} y={990} h={h} r={{kind: 'historian', arm: 'out', mouth: 'smile', eyes: 'dot'}} />
 				<Base x={960} y={1080}><Desk w={1040} /></Base>
 				<Base x={1220} y={790}><DoodleScroll w={460} /></Base>
 				<Base x={hx + 10} y={hy + 30} rot={25}><Quill h={220} /></Base>
@@ -563,8 +567,8 @@ export const SHOTS_B: Record<string, React.FC> = {
 				</Base>
 				<RX x={bx} y={1060} h={bh} r={{kind: 'spartanBoy', mouth: 'flat', eyes: 'dot'}} />
 				<At x={cx} y={cy}><ShakeLines w={440} h={300} /></At>
-				<At x={cx + 20} y={cy + 10}><ScratchMarks s={0.9} /></At>
-				<At x={bx + 260} y={560}><Sym kind="stars" s={0.8} /></At>
+				<At x={cx + 340} y={cy - 60}><ScratchMarks s={0.8} /></At>
+				<At x={bx + 300} y={430}><Sym kind="stars" s={0.8} /></At>
 			</BG>
 		);
 	},
@@ -585,7 +589,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<At x={fx + 360} y={fy + 300} rot={-8}>
 					<div style={{padding: '10px 24px', background: '#FFFDF4', border: `6px solid ${INK}`, borderRadius: 10, fontFamily: HAND, fontSize: 58, color: INK}}>not stolen</div>
 				</At>
-				<At x={fx - 280} y={fy + 60}><Sym kind="vein" s={0.8} /></At>
+				<At x={fx + 230} y={fy + 20}><Sym kind="vein" s={0.7} /></At>
 			</BG>
 		);
 	},
@@ -611,10 +615,10 @@ export const SHOTS_B: Record<string, React.FC> = {
 	s07_1: () => (
 		<BG>
 			{[300, 500, 700, 1220, 1420, 1620].map((x, i) => (
-				<RX key={x} x={x} y={900} h={340} r={{kind: 'spartanBoy', mouth: i % 2 ? 'o' : 'flat', eyes: 'dot', arm: i < 3 ? 'down' : 'down', flip: i >= 3}} />
+				<RX key={x} x={x} y={904} h={320} r={{kind: 'spartanBoy', mouth: i % 2 ? 'o' : 'flat', eyes: 'dot', arm: i < 3 ? 'down' : 'down', flip: i >= 3}} />
 			))}
 			<Base x={960} y={1060}><LongTable w={1680} /></Base>
-			<Base x={960} y={790}><Pot w={320} /></Base>
+			<Base x={960} y={852}><Pot w={300} /></Base>
 		</BG>
 	),
 	// "The famous black broth, made of pork, blood and vinegar."
@@ -678,8 +682,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					head={
 						<g>
 							<defs><clipPath id="sickB"><path d={HEAD_D} /></clipPath></defs>
-							<rect x={270} y={110} width={170} height={52} fill="#7FB069" opacity={0.75} clipPath="url(#sickB)" />
-							<path d="M300,128 V150 M324,122 V150 M352,120 V150 M380,122 V150 M404,128 V150" stroke="#4F7F3E" strokeWidth={4} clipPath="url(#sickB)" />
+							<rect x={260} y={100} width={190} height={200} fill="#7FB069" opacity={0.4} clipPath="url(#sickB)" />
 							<path d="M338,272 C334,300 344,318 360,318 C376,318 384,300 376,272 Z" fill="#E0457B" stroke={INK} strokeWidth={5} />
 							<path d="M357,280 V304" stroke="#B0305A" strokeWidth={3} />
 						</g>
@@ -708,13 +711,13 @@ export const SHOTS_B: Record<string, React.FC> = {
 		const w = 1240;
 		const mx = 960 - w / 2, my = 140;
 		const k = w / 1000;
-		const px = mx + 590 * k, py = my + 440 * k;
+		const px = mx + 600 * k, py = my + 440 * k;
 		return (
 			<BG>
 				<div style={{position: 'absolute', left: mx, top: my}}><GreeceMap w={w} /></div>
 				<Pop at={4} x={px} y={py + 10}><Pin s={1.2} /></Pop>
 				<Label text="LACONIA" x={px + 270} y={py - 40} size={84} />
-				<Label text="Sparta" x={px - 160} y={py - 70} size={60} />
+				<Label text="Sparta" x={px - 190} y={py - 70} size={60} />
 				<Pop at={106} x={px + 290} y={py + 110}><Word text="→ laconic" x={0} y={0} size={72} /></Pop>
 				<Label text="Greece" x={mx + 330 * k} y={my + 80 * k} size={64} />
 			</BG>
@@ -742,9 +745,9 @@ export const SHOTS_B: Record<string, React.FC> = {
 					}
 				/>
 				<RX x={1320} y={1070} h={600} r={{kind: 'athenian', mouth: 'scream', eyes: 'dot', arm: 'out', flip: true}} />
-				<At x={1440} y={250}>
-					<Bubble text="" w={760} tail="left">
-						<Scribble w={600} lines={5} />
+				<At x={1560} y={250}>
+					<Bubble text="" w={640} tail="left">
+						<Scribble w={520} lines={5} />
 					</Bubble>
 				</At>
 				<T text="TOO MANY WORDS" x={540} y={130} size={96} />
@@ -814,7 +817,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<div style={{position: 'absolute', left: 0, top: 160, width: 1300, textAlign: 'center', fontFamily: HAND, fontSize: 70, color: '#6B6B6B'}}>if I enter Laconia,</div>
 					<div style={{position: 'absolute', left: 0, top: 290, width: 1300, textAlign: 'center', fontFamily: HAND, fontSize: 130, color: INK}}>I WILL RAZE SPARTA</div>
 					<div style={{position: 'absolute', left: 180, top: 500}}><Fire s={1.1} /></div>
-					<div style={{position: 'absolute', left: 300, top: 600, fontFamily: HAND, fontSize: 60, color: INK}}>- Philip</div>
+					<div style={{position: 'absolute', left: 800, top: 570, fontFamily: HAND, fontSize: 60, color: INK}}>- Philip</div>
 				</div>
 			</At>
 		</BG>
@@ -853,7 +856,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				[1720, 160, 90, 6],
 				[220, 220, 100, -8],
 			].map(([x, y, s, r], i) => (
-				<Word key={i} text="?" x={x} y={y} size={s} rot={r} />
+				<Word key={i} text="?" x={x} y={y} size={s * 1.5} rot={r} big color="#FFD23F" />
 			))}
 		</BG>
 	),
@@ -914,9 +917,11 @@ export const SHOTS_B: Record<string, React.FC> = {
 	o01_2: () => (
 		<BG>
 			<Base x={820} y={1050}><Temple w={1000} /></Base>
-			<Word text="ARTEMIS ORTHIA" x={820} y={420} size={62} />
+			<At x={820} y={200}>
+				<div style={{padding: '12px 40px', background: '#E9C98F', border: `8px solid ${INK}`, borderRadius: 12, fontFamily: HAND, fontSize: 96, color: INK}}>ARTEMIS ORTHIA</div>
+			</At>
+			<Layer><path d="M620,250 L560,350 M1020,250 L1080,350" stroke={INK} strokeWidth={8} /></Layer>
 			<Base x={1560} y={1050}><Altar w={300} /></Base>
-			<T text="SANCTUARY" x={820} y={110} size={90} />
 		</BG>
 	),
 	// "boys were whipped at the altar to show they could take pain."
@@ -953,15 +958,17 @@ export const SHOTS_B: Record<string, React.FC> = {
 	},
 	// KROG: "Krog hide behind rock."
 	o02_2: () => {
-		const x = 900, y = 1100, h = 760;
+		const x = 900, y = 950, h = 640;
 		const [sx, sy] = kh(x, y, h, 420, 130);
 		return (
 			<BG>
-				<Krog x={x} y={y} h={h} p={S({eyes: 'side', brow: 'worried', mouth: 'frown'})} />
+				<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: 'ellipse(104px 130px at 948px 500px)'}}>
+					<Krog x={x} y={y} h={h} p={S({eyes: 'side', brow: 'worried', mouth: 'frown'})} />
+				</div>
 				<Base x={1470} y={1050} rot={-20}>
 					<Svg w={220} h={200} vb="0 0 220 200"><path d="M10,190 L60,10 C120,40 180,120 210,190 Z" fill={RED} stroke={INK} strokeWidth={LW} /></Svg>
 				</Base>
-				<Base x={960} y={1062}><BigRock w={1100} /></Base>
+				<Base x={960} y={1070}><BigRock w={1000} /></Base>
 				<Word text={'KROG\n(NOT HERE)'} x={960} y={880} size={84} />
 				<At x={sx + 30} y={sy - 20}><Sym kind="sweat" s={0.7} /></At>
 			</BG>
