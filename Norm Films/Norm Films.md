@@ -147,7 +147,7 @@ cd ../post && python3 sound.py && python3 captions.py && ./assemble.sh
 | `Pilot C v2 - Standbilder aller Szenen.jpg` | Testbilder aller 12 Szenen von v2 (vor der Leinen- und Blutlache-Korrektur) | Zwischenstand |
 | `Pilot C - Stimme Adam (final).mp3` | fertiges Voiceover von Pilot C (32,6 s, schneller Shorts-Schnitt) | vom Nutzer gewählt |
 
-Die Referenzvideos (Zack D. Films: *How Long Are Your Blood Vessels?*, *How Splinters Get Unstuck*, *How Stitches Work*) sind fremdes Material. Sie liegen absichtlich **nicht** im Repo. Ihre Analyse steht in Abschnitt 3.
+Die Referenzvideos (Zack D. Films: *How Long Are Your Blood Vessels?*, *How Splinters Get Unstuck*, *How Stitches Work*) liegen in `referenzen/` (vom Nutzer freigegeben). Ihre Analyse steht in Abschnitt 3.
 
 ### Titel-Stil (nach Zack D. Films / Zeck Felms)
 - Eine Frage, 3–7 Wörter, Title Case, **ein Emoji am Ende** (😳 🤔 😨 🧠).
