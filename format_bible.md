@@ -1,5 +1,7 @@
 # Format-Bible: 3D-Shorts mit schwarzem Humor (neuer Kanal)
 
+> Gesamter Wissensstand, Learnings und Pipeline: siehe [Norm Films.md](Norm%20Films.md).
+
 Stand: Interview vom 2026-12-11
 
 ## Kern
