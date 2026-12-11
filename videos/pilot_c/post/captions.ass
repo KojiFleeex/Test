@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,-1,0,0,0,100,100,0,0,1,5,4,2,60,60,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}If you wake
+Dialogue: 0,0:00:00.78,0:00:01.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}up on this
+Dialogue: 0,0:00:01.28,0:00:02.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}table in ancient
+Dialogue: 0,0:00:02.26,0:00:03.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&}Egypt{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.46,0:00:04.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}you're about to
+Dialogue: 0,0:00:04.04,0:00:05.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}lose your {\c&H003FD2FF&}brain{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.44,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}First
+Dialogue: 0,0:00:06.00,0:00:06.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}a long hook
+Dialogue: 0,0:00:06.64,0:00:07.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}goes up your
+Dialogue: 0,0:00:07.28,0:00:07.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&}nose{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.12,0:00:08.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It breaks through
+Dialogue: 0,0:00:08.72,0:00:09.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}a thin bone
+Dialogue: 0,0:00:09.98,0:00:10.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}and your brain
+Dialogue: 0,0:00:10.66,0:00:11.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}comes out in
+Dialogue: 0,0:00:11.46,0:00:11.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&}pieces{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.42,0:00:13.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then they throw
+Dialogue: 0,0:00:13.06,0:00:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}it away
+Dialogue: 0,0:00:14.04,0:00:14.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They thought it
+Dialogue: 0,0:00:14.60,0:00:15.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}was {\c&H003FD2FF&}useless{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.86,0:00:16.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next a cut
+Dialogue: 0,0:00:16.40,0:00:16.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}in your left
+Dialogue: 0,0:00:16.82,0:00:17.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}side
+Dialogue: 0,0:00:17.82,0:00:18.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Liver
+Dialogue: 0,0:00:18.34,0:00:18.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}lungs
+Dialogue: 0,0:00:19.24,0:00:19.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}stomach
+Dialogue: 0,0:00:19.64,0:00:20.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}and intestines
+Dialogue: 0,0:00:20.38,0:00:21.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}go into {\c&H003FD2FF&}jars{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.78,0:00:22.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The heart stays
+Dialogue: 0,0:00:23.02,0:00:23.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They believed it
+Dialogue: 0,0:00:23.66,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}did the {\c&H003FD2FF&}thinking{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.34,0:00:25.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you're buried
+Dialogue: 0,0:00:25.76,0:00:26.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}in natron
+Dialogue: 0,0:00:26.84,0:00:28.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}a natural salt
+Dialogue: 0,0:00:28.04,0:00:29.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}for 40 {\c&H003FD2FF&}days{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.58,0:00:30.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}70 days later
+Dialogue: 0,0:00:31.00,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}you're {\c&H003FD2FF&}done{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.60,0:00:33.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Norm left a
+Dialogue: 0,0:00:33.32,0:00:34.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}one-star {\c&H003FD2FF&}review{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.46,0:00:36.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Egypt still hasn't
+Dialogue: 0,0:00:36.58,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&}replied{\c&H00FFFFFF&}
