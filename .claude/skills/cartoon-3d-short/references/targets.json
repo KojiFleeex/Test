@@ -1,0 +1,76 @@
+{
+ "_note": "Medians measured 2026-12-11 from two private reference shorts (snow railway = snow, war-cart meadow = green). Numbers only, no images. Used by lookcheck.py --targets and motion checks.",
+ "look": {
+  "snow": {
+   "Y_mean": 0.5009,
+   "Y_p10": 0.1783,
+   "Y_p90": 0.7861,
+   "sat": 0.3419,
+   "shadow_cool": 0.1411,
+   "hi_warm": 0.0839,
+   "detail": 6.5311,
+   "ink": 5.2145,
+   "sky_blue": 0.4961
+  },
+  "green": {
+   "Y_mean": 0.4157,
+   "Y_p10": 0.1786,
+   "Y_p90": 0.726,
+   "sat": 0.3884,
+   "shadow_cool": 0.0011,
+   "hi_warm": 0.0772,
+   "detail": 8.96,
+   "ink": 9.8201,
+   "sky_blue": 0.4307
+  },
+  "all": {
+   "Y_mean": 0.4823,
+   "Y_p10": 0.1786,
+   "Y_p90": 0.7532,
+   "sat": 0.358,
+   "shadow_cool": 0.0564,
+   "hi_warm": 0.0826,
+   "detail": 7.917,
+   "ink": 7.2207,
+   "sky_blue": 0.4803
+  }
+ },
+ "motion": {
+  "snow": {
+   "frames": 1901,
+   "fps": 30.0,
+   "hold_pct": 15.5,
+   "slow_creep_pct": 16.7,
+   "fast_pct": 41.4,
+   "speed_p50": 7.84,
+   "speed_p90": 64.4,
+   "speed_max": 113.2,
+   "zoom_in_pct_frames": 26.7,
+   "zoom_p90": 0.807,
+   "n_cuts": 0,
+   "n_moves": 11,
+   "move_frames_p50": 143,
+   "move_peak_p50": 73.0,
+   "peak_in_first_third_pct": 63.6,
+   "moves_per_10s": 1.7
+  },
+  "green": {
+   "frames": 2004,
+   "fps": 30.0,
+   "hold_pct": 24.3,
+   "slow_creep_pct": 20.1,
+   "fast_pct": 29.0,
+   "speed_p50": 5.54,
+   "speed_p90": 20.7,
+   "speed_max": 90.7,
+   "zoom_in_pct_frames": 53.2,
+   "zoom_p90": 1.346,
+   "n_cuts": 0,
+   "n_moves": 24,
+   "move_frames_p50": 45,
+   "move_peak_p50": 20.85,
+   "peak_in_first_third_pct": 54.2,
+   "moves_per_10s": 3.6
+  }
+ }
+}

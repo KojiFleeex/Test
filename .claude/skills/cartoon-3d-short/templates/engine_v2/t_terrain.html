@@ -1,0 +1,67 @@
+<!--#importmap-->
+<body style="margin:0"><script type="module">
+import * as THREE from "three";
+import { Look, makeRenderer } from "/v2/look.js";
+import { makePost } from "/v2/post.js";
+import { makeTerrain, scatterGrass, scatterTrees, makeRidges, scatterRocks } from "/v2/terrain.js";
+const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h");
+const shot = q.get("shot") || "a", Q = +(q.get("q") || 1), T = +(q.get("t") || 0);
+const t0 = performance.now(), log = (m) => console.log(m, ((performance.now() - t0) / 1000).toFixed(1) + "s");
+const r = makeRenderer(); r.setSize(W, H); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 4000);
+let look, ter, focus, rad = 50, dof = { focus: 10, bokeh: 0 };
+const anim = [];
+
+if (shot === "a") {        // farmland drone shot down a straight road
+  const biome = q.get("biome") || "farmland";
+  look = new Look(r, "day").attach(scene); look.apply({ fogDensity: 0.0016 });
+  ter = makeTerrain({ biome, seed: 4, height: 30, size: 1400, seg: 420, paths: [{ points: [[0, 450], [0, -450]], width: 7, kind: "road", fence: { offset: 5 } }] });
+  scene.add(ter.group);
+  scene.add(scatterTrees(ter, { kind: "broadleaf", points: [[-10.5, 100, 1.9]] }));
+  scene.add(scatterTrees(ter, { kind: "broadleaf", count: 26, area: { x0: -380, z0: -380, x1: 380, z1: 40 }, minDist: 30, seed: 9 }));
+  scene.add(scatterTrees(ter, { kind: "poplar", count: 14, area: { x0: -300, z0: -380, x1: 300, z1: -60 }, minDist: 25, seed: 5 }));
+  const y0 = ter.heightAt(0, 165);
+  cam.fov = 55; cam.position.set(0.6, y0 + 25, 165); cam.lookAt(0, y0 + 9, 0);
+  if (q.get("close")) { const y1 = ter.heightAt(5, 112); cam.position.set(5, y1 + 2.2, 112); cam.lookAt(-6, y1 + 1, 96); }
+  focus = new THREE.Vector3(0, y0, 110); rad = 60;
+  scene.add(makeRidges({ look, layers: 3, distance: 900, height: 55, color: "#5f7f72", color2: "#7f95a8" }));
+} else if (shot === "b") { // grass-level meadow
+  const biome = q.get("biome") || "meadow";
+  look = new Look(r, "day").attach(scene); look.apply({ fogDensity: 0.0022 });
+  ter = makeTerrain({ biome, seed: 2, height: 36, paths: [{ points: [[3, 80], [1, 30], [-2, -10], [5, -60], [0, -130], [-12, -220]], width: 3.2, kind: "dirt" }] });
+  scene.add(ter.group);
+  const cz = 24, cx = 4.2, y0 = ter.heightAt(cx, cz);
+  const grass = scatterGrass(ter, { area: { x: cx, z: cz, r: 45, falloff: 2.0, r0: 0.3, angle: -Math.PI / 2 - 0.07, spread: 1.25 }, count: 220000 * Q, height: 0.42, fadeFar: 45 });
+  scene.add(grass); anim.push(grass);
+  scene.add(scatterTrees(ter, { kind: "broadleaf", count: 90, area: { x: 0, z: -110, r: 280 }, minDist: 12, seed: 3 }));
+  scene.add(scatterTrees(ter, { kind: "broadleaf", count: 14, area: { x: -40, z: -55, r: 18 }, minDist: 7, seed: 12, scale: [0.9, 1.3] }));
+  scene.add(scatterTrees(ter, { kind: "poplar", count: 10, area: [[30, -60], [60, -60], [60, -140], [30, -140]], minDist: 7, seed: 13 }));
+  scene.add(scatterTrees(ter, { kind: "broadleaf", points: [[-9, -6, 1.15]] }));
+  scene.add(scatterTrees(ter, { kind: "pine", count: 60, area: { x: -120, z: -240, r: 140 }, minDist: 9, seed: 8 }));
+  scene.add(scatterRocks(ter, { count: 30, area: { x: 0, z: -20, r: 80 }, size: [0.3, 1.2] }));
+  cam.fov = 48; cam.position.set(cx, y0 + 0.6, cz); cam.lookAt(cx - 3, y0 + 1.8, cz - 40);
+  focus = new THREE.Vector3(cx - 1, y0, cz - 18); rad = 30; dof = { focus: 4, range: 30, bokeh: 1.2 };
+  scene.add(makeRidges({ look, layers: 3, distance: 620, height: 70, color: "#4f7a4a", color2: "#6f8fae", hazeNear: 0.25, hazeFar: 0.6 }));
+} else {                   // snow mountains, pines, rail
+  const biome = q.get("biome") || "snow";
+  look = new Look(r, "snow").attach(scene); look.apply({ fogDensity: 0.0017 });
+  ter = makeTerrain({ biome, seed: 7, height: 42, paths: [{ points: [[-40, 260], [-12, 120], [8, 40], [4, -40], [-20, -120], [-60, -260]], width: 3.2, kind: "rail" }] });
+  scene.add(ter.group);
+  scene.add(scatterTrees(ter, { kind: "snowpine", count: 420, area: { x: 0, z: -40, r: 300 }, minDist: 6.5, seed: 4, scale: [0.7, 1.3] }));
+  scene.add(scatterRocks(ter, { count: 40, area: { x: 0, z: 0, r: 120 }, color: "#8d93ab" }));
+  const cx = 30, cz = 95, y0 = ter.heightAt(cx, cz);
+  cam.fov = 50; cam.position.set(cx, y0 + 9, cz); cam.lookAt(-5, y0 + 12, -60);
+  focus = new THREE.Vector3(5, y0, 50); rad = 70;
+  if (q.get("close")) { const y1 = ter.heightAt(12, 30); cam.position.set(12, y1 + 2.5, 30); cam.lookAt(4, y1, 5); focus.set(5, y1, 10); rad = 25; }
+  scene.add(makeRidges({ look, layers: 3, distance: 700, height: 160, color: "#6c7ba3", color2: "#9aa9cc", snowLine: 0.5 }));
+}
+log("built");
+scene.traverse((o) => o.update && o !== scene && anim.includes(o) && o.update(T));
+for (const o of scene.children) if (o.name === "ridges") o.update(cam);
+const post = makePost(r, scene, cam, look, W, H);
+look.update(cam, focus, rad, T);
+post.update(dof);
+post.render();
+log("rendered");
+window.__done = true;
+</script>

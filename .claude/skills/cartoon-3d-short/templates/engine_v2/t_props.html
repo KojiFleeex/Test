@@ -1,0 +1,114 @@
+<!--#importmap-->
+<body style="margin:0"><script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { Look, makeRenderer, mat, shadows } from "/v2/look.js";
+import { makePost } from "/v2/post.js";
+import * as P from "/v2/props.js";
+const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h"), shot = q.get("shot") || "castle";
+const t0 = performance.now();
+const r = makeRenderer(); r.setSize(W, H); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 3000);
+const R = P.rng(99);
+const put = (o, x, y, z, ry = 0, s = 1) => { o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); scene.add(o); return o; };
+const ground = (c) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat(c, { rough: 0.95 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g); return g; };
+function pine(x, z, h = 6, snow = false) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 1.2, 8), mat("#5b3d28")));
+  g.children[0].position.y = 0.6;
+  for (let i = 0; i < 4; i++) { const rr = h * 0.28 * (1 - i * 0.2), c = new THREE.Mesh(new THREE.ConeGeometry(rr, h * 0.38, 9), mat(i % 2 ? "#2f6b3d" : "#2a6236", { extra: { flatShading: true } })); c.position.y = 1.1 + i * h * 0.19 + h * 0.19; g.add(c); if (snow) { const s = new THREE.Mesh(new THREE.ConeGeometry(rr * 0.8, h * 0.16, 9), mat("#f2f5fc")); s.position.y = c.position.y + h * 0.12; g.add(s); } }
+  return put(shadows(g), x, 0, z, R() * 6);
+}
+function hill(x, z, rx, ry, rz, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), mat(c, { rough: 0.95 })); m.scale.set(rx, ry, rz); m.position.set(x, 0, z); scene.add(m); }
+let preset = "day", focus = V3(0, 2, 0), sr = 20, fd = 10;
+function V3(x, y, z) { return new THREE.Vector3(x, y, z); }
+const lamps = [];
+
+if (shot === "castle") {
+  preset = "day"; ground("#5f8f3a");
+  const gt = put(P.gate({ width: 3.2, height: 4.4, depth: 2.6, seed: 3 }), 0, 0, 0);
+  put(P.tower({ radius: 2.3, height: 9.5, seed: 4 }), 5.6, 0, -0.2);
+  put(P.stoneWall({ length: 12, height: 5.6, thickness: 2.2, seed: 5 }), -9.9, 0, -0.2);
+  put(P.tower({ radius: 2.1, height: 8.5, seed: 6, roofColor: "#b83226" }), -16.6, 0, -0.2);
+  put(P.stoneWall({ length: 10, height: 5.6, thickness: 2.2, seed: 7 }), 12.6, 0, -0.2);
+  // cobbled path
+  const path = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.1, 14, 2, 0.04), mat("#8b7a62")); path.position.set(0, 0.0, 8); path.receiveShadow = true; scene.add(path);
+  put(P.cart({ kind: "wooden", seed: 2 }), 2.6, 0, 7.2, -0.9);
+  put(P.barrel({ seed: 1 }), -2.9, 0, 2.6); put(P.barrel({ seed: 2 }), -3.6, 0, 2.0); put(P.barrel({ seed: 3 }), -3.3, 1.0, 2.25, 0.4, 1);
+  put(P.crate({ seed: 4 }), -4.6, 0, 2.6, 0.3); put(P.crate({ seed: 5, size: 0.6 }), -4.5, 0.8, 2.5, 0.8);
+  put(P.fence({ length: 6, seed: 2, color: "#a57a4f" }), 9.0, 0, 4.0, -0.9);
+  for (const [x, z, s] of [[-20, -40, 1], [10, -60, 1.3], [40, -45, 1]]) hill(x, z - 20, 40 * s, 12 * s, 20, "#5e8a3e");
+  for (let i = 0; i < 18; i++) pine(-30 + i * 4 + R() * 3, -20 - R() * 20, 5 + R() * 4);
+  cam.position.set(9.5, 1.6, 18.5); cam.lookAt(1.4, 5.6, 0); focus = V3(1, 3, 2); sr = 20; fd = 19;
+} else if (shot === "train") {
+  preset = "day"; ground("#6f8f45");
+  put(P.track({ length: 70, seed: 3 }), 0, 0, -15);
+  const top = 0.505;
+  const loco = put(P.locomotive({ body: "#1f5fa8", seed: 1 }), 0, top, 0); loco.userData.animate(0.55, 3);
+  put(P.railCar({ kind: "passenger", color: "#2a6a8f", seed: 2 }), 0, top, -12.9);
+  put(P.railCar({ kind: "freight", color: "#9a3b2a", seed: 3 }), 0, top, -22.2);
+  put(P.railCar({ kind: "coal", color: "#6b4a35", seed: 4 }), 0, top, -31.5);
+  put(P.house({ style: "timber", floors: 1, w: 7, d: 5, roofColor: "#5b6b8a", seed: 4 }), -6.5, 0, -6, Math.PI / 2);
+  put(P.house({ style: "brick", floors: 2, w: 6, d: 5, roofColor: "#7a4038", seed: 5 }), -8, 0, -16, Math.PI / 2 + 0.1);
+  put(P.bench({ seed: 1 }), -3.0, 0, -1.5, Math.PI / 2);
+  put(P.lantern({ size: 1.6 }), -2.6, 0, 1.2);
+  put(P.barrel({ seed: 7 }), -3.1, 0, 0.6); put(P.crate({ seed: 8 }), -3.2, 0, 2.0, 0.4);
+  put(P.fence({ length: 8, seed: 3 }), 4.2, 0, -4, Math.PI / 2);
+  for (let i = 0; i < 26; i++) pine((i % 2 ? 1 : -1) * (11 + R() * 10), -10 - i * 3, 6 + R() * 5);
+  hill(0, -110, 80, 40, 30, "#4f7a3c");
+  cam.position.set(4.9, 1.45, 11.0); cam.lookAt(-0.4, 2.4, -1.2); focus = V3(0, 2, 0); sr = 14; fd = 8;
+} else if (shot === "tunnel") {
+  preset = "snow"; ground("#e8edf7");
+  const portal = put(P.tunnelPortal({ width: 5, height: 5.6, seed: 4, stone: "#7b8089" }), 0, 0, 0);
+  // layered columnar cliff around the portal (rounded rock columns + snow caps)
+  const rockM = (c) => mat(c, { rough: 0.92 }), snowM = mat("#f2f5fc", { rough: 0.6 });
+  const col = (x, y, z, w, h, d) => { const c = "#" + new THREE.Color("#5f6a7c").offsetHSL(0, R() * 0.04 - 0.02, R() * 0.08 - 0.04).getHexString(); const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(0.35, w * 0.25)), rockM(c)); m.position.set(x, y + h / 2, z); scene.add(m); const s = new THREE.Mesh(new RoundedBoxGeometry(w + 0.15, 0.35, d + 0.1, 3, 0.16), snowM); s.position.set(x + 0.05, y + h + 0.08, z + 0.05); scene.add(s); };
+  const tier = (x0, x1, y, z, hmin, hmax, d) => { for (let x = x0; x < x1;) { const w = 1.0 + R() * 1.4; col(x + w / 2, y, z + R() * 0.6, w * 0.97, hmin + R() * (hmax - hmin), d); x += w; } };
+  for (const s of [-1, 1]) { const a = s < 0 ? -26 : 5.3, b = s < 0 ? -5.3 : 26; tier(a, b, 0, -4, 5.5, 7.5, 8); tier(a - s * 0.5, b, 7, -7, 2.5, 4, 8); }
+  tier(-5.4, 5.4, 8.3, -6.5, 1.8, 2.6, 10); tier(-26, 26, 10.5, -11, 2, 4, 10); tier(-26, 26, 13.5, -16, 3, 6, 10);
+  put(P.track({ length: 50, seed: 2, ballast: "#8c8a86" }), 0, 0, 4);
+  const loco = put(P.locomotive({ body: "#202a3e", seed: 3, wheels: "#9b2a2a" }), 0, 0.505, -2.6); loco.userData.animate(1.1, 2);
+  const hp = loco.userData.headlampPos.clone().add(loco.position);
+  lamps.push([hp, "#ffe0a0", 60, 18]);
+  for (const p of portal.userData.lampPositions) lamps.push([p.clone().add(portal.position), "#ffb45e", 25, 9]);
+  put(P.cabin({ w: 5, d: 4, snow: true, seed: 3, lit: 2.5 }), -7.8, 0, 9, 0.6);
+  put(P.fence({ length: 5, color: "#6b4a35", seed: 6 }), 7.4, 0, 9.5, -0.5);
+  put(P.barrel({ seed: 9 }), 3.9, 0, 4.6); put(P.crate({ seed: 10 }), 4.7, 0, 4.0, 0.3); put(P.lantern({ size: 1.4 }), 3.4, 0, 5.4);
+  for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1; pine(s * (8 + R() * 10), 4 - R() * 6 + (i > 10 ? 10 : 0), 5 + R() * 4, true); }
+  for (let i = 0; i < 14; i++) pine(-25 + i * 4, -18 - R() * 4, 6, true);
+  cam.position.set(6.2, 2.4, 20); cam.lookAt(-0.3, 3.9, 0); focus = V3(0, 3, 2); sr = 18; fd = 20;
+} else if (shot === "cabin") {
+  preset = "day"; ground("#6f8f45");
+  put(P.cabin({ snow: q.get("snow") === "1", seed: 2 }), 0, 0, 0, 0.35);
+  cam.position.set(4, 2.2, 12); cam.lookAt(0, 2.3, 0); focus = V3(0, 2, 0); sr = 10; fd = 12;
+} else if (shot === "loco") {
+  preset = "golden"; ground("#6f8f45");
+  put(P.track({ length: 30, seed: 3 }), 0, 0, 0);
+  const loco = put(P.locomotive({ body: q.get("body") || "#1f5fa8", seed: 1 }), 0, 0.505, 0); loco.userData.animate(+(q.get("t") || 0.55), 3);
+  cam.position.set(5.2, 1.6, 3.5); cam.lookAt(0, 1.4, 0.6); focus = V3(0, 1.5, 0); sr = 10; fd = 5;
+} else if (shot === "misc") {
+  preset = "day"; ground("#6f8f45");
+  put(P.cabin({ snow: false, seed: 2 }), -4, 0, -3, 0.5);
+  put(P.house({ style: "plaster", floors: 2, w: 6, d: 5, seed: 8 }), 4.5, 0, -6, -0.4);
+  put(P.cart({ kind: "war", seed: 3 }), 2.0, 0, 3, -0.9);
+  put(P.railCar({ kind: "freight", color: "#9a3b2a", seed: 3 }), -6, 0, 6, 1.2, 0.7);
+  put(P.bench({ seed: 1 }), -1.2, 0, 4.5, 0.3); put(P.barrel({ seed: 4 }), 0, 0, 5.5); put(P.crate({ seed: 5 }), -0.9, 0, 6.0, 0.5); put(P.lantern({ size: 2 }), 0.8, 0, 6.2);
+  cam.position.set(1.5, 2.2, 15); cam.lookAt(0, 3.0, 0); focus = V3(0, 2, 0); sr = 16; fd = 14;
+} else {
+  preset = "interior"; ground("#c9b79c");
+  const k = put(P.kitchen({ seed: 1, ceiling: true }), 0, 0, 0);
+  lamps.push([k.userData.windowLightPos, "#fff1dc", 12, 6]);
+  cam.fov = 64; cam.updateProjectionMatrix();
+  cam.position.set(1.5, 1.45, 2.9); cam.lookAt(-1.3, 1.0, -1.2); focus = V3(-0.5, 1, -0.8); sr = 6; fd = 3.5;
+}
+const look = new Look(r, preset).attach(scene);
+for (const [p, c, i, d] of lamps) look.addLamp(scene, p, c, i, d);
+scene.traverse((o) => { if (o.isMesh && !o.userData.noShadow && !o.isInstancedMesh && o.castShadow === false && !o.material.transparent && o.parent === scene) { o.castShadow = true; o.receiveShadow = true; } });
+const post = makePost(r, scene, cam, look, W, H);
+look.update(cam, focus, sr);
+post.update({ focus: fd, bokeh: 0 });
+post.render();
+let tris = 0; scene.traverse((o) => { if (o.isMesh && o.geometry.index) tris += (o.geometry.index.count / 3) * (o.count || 1); else if (o.isMesh) tris += (o.geometry.attributes.position.count / 3) * (o.count || 1); });
+console.log("shot", shot, "ms", Math.round(performance.now() - t0), "calls", r.info.render.calls, "tris(k)", Math.round(tris / 1000));
+window.__done = true;
+</script>

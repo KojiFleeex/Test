@@ -1,0 +1,11 @@
+<!--#importmap-->
+<body style="margin:0"><script type="module">
+import { createEngine } from "/v2/engine.js";
+import * as story from "/v2/stories/demo.js";
+const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h");
+const c = document.createElement("canvas"); c.style.width = W + "px"; c.style.height = H + "px"; document.body.appendChild(c);
+const eng = await createEngine(c, story, { w: W, h: H, preset: "snow" });
+window.renderFrame = (f) => eng.renderFrame(f);
+window.__ready = true;
+if (q.get("f")) { await eng.renderFrame(+q.get("f")); window.__done = true; }
+</script>
