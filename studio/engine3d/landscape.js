@@ -56,7 +56,7 @@ export function makeLandscape(THREE, core, N, o = {}) {
     if (o.river && Math.abs(z - o.river.z(x)) < o.river.w + 9 && y < .6) c.lerp(MUD, .6);
     c.lerp(ROCK, Math.min(.5, slope * 2)); c.lerp(FAR, sstep(300, 900, fd) * .45);
     c.offsetHSL(0, 0, (hsh(Math.floor(x), Math.floor(z)) - .5) * .05);
-    if (o.groundTex) { c.lerp(new THREE.Color('#ffffff'), .4); c.multiplyScalar(1.7); }
+    if (o.groundTex) { c.lerp(new THREE.Color('#A8B070'), .35); c.multiplyScalar(1.15); }
     for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));

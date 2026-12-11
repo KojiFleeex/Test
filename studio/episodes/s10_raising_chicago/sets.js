@@ -45,8 +45,8 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     g.strokeStyle = 'rgba(25,15,8,.5)'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + r() * 10, x + 80, y - r() * 10, x + 140, y + r() * 8); g.stroke(); }   // wheel ruts
   });
   mudTex.repeat.set(1, 1);
-  const mudM = PT.mat('muddy_tracks', { rx: 97 / 4, ry: 10 / 4, normalScale: 1.8, roughness: 1, useRough: true, envMapIntensity: .8 });
-  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#1E1A14', roughness: .03, metalness: .1, envMapIntensity: 1.6 }));
+  const mudM = PT.mat('muddy_tracks', { rx: 97 / 4, ry: 10 / 4, normalScale: .9, roughness: .55, useRough: true, envMapIntensity: .9, tint: '#8A7660' });
+  const puddleM = noInk(new THREE.MeshStandardMaterial({ color: '#3A3630', roughness: .08, metalness: 0, envMapIntensity: 1.5 }));
   const ironM = MS('#2A2A2E', { metalness: .6, roughness: .45 }), woodM = MF('#6A4A30'), darkM = MS('#1E1814');
 
   // ---------------------------------------------------------------- sky, marsh, lake
@@ -60,7 +60,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   const RIVZ = x => 64 + 6 * Math.sin(x * .012);
   const LS = makeLandscape(THREE, core, N, { seg: 300, center: [60, 0], flat: [[-74, -48, 216, 48], [-60, -12, 0, 12]], blend: 30, hillAmp: 8, farRise: 10, seed: 18,
     marsh: { x0: -250, x1: -78, z0: -160, z1: 160, water: -.12, color: '#34443C', depth: -.62, reeds: 15000, snags: 0, exclude: (x, z) => Math.abs(z) < 7 && x > -84 },
-    river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, groundTex: PT.mat('leafy_grass', { normalScale: 1 }), farms: 22, groves: 30, windmills: 5 });
+    river: { z: RIVZ, w: 9, x0: -420, x1: 222, depth: 2.4, water: -.55 }, lake: { x: 222, water: -.3 }, ridges: false, groundTex: PT.mat('leafy_grass', { normalScale: 1 }), farms: 22, groves: 30, windmills: 5 });
   city.add(LS.group);
   // plank causeway west through the marsh (the mud street continues as a corduroy road)
   
@@ -73,7 +73,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     for (const z of [-3, 2.5]) { const sl = noInk(mesh(s, new THREE.PlaneGeometry(4.2, 7), MS('#F2EAD8', { side: THREE.DoubleSide }), 0, 7, z + 1.1)); sl.rotation.y = PI / 2; } }
   // warehouses + grain elevators along the river bank (south of the back streets)
   for (let i = 0; i < 9; i++) { const r = rng(450 + i), x = -50 + i * 30 + r() * 8, w = 12 + r() * 8, h = 6 + r() * 10; const wh = new THREE.Group(); wh.position.set(x, 0, 49); city.add(wh);
-    const wm = uvb(Bx(wh, w, h, 7, i % 3 ? brickM : plankV, 0, h / 2, 0), 2.4); const rf = mesh(wh, new THREE.CylinderGeometry(.01, w * .62, 2.4, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2 }), 0, h + 1.2, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 7 / w * 1.3);
+    const wm = uvb(Bx(wh, w, h, 7, i % 3 ? brickM : plankV, 0, h / 2, 0), 2.4); const rf = mesh(wh, new THREE.CylinderGeometry(.01, w * .62, 2.4, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2, tint: '#6A6E76', envMapIntensity: .2 }), 0, h + 1.2, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 7 / w * 1.3);
     if (i % 3 === 1) { const el = uvb(Bx(wh, 8, h + 12, 8, plankV, w / 2 + 4, (h + 12) / 2, 0), 2); Bx(wh, 8.6, .6, 8.6, MF('#3A2E28'), w / 2 + 4, h + 12.3, 0); } }
   // Lake Michigan: lighthouse on a pier, steamer with smoke, more sail
   { const pier = new THREE.Group(); pier.position.set(224, 0, -40); city.add(pier); uvb(Bx(pier, 70, .6, 5, plankM, 35, .2, 0), 2); for (let x = 0; x < 70; x += 3) for (const z of [-2.2, 2.2]) Cy(pier, .2, .2, 4, woodM, x, -1.6, z, 6);
@@ -88,7 +88,11 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
   // ---------------------------------------------------------------- streets
   // mud street + sewer section (old grade)
   const mud = mesh(city, new THREE.PlaneGeometry(97, 10), mudM, -23.5, .03, 0); mud.rotation.x = -PI / 2; 
-  for (let i = 0; i < 90; i++) { const r = rng(40 + i), x = -70 + r() * 92, z = -4 + r() * 8; const p = mesh(city, new THREE.CircleGeometry(.6 + r() * 1.6, 16), puddleM, x, .05, z, false); p.rotation.x = -PI / 2; p.scale.y = .45 + r() * .5; }
+  const puddleGeo = sd => { const r = rng(sd), g2 = new THREE.CircleGeometry(1, 20), p = g2.attributes.position; for (let k = 1; k < p.count; k++) { const f = .65 + r() * .55; p.setXY(k, p.getX(k) * f, p.getY(k) * f); } return g2; };
+  puddleM.polygonOffset = true; puddleM.polygonOffsetFactor = -2;
+  const PUD = [...Array.from({ length: 70 }, (_, i) => { const r = rng(40 + i); return [-70 + r() * 92, -4 + r() * 8, .6 + r() * 1.6]; }), [-31.5, .2, 1.6], [-34.8, -2.8, 1.2], [-30.2, 2.6, 1.1], [-36.5, .9, .9], [-12, 1.5, 1.4], [-6, -2.5, 1.2]];
+  PUD.forEach(([x, z, rad], i) => { const p = mesh(city, puddleGeo(700 + i), puddleM, x, .045, z, false); p.rotation.x = -PI / 2; p.scale.set(rad, rad * (.5 + (i % 5) * .1), 1); });
+  { const wet = mesh(city, puddleGeo(999), new THREE.MeshStandardMaterial({ color: '#2A2016', roughness: .15, transparent: true, opacity: .6, polygonOffset: true, polygonOffsetFactor: -1 }), -33.2, .04, -1.4, false); wet.rotation.x = -PI / 2; wet.scale.set(1.5, 1.3, 1); }
   // raised street from x 25 to 100 (top = G), with a ramp down to old grade at 100..106
   const raised = uvb(Bx(city, 29, G, 10, blockM, 39.5, G / 2, 0), 2);
   const ramp = uvb(mesh(city, new THREE.BoxGeometry(6.2, .3, 10), blockM, 57, G / 2 - .1, 0), 2); ramp.rotation.z = -Math.atan2(G, 6);
@@ -183,7 +187,7 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     const mx = mk(d / 3, h / 3), mz = mk(w / 3, h / 3); o.material = [mx, mx, o.material[2], o.material[3], o.material[4], mz]; });
     for (const sd of [-1, 1]) for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) Bx(hotel, .1, 1.6, 1.1, new THREE.MeshPhysicalMaterial({ color: '#1A2228', roughness: .05, metalness: 0, envMapIntensity: 1.6, clearcoat: 1 }), sd * 16.05, 4.4 + 1.5 + f * 3.2, -2.5 - k * 3.6); }
   const STEPS = new THREE.Group(); STEPS.position.set(hotel.position.x, .2, FN + .1); city.add(STEPS);   // front steps: world scales y
-  const stepM = PT.mat('large_sandstone_blocks'); for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stepM, 0, (k + .5) / 6, 2.4 - k * .42), 1.2);
+  const stepM = PT.mat('large_sandstone_blocks', { tint: '#F0E4D0' }); for (let k = 0; k < 6; k++) uvb(Bx(STEPS, 5.2 - k * .2, 1 / 6, .42, stepM, 0, (k + .5) / 6, 2.4 - k * .42), .6);
   for (const x of [-2.75, 2.75]) uvb(Bx(STEPS, .3, 1, 2.6, stoneM, x, .5, 1.3), 1.2);
   // hotel jacks (row along the plinth)
   const HJACKS = []; for (let x = HOTEL[0] + 1; x < HOTEL[1] - .5; x += 1.6) { if (Math.abs(x - hotel.position.x) < 3) continue; const j = new THREE.Group(); j.position.set(x, 0, FN + .4); city.add(j); Cy(j, .14, .18, .4, ironM, 0, .2, 0, 8); const scr = Cy(j, .07, .07, 1, ironM, 0, .5, 0, 6); HJACKS.push({ g: j, scr }); }
@@ -223,12 +227,12 @@ export function buildSets({ THREE, scene, core, TX, PT }) {
     const w = noInk(Cy(city, .015, .015, len, darkM, (x0 + x1) / 2, (y0 + y1) / 2 - .25, 6.2 + dz * 1.0, 3, false)); w.rotation.z = PI / 2 - Math.atan2(y1 - y0, x1 - x0); }
 
   // ---------------------------------------------------------------- RAIL: tracks + Pullman sleeping car
-  const gravel = uvb(Bx(city, 74, .08, 9, dirtM, 177, .12, -16), 2);
+  const gravel = uvb(Bx(city, 74, .08, 9, PT.mat('gravel_floor', { tint: '#9A9088' }), 177, .12, -16), 2);
   for (const z of [-14.7, -16.2]) Bx(city, 74, .1, .1, ironM, 177, .27, z);
   for (let x = 141; x < 214; x += .9) uvb(Bx(city, .3, .1, 2.4, plankM, x, .18, -15.45), .8);
   uvb(Bx(city, 34, .55, 3.2, plankM, 160, .28, -12.2), 1.6); for (let x = 144; x < 177; x += 3.2) Cy(city, .08, .08, 4, woodM, x, 2.3, -10.4, 5);
   uvb(Bx(city, 34, .15, 4.2, plankV, 160, 4.3, -11.6), 1.6);
-  { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2 }), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
+  { const dp = new THREE.Group(); dp.position.set(160, 0, -20.5); city.add(dp); uvb(Bx(dp, 18, 5, 6, brickM, 0, 2.5, 0), 2.2); const rf = mesh(dp, new THREE.CylinderGeometry(.01, 12.5, 3, 4, 1), PT.matC('roof_slates_02', { rx: 6, ry: 2, tint: '#6A6E76', envMapIntensity: .2 }), 0, 6.5, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, .5);
     const dt = core.canvasTex(512, 96, (q, w, h) => { q.fillStyle = '#2A3A2A'; q.fillRect(0, 0, w, h); q.fillStyle = '#F2D27A'; q.font = 'bold 54px serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('ILLINOIS CENTRAL R.R.', w / 2, h / 2 + 3); });
     mesh(dp, new THREE.BoxGeometry(10, 1.2, .1), [woodM, woodM, woodM, woodM, MS('#ffffff', { map: dt }), woodM], 0, 4.3, 3.06); for (let k = -3; k <= 3; k++) if (k) Bx(dp, 1.1, 1.8, .1, MS('#2E3E58', { emissive: '#B8823A', emissiveIntensity: .3 }), k * 2.2, 2.2, 3.03); }
   for (const [z0, z1] of [[-45, -5], [5, 45]]) uvb(Bx(city, 74, .02, z1 - z0, dirtM, 177, .015, (z0 + z1) / 2, false), 3);
