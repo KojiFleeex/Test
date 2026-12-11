@@ -1,6 +1,7 @@
 # Master-Prompt für jeden neuen Chat
 
-Alles zwischen den Linien kopieren, in einen neuen Chat einfügen und oben das Thema eintragen
+Kurzform: einfach "erstelle mir ein bloky short (Thema: …)" schreiben, CLAUDE.md löst diesen Prompt automatisch aus.
+Oder: alles zwischen den Linien kopieren, in einen neuen Chat einfügen und oben das Thema eintragen
 (oder "such selbst ein Thema" stehen lassen). Optional 2-4 Screenshots von Vorbild-Shorts anhängen.
 
 ---
@@ -38,7 +39,7 @@ Z-Fighting, Schattenartefakte, Timing Bild/Wort. Konsolenfehler im Render-Log pr
 
 ## 4. Bewertungs-Agent + direkte Korrektur (Pflicht, max. 4 Runden)
 Starte einen FRISCHEN Subagenten als Bewerter (Opus, er kennt deinen Code nicht). Gib ihm:
-Kontaktbögen unseres Shorts, `references/targets.json`, `v2_measurements.md`, `references/frames/` und
+Kontaktbögen unseres Shorts, `references/targets.json`, `v2_measurements.md`, `refs/` (Referenz-Frames + Screenshots), `references/frames/` und
 alle Referenz-Screenshots aus dem Chat. Er bewertet von 1-10, wie nah wir an der Referenz sind, getrennt
 nach: Licht, Schatten, Farbe, Terrain/Umgebung, Hintergrund/Tiefe, Gebäude/Props, Kamerafahrten,
 Kamerawinkel, Bewegungsfluss. **Figuren-Design wird NICHT mit der Referenz verglichen** (ist unser eigener

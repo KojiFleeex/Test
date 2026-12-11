@@ -30,5 +30,13 @@ Regeln:
 - Keine langen Zusammenfassungen am Ende, keine Wiederholung von bereits Gesagtem.
 - Unabhängige Tool-Aufrufe gleichzeitig ausführen.
 
+## Auslöser: "blocky short" / "bloky short" / "3D cartoon short"
+Sagt der Nutzer z. B. "erstelle mir ein bloky short" (auch: blocky short, 3D-Cartoon-Short, Short wie sonst):
+- Sofort `MASTER_PROMPT.md` (Repo-Root) vollständig befolgen, als hätte der Nutzer ihn eingefügt.
+- Skill `.claude/skills/cartoon-3d-short` (v2) + `LEARNINGS.md` lesen; letzter Eintrag = Messlatte.
+- Referenzen: `.claude/skills/cartoon-3d-short/refs/` (Frames + Screenshots) und `references/targets.json`.
+- Kein Thema genannt → selbst ein starkes Thema aus `content_calendar.md` wählen.
+- Am Ende `LEARNINGS.md` ergänzen, Verbesserungen in den Skill einbauen, committen, pushen.
+
 ## Projekt
 - Inhalt: Kurzvideos (Geschichte/Wissen) als `.mp4`, dazu `content_calendar.md` und `rebrand_strategy.md`.

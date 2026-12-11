@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short - 2D bean-head stick-figure characters in a lush, softly lit 3D game-engine-style world (PBR + sky light + soft shadows + AO, rolling terrain with dense grass, detailed bevelled buildings and vehicles, drone/FPV camera flights with motion blur, no hard cuts) rendered with three.js inside Remotion. v2 (2026-12) replaces the v1 toon/ink look. Use when the user asks for a history/science story short with cartoon characters in 3D, "like the bridge video", "like those Segment-Zero-style shorts", or says "use the cartoon short skill".
+description: Use when the user says "bloky short", "blocky short" or "3D cartoon short" (then follow MASTER_PROMPT.md + LEARNINGS.md). Makes a ~55-70 s vertical cartoon story short - 2D bean-head stick-figure characters in a lush, softly lit 3D game-engine-style world (PBR + sky light + soft shadows + AO, rolling terrain with dense grass, detailed bevelled buildings and vehicles, drone/FPV camera flights with motion blur, no hard cuts) rendered with three.js inside Remotion. v2 (2026-12) replaces the v1 toon/ink look. Use when the user asks for a history/science story short with cartoon characters in 3D, "like the bridge video", "like those Segment-Zero-style shorts", or says "use the cartoon short skill".
 ---
 
 # Cartoon 3D story short - v2 "soft game-engine" look
