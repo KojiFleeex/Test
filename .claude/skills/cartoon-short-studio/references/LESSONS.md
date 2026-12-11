@@ -230,6 +230,16 @@
     not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
     within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
 99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
+104. S11 Hannibal (mountain journey, realistic world): critic 4 → 5.2 → 6.0 → … The fixes that moved the score most:
+    (a) camPath must interpolate the look DIRECTION (+ log distance), never look POINTS: averaging a 5 m target with a
+    200 m target tips the view into the ground ("staring at grass" frames). Same for the Gaussian smoothing.
+    (b) Mood cross-fades need [start, mood, fadeSeconds]; pick the current mood by START time, fade the next one in before it.
+    Picking by fade-start made every transition jump. Swap the PMREM env map at k=.5 with an intensity dip, or it pops.
+    (c) Long journeys: keep the distances short enough for the voice (Italy 340 m behind the pass forced 200 m/s flights).
+    Move the geography, not the camera. (d) Check the height field offline (scripts in scratchpad: hillshade PPM + max slope
+    near the path); flattening a path through a massif makes 100 m vertical walls; carve a side profile blended over ~80 m.
+    (e) Every narrated action must be framed: put the camera where the action happens (below a cliff edge for a fall).
+    (f) `//` comments inserted into one-line code silently comment out the rest of the line; use /* */ (bit twice).
 103. S10 realism pass (v14→v17): world realism 4 → 5.5 → 5 → 6, overall 6 → 6.5 → 6 → 7. The biggest single wins were the HDRI sky
     and photo facades. The traps were glossy roughness maps on the ground (v16 regression), texture rotation swapping the repeat axes
     (mud became 57 m × 0.6 m tiles), vertex colours lifted ×1.7 turning the prairie into desert, and mist sprites that rendered as dark slabs.

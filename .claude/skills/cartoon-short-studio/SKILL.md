@@ -91,6 +91,11 @@ a body blob, a 3-segment neck chain, a head with cartoon eyes and a brow, and 2-
     (stylize.toonify respects noToon).
   - Flicker from above = z-fighting: set `cam.near = .15` (not .01), keep decals ≥3 cm above the ground, and use polygonOffset on puddles.
   - Never use Sprites over water or ground: the post passes render them as dark slabs.
+  - Mountains (S11): `makeLandscape({ heightFn, triplanar: { grass, rock, snow, scale, snowLine, rockSlope, tint, rockTint } })` gives
+    smooth-normal terrain with photo grass/rock(by slope)/snow(by height); animate `LS.terrain.material.userData.uni.snowLine` for snowfall.
+    Several HDRIs cross-faded on a sky sphere (two equirect samplers, k) + per-beat sun/fog/grade table = reference-style mood lighting.
+  - Animals: `C3.elephant/elephantAct` and `C3.horse/horseAct` (char3d.js). Ride with `localToWorld` on the mount each frame.
+  - Labels: pass `band: [.4, .78], marginX: .83` (NDC) to VFX.label to keep them in the top band, out of the captions.
 - **LANDSCAPE IN EVERY EPISODE (user S10: "von oben sieht man nur grün = nichts; immer flache Fläche ist langweilig")**:
   `makeLandscape(THREE, core, N, { flat: [[x0,z0,x1,z1],…], marsh, river, lake, farms, groves, windmills })`
   (`engine3d/landscape.js`) keeps the set areas flat and surrounds them with rolling hills rising toward the horizon,
