@@ -230,6 +230,17 @@
     not only at the ends: an orbit's middle key easily loses the actors in the narrow 9:16 width (keep look targets
     within ±1 m of the actors' x), and an over-the-shoulder key closer than 3 m turns the head into a wall.
 99. New set dressing (stooks, mounds) must also exclude every low-camera spot (camp radius 18), or a 1.4 m cone fills the frame.
+102. S10 overnight polish (v6→v12): 8.0 → 7.3 (!) → 7.6 → 8.0 → 8.3 → 8.4 → 8.5. Landscape + city life first DROPPED the
+    score because new keys added whips and clips. What made it work:
+    (a) MEASURE the camera every round with a script that evaluates the real camPath + smoothing (scratchpad camcheck/cam.mjs):
+        turn ≤ 45°/s, ≤ 6–9 m/s below 3 m, ≤ 60 m/s at altitude. QA's cut detector cannot see whips or near-lens passes.
+    (b) A 180° look flip between adjacent beats (mud shot looking west, sewer looking east) always reads as a whip. Plan each beat's
+        viewing direction so neighbours differ by ≤ 90°, and split bigger turns across 2 keys.
+    (c) Keys < 0.5 s apart while > 40 m apart create 100+ m/s spikes. Space aerial keys evenly.
+    (d) Extras near the camera path (< 2 m) become giant blurred heads: after every key change, check the stills for near-lens figures.
+    (e) Chicago is flat: no mountains on the horizon (critic: "visually false"). Use low swells + tree lines + an open lake horizon.
+    (f) The finale must show the story's subject (the city), not the last prop (the lake).
+    (g) Containers can restart mid-render: commit before every render, and restart the render after a reboot (the scratchpad survived).
 101. S10 one-take (Raising of Chicago): critic 5.5 → 6.5 → 7.0 → 7.5 → 8.0 in 5 renders. The biggest gains came from:
     (v1→v2) killing the beige haze (fog + bloom + emissive windows) and adding a blue sky; (v2→v3) a wide side-on shot of the lift
     WITH an unlifted neighbour; (v3→v4) labels above the heads, not near the caption band; (v4→v5) a finale looking straight down

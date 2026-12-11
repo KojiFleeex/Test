@@ -322,3 +322,6 @@ Critic: v10 6.8 → v11 7.0 → v12 7.4. Open points: dam 28 s still has a lot o
 
 ### S10 The City That Lifted Itself (Raising of Chicago 1860), v5, critic 8/10
 One continuous camera (no cuts) through a single 300 m street set (episodes/s10_raising_chicago). Optional polish: put lifters into the Tremont base shot (42–44 s), remove the barrel at 56 s, fix the crop at 18 s.
+
+### S10 v12 (overnight polish, critic 8.5)
+Landscape module (engine3d/landscape.js), horses + carriages, ladies (dress/bonnet in char3d), flags, GTAO (world.setupPost), smoothed camera (±.45 s Gaussian), critic-directed camera keys checked with a speed script. Remaining nice-to-haves: crisper sky saturation, more expressive crowd acting.
