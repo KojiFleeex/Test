@@ -1,0 +1,121 @@
+{
+ "title": "The General Who Brought Elephants Over the Alps",
+ "format": "short",
+ "voice": "gemini:Algenib",
+ "meta": {
+  "word_count": 189,
+  "facts": "Hannibal Barca, Second Punic War, 218 BC. Rome controlled the sea, so Hannibal marched from Iberia overland through Gaul and over the Alps to invade Italy. Army ~38,000 infantry + 8,000 cavalry at the Rhone (Polybius) and 37 elephants. Rhone crossing: elephants ferried on large rafts covered with earth so they would think they were on land (Polybius 3.46). Alps in autumn (Oct/Nov), early snow, narrow paths, attacks by Alpine tribes (Allobroges) incl. rolling boulders, men and animals fell. Blocking rock: per Livy 21.37 they heated it with fire and poured vinegar on it (legend - not in Polybius; marked 'legend says'). Crossing took ~15 days; at the summit Hannibal showed his men the plains of Italy (Polybius 3.54). Arrived with ~20,000 infantry + 6,000 cavalry (Polybius 3.56) = almost half lost since the Rhone. Victories at Trebia, Trasimene, Cannae; remained in Italy ~15 years (218-203 BC). After Trebia the cold killed all elephants but one (Polybius 3.74); legend names the survivor Surus.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hannibal%27s_crossing_of_the_Alps",
+   "https://www.britannica.com/biography/Hannibal-Carthaginian-general-247-183-BCE/The-Alpine-crossing",
+   "https://www.livius.org/sources/content/hannibal-in-the-alps/",
+   "https://www.history.com/articles/hannibal-crosses-alps"
+  ]
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In two hundred eighteen BC, a general tried to sneak war elephants over the Alps.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 15
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "His name was Hannibal, and he wanted to attack Rome from behind.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 12
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "Rome ruled the sea. Nobody expected an army to come over the mountains.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 13
+  },
+  {
+   "scene": "river",
+   "beat": "a",
+   "text": "First problem: the Rh\u00f4ne river. Elephants refuse to step onto boats.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 11
+  },
+  {
+   "scene": "river",
+   "beat": "b",
+   "text": "So his engineers built huge rafts and covered them with dirt, so the elephants thought they were still on land.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 20
+  },
+  {
+   "scene": "alps",
+   "beat": "a",
+   "text": "Then came the Alps. Narrow paths, ice, rockslides, and mountain tribes rolling boulders from above.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 15
+  },
+  {
+   "scene": "alps",
+   "beat": "b",
+   "text": "Snow was already falling. Men and horses slipped off the cliffs.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 11
+  },
+  {
+   "scene": "rock",
+   "beat": "a",
+   "text": "When a giant rock blocked the path, legend says they heated it with fire and poured vinegar on it until it cracked.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 22
+  },
+  {
+   "scene": "top",
+   "beat": "a",
+   "text": "After about fifteen days, Hannibal stood on the pass and showed his freezing men the green valleys of Italy.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 19
+  },
+  {
+   "scene": "cost",
+   "beat": "a",
+   "text": "The crossing cost him almost half his army.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 8
+  },
+  {
+   "scene": "win",
+   "beat": "a",
+   "text": "But it worked. He beat the Romans again and again, and stayed in Italy for fifteen years.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 17
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "And the elephants? Almost all of them died in the first winter. Legend says only one survived.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 17
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "Rome never forgot the day the mountains sent elephants.",
+   "gap": 0.25,
+   "visual": "",
+   "words": 9
+  }
+ ]
+}

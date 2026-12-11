@@ -1,0 +1,1109 @@
+{
+ "title": "The General Who Brought Elephants Over the Alps",
+ "format": "short",
+ "duration": 60.21,
+ "voice": "gemini",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "In two hundred eighteen BC, a general tried to sneak war elephants over the Alps.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "In",
+     "start": 0.16,
+     "end": 0.4
+    },
+    {
+     "w": "two",
+     "start": 0.4,
+     "end": 0.573
+    },
+    {
+     "w": "hundred",
+     "start": 0.573,
+     "end": 0.978
+    },
+    {
+     "w": "eighteen",
+     "start": 0.978,
+     "end": 1.44
+    },
+    {
+     "w": "BC,",
+     "start": 1.44,
+     "end": 2.08
+    },
+    {
+     "w": "a",
+     "start": 2.08,
+     "end": 2.24
+    },
+    {
+     "w": "general",
+     "start": 2.24,
+     "end": 2.64
+    },
+    {
+     "w": "tried",
+     "start": 2.64,
+     "end": 2.88
+    },
+    {
+     "w": "to",
+     "start": 2.88,
+     "end": 3.04
+    },
+    {
+     "w": "sneak",
+     "start": 3.04,
+     "end": 3.44
+    },
+    {
+     "w": "war",
+     "start": 3.44,
+     "end": 3.76
+    },
+    {
+     "w": "elephants",
+     "start": 3.76,
+     "end": 4.24
+    },
+    {
+     "w": "over",
+     "start": 4.24,
+     "end": 4.48
+    },
+    {
+     "w": "the",
+     "start": 4.48,
+     "end": 4.64
+    },
+    {
+     "w": "Alps.",
+     "start": 4.64,
+     "end": 5.36
+    }
+   ],
+   "i": 0,
+   "start": 0.16,
+   "end": 5.36
+  },
+  {
+   "scene": "set",
+   "beat": "a",
+   "text": "His name was Hannibal, and he wanted to attack Rome from behind.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "His",
+     "start": 5.36,
+     "end": 5.6
+    },
+    {
+     "w": "name",
+     "start": 5.6,
+     "end": 5.92
+    },
+    {
+     "w": "was",
+     "start": 5.92,
+     "end": 6.08
+    },
+    {
+     "w": "Hannibal,",
+     "start": 6.08,
+     "end": 6.72
+    },
+    {
+     "w": "and",
+     "start": 6.88,
+     "end": 7.04
+    },
+    {
+     "w": "he",
+     "start": 7.04,
+     "end": 7.2
+    },
+    {
+     "w": "wanted",
+     "start": 7.2,
+     "end": 7.44
+    },
+    {
+     "w": "to",
+     "start": 7.44,
+     "end": 7.52
+    },
+    {
+     "w": "attack",
+     "start": 7.52,
+     "end": 7.84
+    },
+    {
+     "w": "Rome",
+     "start": 7.84,
+     "end": 8.24
+    },
+    {
+     "w": "from",
+     "start": 8.24,
+     "end": 8.48
+    },
+    {
+     "w": "behind.",
+     "start": 8.48,
+     "end": 9.2
+    }
+   ],
+   "i": 1,
+   "start": 5.36,
+   "end": 9.2
+  },
+  {
+   "scene": "set",
+   "beat": "b",
+   "text": "Rome ruled the sea. Nobody expected an army to come over the mountains.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "Rome",
+     "start": 9.2,
+     "end": 9.6
+    },
+    {
+     "w": "ruled",
+     "start": 9.68,
+     "end": 10.08
+    },
+    {
+     "w": "the",
+     "start": 10.08,
+     "end": 10.16
+    },
+    {
+     "w": "sea.",
+     "start": 10.16,
+     "end": 10.64
+    },
+    {
+     "w": "Nobody",
+     "start": 10.64,
+     "end": 11.04
+    },
+    {
+     "w": "expected",
+     "start": 11.04,
+     "end": 11.52
+    },
+    {
+     "w": "an",
+     "start": 11.52,
+     "end": 11.68
+    },
+    {
+     "w": "army",
+     "start": 11.68,
+     "end": 12.08
+    },
+    {
+     "w": "to",
+     "start": 12.08,
+     "end": 12.24
+    },
+    {
+     "w": "come",
+     "start": 12.24,
+     "end": 12.4
+    },
+    {
+     "w": "over",
+     "start": 12.4,
+     "end": 12.56
+    },
+    {
+     "w": "the",
+     "start": 12.56,
+     "end": 12.72
+    },
+    {
+     "w": "mountains.",
+     "start": 12.72,
+     "end": 13.36
+    }
+   ],
+   "i": 2,
+   "start": 9.2,
+   "end": 13.36
+  },
+  {
+   "scene": "river",
+   "beat": "a",
+   "text": "First problem: the Rh\u00f4ne river. Elephants refuse to step onto boats.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "First",
+     "start": 13.36,
+     "end": 13.6
+    },
+    {
+     "w": "problem:",
+     "start": 13.6,
+     "end": 14.0
+    },
+    {
+     "w": "the",
+     "start": 14.0,
+     "end": 14.16
+    },
+    {
+     "w": "Rh\u00f4ne",
+     "start": 14.16,
+     "end": 14.48
+    },
+    {
+     "w": "river.",
+     "start": 14.56,
+     "end": 15.2
+    },
+    {
+     "w": "Elephants",
+     "start": 15.2,
+     "end": 15.76
+    },
+    {
+     "w": "refuse",
+     "start": 15.76,
+     "end": 16.16
+    },
+    {
+     "w": "to",
+     "start": 16.16,
+     "end": 16.32
+    },
+    {
+     "w": "step",
+     "start": 16.32,
+     "end": 16.56
+    },
+    {
+     "w": "onto",
+     "start": 16.56,
+     "end": 16.8
+    },
+    {
+     "w": "boats.",
+     "start": 16.8,
+     "end": 17.28
+    }
+   ],
+   "i": 3,
+   "start": 13.36,
+   "end": 17.28
+  },
+  {
+   "scene": "river",
+   "beat": "b",
+   "text": "So his engineers built huge rafts and covered them with dirt, so the elephants thought they were still on land.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "So",
+     "start": 17.28,
+     "end": 17.44
+    },
+    {
+     "w": "his",
+     "start": 17.44,
+     "end": 17.68
+    },
+    {
+     "w": "engineers",
+     "start": 17.68,
+     "end": 18.24
+    },
+    {
+     "w": "built",
+     "start": 18.24,
+     "end": 18.56
+    },
+    {
+     "w": "huge",
+     "start": 18.56,
+     "end": 18.88
+    },
+    {
+     "w": "rafts",
+     "start": 18.88,
+     "end": 19.36
+    },
+    {
+     "w": "and",
+     "start": 19.36,
+     "end": 19.52
+    },
+    {
+     "w": "covered",
+     "start": 19.52,
+     "end": 19.84
+    },
+    {
+     "w": "them",
+     "start": 19.84,
+     "end": 19.92
+    },
+    {
+     "w": "with",
+     "start": 19.92,
+     "end": 20.08
+    },
+    {
+     "w": "dirt,",
+     "start": 20.08,
+     "end": 20.4
+    },
+    {
+     "w": "so",
+     "start": 20.56,
+     "end": 20.72
+    },
+    {
+     "w": "the",
+     "start": 20.72,
+     "end": 20.88
+    },
+    {
+     "w": "elephants",
+     "start": 20.88,
+     "end": 21.28
+    },
+    {
+     "w": "thought",
+     "start": 21.28,
+     "end": 21.44
+    },
+    {
+     "w": "they",
+     "start": 21.44,
+     "end": 21.6
+    },
+    {
+     "w": "were",
+     "start": 21.6,
+     "end": 21.68
+    },
+    {
+     "w": "still",
+     "start": 21.68,
+     "end": 21.92
+    },
+    {
+     "w": "on",
+     "start": 21.92,
+     "end": 22.08
+    },
+    {
+     "w": "land.",
+     "start": 22.08,
+     "end": 22.48
+    }
+   ],
+   "i": 4,
+   "start": 17.28,
+   "end": 22.48
+  },
+  {
+   "scene": "alps",
+   "beat": "a",
+   "text": "Then came the Alps. Narrow paths, ice, rockslides, and mountain tribes rolling boulders from above.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "Then",
+     "start": 22.48,
+     "end": 22.72
+    },
+    {
+     "w": "came",
+     "start": 22.72,
+     "end": 22.96
+    },
+    {
+     "w": "the",
+     "start": 22.96,
+     "end": 23.12
+    },
+    {
+     "w": "Alps.",
+     "start": 23.12,
+     "end": 23.84
+    },
+    {
+     "w": "Narrow",
+     "start": 23.84,
+     "end": 24.24
+    },
+    {
+     "w": "paths,",
+     "start": 24.24,
+     "end": 24.88
+    },
+    {
+     "w": "ice,",
+     "start": 24.88,
+     "end": 25.44
+    },
+    {
+     "w": "rockslides,",
+     "start": 25.44,
+     "end": 26.48
+    },
+    {
+     "w": "and",
+     "start": 26.48,
+     "end": 26.64
+    },
+    {
+     "w": "mountain",
+     "start": 26.64,
+     "end": 27.04
+    },
+    {
+     "w": "tribes",
+     "start": 27.04,
+     "end": 27.44
+    },
+    {
+     "w": "rolling",
+     "start": 27.44,
+     "end": 27.92
+    },
+    {
+     "w": "boulders",
+     "start": 27.92,
+     "end": 28.32
+    },
+    {
+     "w": "from",
+     "start": 28.32,
+     "end": 28.56
+    },
+    {
+     "w": "above.",
+     "start": 28.56,
+     "end": 29.2
+    }
+   ],
+   "i": 5,
+   "start": 22.48,
+   "end": 29.2
+  },
+  {
+   "scene": "alps",
+   "beat": "b",
+   "text": "Snow was already falling. Men and horses slipped off the cliffs.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "Snow",
+     "start": 29.2,
+     "end": 29.68
+    },
+    {
+     "w": "was",
+     "start": 29.68,
+     "end": 29.92
+    },
+    {
+     "w": "already",
+     "start": 29.92,
+     "end": 30.24
+    },
+    {
+     "w": "falling.",
+     "start": 30.24,
+     "end": 30.8
+    },
+    {
+     "w": "Men",
+     "start": 30.8,
+     "end": 31.04
+    },
+    {
+     "w": "and",
+     "start": 31.04,
+     "end": 31.2
+    },
+    {
+     "w": "horses",
+     "start": 31.2,
+     "end": 31.68
+    },
+    {
+     "w": "slipped",
+     "start": 31.68,
+     "end": 32.08
+    },
+    {
+     "w": "off",
+     "start": 32.08,
+     "end": 32.24
+    },
+    {
+     "w": "the",
+     "start": 32.24,
+     "end": 32.4
+    },
+    {
+     "w": "cliffs.",
+     "start": 32.4,
+     "end": 33.04
+    }
+   ],
+   "i": 6,
+   "start": 29.2,
+   "end": 33.04
+  },
+  {
+   "scene": "rock",
+   "beat": "a",
+   "text": "When a giant rock blocked the path, legend says they heated it with fire and poured vinegar on it until it cracked.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "When",
+     "start": 33.04,
+     "end": 33.28
+    },
+    {
+     "w": "a",
+     "start": 33.28,
+     "end": 33.36
+    },
+    {
+     "w": "giant",
+     "start": 33.36,
+     "end": 33.76
+    },
+    {
+     "w": "rock",
+     "start": 33.76,
+     "end": 34.08
+    },
+    {
+     "w": "blocked",
+     "start": 34.08,
+     "end": 34.48
+    },
+    {
+     "w": "the",
+     "start": 34.48,
+     "end": 34.64
+    },
+    {
+     "w": "path,",
+     "start": 34.64,
+     "end": 35.04
+    },
+    {
+     "w": "legend",
+     "start": 35.04,
+     "end": 35.52
+    },
+    {
+     "w": "says",
+     "start": 35.52,
+     "end": 35.68
+    },
+    {
+     "w": "they",
+     "start": 35.68,
+     "end": 35.84
+    },
+    {
+     "w": "heated",
+     "start": 35.84,
+     "end": 36.24
+    },
+    {
+     "w": "it",
+     "start": 36.24,
+     "end": 36.32
+    },
+    {
+     "w": "with",
+     "start": 36.32,
+     "end": 36.48
+    },
+    {
+     "w": "fire",
+     "start": 36.48,
+     "end": 36.88
+    },
+    {
+     "w": "and",
+     "start": 36.88,
+     "end": 37.12
+    },
+    {
+     "w": "poured",
+     "start": 37.12,
+     "end": 37.44
+    },
+    {
+     "w": "vinegar",
+     "start": 37.44,
+     "end": 37.92
+    },
+    {
+     "w": "on",
+     "start": 37.92,
+     "end": 38.08
+    },
+    {
+     "w": "it",
+     "start": 38.08,
+     "end": 38.24
+    },
+    {
+     "w": "until",
+     "start": 38.24,
+     "end": 38.56
+    },
+    {
+     "w": "it",
+     "start": 38.56,
+     "end": 38.64
+    },
+    {
+     "w": "cracked.",
+     "start": 38.64,
+     "end": 39.28
+    }
+   ],
+   "i": 7,
+   "start": 33.04,
+   "end": 39.28
+  },
+  {
+   "scene": "top",
+   "beat": "a",
+   "text": "After about fifteen days, Hannibal stood on the pass and showed his freezing men the green valleys of Italy.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "After",
+     "start": 39.28,
+     "end": 39.52
+    },
+    {
+     "w": "about",
+     "start": 39.52,
+     "end": 39.76
+    },
+    {
+     "w": "fifteen",
+     "start": 39.76,
+     "end": 40.16
+    },
+    {
+     "w": "days,",
+     "start": 40.16,
+     "end": 40.56
+    },
+    {
+     "w": "Hannibal",
+     "start": 40.56,
+     "end": 41.12
+    },
+    {
+     "w": "stood",
+     "start": 41.12,
+     "end": 41.36
+    },
+    {
+     "w": "on",
+     "start": 41.36,
+     "end": 41.52
+    },
+    {
+     "w": "the",
+     "start": 41.52,
+     "end": 41.6
+    },
+    {
+     "w": "pass",
+     "start": 41.6,
+     "end": 41.92
+    },
+    {
+     "w": "and",
+     "start": 42.0,
+     "end": 42.16
+    },
+    {
+     "w": "showed",
+     "start": 42.16,
+     "end": 42.4
+    },
+    {
+     "w": "his",
+     "start": 42.4,
+     "end": 42.56
+    },
+    {
+     "w": "freezing",
+     "start": 42.56,
+     "end": 43.12
+    },
+    {
+     "w": "men",
+     "start": 43.12,
+     "end": 43.36
+    },
+    {
+     "w": "the",
+     "start": 43.36,
+     "end": 43.52
+    },
+    {
+     "w": "green",
+     "start": 43.52,
+     "end": 43.92
+    },
+    {
+     "w": "valleys",
+     "start": 43.92,
+     "end": 44.32
+    },
+    {
+     "w": "of",
+     "start": 44.32,
+     "end": 44.48
+    },
+    {
+     "w": "Italy.",
+     "start": 44.48,
+     "end": 44.96
+    }
+   ],
+   "i": 8,
+   "start": 39.28,
+   "end": 44.96
+  },
+  {
+   "scene": "cost",
+   "beat": "a",
+   "text": "The crossing cost him almost half his army.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "The",
+     "start": 44.96,
+     "end": 45.12
+    },
+    {
+     "w": "crossing",
+     "start": 45.12,
+     "end": 45.52
+    },
+    {
+     "w": "cost",
+     "start": 45.52,
+     "end": 45.76
+    },
+    {
+     "w": "him",
+     "start": 45.76,
+     "end": 45.92
+    },
+    {
+     "w": "almost",
+     "start": 45.92,
+     "end": 46.16
+    },
+    {
+     "w": "half",
+     "start": 46.16,
+     "end": 46.4
+    },
+    {
+     "w": "his",
+     "start": 46.4,
+     "end": 46.56
+    },
+    {
+     "w": "army.",
+     "start": 46.56,
+     "end": 47.12
+    }
+   ],
+   "i": 9,
+   "start": 44.96,
+   "end": 47.12
+  },
+  {
+   "scene": "win",
+   "beat": "a",
+   "text": "But it worked. He beat the Romans again and again, and stayed in Italy for fifteen years.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "But",
+     "start": 47.12,
+     "end": 47.28
+    },
+    {
+     "w": "it",
+     "start": 47.28,
+     "end": 47.44
+    },
+    {
+     "w": "worked.",
+     "start": 47.44,
+     "end": 48.08
+    },
+    {
+     "w": "He",
+     "start": 48.08,
+     "end": 48.24
+    },
+    {
+     "w": "beat",
+     "start": 48.24,
+     "end": 48.48
+    },
+    {
+     "w": "the",
+     "start": 48.48,
+     "end": 48.56
+    },
+    {
+     "w": "Romans",
+     "start": 48.56,
+     "end": 49.2
+    },
+    {
+     "w": "again",
+     "start": 49.2,
+     "end": 49.44
+    },
+    {
+     "w": "and",
+     "start": 49.44,
+     "end": 49.68
+    },
+    {
+     "w": "again,",
+     "start": 49.68,
+     "end": 50.0
+    },
+    {
+     "w": "and",
+     "start": 50.08,
+     "end": 50.32
+    },
+    {
+     "w": "stayed",
+     "start": 50.32,
+     "end": 50.56
+    },
+    {
+     "w": "in",
+     "start": 50.56,
+     "end": 50.72
+    },
+    {
+     "w": "Italy",
+     "start": 50.72,
+     "end": 51.12
+    },
+    {
+     "w": "for",
+     "start": 51.12,
+     "end": 51.28
+    },
+    {
+     "w": "fifteen",
+     "start": 51.28,
+     "end": 51.92
+    },
+    {
+     "w": "years.",
+     "start": 51.92,
+     "end": 52.4
+    }
+   ],
+   "i": 10,
+   "start": 47.12,
+   "end": 52.4
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "And the elephants? Almost all of them died in the first winter. Legend says only one survived.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "And",
+     "start": 52.4,
+     "end": 52.48
+    },
+    {
+     "w": "the",
+     "start": 52.48,
+     "end": 52.64
+    },
+    {
+     "w": "elephants?",
+     "start": 52.64,
+     "end": 53.36
+    },
+    {
+     "w": "Almost",
+     "start": 53.36,
+     "end": 53.68
+    },
+    {
+     "w": "all",
+     "start": 53.68,
+     "end": 53.84
+    },
+    {
+     "w": "of",
+     "start": 53.84,
+     "end": 53.92
+    },
+    {
+     "w": "them",
+     "start": 53.92,
+     "end": 54.08
+    },
+    {
+     "w": "died",
+     "start": 54.08,
+     "end": 54.32
+    },
+    {
+     "w": "in",
+     "start": 54.32,
+     "end": 54.4
+    },
+    {
+     "w": "the",
+     "start": 54.4,
+     "end": 54.48
+    },
+    {
+     "w": "first",
+     "start": 54.48,
+     "end": 54.64
+    },
+    {
+     "w": "winter.",
+     "start": 54.64,
+     "end": 55.04
+    },
+    {
+     "w": "Legend",
+     "start": 55.04,
+     "end": 55.44
+    },
+    {
+     "w": "says",
+     "start": 55.44,
+     "end": 55.76
+    },
+    {
+     "w": "only",
+     "start": 55.76,
+     "end": 55.92
+    },
+    {
+     "w": "one",
+     "start": 55.92,
+     "end": 56.16
+    },
+    {
+     "w": "survived.",
+     "start": 56.16,
+     "end": 56.8
+    }
+   ],
+   "i": 11,
+   "start": 52.4,
+   "end": 56.8
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "Rome never forgot the day the mountains sent elephants.",
+   "gap": 0.25,
+   "visual": "",
+   "words": [
+    {
+     "w": "Rome",
+     "start": 56.8,
+     "end": 57.2
+    },
+    {
+     "w": "never",
+     "start": 57.2,
+     "end": 57.44
+    },
+    {
+     "w": "forgot",
+     "start": 57.44,
+     "end": 57.92
+    },
+    {
+     "w": "the",
+     "start": 57.92,
+     "end": 58.0
+    },
+    {
+     "w": "day",
+     "start": 58.0,
+     "end": 58.24
+    },
+    {
+     "w": "the",
+     "start": 58.24,
+     "end": 58.32
+    },
+    {
+     "w": "mountains",
+     "start": 58.32,
+     "end": 58.88
+    },
+    {
+     "w": "sent",
+     "start": 58.88,
+     "end": 59.2
+    },
+    {
+     "w": "elephants.",
+     "start": 59.2,
+     "end": 59.76
+    }
+   ],
+   "i": 12,
+   "start": 56.8,
+   "end": 59.76
+  }
+ ]
+}
