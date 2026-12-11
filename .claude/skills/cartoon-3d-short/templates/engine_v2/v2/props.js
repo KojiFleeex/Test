@@ -1220,3 +1220,166 @@ export function kitchen({ w = 6, d = 5, h = 3, tile = ["#2a8d8f", "#f2efe6"], ca
   g.userData.windowLightPos = V(wcx, wcy, -d / 2 + 0.6);
   return shadowAll(g);
 }
+
+// ================================================================== ROMANESQUE BELL TOWER (Pisa-style campanile)
+/** Marble campanile: blind-arcaded ground storey, `loggias` open galleries (columns + arches + cornices), belfry with bells.
+ *  Real Pisa scale by default (~55 m, 15.5 m wide). Each storey is its own group chained on the one below, so
+ *  userData.set({ tilt (deg, lean toward +X), built (storeys shown, fractional = rising), curve (deg straightened per
+ *  storey from storey `curveFrom` up = the "banana"), sink (m the base is sunk) }) animates lean and construction.
+ *  userData.storeyTop(i) -> world-space top centre of storey i (for scaffolds, cameras, characters). */
+export function campanile({ Rc = 5.0, Ro = 7.6, groundH = 10.5, loggiaH = 6.6, loggias = 6, belfryH = 5.2, Rb = 4.0, color = "#f2e8d2", band = "#b0a796", seed = 41, foundation = 3, doorA = 0 } = {}) {
+  const root = new THREE.Group(); root.name = "campanile";
+  const r = rng(seed), MW = W(0.55), marble = M(color, 0.5), dark = M("#8f7a5e", 0.95), shadowM = M(shade(color, 0.6), 0.95); shadowM.emissive = new THREE.Color(shade(color, 0.16)); dark.emissive = new THREE.Color("#1e160e");   // interiors read as shaded rooms, not render holes
+  const storeys = [];
+  const ringBlocks = (pool, R, y0, y1, col, course = 0.55, len = 1.0, depth = 0.22, holes = []) => {
+    const n = Math.max(12, Math.round((2 * PI * R) / len)), arc = (2 * PI) / n;
+    let row = 0;
+    for (let y = y0; y < y1 - 0.05; y += course, row++) {
+      const h = Math.min(course, y1 - y), cc = (row % 7 === 3) ? band : col;     // occasional grey marble band
+      const geo = rbox(q05(2 * R * Math.sin(arc / 2)) - 0.03, h - 0.035, depth, Math.min(0.06, h * 0.2));
+      for (let i = 0; i < n; i++) {
+        const a = i * arc + (row % 2 ? arc / 2 : 0);
+        if (holes.some((o) => Math.abs(((a - o.a + 3 * PI) % (2 * PI)) - PI) < o.hw && y + h / 2 > o.y0 && y + h / 2 < o.y1)) continue;
+        const c = tint(cc, r, 0.05, 0.02, 0.006); if (r() < 0.05) c.multiplyScalar(0.93);
+        pool.add(geo, MW, V(Math.sin(a) * (R - depth / 2), y + h / 2, Math.cos(a) * (R - depth / 2)), { y: a }, null, c);
+      }
+    }
+  };
+  const archRing = (pool, R, n, yTop, tube, col, off = 0) => {      // round arches between n columns on radius R
+    const arc = (2 * PI) / n, half = R * Math.sin(arc / 2);
+    const geo = torus(half, tube, 6, 18, PI);
+    for (let i = 0; i < n; i++) { const a = (i + 0.5) * arc + off; pool.add(geo, MW, V(Math.sin(a) * R * Math.cos(arc / 2), yTop - half, Math.cos(a) * R * Math.cos(arc / 2)), { y: a, order: "YXZ" }, null, tint(col, r, 0.04)); }
+  };
+  const columns = (pool, R, n, y0, h, rad, col, off = 0) => {
+    const shaft = cyl(rad * 0.9, rad, h - 0.5, 12), capG = rbox(rad * 2.7, 0.3, rad * 2.7, 0.06), baseG = cyl(rad * 1.35, rad * 1.45, 0.22, 12);
+    for (let i = 0; i < n; i++) {
+      const a = i * (2 * PI) / n + off, x = Math.sin(a) * R, z = Math.cos(a) * R, c = tint(col, r, 0.04);
+      pool.add(baseG, MW, V(x, y0 + 0.11, z), null, null, c);
+      pool.add(shaft, MW, V(x, y0 + 0.22 + (h - 0.5) / 2, z), null, null, c);
+      pool.add(capG, MW, V(x, y0 + h - 0.15, z), { y: a }, null, tint(shade(col, 1.02), r, 0.03));
+    }
+  };
+  const cornice = (g, R0, R1, y, h, col) => { mesh(g, lathe("cor" + gk(R0, R1, h), [[R0, 0], [R1, 0], [R1 + 0.12, h * 0.35], [R1 + 0.12, h * 0.7], [R1 - 0.05, h], [R0, h]], 64), M(col, 0.5), 0, y, 0); };
+  const archPanels = (pool, R, n, yTop, yBand, col, off = 0) => {   // wall band above the columns with round arch openings
+    const arc = (2 * PI) / n, half = R * Math.sin(arc / 2), ys = yTop - half, Rm = R * Math.cos(arc / 2);
+    const geo = slabGeo(2 * half + 0.02, yBand - ys, 0.34, [{ x: 0, hw: half - 0.13, y0: 0, y1: half - 0.13, arch: true }]);
+    const mold = torus(half - 0.13, 0.09, 6, 18, PI);
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.5) * arc + off;
+      pool.add(geo, MW, V(Math.sin(a) * (Rm + 0.17), ys, Math.cos(a) * (Rm + 0.17)), { y: a }, null, tint(col, r, 0.04));
+      pool.add(mold, MW, V(Math.sin(a) * (Rm + 0.2), ys, Math.cos(a) * (Rm + 0.2)), { y: a }, null, tint(shade(col, 1.03), r, 0.03));
+    }
+  };
+  const shell = (g, R, y0, h) => { const m = mesh(g, cyl(R, R, h, 64, true), marble, 0, y0 + h / 2, 0); m.material = M(color, 0.5, 0, { side: THREE.DoubleSide }); };
+
+  // ---- storey 0: ground floor with blind arcade (15 engaged columns), door
+  {
+    const g = new THREE.Group(), pool = new Pool(), H = groundH, Rw = Ro - 0.35;
+    mesh(g, cyl(Rw - 0.2, Rw - 0.1, H, 48), shadowM, 0, H / 2, 0);
+    ringBlocks(pool, Rw, 0.9, H - 1.0, color, 0.6, 1.1, 0.25, [{ a: doorA, hw: 0.13, y0: 0, y1: 4.6 }]);
+    const dg = new THREE.Group(); dg.rotation.y = doorA; g.add(dg);
+    mesh(g, lathe("plinth" + gk(Rw), [[Rw - 0.2, 0], [Ro + 0.25, 0], [Ro + 0.25, 0.45], [Ro + 0.05, 0.6], [Ro, 0.9], [Rw - 0.2, 0.9]], 64), M(shade(color, 0.96), 0.55), 0, 0, 0);
+    columns(pool, Ro - 0.12, 15, 0.9, H - 2.6, 0.34, color);
+    archRing(pool, Ro - 0.12, 15, H - 1.0, 0.22, color);
+    for (let i = 0; i < 15; i++) { const a = (i + 0.5) * (2 * PI) / 15; pool.add(rbox(0.9, 0.9, 0.08, 0.04), MW, V(Math.sin(a) * (Rw + 0.02), H - 2.9, Math.cos(a) * (Rw + 0.02)), { y: a, z: PI / 4 }, null, tint(band, r, 0.08)); }   // lozenge inlays
+    if (foundation > 0) {                                                        // shallow foundation (visible in a dig)
+      const Rf = Ro + 0.6;
+      mesh(g, cyl(Rf - 0.25, Rf - 0.25, foundation, 48), M("#8f8574", 0.95), 0, -foundation / 2, 0);
+      ringBlocks(pool, Rf, -foundation, 0, "#b3a68c", 0.45, 0.8, 0.3);
+    }
+    box(dg, 2.1, 3.9, 0.3, dark, 0, 2.85, Rw - 0.05, 0.05);                      // door
+    mesh(dg, torus(1.05, 0.16, 6, 18, PI), MW, 0, 4.8, Rw + 0.05).material = M(shade(color, 1.02), 0.5);
+    cornice(g, Rc, Ro + 0.2, H - 1.0, 1.0, shade(color, 0.98));
+    pool.build(g); storeys.push({ g, H });
+  }
+  // ---- loggias: core wall with doors, 30 columns, arches, shell band, cornice
+  for (let k = 0; k < loggias; k++) {
+    const g = new THREE.Group(), pool = new Pool(), H = loggiaH, colH = H - 1.9, n = 30;
+    mesh(g, cyl(Rc - 0.25, Rc - 0.25, H, 40), shadowM, 0, H / 2, 0);
+    const doors = []; for (let i = 0; i < 6; i++) doors.push({ a: (i / 6) * 2 * PI + k * 0.4, hw: 0.11, y0: 0, y1: 3.3 });
+    ringBlocks(pool, Rc, 0, H, color, 0.55, 0.95, 0.22, doors);
+    for (const d of doors) {
+      const fr = RY(d.a);
+      pool.add(rbox(1.0, 3.2, 0.1, 0.03), dark, V(0, 1.6, Rc - 0.24), null, null, undefined, fr);
+      for (const sx of [-1, 1]) pool.add(rbox(0.28, 3.3, 0.42, 0.05), MW, V(sx * 0.64, 1.65, Rc - 0.1), null, null, tint(shade(color, 1.02), r, 0.04), fr);
+      pool.add(rbox(1.6, 0.36, 0.44, 0.06), MW, V(0, 3.42, Rc - 0.1), null, null, tint(shade(color, 1.02), r, 0.04), fr);
+    }
+    mesh(g, cyl(Ro - 0.25, Ro - 0.25, 0.12, 48), M(shade(color, 0.85), 0.8), 0, 0.06, 0);   // gallery floor
+    columns(pool, Ro - 0.45, n, 0.12, colH, 0.2, color, k % 2 ? PI / n : 0);
+    archPanels(pool, Ro - 0.45, n, colH + 0.12 + 0.55, H - 0.86, color, k % 2 ? PI / n : 0);
+    for (let i = 0; i < 64; i++) { const a = (i / 64) * 2 * PI; pool.add(rbox(0.5, 0.22, 0.32, 0.05), MW, V(Math.sin(a) * (Ro - 0.12), H - 0.86, Math.cos(a) * (Ro - 0.12)), { y: a }, null, tint(shade(color, 0.97), r, 0.05)); }  // corbel table
+    cornice(g, Rc, Ro + 0.15, H - 0.75, 0.75, shade(color, 0.98));
+    pool.build(g); storeys.push({ g, H });
+  }
+  // ---- belfry: smaller drum with arched openings, bells, top rail
+  {
+    const g = new THREE.Group(), pool = new Pool(), H = belfryH, n = 12;
+    mesh(g, cyl(Rb - 0.15, Rb - 0.15, 0.3, 40), M(shade(color, 0.85), 0.8), 0, 0.15, 0);
+    for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI; pool.add(rbox(1.0, H - 1.0, 0.7, 0.08), MW, V(Math.sin(a) * (Rb - 0.35), (H - 1.0) / 2, Math.cos(a) * (Rb - 0.35)), { y: a }, null, tint(color, r, 0.05)); }
+    archRing(pool, Rb - 0.3, n, H - 0.55, 0.2, color, 0);
+    mesh(g, cyl(Rb + 0.05, Rb + 0.05, 0.75, 48, true), M(color, 0.5, 0, { side: THREE.DoubleSide }), 0, H - 0.4, 0);
+    cornice(g, 0.5, Rb + 0.2, H, 0.45, shade(color, 0.98));
+    const bronze = M("#8a6a3a", 0.35, 0.9), bell = lathe("bell", [[0.001, 0], [0.62, 0], [0.58, 0.12], [0.45, 0.5], [0.38, 0.9], [0.3, 1.05], [0.001, 1.08]], 24);
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * 2 * PI + 0.3; mesh(g, bell, bronze, Math.sin(a) * 2.2, 1.6, Math.cos(a) * 2.2); }
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * 2 * PI; pool.add(cyl(0.05, 0.05, 0.9, 6), MAT.iron(), V(Math.sin(a) * (Rb + 0.05), H + 0.9, Math.cos(a) * (Rb + 0.05))); }
+    mesh(g, torus(Rb + 0.05, 0.05, 6, 64), MAT.iron(), 0, H + 1.35, 0, PI / 2);
+    pool.build(g); storeys.push({ g, H });
+  }
+  // chain: storey i is a child of storey i-1, sitting on its top
+  let parent = root;
+  storeys.forEach((s, i) => { s.base = i === 0 ? 0 : storeys[i - 1].H; s.g.position.y = s.base; parent.add(s.g); parent = s.g; shadowAll(s.g); });
+  const st = { tilt: 0, built: storeys.length, curve: 0, curveFrom: 3, sink: 0 };
+  root.userData.set = (o = {}) => {
+    Object.assign(st, o);
+    root.rotation.z = -(st.tilt * PI) / 180; root.position.y = root.userData.baseY - (Ro + 0.3) * Math.sin((Math.abs(st.tilt) * PI) / 180) - st.sink;
+    storeys.forEach((s, i) => {
+      s.g.rotation.z = i >= st.curveFrom ? (st.curve * PI) / 180 : 0;
+      const k = Math.min(1, Math.max(0, st.built - i));
+      s.g.visible = k > 0.001;
+      for (const c of s.g.children) if (!c.isGroup) { c.visible = true; c.scale.y = 1; c.position.y = c.userData.y0 ?? (c.userData.y0 = c.position.y); }
+      if (k > 0 && k < 1) { for (const c of s.g.children) if (!c.isGroup) { c.scale.y = k; c.position.y = c.userData.y0 * k; } }
+      if (i + 1 < storeys.length) storeys[i + 1].g.position.y = s.H * (k < 1 ? k : 1);
+    });
+    root.updateMatrixWorld(true);
+  };
+  root.userData.storeyTop = (i) => { root.updateMatrixWorld(true); const s = storeys[Math.min(i, storeys.length - 1)]; return s.g.localToWorld(V(0, s.H, 0)); };
+  root.userData.storeys = storeys;
+  root.userData.height = storeys.reduce((a, s) => a + s.H, 0);
+  root.userData.Ro = Ro; root.userData.baseY = 0;
+  root.userData.place = (x, y, z) => { root.position.set(x, y, z); root.userData.baseY = y; root.userData.set(); };
+  return root;
+}
+
+/** timber scaffold ring around a cylinder (radius R) from y0 to y1: poles, ledgers, plank decks, ladders, ropes. */
+export function scaffold({ R = 8.4, y0 = 0, y1 = 10, poles = 18, lift = 2.0, wood = "#9a6a3e", seed = 51, skip = null } = {}) {
+  // skip(angle) -> true leaves a gap (e.g. over a dig); angle = atan2(x, z) of the pole
+  const g = new THREE.Group(), pool = new Pool(), r = rng(seed), Wd = W(0.8); g.name = "scaffold";
+  const ang = (i) => (i / poles) * 2 * PI;
+  const sk = (i) => skip && skip(((ang(i) + PI) % (2 * PI)) - PI);
+  for (const RR of [R, R + 1.2]) for (let i = 0; i < poles; i++) {
+    if (sk(i)) continue;
+    const a = ang(i) + r.s(0.03), h = y1 - y0 + 1.2 + r() * 0.8;
+    pool.add(cyl(0.07, 0.09, h, 7), Wd, V(Math.sin(a) * RR, y0 + h / 2, Math.cos(a) * RR), { x: r.s(0.02), z: r.s(0.02) }, null, tint(wood, r, 0.18, 0.05));
+  }
+  for (let y = y0 + lift; y <= y1 + 0.01; y += lift) for (const RR of [R, R + 1.2]) for (let i = 0; i < poles; i++) {
+    if (sk(i) || sk(i + 1)) continue;
+    const a0 = ang(i), a1 = ang(i + 1), p0 = V(Math.sin(a0) * RR, y, Math.cos(a0) * RR), p1 = V(Math.sin(a1) * RR, y, Math.cos(a1) * RR);
+    const d = p1.clone().sub(p0), L = d.length(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d.normalize());
+    pool.add(rbox(0.1, 0.1, L + 0.3, 0.03), Wd, p0.clone().add(p1).multiplyScalar(0.5), q, null, tint(wood, r, 0.16, 0.04));
+    if (RR === R) { // plank deck between the two rings
+      const mid = (ang(i) + ang(i + 1)) / 2, pw = 2 * (R + 0.6) * Math.sin(PI / poles);
+      for (let k = 0; k < 4; k++) pool.add(rbox(pw * 0.98, 0.05, 0.26, 0.015), Wd, V(Math.sin(mid) * (R + 0.15 + k * 0.29), y + 0.08, Math.cos(mid) * (R + 0.15 + k * 0.29)), { y: mid + r.s(0.02) }, null, tint(shade(wood, 1.15), r, 0.15, 0.05));
+    }
+  }
+  for (let i = 0; i < poles; i += 2) {             // diagonal braces
+    if (sk(i) || sk(i + 1)) continue;
+    const a0 = ang(i), a1 = ang(i + 1);
+    beam(g, V(Math.sin(a0) * (R + 1.2), y0 + 0.1, Math.cos(a0) * (R + 1.2)), V(Math.sin(a1) * (R + 1.2), y0 + lift * 2, Math.cos(a1) * (R + 1.2)), 0.08, 0.08, M(shade(wood, 0.85), 0.8), 0.02);
+  }
+  for (const a of [0.3, 2.4, 4.4]) {               // ladders
+    const x = Math.sin(a) * (R + 1.6), z = Math.cos(a) * (R + 1.6), L = Math.min(y1 - y0, 6);
+    for (const s of [-0.25, 0.25]) pool.add(cyl(0.04, 0.04, L, 6), Wd, V(x + Math.cos(a) * s, y0 + L / 2, z - Math.sin(a) * s), { x: Math.cos(a) * -0.12, z: Math.sin(a) * -0.12 }, null, tint(wood, r, 0.1));
+  }
+  pool.build(g);
+  return shadowAll(g);
+}

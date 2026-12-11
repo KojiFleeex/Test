@@ -3,3 +3,5 @@ _run_*.html
 out_*/
 *.png
 *.mp4
+out/
+package-lock.json

@@ -1,0 +1,25 @@
+<!--#importmap-->
+<body style="margin:0"><script type="module">
+import * as THREE from "three";
+import { createEngine } from "/v2/engine.js";
+import { makeTerrain, scatterGrass, scatterTrees, makeRidges } from "/v2/terrain.js";
+import * as P from "/v2/props.js";
+const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h"), shot = q.get("shot") || "a";
+const story = { frames: 1, async build({ scene, look }) {
+  const ter = makeTerrain({ biome: "farmland", seed: 3, height: 30, size: 900, seg: 300, flat: [{ x: 0, z: 0, r: 60 }] });
+  scene.add(ter.group); const y0 = ter.heightAt(0, 0);
+  const T = P.campanile(); T.position.set(0, y0, 0); scene.add(T);
+  T.userData.set({ tilt: +(q.get("tilt") ?? 4), built: +(q.get("built") ?? 8), curve: +(q.get("curve") ?? 0.6) });
+  if (q.get("scaf")) { const s = P.scaffold({ R: 8.2, y0: 0, y1: 16 }); s.position.set(0, y0, 0); scene.add(s); }
+  const gr = scatterGrass(ter, { area: { x: 0, z: 25, r: 30 }, count: 120000 }); scene.add(gr);
+  scene.add(scatterTrees(ter, { kind: "poplar", count: 60, area: { x: 0, z: -120, r: 200 }, minDist: 10 }));
+  const rid = makeRidges({ look, layers: 3, distance: 600, height: 120, color: "#7d93b0", color2: "#a9bcd2", snowLine: 2 }); scene.add(rid);
+  const cams = { a: { pos: [14, y0 + 2, 48], look: [0, y0 + 24, 0], fov: 50 }, b: { pos: [10, y0 + 1.4, 16], look: [0, y0 + 9, 0], fov: 45 }, c: { pos: [40, y0 + 60, 40], look: [0, y0 + 30, 0], fov: 45 } };
+  const c = cams[shot];
+  return { rig: () => ({ pos: c.pos, look: c.look, fov: c.fov, roll: 0 }), update(f, cam) { gr.update?.(0); rid.update?.(cam); },
+    shadowFocus: () => [0, y0 + 10, 0], shadowRadius: () => 45 };
+} };
+const cv = document.createElement("canvas"); document.body.appendChild(cv);
+const eng = await createEngine(cv, story, { w: W, h: H, preset: q.get("p") || "day" });
+await eng.renderFrame(0); window.__done = true;
+</script>

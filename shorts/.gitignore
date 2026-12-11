@@ -1,0 +1,6 @@
+*.wav
+preview_*.mp4
+review/
+motion_*.json
+master_*.mp4
+qa/

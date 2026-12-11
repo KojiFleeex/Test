@@ -5,7 +5,7 @@ const [,, page, outdir, f0, f1, w=540, h=960, q=""] = process.argv;
 fs.mkdirSync(outdir,{recursive:true});
 const types={'.js':'text/javascript','.html':'text/html'};
 const srv=http.createServer((rq,r)=>{const p=path.join(__dirname,decodeURIComponent(rq.url.split('?')[0]));fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+  const b=await chromium.launch({args:(process.env.GL==='sw'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'])});
   const pg=await b.newPage({viewport:{width:+w,height:+h}});
   pg.on('pageerror',e=>console.log('[err]',e.message)); pg.on('console',m=>{const t=m.text(); if(!t.includes('GPU stall'))console.log('[page]',t)});
   await pg.goto(`http://localhost:${srv.address().port}/${page}?w=${w}&h=${h}&${q}`);

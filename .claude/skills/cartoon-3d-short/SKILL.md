@@ -34,9 +34,9 @@ Rules that still apply (user):
 | `post.js` | N8AO ambient occlusion → DOF → camera motion blur (depth reprojection) → god rays + bloom → AgX → split-tone grade → vignette. **No world ink.** | `makePost(renderer,scene,cam,look,w,h)`, `post.update({focus,range,bokeh,prevVP,mb})` |
 | `camera.js` | continuous camera language: `hold` (always creeps), `move` (outExpo burst), `flyThrough(Path)` (FPV, banks into turns), `drone`, `follow` (analytic lag), `orbit`, `whipPan`, `crane`, `dollyZoom`, `sequence` (blended hand-overs, no dead stops), `withShake`, `auditRig` | `sequence([{f:0,rig},{f:90,rig,blend:20}])`, `applyCam`, `vpAt` |
 | `terrain.js` | FBM hills, flattened stages (`flat`), carved roads/rails/dirt tracks (`paths`, optional fences), biomes `meadow farmland snow desert`, per-pixel field/snow/rock texturing, dense wind-swayed grass (sector areas in front of the lens), soft trees (pine/broadleaf/snowpine/poplar, `points` for hand placement), far ridges | `makeTerrain` → `{group, heightAt, normalAt, pathAt, inFlat}`, `scatterGrass(ter,{area:{x,z,r,angle,spread}}).update(t)`, `scatterTrees`, `makeRidges({look}).update(cam)`, `scatterRocks` |
-| `props.js` | bevelled, detailed assets (instanced masonry, planks, rivets): `stoneWall tower gate house cabin tunnelPortal track locomotive railCar cart kitchen lantern barrel crate fence bench`; helpers `rbox M rng shadowAll` | `locomotive().userData.animate(t,speed)` (+`headlampPos`, `smokeOrigin`), `tunnelPortal().userData.lampPositions` (local: add the object's transform), `house/cabin({lit}).userData.setLit(k)`, `track().userData.railTop` |
+| `props.js` | bevelled, detailed assets (instanced masonry, planks, rivets): `stoneWall tower gate house cabin tunnelPortal track locomotive railCar cart kitchen lantern barrel crate fence bench`; helpers `rbox M rng shadowAll` | `locomotive().userData.animate(t,speed)` (+`headlampPos`, `smokeOrigin`), `tunnelPortal().userData.lampPositions` (local: add the object's transform), `house/cabin({lit}).userData.setLit(k)`, `track().userData.railTop` ; **`campanile({tilt via userData.set({tilt, built, curve, sink}), doorA})`** (Pisa-style round tower: blind arcade, loggias with arch panels, belfry with bells, storey-by-storey build + banana curve + auto-sink so a tilted base never floats), **`scaffold({R, y0, y1, skip})`** (poles, ledgers, plank decks, braces, ladders) |
 | `rig2d.js` | 2D puppet characters on lit camera-facing cards with silhouette shadows: 2-bone IK, curved tapered limbs, analytic springs (anticipation, overshoot, hat/hair lag), walk/run with planted feet, 13 actions (`idle walk run talk point shrug cheer facepalm shock sit hold push climb`), 8 emotions, blinks, eye darts, talk flaps; outfits overalls/plaid/armour/tunic/suit/tshirt, hats, hair, beard | `new Puppet(spec)`; per frame FIRST `p.update(cam, look.sunDir())` THEN `p.pose(t,{action,emotion,actionStart,prev,talk,lookAt,speed,dist,heading,turn})`; `p.anchor('handA')` for props |
-| `engine.js` | renderer + scene + look + post + story → `renderFrame(f)` | `createEngine(canvas, story, {w,h})` |
+| `engine.js` | renderer + scene + look + post + story → `renderFrame(f)`; `localClippingEnabled` on (cut-aways); optional story hooks `timeAt(f)` (sky/cloud time, e.g. time-lapse) and `afterLook(f, cam)` (override light after look.update, e.g. sweeping sun) | `createEngine(canvas, story, {w,h})` |
 | `remotion/V2Short.tsx` | Remotion composition: plain canvas, `delayRender` per frame | see file header |
 
 All animation is a pure function of the frame (Remotion renders out of order). Seed every random.
@@ -70,7 +70,32 @@ All animation is a pure function of the frame (Remotion renders out of order). S
    6. Motion: render the whole short at 0.5 scale, `python3 scripts/motion_profile.py ours.mp4` vs the refs;
       fix the camera plan if hold % > 30 or fast % < 20.
 8. **Sound** (unchanged from v1, `templates/audio/`): event table → synthesized SFX + original score, ducked.
-9. **Final render** 2K, mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, deep visual audit, deliver.
+9. **Final render** 2K, encode with a light unsharp (`-vf unsharp=13:13:0.8:5:5:0` at 1440 w, `5:5:0.8` at 540 w:
+   lookcheck `detail` 5.5 → 7.0). At 2K the darks come out deeper than in 540 previews (Y_p10 .13 → .06): run lookcheck on
+   frames of the ENCODED 2K file and lift with `curves=all='0/0.085 0.15/0.235 0.5/0.535 1/1',eq=saturation=1.17` if needed. Mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, deep visual audit, deliver.
+
+## Harness tools (engine_v2)
+- GPU by default: `shot.cjs`/`seq.cjs` launch Chromium with `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`
+  (~0.15 s/frame at 540x960 on an RTX 3060); `GL=sw` falls back to SwiftShader.
+- `t_story.html?story=<name>` loads `v2/stories/<name>.js` (generic page, no per-story html needed).
+- `node stills.cjs <page> <outdir> 10,60,... [w h] [query]` → `s_00010.png …` (only those frames; fast look loop).
+- `python sheet.py <dir> out.jpg cols width` labelled contact sheet; `scripts/review_sheets.py <frames> <prefix> 30 24`
+  = 1 frame/s sheets for the evaluator agent.
+
+## Camera + light continuity (learned on Pisa, 2026-12-11) - motion_profile "cuts" 39 → 8
+- Keyed camera tracks: slerp the look DIRECTION (lerping the look point swings through 180° in 1-2 frames).
+- Never use raw `outExpo` for a burst: it covers ~20 % of the distance in frame 1 = a visible jump. Use a burst
+  ease with a 3-frame ramp, then exponential settle (`burst` in stories/pisa.js).
+- Add a continuous drone drift (slow orbit ±5° + 0.1 m bob as a pure function of f) on top of all keys: no dead
+  holds, no seams.
+- Light presets must CROSS-FADE (~12 frames, interpolate every numeric/colour field of the two presets); lamps,
+  fill lights and props tied to a beat fade with the same weight. A one-frame preset or lamp switch reads as a cut.
+- Leaving a hole/pit: rise first (camera up and out, looking down), then fly away - a burst from inside skims
+  through the turf lip.
+- Keep motion blur ≤ .25 and DOF only on held close-ups: the evaluator scored whole-frame blur as "unreadable".
+- Cut-away pits: clip terrain + grass with 4 planes (`clipIntersection`), one-sided wall planes with a strata canvas
+  texture, a warm PointLight fill inside (the pit is in its own shadow), camera ABOVE ground at the front-right corner.
+- `relAz: undefined` in a light override = world-fixed sun (the shadows do not swing with the camera).
 
 ## Look recipe (why v2 looks expensive - keep these when tuning)
 - **Light = sun + sky.** Warm sun (#fff1dc day, #ffbe7a golden), camera-relative `relAz` ~35° (front-3/4 key)
@@ -82,7 +107,7 @@ All animation is a pure function of the frame (Remotion renders out of order). S
 - **Moderate saturation** (refs .36): richness comes from light, texture and detail, not from paint.
 - **Detail density**: grass blades in every low shot, planks/stones/rivets on every asset, props in foreground.
 - **Bloom** only on HDR sources (sun disc, lamps, windows at night), god rays at golden/snow.
-- **Motion blur** on all fast moves (strength .5 = 180° shutter) - sells speed, hides aliasing.
+- **Motion blur** on fast moves at strength .15-.25 (Pisa evaluators: .5 smeared whole frames into "unreadable").
 - **DOF** only on close-ups/medium shots (focus on the eyes); establishing shots and flights stay sharp.
 
 ## Reference numbers (measured 2026-12-11)

@@ -8,7 +8,9 @@
 //                         lookAt?(f) -> preset name | {preset, over}    (light per beat; changes rebake the env map)
 //                         dofAt?(f) -> {focus (m), range, bokeh}        (0 bokeh = sharp; ref: DOF on CU/MS only)
 //                         shadowFocus?(f) -> [x,y,z], shadowRadius?(f)
-//                         mbAt?(f) -> motion blur strength (default 0.5 = 180 deg shutter) }
+//                         mbAt?(f) -> motion blur strength (default 0.5 = 180 deg shutter)
+//                         timeAt?(f) -> sky/cloud time in s (time-lapse: run faster than f/30)
+//                         afterLook?(f, camera) -> per-frame tweaks after look.update (e.g. animated sun) }
 //   ctx = { THREE, scene, camera, renderer, look, w, h }
 import * as THREE from "three";
 import { Look, makeRenderer } from "./look.js";
@@ -18,6 +20,7 @@ import { applyCam, vpAt } from "./camera.js";
 export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4, preset } = {}) {
   const renderer = makeRenderer({ canvas });
   renderer.setPixelRatio(1);
+  renderer.localClippingEnabled = true;
   renderer.setSize(w, h, false);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 6000);
@@ -44,7 +47,8 @@ export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4
     applyCam(camera, S.rig(f));
     S.update(f, camera);
     const sf = S.shadowFocus ? new THREE.Vector3(...S.shadowFocus(f)) : undefined;
-    look.update(camera, sf, S.shadowRadius ? S.shadowRadius(f) : 40, f / 30);
+    look.update(camera, sf, S.shadowRadius ? S.shadowRadius(f) : 40, S.timeAt ? S.timeAt(f) : f / 30);
+    if (S.afterLook) S.afterLook(f, camera);
     const d = S.dofAt ? S.dofAt(f) : { focus: 10, range: 6, bokeh: 0 };
     post.update({ ...d, prevVP: f > 0 ? vpAt(S.rig, f - 1, camera) : null, mb: S.mbAt ? S.mbAt(f) : 0.5 });
     post.render();
