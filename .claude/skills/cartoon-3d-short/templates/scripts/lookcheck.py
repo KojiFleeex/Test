@@ -4,6 +4,8 @@ This is the self-correction loop of the v2 skill: render stills -> lookcheck -> 
 
 usage:
   python3 lookcheck.py --ref refs/*.png refs/*.mp4 --ours out/stills/*.png [--json report.json]
+  python3 lookcheck.py --targets references/targets.json [--biome snow|green|all] --ours out/stills/*.png
+  (targets.json = stored reference medians, no images needed; make it with --save-targets out.json --ref ...)
   (mp4 inputs are sampled at 1 frame/2 s; caption band y 55-75 % and top 8 % UI are masked)
 exit code 0 = all PASS, 1 = something to fix.
 """
@@ -12,10 +14,10 @@ import numpy as np
 from PIL import Image
 
 def args():
-    d = {"ref": [], "ours": [], "json": None}; k = None
+    d = {"ref": [], "ours": [], "json": None, "targets": None, "biome": "all", "save_targets": None}; k = None
     for x in sys.argv[1:]:
-        if x in ("--ref", "--ours", "--json"): k = x[2:]; continue
-        if k == "json": d["json"] = x; k = None
+        if x in ("--ref", "--ours", "--json", "--targets", "--biome", "--save-targets"): k = x[2:].replace("-", "_"); continue
+        if k in ("json", "targets", "biome", "save_targets"): d[k] = x; k = None
         elif k: d[k] += sorted(glob.glob(x)) or [x]
     return d
 
@@ -67,8 +69,15 @@ KNOBS = {
 
 def main():
     a = args()
-    if not a["ref"] or not a["ours"]: print(__doc__); sys.exit(2)
-    R = [stats(p) for p in frames(a["ref"])]; O = [stats(p) for p in frames(a["ours"])]
+    if a["save_targets"]:
+        R = [stats(p) for p in frames(a["ref"])]
+        json.dump({k: float(np.median([s[k] for s in R])) for k in KNOBS}, open(a["save_targets"], "w"), indent=1); print("saved", a["save_targets"]); return
+    if not (a["ref"] or a["targets"]) or not a["ours"]: print(__doc__); sys.exit(2)
+    O = [stats(p) for p in frames(a["ours"])]
+    if a["targets"]:
+        T = json.load(open(a["targets"]))["look"][a["biome"]]; R = [T]
+    else:
+        R = [stats(p) for p in frames(a["ref"])]
     med = lambda L, k: float(np.median([s[k] for s in L]))
     rows, fail = [], 0
     for k, (tol, rel, lo, hi) in KNOBS.items():

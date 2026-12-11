@@ -15,3 +15,4 @@ animated 2D puppet rig, continuous drone/FPV camera with motion blur, and a meas
 Quick test (needs Node + Playwright Chromium):
     cd templates/engine_v2 && npm i && ./run_seq.sh t_demo.html out_demo 0 149
 Based on the MIT-licensed claude-animated-shorts skill (see LICENSE).
+- `../../../MASTER_PROMPT.md` - copy-paste prompt for every new chat; `LEARNINGS.md` - per-short log (read first, append last)

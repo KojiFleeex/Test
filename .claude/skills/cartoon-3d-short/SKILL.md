@@ -61,9 +61,9 @@ All animation is a pure function of the frame (Remotion renders out of order). S
 6. **Characters**: one `Puppet` per role; drive `pose(t,{action,emotion,talk,lookAt,actionStart})` from the word
    timeline. Gestures land on the punch word with anticipation 3-5 f before.
 7. **Look check + self-correction loop** (mandatory, max 4 rounds per shot):
-   1. Reference frames or mp4s in `refs/` (user supplies them; private, git-ignored).
+   1. Targets: `references/targets.json` (stored medians, always available) and/or frames/mp4s in `refs/` (git-ignored).
    2. Render 1 still per shot (`harness/run_seq.sh` on the story page, or `npx remotion still`).
-   3. `python3 scripts/lookcheck.py --ref refs/* --ours out/<name>/stills/*.png` → numbers + concrete knobs.
+   3. `python3 scripts/lookcheck.py --targets references/targets.json --biome snow|green|all --ours out/<name>/stills/*.png` (or `--ref refs/*`) → numbers + concrete knobs.
    4. `python3 scripts/sbs_sheet.py out.jpg --ours ... --ref ...` and LOOK at it (Read tool / eyes skill).
    5. Apply the knobs (`look.apply`, preset values, AO, grade, prop density), re-render, repeat until lookcheck
       passes AND the side-by-side looks right. Report the final table (ref / ours / status) to the user.

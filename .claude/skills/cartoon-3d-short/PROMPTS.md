@@ -1,5 +1,7 @@
 # Prompts für den cartoon-3d-short Skill (v2)
 
+> Für jeden neuen Chat: siehe `MASTER_PROMPT.md` im Repo-Root.
+
 ## 1. Neuer Short (Standard)
 ```
 Nutze den Skill cartoon-3d-short (v2). Thema: "<Titel / Story-Idee>".
