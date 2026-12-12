@@ -75,3 +75,15 @@ Format pro Eintrag:
   (Encode: unsharp + curves + colorbalance rh+.04 bh-.04 + hue=s=.85; eq=saturation wirkte NICHT auf lookcheck-sat).
 - Nächstes Mal (Bewerter): Gras limettiger/heller, Schatten blau-grau statt schwarz, Mittelgrund mit Feldern/Wegen/Fluss,
   runde grüne Hügel statt blasser Sägezahn-Berge, weniger Untersicht-Turm (Luftbild/Over-Shoulder), Gruppen ≥4 Figuren.
+
+## 2026-12-12 – Pisa Runde 4/5
+- Runde 4 (Felder, runde Hügel, Luftbild, echte Nacht, aufgehellte Schatten): frischer Bewerter
+  Licht 6 · Schatten 6 · Farbe 6 · Terrain 6 · Hintergrund 6 · Props 6 · Kamerafahrten 6 · Winkel 5 · Bewegung 7 · Figuren 5
+  (Ø 5,9 statt 5,4). motion 0 Sprünge, lookcheck ALL PASS mit Encode-colorbalance rs+.08/bs-.10 (Schatten sonst zu blau).
+- terrain.js: `palette.fields = { r0, cell }` = Feld-Flickenteppich ab Radius r0 im meadow-Biom; `makeRidges({ round: true })`
+  = sanfte Hügel; Ridge-Ambient folgt der Sonne (Hügel werden nachts dunkel).
+- Nacht wirkte "wie Tag": der Gruben-Fülllicht (PointLight ohne Schatten) beleuchtete die Turmwand - Punktlichter pro Szene
+  abschalten, nicht nur per Tag/Nacht.
+- 9:16-Falle: Bei 44° vertikalem FOV ist das Bild in 7 m Abstand nur ~3 m breit -> Figurengruppen enger stellen
+  (probe.cjs mit project() zeigt NDC-x > 1 = außerhalb).
+- Runde 5: Vignette .22 -> .12, Nacht heller/blauer, mehr Bewegung in Halte-Shots, Ingenieure vor die Plattform.

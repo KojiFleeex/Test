@@ -329,7 +329,7 @@ export async function build({ scene, look, camera }) {
     [242, S([104, 20, 6], [142, 4, -30], 48, 0), "outExpo", 8],
     [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.25, [0.06, 0, 0])],
     [328, S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), "inOutSine", 14],
-    [376, creep(S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), 328, 0.25)],
+    [376, creep(S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), 328, 0.6, [-0.035, 0.01, 0])],
     [420, S([4.2, 4.6, 16.6], [-1.6, -3.0, 9.4], 50, 0), "outCubic"],
     [497, S([3.3, 2.4, 13.3], [-2.0, -3.4, 9.0], 50, 0), "outCubic"],
     [530, S([9.0, 0.8, 30.0], [3, 8, 10], 50, 0), "outExpo", 3],
@@ -353,14 +353,14 @@ export async function build({ scene, look, camera }) {
     [1424, S([10.6, 1.6, 22.6], [6.4, 1.5, 16.6], 40, 0), "inOutSine", 1.5],
     [1536, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],
     [1572, S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), "outExpo", 2.5],
-    [1640, creep(S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), 1572, 0.55, [-0.004, -0.004, -0.006]), "linear"],
+    [1640, creep(S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), 1572, 0.5, [-0.012, -0.002, 0.004]), "linear"],
     [1654, S([4.2, 7.5, 17.5], [-0.5, -1.5, 7.5], 50, 0), "inOutSine"],
     [1690, S([46, 52, 96], [0, 13, 0], 40, 0), "outExpo", 3],   // aerial: fields, town, tower straightening
     [1712, S([40, 47, 88], [0, 13, 0], 40, 0), "linear"],
-    [1736, S([-19, 1.3, 13.5], [-11, 1.1, 2.5], 40, 0), "outExpo", 5],
-    [1790, S([-18.2, 1.2, 12.2], [-11, 1.0, 2.5], 40, 0), "linear"],
+    [1736, S([-14.2, 2.2, 17.6], [-13.1, 1.3, 9.0], 44, 0), "outExpo", 5],   // both engineers mid-frame, waist height
+    [1790, S([-13.0, 2.0, 16.0], [-13.1, 1.3, 9.0], 42, 0), "linear"],
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
-    [1895, (f) => { const k = sm(1812, 1895, f), a = (8 - 34 * k) * Math.PI / 180, R = 74 - 14 * k; return S([Math.sin(a) * R, 13 + 14 * k, Math.cos(a) * R], [0.5, 19 - 3 * k, 0], 40, 0); }, "linear"],
+    [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 62 * k) * Math.PI / 180, R = 74 - 16 * k; return S([Math.sin(a) * R, 13 + 14 * k, Math.cos(a) * R], [0.5, 19 - 3 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
     [1968, S([-33, 1.4, 47], [-3, 17, 0], 50, 0), "outExpo", 4],
     [2000, S([-28, 1.3, 39.5], [-3, 18, 0], 47, 0), "inOutSine"],
@@ -378,7 +378,7 @@ export async function build({ scene, look, camera }) {
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 1.0, intensity: 0.4 }, godrays: 0.35,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
-    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 0.75, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.22, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.5, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
+    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.0, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.3, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.7, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -404,7 +404,7 @@ export async function build({ scene, look, camera }) {
     shadowFocus: (f) => {
       if (f < 70) return [-18, 4, 14]; if (f < 150) return [6, 0, 16]; if (f < 262) return [140, 4, -26]; if (f < 376) return [1, 22, 8];
       if (f < 500) return [0, -2, 11]; if (f < 790) return f < 690 ? [5, 0, 22] : runCenter(f); if (f < 1000) return [16, 0, 22];
-      if (f < 1360) return [-16, 4, 14]; if (f < 1640) return [4, -1, 13]; if (f < 1712) return [-18, 4, 14]; if (f < 1790) return [-12, 0, 5]; return [-10, 4, 18];
+      if (f < 1360) return [-16, 4, 14]; if (f < 1640) return [4, -1, 13]; if (f < 1712) return [-18, 4, 14]; if (f < 1790) return [-12.8, 0, 8.5]; return [-10, 4, 18];
     },
     shadowRadius: (f) => (f < 70 || (f >= 1080 && f < 1360) || (f >= 1640 && f < 1712) || f >= 1790 ? 78 : f >= 150 && f < 262 ? 60 : 26),
     dofAt: (f) => (f >= 600 && f < 690 ? { focus: 4.3, range: 3, bokeh: 1.6 } : f >= 1424 && f < 1540 ? { focus: 5, range: 3, bokeh: 1.4 } : f >= 1008 && f < 1068 ? { focus: 8.6, range: 4, bokeh: 1.2 } : { focus: 10, range: 6, bokeh: 0 }),
@@ -527,7 +527,7 @@ export async function build({ scene, look, camera }) {
       }
       // engineers (1990-2001)
       if (f >= 1700) {
-        show(engs[0], -14.8, 0, 5.6); show(engs[1], -11.2, 0, 6.6);
+        show(engs[0], -14.1, 0, 8.7); show(engs[1], -12.2, 0, 9.3);   // in front of the rig platform
         const cheer = f >= 1885;
         engs[0].pose(t, { action: cheer ? "cheer" : "push", emotion: cheer ? "happy" : "neutral", actionStart: cheer ? 1885 / 30 : 1730 / 30, lookAt: { x: 1, y: -0.3 } });
         engs[1].pose(t, { action: cheer ? "cheer" : f >= 1712 && f < 1760 ? "point" : "idle", emotion: cheer ? "happy" : "deadpan", actionStart: cheer ? 1888 / 30 : 1712 / 30, lookAt: { x: -1, y: 0.2 } });

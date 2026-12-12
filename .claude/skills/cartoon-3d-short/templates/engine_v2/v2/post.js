@@ -116,7 +116,7 @@ export function makePost(renderer, scene, camera, look, w, h, o = {}) {
   const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, mipmapBlur: true, luminanceThreshold: p.bloom.threshold, luminanceSmoothing: 0.25, intensity: p.bloom.intensity, radius: 0.7, levels: 7 });
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
   const grade = new GradeEffect(p.grade);
-  const vig = new VignetteEffect({ offset: 0.35, darkness: 0.22 });
+  const vig = new VignetteEffect({ offset: 0.4, darkness: 0.12 })   // evaluator r4: dark corners read as crushed;
   const fx = [bloom, tone, grade, vig];
   if (p.godrays > 0) fx.unshift(rays);
   if (o.smaa !== false && (o.msaa ?? 4) === 0) fx.push(new SMAAEffect());
