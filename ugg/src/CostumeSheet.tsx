@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {KrogFlat, KrogFlatProps} from './KrogFlat';
 import {Roman} from './video/kit';
 import {Comb, Bowl, Longship, Helmet} from './video/viking/props';
+import {Emu, LewisGun, Truck, Wheat, Fence, Crate, Paper, Medal, Arms} from './video/emu/props';
 import {Baby, Basket, Reeds, Fox, Broth, Bread, Shield, Bones, Mountain, Altar, Amphi} from './video/spartan/props';
 const L: KrogFlatProps[] = [
 	{costume: 'toga', hat: 'laurel', mouth: 'smirk'},
@@ -57,5 +58,28 @@ export const SpartanProps: React.FC = () => (
 	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30, flexWrap: 'wrap', gap: 20}}>
 		<Baby w={180} /><Basket w={240} baby /><Basket w={200} /><Reeds w={120} /><Reeds w={300} bed /><Fox w={220} /><Broth w={240} /><Bread w={180} /><Shield w={180} />
 		<Bones w={260} /><Mountain w={520} pit /><Altar w={220} /><Amphi w={560} />
+	</AbsoluteFill>
+);
+const EM: KrogFlatProps[] = [
+	{costume: 'digger', hat: 'slouch', right: 'fistUp', hold: 'rifle', mouth: 'grin', brow: 'angry'},
+	{costume: 'digger', hat: 'slouch', right: 'thumb', mouth: 'smirk'},
+	{costume: 'digger', hat: 'slouch', right: 'shrug', mouth: 'o', eyes: 'wide', brow: 'worried'},
+	{costume: 'digger', right: 'point', mouth: 'open'},
+];
+export const EmuSheet: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		{EM.map((p, i) => <div key={i} style={{width: 340, height: 400}}><KrogFlat {...p} /></div>)}
+		<Emu w={200} /><Emu w={200} pose="run" /><Emu w={200} pose="smug" medal />
+	</AbsoluteFill>
+);
+export const EmuPeople: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		<Roman kind="digger" h={300} /><Roman kind="major" h={300} eyes="angry" /><Roman kind="farmer" h={300} mouth="smile" /><Roman kind="politician" h={300} mouth="o" /><Roman kind="birder" h={300} mouth="smile" />
+	</AbsoluteFill>
+);
+export const EmuProps: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30, flexWrap: 'wrap', gap: 20}}>
+		<LewisGun w={300} jam /><Truck w={420} gun /><Wheat w={400} /><Wheat w={300} eaten /><Fence w={300} broken />
+		<Crate w={220} /><Paper w={300} /><Medal w={100} /><Arms w={360} />
 	</AbsoluteFill>
 );
