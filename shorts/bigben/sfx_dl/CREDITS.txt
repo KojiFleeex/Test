@@ -1,0 +1,3 @@
+coin_table4: 'Coin dropped on table 4' Freesound #510731, CC0 (found via Openverse)
+coin_table3: 'Coin dropped on table 3' Freesound #510732, CC0
+coin_spin6: 'Coin Spin - 6' Freesound #485743, CC0

@@ -29,9 +29,82 @@ export function woodTexture(rep = 10) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; return t;
 }
 
+/** v6: polished mahogany (user reference: deep red-brown, long light/dark grain stripes, glossy) */
+export function mahoganyTexture(rep = 6) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 1024; const x = c.getContext("2d"), r = P.rng(17);
+  x.fillStyle = "#6a2e18"; x.fillRect(0, 0, 1024, 1024);
+  for (let y = 0; y < 1024;) { const h = 6 + r() * 40, k = r(); x.fillStyle = k < 0.3 ? "#4e200f" : k < 0.65 ? "#6a2e18" : k < 0.88 ? "#82401f" : "#9a5228"; x.fillRect(0, y, 1024, h * 0.5); y += h * 0.5; }
+  for (let k = 0; k < 420; k++) { x.strokeStyle = `rgba(${r() < 0.5 ? "40,14,6" : "170,90,45"},${0.05 + r() * 0.1})`; x.lineWidth = 0.6 + r() * 2.2; x.beginPath(); const yy = r() * 1024, a = r() * 14;
+    x.moveTo(0, yy); x.bezierCurveTo(340, yy + a, 680, yy - a, 1024, yy + r() * 4 - 2); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep * 0.4, rep * 2.2); t.anisotropy = 8; return t;
+}
+
+/** v6: ornate gilded frame around the plinth (user reference): base plinth, wall with recessed relief panels + rosettes,
+ *  moldings, top rail with balusters, domed corner + mid towers with rings/windows/finials, a crest cartouche (fleur-de-lis)
+ *  on the front side. bounds = clip box; the frame stands just OUTSIDE it, top at topY. */
+export function ornateFrame([x0, x1, z0, z1], tableY, { topY = 3, T = 5, front = "z1" } = {}) {
+  const g = new THREE.Group(); g.name = "ornateFrame";
+  const gold = new THREE.MeshPhysicalMaterial({ color: "#c99a48", metalness: 0.55, roughness: 0.32, clearcoat: 0.4 }), dark = new THREE.MeshPhysicalMaterial({ color: "#8a6228", metalness: 0.55, roughness: 0.4 }),
+    pale = new THREE.MeshPhysicalMaterial({ color: "#ecca80", metalness: 0.55, roughness: 0.26, clearcoat: 0.4 }), glassM = new THREE.MeshStandardMaterial({ color: "#2a1c10", roughness: 0.3, metalness: 0.4 });
+  const H = topY - tableY, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, W = x1 - x0, D = z1 - z0;
+  const box = (w, h, d, m, x, y, z, ry = 0, r = 0.25) => { const o = new THREE.Mesh(P.rbox(w, h, d, r), m); o.position.set(x, y, z); o.rotation.y = ry; g.add(o); return o; };
+  const bar = (len, rad, m, x, y, z, ry) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 12), m); o.rotation.set(0, ry, Math.PI / 2); o.position.set(x, y, z); g.add(o); return o; };
+  // the four sides as (centre, length, outward normal angle)
+  const sides = [[cx, z1 + T / 2, W, 0], [cx, z0 - T / 2, W, Math.PI], [x1 + T / 2, cz, D, Math.PI / 2], [x0 - T / 2, cz, D, -Math.PI / 2]];
+  for (const [sx, sz, L, ry] of sides) {
+    const nx = Math.sin(ry), nz = Math.cos(ry), along = (u, out, y) => [sx + Math.cos(ry) * u + nx * out, y, sz - Math.sin(ry) * u + nz * out];
+    const Lx = L + 2 * T;
+    box(Lx + 2, 2.4, T + 2.2, dark, ...along(0, 0.6, tableY + 1.2), ry);                 // base plinth
+    box(Lx, H - 2.4, T, gold, ...along(0, 0, tableY + 2.4 + (H - 2.4) / 2), ry);         // wall
+    for (const [y, rad, out] of [[tableY + 2.6, 0.9, T / 2 + 0.3], [tableY + 4.4, 0.45, T / 2 + 0.2], [topY - 2.2, 0.5, T / 2 + 0.2], [topY - 0.6, 0.85, T / 2 + 0.35]])
+      bar(Lx, rad, pale, ...along(0, out, y), ry);                                        // moldings
+    box(Lx + 1.4, 0.9, T + 1.6, gold, ...along(0, 0.1, topY + 0.2), ry);                 // top cap
+    // recessed panels with a frame + rosette, between the towers
+    const n = Math.max(3, Math.round(L / 30)), pw = L / n;
+    for (let i = 0; i < n; i++) { const u = -L / 2 + pw * (i + 0.5), py = (tableY + 5 + topY - 2.8) / 2, ph = topY - 2.8 - (tableY + 5);
+      box(pw - 5, ph, 0.6, dark, ...along(u, T / 2 - 0.1, py), ry, 0.1);
+      for (const [du, dy, w, h] of [[0, ph / 2 - 0.5, pw - 5, 0.7], [0, -ph / 2 + 0.5, pw - 5, 0.7], [-(pw - 5) / 2 + 0.35, 0, 0.7, ph], [(pw - 5) / 2 - 0.35, 0, 0.7, ph]]) box(w, h, 0.9, pale, ...along(u + du, T / 2 + 0.2, py + dy), ry, 0.15);
+      const ro = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.45, 10, 24), pale); ro.position.set(...along(u, T / 2 + 0.4, py)); ro.rotation.y = ry; g.add(ro);
+      const rc = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 10), gold); rc.position.set(...along(u, T / 2 + 0.4, py)); g.add(rc);
+      for (const sd of [-1, 1]) { const sc = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.3, 8, 18, Math.PI * 1.3), pale); sc.position.set(...along(u + sd * 4.2, T / 2 + 0.35, py)); sc.rotation.set(0, ry, sd > 0 ? 0.6 : Math.PI - 0.6 - Math.PI * 0.3); g.add(sc); } }
+    // balusters along the top
+    const nb = Math.floor(Lx / 3.2), bg = new THREE.CylinderGeometry(0.32, 0.42, 1.8, 8), inst = new THREE.InstancedMesh(bg, gold, nb), m4 = new THREE.Matrix4();
+    for (let i = 0; i < nb; i++) { const p = along(-Lx / 2 + (i + 0.5) * (Lx / nb), 0.2, topY + 1.55); inst.setMatrixAt(i, m4.makeTranslation(...p)); } g.add(inst);
+    bar(Lx, 0.35, gold, ...along(0, 0.2, topY + 2.55), ry);                               // hand rail
+  }
+  // towers: corners + middle of the long sides
+  const tower = (x, z, R) => { const t = new THREE.Group(); t.position.set(x, tableY, z); g.add(t);
+    const add = (geo, m, y, sx = 1, sy = 1) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.scale.set(sx, sy, sx); t.add(o); return o; };
+    add(new THREE.CylinderGeometry(R * 1.25, R * 1.35, 2.6, 32), dark, 1.3);
+    add(new THREE.CylinderGeometry(R, R, H + 2, 32), gold, 2.6 + (H + 2) / 2);
+    for (const y of [3.2, 6, H - 1, H + 2.6]) add(new THREE.TorusGeometry(R * 1.04, 0.42, 8, 32), pale, y).rotation.x = Math.PI / 2;
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, w = new THREE.Mesh(P.rbox(1.0, 3.2, 0.5, 0.2), glassM); w.position.set(Math.sin(a) * R, H - 4.5, Math.cos(a) * R); w.rotation.y = a; t.add(w);
+      const fl = new THREE.Mesh(P.rbox(0.45, H - 9, 0.5, 0.2), pale); fl.position.set(Math.sin(a + Math.PI / 8) * R, 4 + (H - 9) / 2, Math.cos(a + Math.PI / 8) * R); fl.rotation.y = a; t.add(fl); }
+    add(new THREE.CylinderGeometry(R * 1.15, R * 1.05, 1.2, 32), gold, H + 3.6);
+    add(new THREE.SphereGeometry(R * 1.02, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), gold, H + 4.2, 1, 1.05);
+    add(new THREE.CylinderGeometry(R * 0.32, R * 0.4, 2.2, 16), pale, H + 4.2 + R + 0.8);
+    add(new THREE.SphereGeometry(R * 0.38, 16, 10), gold, H + 4.2 + R + 2.3);
+    add(new THREE.ConeGeometry(0.35, 4.2, 10), pale, H + 4.2 + R + 4.6); };
+  const R = T * 0.9;
+  for (const x of [x0 - T / 2, x1 + T / 2]) for (const z of [z0 - T / 2, z1 + T / 2]) tower(x, z, R);
+  if (D > W) for (const x of [x0 - T / 2, x1 + T / 2]) tower(x, cz, R * 0.85); else for (const z of [z0 - T / 2, z1 + T / 2]) tower(cx, z, R * 0.85);
+  // crest cartouche on the front: oval medallion + fleur-de-lis + scroll volutes
+  { const fz = front === "z1" ? z1 + T + 0.6 : z0 - T - 0.6, cy = (tableY + topY) / 2 + 0.6, c = new THREE.Group(); c.position.set(cx, cy, fz); if (front !== "z1") c.rotation.y = Math.PI; g.add(c);
+    const add = (geo, m, x, y, z = 0, rz = 0, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.z = rz; o.scale.set(sx, sy, sz); c.add(o); return o; };
+    add(new THREE.CylinderGeometry(4.6, 4.6, 1.0, 40), gold, 0, 0, 0.2).rotation.x = Math.PI / 2;
+    add(new THREE.TorusGeometry(4.6, 0.55, 10, 40), pale, 0, 0, 0.7);
+    add(new THREE.TorusGeometry(3.6, 0.25, 8, 40), pale, 0, 0, 0.8);
+    add(new THREE.SphereGeometry(1, 16, 12), pale, 0, 0.7, 1.0, 0, 0.75, 2.2, 0.5);                           // fleur-de-lis: centre petal
+    for (const sd of [-1, 1]) add(new THREE.TorusGeometry(1.2, 0.42, 8, 16, Math.PI * 1.1), pale, sd * 1.0, 0.4, 1.0, sd > 0 ? -0.2 : Math.PI + 0.2 - Math.PI * 0.1);
+    add(P.rbox(3.2, 0.6, 0.6, 0.2), pale, 0, -0.6, 1.0); add(new THREE.ConeGeometry(0.6, 1.6, 10), pale, 0, -1.6, 1.0, Math.PI);
+    for (const sd of [-1, 1]) { add(new THREE.TorusGeometry(2.2, 0.5, 8, 20, Math.PI * 1.4), pale, sd * 7.2, 0.6, 0.5, sd > 0 ? -0.3 : Math.PI + 0.3 - Math.PI * 0.4);
+      add(new THREE.TorusGeometry(1.2, 0.4, 8, 16, Math.PI * 1.5), pale, sd * 10.5, -0.6, 0.5, sd > 0 ? Math.PI : 0.2); add(P.rbox(9, 0.5, 0.5, 0.2), pale, sd * 9.5, -2.6, 0.4); } }
+  P.shadowAll(g); return g;
+}
+
 /** clip the world to a plinth, skirt it with earth strata (top edge = terrain profile), fill river cuts with resin,
  *  put it on a workshop table with walls, a bright window, clutter, paint pots and a pencil (scale cues). */
-export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, z1], tableY = -13, resin = [], pencil = [170, 190], pots = [[190, 40, "#c0392b"], [212, 0, "#2f6aa8"], [176, 90, "#f2b632"]] }) {
+export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, z1], tableY = -13, resin = [], frame = null, pencil = [170, 190], pots = [[190, 40, "#c0392b"], [212, 0, "#2f6aa8"], [176, 90, "#f2b632"]] }) {
   const planes = [new THREE.Plane(V(1, 0, 0), -x0), new THREE.Plane(V(-1, 0, 0), x1), new THREE.Plane(V(0, 0, 1), -z0), new THREE.Plane(V(0, 0, -1), z1)];
   if (clipRoot) clipRoot.traverse((o) => { if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.clippingPlanes = planes; m.clipShadows = true; } });
   const g = new THREE.Group(); g.name = "tabletop"; scene.add(g);
@@ -41,19 +114,20 @@ export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, 
       pos.push(x, top, z, x, tableY, z); const L = Math.hypot(bx - ax, bz - az) * k / 40; uv.push(L, 1, L, 0); if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
     g.add(new THREE.Mesh(geo, skirtM)); };
-  skirt(x0, x1, z1, z1); skirt(x0, x1, z0, z0); skirt(x0, x0, z0, z1); skirt(x1, x1, z0, z1);
+  if (!frame) { skirt(x0, x1, z1, z1); skirt(x0, x1, z0, z0); skirt(x0, x0, z0, z1); skirt(x1, x1, z0, z1); }
   const resinM = new THREE.MeshPhysicalMaterial({ color: "#2f7d96", roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.82, side: THREE.DoubleSide });
-  for (const r of resin) { const m = new THREE.Mesh(new THREE.PlaneGeometry(r.to - r.from, r.y1 - r.y0), resinM);
+  for (const r of frame ? [] : resin) { const m = new THREE.Mesh(new THREE.PlaneGeometry(r.to - r.from, r.y1 - r.y0), resinM);
     if (r.axis === "x") { m.rotation.y = Math.PI / 2; m.position.set(r.at + Math.sign(r.at) * -0.05, (r.y0 + r.y1) / 2, (r.from + r.to) / 2); }
     else m.position.set((r.from + r.to) / 2, (r.y0 + r.y1) / 2, r.at + Math.sign(r.at) * -0.05);
     g.add(m); }
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, color: "#e6dedb" })); /* v5: tint, the shared grade made it orange */ table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), frame ? new THREE.MeshPhysicalMaterial({ map: mahoganyTexture(), roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.18 }) : new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, color: "#e6dedb" })); /* v5: tint, the shared grade made it orange */ table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
   const shop = new THREE.Mesh(new THREE.BoxGeometry(3400, 1800, 3400), new THREE.MeshStandardMaterial({ color: "#3a2e26", roughness: 0.9, side: THREE.BackSide })); shop.position.y = tableY + 880; shop.userData.noShadow = true; g.add(shop);
   const win = new THREE.Mesh(new THREE.PlaneGeometry(900, 620), new THREE.MeshBasicMaterial({ color: new THREE.Color("#cfe2ff").multiplyScalar(2.0) })); win.position.set(-300, tableY + 650, -1695); win.userData.noShadow = true; g.add(win);
   const R = P.rng(12); for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(P.rbox(60 + R() * 90, 80 + R() * 220, 60 + R() * 70, 5), P.M(["#6a2f24", "#2f4a5a", "#c9a24a", "#4a3a2a", "#e0d6c0"][i % 5], 0.7)); b.position.set(-500 + i * 110, tableY + 60, -900 - R() * 200); g.add(b); }
   for (const [x, z, c] of pots) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 24, 32), P.M("#d9d9d9", 0.3, 0.8)); pot.position.set(x, tableY + 12, z); g.add(pot);
     const pt = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.6, 32), P.M(c, 0.2)); pt.position.set(x, tableY + 24, z); g.add(pt); }
   if (pencil) { const pen = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 170, 6), P.M("#f2b632", 0.5)); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.6; pen.position.set(pencil[0], tableY + 3.2, pencil[1]); g.add(pen); }
+  if (frame) g.add(ornateFrame([x0, x1, z0, z1], tableY, frame));
   P.shadowAll(g); shop.castShadow = shop.receiveShadow = false; win.castShadow = false;
   return { group: g, planes, tableY };
 }

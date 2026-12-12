@@ -21,7 +21,7 @@ So v2 changes the RENDER CORE (`templates/v2/`) and keeps the script formula, vo
 v1 (`templates/bridge/`, toon + ink) stays available for the flat "storybook" look if the user asks for it.
 
 Rules that still apply (user):
-- English voice, one steady tone; jokes are researched real facts; no captions unless asked.
+- English voice, one steady tone; jokes are researched real facts; captions ON since 2026-12-12 (user asked: word-by-word like the refs, captions.py).
 - Mix: music +3 dB, SFX -6 dB, voice unchanged. Final 2K vertical 1440x2560 (`--scale 1.3333`).
 - Story, characters and voice are always OUR OWN. Reference videos are private study material: never upload them,
   never copy their scripts/characters/shots, never say a channel name in voice-over or description.
@@ -62,6 +62,9 @@ The story world is a hand-built tabletop model; our own stick figures are game p
   is one watch lid (`DOOR` in bigben.js), the tower is hollowed by a clip box (`clipIntersection`) and the real room stands
   inside - continuous fly-in, dollhouse cut slides down after entering (`cutK`); ONE shared grade for all diorama shots
   (`dioramaLook` GR, only exposure per beat); pieces have emotion body language + anticipation + loudness lip sync (`EMO`).
+- **v6 (2026-12-12)**: `PRE` pre-roll (story API shifted, voice starts at 2 s), calmer camera (no outExpo burst), gilded
+  `ornateFrame` + mahogany table (`buildTabletop({frame})`), board life (boats/cars/walkers/birds), real CC0 coin sample
+  via Openverse, word-by-word captions (`shorts/bigben/captions.py`, burn with ffmpeg `ass=`). Captions are ON now (user).
 - Still open: night interior (1260-1366) has no outside view; kids on the swing sit in the blur (focus = swing-set centre).
 - v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
 
@@ -86,6 +89,8 @@ All animation is a pure function of the frame (Remotion renders out of order). S
 
 ## Pipeline
 1. **Topic + facts** (`SCRIPT.md`, sources on top) - one surprising true story with a physical cause → effect.
+   **Title first, How/Why format** (`shorts/TITLES.md`: formula, rules, idea backlog): e.g. "Why Big Ben Runs On
+   Pennies". Line 1 of the script states the odd fact from the title; the payoff answers the title's question.
 2. **Script** ~3.7 words/s, 55-70 s: hook paradox → setting → 3-6 escalation beats → "You see," mechanism with an
    everyday analogy → ironic payoff (see `references/STYLE_BIBLE.md`).
 3. **Voice** `voice.wav` + word timings `words.json` (hand-fixed) + per-frame loudness for mouth flaps

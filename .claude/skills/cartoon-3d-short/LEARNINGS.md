@@ -238,3 +238,29 @@ und Bewegungen".
   halten, sonst sieht man nur die Mütze.
 - Falle (2x passiert): Python-Ersetzung hängt "// Kommentar" mitten in eine Zeile -> Rest der Zeile auskommentiert (Tisch
   weg, Syntaxfehler). Kommentare in Einzeilern nur als /* */.
+
+## 2026-12-12 (5) – v6: Vorlauf, ruhigere Kamera, Goldrahmen-Brett, Leben auf dem Brett, echter Münzklang, Captions
+Nutzer: "Kamera geht am Anfang viel zu schnell in den Turm, generell etwas rasch", Referenzbild = Brett mit verziertem
+Goldrahmen (Ecktürme mit Kuppeln, Reliefpaneele, Wappen) auf poliertem Mahagoni, "von noch weiter oben anfangen",
+"lebendiger", "Figur soll schon hochgelaufen kommen, wenn die Uhr aufgeht", "Coin-Sound soll nach Coin klingen",
+"Captions wie auf den Referenzvideos".
+- 2 s VORLAUF vor der Stimme (`export const PRE = 60`, Story-API wird am Ende auf f - PRE gewickelt -> alle Story-
+  Frames bleiben in Stimm-Zeit, Vorlauf = negative f). Brett baut sich im Vorlauf per Pop-up auf, Kamera startet bei
+  el 60° / 980 m und sinkt, dann Log-Sturzflug bis f 40, Halt vor der Uhr, Deckel geht auf "hiding" auf, Kamera ist bei
+  "pennies" drin (Eintritt 66 -> 80). Ton: sound.py baut wie bisher und hängt den Vorlauf vorne an (`prep`).
+- Ruhiger: outExpo-Burst -> outCubic, Drift 3.5° -> 2.2°, Halte-Orbit .15 -> .09 °/f, Kicks kleiner.
+- `ornateFrame()` in tabletop.js (`buildTabletop({frame: {topY, T}})`): Sockel, Wand, Zierleisten, Paneele mit Rosetten +
+  Voluten, Balustrade (InstancedMesh), Kuppeltürme an Ecken + Mitte der Langseiten, Kartusche mit Lilie vorn. Proportion
+  wie Referenz erst mit T 12 / Höhe ~26 (Tisch DT -13 -> -22); T 5 las sich als dünne Goldlinie. Gold NICHT metalness 1
+  (spiegelt die dunkle Werkstatt -> schwarz), .55 + Clearcoat. Mahagoni: feine Streifen (repeat 2.4 x 13), nicht zu
+  dunkel/satt, sonst "rote Rennstreifen".
+- Leben (`LIFE` in bigben.js): Boote mittig in den Brückenbögen (Pfeiler alle 26 m) mit Kielwasser + Rauchwölkchen, Autos
+  auf den Uferstraßen, 30 Mini-Fußgänger auf den Promenaden, Vogelschwarm um den Turm; alles reine f-Funktionen.
+- Falle: Turmflächen bei y 46 lagen exakt auf dem Raumboden -> Z-Fighting = "weißer Fleckenboden" durch den offenen Deckel.
+  Clip-Box bis y 45.6, Deckel ab 45.55. Außerdem Sonne x0.45 solange man durch den Deckel schaut.
+- Tom läuft die Wendeltreppe ab Deckelöffnung langsam hoch (stairAt u über ~6 s) -> lebendiges Set beim Reinfliegen.
+- Münze: echte CC0-Aufnahmen über die Openverse-API (Freesound 510731 "Coin dropped on table 4" + 485743 Coin-Spin-
+  Ausklang), lautester Treffer im File auf den Lande-Frame gelegt. Dateien in shorts/bigben/sfx_dl.
+- Captions (`shorts/bigben/captions.py` -> ASS, ffmpeg `ass=`): ein Wort pro Event, Mini-Wörter (<= 2 Buchstaben) ans
+  nächste geklebt, Segoe UI Bold weiß, dunkle Kontur + leichter Schatten, Größe 3.6 % der Höhe, auf ~71 % Höhe, harte
+  Wechsel. Zeiten = words.json + PRE.

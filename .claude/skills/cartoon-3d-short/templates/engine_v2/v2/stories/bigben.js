@@ -13,7 +13,10 @@ import { snowfall, fireworks, flock, flash, water, label } from "../fx.js";
 import { giantHand } from "../hand.js";
 import { buildTabletop, dioramaLook, tiltShift, makePenny, pennyDrop, dollhouse } from "../tabletop.js";
 
-export const frames = 1862, fps = 30, preset = "golden";
+// v6: PRE frames of pre-roll before the voice (whole board from high above, the board builds itself, slow dive).
+// All story code below runs in VOICE time (f = engine frame - PRE, negative during the pre-roll).
+export const PRE = 60;
+export const frames = 1862 + PRE, fps = 30, preset = "golden";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -27,18 +30,18 @@ let TALK = [];
 const talkAt = (f) => TALK[Math.max(0, Math.min(TALK.length - 1, f))] || 0;
 
 // ----------------------------------------------------------------- dial fly-throughs (swap frame = camera passes the glass)
-const SWAPS = [66, 978, 1260, 1366, 1468, 1786];
-const insideAt = (f) => (f >= 66 && f < 978) || (f >= 1260 && f < 1366) || (f >= 1468 && f < 1786);
+const SWAPS = [80, 978, 1260, 1366, 1468, 1786];
+const insideAt = (f) => (f >= 80 && f < 978) || (f >= 1260 && f < 1366) || (f >= 1468 && f < 1786);
 // DIO transitions (2026-12-12 v4): ENTER = the dial swings open like a watch lid (warm glow + gears behind), EXIT = focus
 // pull (everything melts into tilt-shift bokeh, the outside comes into focus), POP-UP = buildings spring up from the board.
-const ENTERS = [66, 1260, 1468], EXITS = [978, 1366, 1786];
+const ENTERS = [80, 1260, 1468], EXITS = [978, 1366, 1786];
 const spring = (u) => (u <= 0 ? 0 : u >= 1.6 ? 1 : 1 - Math.exp(-4.2 * u) * Math.cos(7.5 * u));      // 0 -> 1 with overshoot
-const DOOR0 = { 66: 36, 1260: 1243, 1468: 1451 };   // door starts opening when the camera is close enough to see it
-const doorAt = (f) => { let k = 0; for (const s of ENTERS) if (f >= DOOR0[s] && f < s + 30) k = Math.max(k, spring((f - DOOR0[s]) / (s === 66 ? 14 : 9))); return k; };
+const DOOR0 = { 80: 46, 1260: 1243, 1468: 1451 };   // v6: first lid opens on "hiding" (44), camera is inside on "pennies" (77)   // door starts opening when the camera is close enough to see it
+const doorAt = (f) => { let k = 0; for (const s of ENTERS) if (f >= DOOR0[s] && f < s + 30) k = Math.max(k, spring((f - DOOR0[s]) / (s === 80 ? 18 : 9))); return k; };
 const pullAt = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
 const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0 : 0) : 1) * flashAt0(f);   // v5: enters are continuous (open lid), no flash
 // v5: dollhouse cut walls slide DOWN after each entry (room stands complete inside the tower first). [in, out, cut from, to]
-const CUTS = [[66, 978, 102, 140], [1260, 1366, 1272, 1300], [1468, 1786, 1480, 1510]];
+const CUTS = [[80, 978, 112, 146], [1260, 1366, 1272, 1300], [1468, 1786, 1480, 1510]];
 const cutK = (f) => { for (const [a, b, c, d] of CUTS) if (f >= a && f < b) return sm(c, d, f); return 0; };
 const flashAt0 = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
 
@@ -53,7 +56,7 @@ function camTrack(keys) {
     const a = keys[i], b = keys[i + 1]; let s;
     if (!b) s = { ...st(a, f) };
     else {
-      const en = b[2] || "inOutSine", e = en === "outExpo" ? burst : ease[en] || en;
+      const en = b[2] || "inOutSine", e = en === "outExpo" ? ease.outCubic : ease[en] || en;   // v6: calmer (user: "Kamerabewegungen etwas rasch")
       const t = e(cl((f - a[0]) / (b[0] - a[0]))), A = st(a, f), B = st(b, f), p = L3(A.pos, B.pos, t);
       p[1] += Math.sin(Math.PI * t) * (b[3] || 0);
       dA.set(A.look[0] - A.pos[0], A.look[1] - A.pos[1], A.look[2] - A.pos[2]); dB.set(B.look[0] - B.pos[0], B.look[1] - B.pos[1], B.look[2] - B.pos[2]);
@@ -65,17 +68,17 @@ function camTrack(keys) {
     // hold arc: every "linear" hold segment orbits steadily around its look point; the next move absorbs the offset
     { let arc = 0; const n = b ? b[0] - a[0] : 0, tt = b ? cl((f - a[0]) / n) : 0;
       if (b && (b[2] === "linear") && n >= 12) arc += ARC(i) * n * tt;
-      const p0 = keys[i - 1]; if (b && p0 && a[2] === "linear" && a[0] - p0[0] >= 12) { const e2 = b[2] === "outExpo" ? burst : ease[b[2] || "inOutSine"] || ease.inOutSine; arc += ARC(i - 1) * (a[0] - p0[0]) * (1 - e2(tt)); }
+      const p0 = keys[i - 1]; if (b && p0 && a[2] === "linear" && a[0] - p0[0] >= 12) { const e2 = b[2] === "outExpo" ? ease.outCubic : ease[b[2] || "inOutSine"] || ease.inOutSine; arc += ARC(i - 1) * (a[0] - p0[0]) * (1 - e2(tt)); }
       if (arc) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc); s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1], s.look[2] + ox * sn + oz * c]; } }
     // drift: tiny inside the room (walls are close), bigger outside
-    const dr = insideAt(f) ? 0.45 : 1, th = dr * (3.5 * Math.sin(f / 41) + 1.2 * Math.sin(f / 13.7 + 1.3)) * Math.PI / 180;
+    const dr = insideAt(f) ? 0.45 : 1, th = dr * (2.2 * Math.sin(f / 53) + 0.5 * Math.sin(f / 19.7 + 1.3)) * Math.PI / 180;
     const nearGlass = SWAPS.some((sw) => Math.abs(f - sw) < 10);
     if (!nearGlass) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(th), sn = Math.sin(th);
       s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1] + dr * 0.05 * Math.sin(f / 23 + 0.7), s.look[2] + ox * sn + oz * c]; }
     return s;
   };
 }
-const ARC = (i) => (i % 2 ? 1 : -1) * 0.15 * Math.PI / 180;   // rad per frame during holds
+const ARC = (i) => (i % 2 ? 1 : -1) * 0.09 * Math.PI / 180;   // rad per frame during holds
 const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
 const creep = (s, f0, push = 0.2, drift = [0, 0, 0]) => (f) => { const k = (f - f0) * push / 100; const p = L3(s.pos, s.look, k); return { ...s, pos: [p[0] + drift[0] * (f - f0), p[1] + drift[1] * (f - f0), p[2] + drift[2] * (f - f0)] }; };
 
@@ -106,8 +109,8 @@ export async function build({ scene, look, camera }) {
   // stage (stone face + dial) is one lid hinged on its left edge. The stage behind it is hollowed with a clip box
   // (clipIntersection) so the real clock room already stands inside the tower and the camera flies straight in.
   const DOOR = (() => { if (!globalThis.__DIO) return null;
-    const ZF = T.userData.cw / 2 + 0.02, X0 = 5.85, Y0 = 46.45, Y1 = 59.45, d = T.userData.dials[0];
-    const cut = [new THREE.Plane(V(-1, 0, 0), -5.62), new THREE.Plane(V(1, 0, 0), -5.62), new THREE.Plane(V(0, -1, 0), 46.5), new THREE.Plane(V(0, 1, 0), -57.3), new THREE.Plane(V(0, 0, -1), -5.5)];
+    const ZF = T.userData.cw / 2 + 0.02, X0 = 5.85, Y0 = 45.55, Y1 = 59.45, d = T.userData.dials[0];
+    const cut = [new THREE.Plane(V(-1, 0, 0), -5.62), new THREE.Plane(V(1, 0, 0), -5.62), new THREE.Plane(V(0, -1, 0), 45.6), new THREE.Plane(V(0, 1, 0), -57.3), new THREE.Plane(V(0, 0, -1), -5.5)];
     const inDial = new Set(); d.traverse((o) => inDial.add(o)); const mc = new Map();
     T.traverse((o) => { if (!o.isMesh || !o.material || inDial.has(o)) return;
       const one = (m) => { let c = mc.get(m); if (!c) { c = m.clone(); c.clippingPlanes = cut; c.clipIntersection = true; c.clipShadows = true; mc.set(m, c); } return c; };
@@ -127,6 +130,49 @@ export async function build({ scene, look, camera }) {
   const br = bridge({ z0: 18, z1: 200, width: 16, deckY: 1.0 }); br.position.x = 40; world.add(br);
   { const ramp = new THREE.Mesh(P.rbox(16, 1.0, 14, 0.05), P.M("#3a3b40", 0.92)); ramp.position.set(40, 0.0, 11); ramp.rotation.x = -0.07; ramp.receiveShadow = true; world.add(ramp); }
   const buses = [bus({}), bus({ seed: 4 })]; buses.forEach((b) => world.add(b));
+  // v6 (user: "auf dem Miniaturbrett soll es lebendiger wirken"): boats in the arches, cars on the embankment roads,
+  // tiny walkers on the pavements, a flock circling the tower. All pure functions of f (see LIFE.update).
+  const LIFE = (() => {
+    const g = new THREE.Group(); world.add(g); const R = P.rng(77);
+    const boats = [[57, 1, 0.22, "#c0392b"], [109, -1, 0.18, "#2f5a7a"], [161, 1, 0.26, "#e9dcc0"], [83, -1, 0.2, "#3f6a3a"]].map(([z, dir, v, col], i) => {
+      const b = new THREE.Group(); g.add(b);
+      const hull = new THREE.Mesh(P.rbox(10, 1.3, 3.4, 0.5), P.M("#2a2d33", 0.5)); hull.position.y = 0.3; b.add(hull);
+      const deck = new THREE.Mesh(P.rbox(9.4, 0.3, 3.0, 0.1), P.M("#9a6a3a", 0.6)); deck.position.y = 1.0; b.add(deck);
+      const cab = new THREE.Mesh(P.rbox(3.6, 1.3, 2.4, 0.15), P.M(col, 0.5)); cab.position.set(-1.2, 1.8, 0); b.add(cab);
+      const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1.2, 12), P.M("#e8c040", 0.4)); fun.position.set(0.9, 2.1, 0); b.add(fun);
+      const bow = new THREE.Mesh(new THREE.ConeGeometry(1.7, 2.6, 4), P.M("#2a2d33", 0.5)); bow.rotation.set(0, Math.PI / 4, -Math.PI / 2); bow.scale.set(1, 1, 0.7); bow.position.set(6.1, 0.3, 0); b.add(bow);
+      const wake = new THREE.Mesh(new THREE.PlaneGeometry(16, 3.2), new THREE.MeshBasicMaterial({ color: "#e8f2f4", transparent: true, opacity: 0.45, depthWrite: false })); wake.rotation.x = -Math.PI / 2; wake.position.set(-12, -0.15, 0); b.add(wake);
+      const puffs = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), new THREE.MeshStandardMaterial({ color: "#f2efe8", transparent: true, opacity: 0.8, roughness: 1 })); b.add(m); return m; });
+      return { b, z, dir, v, ph: i * 61, puffs }; });
+    const cars = []; const carCols = ["#c0392b", "#2f6aa8", "#f2b632", "#e9e2d2", "#3f6a3a", "#1f2024", "#8a3a8a", "#e8672a"];
+    for (let i = 0; i < 14; i++) { const c = new THREE.Group(); g.add(c); const col = carCols[i % carCols.length];
+      const body = new THREE.Mesh(P.rbox(4.2, 1.1, 1.9, 0.35), P.M(col, 0.35, 0.2)); body.position.y = 0.75; c.add(body);
+      const top = new THREE.Mesh(P.rbox(2.3, 0.85, 1.7, 0.3), P.M(col, 0.35, 0.2)); top.position.set(-0.2, 1.65, 0); c.add(top);
+      const win = new THREE.Mesh(P.rbox(2.35, 0.5, 1.75, 0.2), P.M("#26303a", 0.2, 0.5)); win.position.set(-0.2, 1.7, 0); c.add(win);
+      for (const [x, z] of [[1.3, 0.95], [-1.3, 0.95], [1.3, -0.95], [-1.3, -0.95]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 12), P.M("#151517", 0.6)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.42, z); c.add(w); }
+      const lane = [[14, 1, "x"], [18, -1, "x"], [203, 1, "x"], [207, -1, "x"], [38, -1, "z"], [42, 1, "z"]][i % 6];
+      cars.push({ c, lane, v: 0.3 + R() * 0.18, ph: R() * 400 }); }
+    const walkers = []; const coats = ["#c0392b", "#2f6aa8", "#f2b632", "#3f6a3a", "#e9dcc0", "#6a4a7a", "#1f2024", "#e8672a"];
+    for (let i = 0; i < 30; i++) { const w = new THREE.Group(); g.add(w);
+      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 1.15, 10), P.M(coats[i % coats.length], 0.6)); bd.position.y = 0.95; w.add(bd);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 8), P.M("#f6f2ea", 0.5)); hd.position.y = 1.8; w.add(hd);
+      for (const sd of [-1, 1]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 6), P.M("#151517", 0.5)); lg.position.set(0, 0.25, sd * 0.12); w.add(lg); }
+      const side = i % 3 === 2 ? 198.8 : 21.6;
+      walkers.push({ w, z: side + (R() - 0.5) * 1.4, dir: R() < 0.5 ? 1 : -1, v: 0.045 + R() * 0.03, x0: -100 + R() * 220, ph: R() * 6 }); }
+    const birdsI = []; for (let i = 0; i < 9; i++) { const bg = new THREE.Group(); g.add(bg);
+      const wm = P.M("#2a2a30", 0.6); const wl = new THREE.Mesh(P.rbox(1.6, 0.08, 0.6, 0.03), wm), wr = wl.clone(); wl.position.x = -0.75; wr.position.x = 0.75; const pl = new THREE.Group(), pr = new THREE.Group(); pl.add(wl); pr.add(wr); bg.add(pl, pr);
+      bg.add(new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), wm)); birdsI.push({ bg, pl, pr, r: 26 + R() * 26, y: 82 + R() * 22, sp: 0.012 + R() * 0.008, ph: R() * 6.3 }); }
+    P.shadowAll(g); boats.forEach((o) => { o.b.children.forEach((m) => { if (m.material?.transparent) m.castShadow = false; }); });
+    return { update(f, night) {
+      for (const o of boats) { const span = 290, x = -150 + ((o.ph * 7 + f * o.v) % span); o.b.position.set(o.dir > 0 ? x : -x - 10, -3.5 + 0.06 * Math.sin(f * 0.11 + o.ph), o.z); o.b.rotation.set(0.012 * Math.sin(f * 0.09 + o.ph), o.dir > 0 ? 0 : Math.PI, 0.015 * Math.sin(f * 0.13 + o.ph));
+        o.puffs.forEach((m, k) => { const u = ((f * 0.03 + k / 3 + o.ph) % 1); m.position.set(0.9 - u * 3, 2.8 + u * 3.2, 0); m.scale.setScalar(0.5 + u * 1.4); m.material.opacity = 0.75 * (1 - u); }); }
+      for (const o of cars) { const [l, dir, ax] = o.lane; const L = ax === "x" ? 260 : 120, u = ((o.ph + f * o.v) % L);
+        if (ax === "x") { o.c.position.set(dir > 0 ? -130 + u : 130 - u, 0.05, l); o.c.rotation.y = dir > 0 ? 0 : Math.PI; }
+        else { o.c.position.set(l, 0.05, dir > 0 ? -95 + u : 10 - u); o.c.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2; } o.c.visible = !night || ax === "x"; }
+      for (const o of walkers) { const t = f / 30, x = ((o.x0 + 130 + o.dir * f * o.v) % 260 + 260) % 260 - 130; o.w.position.set(x, 0.05 + 0.08 * Math.abs(Math.sin(t * 7 + o.ph)), o.z); o.w.rotation.set(0, o.dir > 0 ? 0 : Math.PI, 0.06 * Math.sin(t * 7 + o.ph)); o.w.visible = !night; }
+      for (const o of birdsI) { const a = o.ph + f * o.sp; o.bg.position.set(Math.cos(a) * o.r, o.y + 2 * Math.sin(a * 3), Math.sin(a) * o.r); o.bg.rotation.y = -a; const fl = 0.6 * Math.sin(f * 0.7 + o.ph * 5); o.pl.rotation.z = fl; o.pr.rotation.z = -fl; o.bg.visible = f < 300 || f > 1780; }
+    } };
+  })();
   // London terraces: far bank + north of the bridge road
   const houses = [];
   { const R = P.rng(44), walls = ["#a65a3f", "#b8735a", "#efe0c2", "#d9c7a3", "#9a5a44", "#e8d7b8"];
@@ -164,11 +210,11 @@ export async function build({ scene, look, camera }) {
   // ================================================================ DIORAMA (?dio=1): London is a tabletop model
   // Plinth = clip box around the action; sides show the terrain profile as earth strata (river channel filled with
   // resin), the model stands on a workshop table; everything beyond is a dim workshop (no sky).
-  const DIO = !!globalThis.__DIO, DX0 = -105, DX1 = 125, DZ0 = -75, DZ1 = 255, DT = -13;
+  const DIO = !!globalThis.__DIO, DX0 = -105, DX1 = 125, DZ0 = -75, DZ1 = 255, DT = -22;   // v6: table lower -> tall gilded frame
   let TT = null;
   if (DIO) { ridges.visible = false;
     TT = buildTabletop(scene, { clipRoot: world, heightAt: ter.heightAt, bounds: [DX0, DX1, DZ0, DZ1], tableY: DT,
-      resin: [DX0, DX1].map((x) => ({ axis: "x", at: x, from: DZ0, to: DZ1, y0: -7.7, y1: -3.5 })) }); }
+      resin: [DX0, DX1].map((x) => ({ axis: "x", at: x, from: DZ0, to: DZ1, y0: -7.7, y1: -3.5 })), frame: { topY: 4, T: 12 }, pencil: [232, 230], pots: [[200, 60, "#c0392b"], [222, 20, "#2f6aa8"], [190, 110, "#f2b632"]] }); }   // v6: gilded frame (user reference)
   // ending gag ("kept by pocket change"): a real-size penny drops onto the table next to the model. The maker's hand
   // that lays it down is optional (?hand=1) - the user preferred the short WITHOUT the hand (2026-12-12).
   const HS = 1.05, HAND = DIO && new URLSearchParams(globalThis.location?.search || "").get("hand") === "1";
@@ -180,10 +226,10 @@ export async function build({ scene, look, camera }) {
   // up when the camera lands there. Each entry: [object, start frame, base scale]
   const POPS = [];
   if (globalThis.__DIO) {
-    for (const h of houses) POPS.push([h, 4 + Math.hypot(h.position.x, h.position.z) * 0.085, h.scale.clone()]);
+    for (const h of houses) POPS.push([h, -46 + Math.hypot(h.position.x, h.position.z) * 0.1, h.scale.clone()]);   // v6: board builds itself in the pre-roll
     // intro: the board builds itself around Big Ben (tower stays): parliament, trees, bridge, embankment lamps
-    POPS.push([parl, 3, parl.scale.clone()], [treesG, 9, treesG.scale.clone()], [br, 14, br.scale.clone()]);
-    buses.forEach((b, i) => POPS.push([b, 22 + i * 3, b.scale.clone()]));
+    POPS.push([parl, -50, parl.scale.clone()], [treesG, -40, treesG.scale.clone()], [br, -33, br.scale.clone()]);
+    buses.forEach((b, i) => POPS.push([b, -24 + i * 3, b.scale.clone()]));
     const pg = [swLong, swShort, ...parkLamps]; world.children.forEach((o) => { if (Math.hypot(o.position.x - 24.3, o.position.z - 5) < 6 && !pg.includes(o) && o.type === "Group") pg.push(o); });
     pg.forEach((o, i) => POPS.push([o, 1376 + i * 3, o.scale.clone()]));
   }
@@ -263,10 +309,10 @@ export async function build({ scene, look, camera }) {
   const DIAL_OUT = [1.0, 51.4, 6.95], DIAL_IN = I(1.0, 5.45, 5.15);
   const cam = camTrack([
     [0, S([26, 7, 72], [2, 31, 0], 56)],
-    [46, S([6, 48.5, 25], [0.9, 51.8, 6.5], 46), "inOutSine"],
-    [66, S(DIAL_IN, I(1.0, 5.45, 0), 46), "inOutSine"],   // v5: straight through the opened lid into the room
-    [86, S(I(0.6, 2.65, 1.35), I(0, 2.16, 0.15), 44), "outCubic"],
-    [112, S(I(1.0, 2.3, 2.3), I(0, 1.75, 0.15), 46), "inOutSine"],
+    [40, S([3.5, 50.2, 36], [1.0, 51.6, 6.5], 44), "inOutSine"],   // v6: settle in front of the clock ("hiding": the lid opens)
+    [80, S(DIAL_IN, I(1.0, 5.2, 0), 46), "inOutSine"],            // slow push through the open lid ("pennies")
+    [104, S(I(0.6, 2.65, 1.35), I(0, 2.16, 0.15), 44), "outCubic"],
+    [124, S(I(1.0, 2.3, 2.3), I(0, 1.75, 0.15), 46), "inOutSine"],
     [146, S(I(5.0, 12.5, 23), I(0.2, 3.0, -1.0), 42), "inOutSine"],   // DIO: pull out of the open front = dollhouse wide
     [166, S(I(4.3, 12.0, 21.8), I(0.2, 3.0, -1.0), 41), "linear"],
     [204, S(I(0.9, 1.5, 8.0), I(3.8, 0.9, 3.7), 44), "inOutSine"],   // DIO: Tom climbs up, seen through the open front
@@ -324,7 +370,7 @@ export async function build({ scene, look, camera }) {
     [1820, S([74, 9, 128], [8, 38, 0], 50), "outCubic", 6],
     [1862, S([76, 9.4, 131], [8, 38, 0], 50), "linear"],
   ]);
-  const kicks = [{ f: 652, amp: 0.03 }, { f: 1189, amp: 0.04 }];
+  const kicks = [{ f: 652, amp: 0.018 }, { f: 1189, amp: 0.025 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
 
   // ---------------- light per beat (cross-faded; switches at the dial glass hide under the flash)
@@ -348,7 +394,7 @@ export async function build({ scene, look, camera }) {
   // bridge night Y 40, playground Y 70, interiors ~125. Exposures pulled to one target (Y ~120, deep blacks); the grade
   // itself is shared by every DIO shot (dioramaLook).
   if (globalThis.__DIO) { DUSK.exposure = 0.72; SNOWN.exposure = 1.45; PARK.exposure = 2.5; PARK.sunI = 1.6; }
-  const LSEQ = [[0, "golden", MORN], [60, "interior", INDAY], [972, "golden", DUSK], [1143, "night", SNOWN], [1254, "night", INNIGHT], [1360, "night", PARK], [1462, "night", INNIGHT], [1690, "golden", INDAWN], [1780, "golden", DAWN]];
+  const LSEQ = [[0, "golden", MORN], [74, "interior", INDAY], [972, "golden", DUSK], [1143, "night", SNOWN], [1254, "night", INNIGHT], [1360, "night", PARK], [1462, "night", INNIGHT], [1690, "golden", INDAWN], [1780, "golden", DAWN]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -373,12 +419,14 @@ export async function build({ scene, look, camera }) {
   // board (230 x 330 m plinth + table around it). Dive / pull-out interpolate the distance in LOG space (far part fast,
   // close part slow) with a smootherstep, so the hand-over to the shot camera has matching velocity.
   const WIDE0 = { pos: [128, 480, 686], look: [10, -4, 85], fov: 40 }, WIDE1 = { pos: [331, 517, 765], look: [30, -6, 120], fov: 40 };
-  const PEN = V(158, DT + 0.75, 268);
+  const PEN = V(176, DT + 0.75, 292);
   const s5 = (k) => { k = cl(k); return k * k * k * (k * (6 * k - 15) + 10); };
   const logMix = (k, a) => (Math.exp(a * k) - 1) / (Math.exp(a) - 1);   // 0..1, slow start, fast end
   const rigD = (f) => {
-    if (f < 60) { const o = rigF(Math.max(46, f)), W = L3(WIDE0.pos, WIDE0.look, 0.0016 * f);
-      const fr = logMix(1 - s5((f - 12) / 48), 4);   // 1 = at the wide, 0 = on the shot camera
+    if (f < 40) {   // v6: starts HIGH above the whole board (el 62 -> 44), sinks during the pre-roll, then dives (log distance)
+      const o = rigF(40), u = sm(-PRE, 8, f), el = lerp(60, 42, u) * Math.PI / 180, az = lerp(6, 14, u) * Math.PI / 180, dist = lerp(980, 800, u);
+      const W = [WIDE0.look[0] + dist * Math.sin(az) * Math.cos(el), WIDE0.look[1] + dist * Math.sin(el), WIDE0.look[2] + dist * Math.cos(az) * Math.cos(el)];
+      const fr = logMix(1 - s5((f + 14) / 54), 4);   // 1 = at the wide, 0 = on the shot camera
       return { ...o, pos: L3(o.pos, W, fr), look: L3(o.look, WIDE0.look, Math.min(1, fr * 1.25)), fov: lerp(o.fov, WIDE0.fov, fr), roll: 0 }; }
     if (f >= 1790) { const o = rigF(1790), W = L3(WIDE1.pos, WIDE1.look, -Math.max(0, f - 1832) * 0.0016);
       const fr = logMix(s5((f - 1790) / 42), 3);
@@ -401,18 +449,19 @@ export async function build({ scene, look, camera }) {
   const nightK = (f) => Math.max(sm(1143, 1157, f) * (1 - sm(1690, 1704, f)), 0);
   const tVis = (o, v) => { if (o.visible !== v) o.visible = v; };
 
-  return {
+  const API = {
     rig: DIO ? rigD : rigF, lookAt,
     timeAt: (f) => f / 30,
     shadowFocus: (f) => {
       if (insideAt(f)) return [0, IY + 2.5, 0.5];
       if (Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s)) return [0, IY + 5, 3];   // v5: lid open -> tight sun shadows on the room
-      if (f < 66) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
+      if (f < -14) return [10, 0, 95]; if (f < 80) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
     },
-    shadowRadius: (f) => (insideAt(f) ? 9 : Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) ? 13 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
-    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); if (d.focus > 200) d.range = Math.max(d.range, d.focus * 0.24);   /* whole-board wides: keep the board readable */ return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    shadowRadius: (f) => (insideAt(f) ? 9 : Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) ? 13 : f < -14 ? 250 : f < 80 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
+    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); if (d.focus > 200) d.range = Math.max(d.range, d.focus * 0.34);   /* whole-board wides: keep the board readable */ return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
     afterLook(f) {
+      if (DOOR && !insideAt(f) && doorAt(f) > 0.002) look.sun.intensity *= 0.45;   // v6: room seen through the open lid was blown out
       // interior: beams through the sunlit dial, dial backs glow, lamps
       const t = f / fps;
       if (insideAt(f)) { const day = f < 978 ? 1 : f >= 1690 ? 1.25 : 0.4; RU.updateBeams(look.sunDir(), day, t); if (DH) RU.beams[0].visible = false; RU.beams.forEach((b) => b.material.uniforms.uC.value.set(f >= 1260 && f < 1690 ? "#9fb8ff" : f >= 1690 ? "#ffb070" : "#ffd9a0")); }
@@ -439,7 +488,7 @@ export async function build({ scene, look, camera }) {
         // buses on the bridge (one each way), visible by day
         buses[0].position.set(36.4, 1.05, ((40 + f * 0.25) % 200) + 10); buses[0].rotation.y = 0; buses[0].userData.animate(t, 7.5);
         buses[1].position.set(43.6, 1.05, 200 - ((f * 0.22 + 70) % 190)); buses[1].rotation.y = Math.PI; buses[1].userData.animate(t, 6.6);
-        buses.forEach((b) => (b.visible = f < 1143 || f >= 1700));
+        buses.forEach((b) => (b.visible = f < 1143 || f >= 1700)); LIFE.update(f, f >= 1143 && f < 1700);
         // flag
         const flag = parl.userData.flag; if (flag) { const pa = flag.geometry.attributes.position; for (let v = 0; v < pa.count; v++) { const x = pa.getX(v) + 2.5; pa.setZ(v, Math.sin(x * 1.2 - t * 4) * 0.18 * x); } pa.needsUpdate = true; }
         // starlings: land along the minute hand (dial 0 local +X), then perch
@@ -481,13 +530,13 @@ export async function build({ scene, look, camera }) {
       if (inside) {
         // Tom
         let tp = null;
-        if (f >= 178 && f < 242) { const u = sm(182, 232, f) + sm(232, 242, f) * 0.6, s = stairAt(u); tp = [s.x, s.y, s.z, s.h, true]; }
+        if (f >= 44 && f < 242) { const u = sm(50, 232, f) * 0.96 + sm(222, 242, f) * 0.64, s = stairAt(u); tp = [s.x, s.y, s.z, s.h, true]; }   // v6: Tom is already coming up the stairs when the lid opens
         else if (f < 1260 || f >= 1600) { const w = tomWalk(f); if (w) tp = [w[0], 0, w[1], w[2], w[3], w[4]]; }
-        if (tp && f >= 178 && !(f >= 1260 && f < 1692)) {
+        if (tp && f >= 44 && !(f >= 1260 && f < 1692)) {
           show(tom, tp[0], tp[1] + IY, tp[2]);
           const L = (x, y, z) => IV(x, y, z);
           let act = "idle", emo = "neutral", st = 0, look_ = undefined, prev, talk = 0, head = tp[3] ?? undefined;
-          if (tp[4]) { act = "walk"; st = 182 / 30; }
+          if (tp[4]) { act = "walk"; st = 50 / 30; }
           else if (f < 309) { act = "hold"; emo = f < 284 ? "neutral" : "worried"; st = 268 / 30; }
           else if (f < 337) { act = "shock"; emo = "shocked"; st = 309 / 30; prev = { action: "hold", actionStart: 268 / 30 }; }
           else if (f < 387) { act = "facepalm"; emo = "worried"; st = 337 / 30; talk = talkAt(f); }
@@ -542,4 +591,7 @@ export async function build({ scene, look, camera }) {
       }
     },
   };
+  // v6: engine frames -> voice time (pre-roll = negative f)
+  const out = {}; for (const [k, v] of Object.entries(API)) out[k] = typeof v === "function" ? (f, ...a) => v.call(API, f - PRE, ...a) : v;
+  return out;
 }
