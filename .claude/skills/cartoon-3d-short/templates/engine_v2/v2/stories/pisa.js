@@ -137,6 +137,12 @@ function drillRig() {
   const rail = new THREE.Mesh(P.rbox(0.25, 4.2, 0.25, 0.04), st); rail.position.y = 1.6; mast.add(rail);
   const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 6.5, 12), ir); tube.position.set(0.25, 1.2, 0); mast.add(tube);
   for (let y = -1.6; y < 4.2; y += 0.3) { const fl = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.025, 4, 12), ir); fl.rotation.x = Math.PI / 2; fl.position.set(0.25, y, 0); mast.add(fl); }
+  const dk = P.M("#2b2d31", 0.8), gl = P.M("#9fd0ff", 0.15, 0.1);
+  for (const z of [-0.95, 0.95]) { const tr = new THREE.Mesh(P.rbox(3.0, 0.45, 0.42, 0.18), dk); tr.position.set(0, 0.0, z); g.add(tr); for (let x = -1.2; x <= 1.21; x += 0.6) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.46, 10), P.MAT.steel()); w.rotation.x = Math.PI / 2; w.position.set(x, 0.02, z); g.add(w); } }
+  const win = new THREE.Mesh(P.rbox(0.62, 0.45, 0.04, 0.03), gl); win.position.set(-0.7, 1.15, 0.56); g.add(win);
+  const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8), dk); ex.position.set(-1.05, 1.75, -0.35); g.add(ex);
+  for (let i = 0; i < 5; i++) { const st = new THREE.Mesh(P.rbox(0.2, 0.52, 0.04, 0.01), P.M(i % 2 ? "#1d1d1d" : "#f2c21a", 0.6)); st.position.set(-1.05 + i * 0.21 + 1.05, 0.3, 0.82); g.add(st); }
+  const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-0.4, 1.2, 0.3), V(0.1, 1.9, 0.5), V(0.9, 2.3, 0.3), V(1.6, 1.4, 0.1)]), 20, 0.05, 6), dk); g.add(hose);
   g.userData.tube = tube;
   return P.shadowAll(g);
 }
@@ -266,6 +272,7 @@ export async function build({ scene, look, camera }) {
   const spDrops = drops(80); scene.add(spDrops);
   const clayDrops = drops(50, "#8fb6d6"); scene.add(clayDrops);
   const lead = leadStack(); lead.position.set(-11.5, 0, -2); lead.rotation.y = 1.5; scene.add(lead);
+  const nightHemi = new THREE.HemisphereLight("#8fa8ff", "#3d5a2c", 0); scene.add(nightHemi);
   const rig = drillRig(); rig.scale.setScalar(1.45); rig.position.set(-13, 0, 3.4); rig.rotation.y = -0.35; scene.add(rig);
   const soil = new THREE.Group(); { const R = P.rng(17), sm_ = P.M("#9a7a55", 0.95); for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55 + R() * 0.35, 1), sm_); c.position.set(R.s(0.7), 0.1 + R() * 0.25, R.s(0.7)); c.scale.y = 0.55; soil.add(c); } P.shadowAll(soil); }
   soil.position.set(-16.2, 0, 6.6); scene.add(soil);
@@ -355,15 +362,15 @@ export async function build({ scene, look, camera }) {
     [146, creep(S([12.5, 1.7, 25.5], [5.5, 1.6, 14.5], 40, 0), 104, 0.3)],
     [166, S([12.5, 1.9, 24.5], [140, 6, -30], 40, 6), "smoother"],
     [242, S([104, 20, 6], [142, 4, -30], 48, 0), "outExpo", 8],
-    [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.7, [0.16, -0.05, 0])],
+    [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.15, [0.03, -0.01, 0])],
     [328, S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), "outExpo", 14],
     [376, creep(S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), 328, 0.6, [-0.035, 0.01, 0])],
     [420, S([4.2, 4.6, 16.6], [-1.6, -3.0, 9.4], 50, 0), "outCubic"],
     [497, S([3.3, 2.4, 13.3], [-2.0, -3.4, 9.0], 50, 0), "outCubic"],
-    [530, S([9.0, 0.8, 30.0], [3, 8, 10], 50, 0), "outExpo", 3],
-    [598, S([8.1, 0.9, 28.5], [3.6, 6.8, 11.5], 48, -9), "inOutSine"],
+    [530, S([9.6, 1.4, 31.5], [3.5, 5.6, 10], 50, 0), "outExpo", 3],
+    [598, S([8.6, 1.3, 30.0], [3.8, 5.2, 11.5], 48, -7), "inOutSine"],
     [626, S([7.4, 1.35, 30.2], [6.7, 1.25, 23.6], 36, 0), "outExpo", 1.5],
-    [686, S([7.2, 1.3, 28.8], [6.7, 1.2, 23.6], 36, 0), "linear"],
+    [686, S([7.4, 1.35, 30.2], [6.7, 1.25, 23.6], 36, 0), "linear"],   // hold on the punchline
     [700, S([9.5, 1.3, 30.5], [5, 4, 14], 46, 6), "outBack"],
     [790, (f) => { const c = runCenter(f), k = sm(700, 790, f); return S([13.5 + 2.5 * k, 1.35, 33.5 + 2 * k], [c[0], 1.5, c[2]], 46, -3); }, "inOutSine"],   // fixed camera that only pans: the runners visibly sprint past it
     [858, (f) => { const a = (70 - 110 * sm(790, 860, f)) * Math.PI / 180; return S([Math.sin(a) * 46, 15, Math.cos(a) * 46], [0, 11, 0], 46, 0); }, "outCubic"],
@@ -449,6 +456,7 @@ export async function build({ scene, look, camera }) {
       // night lamps
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
+      nightHemi.intensity = 0.8 * nk;
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
       pitFill.intensity = Math.max(105 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#fff3e2").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
