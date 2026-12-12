@@ -97,6 +97,7 @@ export function makeChar3D(THREE, core = {}) {
   };
   // asymmetric variants (evaluators: "symmetric T/Y arm poses everywhere")
   POSES.cheer1 = { L: POSES.fists.L, R: POSES.raise.R }; POSES.cheer2 = { L: POSES.cheer.L, R: POSES.hips.R };
+  POSES.holdUp = { L: A(2.25, .3, .15, 0), R: A(2.25, .3, .15, 0) };
   POSES.reachOne = { L: POSES.fists.L, R: POSES.reach.R }; POSES.thinkPoint = { L: POSES.think.L, R: POSES.point.R };
   const POSE_LEGS = { crouch: { th: .9, kn: 1.5, hip: -.45 }, sit: { th: 1.45, kn: 1.5, hip: 0 }, wide: { spread: .18 } };
 

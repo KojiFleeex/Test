@@ -7,7 +7,7 @@ import { makeChar3D } from "./char3d.js";
 
 let C3 = null;
 const ACTION = { idle: "idle", walk: "idle", run: "idle", talk: "idle", point: "point", shrug: "shrug", cheer: "cheer",
-  facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think" };
+  facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think", holdup: "holdUp" };
 const VARIANTS = { shock: ["cheeks", "flail", "cover"], cheer: ["cheer1", "wave", "cheer2", "pump"], shrug: ["shrug", "hips"],
   point: ["point", "pointL", "pointUp"], hold: ["hold", "carry"], push: ["reachOne", "fists", "reach"] };
 // held poses get a small gesture beat every 1.4 s (life instead of frozen idles)

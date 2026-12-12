@@ -1,3 +1,4 @@
+
 // "The Tower That War Saved" (Leaning Tower of Pisa) - 66 s, one continuous camera, no cuts.
 // Voice frames: shorts/pisa/words.json. Tower leans toward +X (south). Pit (soil cut-away) on +Z in front of the base.
 import * as THREE from "three";
@@ -509,7 +510,7 @@ export async function build({ scene, look, camera }) {
       for (const o of [...swords, ...tools, bStone, bPlumb, fork]) o.visible = false;
       const show = (p, x, y, z) => { p.object.visible = true; pz(p, x, y, z); p.update(cam, sd); };
       if (f < 72) { show(local, 4.6, 0, 31.2); local.pose(t, { action: f < 30 ? "idle" : "point", emotion: f < 30 ? "neutral" : "surprised", actionStart: f < 30 ? 0 : 1, lookAtWorld: V(0, 30, 0) }); }
-      if (f >= 1962) { [[30.2, 73.2], [28.75, 73.7]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "push", emotion: "happy", heading: i ? Math.atan2(29.85 - x, 73.3 - z) : Math.atan2(-x, -z) + 0.35, actionStart: 1962 / 30, lookAtWorld: i ? V(29.85, 1.4, 73.3) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
+      if (f >= 1962) { [[29.0, 73.6], [30.5, 73.0]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "holdup", emotion: "happy", heading: i ? Math.atan2(29.0 - x, 73.6 - z) : Math.atan2(-x, -z) + 1.1, actionStart: 1962 / 30, lookAtWorld: i ? V(29.0, 1.4, 73.6) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
       // masons: hook (work -> drop tools -> run), war run
       if (f < 160 || (f >= 686 && f < 800)) {
         masons.forEach((m, i) => {
