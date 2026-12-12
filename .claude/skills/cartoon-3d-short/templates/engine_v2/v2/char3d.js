@@ -242,7 +242,7 @@ export function makeChar3D(THREE, core = {}) {
       R[side > 0 ? 'armL' : 'armR'] = { sh, el, wr };
     }
     // contact shadow blob
-    const blob = noInk(mesh(root, new THREE.CircleGeometry(.36 * s * G, 14), MB('#1A1410', { transparent: true, opacity: .32, depthWrite: false }), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
+    const blob = noInk(mesh(root, new THREE.CircleGeometry(.36 * s * G, 14), MB('#1A1410', { transparent: true, opacity: .55, depthWrite: false }), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
     root.userData.headTop = () => headR * 2.1 + .06 * s * PR.neck + torsoLen * .88 + .08 * s + legLen;
     root.userData.rest = { legLen, s };
     return root;

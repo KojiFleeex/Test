@@ -77,7 +77,7 @@ function banana(H = 52) {
     const u = j / TS, c = curve.getPointAt(u), prof = 5.2 * Math.pow(Math.sin(Math.PI * cl(u * 0.96 + 0.02)), 0.55) + 0.5;
     for (let i = 0; i <= RS; i++) {
       const k = j * (RS + 1) + i, p = V(pos.getX(k), pos.getY(k), pos.getZ(k)).sub(c).multiplyScalar(prof).add(c); pos.setXYZ(k, p.x, p.y, p.z);
-      const cc = u < 0.05 || u > 0.97 ? brn : u > 0.9 ? grn.clone().lerp(yel, (0.97 - u) / 0.07) : yel; col.push(cc.r, cc.g, cc.b);
+      let cc = u < 0.05 || u > 0.97 ? brn : u > 0.9 ? grn.clone().lerp(yel, (0.97 - u) / 0.07) : yel; const hh = Math.abs(Math.sin(j * 12.9898 + i * 78.233) * 43758.5453) % 1; if (u > 0.1 && u < 0.88 && hh < 0.14) cc = yel.clone().lerp(brn, 0.55); else if (i % 2 === 0 && u > 0.05 && u < 0.97) cc = cc.clone().multiplyScalar(0.9); col.push(cc.r, cc.g, cc.b);
     }
   }
   geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -274,7 +274,8 @@ export async function build({ scene, look, camera }) {
   const lampAt = (pos, color = "#ffb45e", I = 30, d = 14) => { const l = look.addLamp(scene, pos, color, I, d, 0.1); const bulb = scene.children[scene.children.length - 1]; lamps.push({ l, bulb, I }); return l; };
   { const ln = P.lantern({}); ln.position.set(-2.2, -PIT.d, 11.6); scene.add(ln); lampAt(V(-2.2, -PIT.d + 0.55, 11.6), "#ffb45e", 22, 9);
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 8), P.M("#5a3d28", 0.8)); post.position.set(8.6, 1.2, 15.2); P.shadowAll(post); scene.add(post);
-    const ln2 = P.lantern({}); ln2.position.set(8.6, 2.4, 15.2); scene.add(ln2); lampAt(V(8.6, 2.95, 15.2), "#ffb45e", 40, 16); }
+    const ln2 = P.lantern({}); ln2.position.set(8.6, 2.4, 15.2); scene.add(ln2); lampAt(V(8.6, 2.95, 15.2), "#ffb45e", 40, 16);
+    for (const [x, z] of [[12.6, 17.2], [5.6, 22.4]]) { const ln = P.lantern({ size: 0.9 }); ln.position.set(x, 0, z); scene.add(ln); lampAt(V(x, 0.5, z), "#ffb45e", 18, 7); } }
 
   const pitFill = new THREE.PointLight("#ffe2b8", 0, 14, 1.6); pitFill.position.set(0.5, -1.2, 12.4); scene.add(pitFill);
   // warm key on the sponge kid at night (the post lantern sits behind him: without this his face is a silhouette)
@@ -379,8 +380,8 @@ export async function build({ scene, look, camera }) {
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
     [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 62 * k) * Math.PI / 180, R = 74 - 16 * k; return S([Math.sin(a) * R, 13 + 14 * k, Math.cos(a) * R], [0.5, 19 - 3 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
-    [1968, S([-33, 1.4, 47], [-3, 17, 0], 50, 0), "outExpo", 4],
-    [2000, S([-28, 1.3, 39.5], [-3, 18, 0], 47, 0), "inOutSine"],
+    [1968, S([28, 6, 82], [2, 25, 0], 48, 0), "outExpo", 4],
+    [2000, S([23, 5.5, 74], [2, 25, 0], 47, 0), "inOutSine"],
   ]);
   const kicks = [{ f: 100, amp: 0.05 }, { f: 574, amp: 0.05 }, { f: 1885, amp: 0.03 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
@@ -438,7 +439,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
+      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#ffe2b8").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
