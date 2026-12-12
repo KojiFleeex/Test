@@ -340,8 +340,10 @@ export async function build({ scene, look, camera }) {
     new Puppet({ outfit: { kind: "tee", color: "#2f8fd8", color2: "#e9dcc0" }, hat: { kind: "cap", color: "#e8312a" }, seed: 51 }),
     new Puppet({ outfit: { kind: "tee", color: "#f2b632", color2: "#3a4a6a" }, hair: { kind: "long", color: "#6a3a22" }, height: 1.55, seed: 52 }),
   ];
+  const crowd = [["#e8312a", "#2f3f5a", "cap", "#2f8fd8"], ["#5fb04a", "#e9dcc0", null, null], ["#9a5fc0", "#3a4a6a", "beanie", "#f2b632"], ["#f28a2a", "#2b2b33", "cap", "#ffffff"]]
+    .map(([c, c2, hat, hc], i) => new Puppet({ outfit: { kind: "tee", color: c, color2: c2 }, ...(hat ? { hat: { kind: hat, color: hc } } : { hair: { kind: "long", color: "#4a2a1a" } }), height: 1.55 + 0.08 * (i % 3), seed: 54 + i }));
   const local = new Puppet({ outfit: tun("#3f7f5f", "#4a3a2a"), hat: { kind: "beanie", color: "#c4262e" }, seed: 53 });
-  const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs, ...tourists, local];
+  const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs, ...tourists, local, ...crowd];
   for (const p of cast) { scene.add(p.object); p.object.visible = false; }
   // hand props
   const hp = (o) => { scene.add(o); o.visible = false; return o; };
@@ -510,6 +512,7 @@ export async function build({ scene, look, camera }) {
       for (const o of [...swords, ...tools, bStone, bPlumb, fork]) o.visible = false;
       const show = (p, x, y, z) => { p.object.visible = true; pz(p, x, y, z); p.update(cam, sd); };
       if (f < 72) { show(local, 4.6, 0, 31.2); local.pose(t, { action: f < 30 ? "idle" : "point", emotion: f < 30 ? "neutral" : "surprised", actionStart: f < 30 ? 0 : 1, lookAtWorld: V(0, 30, 0) }); }
+      if (f >= 1962) { [[24, 62, "holdup", 1.1], [27, 60, "holdup", 0.9], [22, 56, "point", -0.6], [25.5, 66, "cheer", 0]].forEach(([x, z, act, dh], i) => { const p = crowd[i]; show(p, x, 0, z); p.pose(t, { action: act, emotion: "happy", heading: Math.atan2(-x, -z) + dh, actionStart: (1962 + 6 * i) / 30 }); }); }   // tourist crowd copying the pose
       if (f >= 1962) { [[29.0, 73.6], [30.5, 73.0]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "holdup", emotion: "happy", heading: i ? Math.atan2(29.0 - x, 73.6 - z) : Math.atan2(-x, -z) + 1.1, actionStart: 1962 / 30, lookAtWorld: i ? V(29.0, 1.4, 73.6) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
       // masons: hook (work -> drop tools -> run), war run
       if (f < 160 || (f >= 686 && f < 800)) {
