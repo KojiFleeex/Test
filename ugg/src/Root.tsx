@@ -4,7 +4,7 @@ import {Sheet} from './Sheet';
 import {KrogSheet} from './KrogSheet';
 import {FlatSheet} from './FlatSheet';
 import {Profile, Banner} from './Branding';
-import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC, ThumbSpartanA, ThumbSpartanB, ThumbSpartanC, ThumbSpartanD, ThumbSpartanE, ThumbSpartanF, ThumbSpartanG, ThumbSpartanH} from "./Thumb";
+import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC, ThumbSpartanA, ThumbSpartanB, ThumbSpartanC, ThumbSpartanD, ThumbSpartanE, ThumbSpartanF, ThumbSpartanG, ThumbSpartanH, ThumbEmuA, ThumbEmuB, ThumbEmuC, ThumbEmuD, ThumbEmuE} from "./Thumb";
 import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople, SpartanProps, EmuSheet, EmuPeople, EmuProps} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
@@ -38,6 +38,11 @@ export const Root: React.FC = () => (
 		<Composition id="ThumbSpartanF" component={ThumbSpartanF} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbSpartanG" component={ThumbSpartanG} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbSpartanH" component={ThumbSpartanH} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbEmuA" component={ThumbEmuA} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbEmuB" component={ThumbEmuB} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbEmuC" component={ThumbEmuC} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbEmuD" component={ThumbEmuD} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbEmuE" component={ThumbEmuE} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
 		<Composition id="Rome" component={RomeVideo} durationInFrames={TOTAL} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
 		<Composition id="VikingProps" component={VikingProps} durationInFrames={1} fps={30} width={1920} height={1080} />

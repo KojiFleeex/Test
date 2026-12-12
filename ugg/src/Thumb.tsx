@@ -4,6 +4,7 @@ import '@fontsource/permanent-marker';
 import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire, MedMap, Rock} from './video/full/common';
 import {BIG} from './fonts';
 import {Comb, Helmet} from './video/viking/props';
+import {Emu, Truck, Crate, Paper, Medal, LewisGun} from './video/emu/props';
 import {Broth, Reeds, Fox, Bread, Baby, Mountain, Shield} from './video/spartan/props';
 
 const INK = '#1E1A17';
@@ -354,5 +355,58 @@ export const ThumbSpartanH: React.FC = () => (
 			<div key={i} style={{position: 'absolute', left: x, top: y, fontSize: 110, color: '#fff', WebkitTextStroke: `4px ${INK}`, fontFamily: MARKER}}>*</div>
 		))}
 		<At x={1230} y={330}><Sym kind="sweat" s={1.5} /></At>
+	</AbsoluteFill>
+);
+
+// Emu A: hero vs enemy, Krog scared, emu huge and smug
+export const ThumbEmuA: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={220}>EMU WAR</Big>
+		<Krog x={560} y={1320} h={1000} p={{eyes: 'wide', brow: 'worried', mouth: 'o', costume: 'digger', hat: 'slouch', right: 'point', left: 'hang'}} />
+		<At x={1430} y={1090} anchor="bottom"><Emu w={560} pose="smug" /></At>
+		<At x={260} y={520}><Sym kind="sweat" s={1.4} /></At>
+	</AbsoluteFill>
+);
+
+// Emu B: mock number, ammo crate vs one smug bird
+export const ThumbEmuB: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={190}>10 BULLETS EACH</Big>
+		<At x={420} y={1030} anchor="bottom"><Crate w={560} label="9,860" /></At>
+		<At x={1060} y={1080} anchor="bottom"><Emu w={460} pose="smug" /></At>
+		<Krog x={1580} y={1320} h={900} p={{eyes: 'squint', brow: 'worried', mouth: 'frown', costume: 'digger', hat: 'slouch', right: 'chin', left: 'hang'}} />
+	</AbsoluteFill>
+);
+
+// Emu C: two halves ARMY | EMUS, winner with medal
+export const ThumbEmuC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#E3D9B8'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#F3E2B3'}} />
+		<Big x={480} y={130} size={210}>ARMY</Big>
+		<Big x={1440} y={130} size={210}>EMUS</Big>
+		<Krog x={480} y={1360} h={1000} p={{eyes: 'closed', brow: 'worried', mouth: 'frown', costume: 'digger', hat: 'slouch', right: 'hang', left: 'hang'}} />
+		<At x={1440} y={1080} anchor="bottom"><Emu w={540} pose="smug" medal /></At>
+		<At x={1700} y={420}><Spark s={1.1} /></At>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+
+// Emu D: newspaper headline, Krog shocked
+export const ThumbEmuD: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={210}>BIRDS WON</Big>
+		<At x={620} y={1000} anchor="bottom"><Paper w={900} head="EMUS WIN" /></At>
+		<Krog x={1500} y={1330} h={1000} p={{eyes: 'wide', brow: 'raised', mouth: 'open', costume: 'digger', hat: 'slouch', right: 'point', left: 'hang', flip: true}} />
+	</AbsoluteFill>
+);
+
+// Emu E: bird outruns the truck
+export const ThumbEmuE: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={200}>OUTRAN A TRUCK</Big>
+		<At x={620} y={1000} anchor="bottom"><div style={{transform: 'rotate(-6deg)'}}><Truck w={900} gun /></div></At>
+		<At x={1560} y={1030} anchor="bottom"><Emu w={560} pose="run" flip /></At>
+		{[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 1210, top: 640 + i * 70, width: 120 - i * 20, height: 12, borderRadius: 6, background: INK}} />)}
 	</AbsoluteFill>
 );
