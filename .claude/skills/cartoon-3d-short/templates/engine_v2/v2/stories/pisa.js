@@ -274,6 +274,7 @@ export async function build({ scene, look, camera }) {
   const clayDrops = drops(50, "#8fb6d6"); scene.add(clayDrops);
   const lead = leadStack(); lead.position.set(-11.5, 0, -2); lead.rotation.y = 1.5; scene.add(lead);
   const nightHemi = new THREE.HemisphereLight("#8fa8ff", "#3d5a2c", 0); scene.add(nightHemi);
+  const fillHemi = new THREE.HemisphereLight("#ffe2c4", "#7a6a42", 0); scene.add(fillHemi);
   const rig = drillRig(); rig.scale.setScalar(1.45); rig.position.set(-13, 0, 3.4); rig.rotation.y = -0.35; scene.add(rig);
   const soil = new THREE.Group(); { const R = P.rng(17), sm_ = P.M("#9a7a55", 0.95); for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55 + R() * 0.35, 1), sm_); c.position.set(R.s(0.7), 0.1 + R() * 0.25, R.s(0.7)); c.scale.y = 0.55; soil.add(c); } P.shadowAll(soil); }
   soil.position.set(-16.2, 0, 6.6); scene.add(soil);
@@ -410,8 +411,8 @@ export async function build({ scene, look, camera }) {
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
     [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 30 * k) * Math.PI / 180, R = 74 - 26 * k; return S([Math.sin(a) * R, 8 + 30 * k, Math.cos(a) * R], [0.5, 14 + 18 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
-    [1968, S([28, 2.3, 82], [2, 22, 0], 48, 0), "outExpo", 4],
-    [2000, S([27.2, 2.25, 80.4], [2, 22, 0], 47.5, 0), "linear"],   // near-hold: tourists gag lands
+    [1968, S([28, 2.3, 82], [2, 16, 0], 52, 0), "outExpo", 4],
+    [2000, S([27.2, 2.25, 80.4], [2, 16, 0], 51.5, 0), "linear"],   // near-hold: tourists gag lands
   ]);
   const kicks = [{ f: 100, amp: 0.05 }, { f: 574, amp: 0.05 }, { f: 1885, amp: 0.03 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
@@ -469,6 +470,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       nightHemi.intensity = 0.8 * nk;
+      fillHemi.intensity = 0.7 * sm(690, 705, f) * (1 - sm(1000, 1015, f));   // golden war + kids: no black silhouettes
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
       pitFill.intensity = Math.max(70 * sm(1566, 1580, f) * (1 - sm(1680, 1692, f)), 105 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#fff3e2").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
@@ -507,7 +509,7 @@ export async function build({ scene, look, camera }) {
       for (const o of [...swords, ...tools, bStone, bPlumb, fork]) o.visible = false;
       const show = (p, x, y, z) => { p.object.visible = true; pz(p, x, y, z); p.update(cam, sd); };
       if (f < 72) { show(local, 4.6, 0, 31.2); local.pose(t, { action: f < 30 ? "idle" : "point", emotion: f < 30 ? "neutral" : "surprised", actionStart: f < 30 ? 0 : 1, lookAtWorld: V(0, 30, 0) }); }
-      if (f >= 1962) { [[26.0, 66.6], [25.3, 68.4]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "push", emotion: "happy", heading: i ? Math.atan2(26 - x, 66.6 - z) : Math.atan2(-x, -z) + 0.35, actionStart: 1962 / 30, lookAtWorld: i ? V(26, 1.4, 66.6) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
+      if (f >= 1962) { [[30.2, 73.2], [28.75, 73.7]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "push", emotion: "happy", heading: i ? Math.atan2(29.85 - x, 73.3 - z) : Math.atan2(-x, -z) + 0.35, actionStart: 1962 / 30, lookAtWorld: i ? V(29.85, 1.4, 73.3) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
       // masons: hook (work -> drop tools -> run), war run
       if (f < 160 || (f >= 686 && f < 800)) {
         masons.forEach((m, i) => {
