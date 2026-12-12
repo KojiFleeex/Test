@@ -174,3 +174,29 @@ Die Referenzvideos (Zack D. Films: *How Long Are Your Blood Vessels?*, *How Spli
 
 ### Pilot C – finales Voiceover-Skript (Adam)
 > If you wake up on this table in ancient Egypt, you're about to lose your brain. / First, a long hook goes up your nose. / It cracks through a thin bone, and your brain comes out in pieces. / Then they throw it away, because they thought it was useless. / Next, a cut in your left side. Liver, lungs, stomach and intestines go straight into jars. / But the heart stays, because they believed it did the thinking. / Then you're buried in natron, a natural salt, for forty days. / Seventy days later, you're done. / *(Pause)* Norm left a one-star review. / *(Pause)* Egypt still hasn't replied.
+
+## 13. Neue Sitzung: Umgebung wieder aufsetzen
+Der Cloud-Container ist flüchtig. Gespeichert ist nur, was im Repo liegt (Branch `claude/beautiful-thompson-q4addp`).
+```
+# Blender als Python-Modul (Python 3.13)
+python3.13 -m venv /root/venvs/blender && /root/venvs/blender/bin/pip install bpy==5.3.1 numpy
+# Word-Timings
+python3 -m venv /root/tts/venv && /root/tts/venv/bin/pip install faster-whisper numpy
+export HF_HUB_DISABLE_XET=1
+# Post: ffmpeg mit libass, Schrift Inter (apt: fonts-inter), python3 mit numpy, soundfile, librosa, Pillow
+```
+- Assets (Kopf-Scan, Texturen) liegen in `videos/pilot_c/assets/`.
+- Stimme neu erzeugen: vidIQ-MCP, Adam `pNInz6obpgDQGcFmaJgB`, `scriptLines`, dann `voice2/build.py adam 1.22`.
+
+## 14. Ablage-Übersicht
+- `Norm Films/Norm Films.md`: dieses Dokument.
+- `Norm Films/Titel und Skripte.md`: 15 Titel und die Skripte der Piloten A, B und C.
+- `Norm Films/videos/`: eigene Videos, Standbilder v1, Voiceover Adam.
+- `Norm Films/standbilder v2/`: Testbilder aller Szenen von v2 (`S<shot>_<frame>.jpg`) und der Gehirn-Test.
+- `Norm Films/referenzen/`: die 3 Zack-D-Referenzvideos.
+- `format_bible.md`: Konzept und Analyse.
+- `videos/pilot_c/`:
+  - `blender/`: Szenen-Code (lib, scenes, timemap).
+  - `post/`: Untertitel, Ton und Zusammenbau.
+  - `voice/`: alte Kokoro-Stimme.
+  - `voice2/`: alle ElevenLabs-Proben und Adam final.
