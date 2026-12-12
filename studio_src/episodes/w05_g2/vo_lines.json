@@ -1,0 +1,413 @@
+{
+ "total": 204.602,
+ "lines": [
+  {
+   "i": 1,
+   "spk": "NARRATOR",
+   "text": "Meet Zed. Seventy kilos of confidence. Okay, mostly nerves.",
+   "start": 0.6,
+   "end": 5.456,
+   "placeholder": false
+  },
+  {
+   "i": 2,
+   "spk": "NARRATOR",
+   "text": "Tonight, gravity gets ten times stronger! Zed now weighs seven hundred kilos. That's a horse. A very grumpy horse.",
+   "start": 5.806,
+   "end": 14.471,
+   "placeholder": false
+  },
+  {
+   "i": 3,
+   "spk": "ZED",
+   "text": "Mom... my pillow... is sitting on me.",
+   "start": 14.821,
+   "end": 17.159,
+   "placeholder": false
+  },
+  {
+   "i": 4,
+   "spk": "BODY",
+   "text": "Pumping uphill! Ten times heavier blood! Who approved this?!",
+   "start": 17.509,
+   "end": 22.361,
+   "placeholder": false
+  },
+  {
+   "i": 5,
+   "spk": "BODY",
+   "text": "I want a manager!",
+   "start": 22.711,
+   "end": 24.14,
+   "placeholder": false
+  },
+  {
+   "i": 6,
+   "spk": "NARRATOR",
+   "text": "Brain thirty centimetres above heart. Ten G, ten times the blood weight, lights out! Pilots black out near nine G, even in special suits. Stapp survived forty-six G... for one second.",
+   "start": 24.49,
+   "end": 37.216,
+   "placeholder": false
+  },
+  {
+   "i": 7,
+   "spk": "NARRATOR",
+   "text": "Real life? Zed is toast. So we cheat: he adapts.",
+   "start": 37.566,
+   "end": 41.49,
+   "placeholder": false
+  },
+  {
+   "i": 8,
+   "spk": "MOM",
+   "text": "Breakfast, sweetie!",
+   "start": 41.84,
+   "end": 43.305,
+   "placeholder": false
+  },
+  {
+   "i": 9,
+   "spk": "ZED",
+   "text": "Can't... lift... head!",
+   "start": 43.655,
+   "end": 46.394,
+   "placeholder": false
+  },
+  {
+   "i": 10,
+   "spk": "NARRATOR",
+   "text": "A one-metre fall now feels like ten. Ouch.",
+   "start": 46.744,
+   "end": 50.328,
+   "placeholder": false
+  },
+  {
+   "i": 11,
+   "spk": "BODY",
+   "text": "He dropped me! I felt that in my valves!",
+   "start": 50.678,
+   "end": 54.181,
+   "placeholder": false
+  },
+  {
+   "i": 12,
+   "spk": "NARRATOR",
+   "text": "Stairs are now a ten-storey adventure. So Zed goes down the traditional way. Bump. Bump. Bump.",
+   "start": 54.531,
+   "end": 61.412,
+   "placeholder": false
+  },
+  {
+   "i": 13,
+   "spk": "PETE",
+   "text": "Package for Zed! Sign here!",
+   "start": 61.762,
+   "end": 63.812,
+   "placeholder": false
+  },
+  {
+   "i": 14,
+   "spk": "ZED",
+   "text": "Can't... lift... pen.",
+   "start": 64.162,
+   "end": 66.437,
+   "placeholder": false
+  },
+  {
+   "i": 15,
+   "spk": "PETE",
+   "text": "Cool, I'll leave it.",
+   "start": 66.787,
+   "end": 67.747,
+   "placeholder": false
+  },
+  {
+   "i": 16,
+   "spk": "NARRATOR",
+   "text": "Week one. Eating is now cardio. Pizza slice? One kilo. Glass of water? Two and a half.",
+   "start": 68.097,
+   "end": 74.142,
+   "placeholder": false
+  },
+  {
+   "i": 17,
+   "spk": "BODY",
+   "text": "He's lifting a waffle! I need a union!",
+   "start": 74.492,
+   "end": 78.552,
+   "placeholder": false
+  },
+  {
+   "i": 18,
+   "spk": "MOM",
+   "text": "Eat up, honey! No rush! Well. Some rush.",
+   "start": 78.902,
+   "end": 82.811,
+   "placeholder": false
+  },
+  {
+   "i": 19,
+   "spk": "BROCK",
+   "text": "Nice crawl, noodle. Watch a pro.",
+   "start": 83.161,
+   "end": 86.415,
+   "placeholder": false
+  },
+  {
+   "i": 20,
+   "spk": "MRS. PLUM",
+   "text": "Brock, dear, you are lying on Biscuit.",
+   "start": 86.765,
+   "end": 89.905,
+   "placeholder": false
+  },
+  {
+   "i": 21,
+   "spk": "BROCK",
+   "text": "That is a rug.",
+   "start": 90.255,
+   "end": 91.357,
+   "placeholder": false
+  },
+  {
+   "i": 22,
+   "spk": "NARRATOR",
+   "text": "Brock. Biceps: huge. Balance: zero.",
+   "start": 91.707,
+   "end": 95.943,
+   "placeholder": false
+  },
+  {
+   "i": 23,
+   "spk": "PETE",
+   "text": "Package... fragile!",
+   "start": 96.293,
+   "end": 97.764,
+   "placeholder": false
+  },
+  {
+   "i": 24,
+   "spk": "NARRATOR",
+   "text": "Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot.",
+   "start": 98.114,
+   "end": 107.674,
+   "placeholder": false
+  },
+  {
+   "i": 25,
+   "spk": "ZED",
+   "text": "I... am standing. Somebody film this.",
+   "start": 108.024,
+   "end": 112.108,
+   "placeholder": false
+  },
+  {
+   "i": 26,
+   "spk": "BODY",
+   "text": "Boss. Your legs have bark.",
+   "start": 112.458,
+   "end": 116.215,
+   "placeholder": false
+  },
+  {
+   "i": 27,
+   "spk": "NARRATOR",
+   "text": "Month six. Everyone crawls. Zed strolls. Mayor of the street. Probably.",
+   "start": 116.565,
+   "end": 122.336,
+   "placeholder": false
+  },
+  {
+   "i": 28,
+   "spk": "MRS. PLUM",
+   "text": "Zed, dear, could you carry Biscuit?",
+   "start": 122.686,
+   "end": 125.987,
+   "placeholder": false
+  },
+  {
+   "i": 29,
+   "spk": "ZED",
+   "text": "Easy.",
+   "start": 126.337,
+   "end": 126.899,
+   "placeholder": false
+  },
+  {
+   "i": 30,
+   "spk": "NARRATOR",
+   "text": "Biscuit now feels like two hundred kilos. Zed? Purse dog.",
+   "start": 127.249,
+   "end": 131.301,
+   "placeholder": false
+  },
+  {
+   "i": 31,
+   "spk": "PETE",
+   "text": "Package for... Zed. Fragile.",
+   "start": 131.651,
+   "end": 134.275,
+   "placeholder": false
+  },
+  {
+   "i": 32,
+   "spk": "ZED",
+   "text": "Thanks, Pete!",
+   "start": 134.625,
+   "end": 135.45,
+   "placeholder": false
+  },
+  {
+   "i": 33,
+   "spk": "NARRATOR",
+   "text": "Year one! Zed lifts cars, neighbours, and one very confused pigeon. Astronauts in zero G lose bone and muscle. Zed does the reverse.",
+   "start": 135.8,
+   "end": 144.768,
+   "placeholder": false
+  },
+  {
+   "i": 34,
+   "spk": "BROCK",
+   "text": "Ready, noodle?",
+   "start": 145.118,
+   "end": 146.094,
+   "placeholder": false
+  },
+  {
+   "i": 35,
+   "spk": "ZED",
+   "text": "Ready, Brock.",
+   "start": 146.444,
+   "end": 147.217,
+   "placeholder": false
+  },
+  {
+   "i": 36,
+   "spk": "BROCK",
+   "text": "...Noodle. Respect.",
+   "start": 147.567,
+   "end": 151.0,
+   "placeholder": false
+  },
+  {
+   "i": 37,
+   "spk": "NARRATOR",
+   "text": "Table: destroyed. Ego: also.",
+   "start": 151.35,
+   "end": 156.276,
+   "placeholder": false
+  },
+  {
+   "i": 38,
+   "spk": "NARRATOR",
+   "text": "And then... gravity goes back to normal.",
+   "start": 156.626,
+   "end": 160.507,
+   "placeholder": false
+  },
+  {
+   "i": 39,
+   "spk": "BODY",
+   "text": "Wait. Why is everything so... light?",
+   "start": 160.857,
+   "end": 164.184,
+   "placeholder": false
+  },
+  {
+   "i": 40,
+   "spk": "ZED",
+   "text": "I'll just hop up- WHOAAAA!",
+   "start": 164.534,
+   "end": 167.225,
+   "placeholder": false
+  },
+  {
+   "i": 41,
+   "spk": "MOM",
+   "text": "Zed! Not through the ceiling!",
+   "start": 167.575,
+   "end": 169.571,
+   "placeholder": false
+  },
+  {
+   "i": 42,
+   "spk": "NARRATOR",
+   "text": "Ten times the leg power, roughly ten times the height. One jump clears the roofs. About five metres. Yes, we're estimating.",
+   "start": 169.921,
+   "end": 178.625,
+   "placeholder": false
+  },
+  {
+   "i": 43,
+   "spk": "PETE",
+   "text": "Package for Zed!",
+   "start": 178.975,
+   "end": 180.432,
+   "placeholder": false
+  },
+  {
+   "i": 44,
+   "spk": "NARRATOR",
+   "text": "Remember Pete? Pete always finds a way.",
+   "start": 180.782,
+   "end": 184.32,
+   "placeholder": false
+  },
+  {
+   "i": 45,
+   "spk": "ZED",
+   "text": "How did you get up here?",
+   "start": 184.67,
+   "end": 189.507,
+   "placeholder": false
+  },
+  {
+   "i": 46,
+   "spk": "PETE",
+   "text": "Ladder. Fragile, remember?",
+   "start": 189.857,
+   "end": 191.547,
+   "placeholder": false
+  },
+  {
+   "i": 47,
+   "spk": "NARRATOR",
+   "text": "Looks like Pete saw this coming.",
+   "start": 191.897,
+   "end": 193.582,
+   "placeholder": false
+  },
+  {
+   "i": 48,
+   "spk": "PETE",
+   "text": "Free with every delivery. Terms apply.",
+   "start": 193.932,
+   "end": 196.494,
+   "placeholder": false
+  },
+  {
+   "i": 49,
+   "spk": "BROCK",
+   "text": "Respect, noodle!",
+   "start": 196.844,
+   "end": 198.659,
+   "placeholder": false
+  },
+  {
+   "i": 50,
+   "spk": "NARRATOR",
+   "text": "Next time: what if gravity switched off? Hold on, Zed.",
+   "start": 199.009,
+   "end": 202.342,
+   "placeholder": false
+  },
+  {
+   "i": 51,
+   "spk": "ZED",
+   "text": "Pete... where's the ladder?",
+   "start": 202.692,
+   "end": 204.252,
+   "placeholder": false
+  }
+ ]
+}

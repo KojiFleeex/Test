@@ -1,0 +1,1351 @@
+{
+ "title": "The Glass Drop That Survives a Hammer",
+ "format": "short",
+ "duration": 58.34,
+ "voice": "gemini Algenib (natural master)",
+ "segments": [
+  {
+   "scene": "hook",
+   "beat": "a",
+   "text": "He handed the King a drop of glass that a hammer can't break, but a fingertip can.",
+   "gap": 0.25,
+   "emph": "*hammer* can't *break* ... *fingertip* can",
+   "style": "confident, intriguing; tiny smile on 'fingertip'",
+   "visual": "ECU push-in on one glass tadpole in Rupert's gloved palm, drop vertical (tail up) at ~45% height, throne-room bokeh behind. On 'hammer' a hammer head slides into FG left and hovers; on 'fingertip' a fingertip enters right and hovers over the tail.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "w": "handed",
+     "start": 0.32,
+     "end": 0.56
+    },
+    {
+     "w": "the",
+     "start": 0.56,
+     "end": 0.64
+    },
+    {
+     "w": "King",
+     "start": 0.64,
+     "end": 0.88
+    },
+    {
+     "w": "a",
+     "start": 0.88,
+     "end": 1.04
+    },
+    {
+     "w": "drop",
+     "start": 1.04,
+     "end": 1.36
+    },
+    {
+     "w": "of",
+     "start": 1.36,
+     "end": 1.52
+    },
+    {
+     "w": "glass",
+     "start": 1.52,
+     "end": 1.84
+    },
+    {
+     "w": "that",
+     "start": 1.84,
+     "end": 2.0
+    },
+    {
+     "w": "a",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "w": "hammer",
+     "start": 2.16,
+     "end": 2.48
+    },
+    {
+     "w": "can't",
+     "start": 2.48,
+     "end": 2.84
+    },
+    {
+     "w": "break,",
+     "start": 2.84,
+     "end": 3.12
+    },
+    {
+     "w": "but",
+     "start": 3.12,
+     "end": 3.28
+    },
+    {
+     "w": "a",
+     "start": 3.28,
+     "end": 3.36
+    },
+    {
+     "w": "fingertip",
+     "start": 3.36,
+     "end": 4.0
+    },
+    {
+     "w": "can.",
+     "start": 4.0,
+     "end": 4.56
+    }
+   ],
+   "i": 0,
+   "start": 0.0,
+   "end": 4.56
+  },
+  {
+   "scene": "arrive",
+   "beat": "a",
+   "text": "It's sixteen sixty, and Prince Rupert has brought a handful to his cousin, England's brand-new king.",
+   "gap": 0.2,
+   "emph": "*sixteen sixty* ... *Prince Rupert* ... *brand-new* king",
+   "style": "storytelling, brisk",
+   "visual": "Swoop over the palace exterior (flags, '1660' banner) into the royal hall; Rupert walks up the carpet, opens his palm (insert CU: drops glinting); land on Charles II on the throne, fresh shiny crown, push 15%.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 4.56,
+     "end": 4.84
+    },
+    {
+     "w": "sixteen",
+     "start": 4.84,
+     "end": 5.267
+    },
+    {
+     "w": "sixty,",
+     "start": 5.267,
+     "end": 5.6
+    },
+    {
+     "w": "and",
+     "start": 5.68,
+     "end": 5.84
+    },
+    {
+     "w": "Prince",
+     "start": 5.84,
+     "end": 6.08
+    },
+    {
+     "w": "Rupert",
+     "start": 6.08,
+     "end": 6.48
+    },
+    {
+     "w": "has",
+     "start": 6.48,
+     "end": 6.64
+    },
+    {
+     "w": "brought",
+     "start": 6.64,
+     "end": 6.88
+    },
+    {
+     "w": "a",
+     "start": 6.88,
+     "end": 6.96
+    },
+    {
+     "w": "handful",
+     "start": 6.96,
+     "end": 7.36
+    },
+    {
+     "w": "to",
+     "start": 7.36,
+     "end": 7.44
+    },
+    {
+     "w": "his",
+     "start": 7.44,
+     "end": 7.6
+    },
+    {
+     "w": "cousin,",
+     "start": 7.6,
+     "end": 8.08
+    },
+    {
+     "w": "England's",
+     "start": 8.08,
+     "end": 8.56
+    },
+    {
+     "w": "brand-new",
+     "start": 8.56,
+     "end": 9.12
+    },
+    {
+     "w": "king.",
+     "start": 9.12,
+     "end": 9.6
+    }
+   ],
+   "i": 1,
+   "start": 4.56,
+   "end": 9.6
+  },
+  {
+   "scene": "laugh",
+   "beat": "a",
+   "text": "The courtiers snicker.",
+   "gap": 0.05,
+   "emph": "*snicker*",
+   "style": "amused, teasing",
+   "visual": "Courtiers in FG with fans, shoulders shaking, expression switch neutral->smirk on 'snicker'; Rupert small in BG.",
+   "words": [
+    {
+     "w": "The",
+     "start": 9.6,
+     "end": 9.76
+    },
+    {
+     "w": "courtiers",
+     "start": 9.76,
+     "end": 10.24
+    },
+    {
+     "w": "snicker.",
+     "start": 10.32,
+     "end": 10.88
+    }
+   ],
+   "i": 2,
+   "start": 9.6,
+   "end": 10.88
+  },
+  {
+   "scene": "laugh",
+   "beat": "b",
+   "text": "Glass breaks.",
+   "gap": 0.2,
+   "emph": "Glass *breaks*",
+   "style": "mock-dismissive deadpan",
+   "visual": "MCU smug courtier snaps his fan shut on 'breaks' and side-eyes camera.",
+   "words": [
+    {
+     "w": "Glass",
+     "start": 10.88,
+     "end": 11.28
+    },
+    {
+     "w": "breaks.",
+     "start": 11.28,
+     "end": 12.08
+    }
+   ],
+   "i": 3,
+   "start": 10.88,
+   "end": 12.08
+  },
+  {
+   "scene": "king",
+   "beat": "a",
+   "text": "So the King sends for a hammer,",
+   "gap": 0.0,
+   "emph": "*hammer*",
+   "style": "building",
+   "visual": "MCU King points (card lean-in); cut to guard striding in, oversized iron hammer on his shoulder, low angle, hammer crossing the lens in FG.",
+   "words": [
+    {
+     "w": "So",
+     "start": 12.08,
+     "end": 12.32
+    },
+    {
+     "w": "the",
+     "start": 12.32,
+     "end": 12.4
+    },
+    {
+     "w": "King",
+     "start": 12.4,
+     "end": 12.64
+    },
+    {
+     "w": "sends",
+     "start": 12.64,
+     "end": 12.88
+    },
+    {
+     "w": "for",
+     "start": 12.88,
+     "end": 12.96
+    },
+    {
+     "w": "a",
+     "start": 12.96,
+     "end": 13.04
+    },
+    {
+     "w": "hammer,",
+     "start": 13.04,
+     "end": 13.36
+    }
+   ],
+   "i": 4,
+   "start": 12.08,
+   "end": 13.36
+  },
+  {
+   "scene": "swing",
+   "beat": "a",
+   "text": "and his guard brings it down with everything he's got.",
+   "gap": 0.1,
+   "emph": "*everything* he's got",
+   "style": "building to impact",
+   "visual": "Low table-height angle: drop's fat end on an anvil block in FG, hammer arcs down; speed lines; HARD CUT on impact with spark burst + camera shake.",
+   "words": [
+    {
+     "w": "and",
+     "start": 13.44,
+     "end": 13.6
+    },
+    {
+     "w": "his",
+     "start": 13.6,
+     "end": 13.76
+    },
+    {
+     "w": "guard",
+     "start": 13.76,
+     "end": 14.08
+    },
+    {
+     "w": "brings",
+     "start": 14.08,
+     "end": 14.32
+    },
+    {
+     "w": "it",
+     "start": 14.32,
+     "end": 14.48
+    },
+    {
+     "w": "down",
+     "start": 14.48,
+     "end": 14.72
+    },
+    {
+     "w": "with",
+     "start": 14.72,
+     "end": 14.88
+    },
+    {
+     "w": "everything",
+     "start": 14.88,
+     "end": 15.2
+    },
+    {
+     "w": "he's",
+     "start": 15.2,
+     "end": 15.44
+    },
+    {
+     "w": "got.",
+     "start": 15.44,
+     "end": 15.84
+    }
+   ],
+   "i": 5,
+   "start": 13.44,
+   "end": 15.84
+  },
+  {
+   "scene": "intact",
+   "beat": "a",
+   "text": "Clang. Not a crack.",
+   "gap": 0.2,
+   "emph": "*Clang* ... not a *crack*",
+   "style": "punchy stab, then deadpan",
+   "visual": "Rack focus: intact drop glinting in FG, courtiers in BG whose jaws drop; guard's arms vibrating with shake lines.",
+   "words": [
+    {
+     "w": "Clang.",
+     "start": 15.84,
+     "end": 16.4
+    },
+    {
+     "w": "Not",
+     "start": 16.4,
+     "end": 16.64
+    },
+    {
+     "w": "a",
+     "start": 16.64,
+     "end": 16.72
+    },
+    {
+     "w": "crack.",
+     "start": 16.72,
+     "end": 17.28
+    }
+   ],
+   "i": 6,
+   "start": 15.84,
+   "end": 17.28
+  },
+  {
+   "scene": "again",
+   "beat": "a",
+   "text": "Again, harder, and now nobody's laughing.",
+   "gap": 0.25,
+   "emph": "*harder* ... *nobody's* laughing",
+   "style": "dry, ironic",
+   "visual": "Two quick shots: top-down second swing with sparks; then MS of courtiers with fans frozen mid-air, smiles gone, King leaning forward.",
+   "words": [
+    {
+     "w": "Again,",
+     "start": 17.28,
+     "end": 17.68
+    },
+    {
+     "w": "harder,",
+     "start": 17.68,
+     "end": 18.4
+    },
+    {
+     "w": "and",
+     "start": 18.4,
+     "end": 18.56
+    },
+    {
+     "w": "now",
+     "start": 18.56,
+     "end": 18.8
+    },
+    {
+     "w": "nobody's",
+     "start": 18.8,
+     "end": 19.36
+    },
+    {
+     "w": "laughing.",
+     "start": 19.36,
+     "end": 20.0
+    }
+   ],
+   "i": 7,
+   "start": 17.28,
+   "end": 20.0
+  },
+  {
+   "scene": "sci",
+   "beat": "a",
+   "text": "So the King ships some to his new Royal Society,",
+   "gap": 0.0,
+   "emph": "*Royal Society*",
+   "style": "explanatory, brisk",
+   "visual": "Whip-pan from hall to scholars' bench: a wooden box with the royal seal is set down, lid opens on drops lying on velvet; 2-3 scholars lean in, curious (not angry).",
+   "words": [
+    {
+     "w": "So",
+     "start": 20.0,
+     "end": 20.16
+    },
+    {
+     "w": "the",
+     "start": 20.16,
+     "end": 20.24
+    },
+    {
+     "w": "King",
+     "start": 20.24,
+     "end": 20.48
+    },
+    {
+     "w": "ships",
+     "start": 20.48,
+     "end": 20.8
+    },
+    {
+     "w": "some",
+     "start": 20.8,
+     "end": 20.96
+    },
+    {
+     "w": "to",
+     "start": 20.96,
+     "end": 21.04
+    },
+    {
+     "w": "his",
+     "start": 21.04,
+     "end": 21.2
+    },
+    {
+     "w": "new",
+     "start": 21.2,
+     "end": 21.36
+    },
+    {
+     "w": "Royal",
+     "start": 21.36,
+     "end": 21.68
+    },
+    {
+     "w": "Society,",
+     "start": 21.68,
+     "end": 22.16
+    }
+   ],
+   "i": 8,
+   "start": 20.0,
+   "end": 22.16
+  },
+  {
+   "scene": "tests",
+   "beat": "a",
+   "text": "who have more made in sixteen sixty-one and hammer them one by one.",
+   "gap": 0.15,
+   "emph": "*sixteen sixty-one* ... *one* by *one*",
+   "style": "rhythmic, building",
+   "visual": "3 hard cuts in rhythm with 'one by one': scholar taps a drop with a small hammer, quill scribbling in a ledger, a row of intact drops growing on the bench; inkpot/candle in FG.",
+   "words": [
+    {
+     "w": "who",
+     "start": 22.16,
+     "end": 22.4
+    },
+    {
+     "w": "have",
+     "start": 22.4,
+     "end": 22.56
+    },
+    {
+     "w": "more",
+     "start": 22.56,
+     "end": 22.72
+    },
+    {
+     "w": "made",
+     "start": 22.72,
+     "end": 22.96
+    },
+    {
+     "w": "in",
+     "start": 22.96,
+     "end": 23.12
+    },
+    {
+     "w": "sixteen",
+     "start": 23.12,
+     "end": 23.493
+    },
+    {
+     "w": "sixty-one",
+     "start": 23.493,
+     "end": 23.92
+    },
+    {
+     "w": "and",
+     "start": 24.08,
+     "end": 24.24
+    },
+    {
+     "w": "hammer",
+     "start": 24.24,
+     "end": 24.72
+    },
+    {
+     "w": "them",
+     "start": 24.72,
+     "end": 24.88
+    },
+    {
+     "w": "one",
+     "start": 24.88,
+     "end": 25.12
+    },
+    {
+     "w": "by",
+     "start": 25.12,
+     "end": 25.36
+    },
+    {
+     "w": "one.",
+     "start": 25.36,
+     "end": 25.84
+    }
+   ],
+   "i": 9,
+   "start": 22.16,
+   "end": 25.84
+  },
+  {
+   "scene": "tests",
+   "beat": "b",
+   "text": "The fat ends won't break, and nobody can say why.",
+   "gap": 0.3,
+   "emph": "won't *break* ... nobody can say *why*",
+   "style": "puzzled, slowing",
+   "visual": "MCU two scholars, one scratches his wig, the other shrugs; switch to baffled on 'why'; drop between them in FG.",
+   "words": [
+    {
+     "w": "The",
+     "start": 25.84,
+     "end": 26.0
+    },
+    {
+     "w": "fat",
+     "start": 26.0,
+     "end": 26.24
+    },
+    {
+     "w": "ends",
+     "start": 26.24,
+     "end": 26.48
+    },
+    {
+     "w": "won't",
+     "start": 26.48,
+     "end": 26.72
+    },
+    {
+     "w": "break,",
+     "start": 26.72,
+     "end": 27.04
+    },
+    {
+     "w": "and",
+     "start": 27.12,
+     "end": 27.36
+    },
+    {
+     "w": "nobody",
+     "start": 27.36,
+     "end": 27.68
+    },
+    {
+     "w": "can",
+     "start": 27.68,
+     "end": 27.84
+    },
+    {
+     "w": "say",
+     "start": 27.84,
+     "end": 28.08
+    },
+    {
+     "w": "why.",
+     "start": 28.08,
+     "end": 28.72
+    }
+   ],
+   "i": 10,
+   "start": 25.84,
+   "end": 28.72
+  },
+  {
+   "scene": "dive",
+   "beat": "a",
+   "text": "You see, it's all in how they're made.",
+   "gap": 0.15,
+   "emph": "*You see* ... how they're *made*",
+   "style": "confiding, warm, a touch slower",
+   "visual": "Accelerating push into the drop until it fills frame, glow ramps to orange, match-crossfade into the furnace mouth.",
+   "words": [
+    {
+     "w": "You",
+     "start": 28.72,
+     "end": 28.88
+    },
+    {
+     "w": "see,",
+     "start": 28.88,
+     "end": 29.12
+    },
+    {
+     "w": "it's",
+     "start": 29.12,
+     "end": 29.4
+    },
+    {
+     "w": "all",
+     "start": 29.4,
+     "end": 29.52
+    },
+    {
+     "w": "in",
+     "start": 29.52,
+     "end": 29.68
+    },
+    {
+     "w": "how",
+     "start": 29.68,
+     "end": 29.84
+    },
+    {
+     "w": "they're",
+     "start": 29.84,
+     "end": 30.08
+    },
+    {
+     "w": "made.",
+     "start": 30.08,
+     "end": 30.48
+    }
+   ],
+   "i": 11,
+   "start": 28.72,
+   "end": 30.48
+  },
+  {
+   "scene": "make",
+   "beat": "a",
+   "text": "Molten glass gets dripped into cold water,",
+   "gap": 0.0,
+   "emph": "*Molten* glass ... *cold* water",
+   "style": "vivid, flowing",
+   "visual": "Glass furnace: glassmaker lifts a glowing gob on a rod; tilt down with a drip stretching into a tadpole; splash + steam burst in the water bucket.",
+   "words": [
+    {
+     "w": "Molten",
+     "start": 30.48,
+     "end": 30.96
+    },
+    {
+     "w": "glass",
+     "start": 30.96,
+     "end": 31.2
+    },
+    {
+     "w": "gets",
+     "start": 31.2,
+     "end": 31.36
+    },
+    {
+     "w": "dripped",
+     "start": 31.36,
+     "end": 31.76
+    },
+    {
+     "w": "into",
+     "start": 31.76,
+     "end": 32.0
+    },
+    {
+     "w": "cold",
+     "start": 32.0,
+     "end": 32.24
+    },
+    {
+     "w": "water,",
+     "start": 32.24,
+     "end": 32.48
+    }
+   ],
+   "i": 12,
+   "start": 30.48,
+   "end": 32.48
+  },
+  {
+   "scene": "inside",
+   "beat": "a",
+   "text": "and the outside freezes into a hard shell while the inside is still glowing hot.",
+   "gap": 0.15,
+   "emph": "hard *shell* ... still *glowing* hot",
+   "style": "explanatory, vivid",
+   "visual": "X-ray of the drop (vertical, tail up, fully in frame): skin flashes blue-white into a shell, core stays orange; side view, slow orbit.",
+   "words": [
+    {
+     "w": "and",
+     "start": 32.56,
+     "end": 32.72
+    },
+    {
+     "w": "the",
+     "start": 32.72,
+     "end": 32.8
+    },
+    {
+     "w": "outside",
+     "start": 32.8,
+     "end": 33.12
+    },
+    {
+     "w": "freezes",
+     "start": 33.12,
+     "end": 33.52
+    },
+    {
+     "w": "into",
+     "start": 33.52,
+     "end": 33.76
+    },
+    {
+     "w": "a",
+     "start": 33.76,
+     "end": 33.84
+    },
+    {
+     "w": "hard",
+     "start": 33.84,
+     "end": 34.08
+    },
+    {
+     "w": "shell",
+     "start": 34.08,
+     "end": 34.4
+    },
+    {
+     "w": "while",
+     "start": 34.4,
+     "end": 34.64
+    },
+    {
+     "w": "the",
+     "start": 34.64,
+     "end": 34.72
+    },
+    {
+     "w": "inside",
+     "start": 34.72,
+     "end": 35.12
+    },
+    {
+     "w": "is",
+     "start": 35.12,
+     "end": 35.28
+    },
+    {
+     "w": "still",
+     "start": 35.28,
+     "end": 35.44
+    },
+    {
+     "w": "glowing",
+     "start": 35.44,
+     "end": 35.84
+    },
+    {
+     "w": "hot.",
+     "start": 35.84,
+     "end": 36.4
+    }
+   ],
+   "i": 13,
+   "start": 32.56,
+   "end": 36.4
+  },
+  {
+   "scene": "inside",
+   "beat": "b",
+   "text": "As that core cools, it shrinks and pulls the shell inward,",
+   "gap": 0.05,
+   "emph": "*shrinks* ... *inward*",
+   "style": "building",
+   "visual": "Exploded cutaway (halves slide apart, top-down 3/4): orange core contracts, arrows from shell pointing inward all round.",
+   "words": [
+    {
+     "w": "As",
+     "start": 36.4,
+     "end": 36.64
+    },
+    {
+     "w": "that",
+     "start": 36.64,
+     "end": 36.8
+    },
+    {
+     "w": "core",
+     "start": 36.8,
+     "end": 37.2
+    },
+    {
+     "w": "cools,",
+     "start": 37.2,
+     "end": 37.68
+    },
+    {
+     "w": "it",
+     "start": 37.68,
+     "end": 37.84
+    },
+    {
+     "w": "shrinks",
+     "start": 37.84,
+     "end": 38.32
+    },
+    {
+     "w": "and",
+     "start": 38.32,
+     "end": 38.4
+    },
+    {
+     "w": "pulls",
+     "start": 38.4,
+     "end": 38.72
+    },
+    {
+     "w": "the",
+     "start": 38.72,
+     "end": 38.8
+    },
+    {
+     "w": "shell",
+     "start": 38.8,
+     "end": 39.12
+    },
+    {
+     "w": "inward,",
+     "start": 39.12,
+     "end": 39.68
+    }
+   ],
+   "i": 14,
+   "start": 36.4,
+   "end": 39.68
+  },
+  {
+   "scene": "inside",
+   "beat": "c",
+   "text": "squeezing the surface so hard that cracks can't grow.",
+   "gap": 0.2,
+   "emph": "*squeezing* ... cracks can't *grow*",
+   "style": "confident payoff of the mystery",
+   "visual": "Surface CU: red compression arrows on the skin; a hairline crack starts and stalls at the shell; quick x-ray replay of the hammer bouncing off the head.",
+   "words": [
+    {
+     "w": "squeezing",
+     "start": 39.68,
+     "end": 40.32
+    },
+    {
+     "w": "the",
+     "start": 40.32,
+     "end": 40.4
+    },
+    {
+     "w": "surface",
+     "start": 40.4,
+     "end": 40.88
+    },
+    {
+     "w": "so",
+     "start": 40.88,
+     "end": 40.96
+    },
+    {
+     "w": "hard",
+     "start": 40.96,
+     "end": 41.28
+    },
+    {
+     "w": "that",
+     "start": 41.28,
+     "end": 41.44
+    },
+    {
+     "w": "cracks",
+     "start": 41.44,
+     "end": 41.84
+    },
+    {
+     "w": "can't",
+     "start": 41.84,
+     "end": 42.2
+    },
+    {
+     "w": "grow.",
+     "start": 42.2,
+     "end": 42.72
+    }
+   ],
+   "i": 15,
+   "start": 39.68,
+   "end": 42.72
+  },
+  {
+   "scene": "inside",
+   "beat": "d",
+   "text": "Robert Hooke later figured it out: the whole drop is loaded like a spring.",
+   "gap": 0.25,
+   "emph": "*Robert Hooke*, loaded like a *spring*",
+   "style": "admiring, then ominous",
+   "visual": "Scholars' bench: Hooke card at a microscope with a quill and 'Micrographia' book prop; cut to x-ray where a coiled spring glyph tightens and trembles inside the drop.",
+   "words": [
+    {
+     "w": "Robert",
+     "start": 42.72,
+     "end": 43.04
+    },
+    {
+     "w": "Hooke",
+     "start": 43.04,
+     "end": 43.36
+    },
+    {
+     "w": "later",
+     "start": 43.36,
+     "end": 43.6
+    },
+    {
+     "w": "figured",
+     "start": 43.6,
+     "end": 43.84
+    },
+    {
+     "w": "it",
+     "start": 43.84,
+     "end": 43.92
+    },
+    {
+     "w": "out:",
+     "start": 43.92,
+     "end": 44.4
+    },
+    {
+     "w": "the",
+     "start": 44.4,
+     "end": 44.48
+    },
+    {
+     "w": "whole",
+     "start": 44.48,
+     "end": 44.8
+    },
+    {
+     "w": "drop",
+     "start": 44.8,
+     "end": 45.12
+    },
+    {
+     "w": "is",
+     "start": 45.12,
+     "end": 45.28
+    },
+    {
+     "w": "loaded",
+     "start": 45.28,
+     "end": 45.76
+    },
+    {
+     "w": "like",
+     "start": 45.76,
+     "end": 46.0
+    },
+    {
+     "w": "a",
+     "start": 46.0,
+     "end": 46.08
+    },
+    {
+     "w": "spring.",
+     "start": 46.08,
+     "end": 46.64
+    }
+   ],
+   "i": 16,
+   "start": 42.72,
+   "end": 46.64
+  },
+  {
+   "scene": "tail",
+   "beat": "a",
+   "text": "But it has one weak spot.",
+   "gap": 0.1,
+   "emph": "*one* weak spot",
+   "style": "low, ominous",
+   "visual": "Slow tilt along the x-ray drop from head to tail; light dims, spring glyph flickers.",
+   "words": [
+    {
+     "w": "But",
+     "start": 46.64,
+     "end": 46.88
+    },
+    {
+     "w": "it",
+     "start": 46.88,
+     "end": 47.12
+    },
+    {
+     "w": "has",
+     "start": 47.12,
+     "end": 47.36
+    },
+    {
+     "w": "one",
+     "start": 47.36,
+     "end": 47.68
+    },
+    {
+     "w": "weak",
+     "start": 47.68,
+     "end": 48.16
+    },
+    {
+     "w": "spot.",
+     "start": 48.16,
+     "end": 48.64
+    }
+   ],
+   "i": 17,
+   "start": 46.64,
+   "end": 48.64
+  },
+  {
+   "scene": "tail",
+   "beat": "b",
+   "text": "The tail.",
+   "gap": 0.3,
+   "emph": "*The tail*",
+   "style": "hushed stab",
+   "visual": "ECU tail tip with red pulse ring and glint, camera still drifting.",
+   "words": [
+    {
+     "w": "The",
+     "start": 48.64,
+     "end": 48.8
+    },
+    {
+     "w": "tail.",
+     "start": 48.8,
+     "end": 49.52
+    }
+   ],
+   "i": 18,
+   "start": 48.64,
+   "end": 49.52
+  },
+  {
+   "scene": "snap",
+   "beat": "a",
+   "text": "Snap that thin thread with your fingers, and a crack gets inside the tension,",
+   "gap": 0.0,
+   "emph": "*Snap* ... *inside* the tension",
+   "style": "quick, accelerating",
+   "visual": "Back at court: CU fingers pinch the tail, snap with a tiny spark; HARD CUT to x-ray: a bright crack front leaves the tail and enters the core.",
+   "words": [
+    {
+     "w": "Snap",
+     "start": 49.52,
+     "end": 49.84
+    },
+    {
+     "w": "that",
+     "start": 49.84,
+     "end": 50.0
+    },
+    {
+     "w": "thin",
+     "start": 50.0,
+     "end": 50.24
+    },
+    {
+     "w": "thread",
+     "start": 50.24,
+     "end": 50.48
+    },
+    {
+     "w": "with",
+     "start": 50.48,
+     "end": 50.64
+    },
+    {
+     "w": "your",
+     "start": 50.64,
+     "end": 50.72
+    },
+    {
+     "w": "fingers,",
+     "start": 50.72,
+     "end": 51.04
+    },
+    {
+     "w": "and",
+     "start": 51.12,
+     "end": 51.2
+    },
+    {
+     "w": "a",
+     "start": 51.2,
+     "end": 51.28
+    },
+    {
+     "w": "crack",
+     "start": 51.28,
+     "end": 51.68
+    },
+    {
+     "w": "gets",
+     "start": 51.68,
+     "end": 51.92
+    },
+    {
+     "w": "inside",
+     "start": 51.92,
+     "end": 52.24
+    },
+    {
+     "w": "the",
+     "start": 52.24,
+     "end": 52.32
+    },
+    {
+     "w": "tension,",
+     "start": 52.32,
+     "end": 52.96
+    }
+   ],
+   "i": 19,
+   "start": 49.52,
+   "end": 52.96
+  },
+  {
+   "scene": "boom",
+   "beat": "a",
+   "text": "racing to the head faster than a rifle bullet,",
+   "gap": 0.0,
+   "emph": "*faster* than a *rifle bullet*",
+   "style": "fast, rising",
+   "visual": "Slow-mo race: branching crack front through the x-ray drop toward the head, a rifle bullet streaking alongside and losing; speed lines.",
+   "words": [
+    {
+     "w": "racing",
+     "start": 52.96,
+     "end": 53.28
+    },
+    {
+     "w": "to",
+     "start": 53.28,
+     "end": 53.36
+    },
+    {
+     "w": "the",
+     "start": 53.36,
+     "end": 53.44
+    },
+    {
+     "w": "head",
+     "start": 53.44,
+     "end": 53.76
+    },
+    {
+     "w": "faster",
+     "start": 53.76,
+     "end": 54.08
+    },
+    {
+     "w": "than",
+     "start": 54.08,
+     "end": 54.16
+    },
+    {
+     "w": "a",
+     "start": 54.16,
+     "end": 54.24
+    },
+    {
+     "w": "rifle",
+     "start": 54.24,
+     "end": 54.56
+    },
+    {
+     "w": "bullet,",
+     "start": 54.56,
+     "end": 54.88
+    }
+   ],
+   "i": 20,
+   "start": 52.96,
+   "end": 54.88
+  },
+  {
+   "scene": "boom",
+   "beat": "b",
+   "text": "and the drop that beat a royal hammer turns to powder in a pinch.",
+   "gap": 0.6,
+   "emph": "*royal hammer* ... *powder* in a *pinch*",
+   "style": "dry, ironic; hard downbeat on 'pinch'",
+   "visual": "Drop bursts into glittering powder between two fingers; HARD CUT to shocked King (crown askew) with powder drifting past, guard holding the useless hammer in FG; end abruptly, camera still moving.",
+   "words": [
+    {
+     "w": "and",
+     "start": 54.96,
+     "end": 55.04
+    },
+    {
+     "w": "the",
+     "start": 55.04,
+     "end": 55.12
+    },
+    {
+     "w": "drop",
+     "start": 55.12,
+     "end": 55.44
+    },
+    {
+     "w": "that",
+     "start": 55.44,
+     "end": 55.52
+    },
+    {
+     "w": "beat",
+     "start": 55.52,
+     "end": 55.76
+    },
+    {
+     "w": "a",
+     "start": 55.76,
+     "end": 55.92
+    },
+    {
+     "w": "royal",
+     "start": 55.92,
+     "end": 56.24
+    },
+    {
+     "w": "hammer",
+     "start": 56.24,
+     "end": 56.64
+    },
+    {
+     "w": "turns",
+     "start": 56.64,
+     "end": 56.96
+    },
+    {
+     "w": "to",
+     "start": 56.96,
+     "end": 57.12
+    },
+    {
+     "w": "powder",
+     "start": 57.12,
+     "end": 57.52
+    },
+    {
+     "w": "in",
+     "start": 57.52,
+     "end": 57.68
+    },
+    {
+     "w": "a",
+     "start": 57.68,
+     "end": 57.76
+    },
+    {
+     "w": "pinch.",
+     "start": 57.76,
+     "end": 58.08
+    }
+   ],
+   "i": 21,
+   "start": 54.96,
+   "end": 58.08
+  }
+ ]
+}

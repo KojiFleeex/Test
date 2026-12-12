@@ -1,0 +1,792 @@
+{
+ "title": "How to Stop Scrolling (For Real)",
+ "format": "short",
+ "duration": 42.431,
+ "segments": [
+  {
+   "scene": "bed",
+   "beat": "a",
+   "text": "It's two in the morning.",
+   "gap": 0.25,
+   "i": 0,
+   "start": 0.6,
+   "end": 1.833,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.6,
+     "end": 0.856
+    },
+    {
+     "w": "two",
+     "start": 0.856,
+     "end": 1.066
+    },
+    {
+     "w": "in",
+     "start": 1.066,
+     "end": 1.231
+    },
+    {
+     "w": "the",
+     "start": 1.231,
+     "end": 1.442
+    },
+    {
+     "w": "morning.",
+     "start": 1.442,
+     "end": 1.833
+    }
+   ]
+  },
+  {
+   "scene": "bed",
+   "beat": "b",
+   "text": "You told yourself: just five more minutes.",
+   "gap": 0.2,
+   "i": 1,
+   "start": 2.083,
+   "end": 4.707,
+   "words": [
+    {
+     "w": "You",
+     "start": 2.083,
+     "end": 2.327
+    },
+    {
+     "w": "told",
+     "start": 2.327,
+     "end": 2.624
+    },
+    {
+     "w": "yourself:",
+     "start": 2.624,
+     "end": 3.13
+    },
+    {
+     "w": "just",
+     "start": 3.363,
+     "end": 3.66
+    },
+    {
+     "w": "five",
+     "start": 3.66,
+     "end": 3.956
+    },
+    {
+     "w": "more",
+     "start": 3.956,
+     "end": 4.253
+    },
+    {
+     "w": "minutes.",
+     "start": 4.253,
+     "end": 4.707
+    }
+   ]
+  },
+  {
+   "scene": "bed",
+   "beat": "c",
+   "text": "That was three hours ago.",
+   "gap": 0.45,
+   "i": 2,
+   "start": 4.907,
+   "end": 6.426,
+   "words": [
+    {
+     "w": "That",
+     "start": 4.907,
+     "end": 5.211
+    },
+    {
+     "w": "was",
+     "start": 5.211,
+     "end": 5.461
+    },
+    {
+     "w": "three",
+     "start": 5.461,
+     "end": 5.819
+    },
+    {
+     "w": "hours",
+     "start": 5.819,
+     "end": 6.176
+    },
+    {
+     "w": "ago.",
+     "start": 6.176,
+     "end": 6.426
+    }
+   ]
+  },
+  {
+   "scene": "phone",
+   "beat": "a",
+   "text": "You're not weak.",
+   "gap": 0.2,
+   "i": 3,
+   "start": 6.876,
+   "end": 7.849,
+   "words": [
+    {
+     "w": "You're",
+     "start": 6.876,
+     "end": 7.29
+    },
+    {
+     "w": "not",
+     "start": 7.29,
+     "end": 7.542
+    },
+    {
+     "w": "weak.",
+     "start": 7.542,
+     "end": 7.849
+    }
+   ]
+  },
+  {
+   "scene": "phone",
+   "beat": "b",
+   "text": "Your phone was designed to beat you.",
+   "gap": 0.35,
+   "i": 4,
+   "start": 8.049,
+   "end": 10.158,
+   "words": [
+    {
+     "w": "Your",
+     "start": 8.049,
+     "end": 8.343
+    },
+    {
+     "w": "phone",
+     "start": 8.343,
+     "end": 8.688
+    },
+    {
+     "w": "was",
+     "start": 8.688,
+     "end": 8.93
+    },
+    {
+     "w": "designed",
+     "start": 8.93,
+     "end": 9.432
+    },
+    {
+     "w": "to",
+     "start": 9.432,
+     "end": 9.622
+    },
+    {
+     "w": "beat",
+     "start": 9.622,
+     "end": 9.916
+    },
+    {
+     "w": "you.",
+     "start": 9.916,
+     "end": 10.158
+    }
+   ]
+  },
+  {
+   "scene": "slot",
+   "beat": "a",
+   "text": "Every swipe is a slot machine.",
+   "gap": 0.15,
+   "i": 5,
+   "start": 10.508,
+   "end": 12.404,
+   "words": [
+    {
+     "w": "Every",
+     "start": 10.508,
+     "end": 10.88
+    },
+    {
+     "w": "swipe",
+     "start": 10.88,
+     "end": 11.252
+    },
+    {
+     "w": "is",
+     "start": 11.252,
+     "end": 11.456
+    },
+    {
+     "w": "a",
+     "start": 11.456,
+     "end": 11.605
+    },
+    {
+     "w": "slot",
+     "start": 11.605,
+     "end": 11.921
+    },
+    {
+     "w": "machine.",
+     "start": 11.921,
+     "end": 12.404
+    }
+   ]
+  },
+  {
+   "scene": "slot",
+   "beat": "b",
+   "text": "Maybe the next video is the good one.",
+   "gap": 0.15,
+   "i": 6,
+   "start": 12.554,
+   "end": 14.661,
+   "words": [
+    {
+     "w": "Maybe",
+     "start": 12.554,
+     "end": 12.886
+    },
+    {
+     "w": "the",
+     "start": 12.886,
+     "end": 13.118
+    },
+    {
+     "w": "next",
+     "start": 13.118,
+     "end": 13.4
+    },
+    {
+     "w": "video",
+     "start": 13.4,
+     "end": 13.732
+    },
+    {
+     "w": "is",
+     "start": 13.732,
+     "end": 13.915
+    },
+    {
+     "w": "the",
+     "start": 13.915,
+     "end": 14.147
+    },
+    {
+     "w": "good",
+     "start": 14.147,
+     "end": 14.429
+    },
+    {
+     "w": "one.",
+     "start": 14.429,
+     "end": 14.661
+    }
+   ]
+  },
+  {
+   "scene": "slot",
+   "beat": "c",
+   "text": "So your brain keeps pulling.",
+   "gap": 0.6,
+   "i": 7,
+   "start": 14.811,
+   "end": 16.371,
+   "words": [
+    {
+     "w": "So",
+     "start": 14.811,
+     "end": 14.994
+    },
+    {
+     "w": "your",
+     "start": 14.994,
+     "end": 15.276
+    },
+    {
+     "w": "brain",
+     "start": 15.276,
+     "end": 15.608
+    },
+    {
+     "w": "keeps",
+     "start": 15.608,
+     "end": 15.94
+    },
+    {
+     "w": "pulling.",
+     "start": 15.94,
+     "end": 16.371
+    }
+   ]
+  },
+  {
+   "scene": "win",
+   "beat": "a",
+   "text": "Here's how you win.",
+   "gap": 0.35,
+   "i": 8,
+   "start": 16.971,
+   "end": 18.166,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 16.971,
+     "end": 17.394
+    },
+    {
+     "w": "how",
+     "start": 17.394,
+     "end": 17.651
+    },
+    {
+     "w": "you",
+     "start": 17.651,
+     "end": 17.909
+    },
+    {
+     "w": "win.",
+     "start": 17.909,
+     "end": 18.166
+    }
+   ]
+  },
+  {
+   "scene": "door",
+   "beat": "a",
+   "text": "One. Your phone sleeps outside your bedroom.",
+   "gap": 0.15,
+   "i": 9,
+   "start": 18.516,
+   "end": 21.04,
+   "words": [
+    {
+     "w": "One.",
+     "start": 18.516,
+     "end": 18.742
+    },
+    {
+     "w": "Your",
+     "start": 18.957,
+     "end": 19.232
+    },
+    {
+     "w": "phone",
+     "start": 19.232,
+     "end": 19.555
+    },
+    {
+     "w": "sleeps",
+     "start": 19.555,
+     "end": 19.926
+    },
+    {
+     "w": "outside",
+     "start": 19.926,
+     "end": 20.346
+    },
+    {
+     "w": "your",
+     "start": 20.346,
+     "end": 20.62
+    },
+    {
+     "w": "bedroom.",
+     "start": 20.62,
+     "end": 21.04
+    }
+   ]
+  },
+  {
+   "scene": "door",
+   "beat": "b",
+   "text": "Out of sight, out of reach.",
+   "gap": 0.35,
+   "i": 10,
+   "start": 21.19,
+   "end": 22.569,
+   "words": [
+    {
+     "w": "Out",
+     "start": 21.19,
+     "end": 21.39
+    },
+    {
+     "w": "of",
+     "start": 21.39,
+     "end": 21.547
+    },
+    {
+     "w": "sight,",
+     "start": 21.547,
+     "end": 21.832
+    },
+    {
+     "w": "out",
+     "start": 21.927,
+     "end": 22.127
+    },
+    {
+     "w": "of",
+     "start": 22.127,
+     "end": 22.284
+    },
+    {
+     "w": "reach.",
+     "start": 22.284,
+     "end": 22.569
+    }
+   ]
+  },
+  {
+   "scene": "gray",
+   "beat": "a",
+   "text": "Two. Turn on grayscale.",
+   "gap": 0.15,
+   "i": 11,
+   "start": 22.919,
+   "end": 24.5,
+   "words": [
+    {
+     "w": "Two.",
+     "start": 22.919,
+     "end": 23.173
+    },
+    {
+     "w": "Turn",
+     "start": 23.414,
+     "end": 23.722
+    },
+    {
+     "w": "on",
+     "start": 23.722,
+     "end": 23.921
+    },
+    {
+     "w": "grayscale.",
+     "start": 23.921,
+     "end": 24.5
+    }
+   ]
+  },
+  {
+   "scene": "gray",
+   "beat": "b",
+   "text": "A gray screen is a boring screen.",
+   "gap": 0.35,
+   "i": 12,
+   "start": 24.65,
+   "end": 26.695,
+   "words": [
+    {
+     "w": "A",
+     "start": 24.65,
+     "end": 24.795
+    },
+    {
+     "w": "gray",
+     "start": 24.795,
+     "end": 25.102
+    },
+    {
+     "w": "screen",
+     "start": 25.102,
+     "end": 25.519
+    },
+    {
+     "w": "is",
+     "start": 25.519,
+     "end": 25.718
+    },
+    {
+     "w": "a",
+     "start": 25.718,
+     "end": 25.862
+    },
+    {
+     "w": "boring",
+     "start": 25.862,
+     "end": 26.278
+    },
+    {
+     "w": "screen.",
+     "start": 26.278,
+     "end": 26.695
+    }
+   ]
+  },
+  {
+   "scene": "ask",
+   "beat": "a",
+   "text": "Three. Before you unlock it, ask: what am I here for?",
+   "gap": 0.3,
+   "i": 13,
+   "start": 27.045,
+   "end": 30.386,
+   "words": [
+    {
+     "w": "Three.",
+     "start": 27.045,
+     "end": 27.37
+    },
+    {
+     "w": "Before",
+     "start": 27.587,
+     "end": 27.961
+    },
+    {
+     "w": "you",
+     "start": 27.961,
+     "end": 28.189
+    },
+    {
+     "w": "unlock",
+     "start": 28.189,
+     "end": 28.563
+    },
+    {
+     "w": "it,",
+     "start": 28.563,
+     "end": 28.742
+    },
+    {
+     "w": "ask:",
+     "start": 28.851,
+     "end": 29.079
+    },
+    {
+     "w": "what",
+     "start": 29.296,
+     "end": 29.572
+    },
+    {
+     "w": "am",
+     "start": 29.572,
+     "end": 29.751
+    },
+    {
+     "w": "I",
+     "start": 29.751,
+     "end": 29.882
+    },
+    {
+     "w": "here",
+     "start": 29.882,
+     "end": 30.158
+    },
+    {
+     "w": "for?",
+     "start": 30.158,
+     "end": 30.386
+    }
+   ]
+  },
+  {
+   "scene": "ask",
+   "beat": "b",
+   "text": "No answer? Put it down.",
+   "gap": 0.45,
+   "i": 14,
+   "start": 30.686,
+   "end": 32.328,
+   "words": [
+    {
+     "w": "No",
+     "start": 30.686,
+     "end": 30.888
+    },
+    {
+     "w": "answer?",
+     "start": 30.888,
+     "end": 31.311
+    },
+    {
+     "w": "Put",
+     "start": 31.556,
+     "end": 31.813
+    },
+    {
+     "w": "it",
+     "start": 31.813,
+     "end": 32.016
+    },
+    {
+     "w": "down.",
+     "start": 32.016,
+     "end": 32.328
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "a",
+   "text": "Day one feels empty.",
+   "gap": 0.2,
+   "i": 15,
+   "start": 32.778,
+   "end": 34.215,
+   "words": [
+    {
+     "w": "Day",
+     "start": 32.778,
+     "end": 33.074
+    },
+    {
+     "w": "one",
+     "start": 33.074,
+     "end": 33.37
+    },
+    {
+     "w": "feels",
+     "start": 33.37,
+     "end": 33.793
+    },
+    {
+     "w": "empty.",
+     "start": 33.793,
+     "end": 34.215
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "b",
+   "text": "Day seven feels quiet.",
+   "gap": 0.2,
+   "i": 16,
+   "start": 34.415,
+   "end": 35.948,
+   "words": [
+    {
+     "w": "Day",
+     "start": 34.415,
+     "end": 34.705
+    },
+    {
+     "w": "seven",
+     "start": 34.705,
+     "end": 35.119
+    },
+    {
+     "w": "feels",
+     "start": 35.119,
+     "end": 35.534
+    },
+    {
+     "w": "quiet.",
+     "start": 35.534,
+     "end": 35.948
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "c",
+   "text": "Day thirty, you get your mind back.",
+   "gap": 0.4,
+   "i": 17,
+   "start": 36.148,
+   "end": 38.271,
+   "words": [
+    {
+     "w": "Day",
+     "start": 36.148,
+     "end": 36.39
+    },
+    {
+     "w": "thirty,",
+     "start": 36.39,
+     "end": 36.788
+    },
+    {
+     "w": "you",
+     "start": 36.904,
+     "end": 37.146
+    },
+    {
+     "w": "get",
+     "start": 37.146,
+     "end": 37.388
+    },
+    {
+     "w": "your",
+     "start": 37.388,
+     "end": 37.683
+    },
+    {
+     "w": "mind",
+     "start": 37.683,
+     "end": 37.977
+    },
+    {
+     "w": "back.",
+     "start": 37.977,
+     "end": 38.271
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Your phone is a tool.",
+   "gap": 0.15,
+   "i": 18,
+   "start": 38.671,
+   "end": 40.035,
+   "words": [
+    {
+     "w": "Your",
+     "start": 38.671,
+     "end": 38.989
+    },
+    {
+     "w": "phone",
+     "start": 38.989,
+     "end": 39.363
+    },
+    {
+     "w": "is",
+     "start": 39.363,
+     "end": 39.568
+    },
+    {
+     "w": "a",
+     "start": 39.568,
+     "end": 39.718
+    },
+    {
+     "w": "tool.",
+     "start": 39.718,
+     "end": 40.035
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "Not your boss.",
+   "gap": 1.2,
+   "i": 19,
+   "start": 40.185,
+   "end": 41.231,
+   "words": [
+    {
+     "w": "Not",
+     "start": 40.185,
+     "end": 40.49
+    },
+    {
+     "w": "your",
+     "start": 40.49,
+     "end": 40.861
+    },
+    {
+     "w": "boss.",
+     "start": 40.861,
+     "end": 41.231
+    }
+   ]
+  }
+ ]
+}

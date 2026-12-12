@@ -1,0 +1,8 @@
+episodes/*/voice.wav
+episodes/*/mix.wav
+episodes/*/video_noaudio.mp4
+episodes/*/stills/
+episodes/*/part*.mp4
+episodes/*/parts.txt
+out/*.mp4
+episodes/*/video_noaudio*.mp4

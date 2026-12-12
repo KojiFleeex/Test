@@ -1,0 +1,331 @@
+{
+ "duck": 0.5,
+ "music": [
+  {
+   "from": "START",
+   "to": "END",
+   "mood": "room",
+   "gain": 0.12
+  }
+ ],
+ "sfx": [
+  {
+   "word": "hook.a:cant",
+   "off": 0.09,
+   "sfx": "whoosh_down",
+   "gain": 0.309,
+   "_why": "v3audio: hammer swings in [-14 dB re speech]"
+  },
+  {
+   "word": "hook.a:break",
+   "off": 0.03,
+   "sfx": "clang",
+   "gain": 0.455,
+   "_why": "v3audio: hammer hits anvil on 'break' [-8 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
+  },
+  {
+   "word": "hook.a:break",
+   "off": 0.03,
+   "sfx": "impact",
+   "gain": 0.562,
+   "_why": "v3audio: bass layer [-6 dB re speech]"
+  },
+  {
+   "word": "hook.a:fingertip",
+   "off": 0.05,
+   "sfx": "ting",
+   "gain": 0.761,
+   "_why": "v3audio: fingertip glint [-15 dB re speech]"
+  },
+  {
+   "word": "arrive.a:sixteen",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.387,
+   "_why": "v3audio: aerial swoop [-10 dB re speech]"
+  },
+  {
+   "word": "arrive.a:prince",
+   "off": 0.0,
+   "sfx": "steps",
+   "dur": 1.1,
+   "gain": 0.216,
+   "_why": "v3audio: Rupert walks [-15 dB re speech]"
+  },
+  {
+   "word": "arrive.a:brand",
+   "off": 0.05,
+   "sfx": "ting",
+   "gain": 0.995,
+   "_why": "v3audio: new crown glint [-13 dB re speech]"
+  },
+  {
+   "at": "laugh.a",
+   "off": -0.1,
+   "sfx": "murmur",
+   "dur": 10.0,
+   "gain": 0.235,
+   "_why": "v3audio: quiet hall murmur (courtiers) to 19.4 [-27 dB re speech]"
+  },
+  {
+   "word": "laugh.a:snicker",
+   "off": 0.05,
+   "sfx": "rustle",
+   "gain": 0.588,
+   "_why": "v3audio: snicker = fan/cloth rustle [-17 dB re speech]"
+  },
+  {
+   "word": "king.a:hammer",
+   "off": 0.0,
+   "sfx": "steps",
+   "dur": 1.0,
+   "gain": 0.193,
+   "_why": "v3audio: guard enters [-15 dB re speech]"
+  },
+  {
+   "word": "swing.a:brings",
+   "off": 0.0,
+   "sfx": "swish",
+   "gain": 0.3,
+   "_why": "v3audio: hammer lifted [-14 dB re speech]"
+  },
+  {
+   "word": "swing.a:got",
+   "off": 0.0,
+   "sfx": "whoosh_down",
+   "gain": 0.327,
+   "_why": "v3audio: swing down [-13 dB re speech]"
+  },
+  {
+   "word": "intact.a:clang",
+   "off": 0.03,
+   "sfx": "clang",
+   "gain": 0.419,
+   "_why": "v3audio: CLANG [-6 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
+  },
+  {
+   "word": "intact.a:clang",
+   "off": 0.03,
+   "sfx": "impact",
+   "gain": 0.505,
+   "_why": "v3audio: bass layer [-5 dB re speech]"
+  },
+  {
+   "word": "intact.a:crack",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.801,
+   "_why": "v3audio: intact drop glints [-15 dB re speech]"
+  },
+  {
+   "word": "again.a:again",
+   "off": 0.14,
+   "sfx": "whoosh_down",
+   "gain": 0.359,
+   "_why": "v3audio: swing 2 [-13 dB re speech]"
+  },
+  {
+   "word": "again.a:harder",
+   "off": 0.04,
+   "sfx": "clang",
+   "gain": 0.661,
+   "_why": "v3audio: harder hit [-4 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
+  },
+  {
+   "word": "again.a:harder",
+   "off": 0.04,
+   "sfx": "impact",
+   "gain": 0.589,
+   "_why": "v3audio: bass layer [-3 dB re speech]"
+  },
+  {
+   "at": "sci.a",
+   "off": 0.14,
+   "sfx": "whoosh",
+   "gain": 0.428,
+   "_why": "v3audio: whip to crate/Royal Society (19.88) [-10 dB re speech]"
+  },
+  {
+   "word": "sci.a:ships",
+   "off": 0.15,
+   "sfx": "impact",
+   "gain": 0.16,
+   "_why": "v3audio: crate [-17 dB re speech]"
+  },
+  {
+   "word": "tests.a:hammer",
+   "off": 0.05,
+   "sfx": "clang",
+   "gain": 0.32,
+   "_why": "v3audio: test hammer tap [-11 dB re speech] [v5: Openverse anvil recording]",
+   "file": "assets/openverse/sfx_anvil_hit_michorvath.mp3",
+   "trim": 0.18
+  },
+  {
+   "word": "tests.a:hammer",
+   "off": 0.05,
+   "sfx": "impact",
+   "gain": 0.232,
+   "_why": "v3audio: bass [-12 dB re speech]"
+  },
+  {
+   "word": "tests.a:one#1",
+   "off": 0.02,
+   "sfx": "clang",
+   "gain": 0.18,
+   "_why": "v3audio: tap [-15 dB re speech]"
+  },
+  {
+   "word": "tests.a:one#2",
+   "off": 0.02,
+   "sfx": "clang",
+   "gain": 0.16,
+   "_why": "v3audio: tap [-14 dB re speech]"
+  },
+  {
+   "word": "dive.a:you",
+   "off": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.396,
+   "_why": "v3audio: 'You see' dive [-10 dB re speech]"
+  },
+  {
+   "at": "dive.a",
+   "off": 1.16,
+   "sfx": "furnace",
+   "dur": 3.4,
+   "gain": 0.258,
+   "_why": "v3audio: furnace roar 30.20-33.6 [-20 dB re speech]"
+  },
+  {
+   "word": "make.a:dripped",
+   "off": 0.05,
+   "sfx": "impact",
+   "gain": 0.203,
+   "_why": "v3audio: drop plops in water [-14 dB re speech]"
+  },
+  {
+   "word": "make.a:dripped",
+   "off": 0.08,
+   "sfx": "sizzle",
+   "dur": 1.8,
+   "gain": 0.412,
+   "_why": "v3audio: hot glass sizzles [-12 dB re speech] [v5: Openverse sizzle recording]",
+   "file": "assets/openverse/sfx_match_sizzle_squareal.mp3"
+  },
+  {
+   "word": "make.a:dripped",
+   "off": 0.1,
+   "sfx": "bubbles",
+   "dur": 1.0,
+   "gain": 0.164,
+   "_why": "v3audio: bubbles [-18 dB re speech]"
+  },
+  {
+   "word": "inside.b:pulls",
+   "off": 0.0,
+   "sfx": "press",
+   "dur": 1.0,
+   "gain": 0.246,
+   "_why": "v3audio: shell pulled inward (creak) [-16 dB re speech]"
+  },
+  {
+   "word": "inside.c:hard",
+   "off": 0.1,
+   "sfx": "impact",
+   "gain": 0.326,
+   "_why": "v3audio: hammer on drop (picture ~42.45) [-10 dB re speech]"
+  },
+  {
+   "word": "inside.c:hard",
+   "off": 0.1,
+   "sfx": "ting",
+   "gain": 0.608,
+   "_why": "v3audio: glass survives [-15 dB re speech]"
+  },
+  {
+   "word": "tail.a:one",
+   "off": 0.0,
+   "sfx": "drone",
+   "dur": 2.4,
+   "gain": 0.368,
+   "_why": "v3audio: ominous low tone 'one weak spot' [-17 dB re speech]"
+  },
+  {
+   "word": "tail.b:tail",
+   "off": 0.0,
+   "sfx": "ting",
+   "gain": 0.625,
+   "_why": "v3audio: tail glint [-17 dB re speech]"
+  },
+  {
+   "word": "snap.a:snap",
+   "off": 0.05,
+   "sfx": "crack",
+   "gain": 0.39,
+   "_why": "v3audio: small glass snap [-9 dB re speech]"
+  },
+  {
+   "word": "snap.a:crack",
+   "off": 0.05,
+   "sfx": "crack",
+   "gain": 0.171,
+   "_why": "v3audio: crack enters [-15 dB re speech]"
+  },
+  {
+   "word": "boom.a:racing",
+   "off": 0.02,
+   "sfx": "crackle_rise",
+   "dur": 1.85,
+   "gain": 0.908,
+   "_why": "v3audio: crack race 53.30->55.15 [-8 dB re speech]"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.87,
+   "sfx": "shatter",
+   "gain": 2.45,
+   "_why": "v3audio: BURST (picture flash 55.15) - loudest hit [+5 dB re speech] [v5: Openverse glass shatter recording]",
+   "file": "assets/openverse/sfx_glass_shatter_221beimesche.mp3"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.87,
+   "sfx": "impact",
+   "gain": 1.281,
+   "_why": "v3audio: burst bass [+3 dB re speech]"
+  },
+  {
+   "at": "boom.a",
+   "off": 1.87,
+   "sfx": "boom",
+   "gain": 0.853,
+   "_why": "v3audio: burst sub [-6 dB re speech]"
+  },
+  {
+   "at": "boom.b",
+   "off": 0.2,
+   "sfx": "sparkle",
+   "dur": 2.0,
+   "gain": 0.782,
+   "_why": "v3audio: glitter: powder drifting 55.6-57.6 [-15 dB re speech]"
+  }
+ ],
+ "music_bed": {
+  "file": "assets/openverse/music_sneaky_snitch_kevin_macleod.ogg",
+  "trim": 0.0,
+  "lu_re_voice": -19,
+  "duck_db": 2,
+  "tail_s": 4,
+  "tail_db": 4,
+  "fade_out": 0.5,
+  "hpf": 70,
+  "_why": "v5: continuous playful pizzicato bed from frame 0 (user: ambient track did not fit, wants pizzicato) (refs: ~20 LU under voice, never stops, +3..7 dB in last 5 s). CC BY 4.0 - credit required, see studio/ATTRIBUTION.md"
+ }
+}

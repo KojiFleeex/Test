@@ -1,0 +1,397 @@
+{
+ "total": 189.092,
+ "lines": [
+  {
+   "i": 1,
+   "spk": "NARRATOR",
+   "text": "Meet Zed. One point four centimetres tall. And that's Biscuit. Biscuit is hungry.",
+   "start": 0.6,
+   "end": 5.526,
+   "placeholder": false
+  },
+  {
+   "i": 2,
+   "spk": "ZED",
+   "text": "Nice doggy. Lovely doggy. Please be lovely.",
+   "start": 5.876,
+   "end": 8.802,
+   "placeholder": false
+  },
+  {
+   "i": 3,
+   "spk": "NARRATOR",
+   "text": "Seven days earlier, Zed is a perfectly normal one point seven five metres.",
+   "start": 9.152,
+   "end": 13.806,
+   "placeholder": false
+  },
+  {
+   "i": 4,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile.",
+   "start": 14.156,
+   "end": 16.057,
+   "placeholder": false
+  },
+  {
+   "i": 5,
+   "spk": "NARRATOR",
+   "text": "Inside: one vitamin. Side effect, in tiny print: halves you every midnight.",
+   "start": 16.407,
+   "end": 20.951,
+   "placeholder": false
+  },
+  {
+   "i": 6,
+   "spk": "ZED",
+   "text": "It says take one. What could go wrong?",
+   "start": 21.301,
+   "end": 23.941,
+   "placeholder": false
+  },
+  {
+   "i": 7,
+   "spk": "NARRATOR",
+   "text": "Day one. Eighty-seven centimetres. Half the height, but only an eighth of the weight.",
+   "start": 24.541,
+   "end": 29.449,
+   "placeholder": false
+  },
+  {
+   "i": 8,
+   "spk": "NARRATOR",
+   "text": "Strength drops to a quarter. Weight drops to an eighth. Twice as strong, per kilo.",
+   "start": 29.799,
+   "end": 34.599,
+   "placeholder": false
+  },
+  {
+   "i": 9,
+   "spk": "ZED",
+   "text": "Mom! Why do I sound like you?",
+   "start": 34.949,
+   "end": 37.092,
+   "placeholder": false
+  },
+  {
+   "i": 10,
+   "spk": "MOM",
+   "text": "Eat your eggs, sweetie.",
+   "start": 37.442,
+   "end": 38.658,
+   "placeholder": false
+  },
+  {
+   "i": 11,
+   "spk": "NARRATOR",
+   "text": "Smaller voice box, higher pitch. One octave up, every day.",
+   "start": 39.008,
+   "end": 42.637,
+   "placeholder": false
+  },
+  {
+   "i": 12,
+   "spk": "NARRATOR",
+   "text": "Day two. Forty-four centimetres. Taller than a cereal box. Barely.",
+   "start": 43.237,
+   "end": 47.336,
+   "placeholder": false
+  },
+  {
+   "i": 13,
+   "spk": "ZED",
+   "text": "Mom, look! I'm lifting the toaster!",
+   "start": 47.686,
+   "end": 50.541,
+   "placeholder": false
+  },
+  {
+   "i": 14,
+   "spk": "MOM",
+   "text": "Don't burn it, dear.",
+   "start": 51.091,
+   "end": 52.055,
+   "placeholder": false
+  },
+  {
+   "i": 15,
+   "spk": "NARRATOR",
+   "text": "Four times the strength per kilo. Toaster? Easy. The cat tomorrow? Less easy.",
+   "start": 52.405,
+   "end": 57.163,
+   "placeholder": false
+  },
+  {
+   "i": 16,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile.",
+   "start": 58.063,
+   "end": 59.961,
+   "placeholder": false
+  },
+  {
+   "i": 17,
+   "spk": "NARRATOR",
+   "text": "Day three. Twenty-two centimetres. The cat is now taller than Zed, and thirty times heavier.",
+   "start": 60.311,
+   "end": 65.702,
+   "placeholder": false
+  },
+  {
+   "i": 18,
+   "spk": "ZED",
+   "text": "Nice kitty. Beautiful, fluffy, murderous kitty.",
+   "start": 66.052,
+   "end": 69.143,
+   "placeholder": false
+  },
+  {
+   "i": 19,
+   "spk": "BROCK",
+   "text": "Noodle, you shrank! Cutting? Respect.",
+   "start": 69.493,
+   "end": 73.644,
+   "placeholder": false
+  },
+  {
+   "i": 20,
+   "spk": "NARRATOR",
+   "text": "Jump height barely depends on size. Zed still clears half a metre: two Zeds high.",
+   "start": 74.244,
+   "end": 79.215,
+   "placeholder": false
+  },
+  {
+   "i": 21,
+   "spk": "MOM",
+   "text": "Leave the cat alone, sweetie.",
+   "start": 79.565,
+   "end": 81.319,
+   "placeholder": false
+  },
+  {
+   "i": 22,
+   "spk": "NARRATOR",
+   "text": "Day four. Eleven centimetres. Zed now burns eight times more food per gram. Hello, kibble.",
+   "start": 81.669,
+   "end": 87.185,
+   "placeholder": false
+  },
+  {
+   "i": 23,
+   "spk": "MOM",
+   "text": "Zed, honey, you're in the dog's bowl again.",
+   "start": 87.785,
+   "end": 90.324,
+   "placeholder": false
+  },
+  {
+   "i": 24,
+   "spk": "PETE",
+   "text": "Package for Zed! ...Zed?",
+   "start": 90.674,
+   "end": 92.457,
+   "placeholder": false
+  },
+  {
+   "i": 25,
+   "spk": "NARRATOR",
+   "text": "Biscuit is now four metres tall, in Zed terms. Still a small dog.",
+   "start": 92.807,
+   "end": 96.972,
+   "placeholder": false
+  },
+  {
+   "i": 26,
+   "spk": "NARRATOR",
+   "text": "Falling? Top speed shrinks with size: fifty, not two hundred kilometres an hour.",
+   "start": 97.672,
+   "end": 102.48,
+   "placeholder": false
+  },
+  {
+   "i": 27,
+   "spk": "ZED",
+   "text": "Ouch! Oh... not ouch.",
+   "start": 102.83,
+   "end": 104.447,
+   "placeholder": false
+  },
+  {
+   "i": 28,
+   "spk": "NARRATOR",
+   "text": "Day five. Five and a half centimetres, two grams. The weight of an Etruscan shrew.",
+   "start": 105.147,
+   "end": 109.925,
+   "placeholder": false
+  },
+  {
+   "i": 29,
+   "spk": "NARRATOR",
+   "text": "Tiny bodies leak heat. Shrews eat all day. Zed's heart: nine hundred beats a minute.",
+   "start": 110.275,
+   "end": 115.561,
+   "placeholder": false
+  },
+  {
+   "i": 30,
+   "spk": "ZED",
+   "text": "Second breakfast. Third breakfast. Fourth...",
+   "start": 115.911,
+   "end": 117.871,
+   "placeholder": false
+  },
+  {
+   "i": 31,
+   "spk": "NARRATOR",
+   "text": "Upside: ant muscles. Zed lifts thirty-two times his weight. A strawberry? Easy.",
+   "start": 118.221,
+   "end": 123.064,
+   "placeholder": false
+  },
+  {
+   "i": 32,
+   "spk": "ZED",
+   "text": "Brock! Down here!",
+   "start": 123.864,
+   "end": 124.987,
+   "placeholder": false
+  },
+  {
+   "i": 33,
+   "spk": "BROCK",
+   "text": "Weird. Birds sound smart today.",
+   "start": 125.337,
+   "end": 128.861,
+   "placeholder": false
+  },
+  {
+   "i": 34,
+   "spk": "NARRATOR",
+   "text": "Day six. Coin-sized. No real mammal gets this small, so from here on, we're extrapolating.",
+   "start": 129.561,
+   "end": 135.118,
+   "placeholder": false
+  },
+  {
+   "i": 35,
+   "spk": "NARRATOR",
+   "text": "A tap drip weighs fifty milligrams. Zed weighs two hundred seventy. Water is glue now.",
+   "start": 135.468,
+   "end": 140.841,
+   "placeholder": false
+  },
+  {
+   "i": 36,
+   "spk": "ZED",
+   "text": "It's holding me! The water's holding me!",
+   "start": 141.741,
+   "end": 144.675,
+   "placeholder": false
+  },
+  {
+   "i": 37,
+   "spk": "NARRATOR",
+   "text": "Spider: eight sharp eyes. Zed: two blurry ones. Tiny eyes can't focus.",
+   "start": 145.025,
+   "end": 149.528,
+   "placeholder": false
+  },
+  {
+   "i": 38,
+   "spk": "ZED",
+   "text": "Hi, spider. Please don't.",
+   "start": 149.878,
+   "end": 151.574,
+   "placeholder": false
+  },
+  {
+   "i": 39,
+   "spk": "MOM",
+   "text": "Morning, sweetie. You look compact today.",
+   "start": 152.274,
+   "end": 154.772,
+   "placeholder": false
+  },
+  {
+   "i": 40,
+   "spk": "NARRATOR",
+   "text": "Day seven. One point four centimetres. Back to Biscuit.",
+   "start": 155.372,
+   "end": 158.827,
+   "placeholder": false
+  },
+  {
+   "i": 41,
+   "spk": "NARRATOR",
+   "text": "No mammal lungs work this small. Insects use tubes. Zed improvises.",
+   "start": 159.177,
+   "end": 163.486,
+   "placeholder": false
+  },
+  {
+   "i": 42,
+   "spk": "NARRATOR",
+   "text": "Zed screams at fifteen kilohertz. Mom can't hear that. Biscuit can.",
+   "start": 163.836,
+   "end": 167.954,
+   "placeholder": false
+  },
+  {
+   "i": 43,
+   "spk": "ZED",
+   "text": "Biscuit! Sit! Stay! Please stay!",
+   "start": 168.554,
+   "end": 171.16,
+   "placeholder": false
+  },
+  {
+   "i": 44,
+   "spk": "NARRATOR",
+   "text": "His jump is still half a metre. Thirty-six Zeds. Boop!",
+   "start": 171.51,
+   "end": 174.895,
+   "placeholder": false
+  },
+  {
+   "i": 45,
+   "spk": "MOM",
+   "text": "Bless you, Biscuit.",
+   "start": 175.795,
+   "end": 176.882,
+   "placeholder": false
+  },
+  {
+   "i": 46,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile.",
+   "start": 177.582,
+   "end": 179.484,
+   "placeholder": false
+  },
+  {
+   "i": 47,
+   "spk": "NARRATOR",
+   "text": "Tomorrow: seven millimetres. Day seventeen: the size of one cell.",
+   "start": 179.834,
+   "end": 183.804,
+   "placeholder": false
+  },
+  {
+   "i": 48,
+   "spk": "ZED",
+   "text": "Where is this van going?",
+   "start": 184.404,
+   "end": 185.664,
+   "placeholder": false
+  },
+  {
+   "i": 49,
+   "spk": "NARRATOR",
+   "text": "Lesson: read the tiny print.",
+   "start": 186.364,
+   "end": 187.942,
+   "placeholder": false
+  }
+ ]
+}

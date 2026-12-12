@@ -1,0 +1,2540 @@
+{
+ "title": "Why You Can't Stop Scrolling (And How to Actually Quit)",
+ "format": "long",
+ "duration": 151.376,
+ "segments": [
+  {
+   "scene": "bed",
+   "beat": "a",
+   "text": "It's two in the morning.",
+   "gap": 0.25,
+   "i": 0,
+   "start": 0.6,
+   "end": 1.833,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.6,
+     "end": 0.856
+    },
+    {
+     "w": "two",
+     "start": 0.856,
+     "end": 1.066
+    },
+    {
+     "w": "in",
+     "start": 1.066,
+     "end": 1.231
+    },
+    {
+     "w": "the",
+     "start": 1.231,
+     "end": 1.442
+    },
+    {
+     "w": "morning.",
+     "start": 1.442,
+     "end": 1.833
+    }
+   ]
+  },
+  {
+   "scene": "bed",
+   "beat": "b",
+   "text": "You told yourself: just five more minutes.",
+   "gap": 0.2,
+   "i": 1,
+   "start": 2.083,
+   "end": 4.707,
+   "words": [
+    {
+     "w": "You",
+     "start": 2.083,
+     "end": 2.327
+    },
+    {
+     "w": "told",
+     "start": 2.327,
+     "end": 2.624
+    },
+    {
+     "w": "yourself:",
+     "start": 2.624,
+     "end": 3.13
+    },
+    {
+     "w": "just",
+     "start": 3.363,
+     "end": 3.66
+    },
+    {
+     "w": "five",
+     "start": 3.66,
+     "end": 3.956
+    },
+    {
+     "w": "more",
+     "start": 3.956,
+     "end": 4.253
+    },
+    {
+     "w": "minutes.",
+     "start": 4.253,
+     "end": 4.707
+    }
+   ]
+  },
+  {
+   "scene": "bed",
+   "beat": "c",
+   "text": "That was three hours ago.",
+   "gap": 0.45,
+   "i": 2,
+   "start": 4.907,
+   "end": 6.426,
+   "words": [
+    {
+     "w": "That",
+     "start": 4.907,
+     "end": 5.211
+    },
+    {
+     "w": "was",
+     "start": 5.211,
+     "end": 5.461
+    },
+    {
+     "w": "three",
+     "start": 5.461,
+     "end": 5.819
+    },
+    {
+     "w": "hours",
+     "start": 5.819,
+     "end": 6.176
+    },
+    {
+     "w": "ago.",
+     "start": 6.176,
+     "end": 6.426
+    }
+   ]
+  },
+  {
+   "scene": "bed",
+   "beat": "d",
+   "text": "And tomorrow? You'll do it again.",
+   "gap": 0.4,
+   "i": 3,
+   "start": 6.876,
+   "end": 8.796,
+   "words": [
+    {
+     "w": "And",
+     "start": 6.876,
+     "end": 7.098
+    },
+    {
+     "w": "tomorrow?",
+     "start": 7.098,
+     "end": 7.556
+    },
+    {
+     "w": "You'll",
+     "start": 7.767,
+     "end": 8.131
+    },
+    {
+     "w": "do",
+     "start": 8.131,
+     "end": 8.305
+    },
+    {
+     "w": "it",
+     "start": 8.305,
+     "end": 8.479
+    },
+    {
+     "w": "again.",
+     "start": 8.479,
+     "end": 8.796
+    }
+   ]
+  },
+  {
+   "scene": "game",
+   "beat": "a",
+   "text": "Not because you're weak.",
+   "gap": 0.25,
+   "i": 4,
+   "start": 9.196,
+   "end": 10.578,
+   "words": [
+    {
+     "w": "Not",
+     "start": 9.196,
+     "end": 9.438
+    },
+    {
+     "w": "because",
+     "start": 9.438,
+     "end": 9.887
+    },
+    {
+     "w": "you're",
+     "start": 9.887,
+     "end": 10.285
+    },
+    {
+     "w": "weak.",
+     "start": 10.285,
+     "end": 10.578
+    }
+   ]
+  },
+  {
+   "scene": "game",
+   "beat": "b",
+   "text": "But because you're playing a game that was designed for you to lose.",
+   "gap": 0.4,
+   "i": 5,
+   "start": 10.828,
+   "end": 14.636,
+   "words": [
+    {
+     "w": "But",
+     "start": 10.828,
+     "end": 11.06
+    },
+    {
+     "w": "because",
+     "start": 11.06,
+     "end": 11.491
+    },
+    {
+     "w": "you're",
+     "start": 11.491,
+     "end": 11.871
+    },
+    {
+     "w": "playing",
+     "start": 11.871,
+     "end": 12.302
+    },
+    {
+     "w": "a",
+     "start": 12.302,
+     "end": 12.434
+    },
+    {
+     "w": "game",
+     "start": 12.434,
+     "end": 12.716
+    },
+    {
+     "w": "that",
+     "start": 12.716,
+     "end": 12.997
+    },
+    {
+     "w": "was",
+     "start": 12.997,
+     "end": 13.229
+    },
+    {
+     "w": "designed",
+     "start": 13.229,
+     "end": 13.709
+    },
+    {
+     "w": "for",
+     "start": 13.709,
+     "end": 13.941
+    },
+    {
+     "w": "you",
+     "start": 13.941,
+     "end": 14.172
+    },
+    {
+     "w": "to",
+     "start": 14.172,
+     "end": 14.355
+    },
+    {
+     "w": "lose.",
+     "start": 14.355,
+     "end": 14.636
+    }
+   ]
+  },
+  {
+   "scene": "title",
+   "beat": "a",
+   "text": "So today, let's learn the rules.",
+   "gap": 0.2,
+   "i": 6,
+   "start": 15.036,
+   "end": 17.072,
+   "words": [
+    {
+     "w": "So",
+     "start": 15.036,
+     "end": 15.237
+    },
+    {
+     "w": "today,",
+     "start": 15.237,
+     "end": 15.601
+    },
+    {
+     "w": "let's",
+     "start": 15.723,
+     "end": 16.087
+    },
+    {
+     "w": "learn",
+     "start": 16.087,
+     "end": 16.452
+    },
+    {
+     "w": "the",
+     "start": 16.452,
+     "end": 16.707
+    },
+    {
+     "w": "rules.",
+     "start": 16.707,
+     "end": 17.072
+    }
+   ]
+  },
+  {
+   "scene": "title",
+   "beat": "b",
+   "text": "And then, let's break them.",
+   "gap": 0.6,
+   "i": 7,
+   "start": 17.272,
+   "end": 18.707,
+   "words": [
+    {
+     "w": "And",
+     "start": 17.272,
+     "end": 17.484
+    },
+    {
+     "w": "then,",
+     "start": 17.484,
+     "end": 17.742
+    },
+    {
+     "w": "let's",
+     "start": 17.843,
+     "end": 18.146
+    },
+    {
+     "w": "break",
+     "start": 18.146,
+     "end": 18.449
+    },
+    {
+     "w": "them.",
+     "start": 18.449,
+     "end": 18.707
+    }
+   ]
+  },
+  {
+   "scene": "swipe",
+   "beat": "a",
+   "text": "Every time you swipe, your brain doesn't know what comes next.",
+   "gap": 0.3,
+   "i": 8,
+   "start": 19.307,
+   "end": 23.192,
+   "words": [
+    {
+     "w": "Every",
+     "start": 19.307,
+     "end": 19.674
+    },
+    {
+     "w": "time",
+     "start": 19.674,
+     "end": 19.986
+    },
+    {
+     "w": "you",
+     "start": 19.986,
+     "end": 20.243
+    },
+    {
+     "w": "swipe,",
+     "start": 20.243,
+     "end": 20.61
+    },
+    {
+     "w": "your",
+     "start": 20.732,
+     "end": 21.044
+    },
+    {
+     "w": "brain",
+     "start": 21.044,
+     "end": 21.411
+    },
+    {
+     "w": "doesn't",
+     "start": 21.411,
+     "end": 21.889
+    },
+    {
+     "w": "know",
+     "start": 21.889,
+     "end": 22.201
+    },
+    {
+     "w": "what",
+     "start": 22.201,
+     "end": 22.513
+    },
+    {
+     "w": "comes",
+     "start": 22.513,
+     "end": 22.88
+    },
+    {
+     "w": "next.",
+     "start": 22.88,
+     "end": 23.192
+    }
+   ]
+  },
+  {
+   "scene": "swipe",
+   "beat": "b",
+   "text": "Maybe it's boring.",
+   "gap": 0.25,
+   "i": 9,
+   "start": 23.492,
+   "end": 24.62,
+   "words": [
+    {
+     "w": "Maybe",
+     "start": 23.492,
+     "end": 23.868
+    },
+    {
+     "w": "it's",
+     "start": 23.868,
+     "end": 24.188
+    },
+    {
+     "w": "boring.",
+     "start": 24.188,
+     "end": 24.62
+    }
+   ]
+  },
+  {
+   "scene": "swipe",
+   "beat": "c",
+   "text": "Maybe it's the funniest thing you've seen all week.",
+   "gap": 0.4,
+   "i": 10,
+   "start": 24.87,
+   "end": 27.598,
+   "words": [
+    {
+     "w": "Maybe",
+     "start": 24.87,
+     "end": 25.189
+    },
+    {
+     "w": "it's",
+     "start": 25.189,
+     "end": 25.46
+    },
+    {
+     "w": "the",
+     "start": 25.46,
+     "end": 25.684
+    },
+    {
+     "w": "funniest",
+     "start": 25.684,
+     "end": 26.147
+    },
+    {
+     "w": "thing",
+     "start": 26.147,
+     "end": 26.466
+    },
+    {
+     "w": "you've",
+     "start": 26.466,
+     "end": 26.833
+    },
+    {
+     "w": "seen",
+     "start": 26.833,
+     "end": 27.104
+    },
+    {
+     "w": "all",
+     "start": 27.104,
+     "end": 27.327
+    },
+    {
+     "w": "week.",
+     "start": 27.327,
+     "end": 27.598
+    }
+   ]
+  },
+  {
+   "scene": "maybe",
+   "beat": "a",
+   "text": "That maybe is the hook.",
+   "gap": 0.25,
+   "i": 11,
+   "start": 27.998,
+   "end": 29.487,
+   "words": [
+    {
+     "w": "That",
+     "start": 27.998,
+     "end": 28.319
+    },
+    {
+     "w": "maybe",
+     "start": 28.319,
+     "end": 28.696
+    },
+    {
+     "w": "is",
+     "start": 28.696,
+     "end": 28.903
+    },
+    {
+     "w": "the",
+     "start": 28.903,
+     "end": 29.167
+    },
+    {
+     "w": "hook.",
+     "start": 29.167,
+     "end": 29.487
+    }
+   ]
+  },
+  {
+   "scene": "maybe",
+   "beat": "b",
+   "text": "Scientists call it a variable reward.",
+   "gap": 0.3,
+   "i": 12,
+   "start": 29.737,
+   "end": 32.068,
+   "words": [
+    {
+     "w": "Scientists",
+     "start": 29.737,
+     "end": 30.4
+    },
+    {
+     "w": "call",
+     "start": 30.4,
+     "end": 30.722
+    },
+    {
+     "w": "it",
+     "start": 30.722,
+     "end": 30.931
+    },
+    {
+     "w": "a",
+     "start": 30.931,
+     "end": 31.082
+    },
+    {
+     "w": "variable",
+     "start": 31.082,
+     "end": 31.632
+    },
+    {
+     "w": "reward.",
+     "start": 31.632,
+     "end": 32.068
+    }
+   ]
+  },
+  {
+   "scene": "slot",
+   "beat": "a",
+   "text": "It's the same trick that keeps people glued to slot machines.",
+   "gap": 0.4,
+   "i": 13,
+   "start": 32.368,
+   "end": 36.026,
+   "words": [
+    {
+     "w": "It's",
+     "start": 32.368,
+     "end": 32.671
+    },
+    {
+     "w": "the",
+     "start": 32.671,
+     "end": 32.921
+    },
+    {
+     "w": "same",
+     "start": 32.921,
+     "end": 33.224
+    },
+    {
+     "w": "trick",
+     "start": 33.224,
+     "end": 33.581
+    },
+    {
+     "w": "that",
+     "start": 33.581,
+     "end": 33.884
+    },
+    {
+     "w": "keeps",
+     "start": 33.884,
+     "end": 34.241
+    },
+    {
+     "w": "people",
+     "start": 34.241,
+     "end": 34.652
+    },
+    {
+     "w": "glued",
+     "start": 34.652,
+     "end": 35.009
+    },
+    {
+     "w": "to",
+     "start": 35.009,
+     "end": 35.205
+    },
+    {
+     "w": "slot",
+     "start": 35.205,
+     "end": 35.508
+    },
+    {
+     "w": "machines.",
+     "start": 35.508,
+     "end": 36.026
+    }
+   ]
+  },
+  {
+   "scene": "brain",
+   "beat": "a",
+   "text": "Your brain releases dopamine not when you get the reward,",
+   "gap": 0.15,
+   "i": 14,
+   "start": 36.426,
+   "end": 40.115,
+   "words": [
+    {
+     "w": "Your",
+     "start": 36.426,
+     "end": 36.754
+    },
+    {
+     "w": "brain",
+     "start": 36.754,
+     "end": 37.141
+    },
+    {
+     "w": "releases",
+     "start": 37.141,
+     "end": 37.701
+    },
+    {
+     "w": "dopamine",
+     "start": 37.701,
+     "end": 38.261
+    },
+    {
+     "w": "not",
+     "start": 38.261,
+     "end": 38.531
+    },
+    {
+     "w": "when",
+     "start": 38.531,
+     "end": 38.86
+    },
+    {
+     "w": "you",
+     "start": 38.86,
+     "end": 39.13
+    },
+    {
+     "w": "get",
+     "start": 39.13,
+     "end": 39.401
+    },
+    {
+     "w": "the",
+     "start": 39.401,
+     "end": 39.671
+    },
+    {
+     "w": "reward,",
+     "start": 39.671,
+     "end": 40.115
+    }
+   ]
+  },
+  {
+   "scene": "brain",
+   "beat": "b",
+   "text": "but when you expect it.",
+   "gap": 0.35,
+   "i": 15,
+   "start": 40.265,
+   "end": 41.415,
+   "words": [
+    {
+     "w": "but",
+     "start": 40.265,
+     "end": 40.469
+    },
+    {
+     "w": "when",
+     "start": 40.469,
+     "end": 40.717
+    },
+    {
+     "w": "you",
+     "start": 40.717,
+     "end": 40.92
+    },
+    {
+     "w": "expect",
+     "start": 40.92,
+     "end": 41.255
+    },
+    {
+     "w": "it.",
+     "start": 41.255,
+     "end": 41.415
+    }
+   ]
+  },
+  {
+   "scene": "brain",
+   "beat": "c",
+   "text": "So the scrolling itself becomes the drug.",
+   "gap": 0.5,
+   "i": 16,
+   "start": 41.765,
+   "end": 44.196,
+   "words": [
+    {
+     "w": "So",
+     "start": 41.765,
+     "end": 41.96
+    },
+    {
+     "w": "the",
+     "start": 41.96,
+     "end": 42.209
+    },
+    {
+     "w": "scrolling",
+     "start": 42.209,
+     "end": 42.777
+    },
+    {
+     "w": "itself",
+     "start": 42.777,
+     "end": 43.185
+    },
+    {
+     "w": "becomes",
+     "start": 43.185,
+     "end": 43.646
+    },
+    {
+     "w": "the",
+     "start": 43.646,
+     "end": 43.895
+    },
+    {
+     "w": "drug.",
+     "start": 43.895,
+     "end": 44.196
+    }
+   ]
+  },
+  {
+   "scene": "worse",
+   "beat": "a",
+   "text": "And here's the worst part.",
+   "gap": 0.3,
+   "i": 17,
+   "start": 44.696,
+   "end": 46.098,
+   "words": [
+    {
+     "w": "And",
+     "start": 44.696,
+     "end": 44.919
+    },
+    {
+     "w": "here's",
+     "start": 44.919,
+     "end": 45.286
+    },
+    {
+     "w": "the",
+     "start": 45.286,
+     "end": 45.509
+    },
+    {
+     "w": "worst",
+     "start": 45.509,
+     "end": 45.827
+    },
+    {
+     "w": "part.",
+     "start": 45.827,
+     "end": 46.098
+    }
+   ]
+  },
+  {
+   "scene": "worse",
+   "beat": "b",
+   "text": "The more you scroll, the more boring everything else feels.",
+   "gap": 0.3,
+   "i": 18,
+   "start": 46.398,
+   "end": 50.019,
+   "words": [
+    {
+     "w": "The",
+     "start": 46.398,
+     "end": 46.651
+    },
+    {
+     "w": "more",
+     "start": 46.651,
+     "end": 46.958
+    },
+    {
+     "w": "you",
+     "start": 46.958,
+     "end": 47.21
+    },
+    {
+     "w": "scroll,",
+     "start": 47.21,
+     "end": 47.625
+    },
+    {
+     "w": "the",
+     "start": 47.746,
+     "end": 47.998
+    },
+    {
+     "w": "more",
+     "start": 47.998,
+     "end": 48.305
+    },
+    {
+     "w": "boring",
+     "start": 48.305,
+     "end": 48.72
+    },
+    {
+     "w": "everything",
+     "start": 48.72,
+     "end": 49.351
+    },
+    {
+     "w": "else",
+     "start": 49.351,
+     "end": 49.658
+    },
+    {
+     "w": "feels.",
+     "start": 49.658,
+     "end": 50.019
+    }
+   ]
+  },
+  {
+   "scene": "list",
+   "beat": "a",
+   "text": "Reading.",
+   "gap": 0.15,
+   "i": 19,
+   "start": 50.319,
+   "end": 51.025,
+   "words": [
+    {
+     "w": "Reading.",
+     "start": 50.319,
+     "end": 51.025
+    }
+   ]
+  },
+  {
+   "scene": "list",
+   "beat": "b",
+   "text": "Studying.",
+   "gap": 0.15,
+   "i": 20,
+   "start": 51.175,
+   "end": 51.938,
+   "words": [
+    {
+     "w": "Studying.",
+     "start": 51.175,
+     "end": 51.938
+    }
+   ]
+  },
+  {
+   "scene": "list",
+   "beat": "c",
+   "text": "Training.",
+   "gap": 0.15,
+   "i": 21,
+   "start": 52.088,
+   "end": 52.796,
+   "words": [
+    {
+     "w": "Training.",
+     "start": 52.088,
+     "end": 52.796
+    }
+   ]
+  },
+  {
+   "scene": "list",
+   "beat": "d",
+   "text": "Even talking to friends.",
+   "gap": 0.35,
+   "i": 22,
+   "start": 52.946,
+   "end": 54.474,
+   "words": [
+    {
+     "w": "Even",
+     "start": 52.946,
+     "end": 53.271
+    },
+    {
+     "w": "talking",
+     "start": 53.271,
+     "end": 53.768
+    },
+    {
+     "w": "to",
+     "start": 53.768,
+     "end": 53.978
+    },
+    {
+     "w": "friends.",
+     "start": 53.978,
+     "end": 54.474
+    }
+   ]
+  },
+  {
+   "scene": "bar",
+   "beat": "a",
+   "text": "Your phone raised the bar so high, real life can't compete.",
+   "gap": 0.6,
+   "i": 23,
+   "start": 54.825,
+   "end": 58.829,
+   "words": [
+    {
+     "w": "Your",
+     "start": 54.825,
+     "end": 55.16
+    },
+    {
+     "w": "phone",
+     "start": 55.16,
+     "end": 55.556
+    },
+    {
+     "w": "raised",
+     "start": 55.556,
+     "end": 56.01
+    },
+    {
+     "w": "the",
+     "start": 56.01,
+     "end": 56.287
+    },
+    {
+     "w": "bar",
+     "start": 56.287,
+     "end": 56.563
+    },
+    {
+     "w": "so",
+     "start": 56.563,
+     "end": 56.781
+    },
+    {
+     "w": "high,",
+     "start": 56.781,
+     "end": 57.117
+    },
+    {
+     "w": "real",
+     "start": 57.249,
+     "end": 57.584
+    },
+    {
+     "w": "life",
+     "start": 57.584,
+     "end": 57.92
+    },
+    {
+     "w": "can't",
+     "start": 57.92,
+     "end": 58.316
+    },
+    {
+     "w": "compete.",
+     "start": 58.316,
+     "end": 58.829
+    }
+   ]
+  },
+  {
+   "scene": "cost",
+   "beat": "a",
+   "text": "A lot of people spend four hours a day on their phone.",
+   "gap": 0.3,
+   "i": 24,
+   "start": 59.429,
+   "end": 62.358,
+   "words": [
+    {
+     "w": "A",
+     "start": 59.429,
+     "end": 59.555
+    },
+    {
+     "w": "lot",
+     "start": 59.555,
+     "end": 59.776
+    },
+    {
+     "w": "of",
+     "start": 59.776,
+     "end": 59.949
+    },
+    {
+     "w": "people",
+     "start": 59.949,
+     "end": 60.311
+    },
+    {
+     "w": "spend",
+     "start": 60.311,
+     "end": 60.626
+    },
+    {
+     "w": "four",
+     "start": 60.626,
+     "end": 60.894
+    },
+    {
+     "w": "hours",
+     "start": 60.894,
+     "end": 61.209
+    },
+    {
+     "w": "a",
+     "start": 61.209,
+     "end": 61.335
+    },
+    {
+     "w": "day",
+     "start": 61.335,
+     "end": 61.555
+    },
+    {
+     "w": "on",
+     "start": 61.555,
+     "end": 61.728
+    },
+    {
+     "w": "their",
+     "start": 61.728,
+     "end": 62.043
+    },
+    {
+     "w": "phone.",
+     "start": 62.043,
+     "end": 62.358
+    }
+   ]
+  },
+  {
+   "scene": "cost",
+   "beat": "b",
+   "text": "That's around sixty days a year.",
+   "gap": 0.2,
+   "i": 25,
+   "start": 62.658,
+   "end": 64.481,
+   "words": [
+    {
+     "w": "That's",
+     "start": 62.658,
+     "end": 63.046
+    },
+    {
+     "w": "around",
+     "start": 63.046,
+     "end": 63.435
+    },
+    {
+     "w": "sixty",
+     "start": 63.435,
+     "end": 63.772
+    },
+    {
+     "w": "days",
+     "start": 63.772,
+     "end": 64.059
+    },
+    {
+     "w": "a",
+     "start": 64.059,
+     "end": 64.194
+    },
+    {
+     "w": "year.",
+     "start": 64.194,
+     "end": 64.481
+    }
+   ]
+  },
+  {
+   "scene": "cost",
+   "beat": "c",
+   "text": "Two full months.",
+   "gap": 0.3,
+   "i": 26,
+   "start": 64.681,
+   "end": 65.683,
+   "words": [
+    {
+     "w": "Two",
+     "start": 64.681,
+     "end": 64.941
+    },
+    {
+     "w": "full",
+     "start": 64.941,
+     "end": 65.256
+    },
+    {
+     "w": "months.",
+     "start": 65.256,
+     "end": 65.683
+    }
+   ]
+  },
+  {
+   "scene": "cost",
+   "beat": "d",
+   "text": "Gone.",
+   "gap": 0.35,
+   "i": 27,
+   "start": 65.983,
+   "end": 66.557,
+   "words": [
+    {
+     "w": "Gone.",
+     "start": 65.983,
+     "end": 66.557
+    }
+   ]
+  },
+  {
+   "scene": "cost",
+   "beat": "e",
+   "text": "Not on your dreams. On other people's highlights.",
+   "gap": 0.6,
+   "i": 28,
+   "start": 66.907,
+   "end": 69.911,
+   "words": [
+    {
+     "w": "Not",
+     "start": 66.907,
+     "end": 67.149
+    },
+    {
+     "w": "on",
+     "start": 67.149,
+     "end": 67.34
+    },
+    {
+     "w": "your",
+     "start": 67.34,
+     "end": 67.634
+    },
+    {
+     "w": "dreams.",
+     "start": 67.634,
+     "end": 68.033
+    },
+    {
+     "w": "On",
+     "start": 68.264,
+     "end": 68.455
+    },
+    {
+     "w": "other",
+     "start": 68.455,
+     "end": 68.802
+    },
+    {
+     "w": "people's",
+     "start": 68.802,
+     "end": 69.304
+    },
+    {
+     "w": "highlights.",
+     "start": 69.304,
+     "end": 69.911
+    }
+   ]
+  },
+  {
+   "scene": "rig",
+   "beat": "a",
+   "text": "So how do you win a game that was rigged from the start?",
+   "gap": 0.3,
+   "i": 29,
+   "start": 70.511,
+   "end": 73.446,
+   "words": [
+    {
+     "w": "So",
+     "start": 70.511,
+     "end": 70.677
+    },
+    {
+     "w": "how",
+     "start": 70.677,
+     "end": 70.889
+    },
+    {
+     "w": "do",
+     "start": 70.889,
+     "end": 71.056
+    },
+    {
+     "w": "you",
+     "start": 71.056,
+     "end": 71.267
+    },
+    {
+     "w": "win",
+     "start": 71.267,
+     "end": 71.479
+    },
+    {
+     "w": "a",
+     "start": 71.479,
+     "end": 71.6
+    },
+    {
+     "w": "game",
+     "start": 71.6,
+     "end": 71.858
+    },
+    {
+     "w": "that",
+     "start": 71.858,
+     "end": 72.115
+    },
+    {
+     "w": "was",
+     "start": 72.115,
+     "end": 72.327
+    },
+    {
+     "w": "rigged",
+     "start": 72.327,
+     "end": 72.675
+    },
+    {
+     "w": "from",
+     "start": 72.675,
+     "end": 72.932
+    },
+    {
+     "w": "the",
+     "start": 72.932,
+     "end": 73.144
+    },
+    {
+     "w": "start?",
+     "start": 73.144,
+     "end": 73.446
+    }
+   ]
+  },
+  {
+   "scene": "rig",
+   "beat": "b",
+   "text": "You don't play harder.",
+   "gap": 0.2,
+   "i": 30,
+   "start": 73.746,
+   "end": 74.947,
+   "words": [
+    {
+     "w": "You",
+     "start": 73.746,
+     "end": 73.974
+    },
+    {
+     "w": "don't",
+     "start": 73.974,
+     "end": 74.298
+    },
+    {
+     "w": "play",
+     "start": 74.298,
+     "end": 74.574
+    },
+    {
+     "w": "harder.",
+     "start": 74.574,
+     "end": 74.947
+    }
+   ]
+  },
+  {
+   "scene": "rig",
+   "beat": "c",
+   "text": "You change the rules.",
+   "gap": 0.5,
+   "i": 31,
+   "start": 75.147,
+   "end": 76.485,
+   "words": [
+    {
+     "w": "You",
+     "start": 75.147,
+     "end": 75.411
+    },
+    {
+     "w": "change",
+     "start": 75.411,
+     "end": 75.844
+    },
+    {
+     "w": "the",
+     "start": 75.844,
+     "end": 76.108
+    },
+    {
+     "w": "rules.",
+     "start": 76.108,
+     "end": 76.485
+    }
+   ]
+  },
+  {
+   "scene": "r1",
+   "beat": "a",
+   "text": "Rule one: make it harder to start.",
+   "gap": 0.3,
+   "i": 32,
+   "start": 76.985,
+   "end": 79.068,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 76.985,
+     "end": 77.265
+    },
+    {
+     "w": "one:",
+     "start": 77.265,
+     "end": 77.496
+    },
+    {
+     "w": "make",
+     "start": 77.716,
+     "end": 77.996
+    },
+    {
+     "w": "it",
+     "start": 77.996,
+     "end": 78.177
+    },
+    {
+     "w": "harder",
+     "start": 78.177,
+     "end": 78.556
+    },
+    {
+     "w": "to",
+     "start": 78.556,
+     "end": 78.738
+    },
+    {
+     "w": "start.",
+     "start": 78.738,
+     "end": 79.068
+    }
+   ]
+  },
+  {
+   "scene": "r1",
+   "beat": "b",
+   "text": "Your phone sleeps outside your bedroom.",
+   "gap": 0.25,
+   "i": 33,
+   "start": 79.368,
+   "end": 81.536,
+   "words": [
+    {
+     "w": "Your",
+     "start": 79.368,
+     "end": 79.653
+    },
+    {
+     "w": "phone",
+     "start": 79.653,
+     "end": 79.99
+    },
+    {
+     "w": "sleeps",
+     "start": 79.99,
+     "end": 80.376
+    },
+    {
+     "w": "outside",
+     "start": 80.376,
+     "end": 80.813
+    },
+    {
+     "w": "your",
+     "start": 80.813,
+     "end": 81.099
+    },
+    {
+     "w": "bedroom.",
+     "start": 81.099,
+     "end": 81.536
+    }
+   ]
+  },
+  {
+   "scene": "r1",
+   "beat": "c",
+   "text": "Delete the apps you scroll the most.",
+   "gap": 0.25,
+   "i": 34,
+   "start": 81.786,
+   "end": 83.775,
+   "words": [
+    {
+     "w": "Delete",
+     "start": 81.786,
+     "end": 82.161
+    },
+    {
+     "w": "the",
+     "start": 82.161,
+     "end": 82.39
+    },
+    {
+     "w": "apps",
+     "start": 82.39,
+     "end": 82.667
+    },
+    {
+     "w": "you",
+     "start": 82.667,
+     "end": 82.895
+    },
+    {
+     "w": "scroll",
+     "start": 82.895,
+     "end": 83.27
+    },
+    {
+     "w": "the",
+     "start": 83.27,
+     "end": 83.498
+    },
+    {
+     "w": "most.",
+     "start": 83.498,
+     "end": 83.775
+    }
+   ]
+  },
+  {
+   "scene": "r1",
+   "beat": "d",
+   "text": "Every extra step is a moment where you get to choose.",
+   "gap": 0.5,
+   "i": 35,
+   "start": 84.025,
+   "end": 87.206,
+   "words": [
+    {
+     "w": "Every",
+     "start": 84.025,
+     "end": 84.377
+    },
+    {
+     "w": "extra",
+     "start": 84.377,
+     "end": 84.728
+    },
+    {
+     "w": "step",
+     "start": 84.728,
+     "end": 85.027
+    },
+    {
+     "w": "is",
+     "start": 85.027,
+     "end": 85.22
+    },
+    {
+     "w": "a",
+     "start": 85.22,
+     "end": 85.361
+    },
+    {
+     "w": "moment",
+     "start": 85.361,
+     "end": 85.765
+    },
+    {
+     "w": "where",
+     "start": 85.765,
+     "end": 86.116
+    },
+    {
+     "w": "you",
+     "start": 86.116,
+     "end": 86.362
+    },
+    {
+     "w": "get",
+     "start": 86.362,
+     "end": 86.608
+    },
+    {
+     "w": "to",
+     "start": 86.608,
+     "end": 86.802
+    },
+    {
+     "w": "choose.",
+     "start": 86.802,
+     "end": 87.206
+    }
+   ]
+  },
+  {
+   "scene": "r2",
+   "beat": "a",
+   "text": "Rule two: make it boring.",
+   "gap": 0.3,
+   "i": 36,
+   "start": 87.706,
+   "end": 89.246,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 87.706,
+     "end": 87.981
+    },
+    {
+     "w": "two:",
+     "start": 87.981,
+     "end": 88.207
+    },
+    {
+     "w": "make",
+     "start": 88.422,
+     "end": 88.697
+    },
+    {
+     "w": "it",
+     "start": 88.697,
+     "end": 88.875
+    },
+    {
+     "w": "boring.",
+     "start": 88.875,
+     "end": 89.246
+    }
+   ]
+  },
+  {
+   "scene": "r2",
+   "beat": "b",
+   "text": "Turn on grayscale.",
+   "gap": 0.25,
+   "i": 37,
+   "start": 89.546,
+   "end": 90.826,
+   "words": [
+    {
+     "w": "Turn",
+     "start": 89.546,
+     "end": 89.909
+    },
+    {
+     "w": "on",
+     "start": 89.909,
+     "end": 90.144
+    },
+    {
+     "w": "grayscale.",
+     "start": 90.144,
+     "end": 90.826
+    }
+   ]
+  },
+  {
+   "scene": "r2",
+   "beat": "c",
+   "text": "Turn off every notification that isn't from a real person.",
+   "gap": 0.25,
+   "i": 38,
+   "start": 91.076,
+   "end": 94.701,
+   "words": [
+    {
+     "w": "Turn",
+     "start": 91.076,
+     "end": 91.394
+    },
+    {
+     "w": "off",
+     "start": 91.394,
+     "end": 91.655
+    },
+    {
+     "w": "every",
+     "start": 91.655,
+     "end": 92.029
+    },
+    {
+     "w": "notification",
+     "start": 92.029,
+     "end": 92.795
+    },
+    {
+     "w": "that",
+     "start": 92.795,
+     "end": 93.113
+    },
+    {
+     "w": "isn't",
+     "start": 93.113,
+     "end": 93.486
+    },
+    {
+     "w": "from",
+     "start": 93.486,
+     "end": 93.804
+    },
+    {
+     "w": "a",
+     "start": 93.804,
+     "end": 93.953
+    },
+    {
+     "w": "real",
+     "start": 93.953,
+     "end": 94.271
+    },
+    {
+     "w": "person.",
+     "start": 94.271,
+     "end": 94.701
+    }
+   ]
+  },
+  {
+   "scene": "r2",
+   "beat": "d",
+   "text": "A gray, silent phone is a phone you forget about.",
+   "gap": 0.5,
+   "i": 39,
+   "start": 94.951,
+   "end": 97.947,
+   "words": [
+    {
+     "w": "A",
+     "start": 94.951,
+     "end": 95.091
+    },
+    {
+     "w": "gray,",
+     "start": 95.091,
+     "end": 95.389
+    },
+    {
+     "w": "silent",
+     "start": 95.506,
+     "end": 95.91
+    },
+    {
+     "w": "phone",
+     "start": 95.91,
+     "end": 96.261
+    },
+    {
+     "w": "is",
+     "start": 96.261,
+     "end": 96.454
+    },
+    {
+     "w": "a",
+     "start": 96.454,
+     "end": 96.595
+    },
+    {
+     "w": "phone",
+     "start": 96.595,
+     "end": 96.946
+    },
+    {
+     "w": "you",
+     "start": 96.946,
+     "end": 97.192
+    },
+    {
+     "w": "forget",
+     "start": 97.192,
+     "end": 97.596
+    },
+    {
+     "w": "about.",
+     "start": 97.596,
+     "end": 97.947
+    }
+   ]
+  },
+  {
+   "scene": "r3",
+   "beat": "a",
+   "text": "Rule three: replace, don't remove.",
+   "gap": 0.3,
+   "i": 40,
+   "start": 98.447,
+   "end": 100.666,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 98.447,
+     "end": 98.746
+    },
+    {
+     "w": "three:",
+     "start": 98.746,
+     "end": 99.098
+    },
+    {
+     "w": "replace,",
+     "start": 99.333,
+     "end": 99.791
+    },
+    {
+     "w": "don't",
+     "start": 99.909,
+     "end": 100.261
+    },
+    {
+     "w": "remove.",
+     "start": 100.261,
+     "end": 100.666
+    }
+   ]
+  },
+  {
+   "scene": "r3",
+   "beat": "b",
+   "text": "Your brain still wants something.",
+   "gap": 0.2,
+   "i": 41,
+   "start": 100.966,
+   "end": 102.673,
+   "words": [
+    {
+     "w": "Your",
+     "start": 100.966,
+     "end": 101.233
+    },
+    {
+     "w": "brain",
+     "start": 101.233,
+     "end": 101.546
+    },
+    {
+     "w": "still",
+     "start": 101.546,
+     "end": 101.859
+    },
+    {
+     "w": "wants",
+     "start": 101.859,
+     "end": 102.172
+    },
+    {
+     "w": "something.",
+     "start": 102.172,
+     "end": 102.673
+    }
+   ]
+  },
+  {
+   "scene": "r3",
+   "beat": "c",
+   "text": "So decide before you get bored: a book on your desk, a walk, ten push-ups.",
+   "gap": 0.25,
+   "i": 42,
+   "start": 102.873,
+   "end": 107.965,
+   "words": [
+    {
+     "w": "So",
+     "start": 102.873,
+     "end": 103.083
+    },
+    {
+     "w": "decide",
+     "start": 103.083,
+     "end": 103.523
+    },
+    {
+     "w": "before",
+     "start": 103.523,
+     "end": 103.962
+    },
+    {
+     "w": "you",
+     "start": 103.962,
+     "end": 104.229
+    },
+    {
+     "w": "get",
+     "start": 104.229,
+     "end": 104.496
+    },
+    {
+     "w": "bored:",
+     "start": 104.496,
+     "end": 104.878
+    },
+    {
+     "w": "a",
+     "start": 105.133,
+     "end": 105.286
+    },
+    {
+     "w": "book",
+     "start": 105.286,
+     "end": 105.61
+    },
+    {
+     "w": "on",
+     "start": 105.61,
+     "end": 105.82
+    },
+    {
+     "w": "your",
+     "start": 105.82,
+     "end": 106.145
+    },
+    {
+     "w": "desk,",
+     "start": 106.145,
+     "end": 106.47
+    },
+    {
+     "w": "a",
+     "start": 106.597,
+     "end": 106.75
+    },
+    {
+     "w": "walk,",
+     "start": 106.75,
+     "end": 107.074
+    },
+    {
+     "w": "ten",
+     "start": 107.202,
+     "end": 107.469
+    },
+    {
+     "w": "push-ups.",
+     "start": 107.469,
+     "end": 107.965
+    }
+   ]
+  },
+  {
+   "scene": "r3",
+   "beat": "d",
+   "text": "When the urge hits, you already have the answer.",
+   "gap": 0.5,
+   "i": 43,
+   "start": 108.215,
+   "end": 110.904,
+   "words": [
+    {
+     "w": "When",
+     "start": 108.215,
+     "end": 108.491
+    },
+    {
+     "w": "the",
+     "start": 108.491,
+     "end": 108.719
+    },
+    {
+     "w": "urge",
+     "start": 108.719,
+     "end": 108.994
+    },
+    {
+     "w": "hits,",
+     "start": 108.994,
+     "end": 109.27
+    },
+    {
+     "w": "you",
+     "start": 109.379,
+     "end": 109.606
+    },
+    {
+     "w": "already",
+     "start": 109.606,
+     "end": 110.028
+    },
+    {
+     "w": "have",
+     "start": 110.028,
+     "end": 110.304
+    },
+    {
+     "w": "the",
+     "start": 110.304,
+     "end": 110.531
+    },
+    {
+     "w": "answer.",
+     "start": 110.531,
+     "end": 110.904
+    }
+   ]
+  },
+  {
+   "scene": "r4",
+   "beat": "a",
+   "text": "Rule four: ask one question.",
+   "gap": 0.3,
+   "i": 44,
+   "start": 111.404,
+   "end": 113.377,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 111.404,
+     "end": 111.726
+    },
+    {
+     "w": "four:",
+     "start": 111.726,
+     "end": 112.047
+    },
+    {
+     "w": "ask",
+     "start": 112.299,
+     "end": 112.564
+    },
+    {
+     "w": "one",
+     "start": 112.564,
+     "end": 112.829
+    },
+    {
+     "w": "question.",
+     "start": 112.829,
+     "end": 113.377
+    }
+   ]
+  },
+  {
+   "scene": "r4",
+   "beat": "b",
+   "text": "Before you unlock it, ask: what am I here for?",
+   "gap": 0.3,
+   "i": 45,
+   "start": 113.677,
+   "end": 116.625,
+   "words": [
+    {
+     "w": "Before",
+     "start": 113.677,
+     "end": 114.071
+    },
+    {
+     "w": "you",
+     "start": 114.071,
+     "end": 114.311
+    },
+    {
+     "w": "unlock",
+     "start": 114.311,
+     "end": 114.705
+    },
+    {
+     "w": "it,",
+     "start": 114.705,
+     "end": 114.894
+    },
+    {
+     "w": "ask:",
+     "start": 115.008,
+     "end": 115.248
+    },
+    {
+     "w": "what",
+     "start": 115.477,
+     "end": 115.768
+    },
+    {
+     "w": "am",
+     "start": 115.768,
+     "end": 115.957
+    },
+    {
+     "w": "I",
+     "start": 115.957,
+     "end": 116.094
+    },
+    {
+     "w": "here",
+     "start": 116.094,
+     "end": 116.385
+    },
+    {
+     "w": "for?",
+     "start": 116.385,
+     "end": 116.625
+    }
+   ]
+  },
+  {
+   "scene": "r4",
+   "beat": "c",
+   "text": "No answer? Put it down.",
+   "gap": 0.6,
+   "i": 46,
+   "start": 116.925,
+   "end": 118.567,
+   "words": [
+    {
+     "w": "No",
+     "start": 116.925,
+     "end": 117.127
+    },
+    {
+     "w": "answer?",
+     "start": 117.127,
+     "end": 117.55
+    },
+    {
+     "w": "Put",
+     "start": 117.795,
+     "end": 118.053
+    },
+    {
+     "w": "it",
+     "start": 118.053,
+     "end": 118.255
+    },
+    {
+     "w": "down.",
+     "start": 118.255,
+     "end": 118.567
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "a",
+   "text": "Day one will feel empty.",
+   "gap": 0.25,
+   "i": 47,
+   "start": 119.167,
+   "end": 120.719,
+   "words": [
+    {
+     "w": "Day",
+     "start": 119.167,
+     "end": 119.432
+    },
+    {
+     "w": "one",
+     "start": 119.432,
+     "end": 119.697
+    },
+    {
+     "w": "will",
+     "start": 119.697,
+     "end": 120.019
+    },
+    {
+     "w": "feel",
+     "start": 120.019,
+     "end": 120.341
+    },
+    {
+     "w": "empty.",
+     "start": 120.341,
+     "end": 120.719
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "b",
+   "text": "Day three, you reach for your pocket and find nothing.",
+   "gap": 0.3,
+   "i": 48,
+   "start": 120.969,
+   "end": 123.828,
+   "words": [
+    {
+     "w": "Day",
+     "start": 120.969,
+     "end": 121.185
+    },
+    {
+     "w": "three,",
+     "start": 121.185,
+     "end": 121.493
+    },
+    {
+     "w": "you",
+     "start": 121.595,
+     "end": 121.811
+    },
+    {
+     "w": "reach",
+     "start": 121.811,
+     "end": 122.119
+    },
+    {
+     "w": "for",
+     "start": 122.119,
+     "end": 122.334
+    },
+    {
+     "w": "your",
+     "start": 122.334,
+     "end": 122.596
+    },
+    {
+     "w": "pocket",
+     "start": 122.596,
+     "end": 122.95
+    },
+    {
+     "w": "and",
+     "start": 122.95,
+     "end": 123.166
+    },
+    {
+     "w": "find",
+     "start": 123.166,
+     "end": 123.427
+    },
+    {
+     "w": "nothing.",
+     "start": 123.427,
+     "end": 123.828
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "c",
+   "text": "Day seven gets quiet.",
+   "gap": 0.3,
+   "i": 49,
+   "start": 124.128,
+   "end": 125.585,
+   "words": [
+    {
+     "w": "Day",
+     "start": 124.128,
+     "end": 124.415
+    },
+    {
+     "w": "seven",
+     "start": 124.415,
+     "end": 124.826
+    },
+    {
+     "w": "gets",
+     "start": 124.826,
+     "end": 125.175
+    },
+    {
+     "w": "quiet.",
+     "start": 125.175,
+     "end": 125.585
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "d",
+   "text": "And around day thirty, something strange happens.",
+   "gap": 0.35,
+   "i": 50,
+   "start": 125.885,
+   "end": 128.998,
+   "words": [
+    {
+     "w": "And",
+     "start": 125.885,
+     "end": 126.15
+    },
+    {
+     "w": "around",
+     "start": 126.15,
+     "end": 126.585
+    },
+    {
+     "w": "day",
+     "start": 126.585,
+     "end": 126.849
+    },
+    {
+     "w": "thirty,",
+     "start": 126.849,
+     "end": 127.284
+    },
+    {
+     "w": "something",
+     "start": 127.41,
+     "end": 128.015
+    },
+    {
+     "w": "strange",
+     "start": 128.015,
+     "end": 128.506
+    },
+    {
+     "w": "happens.",
+     "start": 128.506,
+     "end": 128.998
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "e",
+   "text": "Books get interesting again.",
+   "gap": 0.2,
+   "i": 51,
+   "start": 129.348,
+   "end": 130.986,
+   "words": [
+    {
+     "w": "Books",
+     "start": 129.348,
+     "end": 129.704
+    },
+    {
+     "w": "get",
+     "start": 129.704,
+     "end": 129.953
+    },
+    {
+     "w": "interesting",
+     "start": 129.953,
+     "end": 130.629
+    },
+    {
+     "w": "again.",
+     "start": 130.629,
+     "end": 130.986
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "f",
+   "text": "Your focus comes back.",
+   "gap": 0.2,
+   "i": 52,
+   "start": 131.186,
+   "end": 132.694,
+   "words": [
+    {
+     "w": "Your",
+     "start": 131.186,
+     "end": 131.532
+    },
+    {
+     "w": "focus",
+     "start": 131.532,
+     "end": 131.94
+    },
+    {
+     "w": "comes",
+     "start": 131.94,
+     "end": 132.347
+    },
+    {
+     "w": "back.",
+     "start": 132.347,
+     "end": 132.694
+    }
+   ]
+  },
+  {
+   "scene": "days",
+   "beat": "g",
+   "text": "You get your mind back.",
+   "gap": 0.6,
+   "i": 53,
+   "start": 132.894,
+   "end": 134.206,
+   "words": [
+    {
+     "w": "You",
+     "start": 132.894,
+     "end": 133.127
+    },
+    {
+     "w": "get",
+     "start": 133.127,
+     "end": 133.359
+    },
+    {
+     "w": "your",
+     "start": 133.359,
+     "end": 133.642
+    },
+    {
+     "w": "mind",
+     "start": 133.642,
+     "end": 133.924
+    },
+    {
+     "w": "back.",
+     "start": 133.924,
+     "end": 134.206
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "a",
+   "text": "Your phone is a tool.",
+   "gap": 0.15,
+   "i": 54,
+   "start": 134.806,
+   "end": 136.17,
+   "words": [
+    {
+     "w": "Your",
+     "start": 134.806,
+     "end": 135.124
+    },
+    {
+     "w": "phone",
+     "start": 135.124,
+     "end": 135.498
+    },
+    {
+     "w": "is",
+     "start": 135.498,
+     "end": 135.703
+    },
+    {
+     "w": "a",
+     "start": 135.703,
+     "end": 135.853
+    },
+    {
+     "w": "tool.",
+     "start": 135.853,
+     "end": 136.17
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "b",
+   "text": "Not your boss.",
+   "gap": 0.5,
+   "i": 55,
+   "start": 136.32,
+   "end": 137.366,
+   "words": [
+    {
+     "w": "Not",
+     "start": 136.32,
+     "end": 136.625
+    },
+    {
+     "w": "your",
+     "start": 136.625,
+     "end": 136.996
+    },
+    {
+     "w": "boss.",
+     "start": 136.996,
+     "end": 137.366
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "c",
+   "text": "This channel is about how to actually do the hard things.",
+   "gap": 0.25,
+   "i": 56,
+   "start": 137.866,
+   "end": 141.414,
+   "words": [
+    {
+     "w": "This",
+     "start": 137.866,
+     "end": 138.178
+    },
+    {
+     "w": "channel",
+     "start": 138.178,
+     "end": 138.656
+    },
+    {
+     "w": "is",
+     "start": 138.656,
+     "end": 138.859
+    },
+    {
+     "w": "about",
+     "start": 138.859,
+     "end": 139.226
+    },
+    {
+     "w": "how",
+     "start": 139.226,
+     "end": 139.484
+    },
+    {
+     "w": "to",
+     "start": 139.484,
+     "end": 139.686
+    },
+    {
+     "w": "actually",
+     "start": 139.686,
+     "end": 140.219
+    },
+    {
+     "w": "do",
+     "start": 140.219,
+     "end": 140.421
+    },
+    {
+     "w": "the",
+     "start": 140.421,
+     "end": 140.678
+    },
+    {
+     "w": "hard",
+     "start": 140.678,
+     "end": 140.991
+    },
+    {
+     "w": "things.",
+     "start": 140.991,
+     "end": 141.414
+    }
+   ]
+  },
+  {
+   "scene": "end",
+   "beat": "d",
+   "text": "One small step at a time.",
+   "gap": 8.0,
+   "i": 57,
+   "start": 141.664,
+   "end": 143.376,
+   "words": [
+    {
+     "w": "One",
+     "start": 141.664,
+     "end": 141.939
+    },
+    {
+     "w": "small",
+     "start": 141.939,
+     "end": 142.333
+    },
+    {
+     "w": "step",
+     "start": 142.333,
+     "end": 142.667
+    },
+    {
+     "w": "at",
+     "start": 142.667,
+     "end": 142.884
+    },
+    {
+     "w": "a",
+     "start": 142.884,
+     "end": 143.041
+    },
+    {
+     "w": "time.",
+     "start": 143.041,
+     "end": 143.376
+    }
+   ]
+  }
+ ]
+}
