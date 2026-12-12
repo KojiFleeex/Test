@@ -271,13 +271,13 @@ const TruckRig: React.FC<{w?: number; crew?: {x: number; h: number; r: RP; over?
 			</g>
 		))}
 		{gun && (
-			<g transform="translate(150 22) scale(0.6)">
+			<g transform="translate(150 50) scale(0.6)">
 				<LewisGun w={380} />
 			</g>
 		)}
 		<Truck w={600} />
-		{ropes && <path d="M210,78 L196,162 M256,80 L276,162" stroke="#C9A05A" strokeWidth={6} />}
-		{ropes && <path d="M210,78 L196,162 M256,80 L276,162" stroke={INK} strokeWidth={2} strokeDasharray="4 6" />}
+		{ropes && <path d="M214,106 L200,162 M262,108 L280,162" stroke="#C9A05A" strokeWidth={6} />}
+		{ropes && <path d="M214,106 L200,162 M262,108 L280,162" stroke={INK} strokeWidth={2} strokeDasharray="4 6" />}
 	</svg>
 );
 
@@ -340,7 +340,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		return (
 			<BG>
 				<RX x={520} y={1060} h={740} r={{kind: 'farmer', arm: 'up', mouth: 'scream', eyes: 'wide'}} over={flag} />
-				<At x={840} y={390}><Sym kind="sweat" s={0.6} /></At>
+				<At x={760} y={420}><Sym kind="sweat" s={0.5} /></At>
 				{/* sign: guns this way */}
 				<Base x={980} y={1060}>
 					<Svg w={330} h={520} vb="0 0 330 520">
@@ -363,10 +363,12 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<path d="M1010,1120 C990,900 930,760 940,600" fill="none" stroke={INK} strokeWidth={170} />
 				<path d="M1010,1120 C990,900 930,760 940,600" fill="none" stroke={EMU_NECK} strokeWidth={146} />
 				{/* open beak (yawn) */}
-				<path d="M720,400 L430,420 L450,600 L730,560 Z" fill="#C85A6A" stroke={INK} strokeWidth={LW} />
-				<path d="M650,470 C600,500 560,520 520,520" fill="none" stroke="#E07A8A" strokeWidth={22} />
-				<path d="M740,360 L410,405 L740,450 Z" fill="#3A3A3A" stroke={INK} strokeWidth={LW} />
-				<path d="M740,520 L440,610 L740,600 Z" fill="#3A3A3A" stroke={INK} strokeWidth={LW} />
+				<g transform="translate(-60 0)">
+				<path d="M790,440 L560,360 L575,600 L790,520 Z" fill="#C85A6A" stroke={INK} strokeWidth={LW} />
+				<path d="M720,490 C680,510 640,540 610,560" fill="none" stroke="#E07A8A" strokeWidth={26} />
+				<path d="M810,360 L470,300 L800,455 Z" fill="#4A4A4A" stroke={INK} strokeWidth={LW} />
+				<path d="M800,505 L490,660 L810,585 Z" fill="#4A4A4A" stroke={INK} strokeWidth={LW} />
+				</g>
 				<ellipse cx={940} cy={460} rx={260} ry={230} fill={EMU} stroke={INK} strokeWidth={10} />
 				<path d="M840,250 l-20,-60 M900,236 l0,-64 M960,240 l20,-60" stroke={INK} strokeWidth={10} />
 				<path d="M900,560 l14,40 M1000,540 l10,44 M1080,470 l20,36" stroke="#3A2E24" strokeWidth={9} />
@@ -376,7 +378,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<path d="M890,396 A60,60 0 0 1 1010,396 Z" fill={EMU} stroke={INK} strokeWidth={7} />
 				<path d="M884,398 L1016,398" stroke={INK} strokeWidth={10} />
 			</Layer>
-			<Word text="*yawn*" x={400} y={250} size={90} rot={-8} />
+			<Word text="*yawn*" x={330} y={180} size={90} rot={-8} />
 		</BG>
 	),
 	// KROG: "Bird no listen. Krog say come here."
@@ -385,7 +387,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		const [mx, my] = kp(x, y, h, 410, 290);
 		const [hx, hy] = kp(x, y, h, 616, 356);
 		const k = h / 700;
-		const bell = 200 * k;
+		const bell = 262 * k;
 		return (
 			<BG>
 				<KX x={x} y={y} h={h} talk p={D({right: 'point', mouth: 'open', eyes: 'squint', brow: 'angry', dirt: true})} />
@@ -493,7 +495,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<div style={{display: 'grid', gridTemplateColumns: 'repeat(6, 120px)', gap: '30px 30px'}}>
 						{Array.from({length: 12}, (_, i) => (
 							<div key={i} style={{display: 'flex', justifyContent: 'center', height: 180, position: 'relative'}}>
-								<Pop at={4 + i * 6} x={60} y={180}><Feather s={1.15} rot={i % 2 ? 10 : -10} /></Pop>
+								<Pop at={3 + i * 3} x={60} y={180}><Feather s={1.15} rot={i % 2 ? 10 : -10} /></Pop>
 							</div>
 						))}
 					</div>
@@ -511,7 +513,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		return (
 			<BG>
 				<KX x={x} y={y} h={h} talk p={D({right: 'shrug', mouth: 'frown', eyes: 'side', brow: 'worried'})} />
-				<div style={{position: 'absolute', left: px - 170, top: py - 520 * 0.6 + 66}}>
+				<div style={{position: 'absolute', left: px - 40, top: py - 158}}>
 					<BentGun w={520} />
 				</div>
 				<At x={430} y={330}><Sym kind="sweat" s={0.7} /></At>
@@ -544,7 +546,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 	t01_2: () => (
 		<BG>
 			<Base x={960} y={1000}>
-				<TruckRig w={1300} ropes crew={[{x: 252, h: 175, r: {kind: 'digger', mouth: 'flat'}}]} />
+				<TruckRig w={1300} ropes crew={[{x: 252, h: 205, r: {kind: 'digger', mouth: 'flat'}}]} />
 			</Base>
 		</BG>
 	),
@@ -552,7 +554,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 	t01_3: () => (
 		<BG>
 			<At x={170} y={520}><Speed w={260} n={4} gap={80} /></At>
-			<RX x={720} y={1180} h={900} r={{kind: 'digger', arm: 'out', mouth: 'scream', eyes: 'angry'}} />
+			<RX x={720} y={1080} h={900} r={{kind: 'digger', arm: 'out', mouth: 'scream', eyes: 'angry'}} />
 			<Base x={1100} y={1110}><LewisGun w={900} /></Base>
 			<Layer>
 				<rect x={-20} y={950} width={1960} height={150} fill="#7A5A3A" stroke={INK} strokeWidth={LW} />
@@ -571,7 +573,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<rect x={20} y={40} width={720} height={250} rx={20} fill="#FFFDF4" stroke={INK} strokeWidth={10} />
 					<text x={380} y={150} textAnchor="middle" fontFamily={BIG} fontSize={100} fill={INK}>SMOOTH</text>
 					<text x={380} y={260} textAnchor="middle" fontFamily={BIG} fontSize={100} fill={INK}>ROAD</text>
-					<path d="M60,70 L700,260 M700,70 L60,260" stroke={RED} strokeWidth={30} />
+					<path d="M40,60 L720,270 M720,60 L40,270" stroke={RED} strokeWidth={18} opacity={0.9} />
 				</Svg>
 			</Base>
 			<At x={960} y={960}><Bumps w={1960} h={260} /></At>
@@ -588,14 +590,14 @@ export const SHOTS_B: Record<string, React.FC> = {
 					{/* hat flapping lines */}
 					<path d="M560,250 q-40,-20 -80,0 M560,300 q-50,-16 -100,4 M1160,230 q40,-24 80,-4" fill="none" stroke={INK} strokeWidth={8} />
 					{/* dashboard */}
-					<path d="M300,1100 L330,900 C600,860 1200,860 1500,900 L1530,1100 Z" fill={TRUCK_G} stroke={INK} strokeWidth={LW} />
-					<path d="M880,900 L860,800" stroke={INK} strokeWidth={30} />
-					<path d="M880,900 L860,800" stroke="#5A5A5A" strokeWidth={16} />
-					<ellipse cx={850} cy={780} rx={230} ry={70} fill="none" stroke={INK} strokeWidth={46} />
-					<ellipse cx={850} cy={780} rx={230} ry={70} fill="none" stroke="#3A3A3A" strokeWidth={28} />
-					<path d="M640,780 H1060 M850,780 L860,840" stroke={INK} strokeWidth={14} />
-					<circle cx={1300} cy={960} r={40} fill="#FFFDF4" stroke={INK} strokeWidth={6} />
-					<path d="M1300,960 L1328,936" stroke={RED} strokeWidth={6} />
+					<path d="M300,1100 L330,990 C600,960 1200,960 1500,990 L1530,1100 Z" fill={TRUCK_G} stroke={INK} strokeWidth={LW} />
+					<path d="M880,1000 L860,920" stroke={INK} strokeWidth={30} />
+					<path d="M880,1000 L860,920" stroke="#5A5A5A" strokeWidth={16} />
+					<ellipse cx={850} cy={900} rx={240} ry={60} fill="none" stroke={INK} strokeWidth={46} />
+					<ellipse cx={850} cy={900} rx={240} ry={60} fill="none" stroke="#3A3A3A" strokeWidth={28} />
+					<path d="M630,900 H1070 M850,900 L860,950" stroke={INK} strokeWidth={14} />
+					<circle cx={1300} cy={1040} r={36} fill="#FFFDF4" stroke={INK} strokeWidth={6} />
+					<path d="M1300,1040 L1326,1018" stroke={RED} strokeWidth={6} />
 				</Layer>
 				<Word text="brrm brrm" x={1550} y={260} size={100} rot={-6} />
 			</BG>
@@ -664,7 +666,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 	t03_3: () => (
 		<BG>
 			<RX x={900} y={1330} h={1300} r={{kind: 'digger', arm: 'out', mouth: 'scream'}} over={<g><Spiral cx={80} cy={114} /><Spiral cx={120} cy={114} /></g>} />
-			<Base x={1060} y={1220}><LewisGun w={1150} /></Base>
+			<Base x={1060} y={1350}><LewisGun w={1150} /></Base>
 			<At x={380} y={300}><Sym kind="stars" s={1.1} /></At>
 			<At x={1460} y={250}><Sym kind="stars" s={1.1} /></At>
 		</BG>
@@ -692,13 +694,13 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<path d="M-20,920 H1940 M-20,1010 H1940" stroke={INK} strokeWidth={5} />
 				<path d="M380,790 l-30,-26 M440,780 l-10,-34 M1100,786 l20,-30" stroke={INK} strokeWidth={8} />
 			</Layer>
-			<At x={1080} y={330}><Sym kind="sweat" s={0.6} /></At>
+			<At x={520} y={420}><Sym kind="sweat" s={0.6} /></At>
 		</BG>
 	),
 	// KROG: "Krog scream."
 	t04_2: () => (
 		<BG>
-			<KX x={960} y={1760} h={1520} talk p={D({mouth: 'open', eyes: 'wide', brow: 'worried'})} />
+			<KX x={960} y={1620} h={1520} talk p={D({mouth: 'open', eyes: 'wide', brow: 'worried'})} />
 			<Word text="AAAAA" x={960} y={120} size={150} big color={GOLD} />
 		</BG>
 	),
@@ -771,7 +773,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 			<At x={1220} y={560}>
 				<Bubble text="" w={720} tail="left">
 					<div style={{marginTop: 20}}>
-						<Emu w={150} medal eyes="wide" />
+						<Emu w={175} medal eyes="wide" />
 					</div>
 				</Bubble>
 			</At>
@@ -786,16 +788,16 @@ export const SHOTS_B: Record<string, React.FC> = {
 					<Medal w={150} />
 				</Bubble>
 			</div>
-			<At x={1700} y={560}><Sym kind="hearts" s={1} /></At>
+			<At x={420} y={360}><Sym kind="hearts" s={0.9} /></At>
 		</BG>
 	),
 	// KROG: "Krog give shiny to bird."
 	r02_2: () => (
 		<BG>
 			<KX x={620} y={1560} h={1400} talk p={D({right: 'point', mouth: 'grin', eyes: 'closed'})} />
-			<EX x={1620} y={1080} w={440} e={{pose: 'smug', medal: true}} />
-			<At x={1500} y={760}><Star s={0.6} /></At>
-			<At x={1600} y={690}><Star s={0.45} /></At>
+			<EX x={1620} y={1080} w={440} e={{pose: 'smug'}} over={<g><path d="M80,146 L96,190 L112,146" fill="none" stroke="#B8332B" strokeWidth={10} /><circle cx={96} cy={206} r={28} fill={GOLD} stroke={INK} strokeWidth={6} /><path d={starPath(96, 207, 15)} fill="#F7D96A" stroke={INK} strokeWidth={3} /></g>} />
+			<At x={1440} y={800}><Star s={0.6} /></At>
+			<At x={1680} y={700}><Star s={0.45} /></At>
 		</BG>
 	),
 	// "The farmers kept complaining,"
@@ -816,7 +818,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 				<RX x={760} y={1040} h={520} r={{kind: 'farmer', arm: 'up', mouth: 'scream', eyes: 'angry'}} over={sign('EMUS OUT')} />
 				<RX x={1190} y={1040} h={520} r={{kind: 'farmer', arm: 'up', mouth: 'scream', eyes: 'angry'}} over={fist} />
 				<RX x={1620} y={1040} h={520} r={{kind: 'farmer', arm: 'up', mouth: 'scream', eyes: 'angry'}} over={sign('HELP!')} />
-				<At x={1290} y={440}><Sym kind="steam" s={0.7} /></At>
+				<At x={1330} y={500}><Sym kind="steam" s={0.6} /></At>
 			</BG>
 		);
 	},
@@ -838,7 +840,6 @@ export const SHOTS_B: Record<string, React.FC> = {
 				{Array.from({length: 16}, (_, i) => <circle key={i} cx={470 + i * 65.3} cy={220} r={12} fill="#FFD23F" stroke={INK} strokeWidth={4} />)}
 				<rect x={530} y={280} width={860} height={420} rx={16} fill="#1E2E26" stroke={INK} strokeWidth={8} />
 				<text x={960} y={610} textAnchor="middle" fontFamily={BIG} fontSize={330} fill="#FFD23F" stroke={INK} strokeWidth={6} paintOrder="stroke">986</text>
-				<path d="M960,860 L960,880" stroke={INK} strokeWidth={4} />
 			</Layer>
 			<At x={960} y={780} rot={-3}>
 				<div style={{background: '#FFFDF4', border: `6px solid ${INK}`, borderRadius: 10, padding: '4px 26px', fontFamily: HAND, fontSize: 64, color: INK}}>reported</div>
@@ -855,7 +856,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 	// "That is about ten bullets per bird."
 	r03_5: () => (
 		<BG>
-			<EX x={1430} y={1040} w={640} e={{eyes: 'wide'}} />
+			<EX x={1300} y={1040} w={640} e={{eyes: 'wide'}} />
 			<Layer>
 				<rect x={560} y={240} width={620} height={800} rx={50} fill="#4A4A44" stroke={INK} strokeWidth={12} />
 				<rect x={620} y={300} width={500} height={200} rx={16} fill="#B9C9A0" stroke={INK} strokeWidth={8} />
@@ -896,7 +897,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 			<Word text="÷ 986" x={1400} y={260} size={100} rot={8} />
 			<Word text="= ??" x={1480} y={520} size={100} rot={-4} />
 			<Word text="10?" x={460} y={560} size={110} rot={6} />
-			<At x={1170} y={640}><Sym kind="sweat" s={0.6} /></At>
+			<At x={760} y={660}><Sym kind="sweat" s={0.5} /></At>
 		</BG>
 	),
 	// KROG: "Krog still impressed."
@@ -904,7 +905,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		<BG>
 			<KX
 				x={960}
-				y={1760}
+				y={1620}
 				h={1520}
 				talk
 				p={D({mouth: 'grin', eyes: 'wide', brow: 'raised'})}
