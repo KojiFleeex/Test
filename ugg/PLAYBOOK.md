@@ -49,9 +49,11 @@ Arbeitsverzeichnis `ugg/`. `<v>` = neuer Ordnername (z. B. `emu`), `<V>` = Compo
 
 - Erzähler: Voice **Charon**, Krog: Voice **Algenib** (Style-Prompts in `voice/gemini_voice.sh`).
 - Free Tier: 10 Requests/Tag/Modell (Reset Mitternacht Pacific). Ein Video = 2 Requests.
-- **API-Key:** liegt NICHT im Repo (nie committen!). Am besten einmal als Netzwerk-Secret für Host
-  `generativelanguage.googleapis.com`, Header `x-goog-api-key` (ohne Prefix) speichern lassen (`request_credential`) –
-  dann gilt er in jedem neuen Chat. Sonst fragt Claude den User und speichert ihn nur im Scratchpad (`chmod 600`).
+- **API-Key:** liegt NICHT im Repo (nie committen!). Der User trägt ihn selbst in den Umgebungs-Einstellungen ein
+  (Umgebungsmenü in der Titelleiste → Edit → Network secrets: Host `generativelanguage.googleapis.com`, Header `x-goog-api-key`,
+  ohne Prefix). `request_credential` kann diesen Header NICHT speichern. Mit Network secret setzt `gemini_voice.sh` einen
+  Dummy-Key, den der Proxy ersetzt. Fehlt das Secret: User den Key einmal geben lassen, nur im Scratchpad speichern (`chmod 600`),
+  als `GEMINI_API_KEY` exportieren.
 - Das Tool `voice.py` kommt aus dem Plugin/Skill „free-voice“; `voice/gemini_voice.sh` findet es automatisch.
 
 Befehle (W = Scratchpad-Ordner, L = Ort für faster-whisper):
