@@ -177,7 +177,29 @@ ${GLSL_NOISE}
 const vec3 G0 = ${glv(pal.ground[0])}, G1 = ${glv(pal.ground[1])}, G2 = ${glv(pal.ground[2])};
 const vec3 DIRT = ${glv(pal.dirt)}, VERGE = ${glv(pal.verge)}, R0 = ${glv(rock[0])}, R1 = ${glv(rock[1])};
 const vec3 GRAVEL = ${glv("#8a8479")};
-${B === 1 ? crops.map((c, i) => `const vec3 CROP${i} = ${c};`).join("\n") + `\nconst vec3 BORDER = ${glv(pal.border)};` : ""}
+#define FIELDS ${B === 0 && pal.fields ? 1 : 0}
+${B === 1 || pal.fields ? crops.map((c, i) => `const vec3 CROP${i} = ${c};`).join("\n") + `\nconst vec3 BORDER = ${glv(pal.border)};` : ""}
+${pal.fields ? `const float FR0 = ${(+pal.fields.r0).toFixed(1)}; const float FCELL = ${(+(pal.fields.cell || 1)).toFixed(2)};` : ""}
+#if FIELDS == 1
+vec3 patchwork(vec2 p, float fine, float fw, out float edgeOut){
+  p /= FCELL;
+  float ch = 150.0; float row = floor(p.y/ch);
+  float cw = 45.0 + 60.0*tH2(vec2(row, 1.7));
+  float qx = p.x + tH2(vec2(row, 3.7))*cw;
+  float col = floor(qx/cw); vec2 cid = vec2(col, row);
+  vec2 f = vec2(qx - col*cw, p.y - row*ch);
+  float r1 = tH2(cid*1.37+0.5), r2 = tH2(cid*2.11+4.1), r3 = tH2(cid*0.73+9.2);
+  vec3 crop = CROP0;
+  if (r1 > 0.25) crop = CROP1; if (r1 > 0.42) crop = CROP2; if (r1 > 0.56) crop = CROP3; if (r1 > 0.72) crop = CROP4; if (r1 > 0.86) crop = CROP5;
+  crop *= 0.9 + 0.2*tN2(p*0.04 + cid*7.0) + 0.1*(fine-0.5);
+  float coord = f.x + (r2 - 0.5)*0.04*f.y; float per = 2.2 + r3*1.6;
+  float sw = fwidth(coord)/per;
+  crop *= 1.0 + (1.0 - smoothstep(0.06, 0.22, sw))*0.18*sin(coord/per*6.2832);
+  float e = min(min(f.x, cw - f.x), min(f.y, ch - f.y));
+  edgeOut = 1.0 - smoothstep(0.9, 2.2 + fw/FCELL, e + (fine-0.5)*0.6);
+  return crop;
+}
+#endif
 
 vec3 strata(vec3 w, float fw){             // layered rock: horizontal bands + grooves
   float y = w.y + (tF2(w.xz*0.02)-0.5)*10.0 + (tN2(w.xz*0.15)-0.5)*1.2;
@@ -228,6 +250,10 @@ vec3 terrainColor(vec3 w, vec3 n, vec4 P){
     float edge = 1.0 - smoothstep(0.9, 2.2 + fw, e + (fine-0.5)*0.6);
     c = mix(crop, BORDER*(0.85+0.3*fine), edge);
   }
+  #endif
+  #if FIELDS == 1
+  { float fm = smoothstep(FR0, FR0 + 40.0, length(p)) * smoothstep(0.86, 0.95, n.y);
+    if (fm > 0.0) { float ed; vec3 cr = patchwork(p, fine, fw, ed); c = mix(c, mix(cr, BORDER*(0.85+0.3*fine), ed), fm); } }
   #endif
   float steep = smoothstep(0.84, 0.66, n.y + (fine-0.5)*0.06);
   c = mix(c, strata(w, fw)*vec3(1.0,0.97,0.92), steep);
@@ -838,7 +864,8 @@ void main(){
   float lf = vL / max(uLayers - 1.0, 1.0);
   vec3 base = mix(uColor, uColor2, lf);
   float gully = tN2(vP.xz*0.02 + vP.y*0.03);
-  vec3 c = base * (0.55 + 0.75*lam*uSunCol) * (0.85 + 0.3*gully);
+  float amb = 0.55 * clamp(length(uSunCol) * 1.2, 0.2, 1.0);   // night: hills darken with the (moon) sun
+  vec3 c = base * (amb + 0.75*lam*uSunCol) * (0.85 + 0.3*gully);
   float sn = smoothstep(uSnowLine - 0.06, uSnowLine + 0.02, vT + (tN2(vP.xz*0.03)-0.5)*0.25 + n.y*0.12 - 0.06);
   c = mix(c, uSnow * (0.62 + 0.55*lam), sn);
   float haze = mix(uHazeNear, uHazeFar, lf) + (1.0 - smoothstep(0.0, 0.8, vT)) * uBaseHaze;
@@ -850,7 +877,7 @@ void main(){
  *  center [x,z], y (base elevation), look (Look instance: pulls haze colour + sun), follow (ring follows camera xz).
  *  returns Group with .update(camera) */
 export function makeRidges(o = {}) {
-  const { layers = 3, color = "#5d7186", color2, haze, distance = 700, height, snowLine = 2, center = [0, 0], y = -20, seed = 3, look, follow = false, segments = 720, rows = 14, sharp = 0.3 } = o;
+  const { layers = 3, color = "#5d7186", color2, haze, distance = 700, height, snowLine = 2, center = [0, 0], y = -20, seed = 3, look, follow = false, segments = 720, rows = 14, sharp = 0.3, round = false } = o;   // round: soft rolling hills instead of ridged peaks
   const R = mulberry32(seed * 131 + 17), n2 = createNoise2D(R), n3 = createNoise3D(R);
   const H0 = height ?? distance * 0.11;
   const pos = [], t = [], L = [], idx = [];
@@ -862,7 +889,7 @@ export function makeRidges(o = {}) {
       for (let a = 0; a < segments; a++) {
         const ang = (a / segments) * Math.PI * 2, ca = Math.cos(ang), sa = Math.sin(ang);
         let rid = 0, amp = 0.5, f = fr, nm = 0;
-        for (let k = 0; k < 4; k++) { let v = 1 - Math.abs(n2(ca * f + ph + k * 3.1, sa * f - ph)); v = Math.pow(v, 1.2 + sharp); rid += amp * v; nm += amp; amp *= 0.45; f *= 2.05; }
+        for (let k = 0; k < (round ? 2 : 4); k++) { const nz = n2(ca * f + ph + k * 3.1, sa * f - ph); let v = round ? 0.5 + 0.5 * nz : 1 - Math.abs(nz); v = Math.pow(v, round ? 1.0 : 1.2 + sharp); rid += amp * v; nm += amp; amp *= 0.45; f *= 2.05; }
         rid /= nm;
         const top = Hl * (0.18 + 0.95 * rid) * (0.65 + 0.35 * (0.5 + 0.5 * n2(ca * 0.8 + ph, sa * 0.8)));
         const yy = y + tt * (top - y) ;

@@ -192,6 +192,9 @@ export async function build({ scene, look, camera }) {
   const road = [[150, 112], [96, 80], [62, 52], [40, 36], [22, 22], [12, 15]];
   const ter = makeTerrain({ biome: "meadow", seed: 11, height: 26, size: 1400, seg: 460,
     flat: [{ x: 0, z: 0, r: 75, y: 0 }, { x: 146, z: -30, r: 55, y: 0 }],
+    // patchwork fields beyond the town ring (evaluator: "mid-ground is empty green"); lime meadow (refs: bright lime grass)
+    palette: { ground: ["#3f7a1c", "#62a82a", "#b4d64a"], verge: "#6fb03a",
+      crops: ["#e0b84a", "#d6ae60", "#c79a44", "#7fb23a", "#b2cf4c", "#a27c4a"], border: "#58962e", fields: { r0: 95, cell: 0.55 } },
     paths: [{ points: road, width: 3.4, kind: "dirt" }] });
   scene.add(ter.group);
   const pit = makePit(); scene.add(pit);
@@ -223,9 +226,11 @@ export async function build({ scene, look, camera }) {
   scene.add(scatterTrees(ter, { kind: "broadleaf", count: 90, area: { x: 0, z: 0, r: 380 }, minDist: 12, seed: 6 }));
   scene.add(scatterTrees(ter, { kind: "poplar", points: [[-30, 22, 1.2], [26, -30, 1.15], [92, -48, 1.1], [52, 12, 1.1], [-34, 28, 1.05]], avoidFlat: false }));
   scene.add(scatterRocks(ter, { count: 40, area: { x: 0, z: 0, r: 150 }, color: "#a89f8f" }));
-  const ridges = makeRidges({ look, layers: 3, distance: 640, height: 110, color: "#4f7a68", color2: "#7f9cc2", snowLine: 2, hazeNear: 0.25, hazeFar: 0.55, baseHaze: 0.6 }); scene.add(ridges);
+  const ridges = makeRidges({ look, layers: 2, distance: 760, height: 120, color: "#6f8fb0", color2: "#9db6d6", snowLine: 0.82, sharp: 0.1, hazeNear: 0.35, hazeFar: 0.55, baseHaze: 0.5 }); scene.add(ridges);
+  // rolling green hills in front of the far blue mountains (refs: round hills + aerial perspective, not sawtooth cardboard)
+  const rolling = makeRidges({ look, layers: 2, distance: 470, height: 60, color: "#4f9a3a", color2: "#79a87a", snowLine: 9, seed: 21, round: true, hazeNear: 0.12, hazeFar: 0.35, baseHaze: 0.3 }); scene.add(rolling);
   // green mid-ground hill band between the plain and the blue mountains (depth layering like the refs)
-  const hills = makeRidges({ look, layers: 1, distance: 300, height: 34, color: "#4f8a3a", color2: "#79a35e", snowLine: 9, seed: 9, sharp: 0.05, hazeNear: 0.12, hazeFar: 0.3, baseHaze: 0.35 }); scene.add(hills);
+  const hills = makeRidges({ look, layers: 1, distance: 300, height: 30, color: "#5aa33c", color2: "#79a35e", snowLine: 9, seed: 9, round: true, hazeNear: 0.12, hazeFar: 0.3, baseHaze: 0.35 }); scene.add(hills);
   const grass = [
     scatterGrass(ter, { area: { x: 6, z: 24, r: 22 }, count: 160000, seed: 3 }),
     scatterGrass(ter, { area: { x: 24, z: 31, r: 16 }, count: 90000, seed: 4 }),
@@ -350,12 +355,12 @@ export async function build({ scene, look, camera }) {
     [1572, S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), "outExpo", 2.5],
     [1640, creep(S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), 1572, 0.55, [-0.004, -0.004, -0.006]), "linear"],
     [1654, S([4.2, 7.5, 17.5], [-0.5, -1.5, 7.5], 50, 0), "inOutSine"],
-    [1690, S([5, 8, 82], [1, 23, 0], 40, 0), "outExpo", 3],
-    [1712, S([5, 8, 78], [1, 23, 0], 40, 0), "linear"],
+    [1690, S([46, 52, 96], [0, 13, 0], 40, 0), "outExpo", 3],   // aerial: fields, town, tower straightening
+    [1712, S([40, 47, 88], [0, 13, 0], 40, 0), "linear"],
     [1736, S([-19, 1.3, 13.5], [-11, 1.1, 2.5], 40, 0), "outExpo", 5],
     [1790, S([-18.2, 1.2, 12.2], [-11, 1.0, 2.5], 40, 0), "linear"],
-    [1812, S([4, 7, 74], [0.5, 22, 0], 40, 0), "outExpo", 5],
-    [1895, (f) => { const k = sm(1812, 1895, f), a = (8 - 34 * k) * Math.PI / 180, R = 74 - 14 * k; return S([Math.sin(a) * R, 7 + 9 * k, Math.cos(a) * R], [0.5, 22 - 2 * k, 0], 40, 0); }, "linear"],
+    [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
+    [1895, (f) => { const k = sm(1812, 1895, f), a = (8 - 34 * k) * Math.PI / 180, R = 74 - 14 * k; return S([Math.sin(a) * R, 13 + 14 * k, Math.cos(a) * R], [0.5, 19 - 3 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
     [1968, S([-33, 1.4, 47], [-3, 17, 0], 50, 0), "outExpo", 4],
     [2000, S([-28, 1.3, 39.5], [-3, 18, 0], 47, 0), "inOutSine"],
@@ -366,14 +371,14 @@ export async function build({ scene, look, camera }) {
   // ---------------- light per beat
   const NIGHT0 = 1358, NIGHT1 = 1640;
   // look-check round 2 (green targets): deeper darks, richer colour, warmer highlights
-  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.62, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
-    grade: { sat: 1.14, contrast: 1.11, lift: [0.0, 0.0, 0.016], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
+  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
+    grade: { sat: 1.14, contrast: 1.08, lift: [0.008, 0.016, 0.04], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
   const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 1.0, intensity: 0.4 }, godrays: 0.35,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
-    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.1, exposure: 1.35, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.9, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
+    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 0.75, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.22, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.5, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -406,7 +411,7 @@ export async function build({ scene, look, camera }) {
     mbAt: () => 0.15,
     update(f, cam) {
       const t = f / fps, sd = look.sunDir();
-      ridges.update?.(cam); hills.update?.(cam); for (const g of grass) g.update?.(t);
+      ridges.update?.(cam); hills.update?.(cam); rolling.update?.(cam); for (const g of grass) g.update?.(t);
       // tower state
       const ts = towerAt(f); T.userData.set(ts);
       const b = Math.floor(ts.built);
@@ -416,7 +421,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
+      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
