@@ -101,3 +101,17 @@ Format pro Eintrag:
   (Syntaxfehler bzw. stilles `col.push` weg -> schwarze Banane). Kommentare nur ans ZEILENENDE nach dem letzten Statement.
   Immer `node --check` vor dem Rendern.
 - cast3d: BEATS = Gesten-Wechsel alle 1,4 s bei idle/talk; asymmetrische Posen cheer1/cheer2/reachOne/thinkPoint.
+- Runden 11-21 (je 2 Opus-Bewerter, Ø): 6,2 / 6,35 / 6,2 / 6,15 / 6,15 / 6,2 / **6,4** / 6,2 / **6,45** / 6,35.
+  Was wirklich Punkte brachte: Holds auf Pointen (hold 11,9 -> 15,8 %), Menschen IN Turm-Schlussbilder
+  (Touristen-"Turm stützen"-Gag), lesbare Night-Fill (Hemisphere 0,8*nk), warme Fill gegen Silhouetten.
+  Kaum Wirkung: Feintuning von Licht/Grade/Posen-Timing, das auf 1-fps-Sheets nicht sichtbar ist.
+- **Placement-Regel:** Figuren in einem Shot nie per Augenmaß setzen - Kandidatenpunkte mit
+  `PROBE='...new V(...).project(window.__eng.camera)...' node probe.cjs` auf NDC projizieren (|x|<0.8, y>-0.85)
+  und dabei ALLE Frames des Shots prüfen (Kamera-Drift/Creep verschiebt den Bildausschnitt).
+  Kamera mit Pitch nach oben schneidet nahe Figuren ab: für "Figur + hoher Turm" Look-Target senken + fov 52.
+- **Pose-Lesbarkeit:** "push" von hinten/gegenüber einer zweiten Figur liest sich als Faust-Abklatschen.
+  Für Gags: eigene Pose (holdUp = beide Arme schräg vorn-oben), Figur zum Objekt drehen, Partner seitlich.
+- campanile({color}) bricht den Turm (unsichtbar) - Farbe nicht über diesen Parameter ändern.
+- Aufhell-Licht hebt Y_p10 -> lookcheck FIX; im Encode den Kurven-Fuß senken (0/0.03 0.15/0.145) statt neu rendern.
+- Plateau ~6,3: Restliche Bewerter-Punkte (Figuren 5, Props 6) brauchen echte neue Animation/Assets
+  (Laufzyklus mit Squash, Props in jedem Shot, wiederholte Pit-Inserts durch neue Einstellungen ersetzen) - nicht Tweaks.

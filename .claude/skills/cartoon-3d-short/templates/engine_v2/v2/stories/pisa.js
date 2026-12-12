@@ -415,7 +415,7 @@ export async function build({ scene, look, camera }) {
     [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 30 * k) * Math.PI / 180, R = 74 - 26 * k; return S([Math.sin(a) * R, 8 + 30 * k, Math.cos(a) * R], [0.5, 14 + 18 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
     [1968, S([28, 2.3, 82], [2, 16, 0], 52, 0), "outExpo", 4],
-    [2000, S([27.2, 2.25, 80.4], [2, 16, 0], 51.5, 0), "linear"],   // near-hold: tourists gag lands
+    [2000, S([28, 2.3, 82], [2, 16, 0], 52, 0), "linear"],   // near-hold: tourists gag lands
   ]);
   const kicks = [{ f: 100, amp: 0.05 }, { f: 574, amp: 0.05 }, { f: 1885, amp: 0.03 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
@@ -512,8 +512,8 @@ export async function build({ scene, look, camera }) {
       for (const o of [...swords, ...tools, bStone, bPlumb, fork]) o.visible = false;
       const show = (p, x, y, z) => { p.object.visible = true; pz(p, x, y, z); p.update(cam, sd); };
       if (f < 72) { show(local, 4.6, 0, 31.2); local.pose(t, { action: f < 30 ? "idle" : "point", emotion: f < 30 ? "neutral" : "surprised", actionStart: f < 30 ? 0 : 1, lookAtWorld: V(0, 30, 0) }); }
-      if (f >= 1962) { [[24, 62, "holdup", 1.1], [27, 60, "holdup", 0.9], [22, 56, "point", -0.6], [25.5, 66, "cheer", 0]].forEach(([x, z, act, dh], i) => { const p = crowd[i]; show(p, x, 0, z); p.pose(t, { action: act, emotion: "happy", heading: Math.atan2(-x, -z) + dh, actionStart: (1962 + 6 * i) / 30 }); }); }   // tourist crowd copying the pose
-      if (f >= 1962) { [[29.0, 73.6], [30.5, 73.0]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "holdup", emotion: "happy", heading: i ? Math.atan2(29.0 - x, 73.6 - z) : Math.atan2(-x, -z) + 1.1, actionStart: 1962 / 30, lookAtWorld: i ? V(29.0, 1.4, 73.6) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
+      if (f >= 1962) { [[25, 62, "holdup", 1.1], [28, 60, "holdup", 0.9], [23, 56, "point", -0.6], [26.5, 66, "cheer", 0]].forEach(([x, z, act, dh], i) => { const p = crowd[i]; show(p, x, 0, z); p.pose(t, { action: act, emotion: "happy", heading: Math.atan2(-x, -z) + dh, actionStart: (1962 + 6 * i) / 30 }); }); }   // tourist crowd copying the pose
+      if (f >= 1962) { [[29.9, 73.9], [30.75, 72.4]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "holdup", emotion: "happy", heading: i ? Math.atan2(29.9 - x, 73.9 - z) : Math.atan2(-x, -z) + 1.1, actionStart: 1962 / 30, lookAtWorld: i ? V(29.9, 1.4, 73.9) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
       // masons: hook (work -> drop tools -> run), war run
       if (f < 160 || (f >= 686 && f < 800)) {
         masons.forEach((m, i) => {
