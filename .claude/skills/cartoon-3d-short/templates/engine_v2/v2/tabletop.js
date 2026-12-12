@@ -21,7 +21,7 @@ function strataTexture() {
   const r = P.rng(7); for (let i = 0; i < 300; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "30,20,10" : "230,210,180"},${0.15 + r() * 0.2})`; x.fillRect(r() * 64, r() * 512, 1 + r() * 3, 1 + r() * 2); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
 }
-function woodTexture(rep = 10) {
+export function woodTexture(rep = 10) {
   const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"), r = P.rng(3);
   for (let i = 0; i < 8; i++) { x.fillStyle = ["#8a5a34", "#7d5030", "#94623a", "#835532"][i % 4]; x.fillRect(0, i * 128, 1024, 128);
     for (let k = 0; k < 60; k++) { x.strokeStyle = `rgba(40,22,10,${0.05 + r() * 0.12})`; x.lineWidth = 1 + r() * 2; x.beginPath(); const yy = i * 128 + r() * 128; x.moveTo(0, yy); x.bezierCurveTo(300, yy + r() * 10 - 5, 700, yy + r() * 10 - 5, 1024, yy + r() * 6 - 3); x.stroke(); }
@@ -71,7 +71,7 @@ export function dioramaLook(L, inside = false) {
  *  are kept a bit gentler so faces/props in a room stay readable. */
 export function tiltShift(r, inside = false) {
   const d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]);
-  return inside ? { focus: d, range: Math.max(0.6, d * 0.14), bokeh: 3.4 } : { focus: d, range: Math.max(1, d * 0.09), bokeh: 5.5 };
+  return inside ? { focus: d, range: Math.max(0.45, d * 0.075), bokeh: 4.8 } : { focus: d, range: Math.max(1, d * 0.09), bokeh: 5.5 };
 }
 
 /** real-size old penny at model scale (1 cm = 1.05 m -> r 15.5 m): copper disc, rim + inner ring, bust relief */
@@ -94,4 +94,86 @@ export function pennyDrop(p, f, f0, target, { height = 120 } = {}) {
     tilt = 0.25 * Math.exp(-b / 10); prec = fall * 0.35 + b * (0.5 + b * 0.04); }
   p.position.set(target.x, target.y + y + Math.sin(tilt) * 15.5 * 0.5, target.z);
   p.rotation.set(Math.cos(prec) * tilt, t < fall ? t * 0.2 : 0, Math.sin(prec) * tilt);
+}
+
+/** DOLLHOUSE cut-away for interiors (2026-12-12, "interiors read like a normal room"): one slanted clip plane slices
+ *  walls / ceiling / dial backs like a cut-away model (full height on one side, knee-high on the other), the cut faces
+ *  show as cream foam board (back-face twin), the room stands on a painted base board on a cutting mat on the workshop
+ *  table, and a GIANT workshop (1:20 - mug, desk lamp, pencil, ruler, glue, paint pots, shelves, bright window) is
+ *  visible over the cut, blurred by the tilt-shift. Room-local cut: keep y <= y0 - ax*x + az*z.
+ *  keep = subtrees that are never clipped (movement, pendulum ...). Returns { shop (group in room space), plane }. */
+export function dollhouse(room, { y0 = 5.2, ax = 0.3, az = -0.55, S = 5.4, keep = [], foam = "#efe6d2", open = [0], hide = () => false } = {}) {
+  room.updateMatrixWorld(true);
+  // open walls (front of the dollhouse): ExtrudeGeometry walls are built in order i = 0..3 (+Z, +X, -Z, -X)
+  const wallsI = []; room.children.forEach((o) => { if (o.isMesh && o.geometry?.type === "ExtrudeGeometry") wallsI.push(o); });
+  for (const i of open) { if (wallsI[i]) wallsI[i].visible = false; const db = room.userData.dialBacks?.[i]; if (db) db.visible = false; }
+  room.traverse((o) => { if (o.isMesh && hide(o)) o.visible = false; });
+  // (room is only translated in y; the plane is in world space). NB: Plane keeps a REFERENCE to the normal vector.
+  const Y = room.position.y, n = V(-ax, -1, az), nl = n.length(), plane = new THREE.Plane(n.clone().divideScalar(nl), (y0 + Y) / nl);
+  const skip = new Set(); for (const k of keep) k.traverse((o) => skip.add(o));
+  const clones = new Map(), foamM = new THREE.MeshStandardMaterial({ color: foam, roughness: 0.85, side: THREE.BackSide, clippingPlanes: [plane] });
+  const caps = [];
+  room.traverse((o) => {
+    if (!o.isMesh || !o.visible || skip.has(o) || o.material?.isShaderMaterial) return;
+    const one = (m) => { if (!m || m.isShaderMaterial || m.isSpriteMaterial) return m; let c = clones.get(m); if (!c) { c = m.clone(); c.clippingPlanes = [plane]; c.clipShadows = true; clones.set(m, c); } return c; };
+    o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material);
+    if (o.geometry?.type === "ExtrudeGeometry" || (o.geometry?.boundingBox || (o.geometry?.computeBoundingBox(), o.geometry.boundingBox)).max.y - (o.geometry.boundingBox.min.y) > 6) caps.push(o);
+  });
+  for (const db of room.userData.dialBacks || []) if (db.userData.glass && clones.get(db.userData.glass)) db.userData.glass = clones.get(db.userData.glass);   // story animates the clone
+  for (const o of caps) { const t = new THREE.Mesh(o.geometry, foamM); t.position.copy(o.position); t.quaternion.copy(o.quaternion); t.scale.copy(o.scale); t.castShadow = false; t.receiveShadow = true; o.parent.add(t); }
+  // the giant workshop around the model (room-local coordinates; scale ~1:20: a mug is 2 m tall)
+  const shop = new THREE.Group(); shop.name = "dollhouseShop"; room.add(shop);
+  const add = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); k.rotation.set(rx, ry, rz); shop.add(k); return k; };
+  const TB = -1.05;                                           // table top (model base board sits on it)
+  const table = add(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ map: woodTexture(14), roughness: 0.5 }), 0, TB, 0, -Math.PI / 2);
+  // cutting mat (green, grid lines) under the model
+  { const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"); x.fillStyle = "#2f6a4a"; x.fillRect(0, 0, 1024, 1024);
+    x.strokeStyle = "rgba(220,240,220,0.55)"; for (let i = 0; i <= 32; i++) { x.lineWidth = i % 8 ? 1.5 : 4; x.beginPath(); x.moveTo(i * 32, 0); x.lineTo(i * 32, 1024); x.moveTo(0, i * 32); x.lineTo(1024, i * 32); x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    add(new THREE.PlaneGeometry(34, 34), new THREE.MeshStandardMaterial({ map: t, roughness: 0.75 }), 2, TB + 0.02, 1, -Math.PI / 2, 0, 0.08); }
+  // painted base board under the walls (the "dollhouse" plinth edge)
+  add(P.rbox(2 * S + 1.6, 0.5, 2 * S + 1.6, 0.06), P.M("#2c3d4a", 0.6), 0, TB + 0.27, 0);
+  add(P.rbox(2 * S + 1.7, 0.06, 2 * S + 1.7, 0.02), P.M("#d8b060", 0.3, 0.9), 0, TB + 0.5, 0);
+  // giant props (all on the table top)
+  const mugM = P.M("#e9e2d2", 0.25), mug = add(new THREE.CylinderGeometry(1.0, 0.95, 2.2, 40, 1, true), mugM, 7.8, TB + 1.1, 7.8); mugM.side = THREE.DoubleSide;
+  add(new THREE.CylinderGeometry(0.95, 0.95, 0.06, 40), P.M("#3a2414", 0.2), 7.8, TB + 1.75, 7.8);                       // coffee
+  add(new THREE.TorusGeometry(0.55, 0.13, 10, 24, Math.PI * 1.2), mugM, 8.85, TB + 1.15, 7.8, 0, 0, -Math.PI * 0.6);
+  add(new THREE.CylinderGeometry(0.17, 0.17, 3.8, 6), P.M("#f2b632", 0.5), -5, TB + 0.17, 8.2, 0, 0.5, Math.PI / 2);   // pencil
+  add(new THREE.ConeGeometry(0.17, 0.4, 6), P.M("#e8c9a0", 0.7), -5 + Math.cos(0.5) * 2.1, TB + 0.17, 8.2 - Math.sin(0.5) * 2.1, 0, 0.5, -Math.PI / 2);
+  { const c = document.createElement("canvas"); c.width = 1024; c.height = 64; const x = c.getContext("2d"); x.fillStyle = "#d9dde2"; x.fillRect(0, 0, 1024, 64); x.fillStyle = "#222";
+    for (let i = 0; i < 100; i++) x.fillRect(i * 10.24, 0, 1.5, i % 10 ? (i % 5 ? 14 : 22) : 32); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    add(new THREE.BoxGeometry(9, 0.05, 0.7), [P.M("#b8bcc2", 0.3, 0.9), P.M("#b8bcc2", 0.3, 0.9), new THREE.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.6 }), P.M("#b8bcc2", 0.3, 0.9), P.M("#b8bcc2", 0.3, 0.9), P.M("#b8bcc2", 0.3, 0.9)], 10, TB + 0.03, -11, 0, -0.35, 0); }
+  add(new THREE.CylinderGeometry(0.7, 0.75, 2.6, 24), P.M("#f4f4ee", 0.4), -12, TB + 1.3, -7);                          // glue
+  add(new THREE.ConeGeometry(0.45, 1.0, 20), P.M("#e8672a", 0.4), -12, TB + 3.1, -7);
+  for (const [x, z, c] of [[-10.5, 8, "#c0392b"], [-12.6, 6.2, "#2f6aa8"], [-9.4, 10.6, "#f2b632"]]) { add(new THREE.CylinderGeometry(0.9, 0.9, 1.1, 28), P.M("#d0d0d0", 0.3, 0.8), x, TB + 0.55, z); add(new THREE.CylinderGeometry(0.85, 0.85, 0.05, 28), P.M(c, 0.2), x, TB + 1.1, z); }
+  add(new THREE.CylinderGeometry(0.1, 0.1, 6, 10), P.M("#9a6a3a", 0.5), -11, TB + 2.4, 8.2, 0.2, 0, 0.6);                // brush in the red pot
+  // desk lamp: base, two arms, head pointing down at the model (+ warm light)
+  const lm = P.M("#c8432f", 0.35, 0.3);
+  add(new THREE.CylinderGeometry(2.2, 2.4, 0.5, 32), lm, -14, TB + 0.25, -14);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 16, 10), P.M("#bfc4c8", 0.3, 0.9), -14, TB + 8, -14, 0, 0, 0.15);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 14, 10), P.M("#bfc4c8", 0.3, 0.9), -10.6, TB + 17.5, -10.8, 0.9, 0, -0.75);
+  const head = add(new THREE.ConeGeometry(3.0, 3.6, 32, 1, true), new THREE.MeshStandardMaterial({ color: "#c8432f", roughness: 0.35, metalness: 0.3, side: THREE.DoubleSide }), -6.5, TB + 20, -6.5, 0.5, 0, -0.45);
+  add(new THREE.SphereGeometry(1.2, 20, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff1d0").multiplyScalar(3) }), -6.2, TB + 18.8, -6.2);
+  const lampL = new THREE.PointLight("#ffd7a0", 0, 60, 1.4); lampL.position.set(-6, TB + 18, -6); shop.add(lampL); shop.userData.lamp = lampL;
+  // the human-size room around the table: walls, bright window, shelves with jars and boxes
+  const walls = add(new THREE.BoxGeometry(120, 90, 120), new THREE.MeshStandardMaterial({ color: "#b59a7c", roughness: 0.95, side: THREE.BackSide, emissive: "#3a2a1c", emissiveIntensity: 0.6 }), 0, TB + 30, 0);
+  walls.userData.noShadow = true;
+  // big bright window right behind the model (back light through the cut) + bars
+  add(new THREE.PlaneGeometry(64, 34), new THREE.MeshBasicMaterial({ color: new THREE.Color("#e4efff").multiplyScalar(2.4) }), 4, TB + 24, -59.4);
+  for (const y of [7, 24, 41]) add(new THREE.BoxGeometry(66, 1.2, 1.2), P.M("#f2efe8", 0.6), 4, TB + y, -59);
+  for (const x of [-28, -7, 15, 36]) add(new THREE.BoxGeometry(1.2, 35, 1.2), P.M("#f2efe8", 0.6), x, TB + 24, -59);
+  // pegboard with giant tools on the left wall, shelves with jars and boxes on the right wall
+  add(new THREE.PlaneGeometry(50, 26), P.M("#c9a678", 0.9), -59.4, TB + 18, -8, 0, Math.PI / 2, 0);
+  for (let k = 0; k < 6; k++) add(P.rbox(1.2, 9 + (k % 3) * 3, 1.0, 0.3), P.M(["#c0392b", "#bfc4c8", "#2f6aa8", "#f2b632", "#3a3a3a", "#5fb04a"][k], 0.4, k % 2 ? 0.8 : 0.1), -58.5, TB + 18, -26 + k * 7, 0, 0, 0.1 * (k % 2 ? 1 : -1));
+  const R = P.rng(21), cols = ["#c0392b", "#2f6aa8", "#f2b632", "#5fb04a", "#e9dcc0", "#8a4ab0", "#e8672a"];
+  for (const y of [8, 20, 32]) { add(P.rbox(60, 1, 9, 0.1), P.M("#6a4a30", 0.7), 54.5, TB + y, 0, 0, Math.PI / 2, 0);
+    for (let k = 0; k < 11; k++) { const h = 4 + R() * 6, w = 2.5 + R() * 3; add(R() < 0.5 ? new THREE.CylinderGeometry(w / 2, w / 2, h, 16) : P.rbox(w, h, w, 0.2), P.M(cols[Math.floor(R() * cols.length)], 0.5), 53, TB + y + 0.5 + h / 2, -26 + k * 5.2 + R() * 1.5); } }
+  // closer clutter behind the model: book stack, thread spool, jar of brushes, scalpel
+  for (let i = 0; i < 4; i++) add(P.rbox(9 - i * 0.6, 1.6, 6.5 - i * 0.3, 0.2), P.M(["#7a2f2a", "#2f4a6a", "#d9c7a0", "#3f6a3a"][i], 0.7), 15, TB + 0.8 + i * 1.6, -15, 0, 0.2 * i - 0.3, 0);
+  add(new THREE.CylinderGeometry(1.4, 1.4, 3.2, 24), P.M("#3a7ad0", 0.6), 4, TB + 1.6, -17); add(new THREE.CylinderGeometry(1.9, 1.9, 0.4, 24), P.M("#d8c49a", 0.6), 4, TB + 0.2, -17); add(new THREE.CylinderGeometry(1.9, 1.9, 0.4, 24), P.M("#d8c49a", 0.6), 4, TB + 3.4, -17);
+  add(new THREE.CylinderGeometry(1.6, 1.4, 4, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: "#dfeff2", roughness: 0.05, transmission: 0, transparent: true, opacity: 0.35, side: THREE.DoubleSide }), -6, TB + 2, -16);
+  for (let k = 0; k < 5; k++) add(new THREE.CylinderGeometry(0.12, 0.12, 8, 8), P.M(["#9a6a3a", "#c0392b", "#2f6aa8", "#9a6a3a", "#f2b632"][k], 0.5), -6 + (k - 2) * 0.5, TB + 5, -16 + (k % 2) * 0.4, 0.15 * (k - 2) * 0.5, 0, 0.12 * (k - 2));
+  P.shadowAll(shop); walls.castShadow = walls.receiveShadow = false; table.castShadow = false; head.castShadow = false;
+  shop.traverse((o) => { if (o.isMesh && o.material) for (const m of [].concat(o.material)) if (!m.clippingPlanes?.length) { /* shop is never clipped */ } });
+  return { shop, plane };
 }

@@ -326,6 +326,11 @@ export function clockRoom({ S = 5.4, H = 11, dialY = 6.5, R = 3.5, seed = 91, lo
   pool.add(rbox(2 * S, 0.1, 2 * S, 0.01), MAT.wood("#6a4a30"), V(0, H + 0.05, 0));
   pool.add(rbox(2 * S + 2 * T, 0.4, 2 * S + 2 * T, 0.02), M("#55504a", 0.9), V(0, -3.9, 0));
   pool.build(g);
+  // floor plate around the stair hole (the plank loop leaves a square gap; seen from the open dollhouse front)
+  { const sq = new THREE.Shape(), h0 = 1.5; sq.moveTo(stair.x - h0, stair.z - h0); sq.lineTo(S, stair.z - h0); sq.lineTo(S, S); sq.lineTo(stair.x - h0, S); sq.closePath();
+    const ho = new THREE.Path(); ho.absarc(stair.x, stair.z, stair.r + 0.08, 0, PI * 2, true); sq.holes.push(ho);
+    const pg = new THREE.ExtrudeGeometry(sq, { depth: 0.08, bevelEnabled: false, curveSegments: 40 }); pg.rotateX(PI / 2);
+    const pl = mesh(g, pg, MAT.wood("#7a5236"), 0, 0, 0); pl.receiveShadow = true; pl.name = "stairPlate"; }
   // stair: helical steps going down through the hole, newel post, rail around the hole
   const stairG = new THREE.Group(); stairG.position.set(stair.x, 0, stair.z); g.add(stairG);
   mesh(stairG, new THREE.CylinderGeometry(0.09, 0.09, 4.4, 10), M("#3a3d44", 0.5, 0.6), 0, -1.9, 0);

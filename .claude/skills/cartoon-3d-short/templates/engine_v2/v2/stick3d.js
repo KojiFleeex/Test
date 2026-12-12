@@ -21,10 +21,16 @@ function limb(g, a, b, r, m) {
 export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, seed = 1 } = {}) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const line = new THREE.MeshStandardMaterial({ color: "#151517", roughness: 0.45 }), acc = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.55 });
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.5, 0.12, 48), new THREE.MeshStandardMaterial({ color: baseCol, roughness: 0.3, metalness: 0.05 })); base.position.y = 0.06; g.add(base);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.02, 8, 48), new THREE.MeshStandardMaterial({ color: "#e0b050", roughness: 0.3, metalness: 1 })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.12; g.add(rim);
+  const baseG = new THREE.Group(); g.add(baseG);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.5, 0.12, 48), new THREE.MeshStandardMaterial({ color: baseCol, roughness: 0.3, metalness: 0.05 })); base.position.y = 0.06; baseG.add(base);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.02, 8, 48), new THREE.MeshStandardMaterial({ color: "#e0b050", roughness: 0.3, metalness: 1 })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.12; baseG.add(rim);
+  g.userData.base = baseG;
   const hip = V(0, 0.98, 0), neck = V(0, 1.58, 0);
-  limb(body, hip, V(-0.19, 0.14, 0.02), 0.045, line); limb(body, hip, V(0.19, 0.14, -0.02), 0.045, line); limb(body, hip, neck, 0.05, line);
+  limb(body, hip, neck, 0.05, line);
+  // legs: hip + knee pivots (stand = slight splay; sit = thigh forward, shin down; feet = small ink pads)
+  const legs = [-1, 1].map((s) => { const hp = new THREE.Group(); hp.position.set(s * 0.03, 0.98, 0); body.add(hp); seg(hp, 0.43, 0.045, line);
+    const kn = new THREE.Group(); kn.position.y = -0.43; hp.add(kn); seg(kn, 0.43, 0.045, line);
+    const ft = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 6), line); ft.scale.set(0.8, 0.5, 1.4); ft.position.set(0, -0.43, 0.04); kn.add(ft); return { s, hp, kn }; });
   const arms = [-1, 1].map((s) => { const sh = new THREE.Group(); sh.position.set(s * 0.05, 1.5, 0); body.add(sh); seg(sh, 0.32, 0.04, line);
     const el = new THREE.Group(); el.position.y = -0.32; sh.add(el); seg(el, 0.3, 0.04, line);
     const tip = new THREE.Object3D(); tip.position.y = -0.33; el.add(tip); return { s, sh, el, tip }; });
@@ -45,6 +51,19 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
   const flat = new THREE.Mesh(P.rbox(0.13, 0.026, 0.02, 0.01), blk); flat.position.set(0, -0.1, 0.32); head.add(flat);
   const oh = new THREE.Mesh(new THREE.CircleGeometry(0.055, 20), new THREE.MeshBasicMaterial({ color: "#3a0c0c" })); oh.position.set(0, -0.12, 0.32); oh.scale.set(0.8, 1.25, 1); head.add(oh);
   const ohR = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.014, 6, 20), blk); ohR.position.copy(oh.position); ohR.scale.copy(oh.scale); head.add(ohR);
+  const arcs = [-1, 1].map((sd) => { const a = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.022, 6, 14, Math.PI), blk); a.position.set(sd * 0.11, 0.04, 0.315); head.add(a); return a; });
+  const skinM = sk.material, lids = [-1, 1].map((sd) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), skinM); l.position.set(sd * 0.11, 0.05, 0.3); l.rotation.x = 0.35; head.add(l);
+    const ln = new THREE.Mesh(P.rbox(0.13, 0.018, 0.02, 0.008), blk); ln.position.set(sd * 0.11, 0.05, 0.335); head.add(ln); return [l, ln]; });
+  const frown = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.017, 6, 16, Math.PI), blk); frown.position.set(0, -0.15, 0.31); head.add(frown);
+  const smirk = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 6, 16, Math.PI * 0.7), blk); smirk.position.set(0.04, -0.08, 0.315); smirk.rotation.z = Math.PI + 0.35; head.add(smirk);
+  const grin = new THREE.Mesh(new THREE.CircleGeometry(0.1, 24, Math.PI, Math.PI), new THREE.MeshBasicMaterial({ color: "#3a0c0c" })); grin.position.set(0, -0.06, 0.322); head.add(grin);
+  const tongue = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16, Math.PI, Math.PI), new THREE.MeshBasicMaterial({ color: "#e0606a" })); tongue.position.set(0, -0.13, 0.324); tongue.scale.y = 0.6; head.add(tongue);
+  const grinR = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.016, 6, 20, Math.PI), blk); grinR.position.copy(grin.position); grinR.rotation.z = Math.PI; head.add(grinR);
+  const grinTop = new THREE.Mesh(P.rbox(0.2, 0.02, 0.01, 0.005), blk); grinTop.position.set(0, -0.06, 0.324); head.add(grinTop);
+  const wavy = (() => { const pts = []; for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push(V((u - 0.5) * 0.17, 0.014 * Math.sin(u * Math.PI * 3), 0)); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.013, 5), blk); m.position.set(0, -0.11, 0.322); head.add(m); return m; })();
+  const sweat = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshStandardMaterial({ color: "#7fc8ff", roughness: 0.1, emissive: "#3a7ab0", emissiveIntensity: 0.4 })); sweat.scale.set(0.8, 1.3, 0.6); sweat.position.set(0.3, 0.12, 0.18); head.add(sweat);
+  const blush = [-1, 1].map((sd) => { const b = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), new THREE.MeshBasicMaterial({ color: "#ff8a8a", transparent: true, opacity: 0.7 })); b.position.set(sd * 0.19, -0.06, 0.29); b.rotation.y = sd * 0.45; b.scale.y = 0.6; head.add(b); return b; });
   const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.045, 8, 20), acc); scarf.rotation.x = Math.PI / 2; scarf.position.y = 1.6; body.add(scarf);
   const tail = new THREE.Mesh(P.rbox(0.09, 0.28, 0.04, 0.015), acc); tail.position.set(0.07, 1.45, 0.1); tail.rotation.z = 0.25; body.add(tail);
   if (hat === "top") { const hm = new THREE.MeshStandardMaterial({ color: "#1b1b20", roughness: 0.4 }); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.34, 24), hm); h.position.y = 0.42; head.add(h);
@@ -58,13 +77,21 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
   /** s = { arms: [[shoulder, elbow, fwd], [..]] (L, R; radians, 0 = hanging), talk 0-1, mouth "smile"|"talk"|"oh", brow -1..1 (−worried +angry), nod, lean } */
   g.userData.set = (t, s) => {
     for (const a of arms) { const [sa, ea, fw = 0] = s.arms[a.s < 0 ? 0 : 1]; a.sh.rotation.set(-fw, 0, a.s * sa); a.el.rotation.set(-fw * 0.5, 0, a.s * ea); }
-    const blink = ((t + seed * 0.83) % 3.3) < 0.1 ? 0.12 : 1; eyes.forEach((e) => (e.scale.y = blink * (s.mouth === "oh" ? 1.25 : 1)));
-    for (const { br, s: sd } of brows) { br.rotation.z = sd * (s.brow || 0) * 0.35 - sd * 0.06; br.position.y = 0.18 + (s.mouth === "oh" ? 0.04 : 0); }
+    const lg = s.legs || [[0, 0, 0.16], [0, 0, 0.16]];
+    for (const l of legs) { const [hf, kb, sp = 0.16] = lg[l.s < 0 ? 0 : 1]; l.hp.rotation.set(-hf, 0, l.s * sp); l.kn.rotation.set(kb, 0, -l.s * sp * 0.6); }
+    const eye = s.eyes || "open", blink = ((t + seed * 0.83) % 3.3) < 0.1 ? 0.12 : 1, wide = eye === "wide" ? 1.4 : 1;
+    eyes.forEach((e, i) => { e.visible = eye !== "happy"; e.scale.set(wide, blink * wide * (eye === "half" ? 0.8 : 1), 1); e.position.x = (i ? 1 : -1) * 0.11 + (s.eyeX || 0) * 0.04; });
+    arcs.forEach((a) => (a.visible = eye === "happy"));
+    lids.forEach(([l, ln]) => { l.visible = ln.visible = eye === "half"; });
+    for (const { br, s: sd } of brows) { br.rotation.z = sd * (s.brow || 0) * 0.35 - sd * 0.06; br.position.y = 0.18 + (eye === "wide" ? 0.06 : 0) + (s.brow || 0) * -0.015 + (s.browPop || 0) * 0.05; }
     const talk = s.mouth === "talk" ? 0.25 + 0.75 * Math.abs(Math.sin(t * 13 + seed)) * (0.6 + 0.4 * Math.sin(t * 3.1)) : 0;
     smile.visible = s.mouth === "smile"; flat.visible = s.mouth === "flat"; open.visible = ring.visible = s.mouth === "talk"; oh.visible = ohR.visible = s.mouth === "oh";
+    frown.visible = s.mouth === "frown"; smirk.visible = s.mouth === "smirk"; wavy.visible = s.mouth === "wavy"; grin.visible = tongue.visible = grinR.visible = grinTop.visible = s.mouth === "grin";
+    sweat.visible = !!s.sweat; if (s.sweat) sweat.position.y = 0.14 - ((t * 0.25) % 0.12);
+    blush.forEach((b) => (b.visible = !!s.blush));
     open.scale.y = ring.scale.y = 0.35 + talk;
-    head.rotation.set((s.nod || 0) + (s.mouth === "talk" ? 0.05 * Math.sin(t * 6.5) : 0), s.headYaw || 0, ((seed % 3) - 1) * 0.1 + 0.04 * Math.sin(t * 1.3 + seed));
-    body.rotation.z = (s.lean || 0); body.position.y = 0.012 * Math.sin(t * 2.2 + seed);
+    head.rotation.set((s.nod || 0) + (s.mouth === "talk" ? 0.07 * Math.sin(t * 6.5) : 0), s.headYaw || 0, ((seed % 3) - 1) * 0.1 + 0.04 * Math.sin(t * 1.3 + seed) + (s.tilt || 0));
+    body.rotation.set(s.leanF || 0, 0, s.lean || 0); body.position.y = 0.012 * Math.sin(t * 2.2 + seed);
   };
   g.userData.set(0, { arms: [[0.3, 0.2], [0.3, 0.2]], mouth: "smile" });
   return g;
@@ -88,11 +115,19 @@ const ARMS = {   // [[shoulder, elbow, forward] left, [..] right]; t-dependent o
   think: () => [[0.5, 1.5, 0.9], [0.4, 2.3, 0.8]],
   wave: (t) => [[0.3, 0.2], [2.3, 0.7 + 0.5 * Math.sin(t * 9)]],
   sit: () => [[0.55, 0.7, 0.5], [0.55, 0.7, 0.5]],
+  swing: () => [[2.75, -0.35, 0.2], [2.75, -0.35, 0.2]],                       // hands up on the swing chains
+  scratch: (t) => [[0.3, 0.25], [2.1, 2.3 + 0.18 * Math.sin(t * 14), 0.3]],    // scratches the back of the head
+  count: (t) => [[0.6, 1.6, 1.0], [0.55 + 0.1 * Math.sin(t * 5), 1.9, 1.1]],   // ticks points off on the other hand
+  beat: (t, sd) => [[0.45 + 0.25 * Math.abs(Math.sin(t * 4.2 + sd)), 1.2, 0.8], [0.45 + 0.25 * Math.abs(Math.sin(t * 4.2 + sd + 0.6)), 1.2, 0.8]],   // two-hand talk beats
+  clap: (t) => [[0.9, 1.5 + 0.25 * Math.max(0, Math.sin(t * 16)), 1.2], [0.9, 1.5 + 0.25 * Math.max(0, Math.sin(t * 16)), 1.2]],
+  tada: () => [[1.9, 0.15, 0.4], [1.9, 0.15, 0.4]],                             // "ta-da" presenting, arms out and up
   hips: () => [[0.75, 1.9, -0.3], [0.75, 1.9, -0.3]],
   holdup: () => [[2.4, 0.2], [2.4, 0.2]],
 };
-const MOUTH = { neutral: ["flat", 0], happy: ["smile", 0], smug: ["smile", 0.3], laugh: ["talk", 0], angry: ["flat", 0.8], determined: ["flat", 0.6],
-  scared: ["oh", -0.8], surprised: ["oh", -0.4], shocked: ["oh", -0.9], sad: ["flat", -0.7], deadpan: ["flat", 0.1], worried: ["flat", -0.6] };
+// emotion -> [mouth, brow, eyes, extras]   eyes: open | wide | half | happy (closed arcs)
+const MOUTH = { neutral: ["flat", 0, "open"], happy: ["grin", 0, "happy", { blush: 1 }], content: ["smile", 0, "open"], smug: ["smirk", 0.35, "half"], laugh: ["grin", -0.2, "happy", { blush: 1 }],
+  angry: ["frown", 0.9, "open"], determined: ["flat", 0.7, "open"], scared: ["wavy", -0.9, "wide", { sweat: 1 }], surprised: ["oh", -0.5, "wide"], shocked: ["oh", -1, "wide", { sweat: 1 }],
+  sad: ["frown", -0.7, "open"], deadpan: ["flat", 0.05, "half"], worried: ["wavy", -0.6, "open", { sweat: 1 }], curious: ["smirk", -0.4, "open"], proud: ["smile", 0.2, "happy", { blush: 1 }] };
 const HAT = { cap: "cap", conductor: "cap", hardhat: "cap", beanie: "beanie", tophat: "top", top: "top" };
 const BASES = ["#8a5a30", "#6a8a9a", "#9a6a3a", "#5a6a4a", "#7a4a5a", "#a07a4a"];
 
@@ -102,7 +137,7 @@ export class StickPuppet {
     const accent = spec.outfit?.color || spec.accent || "#d8432f";
     this.inner = stick({ accent, hat: HAT[spec.hat?.kind] || null, seed: this.seed, baseCol: BASES[this.seed % BASES.length] });
     this.object = new THREE.Group(); this.object.add(this.inner);
-    this.inner.scale.setScalar((spec.height || 1.7) / 2.15);
+    this.k0 = (spec.height || 1.7) / 2.15; this.inner.scale.setScalar(this.k0);
     this.camYaw = 0;
   }
   update(cam) { const d = new THREE.Vector3(); cam.getWorldPosition(d); this.object.getWorldPosition(this._w || (this._w = V())); this.camYaw = Math.atan2(d.x - this._w.x, d.z - this._w.z); }
@@ -111,19 +146,31 @@ export class StickPuppet {
     let arms = cur;
     if (s.prev) { const k = sm((t - (s.actionStart ?? 0)) / 0.25); if (k < 1) { const pr = (ARMS[s.prev.action] || ARMS.idle)(t, sd); arms = cur.map((a, i) => a.map((v, j) => (pr[i][j] ?? 0) + (v - (pr[i][j] ?? 0)) * k)); } }
     else { const k = sm((t - (s.actionStart ?? 0)) / 0.25); if (k < 1) { const pr = ARMS.idle(t, sd); arms = cur.map((a, i) => a.map((v, j) => (pr[i][j] ?? 0) + (v - (pr[i][j] ?? 0)) * k)); } }
-    let [mouth, brow] = MOUTH[s.emotion] || MOUTH.neutral;
-    if ((s.talk || 0) > 0.06 || act === "talk") mouth = "talk";
+    let [mouth, brow, eyes, ex = {}] = MOUTH[s.emotion] || MOUTH.neutral;
+    if ((s.talk || 0) > 0.06 || act === "talk") { mouth = "talk"; if (eyes === "happy") eyes = "open"; }
+    const since = t - (s.actionStart ?? -9);   // seconds since this action began (accents, pops)
     // heading: given -> use it; else 3/4 to the camera
     const yaw = s.heading ?? (this.camYaw + (sd % 2 ? 0.35 : -0.35)); this.object.rotation.y = yaw;
     let headYaw = 0;
     if (s.lookAtWorld) { const w = this.object.getWorldPosition(V()); headYaw = cl(Math.atan2(s.lookAtWorld.x - w.x, s.lookAtWorld.z - w.z) - yaw, -0.9, 0.9);
       while (headYaw > Math.PI) headYaw -= 2 * Math.PI; while (headYaw < -Math.PI) headYaw += 2 * Math.PI; headYaw = cl(headYaw, -0.9, 0.9); }
     else if (s.lookAt) headYaw = -0.5 * (s.lookAt.x || 0);
-    this.inner.userData.set(t, { arms, mouth, brow, headYaw, nod: s.lookAt ? -0.2 * (s.lookAt.y || 0) : 0, lean: act === "shock" ? -0.08 : 0 });
-    // game-piece locomotion: walking = little hops of the whole piece; cheering = jumps
-    this.inner.position.y = 0; this.inner.rotation.z = 0;
+    const sit = act === "sit" || act === "swing";
+    const legs = sit ? [[1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1], [1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1]]
+      : act === "shock" ? [[0, 0, 0.32], [0, 0, 0.32]] : act === "cheer" || act === "tada" ? [[0, 0, 0.26], [0, 0, 0.26]] : act === "think" || act === "scratch" ? [[0.1, -0.05, 0.08], [-0.05, 0.12, 0.2]] : undefined;
+    const pop = Math.exp(-Math.max(0, since) * 7) * (since >= 0 ? 1 : 0);   // decays over ~0.4 s after each new action
+    this.inner.userData.set(t, { arms, mouth, brow, eyes, ...ex, legs, headYaw, eyeX: cl(headYaw * 0.8, -1, 1),
+      nod: (s.lookAt ? -0.2 * (s.lookAt.y || 0) : 0) + (act === "think" ? -0.15 : act === "facepalm" ? 0.25 : act === "shock" ? -0.12 : 0),
+      tilt: act === "think" || act === "scratch" ? 0.22 : act === "shrug" ? 0.18 : 0, browPop: act === "shock" ? 1 : 0,
+      lean: act === "shock" ? -0.08 : 0, leanF: act === "talk" || act === "beat" ? 0.06 : act === "shock" ? -0.12 * pop - 0.04 : act === "facepalm" ? 0.1 : 0 });
+    // game-piece locomotion: walking = little hops of the whole piece; cheering = jumps; every new action = squash pop
+    this.inner.userData.base.visible = !sit;
+    this.inner.position.y = sit ? -0.95 * this.k0 : 0; this.inner.rotation.z = 0;
+    const sq = sit ? 0 : 0.14 * pop * Math.cos(since * 30); this.inner.scale.set(this.k0 * (1 - sq * 0.5), this.k0 * (1 + sq), this.k0 * (1 - sq * 0.5));
+    if (act === "shock" && !sit) this.inner.position.y += 0.35 * Math.max(0, Math.sin(Math.min(1, since / 0.35) * Math.PI)) * this.k0;
     if (act === "walk" || act === "run") { const ph = t * (act === "run" ? 11 : 8) + sd; this.inner.position.y = Math.abs(Math.sin(ph)) * 0.12; this.inner.rotation.z = 0.06 * Math.sin(ph); }
     if (act === "cheer") this.inner.position.y = Math.max(0, Math.sin((t - (s.actionStart ?? 0)) * 9 + sd)) * 0.18;
+    if (act === "tada" || act === "clap") this.inner.position.y = 0.06 * Math.max(0, Math.sin(since * 8));
   }
   anchor(which = "handA", out = V()) { this.object.updateMatrixWorld(true); return this.inner.userData.hands[which === "handB" ? 0 : 1].getWorldPosition(out); }
 }

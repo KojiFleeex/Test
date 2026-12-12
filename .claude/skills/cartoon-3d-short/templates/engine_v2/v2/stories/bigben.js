@@ -11,7 +11,7 @@ import { clockTower, clockRoom, STAIR_A0 } from "../clock.js";
 import { bridge, parliament, bus, lampStandard, swingSet, embankment } from "../city.js";
 import { snowfall, fireworks, flock, flash, water, label } from "../fx.js";
 import { giantHand } from "../hand.js";
-import { buildTabletop, dioramaLook, tiltShift, makePenny, pennyDrop } from "../tabletop.js";
+import { buildTabletop, dioramaLook, tiltShift, makePenny, pennyDrop, dollhouse } from "../tabletop.js";
 
 export const frames = 1862, fps = 30, preset = "golden";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -132,8 +132,9 @@ export async function build({ scene, look, camera }) {
   // Plinth = clip box around the action; sides show the terrain profile as earth strata (river channel filled with
   // resin), the model stands on a workshop table; everything beyond is a dim workshop (no sky).
   const DIO = !!globalThis.__DIO, DX0 = -105, DX1 = 125, DZ0 = -75, DZ1 = 255, DT = -13;
+  let TT = null;
   if (DIO) { ridges.visible = false;
-    buildTabletop(scene, { clipRoot: world, heightAt: ter.heightAt, bounds: [DX0, DX1, DZ0, DZ1], tableY: DT,
+    TT = buildTabletop(scene, { clipRoot: world, heightAt: ter.heightAt, bounds: [DX0, DX1, DZ0, DZ1], tableY: DT,
       resin: [DX0, DX1].map((x) => ({ axis: "x", at: x, from: DZ0, to: DZ1, y0: -7.7, y1: -3.5 })) }); }
   // ending gag ("kept by pocket change"): a real-size penny drops onto the table next to the model. The maker's hand
   // that lays it down is optional (?hand=1) - the user preferred the short WITHOUT the hand (2026-12-12).
@@ -145,6 +146,9 @@ export async function build({ scene, look, camera }) {
   // ================================================================ INSIDE (clock room at dial height)
   const room = clockRoom({ look }); room.position.set(0, IY, 0); scene.add(room);
   const RU = room.userData, pend = RU.pendulum.userData;
+  // diorama: the clock room is a DOLLHOUSE cut-away (slanted cut, foam edges, giant workshop over the cut)
+  const DH = DIO ? dollhouse(room, { keep: [RU.movement, RU.pendulum], open: [0],   // front (+Z, behind the camera) open
+    hide: (o) => (o.geometry?.type === "CylinderGeometry" && o.geometry.parameters.radiusTop === 0.008) || (o.geometry?.type === "ConeGeometry" && o.geometry.parameters.radius === 0.28) }) : null;
   pend.setCoins(5);
   const plusLabels = [0, 1, 2].map((i) => { const l = label("+0.4 s / day", { h: 0.13 }); room.add(l); l.visible = false; return l; });
   const qLabel = label("?", { h: 0.36, color: "#ffffff" }); room.add(qLabel); qLabel.visible = false;
@@ -212,10 +216,10 @@ export async function build({ scene, look, camera }) {
     [66, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
     [86, S(I(0.6, 2.65, 1.35), I(0, 2.16, 0.15), 44), "outCubic"],
     [112, S(I(1.0, 2.3, 2.3), I(0, 1.75, 0.15), 46), "inOutSine"],
-    [168, S(I(-4.4, 1.55, 4.6), I(2.4, 4.4, -0.6), 54), "inOutSine"],
-    [182, creep(S(I(-4.4, 1.55, 4.6), I(2.4, 4.4, -0.6), 54), 168, 0.25)],
-    [204, S(I(1.4, 0.95, 1.9), I(3.95, 0.7, 3.8), 46), "outExpo"],
-    [242, S(I(1.5, 0.9, 1.7), I(3.9, 0.9, 3.6), 46), "linear"],
+    [146, S(I(5.0, 12.5, 23), I(0.2, 3.0, -1.0), 42), "inOutSine"],   // DIO: pull out of the open front = dollhouse wide
+    [166, S(I(4.3, 12.0, 21.8), I(0.2, 3.0, -1.0), 41), "linear"],
+    [204, S(I(0.9, 1.5, 8.0), I(3.8, 0.9, 3.7), 44), "inOutSine"],   // DIO: Tom climbs up, seen through the open front
+    [242, S(I(1.2, 1.3, 7.4), I(3.8, 0.9, 3.7), 43), "linear"],
     [262, S(I(2.7, 0.55, 4.5), I(0.6, 3.4, -1.0), 50), "outExpo"],
     [305, S(I(2.6, 0.62, 4.3), I(0.8, 3.1, -1.0), 50), "linear"],
     [314, S(I(2.85, 1.65, 4.35), I(1.55, 1.45, 2.05), 46), "outExpo"],
@@ -225,8 +229,8 @@ export async function build({ scene, look, camera }) {
     [440, S(I(2.4, 7.2, 2.4), I(0, 4.4, -1.6), 48), "inOutSine", 0.5],
     [462, S(I(-0.9, 4.25, 0.75), I(-1.2, 4.02, -0.65), 40), "outExpo", 0.8],
     [487, S(I(-0.95, 4.2, 0.6), I(-1.2, 4.02, -0.65), 38), "linear"],
-    [505, S(I(1.6, 7.2, 2.4), I(0.3, 3.7, -1.6), 50), "outExpo"],
-    [568, S(I(0.9, 7.0, 1.9), I(0.3, 3.7, -1.6), 46), "linear"],
+    [505, S(I(6.0, 12.8, 22), I(0, 3.2, -1.4), 42), "outExpo"],
+    [568, S(I(4.8, 12.2, 20.6), I(0, 3.2, -1.4), 40), "linear"],
     [600, S(I(1.9, 3.4, 3.0), I(0, 3.6, 0.15), 48), "inOutSine"],
     [630, S(I(1.9, 1.9, 3.2), I(0, 1.4, 0.15), 48), "inOutSine"],
     [650, S(I(3.2, 0.85, 2.5), I(0.2, 1.25, 0.15), 50), "outExpo"],
@@ -345,12 +349,12 @@ export async function build({ scene, look, camera }) {
     afterLook(f) {
       // interior: beams through the sunlit dial, dial backs glow, lamps
       const t = f / fps;
-      if (insideAt(f)) { const day = f < 978 ? 1 : f >= 1690 ? 1.25 : 0.4; RU.updateBeams(look.sunDir(), day, t); RU.beams.forEach((b) => b.material.uniforms.uC.value.set(f >= 1260 && f < 1690 ? "#9fb8ff" : f >= 1690 ? "#ffb070" : "#ffd9a0")); }
+      if (insideAt(f)) { const day = f < 978 ? 1 : f >= 1690 ? 1.25 : 0.4; RU.updateBeams(look.sunDir(), day, t); if (DH) RU.beams[0].visible = false; RU.beams.forEach((b) => b.material.uniforms.uC.value.set(f >= 1260 && f < 1690 ? "#9fb8ff" : f >= 1690 ? "#ffb070" : "#ffd9a0")); }
     },
     update(f, cm) {
       const t = f / fps, inside = insideAt(f), sd = look.sunDir(), nk = nightK(f);
       handAt(f, cm);
-      tVis(world, !inside); tVis(T, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
+      tVis(world, !inside); tVis(T, !inside); if (TT) tVis(TT.group, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
       fl.userData.update(cm, flashAt(f));
       // ---- outside
       if (!inside) {
@@ -414,17 +418,21 @@ export async function build({ scene, look, camera }) {
           const L = (x, y, z) => IV(x, y, z);
           let act = "idle", emo = "neutral", st = 0, look_ = undefined, prev, talk = 0, head = tp[3] ?? undefined;
           if (tp[4]) { act = "walk"; st = 182 / 30; }
-          else if (f < 309) { act = "hold"; emo = "neutral"; st = 268 / 30; }
+          else if (f < 309) { act = "hold"; emo = f < 284 ? "neutral" : "worried"; st = 268 / 30; }
           else if (f < 337) { act = "shock"; emo = "shocked"; st = 309 / 30; prev = { action: "hold", actionStart: 268 / 30 }; }
-          else if (f < 387) { act = "facepalm"; emo = "scared"; st = 337 / 30; talk = talkAt(f); }
-          else if (f < 586) { act = "think"; emo = "neutral"; st = 395 / 30; look_ = L(0, 4.4, -1.6); }
-          else if (f < 656) { act = "shrug"; emo = "happy"; st = 616 / 30; look_ = L(0, 1.3, 0.15); }
+          else if (f < 387) { act = "facepalm"; emo = "worried"; st = 337 / 30; talk = talkAt(f); }
+          else if (f < 440) { act = "hips"; emo = "determined"; st = 389 / 30; prev = { action: "facepalm", actionStart: 337 / 30 }; look_ = L(0, 4.4, -1.6); }   // "serious business"
+          else if (f < 505) { act = "scratch"; emo = "curious"; st = 440 / 30; prev = { action: "hips", actionStart: 389 / 30 }; look_ = L(0, 4.4, -1.6); }
+          else if (f < 586) { act = "hips"; emo = "proud"; st = 505 / 30; prev = { action: "scratch", actionStart: 440 / 30 }; look_ = L(0, 3.4, -1.6); }
+          else if (f < 616) { act = "idle"; emo = "content"; st = 586 / 30; look_ = L(0, 1.3, 0.15); }
+          else if (f < 656) { act = "tada"; emo = "happy"; st = 616 / 30; look_ = L(0, 1.3, 0.15); }   // "four metres ... 300 kilos"
           else if (f < 763) { act = f < 733 ? "idle" : "hold"; emo = f < 733 ? "neutral" : "happy"; st = f < 733 ? 700 / 30 : 733 / 30; head = lerp(-Math.PI / 2 - 0.15, 0.2, sm(726, 748, f)); }
           else if (f < 864) { act = "idle"; emo = "deadpan"; st = 763 / 30; look_ = L(-2.45, 1.75, 1.3); head = lerp(0.2, Math.atan2(1.3, -0.25), sm(763, 780, f)); }
-          else if (f < 979) { act = f < 932 ? "talk" : "hold"; emo = "smug"; st = f < 932 ? 864 / 30 : 932 / 30; talk = f < 975 ? talkAt(f) : 0; look_ = L(-2.45, 1.75, 1.3); head = lerp(0.2, Math.atan2(1.3, -0.25), sm(763, 780, f)); }
-          else if (f < 1696) { act = "think"; emo = "neutral"; st = 1600 / 30; look_ = L(0, 2.2, 0.15); }
-          else if (f < 1760) { act = "push"; emo = "determined"; st = 1700 / 30; look_ = L(0, 2.2, 0.15); }
-          else { act = "cheer"; emo = "happy"; st = 1766 / 30; }
+          else if (f < 979) { act = f < 898 ? "talk" : f < 932 ? "beat" : "hold"; emo = "smug"; st = f < 898 ? 864 / 30 : f < 932 ? 898 / 30 : 932 / 30; prev = f < 898 ? undefined : f < 932 ? { action: "talk", actionStart: 864 / 30 } : { action: "beat", actionStart: 898 / 30 }; talk = f < 975 ? talkAt(f) : 0; look_ = L(-2.45, 1.75, 1.3); head = lerp(0.2, Math.atan2(1.3, -0.25), sm(763, 780, f)); }
+          else if (f < 1696) { act = "think"; emo = "curious"; st = 1600 / 30; look_ = L(0, 2.2, 0.15); }
+          else if (f < 1744) { act = "push"; emo = "determined"; st = 1700 / 30; look_ = L(0, 2.2, 0.15); }
+          else if (f < 1762) { act = "hips"; emo = "proud"; st = 1744 / 30; prev = { action: "push", actionStart: 1700 / 30 }; look_ = L(0, 2.2, 0.15); }
+          else { act = "cheer"; emo = "laugh"; st = 1766 / 30; }
           tom.pose(t, { action: act, emotion: emo, actionStart: st, prev, talk, lookAtWorld: look_, heading: head, speed: 1.3, dist: tp[5] ?? (f - 182) * 0.035 });
           if (f >= 262 && f < 340) holdIn(watch, tom, "handA", cm, 0.02);
           if (f >= 740 && f < 979) { holdIn(coin, tom, "handA", cm, 0.04); coin.material.emissiveIntensity = f >= 745 && f < 760 ? 1.5 * Math.sin((f - 745) / 15 * Math.PI) : 0; }
@@ -435,10 +443,11 @@ export async function build({ scene, look, camera }) {
           show(appr, ax, IY, az);
           let act = "idle", emo = "neutral", st = 763 / 30, prev, look_;
           if (f < 805) { act = "shock"; emo = "surprised"; st = 765 / 30; }
-          else if (f < 864) { act = f < 836 ? "point" : "talk"; emo = "smug"; st = f < 836 ? 808 / 30 : 836 / 30; prev = f < 836 ? { action: "shock", actionStart: 765 / 30 } : { action: "point", actionStart: 808 / 30 }; }
-          else if (f < 979) { act = f < 905 ? "shrug" : "idle"; emo = f < 932 ? "surprised" : "neutral"; st = f < 905 ? 866 / 30 : 905 / 30; }
-          else if (f < 1766) { act = "think"; emo = "neutral"; st = 1600 / 30; look_ = IV(0, 2.2, 0.15); }
-          else { act = "cheer"; emo = "happy"; st = 1770 / 30; }
+          else if (f < 864) { act = f < 836 ? "point" : "beat"; emo = f < 836 ? "curious" : "smug"; st = f < 836 ? 808 / 30 : 836 / 30; prev = f < 836 ? { action: "shock", actionStart: 765 / 30 } : { action: "point", actionStart: 808 / 30 }; }
+          else if (f < 979) { act = f < 905 ? "shrug" : f < 932 ? "idle" : "scratch"; emo = f < 905 ? "surprised" : f < 932 ? "neutral" : "worried"; st = f < 905 ? 866 / 30 : f < 932 ? 905 / 30 : 934 / 30; }
+          else if (f < 1744) { act = "think"; emo = "curious"; st = 1600 / 30; look_ = IV(0, 2.2, 0.15); }
+          else if (f < 1766) { act = "clap"; emo = "happy"; st = 1746 / 30; prev = { action: "think", actionStart: 1600 / 30 }; }
+          else { act = "cheer"; emo = "laugh"; st = 1770 / 30; }
           appr.pose(t, { action: act, emotion: emo, actionStart: st, prev, talk: f >= 763 && f < 864 ? talkAt(f) : 0, lookAtWorld: look_ || (f < 979 ? IV(-3.75, 1.6, 1.55) : undefined), heading: f < 979 ? Math.atan2(-1.3, 0.25) : undefined });
         }
       } else {
@@ -448,7 +457,7 @@ export async function build({ scene, look, camera }) {
           crowd.forEach((p, i) => {
             const [x, z] = spots[i]; show(p, x, 1.0, z);
             const ph = f < 1189 ? 0 : f < 1214 ? 1 : f < 1235 ? 2 : 3;
-            const act = ["idle", "cheer", "hold", "shrug"][ph], emo = ["neutral", "happy", "surprised", "deadpan"][ph], st = [1180, 1190 + i * 2, 1214 + i * 2, 1235 + i][ph] / 30;
+            const act = ["idle", "cheer", "hold", i % 2 ? "shrug" : "facepalm"][ph], emo = ["content", "laugh", "worried", i % 3 ? "deadpan" : "sad"][ph], st = [1180, 1190 + i * 2, 1214 + i * 2, 1235 + i][ph] / 30;
             p.pose(t, { action: act, emotion: emo, actionStart: st, heading: ph === 1 ? 0.0 + (i % 3 - 1) * 0.3 : ph === 2 ? Math.PI * 0.95 + (i % 2 ? 0.25 : -0.25) : Math.PI + (i % 3 - 1) * 0.35, lookAt: { x: 0, y: ph === 1 ? 0.9 : 0.3 } });
           });
         }
@@ -456,7 +465,7 @@ export async function build({ scene, look, camera }) {
         if (f >= 1366 && f < 1468) {
           const aL = 0.55 * Math.sin((t - 45.5) * 2 * Math.PI / 3.5), aS = 0.55 * Math.sin((t - 45.5) * 2 * Math.PI / 2.4);
           swLong.userData.setAngle(0, aL); swShort.userData.setAngle(0, aS);
-          [[kids[0], swLong], [kids[1], swShort]].forEach(([k, sw]) => { k.object.visible = true; k.object.position.set(0, -(sw.userData.h - 0.45) - 0.05, 0); k.update(cm, sd); k.pose(t, { action: "sit", emotion: "happy", actionStart: 45.5, heading: Math.PI / 2 + 0.25, lookAt: { x: 0.6, y: 0 } }); k.object.position.y = -(sw.userData.h - 0.45) - 0.05; });
+          [[kids[0], swLong], [kids[1], swShort]].forEach(([k, sw]) => { k.object.visible = true; k.object.position.set(0, -(sw.userData.h - 0.45) + 0.03, 0); k.update(cm, sd); k.pose(t, { action: "swing", emotion: k === kids[0] ? "laugh" : "happy", actionStart: 45.5, swingPeriod: sw === swLong ? 3.5 : 2.4, heading: Math.PI / 2 + 0.7, lookAt: { x: 0.6, y: 0 } }); });
         }
         // morning / dawn commuters on the bridge pavement (tiny in the wides, but alive)
         if (f >= 1786) { crowd.slice(0, 4).forEach((p, i) => { const z = 40 + i * 9 + (f - 1786) * 0.04 * (i % 2 ? 1 : -1); show(p, 33.4 + (i % 2) * 0.8, 1.0, z); p.pose(t, { action: f >= 1830 && i < 2 ? "hold" : "walk", emotion: "happy", actionStart: f >= 1830 ? 1830 / 30 : 0, speed: 1.2, dist: f * 0.04, heading: i % 2 ? 0 : Math.PI }); }); }

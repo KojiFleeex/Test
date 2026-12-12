@@ -176,3 +176,23 @@ Format pro Eintrag:
 - Offen (nächster Chat): Innenraum (Großteil des Shorts) liest sich noch nicht als Modell -> Puppenhaus-Schnitt
   (offene Wand, Tisch/Werkstatt dahinter sichtbar), stärkerer Tilt-Shift innen; Sitzen/Schaukel ohne Sockel;
   mehr Mimik/Gesten; danach Final in 2K.
+
+## 2026-12-12 (2) – DIORAMA verbessert: Puppenhaus-Innenraum, sitzende Figuren, Mimik
+- Innenraum = Puppenhaus (`dollhouse()` in `tabletop.js`): Vorderwand weg, EINE schräge Clip-Ebene schneidet Wände/Decke/
+  Zifferblätter (hinten links voll hoch, vorne rechts kniehoch), Schnittflächen als Schaumstoffplatte (BackSide-Zwilling in
+  Creme), Sockelbrett + grüne Schneidematte, Riesen-Werkstatt 1:20 (Tasse, Schreibtischlampe, Bleistift, Lineal, Bücher,
+  Regale, helles Fenster direkt hinter dem Modell = Gegenlicht).
+- Erkenntnis: Ein Schnitt allein bringt nichts, wenn die Kamera nur nah und tief im Raum ist (Bildoberkante trifft die
+  Wand bei 2-3 m). Erst 2-3 Kamera-Keys VOR der offenen Front (hoch, ~22 m zurück, fov 40-42) und ein Treppen-Shot durch
+  die offene Front verkaufen das Puppenhaus. Dazwischen Kamera nie seitlich außen um die Wand führen (zeigt Regale/Wand-
+  Rückseite = Chaos).
+- Fallen: `new THREE.Plane(n, c)` speichert eine REFERENZ auf n -> nach `.normalize()` ist n.length() 1, Konstante falsch
+  (Schnitt lag über dem Raum, kein Fehler sichtbar). Gecachte Materialien (`P.M`) sind mit dem Außen-Turm geteilt ->
+  für Clipping klonen; animierte Materialien (dial glass) auf den Klon umhängen. Lampenkabel enden am Schnitt in der Luft
+  -> Hängelampen im Puppenhaus ausblenden. Offene Front zeigt Lücken, die vorher nie im Bild waren (Treppenloch-Rechteck).
+- Figuren: Beine mit Hüft-/Kniegelenk, `sit`/`swing` ohne Sockel auf dem Sitz (Origin = Sitzoberkante, Beine pendeln
+  mit). Mimik: Augen open/wide/half/happy, Münder grin/smirk/frown/wavy, Schweißtropfen, Wangenröte; Squash-Pop bei jeder
+  neuen Aktion, Schock = Sprung; neue Gesten scratch/count/beat/clap/tada. Gesten auf die Wörter gelegt (serious business =
+  hips, 4 m/300 kg = tada, Ende = laugh/clap).
+- Offen: Nacht-Innenraum ohne Außenblick; Schaukel-Kinder liegen in der Unschärfe.
+
