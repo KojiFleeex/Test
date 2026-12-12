@@ -22,7 +22,8 @@ v1 (`templates/bridge/`, toon + ink) stays available for the flat "storybook" lo
 
 Rules that still apply (user):
 - English voice, one steady tone; jokes are researched real facts; captions ON since 2026-12-12 (user asked: word-by-word like the refs, captions.py).
-- Mix: music +3 dB, SFX -6 dB, voice unchanged. Final 2K vertical 1440x2560 (`--scale 1.3333`).
+- Background music: ONLY the approved tracks in `references/MUSIC.md` ("Unsere Tracks": soft, curious Pixabay tracks, no credit needed).
+- Mix: music QUIET in the background (user 2026-12-12): integrated ~16 LU under the voice, extra -3 dB duck on words; SFX -6 dB, voice unchanged. Final 2K vertical 1440x2560 (`--scale 1.3333`).
 - Story, characters and voice are always OUR OWN. Reference videos are private study material: never upload them,
   never copy their scripts/characters/shots, never say a channel name in voice-over or description.
 - Save after every step. "Just do it" once the script is approved.
