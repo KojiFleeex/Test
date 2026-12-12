@@ -282,10 +282,12 @@ export async function build({ scene, look, camera }) {
   const oldSword = sword(); oldSword.position.set(12.5, 0.55, 20.5); oldSword.rotation.set(0.15, 0.4, Math.PI - 0.1); scene.add(oldSword);
   // lamps (night): pit lantern + post lantern by the sponge
   const lamps = [];
+  let fgLantern = null;
   const lampAt = (pos, color = "#ffb45e", I = 30, d = 14) => { const l = look.addLamp(scene, pos, color, I, d, 0.1); const bulb = scene.children[scene.children.length - 1]; lamps.push({ l, bulb, I }); return l; };
   { const ln = P.lantern({}); ln.position.set(-2.2, -PIT.d, 11.6); scene.add(ln); lampAt(V(-2.2, -PIT.d + 0.55, 11.6), "#ffb45e", 22, 9);
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 8), P.M("#5a3d28", 0.8)); post.position.set(8.6, 1.2, 15.2); P.shadowAll(post); scene.add(post);
     const ln2 = P.lantern({}); ln2.position.set(8.6, 2.4, 15.2); scene.add(ln2); lampAt(V(8.6, 2.95, 15.2), "#ffb45e", 40, 16);
+    { const fl = P.lantern({ size: 1.3 }); fl.position.set(5.9, 0, 18.4); scene.add(fl); lampAt(V(5.9, 0.7, 18.4), "#ffb45e", 16, 6); fgLantern = fl; }
     for (const [x, z] of [[12.6, 17.2], [5.6, 22.4]]) { const ln = P.lantern({ size: 0.9 }); ln.position.set(x, 0, z); scene.add(ln); lampAt(V(x, 0.5, z), "#ffb45e", 18, 7); } }
 
   const pitFill = new THREE.PointLight("#fff3e2", 0, 16, 1.4); pitFill.position.set(0.5, -1.2, 12.4); scene.add(pitFill);
@@ -417,7 +419,7 @@ export async function build({ scene, look, camera }) {
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 0.95, intensity: 0.6 }, godrays: 0.55,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
-    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.0, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.3, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.95, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
+    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.0, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.3, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.95, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0007, skyTop: "#1d4cae", skyMid: "#78a9e6", grade: { ...GOLDX.grade, contrast: 1.2, sat: 1.24 } }]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -486,6 +488,7 @@ export async function build({ scene, look, camera }) {
       // drill + soil pile (1990s)
       const dig = sm(1745, 1880, f); soil.scale.set(0.6 + 0.9 * dig, 0.3 + 0.6 * dig, 0.6 + 0.9 * dig);
       rig.userData.tube.rotation.y = f * 0.6;
+      fgLantern.visible = f >= 1400 && f < 1560;
       rig.visible = lead.visible = soil.visible = f >= 1640; oldSword.visible = f >= 1640;
       // fallen tower + sheep only exist as the "what if" (keeps later wides clean)
       fallenHold.visible = f < 300;
@@ -562,7 +565,7 @@ export async function build({ scene, look, camera }) {
         else {
           const up = sm(1436, 1452, f), squash = 1 - 0.38 * sq, wx = lerp(7.4, 6.3, sm(1422, 1438, f));
           show(k, wx, up * 0.95 * squash, lerp(18.2, 16.6, sm(1422, 1446, f)));
-          k.pose(t, { action: f < 1436 ? "walk" : f < 1452 ? "climb" : f < 1470 ? "idle" : f < 1500 ? "cheer" : f < 1524 ? "shrug" : "wave", emotion: f < 1470 ? "neutral" : f < 1500 ? "surprised" : "happy", speed: 1, dist: (f - 1422) * 0.04, heading: f < 1436 ? -2.4 : -2.4 + 2.75 * sm(1436, 1452, f), actionStart: f < 1436 ? 1422 / 30 : f < 1452 ? 1436 / 30 : f < 1470 ? 1452 / 30 : 1470 / 30, lookAt: { x: 0, y: -0.5 } });
+          k.pose(t, { action: f < 1436 ? "walk" : f < 1452 ? "climb" : f < 1470 ? "idle" : f < 1500 ? "cheer" : f < 1524 ? "shrug" : "wave", emotion: f < 1470 ? "neutral" : f < 1500 ? "surprised" : "happy", speed: 1, dist: (f - 1422) * 0.04, heading: f < 1436 ? -2.4 : -2.4 + 2.75 * sm(1436, 1452, f), actionStart: f < 1436 ? 1422 / 30 : f < 1452 ? 1436 / 30 : f < 1470 ? 1452 / 30 : f < 1500 ? 1470 / 30 : f < 1524 ? 1500 / 30 : 1524 / 30, lookAt: { x: 0, y: f < 1470 || (f >= 1500 && f < 1512) ? -0.6 : 0.2 } });
         }
       }
       // engineers (1990-2001)
