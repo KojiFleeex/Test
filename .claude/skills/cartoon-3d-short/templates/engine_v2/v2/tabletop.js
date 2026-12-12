@@ -47,7 +47,7 @@ export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, 
     if (r.axis === "x") { m.rotation.y = Math.PI / 2; m.position.set(r.at + Math.sign(r.at) * -0.05, (r.y0 + r.y1) / 2, (r.from + r.to) / 2); }
     else m.position.set((r.from + r.to) / 2, (r.y0 + r.y1) / 2, r.at + Math.sign(r.at) * -0.05);
     g.add(m); }
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55 })); table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, color: "#e6dedb" })); /* v5: tint, the shared grade made it orange */ table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
   const shop = new THREE.Mesh(new THREE.BoxGeometry(3400, 1800, 3400), new THREE.MeshStandardMaterial({ color: "#3a2e26", roughness: 0.9, side: THREE.BackSide })); shop.position.y = tableY + 880; shop.userData.noShadow = true; g.add(shop);
   const win = new THREE.Mesh(new THREE.PlaneGeometry(900, 620), new THREE.MeshBasicMaterial({ color: new THREE.Color("#cfe2ff").multiplyScalar(2.0) })); win.position.set(-300, tableY + 650, -1695); win.userData.noShadow = true; g.add(win);
   const R = P.rng(12); for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(P.rbox(60 + R() * 90, 80 + R() * 220, 60 + R() * 70, 5), P.M(["#6a2f24", "#2f4a5a", "#c9a24a", "#4a3a2a", "#e0d6c0"][i % 5], 0.7)); b.position.set(-500 + i * 110, tableY + 60, -900 - R() * 200); g.add(b); }
@@ -62,14 +62,15 @@ export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, 
  *  instead of blue sky (blue env turned the table purple at dawn), neutral grade (golden grades turned it all red). */
 export function dioramaLook(L, inside = false) {
   const night = L.preset === "night";
-  const warm = night || inside ? {} : { skyTop: "#a7a6a2", skyMid: "#c9bfae", skyHor: "#e6dccb", ground: "#5a4a3a", sunColor: "#ffe9cc",
-    grade: { sat: 1.06, contrast: 1.1, lift: [0, 0, 0.01], gain: [1.0, 1.0, 1.0], warmHi: 0.02, coolLo: 0.05 } };
-  // v4 (user: "color grading + Licht wie auf den Referenzbildern"): dollhouse interior by day = clean, saturated, cool
-  // sky-blue fill from the workshop window + warm key; crisper contrast, cool shadows, less haze/bloom, neutral whites.
+  // v5: ONE grade for every diorama shot (day/dusk/night, inside/outside) - only exposure + light colour change per beat.
+  // Clean, saturated, crisp contrast, cool shadows, neutral whites (v4 interior grade, which the user liked).
+  const GR = { sat: 1.15, contrast: 1.15, lift: [0.0, 0.004, 0.022], gain: [1.0, 1.0, 1.01], warmHi: 0.03, coolLo: 0.2 };
+  const warm = night || inside ? {} : { skyTop: "#a7a6a2", skyMid: "#c9bfae", skyHor: "#e6dccb", ground: "#5a4a3a", sunColor: "#ffe9cc", bloom: { threshold: 1.1, intensity: 0.3 } };
+  // dollhouse interior by day = cool sky-blue fill from the workshop window + warm key
   const room = inside && L.preset === "interior" ? { skyTop: "#6f9fe0", skyMid: "#a9c8f0", skyHor: "#e8eef4", ground: "#9a7a5a", envI: 0.6, exposure: 1.24, sunI: 7.5,
-    bloom: { threshold: 1.1, intensity: 0.3 }, grade: { sat: 1.16, contrast: 1.16, lift: [0.0, 0.006, 0.03], gain: [1.0, 1.0, 1.01], warmHi: 0.03, coolLo: 0.24 } } : {};
-  const nightIn = inside && night ? { grade: { sat: 1.12, contrast: 1.14, lift: [0, 0.004, 0.03], gain: [0.98, 1.0, 1.03], warmHi: 0.04, coolLo: 0.2 } } : {};
-  return { ...L, over: { ...(L.over || {}), fogDensity: 0, godrays: 0, ...warm, ...room, ...nightIn } };
+    bloom: { threshold: 1.1, intensity: 0.3 } } : {};
+  const nightG = night ? { grade: { ...GR, gain: inside ? [0.97, 1.0, 1.03] : [0.92, 0.98, 1.1] } } : { grade: GR };   // outside night keeps a moonlit blue
+  return { ...L, over: { ...(L.over || {}), fogDensity: 0, godrays: 0, ...warm, ...room, ...nightG } };
 }
 
 /** tilt-shift: focus on the look point, narrow band. Outside the band is ~9 % of the distance (bokeh 5.5); interiors
@@ -161,7 +162,7 @@ export function dollhouse(room, { y0 = 5.2, ax = 0.3, az = -0.55, S = 5.4, keep 
   add(new THREE.SphereGeometry(1.2, 20, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff1d0").multiplyScalar(3) }), -6.2, TB + 18.8, -6.2);
   const lampL = new THREE.PointLight("#ffd7a0", 0, 60, 1.4); lampL.position.set(-6, TB + 18, -6); shop.add(lampL); shop.userData.lamp = lampL;
   // the human-size room around the table: walls, bright window, shelves with jars and boxes
-  const walls = add(new THREE.BoxGeometry(120, 90, 120), new THREE.MeshStandardMaterial({ color: "#b59a7c", roughness: 0.95, side: THREE.BackSide, emissive: "#3a2a1c", emissiveIntensity: 0.6 }), 0, TB + 30, 0);
+  const walls = add(new THREE.BoxGeometry(120, 90, 120), new THREE.MeshStandardMaterial({ color: "#b59a7c", roughness: 0.95, side: THREE.BackSide, emissive: "#3a2a1c", emissiveIntensity: 0.3 }), 0, TB + 30, 0);   // v5: .6 -> .3, wides had milky darks
   walls.userData.noShadow = true;
   // big bright window right behind the model (back light through the cut) + bars
   add(new THREE.PlaneGeometry(64, 34), new THREE.MeshBasicMaterial({ color: new THREE.Color("#e4efff").multiplyScalar(2.4) }), 4, TB + 24, -59.4);

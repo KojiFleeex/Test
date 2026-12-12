@@ -110,16 +110,16 @@ sfx = np.zeros((2, N)); r = rng(11)
 def ev(x, f, g=0.0, p=0.0):
     x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x
     place(sfx, x * dbg(g), fr(f))
-for f, g in [(46, -6), (146, -7), (176, -8), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
+for f, g in [(24, -8), (46, -6), (146, -7), (176, -8), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
     ev(widen(G.whoosh(0.9, r, peak=0.18, tail=0.3), r), f - 3, g)
 nrm = lambda x: x / (np.max(np.abs(x)) + 1e-9)
-for s, d0, sp in [(66, 36, 14), (1260, 1243, 9), (1468, 1451, 9)]:   # ENTER: the dial swings open like a watch lid, warm glow + gears, dive in
+for s, d0, sp in [(66, 36, 14), (1260, 1243, 9), (1468, 1451, 9)]:   # ENTER (v5): the whole clock front swings open like a watch lid, room inside, dive in
     ev(G.latch(r), d0 - 1, -6, 0.1); ev(nrm(G.hinge(r, 0.3 + 0.02 * sp)), d0, -10, -0.2)
     ev(G.tok(r, 1.5), d0 + sp * 0.5, -6, -0.3)       # lid hits its stop (spring bounce)
     for k in range(8): ev(G.clink(r, f0=900 + 400 * (k % 3), dur=0.2, bright=0.5), d0 + 3 + k * 2.4, -16, r.uniform(-0.4, 0.4))   # gears behind
     ev(widen(G.whoosh(0.7, r, peak=0.6, f_lo=500, f_hi=4000, tail=0.15), r), s - 18, -3)
     ev(st(nrm(G.swell(0.6, r, 300, 5000))), s - 16, -10)
-    for k in range(5): ev(hp(G.clink(r, f0=4200 + 700 * k, dur=0.4, bright=1.4), 2500), s - 2 + k * 1.5, -15, 0.3 * (-1) ** k)
+    ev(st(lp(I.timpani(m2f(31), 0.7, r, dur=0.6), 300)), d0 + sp * 0.35, -9)   # v5: the big stone lid hits its stop (no flash sparkle any more)
 for s in [978, 1366, 1786]:                          # EXIT: focus pull - airy swell down, soft low thump at the swap
     ev(st(nrm(G.swell(1.0, r, 250, 7000, rev=True))), s - 13, -9)
     ev(widen(G.whoosh(0.6, r, peak=0.5, f_lo=300, f_hi=2400, tail=0.2), r), s - 6, -6)

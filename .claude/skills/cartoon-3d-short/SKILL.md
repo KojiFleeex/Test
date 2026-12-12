@@ -58,6 +58,10 @@ The story world is a hand-built tabletop model; our own stick figures are game p
 - **Grade (v4, `dioramaLook` inside)**: day interior = cool sky-blue env from the workshop window + warm key, sat 1.16,
   contrast 1.16, coolLo .24, bloom .3, sun 7.5 (the open dollhouse lets the sun in - full sun blows out the floor), cool
   window DirectionalLight from behind (room-local coords! lights that are children of the room must NOT add IY).
+- **v5 (2026-12-12)**: intro/outro frame the WHOLE board (log-distance dive, `logMix`); ENTER = the whole clock-stage front
+  is one watch lid (`DOOR` in bigben.js), the tower is hollowed by a clip box (`clipIntersection`) and the real room stands
+  inside - continuous fly-in, dollhouse cut slides down after entering (`cutK`); ONE shared grade for all diorama shots
+  (`dioramaLook` GR, only exposure per beat); pieces have emotion body language + anticipation + loudness lip sync (`EMO`).
 - Still open: night interior (1260-1366) has no outside view; kids on the swing sit in the blur (focus = swing-set centre).
 - v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
 

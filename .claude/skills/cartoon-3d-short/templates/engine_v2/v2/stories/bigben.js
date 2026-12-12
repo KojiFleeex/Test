@@ -36,7 +36,10 @@ const spring = (u) => (u <= 0 ? 0 : u >= 1.6 ? 1 : 1 - Math.exp(-4.2 * u) * Math
 const DOOR0 = { 66: 36, 1260: 1243, 1468: 1451 };   // door starts opening when the camera is close enough to see it
 const doorAt = (f) => { let k = 0; for (const s of ENTERS) if (f >= DOOR0[s] && f < s + 30) k = Math.max(k, spring((f - DOOR0[s]) / (s === 66 ? 14 : 9))); return k; };
 const pullAt = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
-const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0.35 : 0.8) : 1) * flashAt0(f);
+const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0 : 0) : 1) * flashAt0(f);   // v5: enters are continuous (open lid), no flash
+// v5: dollhouse cut walls slide DOWN after each entry (room stands complete inside the tower first). [in, out, cut from, to]
+const CUTS = [[66, 978, 102, 140], [1260, 1366, 1272, 1300], [1468, 1786, 1480, 1510]];
+const cutK = (f) => { for (const [a, b, c, d] of CUTS) if (f >= a && f < b) return sm(c, d, f); return 0; };
 const flashAt0 = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
 
 // ----------------------------------------------------------------- camera (keyed segments, slerped look direction, drone drift)
@@ -99,18 +102,27 @@ export async function build({ scene, look, camera }) {
   world.add(embankment({ z: 24, dir: 1, x0: -500, x1: 500 }), embankment({ z: 196, dir: -1, x0: -500, x1: 500 }));
   const T = clockTower({}); scene.add(T);
   // dial door (DIO): disc + ring + hands of the south dial hinge on the left edge; behind it a warm lit hole with gears
+  // v5 (user 12.12.: "die komplette Uhr öffnet sich und drinnen steht schon das Setting"): the WHOLE front of the clock
+  // stage (stone face + dial) is one lid hinged on its left edge. The stage behind it is hollowed with a clip box
+  // (clipIntersection) so the real clock room already stands inside the tower and the camera flies straight in.
   const DOOR = (() => { if (!globalThis.__DIO) return null;
-    const d = T.userData.dials[0], Rr = d.userData.R, piv = new THREE.Group(); piv.position.set(-Rr - 0.1, 0, 0.06); d.add(piv);
-    const mv = d.children.filter((o) => o !== piv && ((o.isMesh && (o.geometry.type === "CircleGeometry" || (o.geometry.type === "TorusGeometry") || (o.geometry.type === "CylinderGeometry" && o.geometry.parameters.radiusTop === 0.22))) || o === d.userData.minute || o === d.userData.hour));
-    for (const o of mv) { piv.add(o); o.position.x += Rr + 0.1; o.position.z -= 0.06; }
-    const glow = new THREE.Mesh(new THREE.CircleGeometry(Rr, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffc878").multiplyScalar(1.6), toneMapped: false })); glow.position.z = -0.02; d.add(glow);
-    const gears = []; const gm = new THREE.MeshStandardMaterial({ color: "#3a2a18", roughness: 0.5, metalness: 0.6 });
-    for (const [x, y, r, n] of [[-1.2, 0.9, 1.3, 16], [1.1, -0.6, 1.0, 12], [0.4, 1.7, 0.6, 9], [-0.6, -1.6, 0.8, 10]]) {
-      const g = new THREE.Group(); g.position.set(x, y, 0.02); d.add(g); gears.push([g, n]);
-      g.add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.82, r * 0.1, 6, 32), gm)); for (let k = 0; k < n; k++) { const tth = new THREE.Mesh(new THREE.BoxGeometry(r * 0.22, r * 0.3, 0.08), gm); const a = (k / n) * Math.PI * 2; tth.position.set(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95, 0); tth.rotation.z = a; g.add(tth); }
-      for (let k = 0; k < 3; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(r * 1.6, r * 0.1, 0.06), gm); sp.rotation.z = k * Math.PI / 3; g.add(sp); } }
-    const pl = new THREE.PointLight("#ffbf70", 0, 14, 1.6); pl.position.set(0, 0, 1.2); d.add(pl);
-    return { piv, glow, gears, pl, update(f) { const k = doorAt(f); piv.rotation.y = -1.95 * k; glow.visible = k > 0.002; gears.forEach(([g, n], i) => { g.visible = glow.visible; g.rotation.z = (i % 2 ? -1 : 1) * f * 0.6 / n; }); pl.intensity = 40 * Math.min(1, k); } }; })();
+    const ZF = T.userData.cw / 2 + 0.02, X0 = 5.85, Y0 = 46.45, Y1 = 59.45, d = T.userData.dials[0];
+    const cut = [new THREE.Plane(V(-1, 0, 0), -5.62), new THREE.Plane(V(1, 0, 0), -5.62), new THREE.Plane(V(0, -1, 0), 46.5), new THREE.Plane(V(0, 1, 0), -57.3), new THREE.Plane(V(0, 0, -1), -5.5)];
+    const inDial = new Set(); d.traverse((o) => inDial.add(o)); const mc = new Map();
+    T.traverse((o) => { if (!o.isMesh || !o.material || inDial.has(o)) return;
+      const one = (m) => { let c = mc.get(m); if (!c) { c = m.clone(); c.clippingPlanes = cut; c.clipIntersection = true; c.clipShadows = true; mc.set(m, c); } return c; };
+      o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); });
+    const piv = new THREE.Group(); piv.position.set(-X0, 0, ZF); T.add(piv);
+    const slab = new THREE.Mesh(P.rbox(2 * X0, Y1 - Y0, 1.0, 0.05), P.M("#d8c49a", 0.88).clone()); slab.position.set(X0, (Y0 + Y1) / 2, -0.5); piv.add(slab);
+    // inside of the lid = like the back of a pocket-watch case: dark wood panel, engraved brass plate, gold hinges
+    const inner = new THREE.Mesh(new THREE.PlaneGeometry(2 * X0 - 0.5, Y1 - Y0 - 0.5), P.M("#5a3c26", 0.6).clone()); inner.position.set(X0, (Y0 + Y1) / 2, -1.01); inner.rotation.y = Math.PI; piv.add(inner);
+    const brass = P.M("#d9a84a", 0.3, 1.0).clone();
+    const plate = new THREE.Mesh(new THREE.CircleGeometry(3.9, 64), brass); plate.position.set(X0, 52.5, -1.03); plate.rotation.y = Math.PI; piv.add(plate);
+    for (const [r, w] of [[3.75, 0.08], [3.1, 0.05], [1.6, 0.05]]) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, w, 8, 64), P.M("#a87a2a", 0.35, 1.0).clone()); t.position.set(X0, 52.5, -1.06); piv.add(t); }
+    for (const y of [48.6, 52.9, 57.2]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.5, 16), brass); h.position.set(0, y, 0.05); piv.add(h); }
+    P.shadowAll(piv); T.updateMatrixWorld(true); piv.updateMatrixWorld(true); piv.attach(d);
+    const pl = new THREE.PointLight("#ffc888", 0, 18, 1.4); pl.position.set(0, 52.5, 3.0); scene.add(pl);
+    return { piv, pl, update(f, outside) { const k = doorAt(f); piv.rotation.y = -1.95 * k; pl.intensity = outside ? 70 * Math.min(1, k) : 0; } }; })();
   const parl = parliament({ x0: -12, L: 170, z: -4 }); world.add(parl);
   const br = bridge({ z0: 18, z1: 200, width: 16, deckY: 1.0 }); br.position.x = 40; world.add(br);
   { const ramp = new THREE.Mesh(P.rbox(16, 1.0, 14, 0.05), P.M("#3a3b40", 0.92)); ramp.position.set(40, 0.0, 11); ramp.rotation.x = -0.07; ramp.receiveShadow = true; world.add(ramp); }
@@ -184,6 +196,7 @@ export async function build({ scene, look, camera }) {
   // diorama: the clock room is a DOLLHOUSE cut-away (slanted cut, foam edges, giant workshop over the cut)
   const DH = DIO ? dollhouse(room, { keep: [RU.movement, RU.pendulum], open: [0],   // front (+Z, behind the camera) open
     hide: (o) => (o.geometry?.type === "CylinderGeometry" && o.geometry.parameters.radiusTop === 0.008) || (o.geometry?.type === "ConeGeometry" && o.geometry.parameters.radius === 0.28) }) : null;
+  const DH_NL = Math.hypot(0.3, 1, 0.55);   // |(-ax, -1, az)| of the dollhouse cut (defaults y0 5.2, ax .3, az -.55)
   pend.setCoins(5);
   const plusLabels = [0, 1, 2].map((i) => { const l = label("+0.4 s / day", { h: 0.13 }); room.add(l); l.visible = false; return l; });
   const qLabel = label("?", { h: 0.36, color: "#ffffff" }); room.add(qLabel); qLabel.visible = false;
@@ -251,8 +264,7 @@ export async function build({ scene, look, camera }) {
   const cam = camTrack([
     [0, S([26, 7, 72], [2, 31, 0], 56)],
     [46, S([6, 48.5, 25], [0.9, 51.8, 6.5], 46), "inOutSine"],
-    [65, S(DIAL_OUT, [1.0, 51.4, 0], 46), "inCubic"],
-    [66, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
+    [66, S(DIAL_IN, I(1.0, 5.45, 0), 46), "inOutSine"],   // v5: straight through the opened lid into the room
     [86, S(I(0.6, 2.65, 1.35), I(0, 2.16, 0.15), 44), "outCubic"],
     [112, S(I(1.0, 2.3, 2.3), I(0, 1.75, 0.15), 46), "inOutSine"],
     [146, S(I(5.0, 12.5, 23), I(0.2, 3.0, -1.0), 42), "inOutSine"],   // DIO: pull out of the open front = dollhouse wide
@@ -332,6 +344,10 @@ export async function build({ scene, look, camera }) {
   const INDAWN = { ...INDAY, sunAz: 90, sunEl: 9, sunI: 5.2, sunColor: "#ffb36a", exposure: 1.15, grade: { sat: 1.16, contrast: 1.1, lift: [0.01, 0.0, 0.02], gain: [1.09, 0.99, 0.88], warmHi: 0.1, coolLo: 0.12 } };
   const DAWN = { relAz: undefined, sunAz: 70, sunEl: 11, sunI: 4.6, sunColor: "#ffbe7a", exposure: 1.18, fog: "#f1c9a2", fogDensity: 0.0016, skyTop: "#2f66c4", skyMid: "#9fc0e8", skyHor: "#ffd9a0", envI: 0.75, shadowSoft: 3, godrays: 0.45,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.9], warmHi: 0.09, coolLo: 0.12 } };
+  // v5 grading (user: "ab und zu ist das Grading anders"): measured v4 per second - dial close-ups Y 170 / sat 17 (washed),
+  // bridge night Y 40, playground Y 70, interiors ~125. Exposures pulled to one target (Y ~120, deep blacks); the grade
+  // itself is shared by every DIO shot (dioramaLook).
+  if (globalThis.__DIO) { DUSK.exposure = 0.72; SNOWN.exposure = 1.45; PARK.exposure = 2.5; PARK.sunI = 1.6; }
   const LSEQ = [[0, "golden", MORN], [60, "interior", INDAY], [972, "golden", DUSK], [1143, "night", SNOWN], [1254, "night", INNIGHT], [1360, "night", PARK], [1462, "night", INNIGHT], [1690, "golden", INDAWN], [1780, "golden", DAWN]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
@@ -348,15 +364,25 @@ export async function build({ scene, look, camera }) {
     if (i > 0 && f < cur[0] + xf) { const k = sm(0, 1, (f - cur[0] + 1) / xf); return { preset: cur[1], over: mixv(full(LSEQ[i - 1]), full(cur), k) }; }
     return { preset: cur[1], over: cur[2] };
   };  // diorama: no aerial haze (the "air" is a workshop a few metres across), slightly stronger sun
-  const lookAt = (f) => (DIO ? dioramaLook(lookAt0(f), insideAt(f)) : lookAt0(f));
+  const lookAt = (f) => { if (!DIO) return lookAt0(f); const L = dioramaLook(lookAt0(f), insideAt(f));
+    // v5: dollhouse WIDES (camera far outside the open front) read milky -> pull exposure with camera distance
+    if (insideAt(f)) { const r = rigD(f), d = Math.hypot(r.pos[0], r.pos[1] - IY - 3, r.pos[2]); L.over.exposure = (L.over.exposure ?? 1.24) * lerp(1, 0.8, sm(9, 20, d)); }
+    return L; };
 
-  const WIDE0 = { pos: [255, 92, 335], look: [10, 34, 40] }, WIDE1 = { pos: [345, 128, 430], look: [70, 0, 150] };
+  // v5 (user: "am Anfang und am Ende soll man das ganze Miniaturbrett von außen sehen"): intro/outro frame the WHOLE
+  // board (230 x 330 m plinth + table around it). Dive / pull-out interpolate the distance in LOG space (far part fast,
+  // close part slow) with a smootherstep, so the hand-over to the shot camera has matching velocity.
+  const WIDE0 = { pos: [128, 480, 686], look: [10, -4, 85], fov: 40 }, WIDE1 = { pos: [331, 517, 765], look: [30, -6, 120], fov: 40 };
   const PEN = V(158, DT + 0.75, 268);
+  const s5 = (k) => { k = cl(k); return k * k * k * (k * (6 * k - 15) + 10); };
+  const logMix = (k, a) => (Math.exp(a * k) - 1) / (Math.exp(a) - 1);   // 0..1, slow start, fast end
   const rigD = (f) => {
-    if (f < 62) { const k = f / 62, e = k * k * k * (k * (6 * k - 15) + 10) * 0.6 + k * k * 0.4, o = rigF(62);
-      return { ...o, pos: L3(WIDE0.pos, o.pos, e), look: L3(WIDE0.look, o.look, Math.min(1, e * 1.15)), fov: lerp(32, o.fov, e), roll: 0 }; }
-    if (f >= 1790) { const o = rigF(1790), k = sm(1790, 1850, f), e = 1 - Math.pow(1 - k, 3), c = (f - 1850) * 0.12;
-      return { ...o, pos: L3(o.pos, [WIDE1.pos[0] - c, WIDE1.pos[1], WIDE1.pos[2] - c], e), look: L3(o.look, WIDE1.look, Math.min(1, e * 1.2)), fov: lerp(o.fov, 32, e), roll: 0 }; }
+    if (f < 60) { const o = rigF(Math.max(46, f)), W = L3(WIDE0.pos, WIDE0.look, 0.0016 * f);
+      const fr = logMix(1 - s5((f - 12) / 48), 4);   // 1 = at the wide, 0 = on the shot camera
+      return { ...o, pos: L3(o.pos, W, fr), look: L3(o.look, WIDE0.look, Math.min(1, fr * 1.25)), fov: lerp(o.fov, WIDE0.fov, fr), roll: 0 }; }
+    if (f >= 1790) { const o = rigF(1790), W = L3(WIDE1.pos, WIDE1.look, -Math.max(0, f - 1832) * 0.0016);
+      const fr = logMix(s5((f - 1790) / 42), 3);
+      return { ...o, pos: L3(o.pos, W, fr), look: L3(o.look, WIDE1.look, Math.min(1, fr * 1.25)), fov: lerp(o.fov, WIDE1.fov, fr), roll: 0 }; }
     return rigF(f);
   };
   const handAt = (f, cm) => {   // no hand: penny drops at 1822. ?hand=1: hand brings it down 1814-1838, lets go, leaves
@@ -380,10 +406,11 @@ export async function build({ scene, look, camera }) {
     timeAt: (f) => f / 30,
     shadowFocus: (f) => {
       if (insideAt(f)) return [0, IY + 2.5, 0.5];
+      if (Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s)) return [0, IY + 5, 3];   // v5: lid open -> tight sun shadows on the room
       if (f < 66) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
     },
-    shadowRadius: (f) => (insideAt(f) ? 9 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
-    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    shadowRadius: (f) => (insideAt(f) ? 9 : Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) ? 13 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
+    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); if (d.focus > 200) d.range = Math.max(d.range, d.focus * 0.24);   /* whole-board wides: keep the board readable */ return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
     afterLook(f) {
       // interior: beams through the sunlit dial, dial backs glow, lamps
@@ -392,8 +419,10 @@ export async function build({ scene, look, camera }) {
     },
     update(f, cm) {
       const t = f / fps, inside = insideAt(f), sd = look.sunDir(), nk = nightK(f);
-      handAt(f, cm); if (DOOR) DOOR.update(f); popUpdate(f);
-      tVis(world, !inside); tVis(T, !inside); if (TT) tVis(TT.group, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
+      const roomOn = inside || (DOOR && doorAt(f) > 0.002);   // v5: room stands inside the tower while the lid is open
+      handAt(f, cm); if (DOOR) DOOR.update(f, !inside); popUpdate(f);
+      tVis(world, !inside); tVis(T, !inside); if (TT) tVis(TT.group, !inside); tVis(room, roomOn); if (DH) tVis(DH.shop, inside);
+      if (DH) DH.plane.constant = (5.2 + 12 * (1 - cutK(f)) + IY) / DH_NL;   /* cut walls slide down after entering */ tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
       fl.userData.update(cm, flashAt(f));
       // ---- outside
       if (!inside) {
@@ -404,7 +433,7 @@ export async function build({ scene, look, camera }) {
         const mh = T.userData.dials[0].userData.minute; if (f >= 1057 && f < 1143) mh.rotation.z = -Math.PI / 2 - 0.05 * sm(1060, 1095, f) - 0.02 * Math.sin((f - 1060) * 0.5) * Math.exp(-(f - 1060) / 12);
         T.userData.setLit(f >= 1143 && f < 1700 ? 2.2 : f >= 1000 ? 0.6 * sm(1000, 1100, f) : 0);
         for (const h of houses) h.userData.setLit?.(nk * 2.2);
-        parkLights.forEach((l) => { l.intensity = 30 * nk; }); bridgeLights.forEach((l) => { l.intensity = 40 * nk; });
+        parkLights.forEach((l) => { l.intensity = 30 * nk; }); bridgeLights.forEach((l) => { l.intensity = (DIO ? 16 : 40) * nk; });
         snow.userData.update(t, cm.position, f >= 1143 && f < 1262 ? sm(1143, 1170, f) : 0);
         fw.userData.update(f);
         // buses on the bridge (one each way), visible by day
@@ -418,16 +447,17 @@ export async function build({ scene, look, camera }) {
         const perch = []; for (let i = 0; i < 7; i++) perch.push(V(0.5 + i * 0.42, 0.16 + (i % 2) * 0.05, 0.36 + (i % 3) * 0.03).applyMatrix4(D.matrixWorld));
         birds.visible = f >= 1000 && f < 1180; if (birds.visible) birds.userData.update(f, perch, { f0: 1030, f1: 1068, face: Math.PI / 2 });
       }
-      // ---- inside
-      if (inside) {
+      // ---- inside (also while the room is seen through the opened lid)
+      if (roomOn) {
+        const rk = inside ? 1 : 0.3; RU.beams.forEach((b) => (b.visible = inside));   // v5: seen from outside through the open lid -> room lights dimmed (outside light + exposure)
         RU.movement.userData.update(t, PERIOD(f) < 3.9 ? 1.3 : 1);
         pend.setAngle(pendAngle(f));
         RU.regHand.rotation.z = -Math.floor(t) * Math.PI / 30;
         const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
         RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.3 : 0.32; });
-        RU.lamps.forEach((l) => { l.intensity = f >= 1260 && f < 1690 ? 30 : globalThis.__V3 ? 8 : 14; });
-        winL.intensity = DIO ? (f >= 1260 && f < 1690 ? 0.9 : 1.6) : 0; if (DIO) winL.color.set(f >= 1690 ? "#ffe2c0" : "#d6e6ff");
-        if (globalThis.__V3) { const nt = f >= 1260 && f < 1690; keyL.intensity = nt ? 0.9 : 2.4; keyL.color.set(nt ? "#ffc890" : "#fff0e0"); rimL.intensity = nt ? 2.2 : 1.8; camRel(keyL, cm, 40, 35); camRel(rimL, cm, 155, 25); }
+        RU.lamps.forEach((l) => { l.intensity = rk * (f >= 1260 && f < 1690 ? (globalThis.__DIO ? 22 : 30) : globalThis.__V3 ? 8 : 14); });
+        winL.intensity = rk * (DIO ? (f >= 1260 && f < 1690 ? 0.9 : 1.6) : 0); keySpot.intensity = 260 * rk; if (DIO) winL.color.set(f >= 1690 ? "#ffe2c0" : "#d6e6ff");
+        if (globalThis.__V3) { const nt = f >= 1260 && f < 1690; keyL.intensity = rk * (nt ? 0.9 : 2.4); keyL.color.set(nt ? "#ffc890" : "#fff0e0"); rimL.intensity = rk * (nt ? 2.2 : 1.8); camRel(keyL, cm, 40, 35); camRel(rimL, cm, 155, 25); }
         lampFill.intensity = f >= 1260 && f < 1690 ? 0.35 : 0.25; if (globalThis.__V3) { lampFill.color.set("#f4ecdf"); lampFill.groundColor.set("#5a4636"); } moonFill.intensity = f >= 1260 && f < 1690 ? 0.55 : 0;
         // tin lid + coins on the tray
         RU.tinLid.rotation.z = -1.9 * sm(700, 714, f) * (f < 1468 ? 1 : 0);

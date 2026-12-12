@@ -210,3 +210,31 @@ Format pro Eintrag:
   lässt die Sonne (14) direkt rein -> Boden überstrahlt -> innen sunI 7.5. Alter Bug gefunden: Lichter als Kinder des
   Raums mit IY-Offset positioniert = doppelt hoch (keySpot bei y 100 statt 54).
 
+
+## 2026-12-12 (4) – v5: ganzes Brett in Intro/Outro, ganze Uhr öffnet sich, ein Grading, mehr Mimik
+Nutzer-Feedback zu v4: "Miniaturbrett von außen: am Anfang und Ende alles sehen", "Kamera fährt in die Uhr -> die komplette
+Uhr öffnet sich und drinnen steht schon das Setting", "Grading ab und zu anders", "Figuren brauchen ausdrucksstärkere Mimik
+und Bewegungen".
+- Intro/Outro: WIDE0/WIDE1 zeigen die GANZE Platte (230 x 330 m) + Tisch. Hochformat: horizontales Halb-FOV = tan(fov/2) *
+  9/16 -> Abstand = halbe projizierte Breite / 0.205 bei fov 40 (~780-880 m). Blickrichtung fast frontal (az 12-25°), sonst
+  wird die Diagonale zu breit. Sturzflug/Rausflug im LOG-Abstand (`logMix`) + smootherstep: weiter Teil schnell, naher
+  langsam, Übergabe an die Shot-Kamera ohne Ruck. Tilt-Shift bei Totalen: range >= 24 % der Distanz, sonst ist die halbe
+  Platte Matsch.
+- Uhr-Deckel: die ganze Front der Uhrenetage (Steinplatte + Zifferblatt via `piv.attach(dial)`) ist EIN Deckel, Scharnier
+  links, Innenseite = Holz + gravierte Messingplatte (Taschenuhr-Deckel). Der Turm wird dahinter mit einer Clip-BOX
+  ausgehöhlt (5 Ebenen, `clipIntersection = true`, Materialien klonen) - der echte Uhrenraum steht schon drin, kein Blitz,
+  kein Schnitt. Raum sichtbar solange Deckel offen (`roomOn`), Werkstatt-`shop` nur innen. Die Puppenhaus-Schnittebene
+  wird erst NACH dem Eintritt abgesenkt (Wände "fahren runter", `cutK`). Von außen gesehen: Raumlichter x0.3, Sonnen-
+  schatten eng auf den Raum (`shadowFocus`), Lichtstrahl-Shader ausblenden (alter Zustand = weiße Flecken).
+  Deckel schwingt bis ~11 m nach vorn -> Kamera muss rechts kommen bzw. noch weit weg sein.
+- Grading gemessen (ffmpeg signalstats pro Sekunde): Zifferblatt-Nahaufnahmen Y 170/sat 17 (milchig), Brücke nachts Y 40,
+  Spielplatz Y 70, innen ~125. Fix: EIN gemeinsames Grade in `dioramaLook` (sat 1.15, contrast 1.15, coolLo .2), nur
+  Belichtung pro Beat (DUSK .9, PARK 2.5), Werkstattwände emissive .3, Tisch-Holz entsättigt (sonst orange im Intro).
+- Figuren (`stick3d.js`): Körpersprache pro Emotion (`EMO`: Vorlehnen/Zurücklehnen, Kopf hoch/runter, Kippen, Lachen
+  schüttelt, Angst zittert, Freude hüpft), Squash VOR Stretch bei jeder neuen Aktion (Antizipation), Blinzeln beim Wechsel,
+  Kopf-Überschwinger, Lippensync nach Lautstärke (`talkAmp`), Kopfnicken beim Sprechen, Augen-Sakkaden + Gewichts-
+  verlagerung im Idle, größere Gesten (Schock = Hände hoch, Zeigen mit Vorlehnen). Fallen: Augen breit skalieren =
+  "Sonnenbrille" -> Überraschung = Augen HÖHER, kaum breiter; Brauen nicht über die Mütze heben; Facepalm-Nicken klein
+  halten, sonst sieht man nur die Mütze.
+- Falle (2x passiert): Python-Ersetzung hängt "// Kommentar" mitten in eine Zeile -> Rest der Zeile auskommentiert (Tisch
+  weg, Syntaxfehler). Kommentare in Einzeilern nur als /* */.
