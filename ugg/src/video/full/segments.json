@@ -1,0 +1,429 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog. Krog is a caveman. Krog owns one rock, one cave, and zero idea why Rome fell.",
+  "tt": "[narration] Meet Krog. Krog is a caveman. Krog owns one rock, one cave, and zero idea why Rome fell."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog confused. Big city have roads. Roads good. Why city fall down?",
+  "tt": "[surprised] Krog confused. Big city have roads. Roads good. Why city fall down?"
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Today Krog plays Roman emperor for exactly one video. Rome lasted over a thousand years and ruled the whole Mediterranean. Then it collapsed, and people have argued about why ever since.",
+  "tt": "[narration] Today Krog plays Roman emperor for exactly one video. Rome lasted over a thousand years and ruled the whole Mediterranean. [dramatic] Then it collapsed, and people have argued about why ever since."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog hear Rome big. Krog hear Rome fall. Krog bring rock.",
+  "tt": "[happy] Krog hear Rome big. Krog hear Rome fall. Krog bring rock."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Here is the thing. Rome did not die from one hit. It had five problems, and each one alone was survivable.",
+  "tt": "Here is the thing. Rome did not die from one hit. It had five problems, and each one alone was survivable."
+ },
+ {
+  "id": "h06",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Number one, too many emperors, and most of them got stabbed. Number two, the money turned fake. Number three, the army was rented. Number four, the empire was too big to run. Number five, something scary showed up from the east.",
+  "tt": "Number one, too many emperors, and most of them got stabbed. Number two, the money turned fake. Number three, the army was rented. Number four, the empire was too big to run. Number five, something scary showed up from the east."
+ },
+ {
+  "id": "h07",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog count. One, two, three, many. Krog need more fingers.",
+  "tt": "[chuckle] Krog count. One, two, three, many. Krog need more fingers."
+ },
+ {
+  "id": "h08",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Do not worry, Krog. Stay until the end and you will know why Rome fell.",
+  "tt": "Do not worry, Krog. Stay until the end and you will know why Rome fell."
+ },
+ {
+  "id": "r01",
+  "chapter": "reframe",
+  "speaker": "narrator",
+  "t": "First, a correction. Rome did not fall in a day. Most historians date the end of the Western empire to the year four seventy-six, but the trouble started centuries earlier.",
+  "tt": "First, a correction. Rome did not fall in a day. Most historians date the end of the Western empire to the year four seventy-six, but the trouble started centuries earlier."
+ },
+ {
+  "id": "r02",
+  "chapter": "reframe",
+  "speaker": "narrator",
+  "t": "And only the Western half fell. The Eastern half, the Byzantine Empire, lasted until fourteen fifty-three.",
+  "tt": "And only the Western half fell. The Eastern half, the Byzantine Empire, lasted until fourteen fifty-three."
+ },
+ {
+  "id": "r03",
+  "chapter": "reframe",
+  "speaker": "krog",
+  "t": "Krog like east half. East half have snacks.",
+  "tt": "[happy] Krog like east half. East half have snacks."
+ },
+ {
+  "id": "r04",
+  "chapter": "reframe",
+  "speaker": "narrator",
+  "t": "So Rome did not die in one hit. It died like Krog's cave roof, one small rock at a time.",
+  "tt": "So Rome did not die in one hit. It died like Krog's cave roof, one small rock at a time."
+ },
+ {
+  "id": "r05",
+  "chapter": "reframe",
+  "speaker": "krog",
+  "t": "Ow. Rock. Ow. Another rock. Krog hate roof.",
+  "tt": "[angry] Ow. Rock. Ow. Another rock. Krog hate roof."
+ },
+ {
+  "id": "a01",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "Number one, Emperor Roulette. Imagine Krog is emperor. Nice toga, shiny crown, great job. There is just one small problem.",
+  "tt": "Number one, Emperor Roulette. Imagine Krog is emperor. Nice toga, shiny crown, great job. There is just one small problem."
+ },
+ {
+  "id": "a02",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "Between two thirty-five and two eighty-four, by most counts, around twenty-six men claimed to be emperor. Most of them did not retire.",
+  "tt": "Between two thirty-five and two eighty-four, by most counts, around twenty-six men claimed to be emperor. Most of them did not retire."
+ },
+ {
+  "id": "a03",
+  "chapter": "p1",
+  "speaker": "krog",
+  "t": "Twenty-six? Krog only count to three.",
+  "tt": "[chuckle] Twenty-six? Krog only count to three."
+ },
+ {
+  "id": "a04",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "Krog's first day as emperor. The bodyguards sharpen their daggers. Krog thinks it is a welcome party.",
+  "tt": "Krog's first day as emperor. The bodyguards sharpen their daggers. Krog thinks it is a welcome party."
+ },
+ {
+  "id": "a05",
+  "chapter": "p1",
+  "speaker": "krog",
+  "t": "Krog like party. Krog bring berries.",
+  "tt": "[happy] Krog like party. Krog bring berries."
+ },
+ {
+  "id": "a06",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "Historians call this the Crisis of the Third Century. Generals kept proclaiming themselves emperor, and fought each other instead of the enemies.",
+  "tt": "Historians call this the Crisis of the Third Century. Generals kept proclaiming themselves emperor, and fought each other instead of the enemies."
+ },
+ {
+  "id": "a07",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "Krog's tribe has one leader, the guy with the biggest rock. Simple. Rome had twenty-six biggest rocks, and all of them wanted the job.",
+  "tt": "Krog's tribe has one leader, the guy with the biggest rock. Simple. Rome had twenty-six biggest rocks, and all of them wanted the job."
+ },
+ {
+  "id": "a08",
+  "chapter": "p1",
+  "speaker": "krog",
+  "t": "Too many boss. Nobody do job. Krog quit.",
+  "tt": "[sigh] Too many boss. Nobody do job. Krog quit."
+ },
+ {
+  "id": "a09",
+  "chapter": "p1",
+  "speaker": "narrator",
+  "t": "But a messy throne is only half the problem. Somebody had to pay all those soldiers.",
+  "tt": "But a messy throne is only half the problem. Somebody had to pay all those soldiers."
+ },
+ {
+  "id": "b01",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "Number two, Fake Gold. Krog the emperor needs money. The solution: make more coins out of less silver. Which is how money works, if you are an idiot.",
+  "tt": "[sarcastic] Number two, Fake Gold. Krog the emperor needs money. The solution: make more coins out of less silver. Which is how money works, if you are an idiot."
+ },
+ {
+  "id": "b02",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "Rome's silver coins started almost pure silver. Over the two hundreds, emperors mixed in cheaper metal to pay the army, and by the two sixties some coins were only a few percent silver.",
+  "tt": "Rome's silver coins started almost pure silver. Over the two hundreds, emperors mixed in cheaper metal to pay the army, and by the two sixties some coins were only a few percent silver."
+ },
+ {
+  "id": "b03",
+  "chapter": "p2",
+  "speaker": "krog",
+  "t": "Krog bite coin. Coin taste like sad. Krog want refund.",
+  "tt": "[sarcastic] Krog bite coin. Coin taste like sad. Krog want refund."
+ },
+ {
+  "id": "b04",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "Printing more money to pay the bills? Today we call that inflation. In Rome, they called it Tuesday.",
+  "tt": "Printing more money to pay the bills? Today we call that inflation. In Rome, they called it Tuesday."
+ },
+ {
+  "id": "b05",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "Prices rose, trust in the coin fell, and in some places people went back to bartering. Around three hundred one, Emperor Diocletian tried to fix prices by law. It mostly did not work.",
+  "tt": "Prices rose, trust in the coin fell, and in some places people went back to bartering. Around three hundred one, Emperor Diocletian tried to fix prices by law. It mostly did not work."
+ },
+ {
+  "id": "b06",
+  "chapter": "p2",
+  "speaker": "krog",
+  "t": "Krog already know. Krog pay cave rent in berries. Landlord is mammoth. Mammoth happy.",
+  "tt": "[happy] Krog already know. Krog pay cave rent in berries. Landlord is mammoth. Mammoth happy."
+ },
+ {
+  "id": "b07",
+  "chapter": "p2",
+  "speaker": "narrator",
+  "t": "But money is only half the problem. The other half is who holds the sword.",
+  "tt": "But money is only half the problem. The other half is who holds the sword."
+ },
+ {
+  "id": "c01",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "Number three, Rent-a-Army. Roman citizens used to fight for Rome. Eventually, many preferred not to. So Rome did what any tired empire does: it outsourced.",
+  "tt": "Number three, Rent-a-Army. Roman citizens used to fight for Rome. Eventually, many preferred not to. So Rome did what any tired empire does: it outsourced."
+ },
+ {
+  "id": "c02",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "Krog the emperor needs soldiers, but nobody applies. So he hires strangers. Much of the army became non-Roman soldiers and allied groups called foederati, who fought for pay and promises, not for Rome.",
+  "tt": "Krog the emperor needs soldiers, but nobody applies. So he hires strangers. Much of the army became non-Roman soldiers and allied groups called foederati, who fought for pay and promises, not for Rome."
+ },
+ {
+  "id": "c03",
+  "chapter": "p3",
+  "speaker": "krog",
+  "t": "Krog hire big stranger. Stranger eat Krog lunch. Krog allow.",
+  "tt": "[sigh] Krog hire big stranger. Stranger eat Krog lunch. Krog allow."
+ },
+ {
+  "id": "c04",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "This was not automatically a disaster, and many served loyally. But loyalty depended on getting paid, and Rome's money was a mess.",
+  "tt": "This was not automatically a disaster, and many served loyally. But loyalty depended on getting paid, and Rome's money was a mess."
+ },
+ {
+  "id": "c05",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "At the Battle of Adrianople in three seventy-eight, Gothic forces crushed a Roman army and killed Emperor Valens. Rome had trained and armed the very people now beating it.",
+  "tt": "At the Battle of Adrianople in three seventy-eight, Gothic forces crushed a Roman army and killed Emperor Valens. Rome had trained and armed the very people now beating it."
+ },
+ {
+  "id": "c06",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "It is like hiring your rival's bodyguard, then being surprised when he asks for a raise.",
+  "tt": "It is like hiring your rival's bodyguard, then being surprised when he asks for a raise."
+ },
+ {
+  "id": "c07",
+  "chapter": "p3",
+  "speaker": "krog",
+  "t": "Krog not pay friend to hit Krog enemy. Krog hit enemy with Krog.",
+  "tt": "[happy] Krog not pay friend to hit Krog enemy. Krog hit enemy with Krog."
+ },
+ {
+  "id": "c08",
+  "chapter": "p3",
+  "speaker": "narrator",
+  "t": "But even a good army cannot be everywhere at once. And Rome was very big.",
+  "tt": "But even a good army cannot be everywhere at once. And Rome was very big."
+ },
+ {
+  "id": "d01",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Number four, Too Big to Fix. At its peak, the empire stretched from Britain to Syria and Egypt. Sending one message across it took weeks.",
+  "tt": "Number four, Too Big to Fix. At its peak, the empire stretched from Britain to Syria and Egypt. Sending one message across it took weeks."
+ },
+ {
+  "id": "d02",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Imagine Krog as emperor, stuck in a group chat with fifty time zones, where everybody is on read, and the border is on fire.",
+  "tt": "Imagine Krog as emperor, stuck in a group chat with fifty time zones, where everybody is on read, and the border is on fire."
+ },
+ {
+  "id": "d03",
+  "chapter": "p4",
+  "speaker": "krog",
+  "t": "Krog send message. Mammoth messenger get lost. Krog send another mammoth.",
+  "tt": "[sigh] Krog send message. Mammoth messenger get lost. Krog send another mammoth."
+ },
+ {
+  "id": "d04",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Emperors tried splitting the job. Diocletian shared power with co-rulers, and after Emperor Theodosius died in three ninety-five, the empire was divided between his two sons, into east and west.",
+  "tt": "Emperors tried splitting the job. Diocletian shared power with co-rulers, and after Emperor Theodosius died in three ninety-five, the empire was divided between his two sons, into east and west."
+ },
+ {
+  "id": "d05",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "The East was richer, with big cities and stronger trade. The West was poorer and more exposed, and when trouble came, each half often looked after itself first.",
+  "tt": "The East was richer, with big cities and stronger trade. The West was poorer and more exposed, and when trouble came, each half often looked after itself first."
+ },
+ {
+  "id": "d06",
+  "chapter": "p4",
+  "speaker": "krog",
+  "t": "Cave too big. Krog lose sock. Krog lose tribe.",
+  "tt": "[sigh] Cave too big. Krog lose sock. Krog lose tribe."
+ },
+ {
+  "id": "d07",
+  "chapter": "p4",
+  "speaker": "narrator",
+  "t": "Four problems: a weak throne, weak money, a weak army, and weak borders. Rome was a wobbly table. And then something very big leaned on it.",
+  "tt": "[dramatic] Four problems: a weak throne, weak money, a weak army, and weak borders. Rome was a wobbly table. And then something very big leaned on it."
+ },
+ {
+  "id": "e01",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Number five, the Huns Domino. This is the most important one, and it was not Rome's fault. Not directly.",
+  "tt": "[dramatic] Number five, the Huns Domino. This is the most important one, and it was not Rome's fault. Not directly."
+ },
+ {
+  "id": "e02",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "Krog nervous. Krog hold rock tighter.",
+  "tt": "[sigh] Krog nervous. Krog hold rock tighter."
+ },
+ {
+  "id": "e03",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Around three seventy-six, groups of Goths showed up at Rome's border. Many historians think they were running from the Huns, a fast-moving force from the steppe.",
+  "tt": "Around three seventy-six, groups of Goths showed up at Rome's border. Many historians think they were running from the Huns, a fast-moving force from the steppe."
+ },
+ {
+  "id": "e04",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "Krog see Huns. Krog run. Krog run very fast. Krog forget rock.",
+  "tt": "[surprised] Krog see Huns. Krog run. Krog run very fast. Krog forget rock."
+ },
+ {
+  "id": "e05",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Rome let the Goths in, then treated them badly. Hungry and angry, they rebelled, and that led to Adrianople.",
+  "tt": "Rome let the Goths in, then treated them badly. Hungry and angry, they rebelled, and that led to Adrianople."
+ },
+ {
+  "id": "e06",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Over the next decades, groups like the Visigoths and Vandals moved through Roman lands. Rome often had neither the money nor the army to stop them.",
+  "tt": "Over the next decades, groups like the Visigoths and Vandals moved through Roman lands. Rome often had neither the money nor the army to stop them."
+ },
+ {
+  "id": "e07",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "Krog hide in cave. Roof still broken.",
+  "tt": "[sigh] Krog hide in cave. Roof still broken."
+ },
+ {
+  "id": "e08",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "In four ten, the Visigoth leader Alaric took Rome itself. It was the first time in about eight hundred years that the city had fallen to a foreign enemy.",
+  "tt": "[dramatic] In four ten, the Visigoth leader Alaric took Rome itself. It was the first time in about eight hundred years that the city had fallen to a foreign enemy."
+ },
+ {
+  "id": "e09",
+  "chapter": "p5",
+  "speaker": "krog",
+  "t": "If big city can be walked into, city never safe. City just lucky.",
+  "tt": "[sarcastic] If big city can be walked into, city never safe. City just lucky."
+ },
+ {
+  "id": "e10",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "By four seventy-six, the last western emperor, a teenager named Romulus Augustulus, was deposed by a general named Odoacer. The western throne just quietly went away.",
+  "tt": "By four seventy-six, the last western emperor, a teenager named Romulus Augustulus, was deposed by a general named Odoacer. The western throne just quietly went away."
+ },
+ {
+  "id": "e11",
+  "chapter": "p5",
+  "speaker": "narrator",
+  "t": "Historians still argue about what mattered most, but most agree it was both the invasions and the internal rot, and that each fed the other.",
+  "tt": "Historians still argue about what mattered most, but most agree it was both the invasions and the internal rot, and that each fed the other."
+ },
+ {
+  "id": "x01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Quick checklist. One: too many emperors. Two: broken money. Three: a rented army. Four: too big to run. Five: pressure from outside, right when Rome was weakest.",
+  "tt": "Quick checklist. One: too many emperors. Two: broken money. Three: a rented army. Four: too big to run. Five: pressure from outside, right when Rome was weakest."
+ },
+ {
+  "id": "x02",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "None of these was a killing blow. Rome fell from small bad habits, repeated for years.",
+  "tt": "None of these was a killing blow. Rome fell from small bad habits, repeated for years."
+ },
+ {
+  "id": "x03",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Empire not fall from one hit. Fall from small bad habits. Krog now fix roof every day.",
+  "tt": "[happy] Empire not fall from one hit. Fall from small bad habits. Krog now fix roof every day."
+ },
+ {
+  "id": "z01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If you liked this, subscribe. Next time Krog judges another smart civilization that did something very dumb. Pick which one in the comments.",
+  "tt": "If you liked this, subscribe. Next time Krog judges another smart civilization that did something very dumb. Pick which one in the comments."
+ },
+ {
+  "id": "z02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog walk to next city. Roads good.",
+  "tt": "[happy] Krog walk to next city. Roads good."
+ },
+ {
+  "id": "z03",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Stay Krog.",
+  "tt": "Stay Krog."
+ }
+]

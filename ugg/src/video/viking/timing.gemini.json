@@ -1,0 +1,270 @@
+{
+ "voice": "gemini",
+ "total": 339.478,
+ "segs": [
+  {
+   "id": "h01",
+   "speaker": "narrator",
+   "start": 0.35,
+   "dur": 9.466
+  },
+  {
+   "id": "h02",
+   "speaker": "krog",
+   "start": 10.136,
+   "dur": 10.225
+  },
+  {
+   "id": "h03",
+   "speaker": "narrator",
+   "start": 20.681,
+   "dur": 9.831
+  },
+  {
+   "id": "h04",
+   "speaker": "krog",
+   "start": 30.832,
+   "dur": 4.739
+  },
+  {
+   "id": "h05",
+   "speaker": "narrator",
+   "start": 35.891,
+   "dur": 10.02
+  },
+  {
+   "id": "h06",
+   "speaker": "krog",
+   "start": 46.231,
+   "dur": 4.073
+  },
+  {
+   "id": "m01",
+   "speaker": "narrator",
+   "start": 50.904,
+   "dur": 12.931
+  },
+  {
+   "id": "m02",
+   "speaker": "krog",
+   "start": 64.155,
+   "dur": 5.844
+  },
+  {
+   "id": "m03",
+   "speaker": "narrator",
+   "start": 70.318,
+   "dur": 6.185
+  },
+  {
+   "id": "s01",
+   "speaker": "narrator",
+   "start": 77.103,
+   "dur": 9.769
+  },
+  {
+   "id": "s02",
+   "speaker": "krog",
+   "start": 87.192,
+   "dur": 6.452
+  },
+  {
+   "id": "s03",
+   "speaker": "narrator",
+   "start": 93.964,
+   "dur": 10.482
+  },
+  {
+   "id": "s04",
+   "speaker": "krog",
+   "start": 104.767,
+   "dur": 5.638
+  },
+  {
+   "id": "c01",
+   "speaker": "narrator",
+   "start": 111.005,
+   "dur": 9.175
+  },
+  {
+   "id": "c02",
+   "speaker": "krog",
+   "start": 120.5,
+   "dur": 4.694
+  },
+  {
+   "id": "c03",
+   "speaker": "narrator",
+   "start": 125.514,
+   "dur": 8.411
+  },
+  {
+   "id": "c04",
+   "speaker": "krog",
+   "start": 134.246,
+   "dur": 5.202
+  },
+  {
+   "id": "k01",
+   "speaker": "narrator",
+   "start": 140.048,
+   "dur": 8.644
+  },
+  {
+   "id": "k02",
+   "speaker": "krog",
+   "start": 149.012,
+   "dur": 3.939
+  },
+  {
+   "id": "k03",
+   "speaker": "narrator",
+   "start": 153.271,
+   "dur": 5.959
+  },
+  {
+   "id": "k04",
+   "speaker": "krog",
+   "start": 159.55,
+   "dur": 5.712
+  },
+  {
+   "id": "l01",
+   "speaker": "narrator",
+   "start": 165.863,
+   "dur": 8.144
+  },
+  {
+   "id": "l02",
+   "speaker": "krog",
+   "start": 174.327,
+   "dur": 6.22
+  },
+  {
+   "id": "l03",
+   "speaker": "narrator",
+   "start": 180.866,
+   "dur": 8.681
+  },
+  {
+   "id": "l04",
+   "speaker": "krog",
+   "start": 189.868,
+   "dur": 6.16
+  },
+  {
+   "id": "l05",
+   "speaker": "narrator",
+   "start": 196.348,
+   "dur": 13.814
+  },
+  {
+   "id": "l06",
+   "speaker": "krog",
+   "start": 210.482,
+   "dur": 5.779
+  },
+  {
+   "id": "e01",
+   "speaker": "narrator",
+   "start": 216.861,
+   "dur": 14.986
+  },
+  {
+   "id": "e02",
+   "speaker": "krog",
+   "start": 232.167,
+   "dur": 4.599
+  },
+  {
+   "id": "e03",
+   "speaker": "narrator",
+   "start": 237.086,
+   "dur": 6.159
+  },
+  {
+   "id": "e04",
+   "speaker": "krog",
+   "start": 243.565,
+   "dur": 4.769
+  },
+  {
+   "id": "e05",
+   "speaker": "narrator",
+   "start": 248.654,
+   "dur": 7.784
+  },
+  {
+   "id": "t01",
+   "speaker": "narrator",
+   "start": 257.038,
+   "dur": 10.676
+  },
+  {
+   "id": "t02",
+   "speaker": "krog",
+   "start": 268.034,
+   "dur": 5.593
+  },
+  {
+   "id": "t03",
+   "speaker": "narrator",
+   "start": 273.947,
+   "dur": 10.512
+  },
+  {
+   "id": "t04",
+   "speaker": "krog",
+   "start": 284.779,
+   "dur": 4.522
+  },
+  {
+   "id": "t05",
+   "speaker": "narrator",
+   "start": 289.621,
+   "dur": 10.892
+  },
+  {
+   "id": "x01",
+   "speaker": "narrator",
+   "start": 301.114,
+   "dur": 8.662
+  },
+  {
+   "id": "x02",
+   "speaker": "krog",
+   "start": 310.096,
+   "dur": 5.936
+  },
+  {
+   "id": "x03",
+   "speaker": "narrator",
+   "start": 316.352,
+   "dur": 8.042
+  },
+  {
+   "id": "x04",
+   "speaker": "krog",
+   "start": 324.714,
+   "dur": 1.75
+  },
+  {
+   "id": "z01",
+   "speaker": "narrator",
+   "start": 327.064,
+   "dur": 4.493
+  },
+  {
+   "id": "z02",
+   "speaker": "krog",
+   "start": 331.877,
+   "dur": 5.074
+  },
+  {
+   "id": "z03",
+   "speaker": "krog",
+   "start": 337.17,
+   "dur": 0.888
+  }
+ ]
+}

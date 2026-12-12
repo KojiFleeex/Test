@@ -1,0 +1,140 @@
+[
+ {
+  "id": "h1",
+  "ex": 0.6,
+  "t": "Krog is standing in the middle of ancient Rome. He is holding a rock. Everything around him is on fire.",
+  "tt": "[narration] Krog is standing in the middle of ancient Rome. He is holding a rock. Everything around him... is on fire."
+ },
+ {
+  "id": "h2",
+  "ex": 0.7,
+  "t": "A Roman senator runs past, screaming that the empire is totally fine.",
+  "tt": "[dramatic] A Roman senator runs past, screaming that the empire is totally fine."
+ },
+ {
+  "id": "h3",
+  "ex": 0.6,
+  "t": "Krog looks at the biggest empire in the world. Krog looks at his rock.",
+  "tt": "Krog looks at the biggest empire in the world. [sigh] Krog looks at his rock."
+ },
+ {
+  "id": "h4",
+  "ex": 0.95,
+  "t": "Krog confused. Why big city on fire? Big city have roads. Roads good. Krog just walk.",
+  "tt": "[surprised] Krog confused. Why big city on fire? [happy] Big city have roads. Roads good. Krog just walk."
+ },
+ {
+  "id": "h5",
+  "ex": 0.6,
+  "t": "Rome lasted over a thousand years, and ruled the whole Mediterranean.",
+  "tt": "[narration] Rome lasted over a thousand years, and ruled the whole Mediterranean."
+ },
+ {
+  "id": "h6",
+  "ex": 0.6,
+  "t": "Then it collapsed. And people have argued about why, ever since.",
+  "tt": "Then it collapsed. And people have argued about why, ever since."
+ },
+ {
+  "id": "h7",
+  "ex": 0.7,
+  "t": "Today, the oldest, dumbest human alive judges the smartest empire ever built.",
+  "tt": "[sarcastic] Today, the oldest, dumbest human alive judges the smartest empire ever built."
+ },
+ {
+  "id": "h8",
+  "ex": 0.8,
+  "t": "Rome had five problems. Each one alone was survivable. Together? Boom.",
+  "tt": "Rome had five problems. Each one alone was survivable. Together? [dramatic] Boom."
+ },
+ {
+  "id": "r1",
+  "ex": 0.6,
+  "t": "First, a fix. Rome did not fall in a day.",
+  "tt": "First, a fix. Rome did not fall in a day."
+ },
+ {
+  "id": "r2",
+  "ex": 0.55,
+  "t": "Most historians date the end of the Western empire to the year four seventy-six. But the trouble started centuries earlier.",
+  "tt": "[narration] Most historians date the end of the Western empire to the year four seventy-six. But the trouble started centuries earlier."
+ },
+ {
+  "id": "r3",
+  "ex": 0.6,
+  "t": "And only the Western half fell apart. The Eastern half, the Byzantine Empire, lasted until fourteen fifty-three.",
+  "tt": "And only the Western half fell apart. The Eastern half, the Byzantine Empire, lasted until fourteen fifty-three."
+ },
+ {
+  "id": "r4",
+  "ex": 0.7,
+  "t": "So Rome did not die in one hit. It died the way Krog's cave roof fell. One small rock at a time.",
+  "tt": "So Rome did not die in one hit. It died the way Krog's cave roof fell. [sigh] One small rock at a time."
+ },
+ {
+  "id": "c1",
+  "ex": 0.8,
+  "t": "Problem number one. Emperor Roulette.",
+  "tt": "[dramatic] Problem number one. Emperor Roulette."
+ },
+ {
+  "id": "e1",
+  "ex": 0.6,
+  "t": "Imagine a job where your boss changes every two years.",
+  "tt": "Imagine a job where your boss changes every two years."
+ },
+ {
+  "id": "e2",
+  "ex": 0.75,
+  "t": "And changes means, murdered by his own bodyguards.",
+  "tt": "And changes means... [sarcastic] murdered by his own bodyguards."
+ },
+ {
+  "id": "e3",
+  "ex": 0.6,
+  "t": "Welcome to Rome in the two hundreds. Between two thirty-five and two eighty-four, around twenty-six men claimed to be emperor.",
+  "tt": "Welcome to Rome in the two hundreds. Between two thirty-five and two eighty-four, around twenty-six men claimed to be emperor."
+ },
+ {
+  "id": "e4",
+  "ex": 0.7,
+  "t": "Most of them did not retire.",
+  "tt": "[chuckle] Most of them did not retire."
+ },
+ {
+  "id": "e5",
+  "ex": 0.55,
+  "t": "Historians call this the Crisis of the Third Century.",
+  "tt": "Historians call this the Crisis of the Third Century."
+ },
+ {
+  "id": "e6",
+  "ex": 0.6,
+  "t": "Generals kept proclaiming themselves emperor, and fighting each other instead of enemies.",
+  "tt": "Generals kept proclaiming themselves emperor, and fighting each other instead of enemies."
+ },
+ {
+  "id": "e7",
+  "ex": 0.95,
+  "t": "Krog tribe have one leader. Leader is biggest rock holder. Simple. Nobody fight.",
+  "tt": "[happy] Krog... tribe have one leader. Leader is biggest rock holder. Simple. Nobody fight."
+ },
+ {
+  "id": "e8",
+  "ex": 0.95,
+  "t": "Krog verdict: too many boss. Nobody do job.",
+  "tt": "[angry] Krog verdict: too many boss. Nobody do job."
+ },
+ {
+  "id": "e9",
+  "ex": 0.6,
+  "t": "But a messy throne is only half the problem.",
+  "tt": "But a messy throne is only half the problem."
+ },
+ {
+  "id": "e10",
+  "ex": 0.7,
+  "t": "Somebody had to pay for all those soldiers.",
+  "tt": "[dramatic] Somebody had to pay for all those soldiers."
+ }
+]

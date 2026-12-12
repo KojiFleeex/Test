@@ -32,3 +32,8 @@ Regeln:
 
 ## Projekt
 - Inhalt: Kurzvideos (Geschichte/Wissen) als `.mp4`, dazu `content_calendar.md` und `rebrand_strategy.md`.
+- **Krog-Kanal (Hauptprojekt, `ugg/`): vor jedem neuen Video zuerst `ugg/PLAYBOOK.md` lesen** – kompletter Ablauf (Skript → Kostüm → Stimme → 3 Builder-Agenten → Render → Upload-Paket), Befehle, Stimmen-Setup, Thumbnail-Regeln. Ideen: `ugg/IDEAS.md`.
+- Das fertige Video nur schicken, wenn der User danach fragt; das Upload-Paket (Titel, Beschreibung, Thumbnails) immer.
+
+## Lieferung bei jedem fertigen Video (immer)
+Zusätzlich zum Video immer mitliefern (per SendUserFile): **Titel** (monke-Formel), **Beschreibung mit Kapitel-Timestamps**, **Thumbnail** (PNG im monke-Stil). Ablage: `ugg/publish/<video>.md` + `<video>_thumbnail.png`. Details: `ugg/LEARNINGS.md`.

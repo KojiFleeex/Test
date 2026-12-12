@@ -1,0 +1,1492 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "Meet Krog",
+  "framing": "medium",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal",
+  "desc": "Krog centered waving, small rock in left hand, label KROG",
+  "text": "KROG",
+  "gag": ""
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "owns one rock",
+  "framing": "multi",
+  "krog": "sitting on a rock, mouth grin, eyes normal",
+  "desc": "Krog sits on his rock in front of a tiny cave with a sign CAVE, RENT 7 BERRIES",
+  "text": "CAVE: RENT 7 BERRIES",
+  "gag": "cave rent paid in berries"
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "zero idea",
+  "framing": "close",
+  "krog": "mouth flat, eyes up, brows normal",
+  "desc": "Krog blank-faced, empty thought bubble with one tumbleweed inside",
+  "text": "",
+  "gag": "his head is literally empty"
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Krog confused",
+  "framing": "wide",
+  "krog": "left arm scratch, mouth o, eyes side, brows worried",
+  "desc": "Krog scratching head, ?? above him",
+  "text": "KROG CONFUSED",
+  "gag": ""
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Big city have roads",
+  "framing": "medium",
+  "krog": "right arm point, mouth grin, eyes normal",
+  "desc": "Krog points at a road sign with a tiny Roman skyline behind",
+  "text": "ROADS: GOOD",
+  "gag": "caveman logic"
+ },
+ {
+  "k": "h02_3",
+  "seg": "h02",
+  "cue": "Why city fall",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm shrug, mouth o, eyes wide",
+  "desc": "Tiny Krog next to a toppled Roman column, dust puff",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "Today Krog plays",
+  "framing": "medium",
+  "krog": "right arm thumb, mouth smirk, laurel crown and toga",
+  "desc": "Krog in toga and laurel crown, thumbs up",
+  "text": "EMPEROR KROG",
+  "gag": ""
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "Rome lasted over",
+  "framing": "wide",
+  "krog": "right arm point, mouth grin, laurel crown",
+  "desc": "Golden empire map, Krog small in a corner pointing at it",
+  "text": "1,000+ YEARS",
+  "gag": ""
+ },
+ {
+  "k": "h03_3",
+  "seg": "h03",
+  "cue": "Then it collapsed",
+  "framing": "medium",
+  "krog": "mouth flat, eyes wide, crown crooked over one eye",
+  "desc": "Map cracks and breaks, Krog's crown slides over his eyes, dust",
+  "text": "",
+  "gag": "crown falls over his face"
+ },
+ {
+  "k": "h03_4",
+  "seg": "h03",
+  "cue": "and people have argued",
+  "framing": "multi",
+  "krog": "sitting on a rock, mouth smirk, fingers in ears (hang arms)",
+  "desc": "Three historians shout at each other, Krog sits between them on his rock",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "Krog hear Rome big",
+  "framing": "medium",
+  "krog": "right arm point, mouth o, eyes up",
+  "desc": "Krog cups ear toward a huge column icon",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog hear Rome fall",
+  "framing": "wide",
+  "krog": "right arm hang, mouth flat, eyes wide",
+  "desc": "Krog tiny, dwarfed by a giant Roman column that wobbles",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_3",
+  "seg": "h04",
+  "cue": "Krog bring rock",
+  "framing": "close",
+  "krog": "right arm fistUp, holding small rock, mouth grin",
+  "desc": "Krog proudly holds up his rock, sparkle lines",
+  "text": "ROCK",
+  "gag": "the rock solves everything (running gag)"
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Here is the thing",
+  "framing": "medium",
+  "krog": "right arm chin, shades, mouth smirk",
+  "desc": "Krog in sunglasses, thinking pose",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "It had five",
+  "framing": "card",
+  "krog": "right arm point, mouth grin, shades",
+  "desc": "Roman column with five labelled cracks, Krog points at it",
+  "text": "5 PROBLEMS",
+  "gag": ""
+ },
+ {
+  "k": "h05_3",
+  "seg": "h05",
+  "cue": "each one alone",
+  "framing": "insert",
+  "krog": null,
+  "desc": "One crack in the column with a tiny band-aid on it",
+  "text": "SURVIVABLE",
+  "gag": "band-aid on a crack"
+ },
+ {
+  "k": "h06_1",
+  "seg": "h06",
+  "cue": "Number one",
+  "framing": "medium",
+  "krog": "mouth o, eyes wide, five crowns stacked on his head",
+  "desc": "Krog wobbling under a stack of five crowns",
+  "text": "1. TOO MANY EMPERORS",
+  "gag": ""
+ },
+ {
+  "k": "h06_2",
+  "seg": "h06",
+  "cue": "Number two",
+  "framing": "close",
+  "krog": "right arm hang, mouth o, eyes squint, biting a coin",
+  "desc": "Krog bites a gold coin, label FAKE on the coin",
+  "text": "2. FAKE MONEY",
+  "gag": "caveman checks coin by biting"
+ },
+ {
+  "k": "h06_3",
+  "seg": "h06",
+  "cue": "Number three",
+  "framing": "medium",
+  "krog": "right arm point, mouth grin, Roman helmet",
+  "desc": "Krog holds sign ARMY FOR RENT",
+  "text": "3. RENTED ARMY",
+  "gag": ""
+ },
+ {
+  "k": "h06_4",
+  "seg": "h06",
+  "cue": "Number four",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm shrug, mouth flat",
+  "desc": "Tiny Krog on a giant empire map",
+  "text": "4. TOO BIG",
+  "gag": ""
+ },
+ {
+  "k": "h06_5",
+  "seg": "h06",
+  "cue": "Number five",
+  "framing": "medium",
+  "krog": "mouth o, eyes side, brows worried, sweat",
+  "desc": "Krog sweating, giant scary horseman shadow at the edge, ??",
+  "text": "5. ???",
+  "gag": "scary silhouette"
+ },
+ {
+  "k": "h07_1",
+  "seg": "h07",
+  "cue": "Krog count",
+  "framing": "close",
+  "krog": "left arm hang, mouth frown, eyes side",
+  "desc": "Krog stares at his own hand, three fingers up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h07_2",
+  "seg": "h07",
+  "cue": "Krog need more",
+  "framing": "medium",
+  "krog": "right arm shrug, mouth o, eyes wide, brows worried",
+  "desc": "Krog holding up hand, text over it",
+  "text": "1 2 3 MANY",
+  "gag": "Krog counts to three, then gives up (running gag)"
+ },
+ {
+  "k": "h08_1",
+  "seg": "h08",
+  "cue": "Do not worry",
+  "framing": "close",
+  "krog": "shades, right arm thumb, mouth smirk",
+  "desc": "Krog in sunglasses thumbs up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h08_2",
+  "seg": "h08",
+  "cue": "Stay until the end",
+  "framing": "ots",
+  "krog": "sitting on a rock, seen from behind",
+  "desc": "Krog from behind watching a stone screen showing a Roman column, label CAVE TV",
+  "text": "CAVE TV",
+  "gag": "cave television"
+ },
+ {
+  "k": "r01_1",
+  "seg": "r01",
+  "cue": "First, a correction",
+  "framing": "medium",
+  "krog": "glasses, right arm point, mouth smirk",
+  "desc": "Professor Krog with glasses and a pointer, sign CORRECTION",
+  "text": "CORRECTION",
+  "gag": ""
+ },
+ {
+  "k": "r01_2",
+  "seg": "r01",
+  "cue": "Most historians date",
+  "framing": "wide",
+  "krog": "right arm hang, mouth o",
+  "desc": "Long timeline, tiny Krog slides down a slope to a marker",
+  "text": "476 AD",
+  "gag": ""
+ },
+ {
+  "k": "r01_3",
+  "seg": "r01",
+  "cue": "but the trouble started",
+  "framing": "medium",
+  "krog": "right arm point, left arm shrug, brows raised",
+  "desc": "Krog points far back along the timeline, arrows labelled 200s",
+  "text": "200s",
+  "gag": ""
+ },
+ {
+  "k": "r02_1",
+  "seg": "r02",
+  "cue": "And only the Western",
+  "framing": "wide",
+  "krog": "right arm hang, mouth frown, eyes side",
+  "desc": "Krog holds a torn map, the left half crumbling",
+  "text": "WEST FELL",
+  "gag": ""
+ },
+ {
+  "k": "r02_2",
+  "seg": "r02",
+  "cue": "The Eastern half",
+  "framing": "close",
+  "krog": "shades, mouth smirk, right arm thumb",
+  "desc": "Krog's face next to the shiny right half of the map, 1453",
+  "text": "EAST: 1453",
+  "gag": ""
+ },
+ {
+  "k": "r03_1",
+  "seg": "r03",
+  "cue": "Krog like east half",
+  "framing": "medium",
+  "krog": "right arm thumb, mouth grin, eyes normal",
+  "desc": "Krog sits beside the shiny half of the map with a snack table",
+  "text": "",
+  "gag": "snacks"
+ },
+ {
+  "k": "r04_1",
+  "seg": "r04",
+  "cue": "So Rome did not",
+  "framing": "close",
+  "krog": "right arm fistUp, mouth flat",
+  "desc": "Krog's fist with a red X over it",
+  "text": "ONE HIT? NO",
+  "gag": ""
+ },
+ {
+  "k": "r04_2",
+  "seg": "r04",
+  "cue": "It died like",
+  "framing": "wide",
+  "krog": "sitting on a rock, mouth flat, eyes up",
+  "desc": "Krog sits in his cave, small cracks in the roof, pebbles falling",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r05_1",
+  "seg": "r05",
+  "cue": "Ow. Rock",
+  "framing": "close",
+  "krog": "eyes closed, mouth frown, brows worried",
+  "desc": "A pebble hits Krog's head, stars",
+  "text": "OW",
+  "gag": ""
+ },
+ {
+  "k": "r05_2",
+  "seg": "r05",
+  "cue": "Another rock",
+  "framing": "medium",
+  "krog": "mouth open, brows angry, vein",
+  "desc": "Second pebble, small pile on his head, anger vein",
+  "text": "",
+  "gag": "slapstick 2-beat"
+ },
+ {
+  "k": "r05_3",
+  "seg": "r05",
+  "cue": "Krog hate roof",
+  "framing": "close",
+  "krog": "right arm fistUp, mouth open, brows angry",
+  "desc": "Krog shakes fist at the cracked roof, motion lines",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a01_1",
+  "seg": "a01",
+  "cue": "Number one",
+  "framing": "card",
+  "krog": "shades, right arm point, mouth smirk",
+  "desc": "Whiteboard card #1 EMPEROR ROULETTE, Krog in sunglasses bottom right",
+  "text": "#1 EMPEROR ROULETTE",
+  "gag": ""
+ },
+ {
+  "k": "a01_2",
+  "seg": "a01",
+  "cue": "Imagine Krog is emperor",
+  "framing": "medium",
+  "krog": "sitting on a rock throne, toga, laurel crown, right arm thumb, mouth grin",
+  "desc": "Emperor Krog on a rock throne, golden glow",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a01_3",
+  "seg": "a01",
+  "cue": "There is just one",
+  "framing": "close",
+  "krog": "mouth flat, eyes side, sweat, toga, crown",
+  "desc": "Krog sweats, a dagger tip creeps in from the side",
+  "text": "",
+  "gag": "dagger sneaking in"
+ },
+ {
+  "k": "a02_1",
+  "seg": "a02",
+  "cue": "Between two thirty-five",
+  "framing": "multi",
+  "krog": "right arm hang, mouth o, toga, holding a ticket",
+  "desc": "Krog at the back of a conveyor belt of identical emperors, holding ticket 26",
+  "text": "~26 EMPERORS / ~50 YEARS",
+  "gag": ""
+ },
+ {
+  "k": "a02_2",
+  "seg": "a02",
+  "cue": "Most of them",
+  "framing": "insert",
+  "krog": null,
+  "desc": "Row of tombstones each topped with a little crown, sign RETIRED: NONE",
+  "text": "RETIRED: 0",
+  "gag": "tombstone row"
+ },
+ {
+  "k": "a03_1",
+  "seg": "a03",
+  "cue": "Twenty-six",
+  "framing": "close",
+  "krog": "left arm scratch, mouth frown, eyes side, brows worried",
+  "desc": "Krog counting on his fingers, runs out, smoke from his head",
+  "text": "",
+  "gag": "count to three gag"
+ },
+ {
+  "k": "a04_1",
+  "seg": "a04",
+  "cue": "Krog's first day",
+  "framing": "medium",
+  "krog": "toga, laurel crown, right arm wave, mouth grin",
+  "desc": "Emperor Krog waving, balloons behind him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a04_2",
+  "seg": "a04",
+  "cue": "The bodyguards sharpen",
+  "framing": "ots",
+  "krog": "seen from behind, toga, crown",
+  "desc": "Over Krog's shoulder: three guards sharpening daggers, sparks",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a04_3",
+  "seg": "a04",
+  "cue": "Krog thinks it is",
+  "framing": "close",
+  "krog": "party hat on crown, mouth grin, eyes wide",
+  "desc": "Krog beaming in a party hat",
+  "text": "PARTY?",
+  "gag": "he misreads the situation"
+ },
+ {
+  "k": "a05_1",
+  "seg": "a05",
+  "cue": "Krog like party",
+  "framing": "wide",
+  "krog": "left arm hang, holding bowl of berries, mouth grin, eyes wide",
+  "desc": "Krog offers a bowl of berries to the viewer",
+  "text": "BERRIES",
+  "gag": "berries again"
+ },
+ {
+  "k": "a06_1",
+  "seg": "a06",
+  "cue": "Historians call this",
+  "framing": "medium",
+  "krog": "glasses, right arm point, mouth smirk",
+  "desc": "Professor Krog pointing at a board",
+  "text": "THIRD-CENTURY CRISIS",
+  "gag": ""
+ },
+ {
+  "k": "a06_2",
+  "seg": "a06",
+  "cue": "Generals kept proclaiming",
+  "framing": "multi",
+  "krog": "sitting on a rock, eating a berry, mouth smirk",
+  "desc": "Two generals tug-of-war over one crown, Krog watches from his rock eating a berry",
+  "text": "",
+  "gag": "spectator with snack"
+ },
+ {
+  "k": "a07_1",
+  "seg": "a07",
+  "cue": "Krog's tribe has",
+  "framing": "wide",
+  "krog": "giant rock overhead, mouth grin",
+  "desc": "Krog tribe of three, leader Krog holds a giant rock overhead, the others nod",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a07_2",
+  "seg": "a07",
+  "cue": "Rome had twenty-six",
+  "framing": "medium",
+  "krog": "left arm shrug, right arm shrug, mouth o, eyes wide",
+  "desc": "Krog in front of a field of rocks, each with a tiny crown",
+  "text": "26 BIGGEST ROCKS",
+  "gag": "exaggerated rock field"
+ },
+ {
+  "k": "a08_1",
+  "seg": "a08",
+  "cue": "Too many boss",
+  "framing": "close",
+  "krog": "right arm point, mouth frown, brows angry",
+  "desc": "Krog points at a gauge in the red",
+  "text": "STABILITY",
+  "gag": ""
+ },
+ {
+  "k": "a08_2",
+  "seg": "a08",
+  "cue": "Krog quit",
+  "framing": "wide",
+  "krog": "flipped, right arm hang, toga, mouth flat",
+  "desc": "Krog hangs his crown on a peg and walks away, crown on the floor",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a09_1",
+  "seg": "a09",
+  "cue": "But a messy throne",
+  "framing": "medium",
+  "krog": "sitting on a wobbly rock throne, mouth o, eyes wide, brows worried",
+  "desc": "Krog tips backward on a throne with a wobbly leg",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a09_2",
+  "seg": "a09",
+  "cue": "Somebody had to pay",
+  "framing": "ots",
+  "krog": "seen from behind, peering down into an open bag",
+  "desc": "Krog looks into an empty coin bag, a spider and cobweb inside",
+  "text": "COINS: 0",
+  "gag": "spider in the empty bag"
+ },
+ {
+  "k": "b01_1",
+  "seg": "b01",
+  "cue": "Number two",
+  "framing": "card",
+  "krog": "shades, right arm point, mouth smirk",
+  "desc": "Whiteboard card #2 FAKE GOLD, Krog in sunglasses",
+  "text": "#2 FAKE GOLD",
+  "gag": ""
+ },
+ {
+  "k": "b01_2",
+  "seg": "b01",
+  "cue": "Krog the emperor needs",
+  "framing": "medium",
+  "krog": "toga, crown, right arm hang, mouth grin",
+  "desc": "Krog at a coin press stamping coins into a mountain",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b01_3",
+  "seg": "b01",
+  "cue": "Which is how money",
+  "framing": "close",
+  "krog": "shades, mouth smirk, right arm thumb",
+  "desc": "Krog with sunglasses and a coin glint",
+  "text": "BIG BRAIN MOVE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "b02_1",
+  "seg": "b02",
+  "cue": "Rome's silver coins",
+  "framing": "medium",
+  "krog": "glasses, right arm point, holding coin",
+  "desc": "Professor Krog holds a shiny coin, SILVER gauge full",
+  "text": "SILVER: ~90%",
+  "gag": ""
+ },
+ {
+  "k": "b02_2",
+  "seg": "b02",
+  "cue": "emperors mixed in",
+  "framing": "wide",
+  "krog": "toga, crown, mouth grin",
+  "desc": "Krog tips a bucket marked CHEAP METAL into a melting pot",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b02_3",
+  "seg": "b02",
+  "cue": "by the two sixties",
+  "framing": "close",
+  "krog": "eyes squint, mouth flat, holding coin",
+  "desc": "Krog squints at a dull coin, the gauge nearly empty",
+  "text": "SILVER: ~5%",
+  "gag": "gauge drains"
+ },
+ {
+  "k": "b03_1",
+  "seg": "b03",
+  "cue": "Krog bite coin",
+  "framing": "wide",
+  "krog": "mouth o, eyes squint, biting a coin",
+  "desc": "Krog bites a coin, teeth marks",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b03_2",
+  "seg": "b03",
+  "cue": "Krog want refund",
+  "framing": "medium",
+  "krog": "right arm hang, mouth frown, brows angry, holding coin out",
+  "desc": "Krog holds the coin to a smiling merchant, sign NO REFUNDS",
+  "text": "NO REFUNDS",
+  "gag": ""
+ },
+ {
+  "k": "b04_1",
+  "seg": "b04",
+  "cue": "Printing more money",
+  "framing": "close",
+  "krog": "toga, crown, eyes closed, mouth grin",
+  "desc": "Krog at a press, coins raining down",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b04_2",
+  "seg": "b04",
+  "cue": "they called it",
+  "framing": "medium",
+  "krog": "mouth o, eyes wide",
+  "desc": "Krog gapes at a loaf of bread with a long price tag, calendar page TUESDAY",
+  "text": "TUESDAY",
+  "gag": "joke on inflation"
+ },
+ {
+  "k": "b05_1",
+  "seg": "b05",
+  "cue": "Prices rose",
+  "framing": "wide",
+  "krog": "holding a berry, mouth smirk",
+  "desc": "Market stall, merchant swaps a chicken for a wine jug, Krog watches",
+  "text": "BARTER",
+  "gag": ""
+ },
+ {
+  "k": "b05_2",
+  "seg": "b05",
+  "cue": "Around three hundred one",
+  "framing": "medium",
+  "krog": "toga, crown, right arm point, holding a stamp, mouth grin",
+  "desc": "Krog stamps a sign PRICE LIMIT while merchants ignore it",
+  "text": "301 AD",
+  "gag": ""
+ },
+ {
+  "k": "b05_3",
+  "seg": "b05",
+  "cue": "It mostly did not",
+  "framing": "close",
+  "krog": "mouth flat, eyes side, sign stuck on his head",
+  "desc": "Krog slumped, the price sign stuck to his head",
+  "text": "IT MOSTLY FAILED",
+  "gag": ""
+ },
+ {
+  "k": "b06_1",
+  "seg": "b06",
+  "cue": "Krog already know",
+  "framing": "medium",
+  "krog": "right arm hang, mouth grin, holding a bag of berries",
+  "desc": "Krog counting berries from a bag",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b06_2",
+  "seg": "b06",
+  "cue": "Landlord is mammoth",
+  "framing": "multi",
+  "krog": "right arm point, mouth grin",
+  "desc": "Krog hands a berry bag to a mammoth wearing a tie labelled LANDLORD",
+  "text": "RENT: 7 BERRIES",
+  "gag": "mammoth landlord, mock UI number"
+ },
+ {
+  "k": "b07_1",
+  "seg": "b07",
+  "cue": "But money is only",
+  "framing": "medium",
+  "krog": "pockets turned out (arms shrug), mouth frown, toga, crown",
+  "desc": "Krog with empty pockets turned out",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b07_2",
+  "seg": "b07",
+  "cue": "The other half",
+  "framing": "insert",
+  "krog": null,
+  "desc": "A giant sword floating, hand unknown, gauge pointing to ?",
+  "text": "?",
+  "gag": ""
+ },
+ {
+  "k": "c01_1",
+  "seg": "c01",
+  "cue": "Number three",
+  "framing": "card",
+  "krog": "shades, right arm point, mouth smirk",
+  "desc": "Whiteboard card #3 RENT-A-ARMY, Krog in sunglasses",
+  "text": "#3 RENT-A-ARMY",
+  "gag": ""
+ },
+ {
+  "k": "c01_2",
+  "seg": "c01",
+  "cue": "Roman citizens used",
+  "framing": "medium",
+  "krog": "Roman helmet, right arm fistUp, mouth grin",
+  "desc": "Krog as a proud legionary with sword and shield",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c01_3",
+  "seg": "c01",
+  "cue": "many preferred not",
+  "framing": "close",
+  "krog": "Roman helmet, mouth smirk, right arm thumb",
+  "desc": "Krog hangs a GONE FISHING sign on the barracks door",
+  "text": "GONE FISHING",
+  "gag": "soldier on holiday"
+ },
+ {
+  "k": "c02_1",
+  "seg": "c02",
+  "cue": "Krog the emperor needs",
+  "framing": "medium",
+  "krog": "toga, crown, mouth flat, brows worried",
+  "desc": "Krog at a desk with a sign SOLDIERS WANTED, one cricket",
+  "text": "SOLDIERS WANTED",
+  "gag": "crickets"
+ },
+ {
+  "k": "c02_2",
+  "seg": "c02",
+  "cue": "So he hires strangers",
+  "framing": "multi",
+  "krog": "toga, crown, right arm point, mouth grin",
+  "desc": "Krog points at a lineup of mismatched soldiers each holding a coin",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c02_3",
+  "seg": "c02",
+  "cue": "called foederati",
+  "framing": "medium",
+  "krog": "glasses, right arm point, mouth smirk",
+  "desc": "Professor Krog with card FOEDERATI = ALLIED TROOPS",
+  "text": "FOEDERATI = ALLIES",
+  "gag": ""
+ },
+ {
+  "k": "c03_1",
+  "seg": "c03",
+  "cue": "Krog hire big",
+  "framing": "wide",
+  "krog": "right arm hang, mouth o, eyes up",
+  "desc": "Krog beside a huge soldier, the soldier twice his height",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c03_2",
+  "seg": "c03",
+  "cue": "Stranger eat Krog lunch",
+  "framing": "close",
+  "krog": "mouth flat, eyes side, sweat",
+  "desc": "Krog watches a hand grab his berries",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c04_1",
+  "seg": "c04",
+  "cue": "This was not automatically",
+  "framing": "medium",
+  "krog": "right arm thumb, mouth smirk, left arm shrug",
+  "desc": "Smiling soldier with a thumbs up beside Krog",
+  "text": "MANY WERE LOYAL",
+  "gag": ""
+ },
+ {
+  "k": "c04_2",
+  "seg": "c04",
+  "cue": "But loyalty depended",
+  "framing": "multi",
+  "krog": "toga, crown, mouth o, sweat",
+  "desc": "Soldier checks his coin pouch, looks up at Krog with one eyebrow raised",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c05_1",
+  "seg": "c05",
+  "cue": "At the Battle",
+  "framing": "medium",
+  "krog": "right arm point, holding a map, mouth o",
+  "desc": "Krog points at a map pin",
+  "text": "ADRIANOPLE 378",
+  "gag": ""
+ },
+ {
+  "k": "c05_2",
+  "seg": "c05",
+  "cue": "Gothic forces crushed",
+  "framing": "wide",
+  "krog": "hiding behind his rock, eyes wide",
+  "desc": "Goths charge, Krog hides behind his rock",
+  "text": "",
+  "gag": "hiding behind the rock"
+ },
+ {
+  "k": "c05_3",
+  "seg": "c05",
+  "cue": "Rome had trained",
+  "framing": "close",
+  "krog": "eyes closed, mouth frown, left arm scratch",
+  "desc": "Krog regrets, caption above him",
+  "text": "WE TAUGHT THEM",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "c06_1",
+  "seg": "c06",
+  "cue": "It is like hiring",
+  "framing": "ots",
+  "krog": "seen from behind, toga, crown, handing over a bag of coins",
+  "desc": "Over-the-shoulder: Krog gives a huge bodyguard a bag of coins",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c06_2",
+  "seg": "c06",
+  "cue": "then being surprised",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows raised",
+  "desc": "Bodyguard looks at the bag, then at the throne, Krog gapes",
+  "text": "RAISE?",
+  "gag": ""
+ },
+ {
+  "k": "c07_1",
+  "seg": "c07",
+  "cue": "Krog not pay",
+  "framing": "medium",
+  "krog": "right arm hang, mouth frown, brows angry",
+  "desc": "Krog refuses a hired soldier who holds out a hand",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c07_2",
+  "seg": "c07",
+  "cue": "Krog hit enemy",
+  "framing": "wide",
+  "krog": "right arm club, mouth grin",
+  "desc": "Krog swings his rock-club at an enemy, motion lines",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c08_1",
+  "seg": "c08",
+  "cue": "But even a good",
+  "framing": "medium",
+  "krog": "holding a rock, mouth o",
+  "desc": "Empire map with tiny soldiers spread thin, Krog is one of them",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c08_2",
+  "seg": "c08",
+  "cue": "And Rome was very",
+  "framing": "close",
+  "krog": "eyes up, mouth o, brows raised",
+  "desc": "Krog looks up at a huge map above him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d01_1",
+  "seg": "d01",
+  "cue": "Number four",
+  "framing": "card",
+  "krog": "shades, right arm point, mouth smirk",
+  "desc": "Whiteboard card #4 TOO BIG TO FIX, Krog in sunglasses",
+  "text": "#4 TOO BIG TO FIX",
+  "gag": ""
+ },
+ {
+  "k": "d01_2",
+  "seg": "d01",
+  "cue": "At its peak",
+  "framing": "wide",
+  "krog": "right arm point, left arm shrug, mouth open",
+  "desc": "Map from Britain to Syria, Krog standing in the middle",
+  "text": "BRITAIN TO SYRIA",
+  "gag": ""
+ },
+ {
+  "k": "d01_3",
+  "seg": "d01",
+  "cue": "Sending one message",
+  "framing": "medium",
+  "krog": "sitting on a rock, right arm chin, mouth flat, cobweb",
+  "desc": "Krog waits, a calendar flips pages behind him, cobweb on his shoulder",
+  "text": "WEEKS LATER",
+  "gag": ""
+ },
+ {
+  "k": "d02_1",
+  "seg": "d02",
+  "cue": "Imagine Krog as emperor",
+  "framing": "close",
+  "krog": "toga, crown, mouth o, holding a stone tablet",
+  "desc": "Krog holds a stone tablet",
+  "text": "GROUP CHAT",
+  "gag": ""
+ },
+ {
+  "k": "d02_2",
+  "seg": "d02",
+  "cue": "where everybody is on read",
+  "framing": "insert",
+  "krog": null,
+  "desc": "Chat bubbles in togas: HELP, seen, seen, seen",
+  "text": "SEEN",
+  "gag": "group chat gag"
+ },
+ {
+  "k": "d02_3",
+  "seg": "d02",
+  "cue": "and the border is on fire",
+  "framing": "medium",
+  "krog": "mouth flat, eyes closed, crown on fire",
+  "desc": "Krog calm, flames behind him",
+  "text": "IT IS FINE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "d03_1",
+  "seg": "d03",
+  "cue": "Krog send message",
+  "framing": "close",
+  "krog": "right arm point, mouth grin",
+  "desc": "Krog hands a tablet to a mammoth wearing a tiny messenger cap",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d03_2",
+  "seg": "d03",
+  "cue": "Mammoth messenger get lost",
+  "framing": "wide",
+  "krog": "right arm wave, mouth o",
+  "desc": "Mammoth wanders off, Krog waves, ?? over the mammoth",
+  "text": "",
+  "gag": "mammoth messenger"
+ },
+ {
+  "k": "d04_1",
+  "seg": "d04",
+  "cue": "Emperors tried splitting",
+  "framing": "medium",
+  "krog": "toga, crown, holding giant scissors, mouth grin",
+  "desc": "Krog with giant scissors and a map",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d04_2",
+  "seg": "d04",
+  "cue": "Diocletian shared power",
+  "framing": "multi",
+  "krog": "toga, crown, mouth smirk",
+  "desc": "Three emperors on three thrones, one is Krog",
+  "text": "SHARED POWER",
+  "gag": ""
+ },
+ {
+  "k": "d04_3",
+  "seg": "d04",
+  "cue": "after Emperor Theodosius",
+  "framing": "medium",
+  "krog": "hat off, eyes closed, mouth frown",
+  "desc": "Krog hat in hand at a small tombstone",
+  "text": "THEODOSIUS D. 395",
+  "gag": ""
+ },
+ {
+  "k": "d04_4",
+  "seg": "d04",
+  "cue": "the empire was divided",
+  "framing": "wide",
+  "krog": "toga, crown, back to back",
+  "desc": "Map with a line down the middle, two emperors back to back, one is Krog",
+  "text": "395: SPLIT",
+  "gag": ""
+ },
+ {
+  "k": "d05_1",
+  "seg": "d05",
+  "cue": "The East was richer",
+  "framing": "multi",
+  "krog": "toga, crown, mouth frown, eyes side",
+  "desc": "Two coin bags, east fat, west flat, Krog sits by the flat one glaring across",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d05_2",
+  "seg": "d05",
+  "cue": "The West was poorer",
+  "framing": "close",
+  "krog": "mouth frown, holding a flat coin bag",
+  "desc": "Krog sad with the flat bag",
+  "text": "WEST: BROKE",
+  "gag": ""
+ },
+ {
+  "k": "d05_3",
+  "seg": "d05",
+  "cue": "when trouble came",
+  "framing": "medium",
+  "krog": "right arm wave, mouth open, brows worried",
+  "desc": "Krog waves HELP, the eastern emperor whistles and walks away",
+  "text": "HELP!",
+  "gag": ""
+ },
+ {
+  "k": "d06_1",
+  "seg": "d06",
+  "cue": "Cave too big",
+  "framing": "wide",
+  "krog": "holding one sock, mouth flat",
+  "desc": "Huge cave, Krog tiny holding one sock",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d06_2",
+  "seg": "d06",
+  "cue": "Krog lose tribe",
+  "framing": "close",
+  "krog": "mouth open, brows worried, hands cupped to mouth",
+  "desc": "Krog calling out, two tiny dots far away",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d07_1",
+  "seg": "d07",
+  "cue": "Four problems",
+  "framing": "medium",
+  "krog": "right arm point, mouth smirk",
+  "desc": "Wobbly table with four short legs labelled THRONE, MONEY, ARMY, BORDERS",
+  "text": "4 WEAK LEGS",
+  "gag": ""
+ },
+ {
+  "k": "d07_2",
+  "seg": "d07",
+  "cue": "Rome was a wobbly",
+  "framing": "close",
+  "krog": "eyes squint, mouth flat, holding a berry bowl",
+  "desc": "Krog balances a berry bowl on the table",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "d07_3",
+  "seg": "d07",
+  "cue": "And then something very",
+  "framing": "wide",
+  "krog": "mouth o, eyes wide",
+  "desc": "A giant horse shadow looms over the table, Krog gulps",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e01_1",
+  "seg": "e01",
+  "cue": "Number five",
+  "framing": "card",
+  "krog": "shades, right arm point, mouth smirk",
+  "desc": "Whiteboard card #5 THE DOMINO, Krog in sunglasses",
+  "text": "#5 THE DOMINO",
+  "gag": ""
+ },
+ {
+  "k": "e01_2",
+  "seg": "e01",
+  "cue": "This is the most",
+  "framing": "close",
+  "krog": "shades, right arm point, mouth grin",
+  "desc": "Krog raises one finger, background darker",
+  "text": "LAST ONE: BIGGEST",
+  "gag": ""
+ },
+ {
+  "k": "e01_3",
+  "seg": "e01",
+  "cue": "and it was not",
+  "framing": "medium",
+  "krog": "left arm shrug, right arm shrug, mouth flat",
+  "desc": "Krog shrugs, text above him",
+  "text": "NOT ROME'S FAULT",
+  "gag": ""
+ },
+ {
+  "k": "e02_1",
+  "seg": "e02",
+  "cue": "Krog nervous",
+  "framing": "close",
+  "krog": "mouth o, eyes side, sweat, holding small rock tight",
+  "desc": "Krog clutches his rock with both hands, sweat drops",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e03_1",
+  "seg": "e03",
+  "cue": "Around three seventy-six",
+  "framing": "medium",
+  "krog": "Roman helmet, right arm point, mouth o",
+  "desc": "Krog as a border guard, Goths lined up at the gate",
+  "text": "376 AD",
+  "gag": ""
+ },
+ {
+  "k": "e03_2",
+  "seg": "e03",
+  "cue": "Many historians think",
+  "framing": "multi",
+  "krog": "right arm point, mouth grin",
+  "desc": "Krog pushes the first domino labelled HUNS, then GOTHS, then ROME",
+  "text": "HUNS > GOTHS > ROME",
+  "gag": "domino"
+ },
+ {
+  "k": "e03_3",
+  "seg": "e03",
+  "cue": "fast-moving force",
+  "framing": "ots",
+  "krog": "seen from behind, looking toward the horizon",
+  "desc": "Krog from behind, dust cloud and Hun horsemen on the horizon",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e04_1",
+  "seg": "e04",
+  "cue": "Krog see Huns",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, sweat",
+  "desc": "Krog panics, horseman shadow behind",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e04_2",
+  "seg": "e04",
+  "cue": "Krog run",
+  "framing": "wide",
+  "krog": "flipped, right arm hang, mouth open, eyes wide",
+  "desc": "Krog sprints, motion lines, Huns trail him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e04_3",
+  "seg": "e04",
+  "cue": "Krog forget rock",
+  "framing": "medium",
+  "krog": "mouth o, eyes wide, brows worried",
+  "desc": "Krog skids to a stop, the lonely rock sits far behind in the dust",
+  "text": "ROCK!!",
+  "gag": "he abandons his rock"
+ },
+ {
+  "k": "e05_1",
+  "seg": "e05",
+  "cue": "Rome let the Goths",
+  "framing": "close",
+  "krog": "right arm hold sign, mouth grin, toga, crown",
+  "desc": "Krog at a gate holding a WELCOME sign with tiny print: pay extra",
+  "text": "WELCOME!",
+  "gag": "fine print"
+ },
+ {
+  "k": "e05_2",
+  "seg": "e05",
+  "cue": "Hungry and angry",
+  "framing": "ots",
+  "krog": "seen from behind, hands up",
+  "desc": "Angry Goth with steam and anger vein facing Krog's back",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e06_1",
+  "seg": "e06",
+  "cue": "Over the next decades",
+  "framing": "wide",
+  "krog": "holding a map, mouth o",
+  "desc": "Map with colourful arrows moving across the west, Krog holds a corner",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e06_2",
+  "seg": "e06",
+  "cue": "Rome often had neither",
+  "framing": "medium",
+  "krog": "toga, crown, mouth frown, holding an empty coin bag",
+  "desc": "Krog shows an empty bag and an empty barracks",
+  "text": "NO MONEY NO ARMY",
+  "gag": ""
+ },
+ {
+  "k": "e07_1",
+  "seg": "e07",
+  "cue": "Krog hide in cave",
+  "framing": "close",
+  "krog": "sitting on a rock, mouth frown, brows worried, eyes up",
+  "desc": "Krog huddles under the cave roof, one pebble falls on him",
+  "text": "",
+  "gag": "roof callback"
+ },
+ {
+  "k": "e08_1",
+  "seg": "e08",
+  "cue": "In four ten",
+  "framing": "wide",
+  "krog": "on a wall holding his rock, mouth o",
+  "desc": "City gate, tiny Alaric walks in, CLOSED sign falls, Krog watches from the wall",
+  "text": "410 AD",
+  "gag": ""
+ },
+ {
+  "k": "e08_2",
+  "seg": "e08",
+  "cue": "It was the first",
+  "framing": "medium",
+  "krog": "holding a torn banner, mouth frown",
+  "desc": "Krog holds a torn banner",
+  "text": "800 YEARS UNBEATEN",
+  "gag": ""
+ },
+ {
+  "k": "e09_1",
+  "seg": "e09",
+  "cue": "If big city",
+  "framing": "wide",
+  "krog": "right arm point, mouth smirk",
+  "desc": "Krog pokes a tiny city model, it wobbles",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e09_2",
+  "seg": "e09",
+  "cue": "City just lucky",
+  "framing": "close",
+  "krog": "mouth smirk, eyes squint",
+  "desc": "Krog with a four-leaf berry",
+  "text": "LUCKY",
+  "gag": ""
+ },
+ {
+  "k": "e10_1",
+  "seg": "e10",
+  "cue": "By four seventy-six",
+  "framing": "medium",
+  "krog": "oversized crown over eyes, mouth o",
+  "desc": "Krog as a small teenage emperor with an oversized crown",
+  "text": "476 AD",
+  "gag": ""
+ },
+ {
+  "k": "e10_2",
+  "seg": "e10",
+  "cue": "was deposed by",
+  "framing": "multi",
+  "krog": "oversized crown, mouth o, eyes wide",
+  "desc": "A general gently lifts the crown from Krog's head",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e10_3",
+  "seg": "e10",
+  "cue": "The western throne",
+  "framing": "insert",
+  "krog": null,
+  "desc": "Empty throne, dust, a single falling leaf",
+  "text": "THE END",
+  "gag": ""
+ },
+ {
+  "k": "e11_1",
+  "seg": "e11",
+  "cue": "Historians still argue",
+  "framing": "medium",
+  "krog": "glasses, right arm shrug, left arm shrug, mouth flat",
+  "desc": "Professor Krog between two stacks of books OUTSIDE and INSIDE",
+  "text": "OUTSIDE vs INSIDE",
+  "gag": ""
+ },
+ {
+  "k": "e11_2",
+  "seg": "e11",
+  "cue": "and that each fed",
+  "framing": "wide",
+  "krog": "sitting on top of two leaning stacks, mouth grin",
+  "desc": "The two stacks lean on each other, Krog sits on top",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x01_1",
+  "seg": "x01",
+  "cue": "Quick checklist",
+  "framing": "medium",
+  "krog": "shades, right arm point, mouth grin",
+  "desc": "Krog with a whiteboard of five empty boxes",
+  "text": "CHECKLIST",
+  "gag": ""
+ },
+ {
+  "k": "x01_2",
+  "seg": "x01",
+  "cue": "One: too many",
+  "framing": "close",
+  "krog": "five crowns, mouth o",
+  "desc": "Check mark, Krog under crowns",
+  "text": "1: EMPERORS",
+  "gag": ""
+ },
+ {
+  "k": "x01_3",
+  "seg": "x01",
+  "cue": "Two: broken money",
+  "framing": "medium",
+  "krog": "biting a coin, eyes squint",
+  "desc": "Check mark, Krog bites coin",
+  "text": "2: MONEY",
+  "gag": ""
+ },
+ {
+  "k": "x01_4",
+  "seg": "x01",
+  "cue": "Three: a rented",
+  "framing": "close",
+  "krog": "Roman helmet, mouth grin, right arm thumb",
+  "desc": "Check mark, ARMY FOR RENT",
+  "text": "3: ARMY",
+  "gag": ""
+ },
+ {
+  "k": "x01_5",
+  "seg": "x01",
+  "cue": "Four: too big",
+  "framing": "wide",
+  "krog": "right arm shrug, mouth flat",
+  "desc": "Check mark, tiny Krog on huge map",
+  "text": "4: SIZE",
+  "gag": ""
+ },
+ {
+  "k": "x01_6",
+  "seg": "x01",
+  "cue": "Five: pressure from",
+  "framing": "medium",
+  "krog": "running, mouth open, eyes wide",
+  "desc": "Check mark, Krog runs from Huns",
+  "text": "5: HUNS",
+  "gag": "rapid list montage"
+ },
+ {
+  "k": "x02_1",
+  "seg": "x02",
+  "cue": "None of these",
+  "framing": "wide",
+  "krog": "right arm shrug, mouth flat",
+  "desc": "A huge hammer with a red X, Krog shrugs",
+  "text": "NO KILLING BLOW",
+  "gag": ""
+ },
+ {
+  "k": "x02_2",
+  "seg": "x02",
+  "cue": "Rome fell from small",
+  "framing": "close",
+  "krog": "holding a tiny pebble, mouth smirk",
+  "desc": "Krog adds pebbles to a scale, which tips",
+  "text": "SMALL HABITS",
+  "gag": ""
+ },
+ {
+  "k": "x03_1",
+  "seg": "x03",
+  "cue": "Empire not fall",
+  "framing": "wide",
+  "krog": "shades, right arm thumb, mouth grin",
+  "desc": "Krog cool-guy pose",
+  "text": "SMALL HABITS",
+  "gag": ""
+ },
+ {
+  "k": "x03_2",
+  "seg": "x03",
+  "cue": "Krog now fix",
+  "framing": "medium",
+  "krog": "right arm fistUp, mouth grin, holding a rock",
+  "desc": "Krog on a ladder patches the cave roof with a rock",
+  "text": "ROOF: FIXED",
+  "gag": "callback to the roof"
+ },
+ {
+  "k": "z01_1",
+  "seg": "z01",
+  "cue": "If you liked",
+  "framing": "close",
+  "krog": "right arm point, mouth grin",
+  "desc": "Krog points at a subscribe button",
+  "text": "SUBSCRIBE",
+  "gag": ""
+ },
+ {
+  "k": "z01_2",
+  "seg": "z01",
+  "cue": "Next time Krog judges",
+  "framing": "multi",
+  "krog": "judge wig, mouth smirk, right arm point",
+  "desc": "Krog in a judge wig, with a pyramid, a Viking ship and a castle, each with ?",
+  "text": "PICK ONE",
+  "gag": ""
+ },
+ {
+  "k": "z01_3",
+  "seg": "z01",
+  "cue": "Pick which one",
+  "framing": "close",
+  "krog": "right arm thumb, mouth grin, eyes wide",
+  "desc": "Krog thumbs up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "z02_1",
+  "seg": "z02",
+  "cue": "Krog walk to",
+  "framing": "wide",
+  "krog": "flipped, holding a rock, right arm hang, mouth grin",
+  "desc": "Krog walks away down a Roman road, burning ruins behind him",
+  "text": "ROADS: GOOD",
+  "gag": "callback to the start"
+ },
+ {
+  "k": "z03_1",
+  "seg": "z03",
+  "cue": "Stay Krog",
+  "framing": "close",
+  "krog": "shades, right arm thumb, mouth grin",
+  "desc": "Krog's face fills the screen, end card",
+  "text": "STAY KROG",
+  "gag": "catchphrase"
+ }
+]
