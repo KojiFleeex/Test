@@ -37,7 +37,11 @@ function makePit() {
   const wallM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32, metalness: 0 });
   const wall = (w, cx, cz, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), wallM); m.position.set(cx, -d / 2, cz); m.rotation.y = ry; m.receiveShadow = true; tex.repeat.set(w / 4, 1); g.add(m); };
   wall(x1 - x0, 0, z0, 0); wall(x1 - x0, 0, z1, Math.PI); wall(z1 - z0, x0, (z0 + z1) / 2, Math.PI / 2); wall(z1 - z0, x1, (z0 + z1) / 2, -Math.PI / 2);
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), P.M("#7a6a58", 0.35)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, -d, (z0 + z1) / 2); fl.receiveShadow = true; g.add(fl);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), P.M("#7a6a58", 0.92)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, -d, (z0 + z1) / 2); fl.receiveShadow = true; g.add(fl);
+  { // rubble + soil clods on the pit floor (evaluator: "flat untextured beige floor")
+    const R = P.rng(88), cl = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.16, 0), P.M("#6a5644", 0.95), 260), mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color();
+    for (let i = 0; i < 260; i++) { const k = 0.4 + R() * 1.6; ps.set(x0 + 0.3 + R() * (x1 - x0 - 0.6), -d + 0.05 * k, z0 + 0.3 + R() * (z1 - z0 - 0.6)); e.set(R() * 3, R() * 3, R() * 3); q.setFromEuler(e); sc.set(k, k * (0.5 + R() * 0.4), k); mt.compose(ps, q, sc); cl.setMatrixAt(i, mt); cl.setColorAt(i, col.set(["#9a8468", "#ab9878", "#b8ad9c", "#8a7458"][i % 4])); }
+    cl.castShadow = cl.receiveShadow = true; g.add(cl); }
   const puddle = new THREE.Mesh(new THREE.CircleGeometry(1.4, 24), P.M("#4f5a5e", 0.08, 0.1)); puddle.visible = false; puddle.rotation.x = -Math.PI / 2; puddle.position.set(-1.2, -d + 0.01, 10.6); g.add(puddle);
   // shells in the sand band + lip of turf around the edge
   const pool = new P.Pool(), R = P.rng(9), shellG = new THREE.SphereGeometry(0.07, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2);
@@ -295,6 +299,19 @@ export async function build({ scene, look, camera }) {
     new Puppet({ outfit: { kind: "overalls", color: "#e07a2a", color2: "#3a4a6a" }, hat: { kind: "hardhat", color: "#f2c230" }, seed: 41 }),
     new Puppet({ outfit: { kind: "suit", color: "#3a4a6a", color2: "#d8d2c4" }, hat: { kind: "hardhat", color: "#f4f1ea" }, facial: "mustache", seed: 42 }),
   ];
+  // 1990s site dressing (evaluator r5: "plain red crate, sparse"): cones, barrier tape posts, flag, survey tripod
+  const site = new THREE.Group(); site.visible = false; scene.add(site);
+  { const coneM = P.M("#f2672a", 0.5), stripeM = P.M("#f4f1ea", 0.5), poleM = P.M("#d8d2c4", 0.4, 0.3), tapeM = P.M("#e8312a", 0.6);
+    const cone = (x, z) => { const c = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.2, 0.55, 10), coneM); b.position.y = 0.3; const st = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.135, 0.1, 10), stripeM); st.position.y = 0.33; const ft = new THREE.Mesh(P.rbox(0.44, 0.05, 0.44, 0.02), coneM); ft.position.y = 0.025; c.add(b, st, ft); c.position.set(x, 0, z); site.add(c); };
+    [[-16.6, 10.2], [-15.2, 11.0], [-10.4, 11.2], [-9.2, 10.0], [-17.4, 7.6]].forEach(([x, z]) => cone(x, z));
+    const segs = [[[-18.2, 8.2], [-16.4, 11.4]], [[-9.6, 11.6], [-8.0, 8.6]]];   // tape only on the flanks, never between camera and engineers
+    segs.flat().forEach(([x, z]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 8), poleM); m.position.set(x, 0.5, z); site.add(m); });
+    for (const [[a0, a1], [b0, b1]] of segs) { const L = Math.hypot(b0 - a0, b1 - a1); const t = new THREE.Mesh(new THREE.BoxGeometry(L, 0.07, 0.01), tapeM); t.position.set((a0 + b0) / 2, 0.85, (a1 + b1) / 2); t.rotation.y = -Math.atan2(b1 - a1, b0 - a0); site.add(t); }
+    const fp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 8), poleM); fp.position.set(-18.4, 2.1, 6.2); site.add(fp);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.85, 8, 1), P.M("#2a8a3e", 0.7, 0, { side: THREE.DoubleSide })); flag.position.set(-17.75, 3.7, 6.2); site.add(flag); site.userData.flag = flag;
+    const tri = new THREE.Group(); for (let k = 0; k < 3; k++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 6), P.M("#c9a24a", 0.5)); const a = k * 2.09; l.position.set(Math.sin(a) * 0.25, 0.7, Math.cos(a) * 0.25); l.rotation.set(Math.cos(a) * 0.32, 0, -Math.sin(a) * 0.32); tri.add(l); }
+    const th = new THREE.Mesh(P.rbox(0.28, 0.2, 0.2, 0.03), P.M("#f2c230", 0.45)); th.position.y = 1.5; tri.add(th); tri.position.set(-10.2, 0, 8.4); site.add(tri);
+    P.shadowAll(site); }
   const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs];
   for (const p of cast) { scene.add(p.object); p.object.visible = false; }
   // hand props
@@ -337,7 +354,7 @@ export async function build({ scene, look, camera }) {
     [626, S([7.4, 1.35, 30.2], [6.7, 1.25, 23.6], 36, 0), "outExpo", 1.5],
     [686, S([7.2, 1.3, 28.8], [6.7, 1.2, 23.6], 36, 0), "linear"],
     [700, S([9.5, 1.3, 30.5], [5, 4, 14], 46, 6), "outBack"],
-    [790, (f) => { const c = runCenter(f); return S([c[0] + 7.5, 1.25, c[2] + 6.2], [c[0] - 1, 2.4, c[2] - 2], 46, -3); }, "inOutSine"],
+    [790, (f) => { const c = runCenter(f), k = sm(700, 790, f); return S([13.5 + 2.5 * k, 1.35, 33.5 + 2 * k], [c[0], 1.5, c[2]], 46, -3); }, "inOutSine"],   // fixed camera that only pans: the runners visibly sprint past it
     [858, (f) => { const a = (70 - 110 * sm(790, 860, f)) * Math.PI / 180; return S([Math.sin(a) * 46, 15, Math.cos(a) * 46], [0, 11, 0], 46, 0); }, "outCubic"],
     [880, S([45, 1.5, 47], [22, 3, 22], 46, 0), "inOutSine", 8],
     [944, (f) => { const k = kidPos(0, f); return S([k[0] + 2.7, 1.0, k[2] + 2.4], [k[0] - 4, 3.0, k[2] - 4.5], 46, 0); }, "linear"],
@@ -371,7 +388,7 @@ export async function build({ scene, look, camera }) {
   // ---------------- light per beat
   const NIGHT0 = 1358, NIGHT1 = 1640;
   // look-check round 2 (green targets): deeper darks, richer colour, warmer highlights
-  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
+  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0009, shadowSoft: 1.5, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.7, ao: { radius: 2.2, intensity: 3.8 },
     grade: { sat: 1.14, contrast: 1.08, lift: [0.008, 0.016, 0.04], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
   const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
@@ -522,10 +539,11 @@ export async function build({ scene, look, camera }) {
         else {
           const up = sm(1436, 1452, f), squash = 1 - 0.38 * sq, wx = lerp(7.4, 6.3, sm(1422, 1438, f));
           show(k, wx, up * 0.95 * squash, lerp(18.2, 16.6, sm(1422, 1446, f)));
-          k.pose(t, { action: f < 1436 ? "walk" : f < 1452 ? "climb" : f < 1470 ? "idle" : "cheer", emotion: f < 1470 ? "neutral" : f < 1500 ? "surprised" : "happy", speed: 1, dist: (f - 1422) * 0.04, heading: f < 1436 ? -2.4 : -2.4 + 2.75 * sm(1436, 1452, f), actionStart: f < 1436 ? 1422 / 30 : f < 1452 ? 1436 / 30 : f < 1470 ? 1452 / 30 : 1470 / 30, lookAt: { x: 0, y: -0.5 } });
+          k.pose(t, { action: f < 1436 ? "walk" : f < 1452 ? "climb" : f < 1470 ? "idle" : f < 1500 ? "cheer" : f < 1524 ? "shrug" : "wave", emotion: f < 1470 ? "neutral" : f < 1500 ? "surprised" : "happy", speed: 1, dist: (f - 1422) * 0.04, heading: f < 1436 ? -2.4 : -2.4 + 2.75 * sm(1436, 1452, f), actionStart: f < 1436 ? 1422 / 30 : f < 1452 ? 1436 / 30 : f < 1470 ? 1452 / 30 : 1470 / 30, lookAt: { x: 0, y: -0.5 } });
         }
       }
       // engineers (1990-2001)
+      site.visible = f >= 1700; if (site.visible) { const fl = site.userData.flag, pa = fl.geometry.attributes.position; for (let v = 0; v < pa.count; v++) { const x = pa.getX(v) + 0.65; pa.setZ(v, Math.sin(x * 3 - t * 6) * 0.12 * x); } pa.needsUpdate = true; }
       if (f >= 1700) {
         show(engs[0], -14.1, 0, 8.7); show(engs[1], -12.2, 0, 9.3);   // in front of the rig platform
         const cheer = f >= 1885;
