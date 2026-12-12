@@ -1,0 +1,303 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "In nineteen thirty two, Australia sent soldiers with machine guns to fight a war. The enemy was birds. The birds won.",
+  "tt": "[dramatic] In nineteen thirty two, Australia sent soldiers with machine guns to fight a war. The enemy was birds. The birds won."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Birds? Krog eat birds. Krog win easy.",
+  "tt": "[surprised] Birds? Krog eat birds. Krog win easy."
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog. Today he is an Australian soldier, which is a stretch, because yesterday Krog was losing a staring contest with a rock. Here is the uniform. Do not lose the hat.",
+  "tt": "[sarcastic] Meet Krog. Today he is an Australian soldier, which is a stretch, because yesterday Krog was losing a staring contest with a rock. Here is the uniform. Do not lose the hat."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog soldier now. Krog have hat. Krog have big gun.",
+  "tt": "[happy] Krog soldier now. Krog have hat. Krog have big gun."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Here is the plan. We follow this war like a report from the front. Five briefings, then one twist the generals did not see coming.",
+  "tt": "[narration] Here is the plan. We follow this war like a report from the front. Five briefings, then one twist the generals did not see coming."
+ },
+ {
+  "id": "h06",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog ready. Krog fight bird.",
+  "tt": "[angry] Krog ready. Krog fight bird."
+ },
+ {
+  "id": "e01",
+  "chapter": "enemy",
+  "speaker": "narrator",
+  "t": "Briefing one. The enemy. After breeding season, about twenty thousand emus began migrating toward the coast of Western Australia. On the way, they found wheat farms. The wheat was delicious.",
+  "tt": "[narration] Briefing one. The enemy. After breeding season, about twenty thousand emus began migrating toward the coast of Western Australia. On the way, they found wheat farms. The wheat was delicious."
+ },
+ {
+  "id": "e02",
+  "chapter": "enemy",
+  "speaker": "krog",
+  "t": "Twenty thousand? Krog count. Krog run out of fingers.",
+  "tt": "[surprised] Twenty thousand? Krog count. Krog run out of fingers."
+ },
+ {
+  "id": "e03",
+  "chapter": "enemy",
+  "speaker": "narrator",
+  "t": "An emu can stand almost two meters tall and sprint around fifty kilometers an hour. It has the facial expression of a landlord. Fences were more of a suggestion.",
+  "tt": "[sarcastic] An emu can stand almost two meters tall and sprint around fifty kilometers an hour. It has the facial expression of a landlord. Fences were more of a suggestion."
+ },
+ {
+  "id": "e04",
+  "chapter": "enemy",
+  "speaker": "krog",
+  "t": "Bird eat wheat. Krog angry. Krog also like wheat.",
+  "tt": "[angry] Bird eat wheat. Krog angry. Krog also like wheat."
+ },
+ {
+  "id": "e05",
+  "chapter": "enemy",
+  "speaker": "narrator",
+  "t": "The farmers were in trouble. Many were First World War veterans turned soldier settlers. Then the Depression crushed wheat prices. They survived the trenches, and now they were losing to a bird. They asked the government for machine guns.",
+  "tt": "[narration] The farmers were in trouble. Many were First World War veterans turned soldier settlers. Then the Depression crushed wheat prices. They survived the trenches, and now they were losing to a bird. They asked the government for machine guns."
+ },
+ {
+  "id": "e06",
+  "chapter": "enemy",
+  "speaker": "krog",
+  "t": "Farmer sad. Krog hug farmer. Farmer say go away, Krog.",
+  "tt": "[happy] Farmer sad. Krog hug farmer. Farmer say go away, Krog."
+ },
+ {
+  "id": "a01",
+  "chapter": "army",
+  "speaker": "narrator",
+  "t": "Briefing two. The army. The government agreed, and sent Major Meredith, two soldiers, two Lewis guns, and about ten thousand rounds of ammunition.",
+  "tt": "[dramatic] Briefing two. The army. The government agreed, and sent Major Meredith, two soldiers, two Lewis guns, and about ten thousand rounds of ammunition."
+ },
+ {
+  "id": "a02",
+  "chapter": "army",
+  "speaker": "krog",
+  "t": "Krog third soldier. Krog hold ammo. Krog eat ammo.",
+  "tt": "[happy] Krog third soldier. Krog hold ammo. Krog eat ammo."
+ },
+ {
+  "id": "a03",
+  "chapter": "army",
+  "speaker": "narrator",
+  "t": "The plan was simple. Find emus. Shoot emus. Go home as heroes. Military planners call this a strategy. Emus call it Tuesday.",
+  "tt": "[sarcastic] The plan was simple. Find emus. Shoot emus. Go home as heroes. Military planners call this a strategy. Emus call it Tuesday."
+ },
+ {
+  "id": "a04",
+  "chapter": "army",
+  "speaker": "krog",
+  "t": "Plan good. Krog like plan. What bird think?",
+  "tt": "[surprised] Plan good. Krog like plan. What bird think?"
+ },
+ {
+  "id": "b01",
+  "chapter": "battle one",
+  "speaker": "narrator",
+  "t": "Briefing three. Battle one. Early in November, the soldiers spotted a big group of emus, and local farmers tried to herd them toward the guns. The emus did not cooperate.",
+  "tt": "[narration] Briefing three. Battle one. Early in November, the soldiers spotted a big group of emus, and local farmers tried to herd them toward the guns. The emus did not cooperate."
+ },
+ {
+  "id": "b02",
+  "chapter": "battle one",
+  "speaker": "krog",
+  "t": "Bird no listen. Krog say come here. Bird say no.",
+  "tt": "[angry] Bird no listen. Krog say come here. Bird say no."
+ },
+ {
+  "id": "b03",
+  "chapter": "battle one",
+  "speaker": "narrator",
+  "t": "Instead the flock split into small groups and scattered across the bush. Then a gun jammed after only about a dozen birds. The army was beaten by its own equipment, and the emus did not even need weapons.",
+  "tt": "[dramatic] Instead the flock split into small groups and scattered across the bush. Then a gun jammed after only about a dozen birds. The army was beaten by its own equipment, and the emus did not even need weapons."
+ },
+ {
+  "id": "b04",
+  "chapter": "battle one",
+  "speaker": "krog",
+  "t": "Gun broke. Krog fix gun. Krog hit gun with rock.",
+  "tt": "[surprised] Gun broke. Krog fix gun. Krog hit gun with rock."
+ },
+ {
+  "id": "t01",
+  "chapter": "truck",
+  "speaker": "narrator",
+  "t": "Briefing four. Battle two. New idea: mount a gun on a truck and chase them down. A fine plan, assuming the birds agree to run on a smooth road.",
+  "tt": "[narration] Briefing four. Battle two. New idea: mount a gun on a truck and chase them down. A fine plan, assuming the birds agree to run on a smooth road."
+ },
+ {
+  "id": "t02",
+  "chapter": "truck",
+  "speaker": "krog",
+  "t": "Krog drive truck! Brrm brrm. Krog have no license.",
+  "tt": "[happy] Krog drive truck! Brrm brrm. Krog have no license."
+ },
+ {
+  "id": "t03",
+  "chapter": "truck",
+  "speaker": "narrator",
+  "t": "They did not. The emus ran across rough ground, the truck bounced like a bad mattress, and the gunner could not aim. The birds simply outran it. A bird. Outran a truck.",
+  "tt": "[dramatic] They did not. The emus ran across rough ground, the truck bounced like a bad mattress, and the gunner could not aim. The birds simply outran it. A bird. Outran a truck."
+ },
+ {
+  "id": "t04",
+  "chapter": "truck",
+  "speaker": "krog",
+  "t": "Bird fast. Truck slow. Krog hold on tight. Krog scream.",
+  "tt": "[surprised] Bird fast. Truck slow. Krog hold on tight. Krog scream."
+ },
+ {
+  "id": "r01",
+  "chapter": "retreat",
+  "speaker": "narrator",
+  "t": "Briefing five. The retreat. After about a week, the army was withdrawn. The newspapers laughed. Parliament asked questions. The story goes that one politician wondered whether the emus would get medals.",
+  "tt": "[narration] Briefing five. The retreat. After about a week, the army was withdrawn. The newspapers laughed. Parliament asked questions. The story goes that one politician wondered whether the emus would get medals."
+ },
+ {
+  "id": "r02",
+  "chapter": "retreat",
+  "speaker": "krog",
+  "t": "Medal for Krog? Krog want shiny. Krog give shiny to bird.",
+  "tt": "[happy] Medal for Krog? Krog want shiny. Krog give shiny to bird."
+ },
+ {
+  "id": "r03",
+  "chapter": "retreat",
+  "speaker": "narrator",
+  "t": "The farmers kept complaining, so the army came back. Meredith reported nine hundred eighty six kills, using nine thousand eight hundred sixty rounds. That is about ten bullets per bird. He claimed about two thousand five hundred more died later.",
+  "tt": "[sarcastic] The farmers kept complaining, so the army came back. Meredith reported nine hundred eighty six kills, using nine thousand eight hundred sixty rounds. That is about ten bullets per bird. He claimed about two thousand five hundred more died later."
+ },
+ {
+  "id": "r04",
+  "chapter": "retreat",
+  "speaker": "krog",
+  "t": "Ten bullet per bird? Krog bad at math. Krog still impressed.",
+  "tt": "[surprised] Ten bullet per bird? Krog bad at math. Krog still impressed."
+ },
+ {
+  "id": "r05",
+  "chapter": "retreat",
+  "speaker": "narrator",
+  "t": "Even Meredith was impressed. He reportedly said that a military division with the bullet carrying capacity of these birds could face any army in the world.",
+  "tt": "[dramatic] Even Meredith was impressed. He reportedly said that a military division with the bullet carrying capacity of these birds could face any army in the world."
+ },
+ {
+  "id": "r06",
+  "chapter": "retreat",
+  "speaker": "krog",
+  "t": "Bird good soldier. Bird join Krog army. Bird get hat.",
+  "tt": "[happy] Bird good soldier. Bird join Krog army. Bird get hat."
+ },
+ {
+  "id": "x01",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Now the twist. The machine guns were the failure. What actually worked was the farmers' bounty. Money for every emu. Reportedly, about fifty seven thousand were claimed in six months in nineteen thirty four.",
+  "tt": "[dramatic] Now the twist. The machine guns were the failure. What actually worked was the farmers' bounty. Money for every emu. Reportedly, about fifty seven thousand were claimed in six months in nineteen thirty four."
+ },
+ {
+  "id": "x02",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Bounty? Krog know bounty. Is shiny coin.",
+  "tt": "[surprised] Bounty? Krog know bounty. Is shiny coin."
+ },
+ {
+  "id": "x03",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Ornithologist Dominic Serventy wrote that the machine gunners' dreams were soon dissipated. Translation: the army had the guns, but the boring local method did the job.",
+  "tt": "[narration] Ornithologist Dominic Serventy wrote that the machine gunners' dreams were soon dissipated. Translation: the army had the guns, but the boring local method did the job."
+ },
+ {
+  "id": "x04",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Bird win war. Bird no get medal.",
+  "tt": "[happy] Bird win war. Bird no get medal."
+ },
+ {
+  "id": "x05",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "But the story has a happy ending. Today the emu stands on Australia's coat of arms, next to a kangaroo, holding up a shield. The country lost a war to a bird, then put the bird on the wall.",
+  "tt": "[sarcastic] But the story has a happy ending. Today the emu stands on Australia's coat of arms, next to a kangaroo, holding up a shield. The country lost a war to a bird, then put the bird on the wall."
+ },
+ {
+  "id": "x06",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Bird got medal after all. Krog proud.",
+  "tt": "[surprised] Bird got medal after all. Krog proud."
+ },
+ {
+  "id": "c01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "War report card. Enemy: about twenty thousand emus. Army: three soldiers, two guns, ten thousand rounds. Result: a retreat, a truck chase, and a headline nobody forgot.",
+  "tt": "[narration] War report card. Enemy: about twenty thousand emus. Army: three soldiers, two guns, ten thousand rounds. Result: a retreat, a truck chase, and a headline nobody forgot."
+ },
+ {
+  "id": "c02",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog give grade. Bird A plus. Army C minus.",
+  "tt": "[happy] Krog give grade. Bird A plus. Army C minus."
+ },
+ {
+  "id": "c03",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Lesson: some wars cannot be won with firepower. They are won with bounties, patience and paperwork, which is why nobody makes action movies about them.",
+  "tt": "[sarcastic] Lesson: some wars cannot be won with firepower. They are won with bounties, patience and paperwork, which is why nobody makes action movies about them."
+ },
+ {
+  "id": "c04",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog make movie. Movie about bird. Bird is star.",
+  "tt": "[surprised] Krog make movie. Movie about bird. Bird is star."
+ },
+ {
+  "id": "o01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If you enjoyed watching an army lose to a bird, subscribe. There are more wars where the humans come off badly.",
+  "tt": "[narration] If you enjoyed watching an army lose to a bird, subscribe. There are more wars where the humans come off badly."
+ },
+ {
+  "id": "o02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog go home now. Krog take bird. Bird say no.",
+  "tt": "[happy] Krog go home now. Krog take bird. Bird say no."
+ },
+ {
+  "id": "o03",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "Stay Krog.",
+  "tt": "[sarcastic] Stay Krog."
+ }
+]

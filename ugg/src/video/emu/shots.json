@@ -1,0 +1,1152 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "In nineteen thirty two,",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Calendar page with the year in big numerals",
+  "text": "1932",
+  "gag": ""
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "sent soldiers with machine guns",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Three soldiers in khaki marching right, carrying a Lewis gun on a tripod",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "The birds won.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Scoreboard with two columns, army and emus, a smug emu standing next to it",
+  "text": "ARMY 0 / EMUS 1",
+  "gag": "mock scoreboard"
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Birds?",
+  "framing": "close",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog in his pelt with a big question mark above his head",
+  "text": "",
+  "gag": "question mark"
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Krog win easy.",
+  "framing": "wide",
+  "krog": "right arm club, left arm hang, mouth smirk, eyes normal, costume pelt",
+  "desc": "Krog in pelt flexing with a club, a tiny emu far behind him",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "Meet Krog.",
+  "framing": "medium",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, costume pelt",
+  "desc": "Krog in pelt waving, a name tag reading KROG on his chest",
+  "text": "KROG",
+  "gag": ""
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "he is an Australian soldier",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Enlistment form with a paw print signature and a red stamp",
+  "text": "ENLISTED",
+  "gag": "mock form signed with a paw print"
+ },
+ {
+  "k": "h03_3",
+  "seg": "h03",
+  "cue": "staring contest with a rock",
+  "framing": "close",
+  "krog": "mouth flat, eyes wide, brows normal, costume pelt",
+  "desc": "Krog nose to nose with a big rock, both staring",
+  "text": "ROCK 1 / KROG 0",
+  "gag": "mock scoreboard"
+ },
+ {
+  "k": "h03_4",
+  "seg": "h03",
+  "cue": "Do not lose the hat.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog in khaki uniform and slouch hat with one side pinned up, label arrow pointing at the pinned side",
+  "text": "DO NOT LOSE",
+  "gag": ""
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "Krog soldier now.",
+  "framing": "wide",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, hat slouch, costume digger, hold rifle",
+  "desc": "Krog standing very straight with a rifle taller than his head",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog have big gun.",
+  "framing": "close",
+  "krog": "mouth grin, eyes wide, hat slouch, costume digger, hold rifle",
+  "desc": "Krog hugging the rifle, hearts above his head",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Here is the plan.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Clipboard with a list: one, find emus; two, win",
+  "text": "THE PLAN",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "generals did not see coming",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Officer with moustache holding a question mark card, a small emu peeking out behind him",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "h06_1",
+  "seg": "h06",
+  "cue": "Krog ready.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm fistUp, mouth open, eyes normal, brows angry, hat slouch, costume digger",
+  "desc": "Krog in uniform with rifle slung on his back, steam puffs",
+  "text": "",
+  "gag": "steam"
+ },
+ {
+  "k": "h06_2",
+  "seg": "h06",
+  "cue": "Krog fight bird.",
+  "framing": "wide",
+  "krog": "right arm point, left arm hang, mouth smirk, eyes squint, brows angry, hat slouch, costume digger, hold rifle",
+  "desc": "Krog facing a single huge emu across a field, both staring",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e01_1",
+  "seg": "e01",
+  "cue": "Briefing one. The enemy.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Briefing board with a drawing of an emu face labelled ENEMY",
+  "text": "BRIEFING ONE: THE ENEMY",
+  "gag": ""
+ },
+ {
+  "k": "e01_2",
+  "seg": "e01",
+  "cue": "about twenty thousand emus",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Crowd of tiny emus filling the frame, a counter sign above",
+  "text": "20,000",
+  "gag": "mock counter with exact number"
+ },
+ {
+  "k": "e01_3",
+  "seg": "e01",
+  "cue": "they found wheat farms.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Emu standing in a wheat field with a wheat stalk in its beak, whistling",
+  "text": "",
+  "gag": "innocent whistling"
+ },
+ {
+  "k": "e01_4",
+  "seg": "e01",
+  "cue": "The wheat was delicious.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Emu face chewing a wheat stalk with a smug look, heart above",
+  "text": "",
+  "gag": "heart"
+ },
+ {
+  "k": "e02_1",
+  "seg": "e02",
+  "cue": "Twenty thousand?",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm scratch, mouth o, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Krog holding up fingers, a number sign 20000 above him",
+  "text": "20000",
+  "gag": ""
+ },
+ {
+  "k": "e02_2",
+  "seg": "e02",
+  "cue": "Krog run out of fingers.",
+  "framing": "close",
+  "krog": "right arm fistUp, left arm fistUp, mouth frown, eyes side, brows worried, hat slouch, costume digger",
+  "desc": "Krog looking at his ten raised fingers, sweat drops",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "e03_1",
+  "seg": "e03",
+  "cue": "An emu can stand almost",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Tall emu next to a farmer, a ruler beside them marked two meters",
+  "text": "ALMOST 2 METERS",
+  "gag": ""
+ },
+ {
+  "k": "e03_2",
+  "seg": "e03",
+  "cue": "sprint around fifty kilometers",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Speed sign showing fifty kilometers per hour with emu feet kicking up dust",
+  "text": "50 KM/H",
+  "gag": "mock speed sign"
+ },
+ {
+  "k": "e03_3",
+  "seg": "e03",
+  "cue": "facial expression of a landlord",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Emu face with a flat judging stare and tiny glasses, a RENT DUE note stuck on its beak",
+  "text": "RENT DUE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "e04_1",
+  "seg": "e04",
+  "cue": "Bird eat wheat.",
+  "framing": "wide",
+  "krog": "right arm point, left arm hang, mouth open, eyes squint, brows angry, hat slouch, costume digger",
+  "desc": "Krog small and angry pointing at an emu chewing wheat, steam above Krog",
+  "text": "",
+  "gag": "steam"
+ },
+ {
+  "k": "e04_2",
+  "seg": "e04",
+  "cue": "Krog also like wheat.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog quietly eating a wheat stalk behind the emu",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "e05_1",
+  "seg": "e05",
+  "cue": "The farmers were in trouble.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Half eaten wheat field, three farmers in straw hats with hands on their heads",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e05_2",
+  "seg": "e05",
+  "cue": "First World War veterans",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Farmer in straw hat with a row of medals on his shirt",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "e05_3",
+  "seg": "e05",
+  "cue": "the Depression crushed wheat prices",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Price chart sign with a falling arrow and a boulder labelled DEPRESSION on top",
+  "text": "WHEAT PRICE",
+  "gag": ""
+ },
+ {
+  "k": "e05_4",
+  "seg": "e05",
+  "cue": "losing to a bird",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Sad farmer next to a smug emu standing with arms crossed",
+  "text": "",
+  "gag": "reaction"
+ },
+ {
+  "k": "e05_5",
+  "seg": "e05",
+  "cue": "government for machine guns",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Letter with a machine gun drawn in crayon",
+  "text": "PLEASE SEND GUNS",
+  "gag": "polite request"
+ },
+ {
+  "k": "e06_1",
+  "seg": "e06",
+  "cue": "Farmer sad.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes closed, brows worried, hat slouch, costume digger",
+  "desc": "Krog hugging a crying farmer in a straw hat",
+  "text": "",
+  "gag": "tears"
+ },
+ {
+  "k": "e06_2",
+  "seg": "e06",
+  "cue": "Farmer say go away, Krog.",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Farmer pushing Krog away with a flat hand, Krog sliding backwards",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a01_1",
+  "seg": "a01",
+  "cue": "Briefing two. The army.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Briefing board with a drawing of a slouch hat labelled ARMY",
+  "text": "BRIEFING TWO: THE ARMY",
+  "gag": ""
+ },
+ {
+  "k": "a01_2",
+  "seg": "a01",
+  "cue": "sent Major Meredith",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Major Meredith: officer with moustache and slouch hat, saluting",
+  "text": "MAJOR MEREDITH",
+  "gag": ""
+ },
+ {
+  "k": "a01_3",
+  "seg": "a01",
+  "cue": "two soldiers, two Lewis guns",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Two soldiers standing beside two Lewis guns on tripods",
+  "text": "2 SOLDIERS / 2 GUNS",
+  "gag": ""
+ },
+ {
+  "k": "a01_4",
+  "seg": "a01",
+  "cue": "ten thousand rounds of ammunition",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Ammo crate with a label",
+  "text": "10,000 ROUNDS",
+  "gag": "mock label with exact number"
+ },
+ {
+  "k": "a02_1",
+  "seg": "a02",
+  "cue": "Krog third soldier.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, hat slouch, costume digger, hold rifle",
+  "desc": "Krog lined up next to two soldiers, he is much shorter",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a02_2",
+  "seg": "a02",
+  "cue": "Krog eat ammo.",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows worried, hat slouch, costume digger",
+  "desc": "Krog chewing a bullet while a soldier points at him in alarm",
+  "text": "",
+  "gag": "slapstick"
+ },
+ {
+  "k": "a03_1",
+  "seg": "a03",
+  "cue": "The plan was simple.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Chalkboard with a stick figure soldier, an arrow and an emu",
+  "text": "THE PLAN",
+  "gag": ""
+ },
+ {
+  "k": "a03_2",
+  "seg": "a03",
+  "cue": "Find emus. Shoot emus.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Checklist: find emus ticked, shoot emus unticked, go home unticked",
+  "text": "",
+  "gag": "mock checklist"
+ },
+ {
+  "k": "a03_3",
+  "seg": "a03",
+  "cue": "Go home as heroes.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Two soldiers waving under a banner reading HEROES, balloons floating",
+  "text": "HEROES",
+  "gag": ""
+ },
+ {
+  "k": "a03_4",
+  "seg": "a03",
+  "cue": "Emus call it Tuesday.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Bored emu holding a calendar page reading TUESDAY",
+  "text": "TUESDAY",
+  "gag": "undercut"
+ },
+ {
+  "k": "a04_1",
+  "seg": "a04",
+  "cue": "Plan good.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog giving a thumbs up in front of the chalkboard plan",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "a04_2",
+  "seg": "a04",
+  "cue": "What bird think?",
+  "framing": "wide",
+  "krog": "right arm hang, left arm scratch, mouth o, eyes side, brows raised, hat slouch, costume digger",
+  "desc": "Krog looking at a smug emu with a thought bubble containing a wheat stalk",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b01_1",
+  "seg": "b01",
+  "cue": "Briefing three. Battle one.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Briefing board with a map of a field marked with an X",
+  "text": "BATTLE ONE",
+  "gag": ""
+ },
+ {
+  "k": "b01_2",
+  "seg": "b01",
+  "cue": "a big group of emus",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Soldiers behind a fence looking through binoculars at a distant flock of emus",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b01_3",
+  "seg": "b01",
+  "cue": "herd them toward the guns",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Farmer in straw hat waving a flag while the emus walk away in the other direction",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "b01_4",
+  "seg": "b01",
+  "cue": "The emus did not cooperate.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Emu face yawning, eyes half closed",
+  "text": "",
+  "gag": "bored"
+ },
+ {
+  "k": "b02_1",
+  "seg": "b02",
+  "cue": "Bird no listen.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth open, eyes squint, brows angry, hat slouch, costume digger, extras dirt",
+  "desc": "Krog with a megaphone shouting at an emu that turns its back",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b02_2",
+  "seg": "b02",
+  "cue": "Bird say no.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Speech bubble from an emu beak with one word",
+  "text": "NO",
+  "gag": "reaction"
+ },
+ {
+  "k": "b03_1",
+  "seg": "b03",
+  "cue": "Instead the flock split into",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "View from above of a big flock splitting into five little groups, arrows pointing in different directions",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b03_2",
+  "seg": "b03",
+  "cue": "scattered across the bush",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Soldier turning in circles in the bush, emus visible in the distance in all directions",
+  "text": "",
+  "gag": "reaction"
+ },
+ {
+  "k": "b03_3",
+  "seg": "b03",
+  "cue": "a gun jammed",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Lewis gun with a small red sign and a puff of smoke",
+  "text": "JAMMED",
+  "gag": "mock sign"
+ },
+ {
+  "k": "b03_4",
+  "seg": "b03",
+  "cue": "only about a dozen birds",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Tally board with twelve feathers",
+  "text": "12 BIRDS",
+  "gag": "mock tally"
+ },
+ {
+  "k": "b04_1",
+  "seg": "b04",
+  "cue": "Gun broke.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth frown, eyes side, brows worried, hat slouch, costume digger",
+  "desc": "Krog holding a Lewis gun with a bent barrel",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b04_2",
+  "seg": "b04",
+  "cue": "Krog hit gun with rock.",
+  "framing": "close",
+  "krog": "right arm fistUp, mouth grin, eyes closed, hat slouch, costume digger, hold bigRock",
+  "desc": "Krog raising a big rock over the gun, stars around it",
+  "text": "",
+  "gag": "slapstick stars"
+ },
+ {
+  "k": "t01_1",
+  "seg": "t01",
+  "cue": "Briefing four. Battle two.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Briefing board with a drawing of a truck",
+  "text": "BATTLE TWO",
+  "gag": ""
+ },
+ {
+  "k": "t01_2",
+  "seg": "t01",
+  "cue": "mount a gun on",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Old truck with a Lewis gun tied to the back, a soldier standing behind the gun",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t01_3",
+  "seg": "t01",
+  "cue": "chase them down",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Soldier gripping the gun on the truck, pointing ahead, speed lines",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t01_4",
+  "seg": "t01",
+  "cue": "run on a smooth road",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Road sign reading SMOOTH ROAD crossed out, beside a bumpy patch of dirt",
+  "text": "SMOOTH ROAD",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "t02_1",
+  "seg": "t02",
+  "cue": "Krog drive truck!",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth open, eyes wide, hat slouch, costume digger, extras dirt",
+  "desc": "Krog behind a truck steering wheel, hat flapping",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t02_2",
+  "seg": "t02",
+  "cue": "Krog have no license.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "License card with a rock drawn as the photo",
+  "text": "LICENSE: NONE",
+  "gag": "mock ID card"
+ },
+ {
+  "k": "t03_1",
+  "seg": "t03",
+  "cue": "They did not.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Rocky dirt field with bumps and holes, emus running far away in a dust cloud",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t03_2",
+  "seg": "t03",
+  "cue": "the truck bounced",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Truck jumping off the ground with all wheels in the air, soldiers holding their hats",
+  "text": "",
+  "gag": "slapstick"
+ },
+ {
+  "k": "t03_3",
+  "seg": "t03",
+  "cue": "the gunner could not aim",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Gunner clutching the gun with spiral eyes, stars around his head",
+  "text": "",
+  "gag": "stars"
+ },
+ {
+  "k": "t03_4",
+  "seg": "t03",
+  "cue": "A bird. Outran a truck.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Emu far ahead of the truck, looking back smugly, truck behind in a dust cloud",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "t04_1",
+  "seg": "t04",
+  "cue": "Bird fast. Truck slow.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth o, eyes wide, brows worried, hat slouch, costume digger",
+  "desc": "Krog bouncing in the truck bed holding on to the side",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t04_2",
+  "seg": "t04",
+  "cue": "Krog scream.",
+  "framing": "close",
+  "krog": "mouth open, eyes wide, brows worried, hat slouch, costume digger",
+  "desc": "Krog face with mouth wide open",
+  "text": "AAAAA",
+  "gag": "sound"
+ },
+ {
+  "k": "r01_1",
+  "seg": "r01",
+  "cue": "Briefing five. The retreat.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Briefing board with a small white flag",
+  "text": "BRIEFING FIVE: THE RETREAT",
+  "gag": ""
+ },
+ {
+  "k": "r01_2",
+  "seg": "r01",
+  "cue": "After about a week",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Calendar with seven days crossed off and a white flag drawn",
+  "text": "ABOUT 7 DAYS",
+  "gag": "mock calendar"
+ },
+ {
+  "k": "r01_3",
+  "seg": "r01",
+  "cue": "The newspapers laughed.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Journalist laughing next to a newspaper with a headline",
+  "text": "EMUS WIN",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "r01_4",
+  "seg": "r01",
+  "cue": "Parliament asked questions.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Row of politicians in suits, one standing with a big question mark",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r01_5",
+  "seg": "r01",
+  "cue": "the emus would get medals",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Tiny medal on a ribbon next to a speech bubble with an emu silhouette",
+  "text": "THE STORY GOES...",
+  "gag": ""
+ },
+ {
+  "k": "r02_1",
+  "seg": "r02",
+  "cue": "Medal for Krog?",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Krog pointing at himself, a medal floating above him",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "r02_2",
+  "seg": "r02",
+  "cue": "Krog give shiny to bird.",
+  "framing": "close",
+  "krog": "right arm point, left arm hang, mouth grin, eyes closed, hat slouch, costume digger, hold coin",
+  "desc": "Krog handing a medal to an emu that wears it on its chest",
+  "text": "",
+  "gag": "reaction"
+ },
+ {
+  "k": "r03_1",
+  "seg": "r03",
+  "cue": "The farmers kept complaining",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Angry farmers with signs and fists in the air",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r03_2",
+  "seg": "r03",
+  "cue": "the army came back",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Major Meredith saluting beside a Lewis gun, label arrow",
+  "text": "ROUND TWO",
+  "gag": ""
+ },
+ {
+  "k": "r03_3",
+  "seg": "r03",
+  "cue": "nine hundred eighty six kills",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Scoreboard card with a number and a small label",
+  "text": "986 REPORTED",
+  "gag": "mock scoreboard"
+ },
+ {
+  "k": "r03_4",
+  "seg": "r03",
+  "cue": "nine thousand eight hundred sixty",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Ammo crate stamped with a number",
+  "text": "9,860 ROUNDS",
+  "gag": "mock label"
+ },
+ {
+  "k": "r03_5",
+  "seg": "r03",
+  "cue": "about ten bullets per bird",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Calculator showing ten, an emu looking over its shoulder",
+  "text": "10",
+  "gag": "undercut"
+ },
+ {
+  "k": "r03_6",
+  "seg": "r03",
+  "cue": "about two thousand five hundred",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Meredith with a notebook and a thought bubble with a number, a label",
+  "text": "CLAIMED: 2,500 MORE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "r04_1",
+  "seg": "r04",
+  "cue": "Ten bullet per bird?",
+  "framing": "wide",
+  "krog": "right arm fistUp, mouth o, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Krog small with chalk numbers floating around his head",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "r04_2",
+  "seg": "r04",
+  "cue": "Krog still impressed.",
+  "framing": "close",
+  "krog": "mouth grin, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Krog with stars in his eyes",
+  "text": "",
+  "gag": "stars"
+ },
+ {
+  "k": "r05_1",
+  "seg": "r05",
+  "cue": "Even Meredith was impressed.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Meredith with a raised eyebrow looking at an emu, arms crossed",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r05_2",
+  "seg": "r05",
+  "cue": "a military division",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Row of emus in tiny helmets standing at attention",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r05_3",
+  "seg": "r05",
+  "cue": "any army in the world",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Globe with an emu standing on top wearing a helmet",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r06_1",
+  "seg": "r06",
+  "cue": "Bird good soldier.",
+  "framing": "close",
+  "krog": "right arm thumb, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog giving a thumbs up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r06_2",
+  "seg": "r06",
+  "cue": "Bird get hat.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog putting a slouch hat on an emu",
+  "text": "",
+  "gag": "reaction"
+ },
+ {
+  "k": "x01_1",
+  "seg": "x01",
+  "cue": "Now the twist.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Card with a twisted arrow",
+  "text": "THE TWIST",
+  "gag": ""
+ },
+ {
+  "k": "x01_2",
+  "seg": "x01",
+  "cue": "The machine guns were",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Lewis gun on a tripod with a big red stamp",
+  "text": "FAIL",
+  "gag": "stamp"
+ },
+ {
+  "k": "x01_3",
+  "seg": "x01",
+  "cue": "the farmers' bounty",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Farmer holding a sack of coins, a sign reading BOUNTY",
+  "text": "BOUNTY",
+  "gag": ""
+ },
+ {
+  "k": "x01_4",
+  "seg": "x01",
+  "cue": "about fifty seven thousand",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Ledger card with the bounty claims",
+  "text": "ABOUT 57,000 / REPORTEDLY",
+  "gag": "mock ledger with number"
+ },
+ {
+  "k": "x02_1",
+  "seg": "x02",
+  "cue": "Bounty?",
+  "framing": "close",
+  "krog": "mouth o, eyes wide, brows raised, hat slouch, costume digger, hold coin",
+  "desc": "Krog looking at a gold coin",
+  "text": "",
+  "gag": "sparkles"
+ },
+ {
+  "k": "x02_2",
+  "seg": "x02",
+  "cue": "Is shiny coin.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Big gold coin with sparkles",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x03_1",
+  "seg": "x03",
+  "cue": "Ornithologist Dominic Serventy wrote",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Ornithologist with binoculars and a notebook",
+  "text": "DOMINIC SERVENTY",
+  "gag": ""
+ },
+ {
+  "k": "x03_2",
+  "seg": "x03",
+  "cue": "gunners' dreams were soon dissipated",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Three soldiers each with a dream bubble that fades into small puffs",
+  "text": "",
+  "gag": "reaction"
+ },
+ {
+  "k": "x03_3",
+  "seg": "x03",
+  "cue": "boring local method did",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Farmer stamping a paper with a stamp, wheat field behind",
+  "text": "PAID",
+  "gag": "stamp"
+ },
+ {
+  "k": "x04_1",
+  "seg": "x04",
+  "cue": "Bird win war.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog next to an emu standing on a first place podium",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x04_2",
+  "seg": "x04",
+  "cue": "Bird no get medal.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Empty velvet medal cushion with a small sad face",
+  "text": "NO MEDAL",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "x05_1",
+  "seg": "x05",
+  "cue": "But the story has a",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Emu face looking smug with sparkles around it",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x05_2",
+  "seg": "x05",
+  "cue": "Australia's coat of arms",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Coat of arms: a kangaroo and an emu on either side of a shield",
+  "text": "COAT OF ARMS",
+  "gag": ""
+ },
+ {
+  "k": "x05_3",
+  "seg": "x05",
+  "cue": "the bird on the wall",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Framed emu portrait hanging on a wall with a plaque",
+  "text": "WINNER",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "x06_1",
+  "seg": "x06",
+  "cue": "Bird got medal after all.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes wide, brows raised, hat slouch, costume digger",
+  "desc": "Krog pointing up at a coat of arms with an emu wearing a tiny medal",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "x06_2",
+  "seg": "x06",
+  "cue": "Krog proud.",
+  "framing": "close",
+  "krog": "right arm thumb, mouth grin, eyes closed, hat slouch, costume digger",
+  "desc": "Krog with a hand on his chest, sparkles around him",
+  "text": "",
+  "gag": "sparkles"
+ },
+ {
+  "k": "c01_1",
+  "seg": "c01",
+  "cue": "War report card.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Report card paper",
+  "text": "WAR REPORT CARD",
+  "gag": ""
+ },
+ {
+  "k": "c01_2",
+  "seg": "c01",
+  "cue": "about twenty thousand emus",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Report card row with a big grade",
+  "text": "ENEMY: 20,000 EMUS",
+  "gag": "mock report card"
+ },
+ {
+  "k": "c01_3",
+  "seg": "c01",
+  "cue": "a headline nobody forgot",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Newspaper stand with a crowd pointing at a headline",
+  "text": "EMU WAR",
+  "gag": ""
+ },
+ {
+  "k": "c02_1",
+  "seg": "c02",
+  "cue": "Krog give grade.",
+  "framing": "close",
+  "krog": "right arm fistUp, mouth smirk, eyes squint, hat slouch, costume digger, hold scroll",
+  "desc": "Krog holding a report card with a red pen",
+  "text": "BIRD A+ / ARMY C-",
+  "gag": "mock report card"
+ },
+ {
+  "k": "c03_1",
+  "seg": "c03",
+  "cue": "Lesson: some wars cannot",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Soldier staring at an emu across a field with a sack of coins between them",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "c03_2",
+  "seg": "c03",
+  "cue": "nobody makes action movies",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Movie poster with a title and a sack of coins",
+  "text": "PAPERWORK: THE MOVIE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "c04_1",
+  "seg": "c04",
+  "cue": "Krog make movie.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog with a clapperboard and a megaphone",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o01_1",
+  "seg": "o01",
+  "cue": "If you enjoyed watching",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Soldier hat lying on the ground with an emu foot standing on it",
+  "text": "SUBSCRIBE",
+  "gag": ""
+ },
+ {
+  "k": "o02_1",
+  "seg": "o02",
+  "cue": "Krog go home now.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth frown, eyes side, hat slouch, costume digger",
+  "desc": "Krog walking away while an emu stands still behind him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o03_1",
+  "seg": "o03",
+  "cue": "Stay Krog.",
+  "framing": "close",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, hat slouch, costume digger",
+  "desc": "Krog waving goodbye",
+  "text": "STAY KROG",
+  "gag": ""
+ }
+]
