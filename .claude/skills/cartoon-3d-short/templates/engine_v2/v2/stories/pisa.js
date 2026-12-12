@@ -333,7 +333,13 @@ export async function build({ scene, look, camera }) {
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const bm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, side: THREE.DoubleSide });
     for (const [x0, z0] of [[15.5, 8.5], [14.5, -12], [-15, 13], [-6, 17.5], [-3, 24], [-12, -14]]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 6.4, 8), P.M("#6a4a30", 0.8)); pole.position.set(x0, 3.2, z0); const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), P.M("#e0b040", 0.35, 0.6)); ball.position.set(x0, 6.5, z0);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.65, 6, 6), bm); fl.position.set(x0 + 0.58, 5.3, z0); fl.rotation.y = Math.atan2(-x0, -z0) + Math.PI / 2; const g = new THREE.Group(); g.add(pole, ball, fl); P.shadowAll(g); scene.add(g); banners.push(fl); } }
-  const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs];
+  // modern tourists doing the classic "hold up the tower" pose in the ending + a local pointing up in the hook (evaluators: tower-only shots, no people)
+  const tourists = [
+    new Puppet({ outfit: { kind: "tee", color: "#2f8fd8", color2: "#e9dcc0" }, hat: { kind: "cap", color: "#e8312a" }, seed: 51 }),
+    new Puppet({ outfit: { kind: "tee", color: "#f2b632", color2: "#3a4a6a" }, hair: { kind: "long", color: "#6a3a22" }, height: 1.55, seed: 52 }),
+  ];
+  const local = new Puppet({ outfit: tun("#3f7f5f", "#4a3a2a"), hat: { kind: "beanie", color: "#c4262e" }, seed: 53 });
+  const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs, ...tourists, local];
   for (const p of cast) { scene.add(p.object); p.object.visible = false; }
   // hand props
   const hp = (o) => { scene.add(o); o.visible = false; return o; };
@@ -404,8 +410,8 @@ export async function build({ scene, look, camera }) {
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
     [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 30 * k) * Math.PI / 180, R = 74 - 26 * k; return S([Math.sin(a) * R, 8 + 30 * k, Math.cos(a) * R], [0.5, 14 + 18 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
-    [1968, S([28, 6, 82], [2, 25, 0], 48, 0), "outExpo", 4],
-    [2000, S([23, 5.5, 74], [2, 25, 0], 47, 0), "inOutSine"],
+    [1968, S([28, 2.3, 82], [2, 22, 0], 48, 0), "outExpo", 4],
+    [2000, S([23, 2.0, 74], [2, 22, 0], 47, 0), "inOutSine"],
   ]);
   const kicks = [{ f: 100, amp: 0.05 }, { f: 574, amp: 0.05 }, { f: 1885, amp: 0.03 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
@@ -500,6 +506,8 @@ export async function build({ scene, look, camera }) {
       for (const p of cast) p.object.visible = false;
       for (const o of [...swords, ...tools, bStone, bPlumb, fork]) o.visible = false;
       const show = (p, x, y, z) => { p.object.visible = true; pz(p, x, y, z); p.update(cam, sd); };
+      if (f < 72) { show(local, 4.6, 0, 31.2); local.pose(t, { action: f < 30 ? "idle" : "point", emotion: f < 30 ? "neutral" : "surprised", actionStart: f < 30 ? 0 : 1, lookAtWorld: V(0, 30, 0) }); }
+      if (f >= 1962) { [[26.0, 61.0], [23.0, 63.0]].forEach(([x, z], i) => { const p = tourists[i]; show(p, x, 0, z); p.pose(t, { action: i ? "point" : "push", emotion: "happy", heading: i ? Math.atan2(26 - x, 61 - z) : Math.atan2(-x, -z) - 0.6, actionStart: 1962 / 30, lookAtWorld: i ? V(26, 1.4, 61) : undefined }); }); }   // tourist "holds up" the tower, friend points/photographs
       // masons: hook (work -> drop tools -> run), war run
       if (f < 160 || (f >= 686 && f < 800)) {
         masons.forEach((m, i) => {
