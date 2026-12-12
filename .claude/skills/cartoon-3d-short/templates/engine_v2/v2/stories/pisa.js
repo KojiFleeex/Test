@@ -318,7 +318,7 @@ export async function build({ scene, look, camera }) {
   const banners = [];
   { const cv = document.createElement("canvas"); cv.width = 64; cv.height = 96; const x = cv.getContext("2d"); x.fillStyle = "#c4262e"; x.fillRect(0, 0, 64, 96); x.fillStyle = "#f4efe2"; x.fillRect(27, 12, 10, 60); x.fillRect(12, 30, 40, 10); x.fillStyle = "#e0b040"; x.fillRect(0, 88, 64, 8);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const bm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, side: THREE.DoubleSide });
-    for (const [x0, z0] of [[15.5, 8.5], [14.5, -12], [-15, 13], [-6, 17.5], [17, 30], [-12, -14]]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 6.4, 8), P.M("#6a4a30", 0.8)); pole.position.set(x0, 3.2, z0); const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), P.M("#e0b040", 0.35, 0.6)); ball.position.set(x0, 6.5, z0);
+    for (const [x0, z0] of [[15.5, 8.5], [14.5, -12], [-15, 13], [-6, 17.5], [-3, 24], [-12, -14]]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 6.4, 8), P.M("#6a4a30", 0.8)); pole.position.set(x0, 3.2, z0); const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), P.M("#e0b040", 0.35, 0.6)); ball.position.set(x0, 6.5, z0);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.65, 6, 6), bm); fl.position.set(x0 + 0.58, 5.3, z0); fl.rotation.y = Math.atan2(-x0, -z0) + Math.PI / 2; const g = new THREE.Group(); g.add(pole, ball, fl); P.shadowAll(g); scene.add(g); banners.push(fl); } }
   const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs];
   for (const p of cast) { scene.add(p.object); p.object.visible = false; }

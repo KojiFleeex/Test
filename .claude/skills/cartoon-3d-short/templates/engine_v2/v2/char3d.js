@@ -95,6 +95,9 @@ export function makeChar3D(THREE, core = {}) {
     flail: { L: A(.6, 1.9, .5, 0), R: A(.3, 2.3, .9, 0) },
     binoc: { L: A(1.35, .25, 2.35, .7), R: A(1.35, .25, 2.35, .7) },
   };
+  // asymmetric variants (evaluators: "symmetric T/Y arm poses everywhere")
+  POSES.cheer1 = { L: POSES.fists.L, R: POSES.raise.R }; POSES.cheer2 = { L: POSES.cheer.L, R: POSES.hips.R };
+  POSES.reachOne = { L: POSES.fists.L, R: POSES.reach.R }; POSES.thinkPoint = { L: POSES.think.L, R: POSES.point.R };
   const POSE_LEGS = { crouch: { th: .9, kn: 1.5, hip: -.45 }, sit: { th: 1.45, kn: 1.5, hip: 0 }, wide: { spread: .18 } };
 
   // ---------------- the person builder ----------------

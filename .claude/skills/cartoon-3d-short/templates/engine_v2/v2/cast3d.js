@@ -8,8 +8,10 @@ import { makeChar3D } from "./char3d.js";
 let C3 = null;
 const ACTION = { idle: "idle", walk: "idle", run: "idle", talk: "idle", point: "point", shrug: "shrug", cheer: "cheer",
   facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think" };
-const VARIANTS = { shock: ["cheeks", "flail", "cover"], cheer: ["cheer", "raise", "wave", "pump"], shrug: ["shrug", "hips"],
-  point: ["point", "pointL", "pointUp"], hold: ["hold", "carry"], push: ["reach", "fists"] };
+const VARIANTS = { shock: ["cheeks", "flail", "cover"], cheer: ["cheer1", "wave", "cheer2", "pump"], shrug: ["shrug", "hips"],
+  point: ["point", "pointL", "pointUp"], hold: ["hold", "carry"], push: ["reachOne", "fists", "reach"] };
+// held poses get a small gesture beat every 1.4 s (life instead of frozen idles)
+const BEATS = { idle: ["hips", "idle", "think", "idle"], talk: ["pointL", "idle", "thinkPoint", "shrug", "idle"] };
 const EMOTION = { neutral: "neutral", happy: "happy", smug: "smug", angry: "angry", scared: "scared", surprised: "surprised",
   sad: "sad", deadpan: "exhausted", shocked: "shocked", laugh: "laugh", determined: "determined", worried: "worried" };
 const HATS = { none: "none", cap: "cap", beanie: "beanie", helmet: "helm", hardhat: "hardhat", tophat: "top", conductor: "cap" };
@@ -42,6 +44,7 @@ export class Puppet {
     const vary = (a) => { const v = VARIANTS[a]; return v ? v[(this.spec.seed || 0) % v.length] : ACTION[a] || "idle"; };
     const cur = vary(action), prev = s.prev ? vary(s.prev.action) : null;
     const pose = prev ? [[s.prev.actionStart ?? 0, prev], [start, cur]] : [[start, cur]];
+    { const B = BEATS[action], sd = this.spec.seed || 0; if (B && s.beats !== false) { const t0 = start + 0.7 + (sd % 3) * 0.25; for (let j = 0, tk = t0; tk <= t && j < 40; j++, tk += 1.4) pose.push([tk, B[(j + sd) % B.length]]); } }
     const moving = action === "walk" || action === "run";
     const spec = { pose, expr: [[start, EMOTION[s.emotion] || "neutral"]], y: this.object.position.y };
     // heading: given -> use it; otherwise turn 3/4 toward the camera (2D cards always faced the lens)
@@ -56,6 +59,7 @@ export class Puppet {
     if (action === "shrug") spec.tilt = 0.18 * (((this.spec.seed || 0) % 2) ? 1 : -1);
     if (action === "shock") spec.lean = { deg: -8, t0: start, dur: 0.15 };
     if (action === "talk" || spec.talk) spec.lean = spec.lean ?? { deg: 3 * Math.sin(t * 0.9 + (this.spec.seed || 0)) };
+    spec.tilt = spec.tilt ?? 0.07 * Math.sin(t * 0.8 + (this.spec.seed || 0) * 1.3);   // idle head life
     if (s.lookAtWorld) spec.look = s.lookAtWorld;   // THREE.Vector3: head + pupils track a world point (two-shots: look at each other)
     if (action === "cheer") spec.hop = spec.hop;
     if (action === "shock") spec.recoil = [start];
