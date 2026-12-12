@@ -4,7 +4,7 @@ import '@fontsource/permanent-marker';
 import {Krog, Skyline, Column, Coin, Sym, At, F, Roman, Fire, MedMap, Rock} from './video/full/common';
 import {BIG} from './fonts';
 import {Comb, Helmet} from './video/viking/props';
-import {Broth, Reeds, Fox, Bread, Baby} from './video/spartan/props';
+import {Broth, Reeds, Fox, Bread, Baby, Mountain, Shield} from './video/spartan/props';
 
 const INK = '#1E1A17';
 const RED = '#C8202A';
@@ -279,5 +279,80 @@ export const ThumbSpartanC: React.FC = () => (
 		<Krog x={1330} y={1330} h={1000} p={{eyes: 'wide', brow: 'worried', mouth: 'frown', costume: 'spartan', right: 'shrug', hold: 'bowl', left: 'hang'}} />
 		<At x={1120} y={420}><Sym kind="sweat" s={1.2} /></At>
 		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+
+const Stamp2: React.FC<{text: string; x: number; y: number; rot?: number; size?: number}> = ({text, x, y, rot = -12, size = 150}) => (
+	<div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg)`, border: `12px solid ${RED}`, borderRadius: 18, padding: '0 34px', fontFamily: MARKER, fontSize: size, color: RED, whiteSpace: 'nowrap', background: 'rgba(255,255,255,0.75)'}}>{text}</div>
+);
+const SpeechBox: React.FC<{text: string; x: number; y: number; size?: number; tail?: 'left' | 'right'}> = ({text, x, y, size = 200, tail = 'left'}) => (
+	<div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)'}}>
+		<div style={{background: '#fff', border: `10px solid ${INK}`, borderRadius: 40, padding: '10px 60px 0', fontFamily: MARKER, fontSize: size, color: INK, whiteSpace: 'nowrap'}}>{text}</div>
+		<svg width={120} height={90} style={{position: 'absolute', top: '100%', marginTop: -10, [tail === 'left' ? 'left' : 'right']: 60, overflow: 'visible'}}>
+			<path d={tail === 'left' ? 'M10,0 L0,80 L80,0' : 'M110,0 L120,80 L40,0'} fill="#fff" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+			<path d={tail === 'left' ? 'M18,-6 L74,-6' : 'M46,-6 L102,-6'} stroke="#fff" strokeWidth={14} />
+		</svg>
+	</div>
+);
+
+// D: the twist, mystery + stamp (curiosity)
+export const ThumbSpartanD: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={120} size={190}>BABY CLIFF?</Big>
+		<At x={620} y={1060} anchor="bottom"><Mountain w={1040} pit /></At>
+		<Stamp2 text="FAKE?" x={700} y={640} size={190} />
+		<Krog x={1560} y={1360} h={1000} p={{eyes: 'wide', brow: 'raised', mouth: 'o', costume: 'spartan', right: 'point', left: 'hang', flip: true}} />
+	</AbsoluteFill>
+);
+
+// E: mock UI with exact number, sad Krog with the ration
+export const ThumbSpartanE: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={120} size={200}>DINNER: 1 PEA</Big>
+		<Krog x={760} y={1380} h={1080} p={{eyes: 'small', brow: 'worried', mouth: 'frown', costume: 'spartan', right: 'point', left: 'hang'}} />
+		<At x={1560} y={660}>
+			<svg width={420} height={300} viewBox="0 0 420 300" style={{overflow: 'visible'}}>
+				<ellipse cx={150} cy={150} rx={140} ry={100} fill="#C9CED2" stroke={INK} strokeWidth={10} />
+				<ellipse cx={150} cy={150} rx={100} ry={66} fill="#AEB4B9" stroke={INK} strokeWidth={6} />
+				<path d="M280,180 L420,290" stroke={INK} strokeWidth={36} strokeLinecap="round" />
+				<path d="M280,180 L420,290" stroke="#C9CED2" strokeWidth={20} strokeLinecap="round" />
+				<circle cx={150} cy={150} r={22} fill="#6DB33F" stroke={INK} strokeWidth={6} />
+			</svg>
+		</At>
+	</AbsoluteFill>
+);
+
+// F: transformation split AGE 7 -> AGE 20
+export const ThumbSpartanF: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+		<Big x={480} y={120} size={200}>AGE 7</Big>
+		<Big x={1440} y={120} size={200}>AGE 20</Big>
+		<At x={480} y={1040} anchor="bottom"><Roman kind="spartanBoy" h={720} mouth="o" eyes="wide" /></At>
+		<At x={250} y={420}><Sym kind="sweat" s={1.3} /></At>
+		<Krog x={1440} y={1330} h={1060} p={{eyes: 'normal', brow: 'angry', mouth: 'grin', costume: 'spartan', hat: 'spartan', right: 'thumb', hold: 'shield', left: 'hang'}} />
+	</AbsoluteFill>
+);
+
+// G: the laconic burn, king vs one word
+export const ThumbSpartanG: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<At x={430} y={1060} anchor="bottom"><Roman kind="king" h={720} eyes="angry" mouth="scream" /></At>
+		<At x={640} y={340}><Sym kind="vein" s={1.4} /></At>
+		<Krog x={1360} y={1340} h={1040} p={{eyes: 'side', brow: 'normal', mouth: 'smirk', costume: 'spartan', right: 'thumb', left: 'hang'}} />
+		<SpeechBox text="IF." x={1080} y={210} size={230} tail="right" />
+	</AbsoluteFill>
+);
+
+// H: barefoot pain, close-up face + snow
+export const ThumbSpartanH: React.FC = () => (
+	<AbsoluteFill style={{background: '#DDEBF2', overflow: 'hidden'}}>
+		<Big x={960} y={120} size={210}>NO SHOES</Big>
+		<div style={{position: 'absolute', left: 0, top: 990, width: 1920, height: 120, background: '#fff', borderTop: `8px solid ${INK}`}} />
+		<Krog x={960} y={1035} h={830} p={{eyes: 'squint', brow: 'worried', mouth: 'open', costume: 'spartan', right: 'hang', left: 'hang'}} />
+		{[[200, 420], [330, 760], [1650, 380], [1760, 760], [150, 960], [1500, 960], [520, 300], [1420, 280]].map(([x, y], i) => (
+			<div key={i} style={{position: 'absolute', left: x, top: y, fontSize: 110, color: '#fff', WebkitTextStroke: `4px ${INK}`, fontFamily: MARKER}}>*</div>
+		))}
+		<At x={1230} y={330}><Sym kind="sweat" s={1.5} /></At>
 	</AbsoluteFill>
 );

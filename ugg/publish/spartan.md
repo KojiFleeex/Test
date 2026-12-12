@@ -11,6 +11,13 @@ Alternativen:
 - A (Haupt): `spartan_thumbnail.png`. Text „SPARTAN MODE“, Krog als Hoplit in der Mitte, schwarze Brühe links, Fuchs rechts.
 - B: `spartan_thumbnail_B.png`. Text „DON'T GET CAUGHT“, schuldig schauender Krog, der Fuchs schaut aus dem Umhang.
 - C: `spartan_thumbnail_C.png`. Zwei Hälften „YOU | AGE 7“: links Krog bequem mit Stein, rechts Spartaner-Krog mit Brühe.
+- D: `spartan_thumbnail_D.png`. Text „BABY CLIFF?“, Berg mit Grube und Stempel „FAKE?“, Krog zeigt schockiert darauf (Twist-Neugier).
+- E: `spartan_thumbnail_E.png`. Text „DINNER: 1 PEA“, trauriger Krog zeigt auf Riesenlöffel mit einer Erbse (Mock-Zahl).
+- F: `spartan_thumbnail_F.png`. Split „AGE 7 | AGE 20“, verängstigter Spartaner-Junge vs. Krog als Hoplit (Transformation).
+- G: `spartan_thumbnail_G.png`. Wütender König Philipp vs. lässiger Krog mit Sprechblase „IF.“ (Konter-Gag).
+- H: `spartan_thumbnail_H.png`. Text „NO SHOES“, frierender barfüßiger Krog im Schnee.
+
+Test-Reihenfolge: A vs. D vs. E (YouTube „Test & Compare“, max. 3 gleichzeitig).
 
 ## Beschreibung
 ```
