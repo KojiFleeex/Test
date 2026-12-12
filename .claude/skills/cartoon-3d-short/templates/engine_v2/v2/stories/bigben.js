@@ -29,7 +29,15 @@ const talkAt = (f) => TALK[Math.max(0, Math.min(TALK.length - 1, f))] || 0;
 // ----------------------------------------------------------------- dial fly-throughs (swap frame = camera passes the glass)
 const SWAPS = [66, 978, 1260, 1366, 1468, 1786];
 const insideAt = (f) => (f >= 66 && f < 978) || (f >= 1260 && f < 1366) || (f >= 1468 && f < 1786);
-const flashAt = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
+// DIO transitions (2026-12-12 v4): ENTER = the dial swings open like a watch lid (warm glow + gears behind), EXIT = focus
+// pull (everything melts into tilt-shift bokeh, the outside comes into focus), POP-UP = buildings spring up from the board.
+const ENTERS = [66, 1260, 1468], EXITS = [978, 1366, 1786];
+const spring = (u) => (u <= 0 ? 0 : u >= 1.6 ? 1 : 1 - Math.exp(-4.2 * u) * Math.cos(7.5 * u));      // 0 -> 1 with overshoot
+const DOOR0 = { 66: 36, 1260: 1243, 1468: 1451 };   // door starts opening when the camera is close enough to see it
+const doorAt = (f) => { let k = 0; for (const s of ENTERS) if (f >= DOOR0[s] && f < s + 30) k = Math.max(k, spring((f - DOOR0[s]) / (s === 66 ? 14 : 9))); return k; };
+const pullAt = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
+const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0.35 : 0.8) : 1) * flashAt0(f);
+const flashAt0 = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
 
 // ----------------------------------------------------------------- camera (keyed segments, slerped look direction, drone drift)
 const burst = (() => { const n = 400, tab = new Float32Array(n + 1); let acc = 0; const v = (t) => (t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5));
@@ -90,6 +98,19 @@ export async function build({ scene, look, camera }) {
   const river = water({ w: 1600, d: 184, color: "#3e6c74", amp: 0.1 }); river.position.set(0, -3.6, 110); world.add(river);
   world.add(embankment({ z: 24, dir: 1, x0: -500, x1: 500 }), embankment({ z: 196, dir: -1, x0: -500, x1: 500 }));
   const T = clockTower({}); scene.add(T);
+  // dial door (DIO): disc + ring + hands of the south dial hinge on the left edge; behind it a warm lit hole with gears
+  const DOOR = (() => { if (!globalThis.__DIO) return null;
+    const d = T.userData.dials[0], Rr = d.userData.R, piv = new THREE.Group(); piv.position.set(-Rr - 0.1, 0, 0.06); d.add(piv);
+    const mv = d.children.filter((o) => o !== piv && ((o.isMesh && (o.geometry.type === "CircleGeometry" || (o.geometry.type === "TorusGeometry") || (o.geometry.type === "CylinderGeometry" && o.geometry.parameters.radiusTop === 0.22))) || o === d.userData.minute || o === d.userData.hour));
+    for (const o of mv) { piv.add(o); o.position.x += Rr + 0.1; o.position.z -= 0.06; }
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(Rr, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffc878").multiplyScalar(1.6), toneMapped: false })); glow.position.z = -0.02; d.add(glow);
+    const gears = []; const gm = new THREE.MeshStandardMaterial({ color: "#3a2a18", roughness: 0.5, metalness: 0.6 });
+    for (const [x, y, r, n] of [[-1.2, 0.9, 1.3, 16], [1.1, -0.6, 1.0, 12], [0.4, 1.7, 0.6, 9], [-0.6, -1.6, 0.8, 10]]) {
+      const g = new THREE.Group(); g.position.set(x, y, 0.02); d.add(g); gears.push([g, n]);
+      g.add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.82, r * 0.1, 6, 32), gm)); for (let k = 0; k < n; k++) { const tth = new THREE.Mesh(new THREE.BoxGeometry(r * 0.22, r * 0.3, 0.08), gm); const a = (k / n) * Math.PI * 2; tth.position.set(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95, 0); tth.rotation.z = a; g.add(tth); }
+      for (let k = 0; k < 3; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(r * 1.6, r * 0.1, 0.06), gm); sp.rotation.z = k * Math.PI / 3; g.add(sp); } }
+    const pl = new THREE.PointLight("#ffbf70", 0, 14, 1.6); pl.position.set(0, 0, 1.2); d.add(pl);
+    return { piv, glow, gears, pl, update(f) { const k = doorAt(f); piv.rotation.y = -1.95 * k; glow.visible = k > 0.002; gears.forEach(([g, n], i) => { g.visible = glow.visible; g.rotation.z = (i % 2 ? -1 : 1) * f * 0.6 / n; }); pl.intensity = 40 * Math.min(1, k); } }; })();
   const parl = parliament({ x0: -12, L: 170, z: -4 }); world.add(parl);
   const br = bridge({ z0: 18, z1: 200, width: 16, deckY: 1.0 }); br.position.x = 40; world.add(br);
   { const ramp = new THREE.Mesh(P.rbox(16, 1.0, 14, 0.05), P.M("#3a3b40", 0.92)); ramp.position.set(40, 0.0, 11); ramp.rotation.x = -0.07; ramp.receiveShadow = true; world.add(ramp); }
@@ -107,7 +128,7 @@ export async function build({ scene, look, camera }) {
   const treePts = [];
   for (let x = -190; x < 200; x += 13) { if (Math.abs(x - 40) < 12 || (x > -10 && x < 8)) continue; treePts.push([x, 20.5, 1.1 + ((x * 7) % 3) * 0.08]); treePts.push([x + 6, 200, 1.05]); }
   for (const p of [[13, -2, 1.0], [34, 8, 1.15], [38, -20, 1.2], [8, -22, 1.1]]) treePts.push(p);
-  world.add(scatterTrees(ter, { kind: "broadleaf", points: treePts, avoidFlat: false, seed: 8 }));
+  const treesG = scatterTrees(ter, { kind: "broadleaf", points: treePts, avoidFlat: false, seed: 8 }); world.add(treesG);
   const ridges = makeRidges({ look, layers: 2, distance: 820, height: 70, color: "#7d90a8", color2: "#a9b8cc", snowLine: 9, round: true, hazeNear: 0.35, hazeFar: 0.6, baseHaze: 0.5 }); world.add(ridges);
   const grass = [scatterGrass(ter, { area: { x: 24, z: 2, r: 12 }, count: 70000, seed: 3 }), scatterGrass(ter, { area: { x: 6, z: 14, r: 9 }, count: 30000, seed: 4 })];
   grass.forEach((g) => world.add(g));
@@ -143,6 +164,20 @@ export async function build({ scene, look, camera }) {
   if (HAND) { hand.scale.setScalar(HS); hand.visible = false; scene.add(hand); }
   if (DIO) scene.add(penny);
 
+  // pop-up book (DIO): houses spring up from the board in a wave out from the tower at the start; the playground pops
+  // up when the camera lands there. Each entry: [object, start frame, base scale]
+  const POPS = [];
+  if (globalThis.__DIO) {
+    for (const h of houses) POPS.push([h, 4 + Math.hypot(h.position.x, h.position.z) * 0.085, h.scale.clone()]);
+    // intro: the board builds itself around Big Ben (tower stays): parliament, trees, bridge, embankment lamps
+    POPS.push([parl, 3, parl.scale.clone()], [treesG, 9, treesG.scale.clone()], [br, 14, br.scale.clone()]);
+    buses.forEach((b, i) => POPS.push([b, 22 + i * 3, b.scale.clone()]));
+    const pg = [swLong, swShort, ...parkLamps]; world.children.forEach((o) => { if (Math.hypot(o.position.x - 24.3, o.position.z - 5) < 6 && !pg.includes(o) && o.type === "Group") pg.push(o); });
+    pg.forEach((o, i) => POPS.push([o, 1376 + i * 3, o.scale.clone()]));
+  }
+  const popUpdate = (f) => { for (const [o, f0, sc] of POPS) { if (f0 > 1000 && (f < 1360 || f > 1470)) { o.scale.copy(sc); continue; }
+    const u = (f - f0) / 11, k = spring(u); o.scale.set(sc.x * (1 + 0.15 * (1 - Math.min(1, k))), sc.y * Math.max(0.001, k), sc.z * (1 + 0.15 * (1 - Math.min(1, k)))); } };
+
   // ================================================================ INSIDE (clock room at dial height)
   const room = clockRoom({ look }); room.position.set(0, IY, 0); scene.add(room);
   const RU = room.userData, pend = RU.pendulum.userData;
@@ -164,7 +199,11 @@ export async function build({ scene, look, camera }) {
   room.add(keyL, keyL.target, rimL, rimL.target);
   const camRel = (L, cm, relAz, el, d = 8) => { const fw = cm.getWorldDirection(V()); const yaw = Math.atan2(fw.x, fw.z) + Math.PI - relAz * Math.PI / 180, e = el * Math.PI / 180;
     const tg = cm.position.clone().addScaledVector(fw, 3); L.target.position.copy(tg); L.position.copy(tg).add(V(Math.sin(yaw) * Math.cos(e), Math.sin(e), Math.cos(yaw) * Math.cos(e)).multiplyScalar(d)); };
-  const fl = flash(); scene.add(fl);
+  // DIO: cool window light from the workshop (behind the model, -Z, high) as a big soft rim; walls a cleaner, cooler brick
+  const winL = new THREE.DirectionalLight("#d6e6ff", 0); winL.position.set(-3, 14, -16); winL.target.position.set(0, 1.5, 1);   // room-local (room sits at IY) room.add(winL, winL.target);
+  if (DIO) { winL.castShadow = true; winL.shadow.mapSize.set(1024, 1024); Object.assign(winL.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); winL.shadow.bias = -0.0005; winL.shadow.normalBias = 0.03; winL.shadow.radius = 4; }
+  if (DIO) room.traverse((o) => { if (o.isMesh && o.material?.map && o.geometry?.type === "ExtrudeGeometry") o.material.color.multiply(new THREE.Color(0.9, 0.95, 1.06)); });
+  const fl = flash(DIO ? "#ffd49a" : undefined); scene.add(fl);
 
   // ================================================================ cast
   const tom = new Puppet({ outfit: { kind: "suit", color: "#2c3e5c", shirt: "#e8e2d6", pants: "#2a2d36" }, hat: { kind: "cap", color: "#5a4a3a" }, facial: "mustache", height: 1.72, seed: 61, accent: "#d8a640" });
@@ -344,7 +383,7 @@ export async function build({ scene, look, camera }) {
       if (f < 66) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
     },
     shadowRadius: (f) => (insideAt(f) ? 9 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
-    dofAt: (f) => DIO ? tiltShift(rigD(f), insideAt(f)) : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
     afterLook(f) {
       // interior: beams through the sunlit dial, dial backs glow, lamps
@@ -353,7 +392,7 @@ export async function build({ scene, look, camera }) {
     },
     update(f, cm) {
       const t = f / fps, inside = insideAt(f), sd = look.sunDir(), nk = nightK(f);
-      handAt(f, cm);
+      handAt(f, cm); if (DOOR) DOOR.update(f); popUpdate(f);
       tVis(world, !inside); tVis(T, !inside); if (TT) tVis(TT.group, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
       fl.userData.update(cm, flashAt(f));
       // ---- outside
@@ -387,6 +426,7 @@ export async function build({ scene, look, camera }) {
         const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
         RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.3 : 0.32; });
         RU.lamps.forEach((l) => { l.intensity = f >= 1260 && f < 1690 ? 30 : globalThis.__V3 ? 8 : 14; });
+        winL.intensity = DIO ? (f >= 1260 && f < 1690 ? 0.9 : 1.6) : 0; if (DIO) winL.color.set(f >= 1690 ? "#ffe2c0" : "#d6e6ff");
         if (globalThis.__V3) { const nt = f >= 1260 && f < 1690; keyL.intensity = nt ? 0.9 : 2.4; keyL.color.set(nt ? "#ffc890" : "#fff0e0"); rimL.intensity = nt ? 2.2 : 1.8; camRel(keyL, cm, 40, 35); camRel(rimL, cm, 155, 25); }
         lampFill.intensity = f >= 1260 && f < 1690 ? 0.35 : 0.25; if (globalThis.__V3) { lampFill.color.set("#f4ecdf"); lampFill.groundColor.set("#5a4636"); } moonFill.intensity = f >= 1260 && f < 1690 ? 0.55 : 0;
         // tin lid + coins on the tray

@@ -110,11 +110,45 @@ sfx = np.zeros((2, N)); r = rng(11)
 def ev(x, f, g=0.0, p=0.0):
     x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x
     place(sfx, x * dbg(g), fr(f))
-for f, g in [(46, -6), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
+for f, g in [(46, -6), (146, -7), (176, -8), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
     ev(widen(G.whoosh(0.9, r, peak=0.18, tail=0.3), r), f - 3, g)
-for s in [66, 978, 1260, 1366, 1468, 1786]:          # through the dial glass: rising whoosh + glassy shimmer
-    ev(widen(G.whoosh(0.7, r, peak=0.6, f_lo=600, f_hi=5000, tail=0.15), r), s - 18, -2)
-    for k in range(5): ev(hp(G.clink(r, f0=4200 + 700 * k, dur=0.4, bright=1.4), 2500), s - 2 + k * 1.5, -12, 0.3 * (-1) ** k)
+nrm = lambda x: x / (np.max(np.abs(x)) + 1e-9)
+for s, d0, sp in [(66, 36, 14), (1260, 1243, 9), (1468, 1451, 9)]:   # ENTER: the dial swings open like a watch lid, warm glow + gears, dive in
+    ev(G.latch(r), d0 - 1, -6, 0.1); ev(nrm(G.hinge(r, 0.3 + 0.02 * sp)), d0, -10, -0.2)
+    ev(G.tok(r, 1.5), d0 + sp * 0.5, -6, -0.3)       # lid hits its stop (spring bounce)
+    for k in range(8): ev(G.clink(r, f0=900 + 400 * (k % 3), dur=0.2, bright=0.5), d0 + 3 + k * 2.4, -16, r.uniform(-0.4, 0.4))   # gears behind
+    ev(widen(G.whoosh(0.7, r, peak=0.6, f_lo=500, f_hi=4000, tail=0.15), r), s - 18, -3)
+    ev(st(nrm(G.swell(0.6, r, 300, 5000))), s - 16, -10)
+    for k in range(5): ev(hp(G.clink(r, f0=4200 + 700 * k, dur=0.4, bright=1.4), 2500), s - 2 + k * 1.5, -15, 0.3 * (-1) ** k)
+for s in [978, 1366, 1786]:                          # EXIT: focus pull - airy swell down, soft low thump at the swap
+    ev(st(nrm(G.swell(1.0, r, 250, 7000, rev=True))), s - 13, -9)
+    ev(widen(G.whoosh(0.6, r, peak=0.5, f_lo=300, f_hi=2400, tail=0.2), r), s - 6, -6)
+    ev(st(lp(I.timpani(m2f(36), 0.6, r, dur=0.8), 400)), s, -12)
+# POP-UP book: the board builds itself (intro) and the playground pops up
+ev(G.popup(r, 0.7), 3, -5, -0.3)                     # parliament
+for k in range(7): ev(G.popup(r, 1.3 + 0.1 * k), 9 + k * 1.6, -12, r.uniform(-0.6, 0.6))   # trees
+ev(G.popup(r, 0.6), 14, -6, 0.3)                     # bridge
+for k in range(2): ev(G.popup(r, 1.6), 22 + 3 * k, -10, 0.4)                                  # buses
+for k in range(7): ev(G.popup(r, 0.9 + 0.12 * k), 1376 + 3 * k, -7, 0.3 * np.sin(k))        # playground
+# game pieces: every hop lands with a wooden 'tok' (Tom: phase t*8 + seed 61), action changes = small tok, shocks = boing
+def hops(a, b, seed=61, rate=8.0, g=-11, size=1.0, p=0.0):
+    t0, t1 = a / FPS, b / FPS; k = int(np.ceil((rate * t0 + seed) / np.pi))
+    while (k * np.pi - seed) / rate < t1: ev(G.tok(r, size), (k * np.pi - seed) / rate * FPS, g, p); k += 1
+for a, b in [(182, 242), (242, 268), (586, 612), (656, 698)]: hops(a, b)
+for f in [389, 440, 505, 586, 616, 700, 733, 836, 864, 898, 932, 1700, 1744]: ev(G.tok(r, 0.7), f, -15, 0.15)
+for f in [309, 765]: ev(G.boing(r, 200 if f == 309 else 240), f, -9); ev(G.tok(r, 1.1), f + 11, -10)
+for f0, sd in [(1766, 61), (1770, 62)]:              # end cheer jumps: land when sin((t-st)*9+sd) crosses to negative
+    k = int(np.ceil((sd - np.pi) / (2 * np.pi)))
+    while True:
+        tl = ((2 * k + 1) * np.pi - sd) / 9 + f0 / FPS
+        if tl > DUR: break
+        if tl > f0 / FPS: ev(G.tok(r, 0.9), tl * FPS, -12, 0.2 if sd == 62 else -0.2)
+        k += 1
+ev(st(G.hurrah(r, 300, 1.25, kid=True)), 1392, -15)    # kids on the swings
+# ending: the real penny drops onto the table next to the model (falls 1822, lands 1836, bounces, wobbles flat)
+ev(widen(G.whoosh(0.5, r, peak=0.8, f_lo=800, f_hi=5000, tail=0.1), r), 1824, -8)
+ev(G.clink(r, f0=1500, dur=0.5, bright=1.0), 1836, -2); ev(G.clink(r, f0=1650, dur=0.35, bright=0.8), 1845, -8)
+ev(G.coin_wobble(r, 0.55, 2400), 1849, -9)
 # clock room tick-tock (pendulum beat every 2 s, heavier clunk) while inside
 inside = [(66, 978), (1260, 1366), (1468, 1786)]
 for a, b in inside:
@@ -122,9 +156,7 @@ for a, b in inside:
     while tt_ < fr(b): ev(add(lp(G.hammer_hit(r, 0.35), 1800), 0.5 * tick(r, 1500, 0.08)), tt_ * FPS, -14, -0.2); tt_ += 2.0
 for k in range(int((568 - 505) / 15)): ev(add(tick(r, 2200, 0.08, 1.4), lp(G.hammer_hit(r, 0.3), 1500)), 510 + k * 15, -6)   # escapement close-up: loud ticks
 # Tom on the iron spiral stair + walking
-for k in range(14): ev(add(bp(G.boot(r, 0.7), 300, 5000), 0.4 * G.clink(r, f0=900 + 200 * r.random(), dur=0.15, bright=0.4)), 184 + k * 4, -12, 0.3)
-for a, b in [(242, 268), (586, 612), (656, 698)]:
-    for k in range(int((b - a) / 9)): ev(lp(G.stroll_step(r, 0.5), 3000), a + k * 9, -16, 0.1)
+# (Tom's steps are game-piece hops now: see hops() above)
 ev(G.clink(r, f0=3400, dur=0.12), 268, -10)          # pocket watch click
 ev(G.oof(r, "oof"), 337, -6)                         # gasp
 for k in range(14): ev(G.clink(r, f0=700 + 500 * r.random(), dur=0.25, bright=0.4), 400 + k * 5, -18, r.uniform(-0.5, 0.5))   # gears turning (crane)
@@ -158,7 +190,7 @@ place(amb, G.breeze(DUR, r, 0.7), 0)
 for a, b in [(0, 66), (978, 1143), (1786, 1862)]: place(amb, pan(G.bird_chirps(fr(b - a), r, 0.4), 0.4) * 0.6, fr(a))
 place(amb, widen(G.crickets(fr(100), r), r) * 1.0, fr(1366))
 ambL = integrated(amb); amb *= dbg(-36 - ambL)
-sL = momentary_max(sfx); sfx *= dbg(-17 - sL)
+sL = momentary_max(sfx); sfx *= dbg(-15 - sL)   # v4: SFX +2 dB (user: "mehr und bessere Soundeffekte")
 sfx += amb
 
 # ------------------------------------------------------------------ duck music under words, mix, master

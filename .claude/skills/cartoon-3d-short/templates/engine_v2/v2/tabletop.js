@@ -64,7 +64,12 @@ export function dioramaLook(L, inside = false) {
   const night = L.preset === "night";
   const warm = night || inside ? {} : { skyTop: "#a7a6a2", skyMid: "#c9bfae", skyHor: "#e6dccb", ground: "#5a4a3a", sunColor: "#ffe9cc",
     grade: { sat: 1.06, contrast: 1.1, lift: [0, 0, 0.01], gain: [1.0, 1.0, 1.0], warmHi: 0.02, coolLo: 0.05 } };
-  return { ...L, over: { ...(L.over || {}), fogDensity: 0, godrays: 0, ...warm } };
+  // v4 (user: "color grading + Licht wie auf den Referenzbildern"): dollhouse interior by day = clean, saturated, cool
+  // sky-blue fill from the workshop window + warm key; crisper contrast, cool shadows, less haze/bloom, neutral whites.
+  const room = inside && L.preset === "interior" ? { skyTop: "#6f9fe0", skyMid: "#a9c8f0", skyHor: "#e8eef4", ground: "#9a7a5a", envI: 0.6, exposure: 1.24, sunI: 7.5,
+    bloom: { threshold: 1.1, intensity: 0.3 }, grade: { sat: 1.16, contrast: 1.16, lift: [0.0, 0.006, 0.03], gain: [1.0, 1.0, 1.01], warmHi: 0.03, coolLo: 0.24 } } : {};
+  const nightIn = inside && night ? { grade: { sat: 1.12, contrast: 1.14, lift: [0, 0.004, 0.03], gain: [0.98, 1.0, 1.03], warmHi: 0.04, coolLo: 0.2 } } : {};
+  return { ...L, over: { ...(L.over || {}), fogDensity: 0, godrays: 0, ...warm, ...room, ...nightIn } };
 }
 
 /** tilt-shift: focus on the look point, narrow band. Outside the band is ~9 % of the distance (bokeh 5.5); interiors

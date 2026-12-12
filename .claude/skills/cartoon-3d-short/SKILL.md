@@ -48,6 +48,16 @@ The story world is a hand-built tabletop model; our own stick figures are game p
 - Pieces (`stick3d.js`): posable legs (hip + knee), `sit`/`swing` hide the base and sit on the hips (object origin = seat
   top); emotions map to mouth + brows + eyes (`open wide half happy`) + extras (sweat drop, blush); every new action gives a
   squash pop; `shock` jumps; gestures `scratch count beat clap tada hips holdup wave` besides the old ones.
+- **Transitions (v4, stories/bigben.js `ENTERS/EXITS/POPS`)**: ENTER a building = its dial/door swings open like a watch
+  lid on a hinge (spring overshoot, warm glow + turning gear silhouettes + point light behind, warm flash at the swap;
+  start the opening only when the camera is close enough to see it). EXIT = focus pull (tilt-shift band collapses, bokeh
+  +11, then the outside comes back into focus) instead of a white flash. POP-UP = scenery springs up from the board
+  (scale.y 0 -> 1 with overshoot, staggered by distance) when the camera lands: intro builds London around the tower,
+  playground pops up. Sounds for all of them in `audio/sfx_gen.py` (DIORAMA kit: `tok` (piece lands on wood, on every
+  hop), `boing` (shock jump), `popup`, `latch`, `hinge`, `swell` (focus pull), `coin_wobble`).
+- **Grade (v4, `dioramaLook` inside)**: day interior = cool sky-blue env from the workshop window + warm key, sat 1.16,
+  contrast 1.16, coolLo .24, bloom .3, sun 7.5 (the open dollhouse lets the sun in - full sun blows out the floor), cool
+  window DirectionalLight from behind (room-local coords! lights that are children of the room must NOT add IY).
 - Still open: night interior (1260-1366) has no outside view; kids on the swing sit in the blur (focus = swing-set centre).
 - v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
 

@@ -568,3 +568,62 @@ def stroll_step(r, scuff=0.5):
     tap = bp(nz, 700, 4000, 1) * np.exp(-t / 0.005) * 0.4
     sc = bp(nz, 400, 3000, 1) * np.clip(t / 0.02, 0, 1) * np.exp(-t / 0.07) * 0.25 * scuff
     return (heel * 0.7 + plank + tap + sc)
+
+
+# ---------------------------------------------------------------- DIORAMA kit (2026-12-12): tabletop model sounds
+def tok(r, size=1.0, wood=1.0):
+    """game piece landing on a wooden board: short hollow 'tok' (wood modes + click), size 0.5 small .. 1.5 heavy"""
+    d = 0.18
+    f = 1250 / max(0.4, size) * r.uniform(0.92, 1.08)
+    y = modal(d, [(f, 1.0, 0.018 * wood), (f * 2.7, 0.45, 0.01), (f * 0.52, 0.5 * size, 0.03), (f * 4.1, 0.15, 0.005)], r)
+    t = tt(d); y += bp(r.standard_normal(len(t)), 1500, 7000, 1) * np.exp(-t / 0.0015) * 0.5
+    return fades(y, 0.0, 0.03)
+
+
+def boing(r, f0=180, dur=0.45, depth=0.35):
+    """cartoon spring jump: pitched twang with a wobbling glide up"""
+    t = tt(dur)
+    f = f0 * (1 + 1.4 * (1 - np.exp(-t / 0.08))) * (1 + depth * 0.25 * np.sin(2 * np.pi * 18 * t) * np.exp(-t / 0.15))
+    y = np.sin(phase(f)) * np.exp(-t / 0.16) + 0.35 * np.sin(phase(2 * f)) * np.exp(-t / 0.08)
+    return fades(y * 0.8, 0.002, 0.05)
+
+
+def popup(r, pitch=1.0):
+    """pop-up book piece springing up: cardboard flap + bright rising 'pop' blip + tiny paper rattle"""
+    d = 0.35; t = tt(d)
+    f = 420 * pitch * (1 + 1.6 * (1 - np.exp(-t / 0.025)))
+    blip = np.sin(phase(f)) * np.exp(-t / 0.045)
+    flap = bp(r.standard_normal(len(t)), 500, 3200, 1) * (np.exp(-t / 0.02) + 0.4 * np.exp(-((t - 0.07) / 0.02) ** 2))
+    return fades(0.8 * blip + 0.7 * flap, 0.001, 0.05)
+
+
+def latch(r):
+    """small brass latch / watch lid catch: click + spring tick"""
+    a = clink(r, f0=3100, dur=0.08, bright=1.3); b = clink(r, f0=4700, dur=0.06, bright=1.0)
+    y = np.zeros(ns(0.2)); y[:len(a)] += a; y[ns(0.035):ns(0.035) + len(b)] += 0.6 * b
+    return y
+
+
+def hinge(r, dur=0.5):
+    """small brass hinge swinging open (short squeak glide)"""
+    return creak(dur, r, rate0=320, rate1=520, modes=SMALLMETAL, shape_pts=[(0, 0), (0.2, 1), (0.8, 0.7), (1, 0)], rough=0.05, noise=0.01, scale=0.8)
+
+
+def swell(dur, r, f_lo=200, f_hi=6000, rev=False):
+    """filtered-noise swell (focus-pull / dream transition): band sweeps up, rev=True sweeps down"""
+    n = ns(dur); t = np.arange(n) / SR; x = r.standard_normal(n); y = np.zeros(n); hop = 1200
+    for i in range(0, n, hop):
+        k = i / n; k = 1 - k if rev else k; fc = f_lo * (f_hi / f_lo) ** k
+        seg = x[max(0, i - 400):i + hop]; z = bp(seg, fc * 0.7, min(fc * 1.4, SR / 2 - 100), 1)[-min(hop, n - i):]; y[i:i + len(z)] = z
+    env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5
+    return y * env * 0.6
+
+
+def coin_wobble(r, dur=1.6, f0=2600):
+    """coin settling on a table: accelerating rattle (Euler's disk) ending in a tiny ring"""
+    out = np.zeros(ns(dur + 0.4)); tt_ = 0.0; gap = 0.09
+    while tt_ < dur:
+        c = clink(r, f0=f0 * r.uniform(0.95, 1.05), dur=0.06, bright=0.8) * (0.5 + 0.5 * tt_ / dur)
+        i = ns(tt_); out[i:i + len(c)] += c[:len(out) - i]; tt_ += gap; gap = max(0.012, gap * 0.9)
+    ring = modal(0.4, [(f0, 0.8, 0.12), (f0 * 2.4, 0.3, 0.06)], r); i = ns(dur); out[i:i + len(ring)] += ring[:len(out) - i]
+    return out

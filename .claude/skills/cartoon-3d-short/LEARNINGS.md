@@ -196,3 +196,17 @@ Format pro Eintrag:
   hips, 4 m/300 kg = tada, Ende = laugh/clap).
 - Offen: Nacht-Innenraum ohne Außenblick; Schaukel-Kinder liegen in der Unschärfe.
 
+## 2026-12-12 (3) – v4: Transitions, mehr SFX, Grading (Nutzer: "coole transitions, bessere Soundeffekte, Grading wie Referenzen")
+- Transitions passend zur Miniatur-Welt: Zifferblatt klappt wie ein Uhrdeckel auf (Scharnier links, Feder-Überschwinger,
+  warmes Licht + Zahnräder dahinter), raus = Fokus-Zieher in die Tilt-Shift-Unschärfe, Pop-up-Buch (Szenerie federt aus dem
+  Brett hoch, gestaffelt nach Abstand). Pop-up nur bei Dingen IM Bild: Häuser am Rand sah man nicht -> Parlament, Bäume
+  (Instanz-Gruppe nur in y skalieren), Brücke, Busse. Deckel muss sich öffnen, wenn die Kamera schon nah ist, sonst
+  verpufft er (DOOR0 pro Übergang).
+- Sound: jede Figuren-Hüpf-Landung = Holz-"tok" phasengenau aus der Hüpf-Formel (sin(t*8+seed)=0), Aktionswechsel = kleines
+  tok, Schock = boing + Landung, Pop-ups = Karton-Pop, Deckel = Riegel + Scharnier + Anschlag + Zahnräder, Fokus-Zieher =
+  Rausch-Swell abwärts + dumpfer Schlag, Münze am Ende = Klang + Abpraller + Euler-Scheibe. SFX +2 dB.
+- Grading: Referenzen = klar, satt, blaues Himmelslicht, neutrale Weißtöne; unsere Innenräume waren beige/orange/dunstig.
+  Fix: kühles env + Fensterlicht von hinten, sat/contrast 1.16, coolLo .24, weniger Bloom. Falle: offene Puppenhaus-Wand
+  lässt die Sonne (14) direkt rein -> Boden überstrahlt -> innen sunI 7.5. Alter Bug gefunden: Lichter als Kinder des
+  Raums mit IY-Offset positioniert = doppelt hoch (keySpot bei y 100 statt 54).
+
