@@ -355,7 +355,7 @@ export async function build({ scene, look, camera }) {
     [1736, S([-19, 1.3, 13.5], [-11, 1.1, 2.5], 40, 0), "outExpo", 5],
     [1790, S([-18.2, 1.2, 12.2], [-11, 1.0, 2.5], 40, 0), "linear"],
     [1812, S([4, 7, 74], [0.5, 22, 0], 40, 0), "outExpo", 5],
-    [1895, (f) => { const a = (4 - 12 * sm(1812, 1895, f)) * Math.PI / 180, R = 74 - 8 * sm(1812, 1895, f); return S([Math.sin(a) * R, 7, Math.cos(a) * R], [0.5, 22, 0], 40, 0); }, "linear"],
+    [1895, (f) => { const k = sm(1812, 1895, f), a = (8 - 34 * k) * Math.PI / 180, R = 74 - 14 * k; return S([Math.sin(a) * R, 7 + 9 * k, Math.cos(a) * R], [0.5, 22 - 2 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
     [1968, S([-33, 1.4, 47], [-3, 17, 0], 50, 0), "outExpo", 4],
     [2000, S([-28, 1.3, 39.5], [-3, 18, 0], 47, 0), "inOutSine"],
@@ -366,14 +366,14 @@ export async function build({ scene, look, camera }) {
   // ---------------- light per beat
   const NIGHT0 = 1358, NIGHT1 = 1640;
   // look-check round 2 (green targets): deeper darks, richer colour, warmer highlights
-  const DAYX = { relAz: undefined, sunAz: 38, sunEl: 32, envI: 0.62, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
+  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.62, fogDensity: 0.0009, shadowSoft: 2.2, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.1, ao: { radius: 2.2, intensity: 3.8 },
     grade: { sat: 1.14, contrast: 1.11, lift: [0.0, 0.0, 0.016], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
   const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 1.0, intensity: 0.4 }, godrays: 0.35,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
-    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.1, exposure: 1.35, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.9, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 30, sunEl: 44 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
+    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.1, exposure: 1.35, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.9, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -394,14 +394,14 @@ export async function build({ scene, look, camera }) {
     rig: rigF, lookAt,
     timeAt: (f) => (f < 790 ? f / 30 : f < 860 ? 26.3 + (f - 790) * 1.4 : f / 30 + 70),
     afterLook(f) {                                  // time-lapse: the sun sweeps across the sky
-      if (f >= 792 && f < 860) { look.p.sunAz = 38 + (f - 792) * 9; look.p.sunEl = 25 + 18 * Math.sin((f - 792) * 0.2); const d = look.sunDir(); look.skyU.uSunDir.value.copy(d); look.sun.position.copy(look.sun.target.position).addScaledVector(d, 160); }
+      if (f >= 792 && f < 860) { look.p.sunAz = 112 + 60 * Math.sin((f - 792) * 0.09); look.p.sunEl = 30 + 14 * Math.sin((f - 792) * 0.16); const d = look.sunDir(); look.skyU.uSunDir.value.copy(d); look.sun.position.copy(look.sun.target.position).addScaledVector(d, 160); }
     },
     shadowFocus: (f) => {
-      if (f < 70) return [0, 20, 0]; if (f < 150) return [6, 0, 16]; if (f < 262) return [140, 4, -26]; if (f < 376) return [1, 22, 8];
+      if (f < 70) return [-18, 4, 14]; if (f < 150) return [6, 0, 16]; if (f < 262) return [140, 4, -26]; if (f < 376) return [1, 22, 8];
       if (f < 500) return [0, -2, 11]; if (f < 790) return f < 690 ? [5, 0, 22] : runCenter(f); if (f < 1000) return [16, 0, 22];
-      if (f < 1360) return [0, 18, 4]; if (f < 1640) return [4, -1, 13]; if (f < 1712) return [0, 20, 0]; if (f < 1790) return [-12, 0, 5]; return [0, 18, 0];
+      if (f < 1360) return [-16, 4, 14]; if (f < 1640) return [4, -1, 13]; if (f < 1712) return [-18, 4, 14]; if (f < 1790) return [-12, 0, 5]; return [-10, 4, 18];
     },
-    shadowRadius: (f) => (f < 70 || (f >= 1080 && f < 1360) || (f >= 1640 && f < 1712) || f >= 1790 ? 60 : f >= 150 && f < 262 ? 60 : 26),
+    shadowRadius: (f) => (f < 70 || (f >= 1080 && f < 1360) || (f >= 1640 && f < 1712) || f >= 1790 ? 78 : f >= 150 && f < 262 ? 60 : 26),
     dofAt: (f) => (f >= 600 && f < 690 ? { focus: 4.3, range: 3, bokeh: 1.6 } : f >= 1424 && f < 1540 ? { focus: 5, range: 3, bokeh: 1.4 } : f >= 1008 && f < 1068 ? { focus: 8.6, range: 4, bokeh: 1.2 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: () => 0.15,
     update(f, cam) {
@@ -416,7 +416,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 50 * nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
+      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
@@ -478,12 +478,12 @@ export async function build({ scene, look, camera }) {
         const back = sm(504, 560, f) * 3.2, x = BR[0] + back * 0.35, z = BR[2] - 3 + back;
         show(bruno, x, 0, z);
         const shocked = f >= 570;
-        bruno.pose(t, { action: f < 562 ? "walk" : f < 570 ? "hold" : f < 610 ? "shock" : f < 648 ? "point" : "facepalm", emotion: shocked ? (f < 630 ? "scared" : "deadpan") : "neutral", speed: 0.9, dist: back, heading: Math.PI * 0.1, actionStart: f < 562 ? 504 / 30 : f < 570 ? 562 / 30 : f < 610 ? 570 / 30 : f < 648 ? 610 / 30 : 648 / 30, prev: f >= 648 ? { action: "point", actionStart: 610 / 30 } : f >= 610 ? { action: "shock", actionStart: 570 / 30 } : f >= 570 ? { action: "hold", actionStart: 562 / 30 } : undefined, lookAt: { x: -0.5, y: 0.8 } });
+        bruno.pose(t, { lookAtWorld: f >= 612 && f < 648 ? V(BR[0] + 2.1, 1.35, BR[2] - 0.2) : undefined, action: f < 562 ? "walk" : f < 570 ? "hold" : f < 610 ? "shock" : f < 648 ? "point" : "facepalm", emotion: shocked ? (f < 630 ? "scared" : "deadpan") : "neutral", speed: 0.9, dist: back, heading: Math.PI * 0.1, actionStart: f < 562 ? 504 / 30 : f < 570 ? 562 / 30 : f < 610 ? 570 / 30 : f < 648 ? 610 / 30 : 648 / 30, prev: f >= 648 ? { action: "point", actionStart: 610 / 30 } : f >= 610 ? { action: "shock", actionStart: 570 / 30 } : f >= 570 ? { action: "hold", actionStart: 562 / 30 } : undefined, lookAt: { x: -0.5, y: 0.8 } });
         if (f < 600) holdIn(bPlumb, bruno, "handA", 0, 0, cam);
         if (f >= 596) {
           show(boss, BR[0] + 2.1, 0, BR[2] - 0.2);
           const pt = f >= 640;
-          boss.pose(t, { action: f < 612 ? "shrug" : pt ? "point" : "talk", emotion: f < 640 ? "smug" : "happy", actionStart: f < 612 ? 598 / 30 : pt ? 640 / 30 : 612 / 30, talk: f >= 600 && f < 668 ? talkAt(f) : 0, lookAt: pt ? { x: -1, y: 0.9 } : { x: -1, y: 0 }, prev: { action: "shrug", actionStart: 598 / 30 } });
+          boss.pose(t, { lookAtWorld: pt ? undefined : V(bruno.object.position.x, 1.25, bruno.object.position.z), action: f < 612 ? "shrug" : pt ? "point" : "talk", emotion: f < 640 ? "smug" : "happy", actionStart: f < 612 ? 598 / 30 : pt ? 640 / 30 : 612 / 30, talk: f >= 600 && f < 668 ? talkAt(f) : 0, lookAt: pt ? { x: -1, y: 0.9 } : { x: -1, y: 0 }, prev: { action: "shrug", actionStart: 598 / 30 } });
         }
       }
       if (f >= 686 && f < 800) {

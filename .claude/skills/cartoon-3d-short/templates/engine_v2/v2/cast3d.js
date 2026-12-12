@@ -8,6 +8,8 @@ import { makeChar3D } from "./char3d.js";
 let C3 = null;
 const ACTION = { idle: "idle", walk: "idle", run: "idle", talk: "idle", point: "point", shrug: "shrug", cheer: "cheer",
   facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think" };
+const VARIANTS = { shock: ["cheeks", "flail", "cover"], cheer: ["cheer", "raise", "wave", "pump"], shrug: ["shrug", "hips"],
+  point: ["point", "pointL", "pointUp"], hold: ["hold", "carry"], push: ["reach", "fists"] };
 const EMOTION = { neutral: "neutral", happy: "happy", smug: "smug", angry: "angry", scared: "scared", surprised: "surprised",
   sad: "sad", deadpan: "exhausted", shocked: "shocked", laugh: "laugh", determined: "determined", worried: "worried" };
 const HATS = { none: "none", cap: "cap", beanie: "beanie", helmet: "helm", hardhat: "hardhat", tophat: "top", conductor: "cap" };
@@ -36,7 +38,9 @@ export class Puppet {
   update(cam) { const d = new THREE.Vector3(); cam.getWorldPosition(d); this.camYaw = Math.atan2(d.x - this.object.position.x, d.z - this.object.position.z); }
   pose(t, s = {}) {
     const action = s.action || "idle", start = s.actionStart ?? 0;
-    const cur = ACTION[action] || "idle", prev = s.prev ? (ACTION[s.prev.action] || "idle") : null;
+    // variety: the same story action reads differently per character (evaluator: "same arms-up / arms-out pose everywhere")
+    const vary = (a) => { const v = VARIANTS[a]; return v ? v[(this.spec.seed || 0) % v.length] : ACTION[a] || "idle"; };
+    const cur = vary(action), prev = s.prev ? vary(s.prev.action) : null;
     const pose = prev ? [[s.prev.actionStart ?? 0, prev], [start, cur]] : [[start, cur]];
     const moving = action === "walk" || action === "run";
     const spec = { pose, expr: [[start, EMOTION[s.emotion] || "neutral"]], y: this.object.position.y };
@@ -47,7 +51,13 @@ export class Puppet {
     if (s.lookAt) { const x = s.lookAt.x || 0, y = s.lookAt.y || 0; spec.gaze = (x > 0.3 ? "L" : x < -0.3 ? "R" : "") + (y > 0.3 ? "U" : y < -0.3 ? "D" : ""); }
     if (action === "climb") spec.legs = "crouch";
     if (action === "sit") spec.legs = "sit";
-    if (action === "cheer") spec.hop = { t0: start + 0.05, h: 0.1 };
+    if (spec.pose[spec.pose.length - 1][1] === "pump") { spec.pose[spec.pose.length - 1][1] = "fists"; spec.pump = { hz: 2.2 }; }
+    if (action === "cheer") spec.hop = { t0: start + 0.05 + 0.1 * ((this.spec.seed || 0) % 3), h: 0.08 + 0.03 * ((this.spec.seed || 0) % 2) };
+    if (action === "shrug") spec.tilt = 0.18 * (((this.spec.seed || 0) % 2) ? 1 : -1);
+    if (action === "shock") spec.lean = { deg: -8, t0: start, dur: 0.15 };
+    if (action === "talk" || spec.talk) spec.lean = spec.lean ?? { deg: 3 * Math.sin(t * 0.9 + (this.spec.seed || 0)) };
+    if (s.lookAtWorld) spec.look = s.lookAtWorld;   // THREE.Vector3: head + pupils track a world point (two-shots: look at each other)
+    if (action === "cheer") spec.hop = spec.hop;
     if (action === "shock") spec.recoil = [start];
     C3.act(this.object, t, spec);
   }

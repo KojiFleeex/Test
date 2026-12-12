@@ -5,7 +5,7 @@ const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h")
 const story = await import(`/v2/stories/${q.get("story") || "demo"}.js`);
 const c = document.createElement("canvas"); c.style.width = W + "px"; c.style.height = H + "px"; document.body.appendChild(c);
 const eng = await createEngine(c, story, { w: W, h: H, preset: story.preset || "day" });
-window.renderFrame = (f) => eng.renderFrame(f);
+window.renderFrame = (f) => eng.renderFrame(f); window.__eng = eng;   // __eng: debug probes (probe.cjs)
 window.__ready = true;
 if (q.get("f")) { await eng.renderFrame(+q.get("f")); window.__done = true; }
 </script>

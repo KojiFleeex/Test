@@ -60,3 +60,18 @@ Format pro Eintrag:
 - Offen laut Bewerter: Turm-Schlagschatten im Weitwinkel nicht lesbar (Schattenkamera-Radius zu klein für Totale ->
   shadowRadius je Shot an Bildgröße koppeln), dunkle Frames 28 s / 31-32 s / Nacht-Grube, Posen-Wiederholung
   (Arme-auf/T-Pose) -> pro Short eine Posenliste, jede Pose max. 2x; 61-64 s Standbild durch Orbit ersetzen.
+
+## 2026-12-12 – Pisa Runde 3 (Schatten, dunkle Frames, Posen, Orbit)
+- "Kein Turmschatten" war KEIN Render-Fehler: `probe_top.cjs f out.png` (Draufsicht nach dem Frame) zeigte den Schatten lang
+  hinter dem Turm - die Sonne (Az 38/82) warf ihn von der Kamera weg. Regel: **Sonnen-Azimut so wählen, dass der Hauptschatten
+  diagonal Richtung Kamera fällt** (hier Az 112 bei Kamera +Z) und shadowFocus in Schattenrichtung schieben.
+- Aber: Figuren-Szenen nahe dem Turm dann im Turmschatten -> pro Abschnitt Sonne prüfen (Ingenieure: Az 58).
+- Zeitraffer-Sonnenschwenk nie hinter das Hauptmotiv (Frame 28 s war fast schwarz): Sinus um die Licht-Seite statt Vollkreis.
+- cast3d: VARIANTS - gleiche Story-Aktion -> je Figur andere Pose (seed), Talk-Lean, Shrug-Kopfneigung, `lookAtWorld` für Blickkontakt.
+- Debug-Tools: `probe.cjs` (PROBE='js' -> JSON je Frame, z. B. Licht/Schattenkamera), `probe_top.cjs` (Schatten-Draufsicht);
+  t_story.html exportiert `window.__eng`.
+- Ergebnis Runde 3 (frischer Bewerter): Licht 6 · Schatten 5 · Farbe 5 · Terrain 5 · Hintergrund 4 · Props 7 · Kamerafahrten 6 ·
+  Winkel 5 · Bewegung 6 · Figuren 5 (Runde 2: 6/4/6/5/6/6/5/5/6/4). motion 0 Sprünge, lookcheck ALL PASS
+  (Encode: unsharp + curves + colorbalance rh+.04 bh-.04 + hue=s=.85; eq=saturation wirkte NICHT auf lookcheck-sat).
+- Nächstes Mal (Bewerter): Gras limettiger/heller, Schatten blau-grau statt schwarz, Mittelgrund mit Feldern/Wegen/Fluss,
+  runde grüne Hügel statt blasser Sägezahn-Berge, weniger Untersicht-Turm (Luftbild/Over-Shoulder), Gruppen ≥4 Figuren.

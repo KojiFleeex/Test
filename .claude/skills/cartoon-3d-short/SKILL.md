@@ -75,7 +75,9 @@ All animation is a pure function of the frame (Remotion renders out of order). S
    lookcheck `detail` 5.5 → 7.0). At 2K the darks come out deeper than in 540 previews (Y_p10 .13 → .06): run lookcheck on
    frames of the ENCODED 2K file and lift with `curves=all='0/0.085 0.15/0.235 0.5/0.535 1/1',eq=saturation=1.17` if needed. Mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, deep visual audit, deliver.
 
-## Harness tools (engine_v2)
+## Harness tools
+- **Schatten-Lesbarkeit:** Sonne so drehen, dass der Hauptschatten diagonal zur Kamera fällt; prüfen mit `probe_top.cjs <frame> out.png` (Draufsicht). Figurennahe Szenen auf Eigenschatten prüfen.
+ (engine_v2)
 - GPU by default: `shot.cjs`/`seq.cjs` launch Chromium with `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`
   (~0.15 s/frame at 540x960 on an RTX 3060); `GL=sw` falls back to SwiftShader.
 - `t_story.html?story=<name>` loads `v2/stories/<name>.js` (generic page, no per-story html needed).
