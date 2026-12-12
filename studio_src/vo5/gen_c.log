@@ -1,0 +1,202 @@
+/tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Download Vocos from huggingface charactr/vocos-mel-24khz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+vocab :  /tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /root/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Extremely.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [12:54<00:00, 774.90s/it]100%|██████████| 1/1 [12:54<00:00, 774.90s/it]
+48 VEX 0.71
+Converting audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Day six. A hundred and twelve metres. A football pitch, standing up.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [26:50<00:00, 1610.41s/it]100%|██████████| 1/1 [26:50<00:00, 1610.41s/it]
+49 NARRATOR 5.02
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 His blood must climb nineteen metres. That needs seventeen times normal pressure. A giraffe needs two.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [20:06<00:00, 1206.78s/it]100%|██████████| 1/1 [20:06<00:00, 1206.78s/it]
+50 NARRATOR 7.54
+Converting audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 Why is the sky spinning?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [17:08<00:00, 1028.28s/it]100%|██████████| 1/1 [17:08<00:00, 1028.28s/it]
+51 ZED 3.61
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Timber.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:29<00:00, 150.00s/it]100%|██████████| 1/1 [02:29<00:00, 150.00s/it]
+52 NARRATOR 1.72
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 I'm lying down. I feel great.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:26<00:00, 146.83s/it]100%|██████████| 1/1 [02:26<00:00, 146.83s/it]
+53 ZED 4.36
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Lying flat, blood needs no climb.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:24<00:00, 144.80s/it]100%|██████████| 1/1 [02:24<00:00, 144.80s/it]
+54 NARRATOR 2.43
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Day seven. Two hundred twenty-four metres. Standing is over, so: the sea.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:43<00:00, 163.73s/it]100%|██████████| 1/1 [02:43<00:00, 163.73s/it]
+55 NARRATOR 5.39
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Water pushes back with the weight it displaces. That's why blue whales grew biggest.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:48<00:00, 168.76s/it]100%|██████████| 1/1 [02:48<00:00, 168.76s/it]
+56 NARRATOR 6.21
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 Oh. That's nice.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:52<00:00, 112.81s/it]100%|██████████| 1/1 [01:52<00:00, 112.81s/it]
+57 ZED 2.4
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Four percent of him stays dry. Zed is now an island.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:14<00:00, 134.37s/it]100%|██████████| 1/1 [02:14<00:00, 134.37s/it]
+58 NARRATOR 3.84
+Converting audio...
+Using custom reference text...
+
+ref_text   Nice crawl, noodle. Watch a pro. ...Noodle. Respect. 
+gen_text 0 Island gains!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:33<00:00, 93.33s/it]100%|██████████| 1/1 [01:33<00:00, 93.33s/it]
+59 BROCK 1.79
+Converting audio...
+Using custom reference text...
+
+ref_text   Package for Zed! Sign here! Package for... Zed. Fragile. 
+gen_text 0 Package for Zed! Fragile!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:15<00:00, 75.66s/it]100%|██████████| 1/1 [01:15<00:00, 75.66s/it]
+60 PETE 2.36
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Inside: an oxygen mask. Ominous.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:04<00:00, 124.24s/it]100%|██████████| 1/1 [02:04<00:00, 124.24s/it]
+61 NARRATOR 2.36
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Day eight. Four hundred forty-eight metres. His head pokes above the clouds.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:38<00:00, 158.78s/it]100%|██████████| 1/1 [02:38<00:00, 158.78s/it]
+62 NARRATOR 5.61
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Three degrees colder. By day twelve: seven kilometres up, minus thirty, with mountain-top air.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:05<00:00, 185.60s/it]100%|██████████| 1/1 [03:05<00:00, 185.60s/it]
+63 NARRATOR 6.94
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 Mom? It's cold.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:04<00:00, 124.12s/it]100%|██████████| 1/1 [02:04<00:00, 124.12s/it]
+64 ZED 2.25
+Converting audio...
+Using custom reference text...
+
+ref_text   Eat up, honey! No rush! Well. Some rush. Breakfast, sweetie!
+. 
+gen_text 0 Wear a hat, sweetie.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:15<00:00, 75.38s/it]100%|██████████| 1/1 [01:15<00:00, 75.38s/it]
+65 MOM 1.81

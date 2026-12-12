@@ -1,0 +1,392 @@
+[
+ {
+  "i": 1,
+  "spk": "NARRATOR",
+  "tone": "bouncy, grinning",
+  "text": "Meet Zed. Fifty-six metres tall. And that's Vex Titan: sixty metres of angry steel."
+ },
+ {
+  "i": 2,
+  "spk": "VEX",
+  "tone": "smug, over loudspeaker",
+  "text": "Surrender, bean! My Titan outweighs your whole street!"
+ },
+ {
+  "i": 3,
+  "spk": "ZED",
+  "tone": "gulping",
+  "text": "Run. Just run."
+ },
+ {
+  "i": 4,
+  "spk": "NARRATOR",
+  "tone": "brisk, grinning",
+  "text": "Bad start. Let's rewind five days."
+ },
+ {
+  "i": 5,
+  "spk": "VEX",
+  "tone": "silky ad voice",
+  "text": "Too short? Overlooked? Grow Max gummies double you every night!"
+ },
+ {
+  "i": 6,
+  "spk": "ZED",
+  "tone": "hopeful",
+  "text": "Finally. Somebody will notice me."
+ },
+ {
+  "i": 7,
+  "spk": "PETE",
+  "tone": "chipper",
+  "text": "Package for Zed! Fragile."
+ },
+ {
+  "i": 8,
+  "spk": "BROCK",
+  "tone": "jogging past, cheerful",
+  "text": "Noodle! Didn't even see you there."
+ },
+ {
+  "i": 9,
+  "spk": "MOM",
+  "tone": "unfazed, sweet",
+  "text": "Eat your eggs, sweetie."
+ },
+ {
+  "i": 10,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Fine print: his bones turn super-strong. That part is fantasy. Everything else is real."
+ },
+ {
+  "i": 11,
+  "spk": "ZED",
+  "tone": "nervous, proud",
+  "text": "What could go wrong?"
+ },
+ {
+  "i": 12,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day one. Three and a half metres."
+ },
+ {
+  "i": 13,
+  "spk": "BROCK",
+  "tone": "thrilled",
+  "text": "Bulk season! Respect!"
+ },
+ {
+  "i": 14,
+  "spk": "NARRATOR",
+  "tone": "fast, matter-of-fact",
+  "text": "Eight times heavier, only four times the bone. Real bones would snap by day two."
+ },
+ {
+  "i": 15,
+  "spk": "MOM",
+  "tone": "unfazed",
+  "text": "Eat your eggs."
+ },
+ {
+  "i": 16,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Day two. Seven metres. Four and a half tonnes. Six hundred eggs a day."
+ },
+ {
+  "i": 17,
+  "spk": "PETE",
+  "tone": "chipper, squinting up",
+  "text": "Package for Zed! Fragile."
+ },
+ {
+  "i": 18,
+  "spk": "VEX",
+  "tone": "smug whisper",
+  "text": "Day two. Right on schedule."
+ },
+ {
+  "i": 19,
+  "spk": "NARRATOR",
+  "tone": "grinning, ominous",
+  "text": "Tomorrow: a net, a tank, and one very big problem."
+ },
+ {
+  "i": 20,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day three. Fourteen metres. Thirty-six tonnes. Six elephants, going to complain."
+ },
+ {
+  "i": 21,
+  "spk": "COMMANDER",
+  "tone": "deadpan, megaphone",
+  "text": "Net the giant! Maximum lift!"
+ },
+ {
+  "i": 22,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "The biggest helicopters lift twenty tonnes. Zed weighs thirty-six."
+ },
+ {
+  "i": 23,
+  "spk": "ZED",
+  "tone": "dodging, polite",
+  "text": "Sorry! Excuse me! Sorry!"
+ },
+ {
+  "i": 24,
+  "spk": "ZED",
+  "tone": "giggling",
+  "text": "That tickles!"
+ },
+ {
+  "i": 25,
+  "spk": "PETE",
+  "tone": "screaming, then chipper",
+  "text": "Package for Zed! Fragile! Aaaah!"
+ },
+ {
+  "i": 26,
+  "spk": "NARRATOR",
+  "tone": "excited",
+  "text": "Strength grows with area. Zed now lifts six tonnes. The van weighs three and a half."
+ },
+ {
+  "i": 27,
+  "spk": "ZED",
+  "tone": "surprised",
+  "text": "I'm... helping?"
+ },
+ {
+  "i": 28,
+  "spk": "ANCHOR",
+  "tone": "breathless",
+  "text": "Breaking news: giant saves delivery van!"
+ },
+ {
+  "i": 29,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day four. Twenty-eight metres. Two hundred eighty-seven tonnes. Heavier than a blue whale."
+ },
+ {
+  "i": 30,
+  "spk": "VEX",
+  "tone": "gleeful, from every billboard",
+  "text": "Zed! The gummies were a test, and you passed. Be my mascot. Or my weapon."
+ },
+ {
+  "i": 31,
+  "spk": "ZED",
+  "tone": "firm",
+  "text": "I just want a cure."
+ },
+ {
+  "i": 32,
+  "spk": "VEX",
+  "tone": "smug",
+  "text": "Wrong answer. Meet Vex Titan!"
+ },
+ {
+  "i": 33,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Giants move slowly. Time stretches with the square root of size."
+ },
+ {
+  "i": 34,
+  "spk": "NARRATOR",
+  "tone": "tense",
+  "text": "Muscles grow with area, weight with volume. Per kilo, Zed is sixteen times weaker."
+ },
+ {
+  "i": 35,
+  "spk": "NARRATOR",
+  "tone": "grim",
+  "text": "Zed lifts twenty-five tonnes. The Titan weighs four hundred."
+ },
+ {
+  "i": 36,
+  "spk": "ZED",
+  "tone": "gasping",
+  "text": "Wait. Did his leg just creak?"
+ },
+ {
+  "i": 37,
+  "spk": "MOM",
+  "tone": "unfazed, folding chair",
+  "text": "Eat your eggs. Then try again."
+ },
+ {
+  "i": 38,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day five. Fifty-six metres. Vex's fix? Bigger."
+ },
+ {
+  "i": 39,
+  "spk": "VEX",
+  "tone": "gloating",
+  "text": "I doubled my Titan! Double the size, double the power!"
+ },
+ {
+  "i": 40,
+  "spk": "NARRATOR",
+  "tone": "fast, over graphic",
+  "text": "Double the size: legs four times stronger, body eight times heavier. Gummy bones cope. Steel doesn't."
+ },
+ {
+  "i": 41,
+  "spk": "ZED",
+  "tone": "grinning",
+  "text": "Hey, Vex! Catch me!"
+ },
+ {
+  "i": 42,
+  "spk": "BROCK",
+  "tone": "megaphone, roof",
+  "text": "He skipped leg day! Look at those legs!"
+ },
+ {
+  "i": 43,
+  "spk": "NARRATOR",
+  "tone": "brisk",
+  "text": "Running hits the legs with two and a half times body weight."
+ },
+ {
+  "i": 44,
+  "spk": "VEX",
+  "tone": "panicking",
+  "text": "Why is my Titan creaking?"
+ },
+ {
+  "i": 45,
+  "spk": "VEX",
+  "tone": "desperate",
+  "text": "Boost jump!"
+ },
+ {
+  "i": 46,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "The jump goes up. The legs go sideways."
+ },
+ {
+  "i": 47,
+  "spk": "PETE",
+  "tone": "puzzled, taping the pod shut",
+  "text": "Package for the police. Fragile?"
+ },
+ {
+  "i": 48,
+  "spk": "VEX",
+  "tone": "muffled, tiny",
+  "text": "Oh, extremely!"
+ },
+ {
+  "i": 49,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day six. A hundred and twelve metres. A football pitch, standing up."
+ },
+ {
+  "i": 50,
+  "spk": "NARRATOR",
+  "tone": "brisk",
+  "text": "His blood must climb nineteen metres. That needs seventeen times normal pressure. A giraffe needs two."
+ },
+ {
+  "i": 51,
+  "spk": "ZED",
+  "tone": "woozy",
+  "text": "Why is the sky spinning?"
+ },
+ {
+  "i": 52,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Timber."
+ },
+ {
+  "i": 53,
+  "spk": "ZED",
+  "tone": "waking, amazed",
+  "text": "I'm lying down. I feel great."
+ },
+ {
+  "i": 54,
+  "spk": "NARRATOR",
+  "tone": "matter-of-fact",
+  "text": "Lying flat, blood needs no climb."
+ },
+ {
+  "i": 55,
+  "spk": "NARRATOR",
+  "tone": "bouncy",
+  "text": "Day seven. Two hundred twenty-four metres. Standing is over, so: the sea."
+ },
+ {
+  "i": 56,
+  "spk": "NARRATOR",
+  "tone": "fast, over graphic",
+  "text": "Water pushes back with the weight it displaces. That's why blue whales grew biggest."
+ },
+ {
+  "i": 57,
+  "spk": "ZED",
+  "tone": "relieved",
+  "text": "Oh. That's nice."
+ },
+ {
+  "i": 58,
+  "spk": "NARRATOR",
+  "tone": "grinning",
+  "text": "Four percent of him stays dry. Zed is now an island."
+ },
+ {
+  "i": 59,
+  "spk": "BROCK",
+  "tone": "paddleboard",
+  "text": "Island gains!"
+ },
+ {
+  "i": 60,
+  "spk": "PETE",
+  "tone": "chipper, from boat",
+  "text": "Package for Zed! Fragile!"
+ },
+ {
+  "i": 61,
+  "spk": "NARRATOR",
+  "tone": "deadpan",
+  "text": "Inside: an oxygen mask. Ominous."
+ },
+ {
+  "i": 62,
+  "spk": "NARRATOR",
+  "tone": "bouncy, then ominous",
+  "text": "Day eight. Four hundred forty-eight metres. His head pokes above the clouds."
+ },
+ {
+  "i": 63,
+  "spk": "NARRATOR",
+  "tone": "grinning",
+  "text": "Three degrees colder. By day twelve: seven kilometres up, minus thirty, with mountain-top air."
+ },
+ {
+  "i": 64,
+  "spk": "ZED",
+  "tone": "shivering",
+  "text": "Mom? It's cold."
+ },
+ {
+  "i": 65,
+  "spk": "MOM",
+  "tone": "unfazed",
+  "text": "Wear a hat, sweetie."
+ }
+]

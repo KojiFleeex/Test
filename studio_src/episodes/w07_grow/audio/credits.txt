@@ -1,0 +1,38 @@
+Sound credits - W07 'What if you doubled in size every night' (video 05)
+Music: original score, fully synthesised in score.py (no samples).
+SFX: synthesised in sfxlib.py unless listed below. All recordings below are CC0 1.0 (public domain)
+via Freesound / Openverse; attribution not required but given for transparency.
+
+src/bed_creak.wav  "Bed creak.wav" by MootMcnoodles  - CC0 1.0 - https://freesound.org/s/444389/
+src/birds_a.wav  "Birds Chirping 01 - Down small park lane" by swiftoid  - CC0 1.0 - https://freesound.org/s/182503/
+src/birds_b.wav  "Bird Chirp City Park.wav" by pawsound  - CC0 1.0 - https://freesound.org/s/154824/
+src/cardboard.wav  "08 Cardboard Box Opening .mp3" by Coral_Island_Studios  - CC0 1.0 - https://freesound.org/s/459425/
+src/chalk.wav  "Chalk writing on board.mp3" by mrrap4food  - CC0 1.0 - https://freesound.org/s/619018/
+src/cough.wav  "Cough" by Fabrizio84  - CC0 1.0 - https://freesound.org/s/457972/
+src/crowd.wav  "smallcrowd.wav" by sagetyrtle  - CC0 1.0 - https://freesound.org/s/32260/
+src/debris.wav  "Gravel Stone Dirt Debris Falling Small 1 6" by Sheyvan  - CC0 1.0 - https://freesound.org/s/569739/
+src/door.wav  "door - open 01.wav" by Anthousai  - CC0 1.0 - https://freesound.org/s/398750/
+src/fridge.wav  "Fridge Humming" by Breviceps  - CC0 1.0 - https://freesound.org/s/458403/
+src/gasp.wav  "Man gasp of breath" by ckvoiceover  - CC0 1.0 - https://freesound.org/s/401333/
+src/groan.wav  "groans.wav" by muses212  - CC0 1.0 - https://freesound.org/s/103072/
+src/gulp_a.wav  "Gulp (2) by OwlStorm - https://freesound.org/people/OwlStorm/sounds/151233"  - CC0 1.0
+src/gulp_b.wav  "Gulp (1) by OwlStorm - https://freesound.org/people/OwlStorm/sounds/151234"  - CC0 1.0
+src/heartbeat.wav  "heartbeat-120bpm.wav by loudernoises - https://freesound.org/people/loudernoises/sounds/332806"  - CC0 1.0
+src/knuckles.wav  "knuckles cracking" by borq1  - CC0 1.0 - https://freesound.org/s/475965/
+src/pigeons.wav  "pigeons_fly away_ wing flaps_CsG" by csaszi  - CC0 1.0 - https://freesound.org/s/528250/
+src/pour.wav  "Water pouring into glass.aif" by carroll27  - CC0 1.0 - https://freesound.org/s/151895/
+src/scratch.wav  "Record Scratch #4" by musicvision31  - CC0 1.0 - https://freesound.org/s/431777/
+src/sigh.wav  "MendozaaSigh_mixdown.wav" by alex6100  - CC0 1.0 - https://freesound.org/s/449477/
+src/sip.wav  "Coffee sip" by giddster  - CC0 1.0 - https://freesound.org/s/360475/
+src/splash.wav  "water splash" by audiosmedia  - CC0 1.0 - https://freesound.org/s/243519/
+src/squeak_toy.wav  "Squeaky Toy #4" by Breviceps  - CC0 1.0 - https://freesound.org/s/483922/
+src/strain.wav  "S03-31 Man grunts.wav" by craigsmith  - CC0 1.0 - https://freesound.org/s/675804/
+src/street.wav  "Cologne City, Street traffic and people talking" by Pfannkuchn  - CC0 1.0 - https://freesound.org/s/384474/
+src/wind_gust.wav  "Wind Gust" by crashoverride6  - CC0 1.0 - https://freesound.org/s/146932/
+src/wind_gust2.wav  "Wind gust" by wintuh  - CC0 1.0 - https://freesound.org/s/471854/
+src/wood_creak.wav  "Wood Creak Single V1" by Rudmer_Rotteveel  - CC0 1.0 - https://freesound.org/s/502505/
+
+Synthesised SFX: alarm, ant_chitter, bark, bark_big, bass_hit, billboard_buzz, body_fall, boing, bolt_pop, bone_grow, bonk, boop, boost_roar, box_rattle, camera_shutter, car_alarm, car_lift, cartoon_hit, cat_hiss, centrifuge_down, chatter, clock_tick_fast, counter_click, crash, crawl_scrape, creak_sting, crunch, cushion, debris, dial_click, dial_spin, ding, doorbell, drop_plop, drumroll, drumroll_short, dust_whoosh, ear_perk, end_sting, end_sting_w07, engine_roar, feedback_ping, flap_swing, footsteps_light, fork_clank, glock_up, gloop, gong_low, grab, grass_land, grow_pop, growl, gull, gulp_cartoon, gym_clang, hf_whine, huge_collapse, hydraulic_hiss, impact_boom, kibble_pour, knock, leg_buckle, lights_out, meow, metal_groan, metal_ping, motor_putter, pan_flip, paper_rustle, parachute_flutter, phone_jingle, pigeon_coo, plate_crack, pod_whirl, pump_wheeze, purr, rec_beep, reverse_suction, reverse_whoosh, riser, rocket_rumble, rocket_whine, rocket_whoosh, rope_snap, rotor, sand_wave, servo, shell_clang, shimmer, shrink_whoomp, sizzle, skitter, slide_down, slide_up, slowmo_whoosh, sneeze, sniff_big, snore, sparkle, splat, sponge, squash, squelch, stamp, steel_clang, steel_scream, steel_thud, step_titan30, step_titan60, step_zed112, step_zed14, step_zed28, step_zed3, step_zed56, step_zed7, sting_brass, swish, swoosh_up, tank_cannon, tape_rewind, tape_zip, text_pop, text_slam, thud_heavy, tiles_clatter, tinnitus, tiny_footsteps, toaster_pop, tyre_squeal, ui_blip, van_catch, van_door, van_engine, water_drip, whale_song, whistle, whoosh, whoosh_big, wind_rush, wood_crack, woozy, xray_zap, xylo_bump
+Sample-based SFX: birds_land (birds_a.wav), crowd_cheer (crowd.wav), crowd_cheer_far (crowd.wav), crowd_murmur (crowd.wav), crowd_scream (crowd.wav), huge_splash (splash.wav), ladder_creak (wood_creak.wav), paddle_splash (splash.wav), pigeon_flap (pigeons.wav), record_scratch (scratch.wav), sip (sip.wav), splash (splash.wav), squeak (squeak_toy.wav), timber_fall (wood_creak.wav)
+Ambience: synth room tone / crickets / wind / insect drones / drips / pipe hum, layered with the CC0 street,
+birds recordings above; synthesised surf, gulls, control-room hum, wind above the clouds.

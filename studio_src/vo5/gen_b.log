@@ -1,0 +1,191 @@
+/tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Download Vocos from huggingface charactr/vocos-mel-24khz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+vocab :  /tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /root/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 I just want a cure.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:11<00:00, 191.88s/it]100%|██████████| 1/1 [03:11<00:00, 191.88s/it]
+31 ZED 2.85
+Converting audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Wrong answer. Meet Vex Titan!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:30<00:00, 90.62s/it]100%|██████████| 1/1 [01:30<00:00, 90.62s/it]
+32 VEX 2.09
+Converting audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Giants move slowly. Time stretches with the square root of size.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:42<00:00, 282.14s/it]100%|██████████| 1/1 [04:42<00:00, 282.14s/it]
+33 NARRATOR 4.73
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Muscles grow with area, weight with volume. Per kilo, Zed is sixteen times weaker.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [05:39<00:00, 339.20s/it]100%|██████████| 1/1 [05:39<00:00, 339.20s/it]
+34 NARRATOR 6.06
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Zed lifts twenty-five tonnes. The Titan weighs four hundred.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:58<00:00, 178.88s/it]100%|██████████| 1/1 [02:58<00:00, 178.89s/it]
+35 NARRATOR 4.43
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 Wait. Did his leg just creak?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:00<00:00, 240.51s/it]100%|██████████| 1/1 [04:00<00:00, 240.51s/it]
+36 ZED 4.36
+Converting audio...
+Using custom reference text...
+
+ref_text   Eat up, honey! No rush! Well. Some rush. Breakfast, sweetie!
+. 
+gen_text 0 Eat your eggs. Then try again.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:44<00:00, 104.65s/it]100%|██████████| 1/1 [01:44<00:00, 104.65s/it]
+37 MOM 2.72
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Day five. Fifty-six metres. Vex's fix? Bigger.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:57<00:00, 237.00s/it]100%|██████████| 1/1 [03:57<00:00, 237.00s/it]
+38 NARRATOR 3.39
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 I doubled my Titan! Double the size, double the power!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:25<00:00, 205.32s/it]100%|██████████| 1/1 [03:25<00:00, 205.32s/it]
+39 VEX 3.91
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Double the size: legs four times stronger, body eight times heavier. Gummy bones cope. Steel doesn't.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [06:35<00:00, 395.55s/it]100%|██████████| 1/1 [06:35<00:00, 395.56s/it]
+40 NARRATOR 7.47
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I... am standing. Somebody film this. How did you get up here?. 
+gen_text 0 Hey, Vex! Catch me!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:48<00:00, 168.43s/it]100%|██████████| 1/1 [02:48<00:00, 168.43s/it]
+41 ZED 2.85
+Converting audio...
+Using custom reference text...
+
+ref_text   Nice crawl, noodle. Watch a pro. ...Noodle. Respect. 
+gen_text 0 He skipped leg day! Look at those legs!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:18<00:00, 258.97s/it]100%|██████████| 1/1 [04:18<00:00, 258.97s/it]
+42 BROCK 5.42
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Running hits the legs with two and a half times body weight.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:56<00:00, 236.12s/it]100%|██████████| 1/1 [03:56<00:00, 236.12s/it]
+43 NARRATOR 4.43
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Why is my Titan creaking?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:12<00:00, 192.23s/it]100%|██████████| 1/1 [03:12<00:00, 192.23s/it]
+44 VEX 1.8
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Boost jump!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [06:14<00:00, 374.60s/it]100%|██████████| 1/1 [06:14<00:00, 374.60s/it]
+45 VEX 0.79
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 The jump goes up. The legs go sideways.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [25:21<00:00, 1521.98s/it]100%|██████████| 1/1 [25:21<00:00, 1521.98s/it]
+46 NARRATOR 2.87
+Converting audio...
+Using custom reference text...
+
+ref_text   Package for Zed! Sign here! Package for... Zed. Fragile. 
+gen_text 0 Package for the police. Fragile?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [11:36<00:00, 696.10s/it]100%|██████████| 1/1 [11:36<00:00, 696.10s/it]
+47 PETE 3.03

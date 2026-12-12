@@ -1,0 +1,525 @@
+{
+ "total": 243.449,
+ "lines": [
+  {
+   "i": 1,
+   "spk": "NARRATOR",
+   "text": "Meet Zed. Fifty-six metres tall. And that's Vex Titan: sixty metres of angry steel.",
+   "start": 0.6,
+   "end": 5.859,
+   "placeholder": false
+  },
+  {
+   "i": 2,
+   "spk": "VEX",
+   "text": "Surrender, bean! My Titan outweighs your whole street!",
+   "start": 6.209,
+   "end": 9.429,
+   "placeholder": false
+  },
+  {
+   "i": 3,
+   "spk": "ZED",
+   "text": "Run. Just run.",
+   "start": 9.779,
+   "end": 10.931,
+   "placeholder": false
+  },
+  {
+   "i": 4,
+   "spk": "NARRATOR",
+   "text": "Bad start. Let's rewind five days.",
+   "start": 11.731,
+   "end": 13.819,
+   "placeholder": false
+  },
+  {
+   "i": 5,
+   "spk": "VEX",
+   "text": "Too short? Overlooked? Grow Max gummies double you every night!",
+   "start": 14.519,
+   "end": 17.903,
+   "placeholder": false
+  },
+  {
+   "i": 6,
+   "spk": "ZED",
+   "text": "Finally. Somebody will notice me.",
+   "start": 18.253,
+   "end": 20.605,
+   "placeholder": false
+  },
+  {
+   "i": 7,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile.",
+   "start": 21.005,
+   "end": 22.907,
+   "placeholder": false
+  },
+  {
+   "i": 8,
+   "spk": "BROCK",
+   "text": "Noodle! Didn't even see you there.",
+   "start": 23.257,
+   "end": 26.481,
+   "placeholder": false
+  },
+  {
+   "i": 9,
+   "spk": "MOM",
+   "text": "Eat your eggs, sweetie.",
+   "start": 26.831,
+   "end": 28.047,
+   "placeholder": false
+  },
+  {
+   "i": 10,
+   "spk": "NARRATOR",
+   "text": "Fine print: his bones turn super-strong. That part is fantasy. Everything else is real.",
+   "start": 28.447,
+   "end": 33.269,
+   "placeholder": false
+  },
+  {
+   "i": 11,
+   "spk": "ZED",
+   "text": "What could go wrong?",
+   "start": 33.869,
+   "end": 35.002,
+   "placeholder": false
+  },
+  {
+   "i": 12,
+   "spk": "NARRATOR",
+   "text": "Day one. Three and a half metres.",
+   "start": 36.802,
+   "end": 38.578,
+   "placeholder": false
+  },
+  {
+   "i": 13,
+   "spk": "BROCK",
+   "text": "Bulk season! Respect!",
+   "start": 38.928,
+   "end": 41.292,
+   "placeholder": false
+  },
+  {
+   "i": 14,
+   "spk": "NARRATOR",
+   "text": "Eight times heavier, only four times the bone. Real bones would snap by day two.",
+   "start": 41.642,
+   "end": 46.467,
+   "placeholder": false
+  },
+  {
+   "i": 15,
+   "spk": "MOM",
+   "text": "Eat your eggs.",
+   "start": 46.817,
+   "end": 47.657,
+   "placeholder": false
+  },
+  {
+   "i": 16,
+   "spk": "NARRATOR",
+   "text": "Day two. Seven metres. Four and a half tonnes. Six hundred eggs a day.",
+   "start": 48.257,
+   "end": 52.54,
+   "placeholder": false
+  },
+  {
+   "i": 17,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile.",
+   "start": 52.89,
+   "end": 54.792,
+   "placeholder": false
+  },
+  {
+   "i": 18,
+   "spk": "VEX",
+   "text": "Day two. Right on schedule.",
+   "start": 55.192,
+   "end": 56.711,
+   "placeholder": false
+  },
+  {
+   "i": 19,
+   "spk": "NARRATOR",
+   "text": "Tomorrow: a net, a tank, and one very big problem.",
+   "start": 57.061,
+   "end": 60.128,
+   "placeholder": false
+  },
+  {
+   "i": 20,
+   "spk": "NARRATOR",
+   "text": "Day three. Fourteen metres. Thirty-six tonnes. Six elephants, going to complain.",
+   "start": 61.428,
+   "end": 66.335,
+   "placeholder": false
+  },
+  {
+   "i": 21,
+   "spk": "COMMANDER",
+   "text": "Net the giant! Maximum lift!",
+   "start": 67.335,
+   "end": 69.239,
+   "placeholder": false
+  },
+  {
+   "i": 22,
+   "spk": "NARRATOR",
+   "text": "The biggest helicopters lift twenty tonnes. Zed weighs thirty-six.",
+   "start": 70.439,
+   "end": 74.286,
+   "placeholder": false
+  },
+  {
+   "i": 23,
+   "spk": "ZED",
+   "text": "Sorry! Excuse me! Sorry!",
+   "start": 75.286,
+   "end": 77.989,
+   "placeholder": false
+  },
+  {
+   "i": 24,
+   "spk": "ZED",
+   "text": "That tickles!",
+   "start": 78.589,
+   "end": 79.592,
+   "placeholder": false
+  },
+  {
+   "i": 25,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile! Aaaah!",
+   "start": 80.792,
+   "end": 83.353,
+   "placeholder": false
+  },
+  {
+   "i": 26,
+   "spk": "NARRATOR",
+   "text": "Strength grows with area. Zed now lifts six tonnes. The van weighs three and a half.",
+   "start": 84.053,
+   "end": 89.171,
+   "placeholder": false
+  },
+  {
+   "i": 27,
+   "spk": "ZED",
+   "text": "I'm... helping?",
+   "start": 89.521,
+   "end": 90.81,
+   "placeholder": false
+  },
+  {
+   "i": 28,
+   "spk": "ANCHOR",
+   "text": "Breaking news: giant saves delivery van!",
+   "start": 91.71,
+   "end": 94.281,
+   "placeholder": false
+  },
+  {
+   "i": 29,
+   "spk": "NARRATOR",
+   "text": "Day four. Twenty-eight metres. Two hundred eighty-seven tonnes. Heavier than a blue whale.",
+   "start": 95.881,
+   "end": 101.216,
+   "placeholder": false
+  },
+  {
+   "i": 30,
+   "spk": "VEX",
+   "text": "Zed! The gummies were a test, and you passed. Be my mascot. Or my weapon.",
+   "start": 102.016,
+   "end": 106.615,
+   "placeholder": false
+  },
+  {
+   "i": 31,
+   "spk": "ZED",
+   "text": "I just want a cure.",
+   "start": 106.965,
+   "end": 108.383,
+   "placeholder": false
+  },
+  {
+   "i": 32,
+   "spk": "VEX",
+   "text": "Wrong answer. Meet Vex Titan!",
+   "start": 108.733,
+   "end": 110.404,
+   "placeholder": false
+  },
+  {
+   "i": 33,
+   "spk": "NARRATOR",
+   "text": "Giants move slowly. Time stretches with the square root of size.",
+   "start": 112.804,
+   "end": 116.374,
+   "placeholder": false
+  },
+  {
+   "i": 34,
+   "spk": "NARRATOR",
+   "text": "Muscles grow with area, weight with volume. Per kilo, Zed is sixteen times weaker.",
+   "start": 117.974,
+   "end": 123.179,
+   "placeholder": false
+  },
+  {
+   "i": 35,
+   "spk": "NARRATOR",
+   "text": "Zed lifts twenty-five tonnes. The Titan weighs four hundred.",
+   "start": 125.579,
+   "end": 129.15,
+   "placeholder": false
+  },
+  {
+   "i": 36,
+   "spk": "ZED",
+   "text": "Wait. Did his leg just creak?",
+   "start": 130.05,
+   "end": 132.157,
+   "placeholder": false
+  },
+  {
+   "i": 37,
+   "spk": "MOM",
+   "text": "Eat your eggs. Then try again.",
+   "start": 133.657,
+   "end": 135.521,
+   "placeholder": false
+  },
+  {
+   "i": 38,
+   "spk": "NARRATOR",
+   "text": "Day five. Fifty-six metres. Vex's fix? Bigger.",
+   "start": 136.821,
+   "end": 139.518,
+   "placeholder": false
+  },
+  {
+   "i": 39,
+   "spk": "VEX",
+   "text": "I doubled my Titan! Double the size, double the power!",
+   "start": 139.918,
+   "end": 143.228,
+   "placeholder": false
+  },
+  {
+   "i": 40,
+   "spk": "NARRATOR",
+   "text": "Double the size: legs four times stronger, body eight times heavier. Gummy bones cope. Steel doesn't.",
+   "start": 144.028,
+   "end": 150.046,
+   "placeholder": false
+  },
+  {
+   "i": 41,
+   "spk": "ZED",
+   "text": "Hey, Vex! Catch me!",
+   "start": 151.046,
+   "end": 152.923,
+   "placeholder": false
+  },
+  {
+   "i": 42,
+   "spk": "BROCK",
+   "text": "He skipped leg day! Look at those legs!",
+   "start": 153.623,
+   "end": 158.079,
+   "placeholder": false
+  },
+  {
+   "i": 43,
+   "spk": "NARRATOR",
+   "text": "Running hits the legs with two and a half times body weight.",
+   "start": 159.179,
+   "end": 162.749,
+   "placeholder": false
+  },
+  {
+   "i": 44,
+   "spk": "VEX",
+   "text": "Why is my Titan creaking?",
+   "start": 163.649,
+   "end": 165.024,
+   "placeholder": false
+  },
+  {
+   "i": 45,
+   "spk": "VEX",
+   "text": "Boost jump!",
+   "start": 166.224,
+   "end": 166.682,
+   "placeholder": false
+  },
+  {
+   "i": 46,
+   "spk": "NARRATOR",
+   "text": "The jump goes up. The legs go sideways.",
+   "start": 168.782,
+   "end": 171.151,
+   "placeholder": false
+  },
+  {
+   "i": 47,
+   "spk": "PETE",
+   "text": "Package for the police. Fragile?",
+   "start": 173.551,
+   "end": 175.792,
+   "placeholder": false
+  },
+  {
+   "i": 48,
+   "spk": "VEX",
+   "text": "Oh, extremely!",
+   "start": 176.192,
+   "end": 176.888,
+   "placeholder": false
+  },
+  {
+   "i": 49,
+   "spk": "NARRATOR",
+   "text": "Day six. A hundred and twelve metres. A football pitch, standing up.",
+   "start": 179.288,
+   "end": 183.658,
+   "placeholder": false
+  },
+  {
+   "i": 50,
+   "spk": "NARRATOR",
+   "text": "His blood must climb nineteen metres. That needs seventeen times normal pressure. A giraffe needs two.",
+   "start": 184.008,
+   "end": 190.129,
+   "placeholder": false
+  },
+  {
+   "i": 51,
+   "spk": "ZED",
+   "text": "Why is the sky spinning?",
+   "start": 191.129,
+   "end": 192.839,
+   "placeholder": false
+  },
+  {
+   "i": 52,
+   "spk": "NARRATOR",
+   "text": "Timber.",
+   "start": 194.739,
+   "end": 195.174,
+   "placeholder": false
+  },
+  {
+   "i": 53,
+   "spk": "ZED",
+   "text": "I'm lying down. I feel great.",
+   "start": 197.374,
+   "end": 199.79,
+   "placeholder": false
+  },
+  {
+   "i": 54,
+   "spk": "NARRATOR",
+   "text": "Lying flat, blood needs no climb.",
+   "start": 200.19,
+   "end": 202.159,
+   "placeholder": false
+  },
+  {
+   "i": 55,
+   "spk": "NARRATOR",
+   "text": "Day seven. Two hundred twenty-four metres. Standing is over, so: the sea.",
+   "start": 203.559,
+   "end": 208.001,
+   "placeholder": false
+  },
+  {
+   "i": 56,
+   "spk": "NARRATOR",
+   "text": "Water pushes back with the weight it displaces. That's why blue whales grew biggest.",
+   "start": 208.401,
+   "end": 213.413,
+   "placeholder": false
+  },
+  {
+   "i": 57,
+   "spk": "ZED",
+   "text": "Oh. That's nice.",
+   "start": 214.613,
+   "end": 215.801,
+   "placeholder": false
+  },
+  {
+   "i": 58,
+   "spk": "NARRATOR",
+   "text": "Four percent of him stays dry. Zed is now an island.",
+   "start": 216.201,
+   "end": 219.353,
+   "placeholder": false
+  },
+  {
+   "i": 59,
+   "spk": "BROCK",
+   "text": "Island gains!",
+   "start": 219.753,
+   "end": 221.125,
+   "placeholder": false
+  },
+  {
+   "i": 60,
+   "spk": "PETE",
+   "text": "Package for Zed! Fragile!",
+   "start": 222.225,
+   "end": 224.148,
+   "placeholder": false
+  },
+  {
+   "i": 61,
+   "spk": "NARRATOR",
+   "text": "Inside: an oxygen mask. Ominous.",
+   "start": 224.548,
+   "end": 226.444,
+   "placeholder": false
+  },
+  {
+   "i": 62,
+   "spk": "NARRATOR",
+   "text": "Day eight. Four hundred forty-eight metres. His head pokes above the clouds.",
+   "start": 227.944,
+   "end": 232.278,
+   "placeholder": false
+  },
+  {
+   "i": 63,
+   "spk": "NARRATOR",
+   "text": "Three degrees colder. By day twelve: seven kilometres up, minus thirty, with mountain-top air.",
+   "start": 232.978,
+   "end": 238.744,
+   "placeholder": false
+  },
+  {
+   "i": 64,
+   "spk": "ZED",
+   "text": "Mom? It's cold.",
+   "start": 239.344,
+   "end": 240.658,
+   "placeholder": false
+  },
+  {
+   "i": 65,
+   "spk": "MOM",
+   "text": "Wear a hat, sweetie.",
+   "start": 241.058,
+   "end": 242.299,
+   "placeholder": false
+  }
+ ]
+}

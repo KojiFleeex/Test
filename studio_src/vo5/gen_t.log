@@ -1,0 +1,41 @@
+/tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Download Vocos from huggingface charactr/vocos-mel-24khz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+vocab :  /tmp/claude-0/s/782454053287/scratchpad/f5/venv/lib/python3.13/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /root/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   Month one! Muscles grow to match the load, and bones thicken where stressed. That's Wolff's law. Real bodies gain a little. Zed gains a lot. 
+gen_text 0 Meet Zed. Fifty-six metres tall. And that's VEX-TITAN: sixty metres of angry steel.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:27<00:00, 207.44s/it]100%|██████████| 1/1 [03:27<00:00, 207.44s/it]
+1 NARRATOR 6.13
+Converting audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Surrender, bean! My Titan outweighs your whole street!
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:12<00:00, 132.88s/it]100%|██████████| 1/1 [02:12<00:00, 132.88s/it]
+2 VEX 3.91
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   Meet Zed. Zed weighs seventy kilos, or at least he did, because this morning gravity got ten times stronger. 
+gen_text 0 Zed! The gummies were a test, and you passed. Be my mascot. Or my weapon.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:57<00:00, 177.89s/it]100%|██████████| 1/1 [02:57<00:00, 177.89s/it]
+30 VEX 5.3
+done
