@@ -1,0 +1,211 @@
+// ===== 3D core: "2D characters in 3D worlds" =====
+// three.js renderer + bloom, procedural textures, 2D character cards (SVG -> texture, cast shadows),
+// shot system with camera moves + 6-frame crossfades, one-word captions at 70% height.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+export { THREE };
+export const WIDE = new URLSearchParams(location.search).has('wide');
+export const W = WIDE ? 1920 : 1080, H = WIDE ? 1080 : 1920;
+
+export const glCanvas = document.getElementById('gl');
+export const out = document.getElementById('out').getContext('2d');
+export const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+
+export const scene = new THREE.Scene();
+export const cam = new THREE.PerspectiveCamera(40, W / H, .01, 400);
+const pmrem = new THREE.PMREMGenerator(renderer);
+export const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environment = envMap;
+scene.environmentIntensity = 0.25;
+
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+export const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, cam));
+export const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .55, .82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+// display-referred grade: lift/gamma/gain, S-curve contrast, saturation, warm/cool tint, vignette
+export const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, contrast: { value: 1.0 }, sat: { value: 1.0 }, gamma: { value: 1.0 }, gain: { value: 1.0 }, lift: { value: 0.0 },
+    tint: { value: new THREE.Vector3(1, 1, 1) }, vignette: { value: 0.0 }, aspect: { value: W / H } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float contrast, sat, gamma, gain, lift, vignette, aspect; uniform vec3 tint; varying vec2 vUv;
+  void main(){
+    vec3 c = texture2D(tDiffuse, vUv).rgb;
+    c = c * gain * tint + lift * (1.0 - c);
+    c = pow(max(c, 0.0), vec3(gamma));
+    vec3 s = c * c * (3.0 - 2.0 * c);            // smoothstep S-curve
+    c = mix(c, s, clamp(contrast - 1.0, 0.0, 1.0));
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(l), c, sat);
+    vec2 d = (vUv - 0.5) * vec2(1.0, 1.0 / aspect) * vec2(1.0, aspect * 0.75);
+    c *= 1.0 - vignette * smoothstep(0.2, 0.8, length((vUv - 0.5) * vec2(1.0, 1.0)) * 1.25);
+    gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+  }`,
+});
+composer.addPass(grade);
+
+// ---------- helpers ----------
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const lerp = (a, b, k) => a + (b - a) * k;
+export const prog = (t, a, d) => clamp((t - a) / d);
+export const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+export const easeOut = k => 1 - Math.pow(1 - k, 3);
+export const easeIn = k => k * k * k;
+export const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+export const V = (x, y, z) => new THREE.Vector3(x, y, z);
+export const lerpV = (a, b, k) => a.clone().lerp(b, k);
+
+export function canvasTex(w, h, draw, rep = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 16;
+  return t;
+}
+export const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, ...o });
+export function add(mesh, parent = scene, shadow = true) { mesh.castShadow = mesh.receiveShadow = shadow; parent.add(mesh); return mesh; }
+export function box(w, h, d, mat, x, y, z, r = .02, parent = scene) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2, h / 2, d / 2)), mat);
+  m.position.set(x, y, z); return add(m, parent);
+}
+export function cyl(rt, rb, h, mat, x, y, z, seg = 24, parent = scene) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); return add(m, parent);
+}
+export function sphere(r, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), mat); m.position.set(x, y, z); return add(m, parent);
+}
+
+// glow sprite texture (for particles / light blobs)
+export const glowTex = canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.3, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+
+// particle system: deterministic (pure function of time)
+export function makeParticles(n, { color = '#ffffff', size = .05, additive = true, opacity = 1 } = {}) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const mat = new THREE.PointsMaterial({ color, size, map: glowTex, transparent: true, opacity, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, sizeAttenuation: true });
+  const p = new THREE.Points(geo, mat); p.frustumCulled = false; scene.add(p);
+  p.n = n; p.visible = false;
+  // update(fn(i) -> [x,y,z] or null)
+  p.update = (fn) => {
+    const a = geo.attributes.position.array;
+    for (let i = 0; i < n; i++) { const v = fn(i); if (v) { a[i * 3] = v[0]; a[i * 3 + 1] = v[1]; a[i * 3 + 2] = v[2]; } else { a[i * 3] = 0; a[i * 3 + 1] = -999; a[i * 3 + 2] = 0; } }
+    geo.attributes.position.needsUpdate = true;
+  };
+  return p;
+}
+
+// ---------- 2D character cards ----------
+const cardTexCache = {};
+export const missingCards = new Set();
+export async function preloadCards(list, drawFn) {
+  // list of [key, svgString]
+  await Promise.all(list.map(([key, svg]) => new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+      cardTexCache[key] = t; res();
+    };
+    img.onerror = rej;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  })));
+}
+export function card(height = 1.7, aspect = .5) {
+  const geo = new THREE.PlaneGeometry(height * aspect, height); geo.translate(0, height / 2, 0);
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.04, 1.04, 1.04) });
+  const m = new THREE.Mesh(geo, mat);
+  m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
+  m.castShadow = true; m.receiveShadow = false;
+  m.setLook = (key) => { const t = cardTexCache[key]; if (!t) { missingCards.add(key); return; } if (mat.map !== t) { mat.map = t; m.customDepthMaterial.map = t; mat.needsUpdate = true; m.customDepthMaterial.needsUpdate = true; } };
+  m.tint = (k) => mat.color.setScalar(1.04 * k);
+  scene.add(m);
+  return m;
+}
+export function billboard(m) {
+  m.lookAt(cam.position.x, m.position.y, cam.position.z);
+}
+
+// ---------- project to screen ----------
+export function project(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
+
+// ---------- camera helper ----------
+export function camAt(pos, look, fov = 40, roll = 0) {
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(look);
+}
+
+// ---------- captions (style bible: 1 word, white, thin outline, 70% height, small) ----------
+export function buildCaptionChunks(TL) {
+  const chunks = [];
+  TL.segments.forEach(seg => {
+    let cur = [];
+    const flush = () => { if (cur.length) chunks.push({ text: cur.map(x => x.w.trim()).join(' '), start: cur[0].start, end: cur[cur.length - 1].end }); cur = []; };
+    seg.words.forEach((w, i) => {
+      cur.push(w);
+      const core = w.w.replace(/[^A-Za-z0-9']/g, '');
+      const next = seg.words[i + 1];
+      const len = cur.map(x => x.w.trim()).join(' ').length + (next ? 1 + next.w.trim().length : 0);
+      const shortMerge = core.length <= 3 && next && !/[.,?!:;]$/.test(w.w.trim()) && cur.length < 3 && len <= 12;
+      if (!shortMerge) flush();
+    });
+    flush();
+  });
+  // min display 0.30 s: merge a too-short chunk into the next one if the pair stays short, else start the next one later is not allowed -> pull this one earlier
+  for (let i = 0; i < chunks.length - 1; i++) {
+    const c = chunks[i], n = chunks[i + 1];
+    if (n.start - c.start < .3) {
+      const txt = c.text + ' ' + n.text;
+      if (txt.length <= 11 && txt.split(' ').length <= 2 && !/[.?!]$/.test(c.text)) { chunks.splice(i, 2, { text: txt, start: c.start, end: n.end }); i--; continue; }
+      const prev = chunks[i - 1], pull = Math.min(.32, .3 - (n.start - c.start), prev ? c.start - prev.start - .22 : .32);
+      if (pull > 0) c.start -= pull;
+    }
+  }
+  chunks.forEach(c => { c.start = Math.max(0, c.start - .05); });   // lead captions slightly (refs appear on the syllable onset)
+  // hold each chunk until the next one starts (refs never blank mid-sentence); cap long pauses
+  chunks.forEach((c, i) => { const n = chunks[i + 1]; c.hide = n ? Math.min(n.start, c.end + 1.0) : Math.min(c.end + 0.6, TL.duration ?? 1e9); });
+  return chunks;
+}
+const CAP_DEFS = `<defs><filter id="capShadow" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="3" dy="5" stdDeviation="1" flood-color="#000" flood-opacity="0.85"/></filter></defs>`;
+export function captionSVG(chunks, t) {
+  const c = chunks.find(c => t >= c.start && t < c.hide);
+  if (!c) return '';
+  const txt = c.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `${CAP_DEFS}<text x="540" y="${Math.round(H * .717)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="72" letter-spacing="-2.2" word-spacing="3" fill="#fff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" filter="url(#capShadow)">${txt}</text>`;
+}
+
+// ---------- frame compositor with dissolve ----------
+// shots: [{start, fn(T, t), cut}] sorted; fn sets world state + camera for time t.
+// Dissolve = refs' measured curve: smootherstep over 13 frames (camrig.dissolveAlpha); 50 % point 0.217 s after start.
+export const DISSOLVE_FRAMES = 13;
+export const dissolveAlpha = T => { const x = Math.min(1, Math.max(0, T * 30 / DISSOLVE_FRAMES)); return x * x * x * (x * (x * 6 - 15) + 10); };
+export let onShot = null;                    // optional hook (page.html): (shot, T, t) => void, called before render
+export function setOnShot(f) { onShot = f; }
+export function renderShot(shot, t) { shot.fn(t - shot.start, t); composer.render(); }
+export function composite(shots, t, overlaySVG, fade = DISSOLVE_FRAMES / 30) {
+  let i = shots.findIndex((s, k) => t >= s.start && (k === shots.length - 1 || t < shots[k + 1].start));
+  if (i < 0) i = 0;
+  const cur = shots[i];
+  const T = t - cur.start;
+  if (i > 0 && T < fade && !cur.cut) {
+    renderShot(shots[i - 1], t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0);
+    renderShot(cur, t); out.globalAlpha = dissolveAlpha(T); out.drawImage(glCanvas, 0, 0); out.globalAlpha = 1;
+  } else { renderShot(cur, t); out.globalAlpha = 1; out.drawImage(glCanvas, 0, 0); }
+  document.getElementById('ov').innerHTML = overlaySVG;
+}

@@ -1,0 +1,301 @@
+{
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "industrial_sunset_02_puresky": {
+  "name": "Industrial Sunset 02 (Pure Sky)",
+  "authors": [
+   "Jarod Guest",
+   "Sergej Majboroda"
+  ],
+  "type": 0
+ },
+ "kloppenheim_02_puresky": {
+  "name": "Kloppenheim 02 (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "asphalt_02": {
+  "name": "Asphalt 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "concrete_pavers": {
+  "name": "Concrete Pavers",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "type": 1
+ },
+ "concrete_tile_facade": {
+  "name": "Concrete Tile Facade",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "type": 1
+ },
+ "rectangular_facade_tiles": {
+  "name": "Rectangular Facade Tiles",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "type": 1
+ },
+ "red_brick": {
+  "name": "Red Brick",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "brushed_concrete": {
+  "name": "Brushed Concrete ",
+  "authors": [
+   "Dario Barresi",
+   "Dimitrios Savva"
+  ],
+  "type": 1
+ },
+ "street_lamp_01": {
+  "name": "Street Lamp 01",
+  "authors": [
+   "Josh Dean"
+  ],
+  "type": 2
+ },
+ "fire_hydrant": {
+  "name": "Fire Hydrant",
+  "authors": [
+   "Gon\u00e7alo Fel\u00edcio"
+  ],
+  "type": 2
+ },
+ "metal_trash_can": {
+  "name": "Metal Trash Can",
+  "authors": [
+   "GurJas Studios"
+  ],
+  "type": 2
+ },
+ "white_sandstone_bricks": {
+  "name": "White Sandstone Bricks",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "yellow_plaster_02": {
+  "name": "Yellow Plaster 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "bark_brown_02": {
+  "name": "Bark Brown 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "shrub_04": {
+  "name": "Shrub 04",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "type": 2
+ },
+ "kloofendal_43d_clear_puresky": {
+  "name": "Kloofendal 43d Clear (Pure Sky)",
+  "authors": [
+   "Greg Zaal"
+  ],
+  "type": 0
+ },
+ "acg:Leaf001": {
+  "name": "Leaf 001",
+  "authors": [
+   "Lennart Demes (ambientCG)"
+  ],
+  "type": "acg"
+ },
+ "belfast_sunset_puresky": {
+  "name": "Belfast Sunset (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Dimitrios Savva",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "qwantani_dusk_2_puresky": {
+  "name": "Qwantani Dusk 2 (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "qwantani_sunrise_puresky": {
+  "name": "Qwantani Sunrise (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "qwantani_night_puresky": {
+  "name": "Qwantani Night (Pure Sky)",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "type": 0
+ },
+ "clay_roof_tiles_02": {
+  "name": "Clay Roof Tiles 02",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "type": 1
+ },
+ "white_planks_clean": {
+  "name": "White Planks Clean",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "leafy_grass": {
+  "name": "Leafy Grass",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "type": 1
+ },
+ "coast_sand_01": {
+  "name": "Coast Sand 01",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "metal_plate": {
+  "name": "Metal Plate",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "type": 1
+ },
+ "road_damaged": {
+  "name": "Road Damaged",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "type": 1
+ },
+ "weathered_brown_planks": {
+  "name": "Weathered Brown Planks",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "type": 1
+ },
+ "rock_face": {
+  "name": "Rock Face",
+  "authors": [
+   "Greg Zaal",
+   "Dario Barresi"
+  ],
+  "type": 1
+ },
+ "wood_floor": {
+  "name": "Wood Floor",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "type": 1
+ },
+ "coast_rocks_01": {
+  "name": "Coast Rocks 01",
+  "authors": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "type": 2
+ },
+ "wooden_picnic_table": {
+  "name": "Wooden Picnic Table",
+  "authors": [
+   "Ulan Cabanilla"
+  ],
+  "type": 2
+ },
+ "painted_wooden_bench": {
+  "name": "Painted Wooden Bench",
+  "authors": [
+   "Kirill Sannikov"
+  ],
+  "type": 2
+ },
+ "Megaphone_01": {
+  "name": "Megaphone 01",
+  "authors": [
+   "Ethan Simon-Law"
+  ],
+  "type": 2
+ },
+ "lifebuoy": {
+  "name": "Lifebuoy",
+  "authors": [
+   "Hank Kaamura"
+  ],
+  "type": 2
+ },
+ "ocean_buoy": {
+  "name": "Ocean Buoy",
+  "authors": [
+   "Mateusz Sadek"
+  ],
+  "type": 2
+ },
+ "garden_gnome": {
+  "name": "Garden Gnome",
+  "authors": [
+   "Bhargav Kubal"
+  ],
+  "type": 2
+ },
+ "Television_01": {
+  "name": "Television 01",
+  "authors": [
+   "Gabriel Radi\u0107"
+  ],
+  "type": 2
+ },
+ "Barrel_01": {
+  "name": "Barrel_01",
+  "authors": [
+   "Jorge Camacho"
+  ],
+  "type": 2
+ },
+ "wooden_crate_01": {
+  "name": "Wooden Crate 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "type": 2
+ }
+}

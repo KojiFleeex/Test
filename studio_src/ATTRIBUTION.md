@@ -1,0 +1,27 @@
+# Attribution — third-party audio
+
+All other pictures, voice, SFX and music are original or synthesized in this repo.
+Recordings below were found via Openverse (api.openverse.org) and are stored in
+`studio/assets/openverse/` as downloaded (Freesound HQ previews).
+
+## S01 "The Glass Drop That Survives a Hammer" (v5)
+
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–58 s, ~20 LU under voice) | Sneaky Snitch | Kevin MacLeod (incompetech.com) | **CC BY 4.0 – credit required** | https://commons.wikimedia.org/wiki/File:Sneaky_Snitch_by_Kevin_MacLeod.ogg |
+| Hammer/anvil hits (4 cues) | Anvil Hit 1 | michorvath | CC0 1.0 | https://freesound.org/people/michorvath/sounds/270589/ |
+| Glass burst (55.15 s) | Glass Shattering and Falling | 221Beimesche | CC0 1.0 | https://freesound.org/people/221Beimesche/sounds/336425/ |
+| Hot glass in water | Match Sizzle 02 | squareal | CC0 1.0 | https://freesound.org/people/squareal/sounds/237407/ |
+
+The music is CC BY 4.0 and must be credited in the description. The SFX are CC0 and need no attribution, but we credit them anyway (see `episodes/s01_glass_drop/credits.txt`).
+Only CC0 or CC BY may be used (no NC/ND). CC BY items must be credited in the YouTube description.
+
+Replaced in v5b: "Curious Ambience" by Reg1n0ld (CC0). The user said it did not fit and wanted pizzicato.
+
+## S02 "The Chess Machine That Beat Napoleon"
+
+| Use | Title | Author | License | Source |
+|---|---|---|---|---|
+| Background music (0–58 s, ~20 LU under voice) | Investigations | Kevin MacLeod (incompetech.com) | **CC BY 3.0 – credit required** | https://commons.wikimedia.org/w/index.php?curid=64741421 |
+
+All S02 sound effects are synthesized (`engine/sfx2.py`). Credit text for the description: `episodes/s02_chess_turk/credits.txt`.
