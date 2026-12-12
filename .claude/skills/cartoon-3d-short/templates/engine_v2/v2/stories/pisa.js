@@ -278,7 +278,7 @@ export async function build({ scene, look, camera }) {
     const ln2 = P.lantern({}); ln2.position.set(8.6, 2.4, 15.2); scene.add(ln2); lampAt(V(8.6, 2.95, 15.2), "#ffb45e", 40, 16);
     for (const [x, z] of [[12.6, 17.2], [5.6, 22.4]]) { const ln = P.lantern({ size: 0.9 }); ln.position.set(x, 0, z); scene.add(ln); lampAt(V(x, 0.5, z), "#ffb45e", 18, 7); } }
 
-  const pitFill = new THREE.PointLight("#ffe2b8", 0, 14, 1.6); pitFill.position.set(0.5, -1.2, 12.4); scene.add(pitFill);
+  const pitFill = new THREE.PointLight("#fff3e2", 0, 16, 1.4); pitFill.position.set(0.5, -1.2, 12.4); scene.add(pitFill);
   // warm key on the sponge kid at night (the post lantern sits behind him: without this his face is a silhouette)
   const kidKey = new THREE.PointLight("#ffd2a0", 0, 9, 1.5); kidKey.position.set(9.4, 2.3, 19.6); scene.add(kidKey);
   // ---------------- cast
@@ -352,13 +352,13 @@ export async function build({ scene, look, camera }) {
     [146, creep(S([12.5, 1.7, 25.5], [5.5, 1.6, 14.5], 40, 0), 104, 0.3)],
     [166, S([12.5, 1.9, 24.5], [140, 6, -30], 40, 6), "smoother"],
     [242, S([104, 20, 6], [142, 4, -30], 48, 0), "outExpo", 8],
-    [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.25, [0.06, 0, 0])],
-    [328, S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), "inOutSine", 14],
+    [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.7, [0.16, -0.05, 0])],
+    [328, S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), "outExpo", 14],
     [376, creep(S([7.5, 25.6, 19.5], [0.5, 24.6, 8.5], 38, 0), 328, 0.6, [-0.035, 0.01, 0])],
     [420, S([4.2, 4.6, 16.6], [-1.6, -3.0, 9.4], 50, 0), "outCubic"],
     [497, S([3.3, 2.4, 13.3], [-2.0, -3.4, 9.0], 50, 0), "outCubic"],
     [530, S([9.0, 0.8, 30.0], [3, 8, 10], 50, 0), "outExpo", 3],
-    [598, S([8.6, 0.75, 29.3], [3, 7.5, 10], 50, -9), "inOutSine"],
+    [598, S([8.1, 0.9, 28.5], [3.6, 6.8, 11.5], 48, -9), "inOutSine"],
     [626, S([7.4, 1.35, 30.2], [6.7, 1.25, 23.6], 36, 0), "outExpo", 1.5],
     [686, S([7.2, 1.3, 28.8], [6.7, 1.2, 23.6], 36, 0), "linear"],
     [700, S([9.5, 1.3, 30.5], [5, 4, 14], 46, 6), "outBack"],
@@ -386,7 +386,7 @@ export async function build({ scene, look, camera }) {
     [1736, S([-14.2, 2.2, 17.6], [-13.1, 1.3, 9.0], 44, 0), "outExpo", 5],   // both engineers mid-frame, waist height
     [1790, S([-13.0, 2.0, 16.0], [-13.1, 1.3, 9.0], 42, 0), "linear"],
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
-    [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 62 * k) * Math.PI / 180, R = 74 - 16 * k; return S([Math.sin(a) * R, 13 + 14 * k, Math.cos(a) * R], [0.5, 19 - 3 * k, 0], 40, 0); }, "linear"],
+    [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 30 * k) * Math.PI / 180, R = 74 - 26 * k; return S([Math.sin(a) * R, 8 + 30 * k, Math.cos(a) * R], [0.5, 14 + 18 * k, 0], 40, 0); }, "linear"],
     [1942, (f) => { const a = (35 - 58 * sm(1895, 1942, f)) * Math.PI / 180; return S([Math.sin(a) * 30, 2.2, Math.cos(a) * 30], [0, 16, 0], 50, 0); }, "outCubic"],
     [1968, S([28, 6, 82], [2, 25, 0], 48, 0), "outExpo", 4],
     [2000, S([23, 5.5, 74], [2, 25, 0], 47, 0), "inOutSine"],
@@ -400,7 +400,7 @@ export async function build({ scene, look, camera }) {
   const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0006, shadowSoft: 1.5, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.7, ao: { radius: 2.2, intensity: 3.8 },
     grade: { sat: 1.14, contrast: 1.08, lift: [0.008, 0.016, 0.04], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
-  const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
+  const GOLDX = { relAz: undefined, sunAz: 32, sunEl: 13, exposure: 1.22, sunColor: "#ffb870", sunI: 4.8, skyMid: "#9fc0e8", skyHor: "#ffd9a0", skyTop: "#2f66c4", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 1.0, intensity: 0.4 }, godrays: 0.35,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
@@ -447,7 +447,7 @@ export async function build({ scene, look, camera }) {
       // night weight cross-fades with the light preset (XF frames) - a lamp switching off in one frame reads as a cut
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(60 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#ffe2b8").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
+      pitFill.intensity = Math.max(105 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#fff3e2").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
