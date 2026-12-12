@@ -10,6 +10,7 @@ Fertige Videos (als Vorlage nutzen):
 | Rom | `src/video/full/` | `Full` | `publish/rome.md` |
 | Wikinger | `src/video/viking/` | `Viking` | `publish/vikings.md` |
 | Sparta | `src/video/spartan/` | `Spartan` | `publish/spartan.md` |
+| Emu War | `src/video/emu/` | `Emu` | `publish/emu.md` |
 
 Ideen-Liste: `IDEAS.md` (✅ = gemacht). Stil + Fehler-Checkliste: `LEARNINGS.md`. monke-Analyse: `../monke_visual_rules.md`, `../analyse_monke.md`.
 
@@ -79,6 +80,10 @@ python3 voice/build_voice.py gemini $W/voice_<v>/lines --video <v> --whisper-lib
 - Checks: nichts kreuzt den Text, keine schwebenden Requisiten, Labels zeigen aufs Richtige.
 
 ## Stolperfallen
+- **Festplatte voll:** Jeder Render/Still-Lauf legt `/tmp/remotion-webpack-bundle-*` an (~400 MB, kopiert alle Stimmen).
+  Vor großen Läufen aufräumen: `find /tmp -maxdepth 1 -name 'remotion-*' -mmin +20 -exec rm -rf {} +` und `df -h /` prüfen.
+- Ein Shot länger als ~8 s: in `shots.json` einen weiteren Cue einfügen (Shot teilen), dann `build_voice.py` erneut laufen lassen.
+- Secret-Check: `curl -s -o /dev/null -w "%{http_code}" -H "x-goog-api-key: dummy" https://generativelanguage.googleapis.com/v1beta/models?pageSize=1` → 200 = Secret wirkt, 400 = kein Secret.
 - Agenten-Commits: Stop-Hook verlangt commit+push bei Änderungen → WIP-Dateien laufender Agenten ruhig als „(WIP)“ committen.
 - `faster_whisper` mit Dateipfad scheitert (av) → Audio als numpy-Array via ffmpeg übergeben (so macht es split_chunks.py).
 - HF-Download: `HF_HUB_DISABLE_XET=1` setzen (xet-Host ist im Proxy gesperrt).
