@@ -280,3 +280,30 @@ Hintergrund, mehr Props, realistischer", "Übergang mit der Uhr schäbig", "man 
   (kein Gummi-Spring), 1.5 %-Nachknarzen, Staubwolke aus der Fuge. Deckelfront mit Maßwerk-Textur, Zierleisten,
   Goldknäufen und Riegel statt glattem Beige-Block.
 - Vorschau in 720p rendern (Nutzerwunsch, schneller); 2K erst nach OK.
+
+## 2026-12-12 (7) – v8: Stimme sofort, Blur nur zum Hervorheben, raus durch die Uhr, Figuren nie still
+Nutzer zu v7: "Narrator fängt viel zu spät an -> Zuschauer swipen weg", "manche Szenen alles geblurrt (Blur nur zum
+Hervorheben)", "Kamera noch langweilig", "am Ende durch die offene Uhr zurück, Uhr schließt sich", "Musik leiser",
+"Figuren dürfen niemals still sein", "realistischer, detaillierter".
+- HOOK: Stimme ab Frame 3 (`PRE = 3`). Das ganze Brett ist trotzdem Frame 0, der Log-Sturzflug läuft UNTER dem ersten
+  Satz (fr = logMix(1 - s5((f+PRE)/(40+PRE)))). Pop-up-Aufbau gestaucht (`PT(x) = -3 + (x+50)*0.42`), Pop-SFX -4 dB.
+  Regel: in Shorts NIE stummer Vorlauf - Bild-Intro immer unter die Stimme legen.
+- Blur: Ursache war `tiltShift` (Band 7.5 % der Distanz -> bei 1.4 m Abstand 10 cm scharf = alles Matsch) + Fokus-Zieher
+  an jedem Ausgang. Jetzt: Standard sanft (innen range max(1.8, d*.5) bokeh 1.8; außen max(4, d*.28) bokeh 2.8), starkes
+  Tilt-Shift NUR in `EMPH`-Fenstern (Schreck, 1859-Schild, Münze, Pennys abnehmen), bokeh * Renderhöhe/1280.
+- Ausgänge = umgekehrter Eingang: Wände fahren vor dem Ausgang wieder hoch (`cutK * (1 - sm(b-30, b-6))`), Kamera fährt
+  zur offenen Front und schaut IN den Raum (Swap unsichtbar, da der Raum in beiden Modi gleich ist), fährt dann
+  rückwärts aus dem Turm, der Deckel schließt s+6..s+32 (`CLOSE`), Sound: Whoosh, Scharnier, Stein-Schlag + Riegel.
+  Kollision prüfen: Deckel (11.7 m, Scharnier x -5.85) – Kamera bei x 1-2 muss > 12 m vom Scharnier sein, bevor der
+  Deckel ~50° erreicht. Outro-Flug zum Brett startet erst nach dem Zuklappen (1814), Video +30 Frames (Münze wackelt aus).
+- Kamera: jeder Halt orbitet .2°/f (statt .09) UND schiebt 12 % zum Blickpunkt (`PUSH`, Offset wird in der nächsten
+  Bewegung abgebaut wie beim Orbit), Drift innen .8. Erklärung = Orbit über das Pendel von links nach rechts.
+- Figuren (`stick3d.js` LIFE-Schicht über jeder Pose): Arme driften + alle ~7 s eine Geste, Gewichtsverlagerung (ein Knie
+  knickt), Figur dreht sich leicht auf dem Sockel, Zappel-Hüpfer alle ~3 s, größere Kopf-Blicke. Bei hold/push halb,
+  beim Gehen aus.
+- Detail: intern 1080x1920 rendern und mit lanczos auf 720p skalieren (Supersampling, feinere Kanten/Texturen).
+- Musik: vL - 12 dB (statt -8).
+- v8b (Nutzer: "manchmal noch Blur", "Zahnräder physikalisch richtig", "Musik noch leiser"): bokeh 0 außerhalb `EMPH`
+  (auch Totalen), Motion Blur .05. Uhrwerk (`clockMovement`): ein Modul (0.0086) für alle Räder, Ritzel im Teilkreis-
+  Abstand 1.02*(Ra+Rb), Winkel = -r*Ta/Tb + Phase (Zahn in Lücke), Hinterrad + Zwischenrad ebenso; das Werk läuft NICHT
+  frei, sondern springt pro Pendelschlag (`update(t, 1, PHASE/π)`, Nulldurchgang = Schritt, kurzer Rückprall). Musik vL - 16.

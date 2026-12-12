@@ -11,7 +11,7 @@ from dsp import SR, ns, dbg, rng, lp, hp, bp, pan, st, place, widen, make_ir, co
 import instruments as I
 import sfx_gen as G
 
-FPS, FR = 30, 1862
+FPS, FR = 30, 1892   # v8: +1 s at the end for the penny
 DUR = FR / FPS
 N = ns(DUR)
 fr = lambda f: f / FPS
@@ -120,10 +120,11 @@ for s, d0, sp in [(80, 46, 18), (1260, 1243, 9), (1468, 1451, 9)]:   # ENTER (v5
     ev(widen(G.whoosh(0.7, r, peak=0.6, f_lo=500, f_hi=4000, tail=0.15), r), s - 18, -3)
     ev(st(nrm(G.swell(0.6, r, 300, 5000))), s - 16, -10)
     ev(st(lp(I.timpani(m2f(31), 0.7, r, dur=0.6), 300)), d0 + sp * 0.35, -9)   # v5: the big stone lid hits its stop (no flash sparkle any more)
-for s in [978, 1366, 1786]:                          # EXIT: focus pull - airy swell down, soft low thump at the swap
-    ev(st(nrm(G.swell(1.0, r, 250, 7000, rev=True))), s - 13, -9)
-    ev(widen(G.whoosh(0.6, r, peak=0.5, f_lo=300, f_hi=2400, tail=0.2), r), s - 6, -6)
-    ev(st(lp(I.timpani(m2f(36), 0.6, r, dur=0.8), 400)), s, -12)
+for s in [978, 1366, 1786]:                          # v8 EXIT: camera backs out through the open lid, the lid swings shut
+    ev(widen(G.whoosh(0.7, r, peak=0.4, f_lo=300, f_hi=2600, tail=0.25), r), s - 4, -6)
+    ev(nrm(G.hinge(r, 0.45)), s + 8, -11, -0.2)
+    ev(st(lp(I.timpani(m2f(31), 0.7, r, dur=0.6), 300)), s + 32, -9)   # stone lid shuts
+    ev(G.latch(r), s + 33, -6, 0.1); ev(G.tok(r, 1.5), s + 32, -7, -0.2)
 # POP-UP book: the board builds itself (intro) and the playground pops up
 for k in range(7): ev(G.popup(r, 0.9 + 0.12 * k), 1376 + 3 * k, -7, 0.3 * np.sin(k))        # playground
 # game pieces: every hop lands with a wooden 'tok' (Tom: phase t*8 + seed 61), action changes = small tok, shocks = boing
@@ -142,16 +143,16 @@ for f0, sd in [(1766, 61), (1770, 62)]:              # end cheer jumps: land whe
         k += 1
 ev(st(G.hurrah(r, 300, 1.25, kid=True)), 1392, -15)    # kids on the swings
 # ending: the real penny drops onto the table next to the model (falls 1822, lands 1836, bounces, wobbles flat)
-ev(widen(G.whoosh(0.5, r, peak=0.8, f_lo=800, f_hi=5000, tail=0.1), r), 1824, -8)
+ev(widen(G.whoosh(0.5, r, peak=0.8, f_lo=800, f_hi=5000, tail=0.1), r), 1828, -8)
 # v6 (user: "der Coin-Sound soll nach einem Coin klingen"): a REAL recording, CC0 - "Coin dropped on table 4" (Freesound
 # 510731, via Openverse): hit, two bounces, rattle; + the wobble-out of "Coin Spin - 6" (Freesound 485743, CC0).
 def smp(name, a=0.0, b=None, fin=0.003, fout=0.05):
     x, sr_ = read_wav(os.path.join(HERE, "sfx_dl", name)); x = x.mean(0) if x.ndim > 1 else x
     if sr_ != SR: import scipy.signal as ss; x = ss.resample_poly(x, SR, sr_)
     x = x[int(a * SR): int(b * SR) if b else None]; return fades(x / (np.max(np.abs(x)) + 1e-9), fin, fout)
-place(sfx, pan(smp("coin_table4.wav", 0.45) * dbg(-1), 0.25), fr(1836) - 0.10)    # loudest hit (0.55 s in the file) = landing frame
-place(sfx, pan(smp("coin_spin6.wav", 1.2, 3.6, 0.08, 0.8) * dbg(-15), 0.25), fr(1846))
-ev(G.coin_wobble(r, 0.55, 2400), 1849, -9)
+place(sfx, pan(smp("coin_table4.wav", 0.45) * dbg(-1), 0.25), fr(1840) - 0.10)    # loudest hit (0.55 s in the file) = landing frame
+place(sfx, pan(smp("coin_spin6.wav", 1.2, 3.6, 0.08, 0.8) * dbg(-15), 0.25), fr(1850))
+ev(G.coin_wobble(r, 0.55, 2400), 1853, -9)
 # clock room tick-tock (pendulum beat every 2 s, heavier clunk) while inside
 inside = [(66, 978), (1260, 1366), (1468, 1786)]
 for a, b in inside:
@@ -190,17 +191,17 @@ ev(st(bell(m2f(40), 4.0, 1.0, r)), 1840, -2)          # the big bell on the last
 # ambience: breeze + city murmur outside (sparrows by day), wind in the room, snow wind at night
 amb = np.zeros((2, N))
 place(amb, G.breeze(DUR, r, 0.7), 0)
-for a, b in [(0, 66), (978, 1143), (1786, 1862)]: place(amb, pan(G.bird_chirps(fr(b - a), r, 0.4), 0.4) * 0.6, fr(a))
+for a, b in [(0, 66), (978, 1143), (1786, 1892)]: place(amb, pan(G.bird_chirps(fr(b - a), r, 0.4), 0.4) * 0.6, fr(a))
 place(amb, widen(G.crickets(fr(100), r), r) * 1.0, fr(1366))
 ambL = integrated(amb); amb *= dbg(-36 - ambL)
 sL = momentary_max(sfx); sfx *= dbg(-15 - sL)   # v4: SFX +2 dB (user: "mehr und bessere Soundeffekte")
 sfx += amb
 
 # ------------------------------------------------------------------ v6 PRE-ROLL (2 s before the voice)
-PRE = 60; NP = ns(PRE / FPS); frp = lambda f: (f + PRE) / FPS            # f in voice time (negative = pre-roll)
+PRE = 3; NP = ns(PRE / FPS); frp = lambda f: (-3 + (f + 50) * 0.42 + PRE) / FPS   # v8: voice starts at once, board pops compressed under it (story PT())            # f in voice time (negative = pre-roll)
 pre_s = np.zeros((2, NP + ns(1.5))); pre_m = np.zeros((2, NP + ns(1.5)))
 def evp(x, f, g=0.0, p=0.0):
-    x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x; place(pre_s, x * dbg(g), frp(f))
+    x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x; place(pre_s, x * dbg(g - 4), frp(f))
 evp(G.popup(r, 0.7), -50, -13, -0.3)                                      # parliament
 for k in range(7): evp(G.popup(r, 1.3 + 0.1 * k), -40 + k * 1.6, -19, r.uniform(-0.6, 0.6))   # trees
 evp(G.popup(r, 0.6), -33, -14, 0.3)                                       # bridge
@@ -223,7 +224,7 @@ for w in words:
     a, b = ns(w["s"] - 0.05), ns(w["e"] + 0.12); duck[max(0, a):min(N, b)] = dbg(-3)
 k = ns(0.12); duck = np.convolve(duck, np.ones(k) / k, mode="same")
 vL = integrated(voice); mL = integrated(music)
-music *= dbg(vL - 8.0 - mL) * duck[None, :]
+music *= dbg(vL - 16.0 - mL) * duck[None, :]   # v8b (user): music quieter again (-8 -> -12 -> -16)
 mix = voice + music + sfx
 g = dbg(-15.0 - integrated(mix)); mix *= g
 peak = np.max(np.abs(mix), 0); lim = np.minimum(1, dbg(-2.0) / np.maximum(peak, 1e-9))

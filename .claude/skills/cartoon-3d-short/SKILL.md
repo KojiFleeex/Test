@@ -66,6 +66,10 @@ The story world is a hand-built tabletop model; our own stick figures are game p
 - **v6 (2026-12-12)**: `PRE` pre-roll (story API shifted, voice starts at 2 s), calmer camera (no outExpo burst), gilded
   `ornateFrame` + mahogany table (`buildTabletop({frame})`), board life (boats/cars/walkers/birds), real CC0 coin sample
   via Openverse, word-by-word captions (`shorts/bigben/captions.py`, burn with ffmpeg `ass=`). Captions are ON now (user).
+- **v8 (2026-12-12)**: voice from frame 3 (`PRE = 3`, intro dive runs UNDER the first line - never a silent pre-roll);
+  blur only to highlight (`EMPH` windows, gentle depth falloff otherwise, no focus-pull exits); EXIT = reverse of ENTER
+  (walls rise, camera backs out through the open lid, lid closes, `CLOSE`); holds orbit .2°/f + 12 % push-in; stick pieces
+  have an always-on LIFE layer (arm drift, gestures, weight shift, base turn, fidget hops); render 1080x1920 -> 720p.
 - Still open: night interior (1260-1366) has no outside view; kids on the swing sit in the blur (focus = swing-set centre).
 - v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
 

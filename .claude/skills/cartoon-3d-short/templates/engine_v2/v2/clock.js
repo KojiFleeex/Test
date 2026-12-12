@@ -222,10 +222,21 @@ export function clockMovement({ L = 5.0, seed = 81 } = {}) {
   const plaque = mesh(g, new THREE.PlaneGeometry(0.9, 0.28), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.4, metalness: 0.5 }), -1.2, 0.82, 0.95);
   // spinning trains
   const gears = [];
-  const add = (x, y, z, R, teeth, sp, mat = brass) => { const gg = gearGroup({ R, teeth, mat, w: 0.07 }); gg.position.set(x, y, z); g.add(gg); gears.push({ g: gg, sp }); return gg; };
-  add(-1.6, 1.2, 0.55, 0.62, 72, 0.05); add(-0.85, 1.45, 0.55, 0.3, 30, -0.15); add(-1.6, 1.2, -0.55, 0.45, 50, 0.05);
-  add(0.1, 1.15, 0.55, 0.58, 64, -0.04); add(0.75, 1.4, 0.55, 0.26, 26, 0.12); add(0.1, 1.15, -0.55, 0.4, 44, -0.04);
-  add(1.6, 1.2, 0.55, 0.6, 66, 0.03); add(2.1, 1.55, 0.55, 0.22, 20, -0.11); add(1.6, 1.2, -0.55, 0.42, 48, 0.03);
+  // v8 (user: "Zahnräder müssen sich physikalisch richtig bewegen"): every train is a REAL mesh - one tooth size (module),
+  // pinion placed at the pitch distance, angle ratio = -Ta/Tb, teeth phased into the gaps, and the whole movement only
+  // advances when the escapement releases (one step per pendulum beat, with a small recoil) - no free spinning.
+  const MOD = 0.0086, tz = (R) => Math.max(12, Math.round(R / MOD));
+  const add = (x, y, z, R, mat = brass) => { const teeth = tz(R), gg = gearGroup({ R, teeth, mat, w: 0.07 }); gg.position.set(x, y, z); g.add(gg); return { g: gg, T: teeth, R }; };
+  for (const [x, y, RA, RB, RC, phi, k] of [[-1.6, 1.2, 0.62, 0.3, 0.45, 72, 1.5], [0.1, 1.15, 0.58, 0.26, 0.4, 68, 1.0], [1.6, 1.2, 0.6, 0.22, 0.42, 58, 2.0]]) {
+    const A = add(x, y, 0.55, RA), back = add(x, y, -0.55, RC), ph = phi * PI / 180, D = 1.02 * (A.R + RB);
+    const B = add(x + Math.sin(ph) * D, y + Math.cos(ph) * D, 0.55, RB);
+    const c = (0.5 - (ph * A.T) / (2 * PI)) * 2 * PI / B.T - ph - PI;   // phase so A's tooth sits in B's gap at the contact
+    const kA = k * 2 * PI / A.T;   // wheel A turns k teeth per beat
+    gears.push({ g: A.g, f: (r) => r, k: kA }, { g: back.g, f: (r) => r, k: kA }, { g: B.g, f: (r) => -r * A.T / B.T + c, k: kA });
+    // a small idler on top of the back wheel's pinion so the rear train also visibly meshes
+    const RD = 0.18, phD = (phi + 140) * PI / 180, DD = 1.02 * (back.R + RD), Dg = add(x + Math.sin(phD) * DD, y + Math.cos(phD) * DD, -0.55, RD);
+    const cD = (0.5 - (phD * back.T) / (2 * PI)) * 2 * PI / Dg.T - phD - PI; gears.push({ g: Dg.g, f: (r) => -r * back.T / Dg.T + cD, k: k * 2 * PI / A.T });
+  }
   // fly (fan) on the chiming train + double three-legged gravity escapement at the +X end
   const fly = new THREE.Group(); fly.position.set(-0.8, 2.25, 0); g.add(fly);
   mesh(fly, new THREE.CylinderGeometry(0.03, 0.03, 0.9, 8), steel, 0, 0, 0); for (const s of [-1, 1]) mesh(fly, rbox(0.6, 0.4, 0.03, 0.01), iron, s * 0.34, 0.1, 0);
@@ -235,10 +246,13 @@ export function clockMovement({ L = 5.0, seed = 81 } = {}) {
   for (const s of [-1, 1]) mesh(esc, rbox(0.04, 0.32, 0.04, 0.01), brass, s * 0.24, 0.05, 0.08, 0, 0, s * 0.3);
   shadowAll(g);
   g.userData = { plaque, esc, fly, gears,
-    update(t, rate = 1) {
-      for (const k of gears) k.g.rotation.z = t * k.sp * rate;
-      const beat = Math.floor(t / 2), ph = (t / 2) % 1; esc.rotation.z = -(beat + Math.min(1, ph / 0.08)) * PI / 3;   // steps once per 2 s beat
-      fly.rotation.y = t * 0.6;
+    /** beat = continuous pendulum beat count (zero crossings = integers); falls back to one beat per 2 s */
+    update(t, rate = 1, beat = t / 2) {
+      const n = Math.floor(beat), u = beat - n, e = Math.min(1, u / 0.1), q = e * e * (3 - 2 * e);
+      const step = n + q + (u > 0.1 ? -0.07 * Math.exp(-(u - 0.1) * 25) * Math.sin((u - 0.1) * 70) : 0);   // jump + recoil
+      for (const k of gears) k.g.rotation.z = k.f(-step * k.k);
+      esc.rotation.z = -step * PI / 3;
+      fly.rotation.y = step * 0.9;
     } };
   return g;
 }

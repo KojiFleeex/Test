@@ -160,18 +160,26 @@ export class StickPuppet {
     let arms = cur;
     if (s.prev) { const k = sm((t - (s.actionStart ?? 0)) / 0.25); if (k < 1) { const pr = (ARMS[s.prev.action] || ARMS.idle)(t, sd); arms = cur.map((a, i) => a.map((v, j) => (pr[i][j] ?? 0) + (v - (pr[i][j] ?? 0)) * k)); } }
     else { const k = sm((t - (s.actionStart ?? 0)) / 0.25); if (k < 1) { const pr = ARMS.idle(t, sd); arms = cur.map((a, i) => a.map((v, j) => (pr[i][j] ?? 0) + (v - (pr[i][j] ?? 0)) * k)); } }
+    // v8 (user: "Figuren dürfen niemals still sein"): a LIFE layer over every pose - arms drift and gesture, weight shifts
+    // from leg to leg, the piece turns a little on its base, fidget hops, bigger head look-arounds.
+    const walking = act === "walk" || act === "run", sitting = act === "sit" || act === "swing";
+    const lifeK = walking ? 0 : sitting ? 0.35 : act === "hold" || act === "push" ? 0.45 : 1, lt = t + sd * 2.3;
+    const gest = Math.pow(Math.max(0, Math.sin(lt * 0.9)), 3);   // every ~7 s a small emphatic arm lift
+    arms = arms.map((a, i) => { const ph = i * 2.1 + sd; return [a[0] + lifeK * (0.1 * Math.sin(lt * 1.7 + ph) + 0.05 * Math.sin(lt * 3.7 + ph) + (i ? 0.35 * gest : 0)),
+      a[1] + lifeK * (0.16 * Math.sin(lt * 2.1 + ph * 0.7) + (i ? 0.5 * gest : 0)), (a[2] || 0) + lifeK * (0.12 * Math.sin(lt * 1.3 + ph) + (i ? 0.3 * gest : 0))]; });
     let [mouth, brow, eyes, ex = {}] = MOUTH[s.emotion] || MOUTH.neutral;
     if ((s.talk || 0) > 0.06 || act === "talk") { mouth = "talk"; if (eyes === "happy") eyes = "open"; }
     const since = t - (s.actionStart ?? -9);   // seconds since this action began (accents, pops)
     // heading: given -> use it; else 3/4 to the camera
-    const yaw = s.heading ?? (this.camYaw + (sd % 2 ? 0.35 : -0.35)); this.object.rotation.y = yaw;
+    const yaw = s.heading ?? (this.camYaw + (sd % 2 ? 0.35 : -0.35)); this.object.rotation.y = yaw + lifeK * (0.14 * Math.sin(lt * 0.55) + 0.05 * Math.sin(lt * 1.9));
     let headYaw = 0;
     if (s.lookAtWorld) { const w = this.object.getWorldPosition(V()); headYaw = cl(Math.atan2(s.lookAtWorld.x - w.x, s.lookAtWorld.z - w.z) - yaw, -0.9, 0.9);
       while (headYaw > Math.PI) headYaw -= 2 * Math.PI; while (headYaw < -Math.PI) headYaw += 2 * Math.PI; headYaw = cl(headYaw, -0.9, 0.9); }
     else if (s.lookAt) headYaw = -0.5 * (s.lookAt.x || 0);
     const sit = act === "sit" || act === "swing";
     const legs = sit ? [[1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1], [1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1]]
-      : act === "shock" ? [[0, 0, 0.32], [0, 0, 0.32]] : act === "cheer" || act === "tada" ? [[0, 0, 0.26], [0, 0, 0.26]] : act === "think" || act === "scratch" ? [[0.1, -0.05, 0.08], [-0.05, 0.12, 0.2]] : undefined;
+      : act === "shock" ? [[0, 0, 0.32], [0, 0, 0.32]] : act === "cheer" || act === "tada" ? [[0, 0, 0.26], [0, 0, 0.26]] : act === "think" || act === "scratch" ? [[0.1, -0.05, 0.08], [-0.05, 0.12, 0.2]]
+      : walking ? undefined : (() => { const w = Math.sin(lt * 0.8); return [[0.05 * lifeK * Math.max(0, w), 0.3 * lifeK * Math.max(0, w), 0.16 + 0.04 * w], [0.05 * lifeK * Math.max(0, -w), 0.3 * lifeK * Math.max(0, -w), 0.16 - 0.04 * w]]; })();   // v8: weight shift (one knee bends)
     const pop = Math.exp(-Math.max(0, since) * 7) * (since >= 0 ? 1 : 0);   // decays over ~0.4 s after each new action
     // v5 (user: "Figuren brauchen ausdrucksstärkere Mimik und Bewegungen"): body language per emotion, squash BEFORE
     // stretch on every new action (anticipation), blink on the change, head overshoot, loudness-driven lip sync + head bob,
@@ -180,11 +188,12 @@ export class StickPuppet {
     const ph = t + sd * 1.7, idleK = act === "idle" ? 1 : 0.4;
     let leanF = B.leanF + (talking ? 0.05 + 0.06 * ta : 0) + (act === "talk" || act === "beat" ? 0.05 : 0) + (act === "facepalm" ? 0.18 : 0) + (act === "point" ? 0.1 : 0) + (act === "tada" ? -0.1 : 0)
       + (act === "shock" ? -0.16 * pop - 0.06 : 0) + (act === "push" ? 0.22 : 0);
-    let lean = B.lean + 0.035 * idleK * Math.sin(ph * 0.9) + (act === "shock" ? -0.08 : 0);
+    let lean = B.lean + 0.035 * idleK * Math.sin(ph * 0.9) + (act === "shock" ? -0.08 : 0) + 0.06 * lifeK * Math.sin(lt * 0.8);
     let nod = B.nod + (s.lookAt ? -0.2 * (s.lookAt.y || 0) : 0) + (act === "think" ? -0.18 : act === "facepalm" ? 0.12 : act === "shock" ? -0.2 : 0)
       + (talking ? 0.16 * ta * Math.sin(t * 9 + sd) : 0) - 0.25 * pop * Math.sin(Math.max(0, since) * 18);   // head overshoot
     let tilt = B.tilt + (act === "think" || act === "scratch" ? 0.3 : act === "shrug" ? 0.3 : 0);
-    let twist = 0, headTwist = 0.18 * idleK * Math.sin(ph * 0.37) * (s.lookAtWorld || s.lookAt ? 0.3 : 1), bodyY = 0;
+    let twist = 0.08 * lifeK * Math.sin(lt * 0.7 + 1), headTwist = (0.18 * idleK + 0.12 * lifeK) * Math.sin(ph * 0.37) * (s.lookAtWorld || s.lookAt ? 0.45 : 1), bodyY = 0;
+    nod += 0.06 * lifeK * Math.sin(lt * 1.1 + 0.5); leanF += 0.04 * lifeK * Math.sin(lt * 0.6);
     if (B.shake) { nod += B.shake * Math.sin(t * 19 + sd); lean += B.shake * 0.5 * Math.sin(t * 23 + sd); bodyY += B.shake * 0.25 * Math.abs(Math.sin(t * 14 + sd)); }
     if (B.shiver) lean += B.shiver * Math.sin(t * 31 + sd);
     if (act === "shrug") bodyY += 0.04 * Math.min(1, Math.max(0, since) / 0.2);
@@ -206,6 +215,7 @@ export class StickPuppet {
     if (act === "cheer") { const h = Math.max(0, Math.sin((t - (s.actionStart ?? 0)) * 9 + sd)); this.inner.position.y = h * 0.3; sq += h > 0.1 ? 0.1 * h : -0.12; }
     if (act === "tada" || act === "clap") this.inner.position.y = 0.08 * Math.max(0, Math.sin(since * 8));
     if (B.hop) this.inner.position.y += B.hop * Math.max(0, Math.sin(t * 7 + sd));
+    { const hp = (lt * 0.31) % 1; if (lifeK > 0.4 && !sitting && hp < 0.07) { const u = hp / 0.07; this.inner.position.y += 0.07 * Math.sin(u * Math.PI) * this.k0; sq += u < 0.5 ? 0.04 : -0.05; } }   // v8: fidget hop every ~3 s
     this.inner.scale.set(this.k0 * (1 - sq * 0.5), this.k0 * (1 + sq), this.k0 * (1 - sq * 0.5));
   }
   anchor(which = "handA", out = V()) { this.object.updateMatrixWorld(true); return this.inner.userData.hands[which === "handB" ? 0 : 1].getWorldPosition(out); }

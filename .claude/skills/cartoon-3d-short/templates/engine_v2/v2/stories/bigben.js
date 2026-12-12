@@ -15,8 +15,9 @@ import { buildTabletop, dioramaLook, tiltShift, makePenny, pennyDrop, dollhouse 
 
 // v6: PRE frames of pre-roll before the voice (whole board from high above, the board builds itself, slow dive).
 // All story code below runs in VOICE time (f = engine frame - PRE, negative during the pre-roll).
-export const PRE = 60;
-export const frames = 1862 + PRE, fps = 30, preset = "golden";
+export const PRE = 3;   /* v8 (user: "Narrator soll direkt anfangen") */
+export const END = 1892;
+export const frames = END + PRE, fps = 30, preset = "golden";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -41,13 +42,17 @@ const DOOR0 = { 80: 30, 1260: 1236, 1468: 1444 };   /* v7: unlatch -> slow swing
    then swings open slowly with a smootherstep (no rubbery spring), and settles with a 1.5 % creak. */
 const DOORL = (s) => (s === 80 ? [6, 40] : [4, 20]);
 const doorAt = (f) => { let k = 0; for (const s of ENTERS) { const d = DOOR0[s], [la, L] = DOORL(s); if (f >= d && f < s + 30) { const u = Math.min(1, Math.max(0, (f - d - la) / L)), q = u * u * u * (u * (u * 6 - 15) + 10);
-  const settle = f > d + la + L ? 0.015 * Math.sin(Math.min(1, (f - d - la - L) / 10) * Math.PI) : 0; k = Math.max(k, q - settle + 0.02 * sm(d, d + la, f) * (1 - q)); } } return k; };
+  const settle = f > d + la + L ? 0.015 * Math.sin(Math.min(1, (f - d - la - L) / 10) * Math.PI) : 0; k = Math.max(k, q - settle + 0.02 * sm(d, d + la, f) * (1 - q)); } }
+  for (const s of EXITS) { const [c0, L] = CLOSE(s); if (f >= s && f < c0 + L + 1) { const u = cl((f - c0) / L), q = u * u * u * (u * (u * 6 - 15) + 10); k = Math.max(k, 1 - q); } }   /* v8: lid closes behind the camera */
+  return k; };
 const latchAt = (f) => { let k = 0; for (const s of ENTERS) { const d = DOOR0[s], [la, L] = DOORL(s); if (f >= d && f < d + la + L) k = Math.max(k, sm(d, d + la * 0.7, f) * (1 - sm(d + la, d + la + L * 0.5, f))); } return k; };
-const pullAt = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
+const pullAt0 = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
+const pullAt = () => 0;   /* v8: no focus-pull blur on exits (user: "alles geblurrt") */
+const CLOSE = (s) => [s + 6, 26];   /* v8: exit lid closes s+6 .. s+32 */
 const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0 : 0) : 1) * flashAt0(f);   // v5: enters are continuous (open lid), no flash
 // v5: dollhouse cut walls slide DOWN after each entry (room stands complete inside the tower first). [in, out, cut from, to]
 const CUTS = [[80, 978, 112, 146], [1260, 1366, 1272, 1300], [1468, 1786, 1480, 1510]];
-const cutK = (f) => { for (const [a, b, c, d] of CUTS) if (f >= a && f < b) return sm(c, d, f); return 0; };
+const cutK = (f) => { for (const [a, b, c, d] of CUTS) if (f >= a && f < b) return sm(c, d, f) * (1 - sm(b - 30, b - 6, f)); return 0; };   /* v8: walls rise again before the exit (room complete inside the tower) */
 const flashAt0 = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
 
 // ----------------------------------------------------------------- camera (keyed segments, slerped look direction, drone drift)
@@ -71,19 +76,21 @@ function camTrack(keys) {
       s = { pos: p, look: [p[0] + d.x, p[1] + d.y, p[2] + d.z], fov: lerp(A.fov ?? 40, B.fov ?? 40, t), roll: lerp(A.roll ?? 0, B.roll ?? 0, t) };
     }
     // hold arc: every "linear" hold segment orbits steadily around its look point; the next move absorbs the offset
-    { let arc = 0; const n = b ? b[0] - a[0] : 0, tt = b ? cl((f - a[0]) / n) : 0;
-      if (b && (b[2] === "linear") && n >= 12) arc += ARC(i) * n * tt;
-      const p0 = keys[i - 1]; if (b && p0 && a[2] === "linear" && a[0] - p0[0] >= 12) { const e2 = b[2] === "outExpo" ? ease.outCubic : ease[b[2] || "inOutSine"] || ease.inOutSine; arc += ARC(i - 1) * (a[0] - p0[0]) * (1 - e2(tt)); }
+    { let arc = 0, push = 0; const n = b ? b[0] - a[0] : 0, tt = b ? cl((f - a[0]) / n) : 0;
+      if (b && (b[2] === "linear") && n >= 12) { arc += ARC(i) * n * tt; push += PUSH * tt; }
+      const p0 = keys[i - 1]; if (b && p0 && a[2] === "linear" && a[0] - p0[0] >= 12) { const e2 = b[2] === "outExpo" ? ease.outCubic : ease[b[2] || "inOutSine"] || ease.inOutSine; arc += ARC(i - 1) * (a[0] - p0[0]) * (1 - e2(tt)); push += PUSH * (1 - e2(tt)); }
+      if (push) s.pos = L3(s.pos, s.look, push);   /* v8: every hold creeps in (user: "Kamera darf nicht langweilig werden") */
       if (arc) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc); s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1], s.look[2] + ox * sn + oz * c]; } }
     // drift: tiny inside the room (walls are close), bigger outside
-    const dr = insideAt(f) ? 0.45 : 1, th = dr * (2.2 * Math.sin(f / 53) + 0.5 * Math.sin(f / 19.7 + 1.3)) * Math.PI / 180;
+    const dr = insideAt(f) ? 0.8 : 1, th = dr * (2.2 * Math.sin(f / 53) + 0.5 * Math.sin(f / 19.7 + 1.3)) * Math.PI / 180;
     const nearGlass = SWAPS.some((sw) => Math.abs(f - sw) < 10);
     if (!nearGlass) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(th), sn = Math.sin(th);
       s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1] + dr * 0.05 * Math.sin(f / 23 + 0.7), s.look[2] + ox * sn + oz * c]; }
     return s;
   };
 }
-const ARC = (i) => (i % 2 ? 1 : -1) * 0.09 * Math.PI / 180;   // rad per frame during holds
+const ARC = (i) => (i % 2 ? 1 : -1) * 0.2 * Math.PI / 180;   /* v8: .09 -> .2 deg/f */
+const PUSH = 0.12;   // rad per frame during holds
 const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
 const creep = (s, f0, push = 0.2, drift = [0, 0, 0]) => (f) => { const k = (f - f0) * push / 100; const p = L3(s.pos, s.look, k); return { ...s, pos: [p[0] + drift[0] * (f - f0), p[1] + drift[1] * (f - f0), p[2] + drift[2] * (f - f0)] }; };
 
@@ -246,12 +253,12 @@ export async function build({ scene, look, camera }) {
 
   // pop-up book (DIO): houses spring up from the board in a wave out from the tower at the start; the playground pops
   // up when the camera lands there. Each entry: [object, start frame, base scale]
-  const POPS = [];
+  const POPS = [], PT = (x) => -3 + (x + 50) * 0.42;   /* v8: old pre-roll pop times -> f -3..+12 */
   if (globalThis.__DIO) {
-    for (const h of houses) POPS.push([h, -46 + Math.hypot(h.position.x, h.position.z) * 0.1, h.scale.clone()]);   // v6: board builds itself in the pre-roll
+    for (const h of houses) POPS.push([h, PT(-46 + Math.hypot(h.position.x, h.position.z) * 0.1), h.scale.clone()]);   // v6: board builds itself in the pre-roll
     // intro: the board builds itself around Big Ben (tower stays): parliament, trees, bridge, embankment lamps
-    POPS.push([parl, -50, parl.scale.clone()], [treesG, -40, treesG.scale.clone()], [br, -33, br.scale.clone()]);
-    buses.forEach((b, i) => POPS.push([b, -24 + i * 3, b.scale.clone()]));
+    POPS.push([parl, PT(-50), parl.scale.clone()], [treesG, PT(-40), treesG.scale.clone()], [br, PT(-33), br.scale.clone()]);
+    buses.forEach((b, i) => POPS.push([b, PT(-24 + i * 3), b.scale.clone()]));
     const pg = [swLong, swShort, ...parkLamps]; world.children.forEach((o) => { if (Math.hypot(o.position.x - 24.3, o.position.z - 5) < 6 && !pg.includes(o) && o.type === "Group") pg.push(o); });
     pg.forEach((o, i) => POPS.push([o, 1376 + i * 3, o.scale.clone()]));
   }
@@ -360,10 +367,11 @@ export async function build({ scene, look, camera }) {
     [864, S(I(-0.7, 1.75, 4.45), I(-3.05, 1.3, 1.65), 47), "linear"],
     [880, S(I(-2.6, 1.6, 3.5), I(-3.6, 1.3, 1.55), 46), "outExpo"],
     [935, S(I(-2.75, 1.55, 3.25), I(-3.6, 1.3, 1.55), 43), "linear"],
-    [952, S(I(-0.6, 3.4, 2.6), I(0.4, 5.0, 5.5), 46), "inOutSine"],
-    [971, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic", 0.6],
-    [978, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
-    [1000, S([6.0, 50.6, 19.5], [0.9, 52.5, 6.55], 44), "outCubic"],
+    [950, S(I(-1.4, 2.6, 4.4), I(-1.6, 1.6, 0.8), 46), "inOutSine"],
+    [972, S(DIAL_IN, I(1.0, 5.0, 0), 46), "inOutSine"],          // v8: back up to the open front, looking INTO the room
+    [978, S(I(1.0, 5.4, 6.4), I(1.0, 5.0, 0), 46), "linear"],      // swap: out through the open lid (backwards)
+    [992, S([2.0, 51.3, 17], [1.0, 51.8, 3], 45), "outCubic"],      // lid swings shut in front of us
+    [1004, S([6.0, 50.6, 19.5], [0.9, 52.5, 6.55], 44), "inOutSine"],
     [1080, S([5.4, 50.8, 17.5], [1.0, 52.6, 6.55], 42), "linear"],
     [1100, S([4.6, 51.7, 15.0], [2.0, 52.45, 6.6], 42), "outExpo"],
     [1150, S([4.3, 51.75, 14.2], [2.0, 52.45, 6.6], 40), "linear"],
@@ -373,24 +381,25 @@ export async function build({ scene, look, camera }) {
     [1258, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.4 : v)), [1.0, 51.4, 0], 46), "outCubic", 5],
     [1260, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
     [1288, S(I(1.3, 2.5, 2.2), I(0, 1.85, 0.15), 50), "outCubic"],
-    [1352, S(I(1.05, 2.4, 1.75), I(0, 1.85, 0.15), 47), "linear"],
-    [1365, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic"],
-    [1366, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
+    [1344, S(I(1.05, 2.4, 1.75), I(0, 1.85, 0.15), 47), "linear"],
+    [1361, S(DIAL_IN, I(1.0, 5.0, 0), 46), "inOutSine"],
+    [1366, S(I(1.0, 5.4, 6.4), I(1.0, 5.0, 0), 46), "linear"],
+    [1380, S([2.2, 51.3, 18], [1.0, 51.6, 3], 46), "outCubic"],
     [1400, S([21.0, 2.6, -4.6], [24.3, 1.5, 3.5], 46), "outExpo", 4],
     [1452, S([21.6, 2.45, -3.9], [24.3, 1.5, 3.5], 44), "linear"],
     [1467, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.4 : v)), [1.0, 51.4, 0], 46), "inCubic", 4],
     [1468, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
     [1492, S(I(0.25, 3.0, 4.95), I(0, 3.05, 0.15), 56), "outCubic"],
     [1560, S(I(0.25, 2.9, 4.6), I(0, 3.0, 0.15), 54), "linear"],
-    [1600, S(I(2.0, 2.7, 4.1), I(0, 2.7, 0.15), 54), "inOutSine"],
-    [1690, S(I(0.9, 2.45, 3.3), I(0, 2.5, 0.15), 50), "linear"],
+    [1600, S(I(-2.1, 3.4, 3.8), I(0, 2.7, 0.15), 52), "inOutSine"],   // v8: orbit across the pendulum
+    [1690, S(I(1.5, 2.3, 3.3), I(0, 2.5, 0.15), 50), "inOutSine"],
     [1712, S(I(3.3, 1.9, 4.7), I(1.6, 1.35, 1.0), 52), "outCubic"],
     [1748, S(I(3.15, 1.85, 4.5), I(1.6, 1.35, 1.0), 50), "linear"],
     [1764, S(I(2.3, 1.65, 3.7), I(2.2, 1.45, 1.6), 44), "inOutSine"],
-    [1785, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic"],
-    [1786, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
-    [1820, S([74, 9, 128], [8, 38, 0], 50), "outCubic", 6],
-    [1862, S([76, 9.4, 131], [8, 38, 0], 50), "linear"],
+    [1781, S(DIAL_IN, I(1.0, 5.0, 0), 46), "inOutSine"],        // v8 (user): end = back out THROUGH the open clock, it closes again
+    [1786, S(I(1.0, 5.4, 6.4), I(1.0, 5.0, 0), 46), "linear"],
+    [1802, S([1.8, 51.4, 19], [1.0, 51.4, 2], 45), "outCubic"],
+    [1814, S([2.3, 51.7, 25], [1.0, 51.9, 5], 43), "inOutSine"],
   ]);
   const kicks = [{ f: 652, amp: 0.018 }, { f: 1189, amp: 0.025 }];
   const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
@@ -448,15 +457,15 @@ export async function build({ scene, look, camera }) {
     if (f < 40) {   // v6: starts HIGH above the whole board (el 62 -> 44), sinks during the pre-roll, then dives (log distance)
       const o = rigF(40), u = sm(-PRE, 8, f), el = lerp(60, 42, u) * Math.PI / 180, az = lerp(6, 14, u) * Math.PI / 180, dist = lerp(980, 800, u);
       const W = [WIDE0.look[0] + dist * Math.sin(az) * Math.cos(el), WIDE0.look[1] + dist * Math.sin(el), WIDE0.look[2] + dist * Math.cos(az) * Math.cos(el)];
-      const fr = logMix(1 - s5((f + 14) / 54), 4);   // 1 = at the wide, 0 = on the shot camera
+      const fr = logMix(1 - s5((f + PRE) / (40 + PRE)), 4);   /* v8: full board on frame 0, dive while the voice already talks */   // 1 = at the wide, 0 = on the shot camera
       return { ...o, pos: L3(o.pos, W, fr), look: L3(o.look, WIDE0.look, Math.min(1, fr * 1.25)), fov: lerp(o.fov, WIDE0.fov, fr), roll: 0 }; }
-    if (f >= 1790) { const o = rigF(1790), W = L3(WIDE1.pos, WIDE1.look, -Math.max(0, f - 1832) * 0.0016);
-      const fr = logMix(s5((f - 1790) / 42), 3);
+    if (f >= 1814) { const o = rigF(1814), W = L3(WIDE1.pos, WIDE1.look, -Math.max(0, f - 1852) * 0.0016);
+      const fr = logMix(s5((f - 1814) / 40), 3);
       return { ...o, pos: L3(o.pos, W, fr), look: L3(o.look, WIDE1.look, Math.min(1, fr * 1.25)), fov: lerp(o.fov, WIDE1.fov, fr), roll: 0 }; }
     return rigF(f);
   };
   const handAt = (f, cm) => {   // no hand: penny drops at 1822. ?hand=1: hand brings it down 1814-1838, lets go, leaves
-    if (!DIO) return; if (!HAND) { pennyDrop(penny, f, 1822, PEN); return; }
+    if (!DIO) return; if (!HAND) { pennyDrop(penny, f, 1826, PEN); return; }
     const on = f >= 1808; hand.visible = penny.visible = on; if (!on) return;
     const down = sm(1814, 1838, f), away = sm(1846, 1875, f), grip = 1 - sm(1839, 1845, f);
     const py = PEN.y + (1 - down) * 70;
@@ -468,6 +477,9 @@ export async function build({ scene, look, camera }) {
     const rim = penny.position.clone().add(V(-15.2, 0.4, 0).applyEuler(penny.rotation)); rim.y += away * 90; rim.x -= away * 10;
     hand.position.copy(rim).sub(hand.userData.pinch().multiplyScalar(HS).applyQuaternion(q));
   };
+  const EMPH = [[336, 387], [460, 505], [736, 790], [1712, 1760]];
+  const emphK = (f) => { let k = 0; for (const [a, b] of EMPH) k = Math.max(k, sm(a, a + 8, f) * (1 - sm(b - 8, b, f))); return k; };
+  const BS = () => (globalThis.innerHeight || 1280) / 1280;   // bokeh is in pixels: keep the look when supersampling
   const nightK = (f) => Math.max(sm(1143, 1157, f) * (1 - sm(1690, 1704, f)), 0);
   const tVis = (o, v) => { if (o.visible !== v) o.visible = v; };
 
@@ -476,12 +488,17 @@ export async function build({ scene, look, camera }) {
     timeAt: (f) => f / 30,
     shadowFocus: (f) => {
       if (insideAt(f)) return [0, IY + 2.5, 0.5];
-      if (Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s)) return [0, IY + 5, 3];   // v5: lid open -> tight sun shadows on the room
+      if (Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) || EXITS.some((s) => f >= s && f < s + 34)) return [0, IY + 5, 3];   // v5: lid open -> tight sun shadows on the room
       if (f < -14) return [10, 0, 95]; if (f < 80) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
     },
-    shadowRadius: (f) => (insideAt(f) ? 9 : Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) ? 13 : f < -14 ? 250 : f < 80 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
-    dofAt: (f) => DIO ? (() => { const d = tiltShift(rigD(f), insideAt(f)), k = pullAt(f); if (d.focus > 200) d.range = Math.max(d.range, d.focus * 0.34);   /* whole-board wides: keep the board readable */ return k > 0 ? { focus: d.focus * (1 - 0.85 * k), range: d.range * (1 - 0.7 * k), bokeh: d.bokeh + 11 * k } : d; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
-    mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
+    shadowRadius: (f) => (insideAt(f) ? 9 : Object.entries(DOOR0).some(([s, d]) => f >= d && f < +s) || EXITS.some((s) => f >= s && f < s + 34) ? 13 : f < -14 ? 250 : f < 80 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
+    dofAt: (f) => DIO ? (() => { /* v8 (user: "manche Szenen alles geblurrt - Blur nur zum Hervorheben"): gentle depth falloff by default,
+      narrow tilt-shift band only on EMPH beats (gasp, 1859 plaque, the coin, pennies lifted off) */
+      const r = rigD(f), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]), inside = insideAt(f), k = emphK(f), bs = BS();
+      if (d > 200) return { focus: d, range: d * 0.4, bokeh: 3.5 * bs * k };   /* v8b (user: "manchmal ist der Blur noch da"): bokeh 0 = fully sharp outside EMPH */
+      const base = inside ? [Math.max(1.8, d * 0.5), 0] : [Math.max(4, d * 0.28), 0], strong = inside ? [Math.max(0.35, d * 0.1), 5.0] : [Math.max(1, d * 0.09), 5.5];
+      return { focus: d, range: lerp(base[0], strong[0], k), bokeh: lerp(base[1], strong[1], k) * bs }; })() : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    mbAt: (f) => 0.05,   /* v8b: motion blur smeared fast moves */
     afterLook(f) {
       if (DOOR && !insideAt(f) && doorAt(f) > 0.002) look.sun.intensity *= 0.45;   // v6: room seen through the open lid was blown out
       // interior: beams through the sunlit dial, dial backs glow, lamps
@@ -521,7 +538,7 @@ export async function build({ scene, look, camera }) {
       // ---- inside (also while the room is seen through the opened lid)
       if (roomOn) {
         const rk = inside ? 1 : 0.3; RU.beams.forEach((b) => (b.visible = inside));   // v5: seen from outside through the open lid -> room lights dimmed (outside light + exposure)
-        RU.movement.userData.update(t, PERIOD(f) < 3.9 ? 1.3 : 1);
+        RU.movement.userData.update(t, 1, PHASE[Math.max(0, Math.min(frames + 1, f))] / Math.PI);   /* v8b: gears step on every pendulum beat */
         pend.setAngle(pendAngle(f));
         RU.regHand.rotation.z = -Math.floor(t) * Math.PI / 30;
         const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
