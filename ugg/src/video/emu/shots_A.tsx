@@ -403,7 +403,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 		return (
 			<BG>
 				{/* emu peeking out from behind him (right side) */}
-				<Base x={x + 30 * k} y={1080}><Emu w={460} flip eyes="wide" /></Base>
+				<Base x={x + 70 * k} y={1080}><Emu w={460} flip eyes="wide" /></Base>
 				<Base x={x} y={1080}><Roman kind="major" h={h} flip arm="out" mouth="flat" /></Base>
 				<At x={x - 100 * k - 70} y={top + 190 * k - 60} rot={-6}>
 					<div style={{width: 260, height: 300, background: '#fff', border: `8px solid ${INK}`, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: BIG, fontSize: 240, color: RED, lineHeight: 1}}>?</div>
@@ -413,10 +413,10 @@ export const SHOTS_A: Record<string, React.FC> = {
 	},
 	// KROG: "Krog ready."
 	h06_1: () => {
-		const [bx, by] = kp(860, 1110, 860, 170, 260);
+		const [bx, by] = kp(860, 1110, 860, 310, 400);
 		return (
 			<BG>
-				<At x={bx} y={by} rot={-32}><Rifle l={820} /></At>
+				<At x={bx} y={by} rot={22}><Rifle l={1000} /></At>
 				<MedK x={860} talk p={{...DG, right: 'fistUp', left: 'fistUp', mouth: 'open', eyes: 'normal', brow: 'angry'}} />
 				<At x={560} y={170}><Sym kind="steam" s={1.2} /></At>
 				<At x={1180} y={170}><Sym kind="steam" s={1.2} /></At>
@@ -439,7 +439,7 @@ export const SHOTS_A: Record<string, React.FC> = {
 				<Board w={1000} h={800}>
 					<div style={{transform: 'rotate(3deg)', background: PAPER, border: `8px solid ${INK}`, borderRadius: 10, padding: '30px 60px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
 						<EmuHead w={380} eyes="half" />
-						<div style={{fontFamily: BIG, fontSize: 96, color: RED, marginTop: 0}}>ENEMY</div>
+						<div style={{fontFamily: BIG, fontSize: 96, color: RED, marginTop: 40}}>ENEMY</div>
 					</div>
 				</Board>
 			</At>
