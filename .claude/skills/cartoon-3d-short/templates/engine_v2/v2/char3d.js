@@ -19,6 +19,9 @@ export function makeChar3D(THREE, core = {}) {
   const lerp = (a, b, k) => a + (b - a) * k;
   const MF = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, flatShading: true, envMapIntensity: .12, ...o });
   const MB = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
+  // soft contact-shadow blob (radial gradient, no hard polygon edge)
+  let _blobTex = null; const softBlob = (op) => { if (!_blobTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.7)'); g.addColorStop(.6, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); _blobTex = new THREE.CanvasTexture(c); }
+    return new THREE.MeshBasicMaterial({ color: '#1A1410', alphaMap: _blobTex, transparent: true, opacity: op, depthWrite: false }); };
   const mats = new Map(); const M = (c, o) => { const k = c + JSON.stringify(o || {}); if (!mats.has(k)) mats.set(k, MF(c, o)); return mats.get(k); };
   const mesh = (p, geo, mat, x = 0, y = 0, z = 0, sh = true) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = sh; o.receiveShadow = true; p.add(o); return o; };
   const grp = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
@@ -253,7 +256,7 @@ export function makeChar3D(THREE, core = {}) {
       R[side > 0 ? 'armL' : 'armR'] = { sh, el, wr };
     }
     // contact shadow blob
-    const blob = noInk(mesh(root, new THREE.CircleGeometry(.36 * s * G, 14), MB('#1A1410', { transparent: true, opacity: .55, depthWrite: false }), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
+    const blob = noInk(mesh(root, new THREE.CircleGeometry(.4 * s * G, 24), softBlob(.45), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
     root.userData.headTop = () => headR * 2.1 + .06 * s * PR.neck + torsoLen * .88 + .08 * s + legLen;
     root.userData.rest = { legLen, s };
     return root;

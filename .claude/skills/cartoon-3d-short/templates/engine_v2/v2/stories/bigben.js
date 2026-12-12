@@ -1,0 +1,414 @@
+// "Pocket Change" (Big Ben pennies) - 62 s, one continuous camera. Place changes = flights THROUGH the south dial
+// (flash at the glass) between the clock room (inside the tower at y 46) and London outside.
+// Voice frames: shorts/bigben/words.json. Tower at the origin, south dial faces +Z (river side).
+import * as THREE from "three";
+import { makeTerrain, scatterGrass, scatterTrees, makeRidges } from "../terrain.js";
+import * as P from "../props.js";
+import { Puppet } from "../cast3d.js";
+import { ease } from "../camera.js";
+import { LOOKS } from "../look.js";
+import { clockTower, clockRoom, STAIR_A0 } from "../clock.js";
+import { bridge, parliament, bus, lampStandard, swingSet, embankment } from "../city.js";
+import { snowfall, fireworks, flock, flash, water, label } from "../fx.js";
+
+export const frames = 1862, fps = 30, preset = "golden";
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const L3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const IY = 46;                                   // clock-room floor (world y)
+const I = (x, y, z) => [x, y + IY, z];           // room-local -> world
+const IV = (x, y, z) => V(x, y + IY, z);
+
+let TALK = [];
+const talkAt = (f) => TALK[Math.max(0, Math.min(TALK.length - 1, f))] || 0;
+
+// ----------------------------------------------------------------- dial fly-throughs (swap frame = camera passes the glass)
+const SWAPS = [66, 978, 1260, 1366, 1468, 1786];
+const insideAt = (f) => (f >= 66 && f < 978) || (f >= 1260 && f < 1366) || (f >= 1468 && f < 1786);
+const flashAt = (f) => { let k = 0; for (const s of SWAPS) { if (f >= s - 6 && f < s) k = Math.max(k, Math.pow((f - (s - 6)) / 6, 1.6)); if (f >= s && f < s + 9) k = Math.max(k, 1 - (f - s) / 9); } return k; };
+
+// ----------------------------------------------------------------- camera (keyed segments, slerped look direction, drone drift)
+const burst = (() => { const n = 400, tab = new Float32Array(n + 1); let acc = 0; const v = (t) => (t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5));
+  for (let i = 0; i <= n; i++) { tab[i] = acc; acc += v(i / n) / n; } for (let i = 0; i <= n; i++) tab[i] /= acc; return (t) => tab[Math.round(cl(t) * n)]; })();
+function camTrack(keys) {
+  const st = (k, f) => (typeof k[1] === "function" ? k[1](f) : k[1]);
+  const dA = new THREE.Vector3(), dB = new THREE.Vector3(), q = new THREE.Quaternion(), qa = new THREE.Quaternion();
+  return (f) => {
+    let i = 0; while (i + 1 < keys.length && f >= keys[i + 1][0]) i++;
+    const a = keys[i], b = keys[i + 1]; let s;
+    if (!b) s = { ...st(a, f) };
+    else {
+      const en = b[2] || "inOutSine", e = en === "outExpo" ? burst : ease[en] || en;
+      const t = e(cl((f - a[0]) / (b[0] - a[0]))), A = st(a, f), B = st(b, f), p = L3(A.pos, B.pos, t);
+      p[1] += Math.sin(Math.PI * t) * (b[3] || 0);
+      dA.set(A.look[0] - A.pos[0], A.look[1] - A.pos[1], A.look[2] - A.pos[2]); dB.set(B.look[0] - B.pos[0], B.look[1] - B.pos[1], B.look[2] - B.pos[2]);
+      const la = dA.length(), lb = dB.length(); dA.normalize(); dB.normalize();
+      if (dA.dot(dB) < -0.999) dB.x += 0.02;
+      qa.setFromUnitVectors(dA, dB.normalize()); q.identity().slerp(qa, t); const d = dA.clone().applyQuaternion(q).multiplyScalar(lerp(la, lb, t));
+      s = { pos: p, look: [p[0] + d.x, p[1] + d.y, p[2] + d.z], fov: lerp(A.fov ?? 40, B.fov ?? 40, t), roll: lerp(A.roll ?? 0, B.roll ?? 0, t) };
+    }
+    // hold arc: every "linear" hold segment orbits steadily around its look point; the next move absorbs the offset
+    { let arc = 0; const n = b ? b[0] - a[0] : 0, tt = b ? cl((f - a[0]) / n) : 0;
+      if (b && (b[2] === "linear") && n >= 12) arc += ARC(i) * n * tt;
+      const p0 = keys[i - 1]; if (b && p0 && a[2] === "linear" && a[0] - p0[0] >= 12) { const e2 = b[2] === "outExpo" ? burst : ease[b[2] || "inOutSine"] || ease.inOutSine; arc += ARC(i - 1) * (a[0] - p0[0]) * (1 - e2(tt)); }
+      if (arc) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc); s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1], s.look[2] + ox * sn + oz * c]; } }
+    // drift: tiny inside the room (walls are close), bigger outside
+    const dr = insideAt(f) ? 0.45 : 1, th = dr * (3.5 * Math.sin(f / 41) + 1.2 * Math.sin(f / 13.7 + 1.3)) * Math.PI / 180;
+    const nearGlass = SWAPS.some((sw) => Math.abs(f - sw) < 10);
+    if (!nearGlass) { const ox = s.pos[0] - s.look[0], oz = s.pos[2] - s.look[2], c = Math.cos(th), sn = Math.sin(th);
+      s.pos = [s.look[0] + ox * c - oz * sn, s.pos[1] + dr * 0.05 * Math.sin(f / 23 + 0.7), s.look[2] + ox * sn + oz * c]; }
+    return s;
+  };
+}
+const ARC = (i) => (i % 2 ? 1 : -1) * 0.15 * Math.PI / 180;   // rad per frame during holds
+const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
+const creep = (s, f0, push = 0.2, drift = [0, 0, 0]) => (f) => { const k = (f - f0) * push / 100; const p = L3(s.pos, s.look, k); return { ...s, pos: [p[0] + drift[0] * (f - f0), p[1] + drift[1] * (f - f0), p[2] + drift[2] * (f - f0)] }; };
+
+// ----------------------------------------------------------------- pendulum angle (pure function of f; rate + amplitude keyed)
+const PERIOD = (f) => (f < 1578 ? 4.0 : lerp(4.0, 3.1, sm(1578, 1612, f)) + (f >= 1690 ? lerp(0, 0.9, sm(1735, 1775, f)) : 0) - (f >= 1690 ? 0 : 0));
+const AMP = (f) => (f >= 1468 && f < 1700 ? lerp(0.05, 0.13, sm(1468, 1500, f)) : 0.045);
+const PHASE = (() => { const tab = new Float64Array(frames + 2); let ph = 0; for (let f = 0; f <= frames + 1; f++) { tab[f] = ph; ph += (2 * Math.PI) / (PERIOD(f) * 30); } return tab; })();
+const pendAngle = (f) => AMP(f) * Math.sin(PHASE[Math.max(0, Math.min(frames + 1, f))]);
+
+export async function build({ scene, look, camera }) {
+  try { TALK = await (await fetch("/shorts_bigben_talk.json")).json(); } catch { TALK = []; }
+
+  // ================================================================ OUTSIDE (world group: hidden while inside the tower)
+  const world = new THREE.Group(); scene.add(world);
+  const flats = [{ x: 0, z: -40, r: 150, y: 0, blend: 20 }, { x: 0, z: 330, r: 160, y: 0, blend: 20 }];
+  for (let x = -760; x <= 760; x += 40) flats.push({ x, z: 110, r: 84, y: -7, blend: 4 });
+  const ter = makeTerrain({ biome: "meadow", seed: 5, height: 3, size: 1600, seg: 420, flat: flats,
+    palette: { ground: ["#3f7a1c", "#62a82a", "#a8cf48"], verge: "#6fb03a" },
+    paths: [{ points: [[-420, 16], [-100, 16], [100, 16], [420, 16]], width: 9, kind: "road" },
+            { points: [[40, 12], [40, -80], [44, -200], [52, -380]], width: 12, kind: "road" },
+            { points: [[-420, 205], [420, 205]], width: 9, kind: "road" }] });
+  world.add(ter.group);
+  const river = water({ w: 1600, d: 184, color: "#3e6c74", amp: 0.1 }); river.position.set(0, -3.6, 110); world.add(river);
+  world.add(embankment({ z: 24, dir: 1, x0: -500, x1: 500 }), embankment({ z: 196, dir: -1, x0: -500, x1: 500 }));
+  const T = clockTower({}); scene.add(T);
+  const parl = parliament({ x0: -12, L: 170, z: -4 }); world.add(parl);
+  const br = bridge({ z0: 18, z1: 200, width: 16, deckY: 1.0 }); br.position.x = 40; world.add(br);
+  { const ramp = new THREE.Mesh(P.rbox(16, 1.0, 14, 0.05), P.M("#3a3b40", 0.92)); ramp.position.set(40, 0.0, 11); ramp.rotation.x = -0.07; ramp.receiveShadow = true; world.add(ramp); }
+  const buses = [bus({}), bus({ seed: 4 })]; buses.forEach((b) => world.add(b));
+  // London terraces: far bank + north of the bridge road
+  const houses = [];
+  { const R = P.rng(44), walls = ["#a65a3f", "#b8735a", "#efe0c2", "#d9c7a3", "#9a5a44", "#e8d7b8"];
+    for (let x = -260; x < 280; x += 11) { if (Math.abs(x - 40) < 14) continue; for (const [z, ry] of [[222, Math.PI], [246, Math.PI]]) {
+      const h = P.house({ style: R() < 0.5 ? "brick" : "plaster", floors: 3 + (R() < 0.3 ? 1 : 0), w: 9 + R() * 1.5, d: 8, roofColor: ["#4a4f5a", "#6a4a3a", "#3f4652"][Math.floor(R() * 3)], seed: 100 + houses.length, wall: walls[Math.floor(R() * walls.length)], lit: 0 });
+      h.position.set(x, ter.heightAt(x, z), z + R.s(1)); h.rotation.y = ry; world.add(h); houses.push(h); } }
+    for (let z = -30; z > -240; z -= 12) for (const x of [58, 72, 22]) { if (x === 22 && z > -60) continue;
+      const h = P.house({ style: R() < 0.6 ? "brick" : "plaster", floors: 3, w: 10, d: 8, roofColor: "#4a4f5a", seed: 300 + houses.length, wall: walls[Math.floor(R() * walls.length)] });
+      h.position.set(x, 0, z); h.rotation.y = x > 40 ? -Math.PI / 2 : Math.PI / 2; world.add(h); houses.push(h); } }
+  // plane trees along both embankments + park trees
+  const treePts = [];
+  for (let x = -190; x < 200; x += 13) { if (Math.abs(x - 40) < 12 || (x > -10 && x < 8)) continue; treePts.push([x, 20.5, 1.1 + ((x * 7) % 3) * 0.08]); treePts.push([x + 6, 200, 1.05]); }
+  for (const p of [[13, -2, 1.0], [34, 8, 1.15], [38, -20, 1.2], [8, -22, 1.1]]) treePts.push(p);
+  world.add(scatterTrees(ter, { kind: "broadleaf", points: treePts, avoidFlat: false, seed: 8 }));
+  const ridges = makeRidges({ look, layers: 2, distance: 820, height: 70, color: "#7d90a8", color2: "#a9b8cc", snowLine: 9, round: true, hazeNear: 0.35, hazeFar: 0.6, baseHaze: 0.5 }); world.add(ridges);
+  const grass = [scatterGrass(ter, { area: { x: 24, z: 2, r: 12 }, count: 70000, seed: 3 }), scatterGrass(ter, { area: { x: 6, z: 14, r: 9 }, count: 30000, seed: 4 })];
+  grass.forEach((g) => world.add(g));
+  // playground: two swing sets (long + short chains), bench, fence, lamp posts
+  const swLong = swingSet({ h: 3.4, color: "#d8432f", seat: "#2f6aa8" }); swLong.position.set(25.6, 0, 3.5); world.add(swLong);
+  const swShort = swingSet({ h: 1.9, color: "#f2b632", seat: "#c0392b" }); swShort.position.set(23.0, 0, 3.5); world.add(swShort);
+  { const b = P.bench({}); b.position.set(24.3, 0, 7.4); b.rotation.y = Math.PI; world.add(b);
+    const fn = P.fence({ length: 12, color: "#2f5a3e" }); fn.position.set(24.3, 0, 9.4); world.add(fn); }
+  const parkLamps = [[20.4, 1.2], [28.4, 1.2]].map(([x, z]) => { const l = lampStandard({ h: 3.6, n: 1 }); l.position.set(x, 0, z); world.add(l); return l; });
+  const parkLights = parkLamps.map((l) => { const pl = new THREE.PointLight("#ffbf70", 0, 14, 1.6); pl.position.copy(l.position).add(V(0, 3.7, 0)); world.add(pl); return pl; });
+  const bridgeLights = [[33.8, 1.0 + 5.6, 30], [33.8, 1.0 + 5.6, 44]].map(([x, y, z]) => { const pl = new THREE.PointLight("#ffbf70", 0, 18, 1.5); pl.position.set(x, y, z); world.add(pl); return pl; });
+  // story fx outside
+  const snow = snowfall(7000, { box: 30, size: 0.05 }); scene.add(snow);
+  const fw = fireworks([{ f: 1189, pos: [30, 48, 108], color: "#ff5a4a", r: 15 }, { f: 1195, pos: [48, 58, 122], color: "#ffd45a", r: 17 }, { f: 1203, pos: [22, 40, 98], color: "#5ad2ff", r: 12 },
+    { f: 1212, pos: [44, 52, 112], color: "#c86bff", r: 16 }, { f: 1222, pos: [36, 62, 130], color: "#7dff8a", r: 18 }]);
+  world.add(fw); fw.userData.lights.forEach((l) => world.add(l));
+  const birds = flock(7, { size: 0.6, start: [-30, 70, 40], spread: 16, seed: 9 }); scene.add(birds);
+  const snowCaps = new THREE.Group(); { const sm_ = P.MAT.snow(); for (const [x, y, z, w, d] of [[0, 56.6, 7.0, 9.2, 0.6], [0, 48.6, 7.0, 9.2, 0.6], [0, 60.3, 7.0, 13.5, 1.0], [0, 70.9, 0, 12.8, 12.8]]) { const m = new THREE.Mesh(P.rbox(w, 0.18, d, 0.06), sm_); m.position.set(x, y, z); snowCaps.add(m); }
+    for (const s of [-1, 1]) { const m = new THREE.Mesh(P.rbox(0.3, 0.1, 182, 0.04), sm_); m.position.set(40 + s * 7.9, 2.16, 109); snowCaps.add(m); } P.shadowAll(snowCaps); } scene.add(snowCaps);
+
+  // ================================================================ INSIDE (clock room at dial height)
+  const room = clockRoom({ look }); room.position.set(0, IY, 0); scene.add(room);
+  const RU = room.userData, pend = RU.pendulum.userData;
+  pend.setCoins(5);
+  const plusLabels = [0, 1, 2].map((i) => { const l = label("+0.4 s / day", { h: 0.13 }); room.add(l); l.visible = false; return l; });
+  const qLabel = label("?", { h: 0.36, color: "#ffffff" }); room.add(qLabel); qLabel.visible = false;
+  const lampFill = new THREE.HemisphereLight("#ffe1bc", "#6a4a30", 0); room.add(lampFill);
+  // shadow key: a high work lamp over the movement throws hard scaffold / gear / figure shadows onto the planks
+  const keySpot = new THREE.SpotLight("#ffe2b8", 260, 0, 0.78, 0.55, 2); keySpot.position.set(1.6, IY + 8.6, 3.2); keySpot.target.position.set(-0.4, IY, -0.6);
+  keySpot.castShadow = true; keySpot.shadow.mapSize.set(2048, 2048); keySpot.shadow.camera.near = 2; keySpot.shadow.camera.far = 16; keySpot.shadow.bias = -0.0004; keySpot.shadow.normalBias = 0.025; keySpot.shadow.radius = 3;
+  room.add(keySpot); room.add(keySpot.target);
+  const moonFill = new THREE.HemisphereLight("#8fa8ff", "#2a2a3a", 0); room.add(moonFill);
+  const fl = flash(); scene.add(fl);
+
+  // ================================================================ cast
+  const tom = new Puppet({ outfit: { kind: "suit", color: "#2c3e5c", shirt: "#e8e2d6", pants: "#2a2d36" }, hat: { kind: "cap", color: "#5a4a3a" }, facial: "mustache", height: 1.72, seed: 61, accent: "#d8a640" });
+  const appr = new Puppet({ outfit: { kind: "jacket", color: "#c0392b", shirt: "#f2e8d2", pants: "#2b3a55" }, hair: { kind: "short", color: "#6a3a22" }, height: 1.84, seed: 62, accent: "#f2c230" });
+  const kids = [new Puppet({ outfit: { kind: "jacket", color: "#2f8fd8", pants: "#3a3a44" }, hat: { kind: "beanie", color: "#f2b632" }, height: 1.25, seed: 63, accent: "#f2b632" }),
+    new Puppet({ outfit: { kind: "jacket", color: "#f28a2a", pants: "#2f3f5a" }, hair: { kind: "long", color: "#5a3a22" }, height: 1.2, seed: 64, accent: "#5fb04a" })];
+  const crowd = [["#3a5f8a", "beanie", "#c0392b"], ["#8a3a3a", null, null], ["#4f6a3a", "beanie", "#f2b632"], ["#6a4a7a", "cap", "#2f3f5a"], ["#2f4f5f", "beanie", "#e9dcc0"], ["#9a6a3a", null, null]]
+    .map(([c, hat, hc], i) => new Puppet({ outfit: { kind: "jacket", color: c, pants: "#2a2d36" }, ...(hat ? { hat: { kind: hat, color: hc } } : { hair: { kind: i % 2 ? "long" : "short", color: "#4a2a1a" } }), height: 1.6 + 0.07 * (i % 4), seed: 71 + i, accent: hc || "#e9dcc0" }));
+  const cast = [tom, appr, ...crowd];
+  for (const p of cast) { scene.add(p.object); p.object.visible = false; }
+  // kids ride inside the swing pivots
+  kids[0].object.visible = kids[1].object.visible = false;
+  swLong.userData.swings[0].piv.add(kids[0].object); swShort.userData.swings[0].piv.add(kids[1].object);
+  // hand props
+  const watch = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.018, 24), P.MAT.brass()); c.rotation.x = Math.PI / 2; watch.add(c); const fc = new THREE.Mesh(new THREE.CircleGeometry(0.042, 24), P.M("#f6f1e2", 0.4)); fc.position.z = 0.0095; watch.add(fc); P.shadowAll(watch); } scene.add(watch); watch.visible = false;
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.012, 24), P.M("#c0743e", 0.28, 0.95, { emissive: "#7a3a12", ei: 0 })); coin.castShadow = true; scene.add(coin); coin.visible = false;
+  const dropCoin = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.012, 24), P.M("#c0743e", 0.28, 0.95)); RU.pendulum.userData.tray.add(dropCoin); dropCoin.visible = false;
+  const toCam = V(), camP = V();
+  const holdIn = (o, p, hand = "handA", cam, lift = 0, face = true) => {
+    o.visible = true; p.anchor(hand, o.position); cam.getWorldPosition(camP); toCam.copy(camP).sub(o.position).normalize();
+    o.position.addScaledVector(toCam, 0.05); o.position.y += lift; if (face) o.lookAt(camP); if (o === coin) o.rotateX(Math.PI / 2);
+  };
+
+  // ---------------- character blocking (room-local)
+  const stairAt = (u) => { // u 0 = step 9 (below floor) .. 1 = top step; beyond 1: walk out to (3.0, 2.6)
+    const st = RU.stair;
+    if (u <= 1) { const i = 9 * (1 - u), a = STAIR_A0 + 0.42 * i; return { x: st.x + Math.cos(a) * 0.55, y: -0.22 * (i + 1) + 0.22, z: st.z + Math.sin(a) * 0.55, h: Math.atan2(Math.sin(a - 0.4) - Math.sin(a), Math.cos(a - 0.4) - Math.cos(a)) * 0 + (-a + Math.PI) }; }
+    const k = cl(u - 1), a0 = STAIR_A0, x0 = st.x + Math.cos(a0) * 0.55, z0 = st.z + Math.sin(a0) * 0.55;
+    return { x: lerp(x0, 3.0, k), y: 0, z: lerp(z0, 2.6, k), h: Math.atan2(3.0 - x0, 2.6 - z0) };
+  };
+  const TOM_BOB = [0.85, 0.95], BENCH = [-3.75, 1.55], WATCHSPOT = [1.55, 2.05];
+  const tomWalk = (f) => {  // returns room-local [x, z, heading, walking, dist]
+    if (f < 242) return null;
+    if (f < 268) { const k = sm(242, 268, f), s = stairAt(2); return [lerp(s.x, WATCHSPOT[0], k), lerp(s.z, WATCHSPOT[1], k), Math.atan2(WATCHSPOT[0] - s.x, WATCHSPOT[1] - s.z), k < 1, (f - 242) * 0.05]; }
+    if (f < 586) return [...WATCHSPOT, null, false, 0];
+    if (f < 612) { const k = sm(586, 612, f); return [lerp(WATCHSPOT[0], TOM_BOB[0], k), lerp(WATCHSPOT[1], TOM_BOB[1], k), Math.atan2(TOM_BOB[0] - WATCHSPOT[0], TOM_BOB[1] - WATCHSPOT[1]), k < 1, (f - 586) * 0.05]; }
+    if (f < 656) return [...TOM_BOB, null, false, 0];
+    if (f < 698) { const k = sm(656, 698, f); return [lerp(TOM_BOB[0], BENCH[0], k), lerp(TOM_BOB[1], BENCH[1], k), Math.atan2(BENCH[0] - TOM_BOB[0], BENCH[1] - TOM_BOB[1]), k < 1, (f - 656) * 0.11]; }
+    if (f < 1468) return [...BENCH, null, false, 0];
+    return [...TOM_BOB, null, false, 0];
+  };
+
+  // ---------------- camera plan (frames from words.json)
+  const DIAL_OUT = [1.0, 51.4, 6.95], DIAL_IN = I(1.0, 5.45, 5.15);
+  const cam = camTrack([
+    [0, S([26, 7, 72], [2, 31, 0], 56)],
+    [46, S([6, 48.5, 25], [0.9, 51.8, 6.5], 46), "inOutSine"],
+    [65, S(DIAL_OUT, [1.0, 51.4, 0], 46), "inCubic"],
+    [66, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
+    [86, S(I(0.6, 2.65, 1.35), I(0, 2.16, 0.15), 44), "outCubic"],
+    [112, S(I(1.0, 2.3, 2.3), I(0, 1.75, 0.15), 46), "inOutSine"],
+    [168, S(I(-4.4, 1.55, 4.6), I(2.4, 4.4, -0.6), 54), "inOutSine"],
+    [182, creep(S(I(-4.4, 1.55, 4.6), I(2.4, 4.4, -0.6), 54), 168, 0.25)],
+    [204, S(I(1.4, 0.95, 1.9), I(3.95, 0.7, 3.8), 46), "outExpo"],
+    [242, S(I(1.5, 0.9, 1.7), I(3.9, 0.9, 3.6), 46), "linear"],
+    [262, S(I(2.7, 0.55, 4.5), I(0.6, 3.4, -1.0), 50), "outExpo"],
+    [305, S(I(2.6, 0.62, 4.3), I(0.8, 3.1, -1.0), 50), "linear"],
+    [314, S(I(2.85, 1.65, 4.35), I(1.55, 1.45, 2.05), 46), "outExpo"],
+    [337, S(I(2.75, 1.65, 4.2), I(1.55, 1.45, 2.05), 45), "linear"],
+    [356, S(I(2.95, 1.6, 4.4), I(1.55, 1.4, 2.05), 42, -9), "inOutSine"],   // dolly-zoom-ish push + dutch on "gasps"
+    [387, S(I(2.9, 1.6, 4.3), I(1.55, 1.4, 2.05), 41, -10), "linear"],
+    [440, S(I(2.4, 7.2, 2.4), I(0, 4.4, -1.6), 48), "inOutSine", 0.5],
+    [462, S(I(-0.9, 4.25, 0.75), I(-1.2, 4.02, -0.65), 40), "outExpo", 0.8],
+    [487, S(I(-0.95, 4.2, 0.6), I(-1.2, 4.02, -0.65), 38), "linear"],
+    [505, S(I(1.6, 7.2, 2.4), I(0.3, 3.7, -1.6), 50), "outExpo"],
+    [568, S(I(0.9, 7.0, 1.9), I(0.3, 3.7, -1.6), 46), "linear"],
+    [600, S(I(1.9, 3.4, 3.0), I(0, 3.6, 0.15), 48), "inOutSine"],
+    [630, S(I(1.9, 1.9, 3.2), I(0, 1.4, 0.15), 48), "inOutSine"],
+    [650, S(I(3.2, 0.85, 2.5), I(0.2, 1.25, 0.15), 50), "outExpo"],
+    [684, S(I(3.1, 0.8, 2.35), I(0.2, 1.25, 0.15), 49), "linear"],
+    [702, S(I(-3.2, 1.6, 4.3), I(-4.1, 1.05, 1.5), 46), "outExpo"],
+    [760, S(I(-3.3, 1.6, 4.0), I(-3.9, 1.2, 1.5), 42), "linear"],
+    [790, S(I(-0.55, 1.75, 4.6), I(-3.05, 1.3, 1.65), 48), "outCubic"],
+    [864, S(I(-0.7, 1.75, 4.45), I(-3.05, 1.3, 1.65), 47), "linear"],
+    [880, S(I(-2.6, 1.6, 3.5), I(-3.6, 1.3, 1.55), 46), "outExpo"],
+    [935, S(I(-2.75, 1.55, 3.25), I(-3.6, 1.3, 1.55), 43), "linear"],
+    [952, S(I(-0.6, 3.4, 2.6), I(0.4, 5.0, 5.5), 46), "inOutSine"],
+    [971, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic", 0.6],
+    [978, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
+    [1000, S([6.0, 50.6, 19.5], [0.9, 52.5, 6.55], 44), "outCubic"],
+    [1080, S([5.4, 50.8, 17.5], [1.0, 52.6, 6.55], 42), "linear"],
+    [1100, S([4.6, 51.7, 15.0], [2.0, 52.45, 6.6], 42), "outExpo"],
+    [1150, S([4.3, 51.75, 14.2], [2.0, 52.45, 6.6], 40), "linear"],
+    [1180, S([2.0, 51.0, 17.0], [0.2, 52.2, 6.6], 46), "inOutSine"],
+    [1206, S([36, 2.5, 22.5], [37, 5.4, 36], 48), "outExpo", 6],
+    [1238, S([35.6, 2.4, 23.6], [37, 5.8, 36], 47), "linear"],
+    [1258, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.4 : v)), [1.0, 51.4, 0], 46), "outCubic", 5],
+    [1260, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
+    [1288, S(I(1.3, 2.5, 2.2), I(0, 1.85, 0.15), 50), "outCubic"],
+    [1352, S(I(1.05, 2.4, 1.75), I(0, 1.85, 0.15), 47), "linear"],
+    [1365, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic"],
+    [1366, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
+    [1400, S([21.0, 2.6, -4.6], [24.3, 1.5, 3.5], 46), "outExpo", 4],
+    [1452, S([21.6, 2.45, -3.9], [24.3, 1.5, 3.5], 44), "linear"],
+    [1467, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.4 : v)), [1.0, 51.4, 0], 46), "inCubic", 4],
+    [1468, S(DIAL_IN, I(1.0, 5.45, 0), 46), "linear"],
+    [1492, S(I(0.25, 3.0, 4.95), I(0, 3.05, 0.15), 56), "outCubic"],
+    [1560, S(I(0.25, 2.9, 4.6), I(0, 3.0, 0.15), 54), "linear"],
+    [1600, S(I(2.0, 2.7, 4.1), I(0, 2.7, 0.15), 54), "inOutSine"],
+    [1690, S(I(0.9, 2.45, 3.3), I(0, 2.5, 0.15), 50), "linear"],
+    [1712, S(I(3.3, 1.9, 4.7), I(1.6, 1.35, 1.0), 52), "outCubic"],
+    [1748, S(I(3.15, 1.85, 4.5), I(1.6, 1.35, 1.0), 50), "linear"],
+    [1764, S(I(2.3, 1.65, 3.7), I(2.2, 1.45, 1.6), 44), "inOutSine"],
+    [1785, S(DIAL_IN, I(1.0, 4.4, 9), 46), "inCubic"],
+    [1786, S(DIAL_OUT.map((v, i) => (i === 2 ? 7.2 : v)), [1.0, 48.4, 16], 46), "linear"],
+    [1820, S([74, 9, 128], [8, 38, 0], 50), "outCubic", 6],
+    [1862, S([76, 9.4, 131], [8, 38, 0], 50), "linear"],
+  ]);
+  const kicks = [{ f: 652, amp: 0.03 }, { f: 1189, amp: 0.04 }];
+  const rigF = (f) => { const s = cam(f); let dy = 0, dr = 0; for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 7) { const a = k.amp * Math.pow(1 - d / 7, 2) * (d % 2 ? -1 : 1); dy += a; dr += a * 20; } } return { ...s, pos: [s.pos[0], s.pos[1] + dy, s.pos[2]], roll: s.roll + dr }; };
+
+  // ---------------- light per beat (cross-faded; switches at the dial glass hide under the flash)
+  const MORN = { relAz: undefined, sunAz: 72, sunEl: 16, sunI: 4.6, exposure: 1.15, fog: "#e8d4ba", fogDensity: 0.0042, skyHor: "#ffe0b8", skyMid: "#a9c4e6", skyTop: "#3c6cc0", cloudLit: "#ffe6c8", cloudShade: "#b09a90", envI: 0.8, shadowSoft: 3, bloom: { threshold: 0.95, intensity: 0.5 }, godrays: 0.4,
+    grade: { sat: 1.12, contrast: 1.08, lift: [0.0, 0.0, 0.02], gain: [1.06, 1.0, 0.92], warmHi: 0.08, coolLo: 0.12 } };
+  const INDAY = { relAz: undefined, sunAz: 90, sunEl: 30, sunI: 7.5, sunColor: "#fff4e6", exposure: 1.52, envI: 0.45, fogDensity: 0.0, shadowSoft: 2.2, ao: { radius: 0.9, intensity: 3.2 }, bloom: { threshold: 1.0, intensity: 0.5 },
+    grade: { sat: 0.84, contrast: 1.12, lift: [0.0, 0.0, 0.015], gain: [1.0, 1.0, 1.0], warmHi: 0.04, coolLo: 0.16 } };
+  const DUSK = { relAz: undefined, sunAz: 28, sunEl: 7, sunI: 4.6, sunColor: "#ffc490", exposure: 1.2, skyTop: "#2a4fa8", skyMid: "#8f86c0", skyHor: "#ffb47a", cloudLit: "#ffc89a", cloudShade: "#8a6a8a", fog: "#c9a4b0", fogDensity: 0.0018, envI: 0.7, shadowSoft: 3, bloom: { threshold: 0.9, intensity: 0.6 }, godrays: 0.5,
+    grade: { sat: 1.16, contrast: 1.1, lift: [0.0, 0.0, 0.025], gain: [1.0, 0.98, 0.98], warmHi: 0.06, coolLo: 0.13 } };
+  const SNOWN = { relAz: undefined, sunAz: 200, sunEl: 40, sunI: 0.8, sunColor: "#a8bcff", exposure: 1.4, fog: "#2c3c68", fogDensity: 0.0055, skyTop: "#070d22", skyMid: "#16244a", skyHor: "#36487a", envI: 0.9, shadowSoft: 4, bloom: { threshold: 0.7, intensity: 0.9 } };
+  const INNIGHT = { relAz: undefined, sunAz: 90, sunEl: 30, sunI: 1.6, sunColor: "#9fb6ff", exposure: 1.45, envI: 0.5, fogDensity: 0.0, shadowSoft: 3, ao: { radius: 0.9, intensity: 3.0 }, bloom: { threshold: 0.75, intensity: 0.9 } };
+  const PARK = { ...SNOWN, fogDensity: 0.004, exposure: 1.75, sunI: 1.3, skyHor: "#3e5288" };
+  const INDAWN = { ...INDAY, sunAz: 90, sunEl: 9, sunI: 5.2, sunColor: "#ffb36a", exposure: 1.15, grade: { sat: 1.16, contrast: 1.1, lift: [0.01, 0.0, 0.02], gain: [1.09, 0.99, 0.88], warmHi: 0.1, coolLo: 0.12 } };
+  const DAWN = { relAz: undefined, sunAz: 70, sunEl: 11, sunI: 4.6, sunColor: "#ffbe7a", exposure: 1.18, fog: "#f1c9a2", fogDensity: 0.0016, skyTop: "#2f66c4", skyMid: "#9fc0e8", skyHor: "#ffd9a0", envI: 0.75, shadowSoft: 3, godrays: 0.45,
+    grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.9], warmHi: 0.09, coolLo: 0.12 } };
+  const LSEQ = [[0, "golden", MORN], [60, "interior", INDAY], [972, "golden", DUSK], [1143, "night", SNOWN], [1254, "night", INNIGHT], [1360, "night", PARK], [1462, "night", INNIGHT], [1690, "golden", INDAWN], [1780, "golden", DAWN]];
+  const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
+  const mixv = (a, b, k) => {
+    if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
+    if (typeof a === "string" && a[0] === "#" && typeof b === "string") return "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => mixv(x, b[i], k));
+    if (a && b && typeof a === "object") { const o = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) o[key] = mixv(a[key], b[key], k); return o; }
+    return k < 0.5 ? a : b;
+  };
+  const XF = (i) => (LSEQ[i][0] === 1143 || LSEQ[i][0] === 1690 ? 14 : 8);
+  const lookAt = (f) => {
+    let i = 0; while (i + 1 < LSEQ.length && f >= LSEQ[i + 1][0]) i++;
+    const cur = LSEQ[i], xf = XF(i);
+    if (i > 0 && f < cur[0] + xf) { const k = sm(0, 1, (f - cur[0] + 1) / xf); return { preset: cur[1], over: mixv(full(LSEQ[i - 1]), full(cur), k) }; }
+    return { preset: cur[1], over: cur[2] };
+  };
+  const nightK = (f) => Math.max(sm(1143, 1157, f) * (1 - sm(1690, 1704, f)), 0);
+  const tVis = (o, v) => { if (o.visible !== v) o.visible = v; };
+
+  return {
+    rig: rigF, lookAt,
+    timeAt: (f) => f / 30,
+    shadowFocus: (f) => {
+      if (insideAt(f)) return [0, IY + 2.5, 0.5];
+      if (f < 66) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
+    },
+    shadowRadius: (f) => (insideAt(f) ? 9 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
+    dofAt: (f) => (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
+    afterLook(f) {
+      // interior: beams through the sunlit dial, dial backs glow, lamps
+      const t = f / fps;
+      if (insideAt(f)) { const day = f < 978 ? 1 : f >= 1690 ? 1.25 : 0.4; RU.updateBeams(look.sunDir(), day, t); RU.beams.forEach((b) => b.material.uniforms.uC.value.set(f >= 1260 && f < 1690 ? "#9fb8ff" : f >= 1690 ? "#ffb070" : "#ffd9a0")); }
+    },
+    update(f, cm) {
+      const t = f / fps, inside = insideAt(f), sd = look.sunDir(), nk = nightK(f);
+      tVis(world, !inside); tVis(T, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
+      fl.userData.update(cm, flashAt(f));
+      // ---- outside
+      if (!inside) {
+        ridges.update?.(cm); for (const g of grass) g.update?.(t); river.userData.update(t);
+        const hrs = f < 300 ? 7.08 + t / 3600 : f < 1143 ? 8.25 + 0.004 * sm(1057, 1075, f) * Math.sin((f - 1057) * 0.6) * (1 - sm(1075, 1100, f)) : f < 1300 ? 11.85 : 6.5 + (f - 1786) / 30 / 3600;
+        T.userData.setTime(hrs);
+        // starlings droop the minute hand (bounce + sag) - hand points to 3 (+X)
+        const mh = T.userData.dials[0].userData.minute; if (f >= 1057 && f < 1143) mh.rotation.z = -Math.PI / 2 - 0.05 * sm(1060, 1095, f) - 0.02 * Math.sin((f - 1060) * 0.5) * Math.exp(-(f - 1060) / 12);
+        T.userData.setLit(f >= 1143 && f < 1700 ? 2.2 : f >= 1000 ? 0.6 * sm(1000, 1100, f) : 0);
+        for (const h of houses) h.userData.setLit?.(nk * 2.2);
+        parkLights.forEach((l) => { l.intensity = 30 * nk; }); bridgeLights.forEach((l) => { l.intensity = 40 * nk; });
+        snow.userData.update(t, cm.position, f >= 1143 && f < 1262 ? sm(1143, 1170, f) : 0);
+        fw.userData.update(f);
+        // buses on the bridge (one each way), visible by day
+        buses[0].position.set(36.4, 1.05, ((40 + f * 0.25) % 200) + 10); buses[0].rotation.y = 0; buses[0].userData.animate(t, 7.5);
+        buses[1].position.set(43.6, 1.05, 200 - ((f * 0.22 + 70) % 190)); buses[1].rotation.y = Math.PI; buses[1].userData.animate(t, 6.6);
+        buses.forEach((b) => (b.visible = f < 1143 || f >= 1700));
+        // flag
+        const flag = parl.userData.flag; if (flag) { const pa = flag.geometry.attributes.position; for (let v = 0; v < pa.count; v++) { const x = pa.getX(v) + 2.5; pa.setZ(v, Math.sin(x * 1.2 - t * 4) * 0.18 * x); } pa.needsUpdate = true; }
+        // starlings: land along the minute hand (dial 0 local +X), then perch
+        const D = T.userData.dials[0]; D.updateMatrixWorld(true);
+        const perch = []; for (let i = 0; i < 7; i++) perch.push(V(0.5 + i * 0.42, 0.16 + (i % 2) * 0.05, 0.36 + (i % 3) * 0.03).applyMatrix4(D.matrixWorld));
+        birds.visible = f >= 1000 && f < 1180; if (birds.visible) birds.userData.update(f, perch, { f0: 1030, f1: 1068, face: Math.PI / 2 });
+      }
+      // ---- inside
+      if (inside) {
+        RU.movement.userData.update(t, PERIOD(f) < 3.9 ? 1.3 : 1);
+        pend.setAngle(pendAngle(f));
+        RU.regHand.rotation.z = -Math.floor(t) * Math.PI / 30;
+        const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
+        RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.3 : 0.32; });
+        RU.lamps.forEach((l) => { l.intensity = f >= 1260 && f < 1690 ? 30 : 14; });
+        lampFill.intensity = f >= 1260 && f < 1690 ? 0.35 : 0.25; moonFill.intensity = f >= 1260 && f < 1690 ? 0.55 : 0;
+        // tin lid + coins on the tray
+        RU.tinLid.rotation.z = -1.9 * sm(700, 714, f) * (f < 1468 ? 1 : 0);
+        let nCoins = 5; if (f >= 1490) nCoins = 6; if (f >= 1712) nCoins = 6 - Math.min(4, Math.floor((f - 1712) / 6));
+        pend.setCoins(nCoins);
+        // dropping penny (explanation)
+        dropCoin.visible = f >= 1472 && f < 1490; if (dropCoin.visible) { const k = (f - 1472) / 18; dropCoin.position.set(0, 0.022 + 5 * 0.013 + 0.6 * (1 - k * k), 0); }
+        // balance point marker rises, ghost (shorter) pendulum, +0.4 s labels
+        const expl = f >= 1490 && f < 1696;
+        const cm0 = 3.9 * 0.86, rise = 0.42 * sm(1496, 1532, f);
+        pend.setMarker(cm0 - rise, expl);
+        pend.setGhost(lerp(3.9, 3.25, sm(1540, 1566, f)), pendAngle(f) * 1.0, f >= 1540 && f < 1696);
+        plusLabels.forEach((l, i) => { const f0 = 1640; l.visible = i === 0 && f >= f0 && f < 1696; if (l.visible) { const k = sm(f0, f0 + 8, f); { const rs = rigF(f), cp = V(...rs.pos), fw = V(...rs.look).sub(cp).normalize(), up = V(0, 1, 0).sub(fw.clone().multiplyScalar(fw.y)).normalize(); const wp = cp.clone().addScaledVector(fw, 4.2).addScaledVector(up, 1.15 + 0.04 * k); l.position.copy(l.parent.worldToLocal(wp)); l.quaternion.copy(cm.quaternion); } l.scale.setScalar(1); l.material.opacity = k; } });
+        qLabel.visible = f >= 1262 && f < 1350; if (qLabel.visible) { const k = sm(1266, 1276, f); { const rs = rigF(f), cp = V(...rs.pos), fw = V(...rs.look).sub(cp).normalize(), up = V(0, 1, 0).sub(fw.clone().multiplyScalar(fw.y)).normalize(), rt = fw.clone().cross(up).normalize(); qLabel.position.copy(qLabel.parent.worldToLocal(cp.clone().addScaledVector(fw, 2.6).addScaledVector(up, 0.55 + 0.03 * Math.sin(f * 0.15)).addScaledVector(rt, -0.42))); } qLabel.material.opacity = k; }
+        { const ok = f >= 1744; RU.board.set(ok ? "0 s" : "+7 s", ok ? "#7dff8a" : "#ff6b5a", ok ? "ON TIME" : "FAST"); }
+      }
+      // -------- characters
+      for (const p of cast) p.object.visible = false;
+      watch.visible = coin.visible = false; kids.forEach((k) => (k.object.visible = false));
+      const show = (p, x, y, z) => { p.object.visible = true; p.object.position.set(x, y, z); p.update(cm, sd); };
+      if (inside) {
+        // Tom
+        let tp = null;
+        if (f >= 178 && f < 242) { const u = sm(182, 232, f) + sm(232, 242, f) * 0.6, s = stairAt(u); tp = [s.x, s.y, s.z, s.h, true]; }
+        else if (f < 1260 || f >= 1600) { const w = tomWalk(f); if (w) tp = [w[0], 0, w[1], w[2], w[3], w[4]]; }
+        if (tp && f >= 178 && !(f >= 1260 && f < 1692)) {
+          show(tom, tp[0], tp[1] + IY, tp[2]);
+          const L = (x, y, z) => IV(x, y, z);
+          let act = "idle", emo = "neutral", st = 0, look_ = undefined, prev, talk = 0, head = tp[3] ?? undefined;
+          if (tp[4]) { act = "walk"; st = 182 / 30; }
+          else if (f < 309) { act = "hold"; emo = "neutral"; st = 268 / 30; }
+          else if (f < 337) { act = "shock"; emo = "shocked"; st = 309 / 30; prev = { action: "hold", actionStart: 268 / 30 }; }
+          else if (f < 387) { act = "facepalm"; emo = "scared"; st = 337 / 30; talk = talkAt(f); }
+          else if (f < 586) { act = "think"; emo = "neutral"; st = 395 / 30; look_ = L(0, 4.4, -1.6); }
+          else if (f < 656) { act = "shrug"; emo = "happy"; st = 616 / 30; look_ = L(0, 1.3, 0.15); }
+          else if (f < 763) { act = f < 733 ? "idle" : "hold"; emo = f < 733 ? "neutral" : "happy"; st = f < 733 ? 700 / 30 : 733 / 30; head = lerp(-Math.PI / 2 - 0.15, 0.2, sm(726, 748, f)); }
+          else if (f < 864) { act = "idle"; emo = "deadpan"; st = 763 / 30; look_ = L(-2.45, 1.75, 1.3); head = lerp(0.2, Math.atan2(1.3, -0.25), sm(763, 780, f)); }
+          else if (f < 979) { act = f < 932 ? "talk" : "hold"; emo = "smug"; st = f < 932 ? 864 / 30 : 932 / 30; talk = f < 975 ? talkAt(f) : 0; look_ = L(-2.45, 1.75, 1.3); head = lerp(0.2, Math.atan2(1.3, -0.25), sm(763, 780, f)); }
+          else if (f < 1696) { act = "think"; emo = "neutral"; st = 1600 / 30; look_ = L(0, 2.2, 0.15); }
+          else if (f < 1760) { act = "push"; emo = "determined"; st = 1700 / 30; look_ = L(0, 2.2, 0.15); }
+          else { act = "cheer"; emo = "happy"; st = 1766 / 30; }
+          tom.pose(t, { action: act, emotion: emo, actionStart: st, prev, talk, lookAtWorld: look_, heading: head, speed: 1.3, dist: tp[5] ?? (f - 182) * 0.035 });
+          if (f >= 262 && f < 340) holdIn(watch, tom, "handA", cm, 0.02);
+          if (f >= 740 && f < 979) { holdIn(coin, tom, "handA", cm, 0.04); coin.material.emissiveIntensity = f >= 745 && f < 760 ? 1.5 * Math.sin((f - 745) / 15 * Math.PI) : 0; }
+        }
+        // apprentice
+        if ((f >= 763 && f < 979) || f >= 1696) {
+          const ax = f < 979 ? -2.45 : 0.05, az = f < 979 ? 1.3 : 1.9;
+          show(appr, ax, IY, az);
+          let act = "idle", emo = "neutral", st = 763 / 30, prev, look_;
+          if (f < 805) { act = "shock"; emo = "surprised"; st = 765 / 30; }
+          else if (f < 864) { act = f < 836 ? "point" : "talk"; emo = "smug"; st = f < 836 ? 808 / 30 : 836 / 30; prev = f < 836 ? { action: "shock", actionStart: 765 / 30 } : { action: "point", actionStart: 808 / 30 }; }
+          else if (f < 979) { act = f < 905 ? "shrug" : "idle"; emo = f < 932 ? "surprised" : "neutral"; st = f < 905 ? 866 / 30 : 905 / 30; }
+          else if (f < 1766) { act = "think"; emo = "neutral"; st = 1600 / 30; look_ = IV(0, 2.2, 0.15); }
+          else { act = "cheer"; emo = "happy"; st = 1770 / 30; }
+          appr.pose(t, { action: act, emotion: emo, actionStart: st, prev, talk: f >= 763 && f < 864 ? talkAt(f) : 0, lookAtWorld: look_ || (f < 979 ? IV(-3.75, 1.6, 1.55) : undefined), heading: f < 979 ? Math.atan2(-1.3, 0.25) : undefined });
+        }
+      } else {
+        // New Year crowd on the bridge (snow): wait, cheer at the fireworks, check watches, shrug at the late clock
+        if (f >= 1180 && f < 1262) {
+          const spots = [[34.2, 33.2], [35.4, 34.6], [37.0, 33.6], [38.6, 35.2], [40.2, 34.0], [36.2, 36.4]];
+          crowd.forEach((p, i) => {
+            const [x, z] = spots[i]; show(p, x, 1.0, z);
+            const ph = f < 1189 ? 0 : f < 1214 ? 1 : f < 1235 ? 2 : 3;
+            const act = ["idle", "cheer", "hold", "shrug"][ph], emo = ["neutral", "happy", "surprised", "deadpan"][ph], st = [1180, 1190 + i * 2, 1214 + i * 2, 1235 + i][ph] / 30;
+            p.pose(t, { action: act, emotion: emo, actionStart: st, heading: ph === 1 ? 0.0 + (i % 3 - 1) * 0.3 : ph === 2 ? Math.PI * 0.95 + (i % 2 ? 0.25 : -0.25) : Math.PI + (i % 3 - 1) * 0.35, lookAt: { x: 0, y: ph === 1 ? 0.9 : 0.3 } });
+          });
+        }
+        // kids on the swings (playground)
+        if (f >= 1366 && f < 1468) {
+          const aL = 0.55 * Math.sin((t - 45.5) * 2 * Math.PI / 3.5), aS = 0.55 * Math.sin((t - 45.5) * 2 * Math.PI / 2.4);
+          swLong.userData.setAngle(0, aL); swShort.userData.setAngle(0, aS);
+          [[kids[0], swLong], [kids[1], swShort]].forEach(([k, sw]) => { k.object.visible = true; k.object.position.set(0, -(sw.userData.h - 0.45) - 0.05, 0); k.update(cm, sd); k.pose(t, { action: "sit", emotion: "happy", actionStart: 45.5, heading: Math.PI / 2 + 0.25, lookAt: { x: 0.6, y: 0 } }); k.object.position.y = -(sw.userData.h - 0.45) - 0.05; });
+        }
+        // morning / dawn commuters on the bridge pavement (tiny in the wides, but alive)
+        if (f >= 1786) { crowd.slice(0, 4).forEach((p, i) => { const z = 40 + i * 9 + (f - 1786) * 0.04 * (i % 2 ? 1 : -1); show(p, 33.4 + (i % 2) * 0.8, 1.0, z); p.pose(t, { action: f >= 1830 && i < 2 ? "hold" : "walk", emotion: "happy", actionStart: f >= 1830 ? 1830 / 30 : 0, speed: 1.2, dist: f * 0.04, heading: i % 2 ? 0 : Math.PI }); }); }
+      }
+    },
+  };
+}

@@ -127,3 +127,27 @@ Format pro Eintrag:
   Gesicht: Wangen-Kugeln = Warzen, große Nasen-Pyramide = Schnabel -> weglassen bzw. kleiner Keil.
   Kleine Gesichter brauchen Übertreibung: in act() FX-Gain nur für facet (Brauen x1,9, Augen-Ausdruck x1,8, Münder x1,3).
 - Offen: in Totalen bleiben Gesichter klein -> über Kamera/Close-ups in der Story lösen, nicht über die Figur.
+
+## 2026-12-12 – "Pocket Change" (Big Ben, Pennies am Pendel) – erster Innenraum-Short
+- Neue Module: `clock.js` (Uhrturm mit Maßwerk-Haut, Uhrwerk, Pendel mit Münzen/Marker/Geist-Ring, Uhrenraum),
+  `city.js` (Brücke, Parlament, Bus, Schaukel, Ufer), `fx.js` (Schnee, Feuerwerk, Vogelschwarm, Blitz, Wasser, Label).
+- Ortswechsel ohne Schnitt: Kamera fliegt durchs Zifferblatt-Glas, weißer `flash()` vor der Linse kaschiert
+  Szene-/Licht-Wechsel (6 f hoch, 9 f runter). Funktioniert gut; Bewerter stören sich nicht an den Weißframes.
+- Stimme: `cut_gaps.py` (Pausen auf 0,16 s) + atempo 1.03 bringt 76 s Rohstimme auf 61,5 s ohne Hast.
+- Bewertung (je 2 Opus-Bewerter, Ø): R1 4,2 -> R2 5,5 -> R3 5,8 -> R4 **6,3**. Größte Sprünge:
+  1) **Hold-Bögen** in `camTrack`: jedes "linear"-Halte-Segment orbitet 0,15°/f um sein Ziel, der nächste Move baut
+     den Versatz ab -> hold 40,6 % -> 17 % ohne neue Keys (Kamerafahrten 3,5 -> 7).
+  2) Innenraum: env runter (0,85 -> 0,45), Kontrast hoch, Sättigung 0,84, neutralere Ziegel -> kein Rosa-Schleier.
+  3) Bugs der Bewerter: zu enge Gesichts-Close-ups, Labels/Tafeln angeschnitten, Schnee im Innenraum.
+- Allgemeine Fixes im Skill: weicher Kontaktschatten (Radial-Alpha statt harter 14-Eck-Scheibe) in char3d/facet3d;
+  Labels `depthTest:false` und kamerarelativ aus `rigF(f)` platzieren (nicht `cm` -> hinkt einen Frame);
+  Schneeflocken nahe der Linse ausblenden (sonst "Mond-Sechsecke"); Vögel mit Kopf/Schnabel/Schwanz, beim Sitzen
+  seitlich (`face`) - frontal gesehen lesen sie sich als Perlenkette.
+- Falle: `stills.cjs` braucht die Seite MIT Importmap (`_run_t_story.html`, von run_seq.sh erzeugt), sonst hängt es
+  10 min auf `__ready` ("Failed to resolve module specifier three").
+- Falle: Kopf-Heading per `f < X ? a : undefined` springt -> immer mit `lerp(.., sm(..))` überblenden (Pops 736/761 weg).
+- Plateau ~6,3 wie bei Pisa. Konstant schwach: Figuren-Animation 5 (Posen halten 60-90 f), Schatten 5,5,
+  Terrain 5 (Story fast nur innen). sky_blue/detail-FIX in lookcheck strukturell (Innenraum-Story) - Messung gegen
+  Außen-Referenzen ist hier nur bedingt sinnvoll; nächstes Mal ein Innen-Biome in targets.json anlegen.
+- Nächstes Mal: Gesten-Wechsel alle 20-30 f in Dialogen, mehr Außenanteil (Hook/Outro länger, Drohne über Stadt),
+  Schatten-Spot von Anfang an im Innenraum (`keySpot`, castShadow 2048).

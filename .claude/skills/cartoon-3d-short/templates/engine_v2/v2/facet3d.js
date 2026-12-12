@@ -10,6 +10,9 @@ import * as CA from './charanim.js';
 export function makeFacet(THREE, X) {
   const { M, MB, mesh, grp, noInk, jit, shade, MOUTH_GEO, TEETH_GEO, TONGUE_GEO, addHat } = X;
   const PI = Math.PI, TAU = PI * 2;
+  // soft contact-shadow blob (radial gradient, no hard polygon edge)
+  let _blobTex = null; const softBlob = (op) => { if (!_blobTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.7)'); g.addColorStop(.6, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); _blobTex = new THREE.CanvasTexture(c); }
+    return new THREE.MeshBasicMaterial({ color: '#1A1410', alphaMap: _blobTex, transparent: true, opacity: op, depthWrite: false }); };
   // facet tone jitter: every triangle gets its own brightness (vertex colours, flat shaded) -> the painted-facet look
   function facet(geo, seed, j = 0, v = .07) {
     if (j) jit(geo, j, seed);
@@ -135,7 +138,7 @@ export function makeFacet(THREE, X) {
       fm(wr, new THREE.IcosahedronGeometry(.026 * s, 0), skin, sd + 49, side * -.05 * s, -.035 * s, .02 * s, .003 * s, .05).scale.set(.9, 1.3, .9);
       R[side > 0 ? 'armL' : 'armR'] = { sh, el, wr };
     }
-    const blob = noInk(mesh(root, new THREE.CircleGeometry(.3 * s * G, 14), MB('#1A1410', { transparent: true, opacity: .5, depthWrite: false }), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
+    const blob = noInk(mesh(root, new THREE.CircleGeometry(.34 * s * G, 24), softBlob(.42), 0, .012, 0, false)); blob.rotation.x = -PI / 2; blob.renderOrder = 1; R.blob = blob;
     const chestY = legLen + .06 * s + TL * .92;
     root.userData.headTop = () => chestY + .075 * s + (HC.y + ay) * KH;
     root.userData.rest = { legLen, s };
