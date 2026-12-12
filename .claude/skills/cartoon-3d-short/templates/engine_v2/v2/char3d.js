@@ -10,6 +10,7 @@
 //   const e = C3.emu({ seed:3 });  C3.emuAct(e, t, { run:{from,to,t0,t1}, mode:'idle'|'peck'|'alert'|'run', expr:'smug' });
 // Everything is STATELESS (a pure function of t), so any frame can be rendered alone (workers render out of order).
 import * as CA from './charanim.js';
+import { makeFacet } from './facet3d.js';
 
 export function makeChar3D(THREE, core = {}) {
   const PI = Math.PI, TAU = PI * 2;
@@ -101,9 +102,64 @@ export function makeChar3D(THREE, core = {}) {
   POSES.reachOne = { L: POSES.fists.L, R: POSES.reach.R }; POSES.thinkPoint = { L: POSES.think.L, R: POSES.point.R };
   const POSE_LEGS = { crouch: { th: .9, kn: 1.5, hip: -.45 }, sit: { th: 1.45, kn: 1.5, hip: 0 }, wide: { spread: .18 } };
 
+  // hats (shared by the classic and the facet builder; built in nominal head units)
+  function addHat(head, HC, headR, s, o, R) {
+    if (o.hat === 'slouch') {   // Australian slouch hat: one side of the brim pinned up, rising-sun badge, puggaree
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .6, 0); hat.rotation.z = .06; R.hat = hat;
+      for (const sd of [1, -1]) { const st = mesh(hat, new THREE.BoxGeometry(.012 * s, .3 * s, .012 * s), M('#4A3624'), sd * .25 * s, -.16 * s, .04 * s, false); st.rotation.z = sd * -.15; }
+      mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .27 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
+      mesh(hat, new THREE.CylinderGeometry(.272 * s, .275 * s, .06 * s, 8), bm, 0, .03 * s, 0);
+      const brim = mesh(hat, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); brim.rotation.y = PI;   // right half flat (−x side)
+      const up = grp(hat, .24 * s, 0, 0); up.rotation.set(-.1, 0, 1.3); const ub = mesh(up, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); ub.scale.set(.3, 1, .72);
+      mesh(up, new THREE.CylinderGeometry(.045 * s, .045 * s, .015 * s, 10), M('#D8B848', { metalness: .3, roughness: .5 }), .09 * s, .022 * s, 0);
+    } else if (o.hat === 'akubra' || o.hat === 'brim') {
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .7, 0); R.hat = hat;
+      mesh(hat, jit(new THREE.CylinderGeometry(.19 * s, .25 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
+      mesh(hat, new THREE.CylinderGeometry(.252 * s, .255 * s, .05 * s, 8), bm, 0, .03 * s, 0);
+      const b = mesh(hat, jit(new THREE.CylinderGeometry(.46 * s, .48 * s, .025 * s, 12), .008, o.seed), hm, 0, 0, 0); b.rotation.x = .04;
+    } else if (o.hat === 'top') {   // 1860s stovepipe: tall slightly flared crown, curled brim, ribbon band
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .72, 0); R.hat = hat;
+      mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .18 * s, .46 * s, 10), .006, o.seed), hm, 0, .25 * s, 0);
+      mesh(hat, new THREE.CylinderGeometry(.183 * s, .183 * s, .07 * s, 10), bm, 0, .06 * s, 0);
+      const b = mesh(hat, new THREE.CylinderGeometry(.3 * s, .3 * s, .025 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .86);
+    } else if (o.hat === 'bowler') {
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .66, 0); R.hat = hat;
+      const c = mesh(hat, new THREE.SphereGeometry(.2 * s, 10, 6, 0, TAU, 0, PI / 2), hm, 0, .03 * s, 0); c.scale.set(1, 1.15, .95);
+      mesh(hat, new THREE.CylinderGeometry(.203 * s, .203 * s, .05 * s, 10), bm, 0, .045 * s, 0);
+      const b = mesh(hat, new THREE.CylinderGeometry(.29 * s, .29 * s, .022 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .85);
+    } else if (o.hat === 'helm') {   // bronze Montefortino-style helmet (Carthage/Rome): dome + knob + neck guard + cheek plates + optional crest
+      const hm = M(o.hatCol || '#B8893A', { metalness: .55, roughness: .35 }); const hat = grp(head, 0, HC.y + headR * .25, -.01 * s); R.hat = hat;
+      mesh(hat, new THREE.SphereGeometry(headR * 1.1, 12, 7, 0, TAU, 0, PI * .5), hm, 0, 0, 0);
+      mesh(hat, new THREE.CylinderGeometry(headR * 1.14, headR * 1.18, .05 * s, 12), hm, 0, .0, 0);
+      mesh(hat, new THREE.ConeGeometry(.04 * s, .09 * s, 6), hm, 0, headR * 1.12, 0);
+      const ng = mesh(hat, new THREE.BoxGeometry(headR * 1.6, .03 * s, headR * .5), hm, 0, -.02 * s, -headR * .95); ng.rotation.x = .35;
+      for (const sd of [-1, 1]) { const ch = mesh(hat, new THREE.BoxGeometry(.03 * s, headR * .8, headR * .5), hm, sd * headR * 1.08, -headR * .45, headR * .25); ch.rotation.z = sd * .12; }
+      if (o.crest) { const cm = M(o.crest); for (let k = 0; k < 7; k++) { const a = -1.1 + k * .37; const f = mesh(hat, new THREE.BoxGeometry(.05 * s, .16 * s, .1 * s), cm, 0, headR * 1.15 + Math.cos(a) * .12 * s, Math.sin(a) * headR * .95); f.rotation.x = a; } }
+    } else if (o.hat === 'bonnet') {   // 1860s bonnet: deep brim framing the face, ribbon bow under the chin
+      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .1, -.02 * s); R.hat = hat;
+      const shell = mesh(hat, new THREE.SphereGeometry(headR * 1.12, 10, 6, 0, TAU, 0, PI * .55), hm, 0, 0, -.02 * s); shell.rotation.x = -.5;
+      const brim = mesh(hat, new THREE.TorusGeometry(headR * 1.05, .045 * s, 5, 12), hm, 0, .02 * s, headR * .45); brim.scale.set(1, 1.08, 1);
+      const bow = mesh(hat, new THREE.IcosahedronGeometry(.05 * s, 0), bm, 0, -headR * 1.0, headR * .55); bow.scale.set(1.6, .8, .8);
+    } else if (o.hat === 'beanie') {   // knitted skull cap with a turned-up rim (medieval masons)
+      const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .32, -.01 * s); R.hat = hat;
+      const c = mesh(hat, jit(new THREE.SphereGeometry(headR * 1.08, 9, 5, 0, TAU, 0, PI / 2), .01, o.seed + 7), hm, 0, 0, 0); c.scale.set(1, .95, 1);
+      mesh(hat, new THREE.CylinderGeometry(headR * 1.1, headR * 1.12, .07 * s, 9), M(shade(o.hatCol, .82)), 0, .01 * s, 0);
+    } else if (o.hat === 'hardhat') {  // modern safety helmet: dome, ridge, full brim with a longer peak
+      const hm = M(o.hatCol, { roughness: .55 }); const hat = grp(head, 0, HC.y + headR * .4, 0); R.hat = hat;
+      const c = mesh(hat, new THREE.SphereGeometry(headR * 1.1, 12, 6, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .92, 1.02);
+      mesh(hat, new THREE.BoxGeometry(.05 * s, .05 * s, headR * 2.0), hm, 0, headR * .95, 0);
+      const b = mesh(hat, new THREE.CylinderGeometry(headR * 1.22, headR * 1.24, .025 * s, 14), hm, 0, .0, .03 * s); b.scale.set(1, 1, 1.12);
+    } else if (o.hat === 'cap') {
+      const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .55, 0); R.hat = hat;
+      const c = mesh(hat, new THREE.SphereGeometry(headR * 1.04, 8, 4, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .7, 1);
+      mesh(hat, new THREE.CylinderGeometry(.2 * s, .2 * s, .02 * s, 8, 1, false, -PI / 2, PI), hm, 0, .0, .2 * s).scale.z = .9;
+    }
+  }
+
   // ---------------- the person builder ----------------
   let SEED = 0;
   function person(o = {}) {
+    if (o.style === 'facet') return FACET.person(o);
     o = { h: 1.7, skin: '#F1C39A', shirt: '#9A8A58', pants: '#7A6A48', boots: '#4A3626', belt: '#5A4230', hat: 'none', hatCol: '#8A7650', band: '#3A3024',
       hair: '#5A3A22', mustache: false, beard: false, brows: null, girth: 1, seed: ++SEED, nose: 'ball', sleeves: true, medal: false, collar: null, ...o };
     const H = o.h, s = H / 1.7, G = o.girth;
@@ -182,56 +238,7 @@ export function makeChar3D(THREE, core = {}) {
     if (o.beard) { const b = mesh(head, jit(new THREE.IcosahedronGeometry(.2 * s, 1), .02, o.seed), hairM, 0, HC.y - .17 * s, .1 * s); b.scale.set(1.25, .8, .7); }
     // hair + hats
     if (o.hat === 'none' || o.hat === 'bonnet' || o.hairVisible) { const hc = mesh(head, jit(new THREE.IcosahedronGeometry(headR * 1.03, 1), .015, o.seed + 4), hairM, 0, HC.y + .03 * s, -.03 * s); hc.scale.set(1.02, .88, .98); }
-    if (o.hat === 'slouch') {   // Australian slouch hat: one side of the brim pinned up, rising-sun badge, puggaree
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .6, 0); hat.rotation.z = .06; R.hat = hat;
-      for (const sd of [1, -1]) { const st = mesh(hat, new THREE.BoxGeometry(.012 * s, .3 * s, .012 * s), M('#4A3624'), sd * .25 * s, -.16 * s, .04 * s, false); st.rotation.z = sd * -.15; }
-      mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .27 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
-      mesh(hat, new THREE.CylinderGeometry(.272 * s, .275 * s, .06 * s, 8), bm, 0, .03 * s, 0);
-      const brim = mesh(hat, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); brim.rotation.y = PI;   // right half flat (−x side)
-      const up = grp(hat, .24 * s, 0, 0); up.rotation.set(-.1, 0, 1.3); const ub = mesh(up, new THREE.CylinderGeometry(.4 * s, .42 * s, .03 * s, 12, 1, false, 0, PI), hm, 0, 0, 0); ub.scale.set(.3, 1, .72);
-      mesh(up, new THREE.CylinderGeometry(.045 * s, .045 * s, .015 * s, 10), M('#D8B848', { metalness: .3, roughness: .5 }), .09 * s, .022 * s, 0);
-    } else if (o.hat === 'akubra' || o.hat === 'brim') {
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .7, 0); R.hat = hat;
-      mesh(hat, jit(new THREE.CylinderGeometry(.19 * s, .25 * s, .2 * s, 8), .008, o.seed), hm, 0, .1 * s, 0);
-      mesh(hat, new THREE.CylinderGeometry(.252 * s, .255 * s, .05 * s, 8), bm, 0, .03 * s, 0);
-      const b = mesh(hat, jit(new THREE.CylinderGeometry(.46 * s, .48 * s, .025 * s, 12), .008, o.seed), hm, 0, 0, 0); b.rotation.x = .04;
-    } else if (o.hat === 'top') {   // 1860s stovepipe: tall slightly flared crown, curled brim, ribbon band
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .72, 0); R.hat = hat;
-      mesh(hat, jit(new THREE.CylinderGeometry(.2 * s, .18 * s, .46 * s, 10), .006, o.seed), hm, 0, .25 * s, 0);
-      mesh(hat, new THREE.CylinderGeometry(.183 * s, .183 * s, .07 * s, 10), bm, 0, .06 * s, 0);
-      const b = mesh(hat, new THREE.CylinderGeometry(.3 * s, .3 * s, .025 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .86);
-    } else if (o.hat === 'bowler') {
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .66, 0); R.hat = hat;
-      const c = mesh(hat, new THREE.SphereGeometry(.2 * s, 10, 6, 0, TAU, 0, PI / 2), hm, 0, .03 * s, 0); c.scale.set(1, 1.15, .95);
-      mesh(hat, new THREE.CylinderGeometry(.203 * s, .203 * s, .05 * s, 10), bm, 0, .045 * s, 0);
-      const b = mesh(hat, new THREE.CylinderGeometry(.29 * s, .29 * s, .022 * s, 14), hm, 0, 0, 0); b.scale.set(1, 1, .85);
-    } else if (o.hat === 'helm') {   // bronze Montefortino-style helmet (Carthage/Rome): dome + knob + neck guard + cheek plates + optional crest
-      const hm = M(o.hatCol || '#B8893A', { metalness: .55, roughness: .35 }); const hat = grp(head, 0, HC.y + headR * .25, -.01 * s); R.hat = hat;
-      mesh(hat, new THREE.SphereGeometry(headR * 1.1, 12, 7, 0, TAU, 0, PI * .5), hm, 0, 0, 0);
-      mesh(hat, new THREE.CylinderGeometry(headR * 1.14, headR * 1.18, .05 * s, 12), hm, 0, .0, 0);
-      mesh(hat, new THREE.ConeGeometry(.04 * s, .09 * s, 6), hm, 0, headR * 1.12, 0);
-      const ng = mesh(hat, new THREE.BoxGeometry(headR * 1.6, .03 * s, headR * .5), hm, 0, -.02 * s, -headR * .95); ng.rotation.x = .35;
-      for (const sd of [-1, 1]) { const ch = mesh(hat, new THREE.BoxGeometry(.03 * s, headR * .8, headR * .5), hm, sd * headR * 1.08, -headR * .45, headR * .25); ch.rotation.z = sd * .12; }
-      if (o.crest) { const cm = M(o.crest); for (let k = 0; k < 7; k++) { const a = -1.1 + k * .37; const f = mesh(hat, new THREE.BoxGeometry(.05 * s, .16 * s, .1 * s), cm, 0, headR * 1.15 + Math.cos(a) * .12 * s, Math.sin(a) * headR * .95); f.rotation.x = a; } }
-    } else if (o.hat === 'bonnet') {   // 1860s bonnet: deep brim framing the face, ribbon bow under the chin
-      const hm = M(o.hatCol), bm = M(o.band); const hat = grp(head, 0, HC.y + headR * .1, -.02 * s); R.hat = hat;
-      const shell = mesh(hat, new THREE.SphereGeometry(headR * 1.12, 10, 6, 0, TAU, 0, PI * .55), hm, 0, 0, -.02 * s); shell.rotation.x = -.5;
-      const brim = mesh(hat, new THREE.TorusGeometry(headR * 1.05, .045 * s, 5, 12), hm, 0, .02 * s, headR * .45); brim.scale.set(1, 1.08, 1);
-      const bow = mesh(hat, new THREE.IcosahedronGeometry(.05 * s, 0), bm, 0, -headR * 1.0, headR * .55); bow.scale.set(1.6, .8, .8);
-    } else if (o.hat === 'beanie') {   // knitted skull cap with a turned-up rim (medieval masons)
-      const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .32, -.01 * s); R.hat = hat;
-      const c = mesh(hat, jit(new THREE.SphereGeometry(headR * 1.08, 9, 5, 0, TAU, 0, PI / 2), .01, o.seed + 7), hm, 0, 0, 0); c.scale.set(1, .95, 1);
-      mesh(hat, new THREE.CylinderGeometry(headR * 1.1, headR * 1.12, .07 * s, 9), M(shade(o.hatCol, .82)), 0, .01 * s, 0);
-    } else if (o.hat === 'hardhat') {  // modern safety helmet: dome, ridge, full brim with a longer peak
-      const hm = M(o.hatCol, { roughness: .55 }); const hat = grp(head, 0, HC.y + headR * .4, 0); R.hat = hat;
-      const c = mesh(hat, new THREE.SphereGeometry(headR * 1.1, 12, 6, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .92, 1.02);
-      mesh(hat, new THREE.BoxGeometry(.05 * s, .05 * s, headR * 2.0), hm, 0, headR * .95, 0);
-      const b = mesh(hat, new THREE.CylinderGeometry(headR * 1.22, headR * 1.24, .025 * s, 14), hm, 0, .0, .03 * s); b.scale.set(1, 1, 1.12);
-    } else if (o.hat === 'cap') {
-      const hm = M(o.hatCol); const hat = grp(head, 0, HC.y + headR * .55, 0); R.hat = hat;
-      const c = mesh(hat, new THREE.SphereGeometry(headR * 1.04, 8, 4, 0, TAU, 0, PI / 2), hm, 0, 0, 0); c.scale.set(1, .7, 1);
-      mesh(hat, new THREE.CylinderGeometry(.2 * s, .2 * s, .02 * s, 8, 1, false, -PI / 2, PI), hm, 0, .0, .2 * s).scale.z = .9;
-    }
+    addHat(head, HC, headR, s, o, R);
     // arms
     for (const side of [1, -1]) {
       const sh = grp(chest, side * .27 * s * G, -.07 * s, 0);
@@ -251,6 +258,8 @@ export function makeChar3D(THREE, core = {}) {
     root.userData.rest = { legLen, s };
     return root;
   }
+
+  const FACET = makeFacet(THREE, { M, MB, mesh, grp, noInk, jit, shade, MOUTH_GEO, TEETH_GEO, TONGUE_GEO, addHat, nextSeed: () => ++SEED });
 
   // ---------------- keys: [[t0, value], ...] → value at t (+ blend info) ----------------
   function keyAt(keys, t) { if (!Array.isArray(keys)) return { cur: keys, prev: keys, u: 1, t0: -1e9 }; let i = 0; for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k; const cur = keys[i][1], prev = i > 0 ? keys[i - 1][1] : cur; return { cur, prev, t0: keys[i][0], u: i > 0 ? (t - keys[i][0]) : 1e9 }; }
@@ -317,6 +326,7 @@ export function makeChar3D(THREE, core = {}) {
     R.head.rotation.set(hx * .8, hy * .8, rz * -1.2 + (s.tilt || 0));
     // --- face ---
     const ek = keyAt(s.expr ?? 'neutral', t), E = EXPR[ek.cur] || EXPR.neutral;
+    const FX = o.style === 'facet' ? 1 : 0;   // facet faces are small: exaggerate brows/eyes/mouth so expressions read
     let lid = E.lid, mouthK = s.mouth || E.m;
     if (tk != null && !s.mouth) { const mm = CA.mouthAt(t, seed, tk); mouthK = { A: 'open', E: 'ee', O: 'O', M: 'flat', S: E.m === 'big' ? 'big' : 'flat', F: 'teeth', '': E.m }[mm] ?? (CA.hash(Math.floor(t * 9) + seed) > .5 ? 'open' : 'ee'); if (/smile|big|smirk/.test(E.m) && mouthK === 'flat') mouthK = E.m; }
     const bl = s.blink === false ? null : CA.blinkAt(t, seed, 'full', ek.u < .1 ? [ek.t0] : []);
@@ -325,7 +335,7 @@ export function makeChar3D(THREE, core = {}) {
     for (const e of R.eyes) {
       const arc = E.arc && blinkK > .5; e.arc.visible = arc; e.white.visible = e.pup.visible = !arc;
       const ls = Math.max(.06, lid * blinkK);
-      e.eg.scale.set(1.32 * E.es * change, 1.32 * E.es * change * ls, 1);
+      { const es = 1 + (E.es - 1) * (1 + .8 * FX); e.eg.scale.set(1.32 * es * change, 1.32 * es * change * ls, 1); }
       // pupils: gaze within the eye
       let px = gz.includes('L') ? .018 : gz.includes('R') ? -.018 : 0, py = gz.includes('U') ? .02 : gz.includes('D') ? -.02 : 0;
       if (s.look) { px = clamp(hy * .03, -.02, .02); py = clamp(-hx * .03, -.02, .02); }
@@ -333,12 +343,12 @@ export function makeChar3D(THREE, core = {}) {
       e.pup.position.set(px * sc, py * sc, .024 * sc); e.pup.scale.set(E.ps, E.ps * 1.15, .45);
       // brows: angle (+ inner up), lift
       const up = E.browUp && ((E.browUp === 'L' && e.side > 0) || (E.browUp === 'R' && e.side < 0)) ? .03 : 0;
-      e.brow.position.copy(e.brow0); e.brow.position.y += (E.by + up + (tk != null ? .006 * Math.max(0, Math.sin((t - tk) * 6)) : 0)) * sc;
-      e.brow.quaternion.copy(e.q0); e.brow.rotateZ(-e.side * E.ba * (ek.u < .25 ? change : 1));
+      e.brow.position.copy(e.brow0); e.brow.position.y += ((E.by + up) * (1 + .9 * FX) + (tk != null ? .006 * Math.max(0, Math.sin((t - tk) * 6)) : 0)) * sc;
+      e.brow.quaternion.copy(e.q0); e.brow.rotateZ(-e.side * E.ba * (1 + .35 * FX) * (ek.u < .25 ? change : 1));
     }
     for (const b of R.blush) b.material.opacity = (E.bl || 0) * .55;
     for (const k in R.mouths) R.mouths[k].visible = k === mouthK;
-    const mg = R.mouths[mouthK]; if (mg) { const sq = tk != null ? 1 + .12 * Math.sin((t - tk) * 17 + seed) : 1; mg.scale.set(1.35 * sc * change, 1.35 * sc * sq * change, sc); }
+    const mg = R.mouths[mouthK]; if (mg) { const sq = tk != null ? 1 + .12 * Math.sin((t - tk) * 17 + seed) : 1; const mk = FX && /O|open|wavy|frown|teeth|big/.test(mouthK) ? 1.3 : 1; mg.scale.set(1.35 * sc * change * mk, 1.35 * sc * sq * change * mk, sc); }
     return { moving };
   }
 

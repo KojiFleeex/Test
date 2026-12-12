@@ -115,3 +115,15 @@ Format pro Eintrag:
 - Aufhell-Licht hebt Y_p10 -> lookcheck FIX; im Encode den Kurven-Fuß senken (0/0.03 0.15/0.145) statt neu rendern.
 - Plateau ~6,3: Restliche Bewerter-Punkte (Figuren 5, Props 6) brauchen echte neue Animation/Assets
   (Laufzyklus mit Squash, Props in jedem Shot, wiederholte Pit-Inserts durch neue Einstellungen ersetzen) - nicht Tweaks.
+
+## 2026-12-12 – Neuer Figurenstil FACET (Nutzer: "Figuren verbessern, eigener Low-Poly-Stil nach Referenz")
+- Referenz: Low-Poly-Modefigur (privat, nicht kopiert). Übernommen: erwachsene Proportionen, harte Facetten mit
+  Tonwert-Jitter pro Dreieck (Vertex-Colors), Kleidung in Schichten, Falten über mehr Lathe-Ringe + Jitter.
+  Eigenes: etwas großer Kopf (~5,7 Köpfe) mit kleinem lesbarem Gesicht, Farbakzent (Kordeln), Fäustlinge.
+- `v2/facet3d.js` baut dasselbe Rig wie char3d.person -> act()/Puppet unverändert; Kopf in Nominal-Einheiten
+  gebaut und als Gruppe skaliert (KH .46), so passen Gesichts-Offsets und geteilte Hüte (`addHat`) ohne Umbau.
+- Fallen: Schulterkugeln außerhalb der Jacke lesen sich als Polster -> Ärmel oben als Kuppel, Gelenk IN der Jacke.
+  Bauchkugel nur klein (r .125*G, flach), sonst drückt sie durch die offene Jacke und verdeckt die Kordeln.
+  Gesicht: Wangen-Kugeln = Warzen, große Nasen-Pyramide = Schnabel -> weglassen bzw. kleiner Keil.
+  Kleine Gesichter brauchen Übertreibung: in act() FX-Gain nur für facet (Brauen x1,9, Augen-Ausdruck x1,8, Münder x1,3).
+- Offen: in Totalen bleiben Gesichter klein -> über Kamera/Close-ups in der Story lösen, nicht über die Figur.

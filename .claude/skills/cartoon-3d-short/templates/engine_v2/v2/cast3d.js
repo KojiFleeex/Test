@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { makeChar3D } from "./char3d.js";
 
 let C3 = null;
+export let DEFAULT_STYLE = "facet";
+export const setDefaultStyle = (st) => { DEFAULT_STYLE = st; };
 const ACTION = { idle: "idle", walk: "idle", run: "idle", talk: "idle", point: "point", shrug: "shrug", cheer: "cheer",
   facepalm: "facepalm", shock: "cheeks", sit: "idle", hold: "hold", push: "reach", climb: "reach", wave: "wave", hips: "hips", think: "think", holdup: "holdUp" };
 const VARIANTS = { shock: ["cheeks", "flail", "cover"], cheer: ["cheer1", "wave", "cheer2", "pump"], shrug: ["shrug", "hips"],
@@ -25,6 +27,18 @@ function toPerson(sp) {
   else if (kind === "suit") Object.assign(o, { shirt: c1, pants: c1, collar: c2 });
   else Object.assign(o, { shirt: c1, pants: c2 });   // tunic / plaid / armour / tshirt
   if (sp.hair?.kind === "bald") o.hair = o.skin;
+  // FACET style (default since 2026-12-12): grown-up low-poly figures; spec.style = "classic" keeps the old chibi
+  if ((sp.style || DEFAULT_STYLE) === "facet") {
+    const f = { style: "facet", h: o.h, seed: o.seed, skin: sp.skin || "#E8B48C", hat: o.hat, hatCol: o.hatCol, hair: o.hair, mustache: o.mustache, beard: o.beard,
+      accent: sp.accent || sp.hat?.color || "#E0702A", hairStyle: sp.hair?.kind === "bald" ? "bald" : sp.hair?.style, shoes: sp.shoes || "#1C1C20",
+      // body variety by seed unless given: slim / average / stocky, small height spread
+      girth: sp.girth || [1.05, 1, .92, 1.18, 1.22, .96][(sp.seed || 0) % 6], h: sp.height || 1.7 * [1, .97, 1.04, .95, 1.01, 1.06][(sp.seed || 0) % 6] };
+    if (kind === "jacket" || kind === "suit") Object.assign(f, { jacket: c1, shirt: sp.outfit?.shirt || (kind === "suit" ? "#E8E2D6" : "#2A2A2E"), pants: of.pants || c2, hood: kind === "jacket", strings: kind === "jacket" });
+    else if (kind === "armour") Object.assign(f, { jacket: c1, shirt: c2, pants: of.pants || c2, hood: false });
+    else if (kind === "overalls") Object.assign(f, { jacket: null, shirt: c2, pants: c1, hood: false });
+    else Object.assign(f, { jacket: null, shirt: c1, pants: c2, hood: false });
+    return f;
+  }
   return o;
 }
 
