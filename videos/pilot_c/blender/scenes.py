@@ -165,7 +165,7 @@ def bowl(m, loc, r=0.11):
     so = o.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.006
     o.data.materials.append(m['bronze']); bpy.ops.object.shade_smooth()
     bl = mat("Blood", (0.12, 0.003, 0.005), rough=0.22, sss=0.1)
-    pd = prim('uv_sphere', loc=(loc[0], loc[1], loc[2] - r * 0.55 + 0.010), scale=(0.058, 0.05, 0.006), m=bl, name="Puddle", vertices=48)
+    pd = prim('uv_sphere', loc=(loc[0], loc[1], loc[2] - r * 0.55 + 0.010), scale=(0.058, 0.05, 0.006), m=bl, name="Puddle", segments=48)
     dd = pd.modifiers.new("d", 'DISPLACE'); t = bpy.data.textures.new("pd", 'CLOUDS'); t.noise_scale = 0.03; dd.texture = t; dd.strength = 0.004
     pd.parent = o; pd.matrix_parent_inverse = o.matrix_world.inverted()
     return o
@@ -564,7 +564,7 @@ def finish(sc, name):
 SHOTS = dict(S1=S1, S2=S2, S3a=S3a, S3b=S3b, S4=S4, S5a=S5a, S5b=S5b, S6=S6, S7=S7, S8=S8, S9=S9, S10=S10)
 
 if __name__ == "__main__":
-    argv = sys.argv[1:]
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]  # blender.exe -b -P scenes.py -- ...
     names = list(SHOTS) if argv[0] == "all" else argv[0].split(",")
     mode = argv[1] if len(argv) > 1 else "render"
     for n in names:

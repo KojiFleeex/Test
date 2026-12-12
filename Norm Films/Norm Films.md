@@ -24,7 +24,12 @@ Konzept-Details: `format_bible.md`. Titel und Skripte: `scripts/pilot_scripts.md
 | „mehr Kontrast im Hintergrund“ | Warmer Sandstein-Hintergrund ist raus, jetzt **dunkles Türkis/Petrol** |
 | „Gehirnstücke sind fatal“ | Runde Kugeln mit Wellenmuster sind raus, jetzt echtes Gewebe-Material (Abschnitt 5) |
 | „Kamerafahrten nicht gut“ | Neue Kamera-Grammatik (Abschnitt 6) |
-| Render soll auf dem eigenen PC (TMJ) laufen | Klappt bisher nicht (Abschnitt 9) |
+| Render soll auf dem eigenen PC (TMJ) laufen | Läuft seit der three.js-Pipeline (Abschnitt 15): 800 Frames in ca. 1,5 min |
+| „Arbeite mit three.js und Remotion und Openverse für Soundeffekte“ (12.12.) | Blender ist raus, siehe Abschnitt 15 |
+| v1: „Rauschen im Hintergrund“ | Ursache war eine Room-Tone-Spur unter dem ganzen Video. **Keine Dauer-Atmo/Room-Tone mehr**, jede neue SFX-Spur vorher auf Rauschteppich prüfen |
+| v1: „Hintergrundmusik ändern“ → **„neugierige Musik, nur leise“** | Musik ca. 20–22 dB unter der Stimme (Musik auf −20 LUFS vorpegeln, `volume` 0.2). Gewählt: „Investigations“ (Kevin MacLeod) |
+| v1: „mehr Humor“ | Von den Gag-Optionen hat der Nutzer nur das **„It's fine.“-Ende** gewählt (Daumen hoch + gelöschte Standardantwort). Weitere Gags nur nach Rückfrage |
+| „Muss das mit vidIQ sein, gibt es nichts gratis?“ | Kurze Zusatzzeilen **gratis über Gemini-TTS** (Plugin-Skill `free-voice`, läuft direkt auf diesem PC). Adam bleibt Erzähler, Gemini kann Adam nicht nachbauen, deshalb spricht **Norm** solche Zeilen selbst |
 
 ## 3. Referenz-Analyse (3 Zack-D-Shorts, je ein Agent)
 **Blood Vessels (39,5 s, 28 Schnitte)**
@@ -65,7 +70,7 @@ Konzept-Details: `format_bible.md`. Titel und Skripte: `scripts/pilot_scripts.md
 - **Wort-Timings:** faster-whisper base.en (`HF_HUB_DISABLE_XET=1`, Audio als numpy-Array übergeben). Fehler von Hand korrigieren (z. B. lag „Norm“ falsch, korrigiert auf 28,06 s).
 - **Was nicht geht:**
   - ElevenLabs direkt: Der hinterlegte Schlüssel ist nur die Key-ID, und der Nutzer will keinen Key eingeben.
-  - Gemini-TTS: nur auf dem PC des Nutzers erreichbar.
+  - Gemini-TTS: läuft auf TMJ über den Skill `free-voice` (kostenlos, 10 Anfragen pro Tag und Modell). Taugt nicht als Adam-Ersatz, aber gut für Norms eigene Zeilen (Stimme Achird, Stil „tired, deadpan office worker“). Dann gedämpft: Hochpass 180 Hz, Tiefpass 2,6 kHz, kurzes Echo (`videos/pilot_c/voice3/`).
   - Kokoro und Chatterbox: abgelehnt.
 
 ## 5. Look v2 (Blender, `videos/pilot_c/blender/`)
@@ -200,3 +205,50 @@ export HF_HUB_DISABLE_XET=1
   - `post/`: Untertitel, Ton und Zusammenbau.
   - `voice/`: alte Kokoro-Stimme.
   - `voice2/`: alle ElevenLabs-Proben und Adam final.
+
+## 15. Neue Pipeline: three.js + Remotion (ab 12.12.2026)
+Auf Wunsch des Nutzers ersetzt three.js (react-three-fiber) in Remotion die Blender-Pipeline. Soundeffekte kommen von Openverse.
+- **Projekt:** `videos/pilot_c/remotion/`. Eine Komposition `PilotC` (1080x1920, 24 fps, 782 Frames). Jede Szene liegt in einer eigenen Datei (`src/scenes/S*.tsx`), Props unter `src/props/`.
+- **Kern (`src/core/`):**
+  - `Studio.tsx`: Teal-Void, Licht (warmer Key, kühler Fill, Cyan-Rim), weicher Boden ohne Horizontkante, N8AO, DOF auf den Blickpunkt, Bloom, AgX, Vignette. Props: `keyLight`, `fill`, `rim`, `bokeh`, `focusRange`, `floor`, `glowY`.
+  - `cam.ts`: Kamera-Keys mit Ease-out/outExpo/snap, Handkamera-Sway, `kf()`, `rng()`.
+  - `Norm.tsx`: Scan-Kopf, Tisch, Laken, Ausweis.
+  - `tex.ts`: prozedurale Texturen.
+- **Timing:** `shots.ts`. `localWord(shot, wort)` sucht das Wort zuerst innerhalb der Szene (Zahlen: forty → 40, seventy → 70).
+- **Testbilder:** `node scripts/stills.mjs S6 S7 --sheet [--frames=0,20,40] [--tag=_v2]` → `out/stills/`. Ca. 2–3 s pro Bild auf der RTX 3060.
+- **Voll-Render:** `npx remotion render src/index.ts PilotC "out/<Titel>.mp4" --gl=angle --concurrency=4`.
+- **Sound:** `src/sfx.ts` (Frames; `duration` und `trimStart` in Frames). Dateien und Lizenzen: `public/sfx/CREDITS.md` mit fertigem Text für die YouTube-Beschreibung. Die Musik „Sneaky Snitch“ (Kevin MacLeod) und 3 Deckel-Sounds sind CC BY, der Rest CC0.
+- **Stolpersteine (gelöst):**
+  - Remotions Headless-Chrome entpackt sich im OneDrive-Ordner nicht automatisch. Lösung: per `Expand-Archive` in `node_modules/.remotion/chrome-headless-shell/win64` entpacken.
+  - Schwarze Bilder: `useLoader` suspendiert im R3F-Root, ohne dass Remotion wartet. Lösung: `<Suspense fallback={<Loading/>}>` mit `delayRender` in `Studio` plus `FrameSync`.
+  - Negative `from`-Sequences (Shot-Kompositionen) hängten alle 12 Szenen gleichzeitig ein. Lösung: nur noch eine Komposition, Stills über absolute Frames.
+  - React verschluckt einen Prop namens `key`, deshalb heißt er jetzt `keyLight`.
+  - DOF macht nasse Glanzlichter zu Bokeh-Scheiben. Bei glänzendem Gewebe deshalb `bokeh` ca. 1.2–1.4 und `focusRange` 0.35–0.5.
+  - Der Scan-Kopf ist ohne Hals nur ca. 0,15 m hoch, weil `HEAD_H` 0,24 die Schultern mitzählt.
+- **Stand v1:** Alle 12 Szenen sind von 5 parallelen Agenten gebaut, mit Abgleich gegen die Referenzen. Offene Schwächen (aus den Agenten-Berichten):
+  - S1: große einfarbige Lakenfläche, der Snap auf „brain“ zeigt kein Gehirn.
+  - S3: Bruchflächen der Stücke wirken etwas wie Scheiben.
+  - S5b: Deckelköpfe spielzeughaft.
+  - S6: Torso wirkt wie eine Schaufensterpuppe, das Herz ist eher lachsrot.
+  - S7: die Kristalle in der Nahaufnahme sind etwas grob.
+  - S9: der Goldstern wirkt pfirsichfarben.
+
+### v4 (12.12.2026), Feedback-Runde 1 umgesetzt
+- **Rauschen weg:** `room_tone.wav` ist aus `sfx.ts` entfernt. Messung: Der Rauschteppich lag bei ca. −42 dB unter dem ganzen Video. Prüfen mit `ffmpeg -af "highpass=f=4000,astats"`.
+- **Musik:** `public/sfx/music_investigations.mp3` („Investigations“, Kevin MacLeod, CC BY 3.0), auf −20 LUFS vorgepegelt, `MUSIC.volume` 0.2. Weitere Kandidaten mit Stimme als Hörprobe in `Norm Films/videos/Musikproben/` (Quellen in `quellen_lizenzen.txt`).
+  - Openverse-Musik gut zu finden über `q=kevin macleod`, `curious`, `egypt`; auf `license=cc0,by` filtern. Wikimedia-Commons-Dateien sind Voll-MP3s, keine Previews.
+- **„It's fine.“-Ende:**
+  - `src/props/thumbs_up.tsx`: bandagierte Daumen-hoch-Hand, Props `pop`, `wiggle`, `arm`. Eigenes Material ohne vertexColors; mit `linenWrapMat` würde sie schwarz.
+  - S8: Daumen hoch bei done+6..12, rechts neben dem Badge, `scale` 0.6.
+  - S10: Auto-Antwort „Thank you for your feedback!“ (ReviewCard-Prop `autoText`) erscheint bei lokal 8 und wird bei 20–26 auf „hasn't replied“ gelöscht. Dann steigt die Hand ab lokal 31 ins Bild, Norm sagt bei Frame 760 „It's fine.“ (`sfx/norm_its_fine.wav`).
+  - Untertitel über `EXTRA_WORDS` in `Captions.tsx`.
+  - `TOTAL` ist jetzt 800 (33,3 s).
+- **Stills-Skript:** `--frames` sind **lokale** Frames je Szene, nicht absolute.
+- **Ausgabe:** `Norm Films/videos/Pilot C v4 - three.js (Its fine).mp4` (−14 LUFS) und `Pilot C v4 (Handy).mp4` (720p, ca. 5 MB, für Remote-Control unter 30 MB).
+- **Noch nicht umgesetzte Gag-Ideen** (Sonnet-Agent, nur nach Rückfrage):
+  - Priester mit Klemmbrett: „Brain: ☐ keep ☑ bin“ bei „useless“.
+  - „Out of office – back in 40 days“ auf dem Salz.
+  - Kühlschrank-Etiketten auf den Krügen.
+  - „BIO WASTE“ an der Schale.
+  - Büro-Gedanken im Herz (Excel, „Re: Re: Fwd:“).
+  - Schild „0 days without accident“.

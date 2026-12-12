@@ -2,11 +2,29 @@ import bpy, math, mathutils, os
 HERE=os.path.dirname(os.path.abspath(__file__))
 A=lambda f: os.path.join(HERE,"..","assets",f)
 
+def use_gpu():
+    """TMJ (RTX 3060): OptiX, else CUDA; falls back to CPU (cloud container). Set after read_factory_settings."""
+    if os.environ.get("NF_CPU"): return False
+    try:
+        cp=bpy.context.preferences.addons['cycles'].preferences
+    except KeyError:
+        return False
+    for t in ('OPTIX','CUDA'):
+        try:
+            cp.compute_device_type=t; cp.get_devices()
+        except TypeError:
+            continue
+        gpus=[d for d in cp.devices if d.type==t]
+        if gpus:
+            for d in cp.devices: d.use=(d.type==t)
+            return True
+    return False
+
 def reset(fps=30):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
     sc.render.engine='CYCLES'
-    sc.cycles.device='CPU'
+    sc.cycles.device='GPU' if use_gpu() else 'CPU'
     sc.cycles.samples=24
     sc.cycles.use_denoising=True
     sc.cycles.max_bounces=4
