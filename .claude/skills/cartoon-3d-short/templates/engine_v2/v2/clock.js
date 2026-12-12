@@ -384,7 +384,7 @@ export function clockRoom({ S = 5.4, H = 11, dialY = 6.5, R = 3.5, seed = 91, lo
   for (const [x, z] of [[-2.6, 1.6], [2.4, 1.0], [-1.3, 4.1], [-3.6, -3.0]]) {
     mesh(g, new THREE.CylinderGeometry(0.008, 0.008, H - 3.2, 4), MAT.black(), x, 3.2 + (H - 3.2) / 2, z);
     mesh(g, new THREE.ConeGeometry(0.28, 0.2, 18, 1, true), M("#2e4a3a", 0.5, 0.3, { side: THREE.DoubleSide }), x, 3.3, z);
-    if (look) lamps.push(look.addLamp(g, V(x, 3.15, z), "#ffb867", 0, 9, 0.07));
+    if (look) { lamps.push(look.addLamp(g, V(x, 3.22, z), "#ffb867", 0, 9, 0.055)); g.children[g.children.length - 1].material.color.multiplyScalar(0.35); }   /* v7: bulb tucked into the shade, no glow orbs */
   }
   for (const [x, z, s] of [[-4.4, -3.9, 1], [-3.7, -4.3, 0.8], [4.4, -4.2, 0.9]]) { const c = mesh(g, rbox(0.8 * s, 0.6 * s, 0.7 * s, 0.03), MAT.wood("#9a6a3e"), x, 0.3 * s, z, 0, r.s(0.5), 0); c.castShadow = true; }
   for (const [x, z] of [[3.8, -1.2], [-4.6, -1.8]]) { mesh(g, new THREE.TorusGeometry(0.28, 0.07, 8, 20), M("#c9a46a", 0.9), x, 0.07, z, PI / 2); mesh(g, new THREE.TorusGeometry(0.2, 0.07, 8, 20), M("#c9a46a", 0.9), x, 0.2, z, PI / 2); }
@@ -397,11 +397,12 @@ export function clockRoom({ S = 5.4, H = 11, dialY = 6.5, R = 3.5, seed = 91, lo
       fragmentShader: "uniform vec3 uC; uniform float uK; varying vec2 vUv; void main(){ float a = smoothstep(0.,.15,vUv.y)*smoothstep(1.,.5,vUv.y)*0.045*uK; gl_FragColor=vec4(uC*a,1.); }" });
     const b = new THREE.Mesh(geo, bm); b.castShadow = false; b.receiveShadow = false; b.userData.i = i; g.add(b); beams.push(b);
   }
-  const motes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.007, 5, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff0d0").multiplyScalar(1.4), toneMapped: false }), 400); motes.frustumCulled = false; g.add(motes);
+  const motes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.005, 5, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff0d0"), toneMapped: true }), 400); motes.frustumCulled = false; g.add(motes);
   // regulator wall clock (the reference time Tom checks against)
   const reg = new THREE.Group(); reg.position.set(-S + 0.08, 2.3, -1.6); reg.rotation.y = PI / 2; g.add(reg);
   mesh(reg, rbox(0.5, 1.2, 0.18, 0.03), MAT.wood("#5a2e1e"), 0, 0, 0); mesh(reg, new THREE.CircleGeometry(0.18, 32), M("#f4efe2", 0.5), 0, 0.3, 0.1);
   const regH = mesh(reg, rbox(0.015, 0.15, 0.01, 0.003), MAT.black(), 0, 0.37, 0.11);
+  roomDressing(g, { S, H, stair });   // v7
   shadowAll(g);
   beams.forEach((b) => { b.castShadow = false; }); motes.castShadow = false; hole.castShadow = false;
   g.userData.dialBacks.forEach((d) => d.traverse((m) => { if (m.isMesh) m.castShadow = false; }));
@@ -419,8 +420,110 @@ export function clockRoom({ S = 5.4, H = 11, dialY = 6.5, R = 3.5, seed = 91, lo
       const m4 = new THREE.Matrix4(), R2 = rng(7);
       for (let i = 0; i < 400; i++) { const x = R2.s(S - 0.4), y = 0.4 + R2() * (H - 1.5), z = R2.s(S - 0.4), ph = R2() * 100;
         m4.makeTranslation(x + Math.sin(t * 0.3 + ph) * 0.3, y + Math.sin(t * 0.21 + ph * 2) * 0.25, z + Math.cos(t * 0.27 + ph) * 0.3); if (k < 0.01) m4.makeScale(0, 0, 0); motes.setMatrixAt(i, m4); }
-      motes.instanceMatrix.needsUpdate = true; motes.material.color.set("#fff0d0").multiplyScalar(0.9 * Math.max(0.15, k));
+      motes.instanceMatrix.needsUpdate = true; motes.material.color.set("#fff0d0").multiplyScalar(0.5 * Math.max(0.15, k)); motes.count = 160;
     },
   };
   return g;
+}
+
+// ------------------------------------------------------------------ v7 set dressing (user 12.12.: "mehr Props, keine Szene
+// mit leerem Hintergrund, realistischer"): wainscot, pipes + conduit, shelves with jars/boxes/books/spare wheels, pegboard
+// with tools, blueprints + calendar on the walls, floor clutter (toolbox, sacks, barrel, stool, broom, bucket, papers),
+// chain hoist from the beams. Keeps clear of the dial holes (|u| < 3.7 for y 2.9..10.1), the movement, stair and walkway.
+function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function blueprintTex(seed) {
+  const r = rng(seed);
+  return canvasTex(512, 680, (x, w, h) => {
+    x.fillStyle = "#1f4f86"; x.fillRect(0, 0, w, h); x.strokeStyle = "rgba(255,255,255,0.08)"; x.lineWidth = 1;
+    for (let i = 0; i < w; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 16) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
+    x.strokeStyle = "rgba(235,245,255,0.85)"; x.lineWidth = 2.5;
+    for (let k = 0; k < 4; k++) { const cx = 90 + r() * 330, cy = 140 + r() * 380, R = 40 + r() * 80, n = 14 + Math.floor(r() * 30);
+      x.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, rr = i % 2 ? R : R * 0.9; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.stroke();
+      x.beginPath(); x.arc(cx, cy, R * 0.25, 0, 7); x.stroke(); for (let s = 0; s < 5; s++) { const a = s * 1.2566; x.beginPath(); x.moveTo(cx + Math.cos(a) * R * 0.25, cy + Math.sin(a) * R * 0.25); x.lineTo(cx + Math.cos(a) * R * 0.8, cy + Math.sin(a) * R * 0.8); x.stroke(); } }
+    x.lineWidth = 1.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(40, 600); x.lineTo(470, 600); x.stroke(); x.setLineDash([]);
+    x.fillStyle = "rgba(235,245,255,0.9)"; x.font = "bold 34px Georgia, serif"; x.fillText("GREAT CLOCK", 40, 60); x.font = "22px Georgia, serif"; x.fillText("ESCAPEMENT · SHEET " + (1 + Math.floor(r() * 9)), 40, 92); x.fillText("1859", 400, 650);
+    x.strokeRect(20, 20, w - 40, h - 40);
+  });
+}
+const calendarTex = () => canvasTex(256, 360, (x, w, h) => {
+  x.fillStyle = "#efe6d0"; x.fillRect(0, 0, w, h); x.fillStyle = "#9a2a22"; x.fillRect(0, 0, w, 70); x.fillStyle = "#fff"; x.font = "bold 40px Georgia, serif"; x.textAlign = "center"; x.fillText("JUNE", w / 2, 50);
+  x.fillStyle = "#3a3028"; x.font = "18px Georgia, serif"; for (let i = 0; i < 30; i++) x.fillText(String(i + 1), 28 + (i % 7) * 33, 110 + Math.floor(i / 7) * 48);
+  x.strokeStyle = "#b02a22"; x.lineWidth = 3; x.beginPath(); x.arc(28 + 3 * 33, 104 + 48, 16, 0, 7); x.stroke(); });
+const labelTex = (txt, bg = "#e8dcc0") => canvasTex(128, 64, (x, w, h) => { x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = "#3a2e22"; x.font = "bold 22px Georgia, serif"; x.textAlign = "center"; x.fillText(txt, w / 2, 40); });
+const signTex = () => canvasTex(512, 160, (x, w, h) => { x.fillStyle = "#2a2622"; x.fillRect(0, 0, w, h); x.strokeStyle = "#c9a046"; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20);
+  x.fillStyle = "#e9d6a0"; x.font = "bold 46px Georgia, serif"; x.textAlign = "center"; x.fillText("KEEP OIL OFF", w / 2, 72); x.font = "30px Georgia, serif"; x.fillText("THE PENDULUM", w / 2, 120); });
+
+export function roomDressing(g, { S, H, stair, seed = 5 }) {
+  const r = rng(seed), d = new THREE.Group(); d.name = "dressing"; g.add(d);
+  const wood = (c) => MAT.wood(c), panel = wood("#4a3020"), trim = wood("#5e3d26");
+  // each wall as a local frame: u along the wall, v = height, n = out of the wall (into the room)
+  const walls = [{ a: 0, z: -S }, { a: PI / 2, x: -S }, { a: -PI / 2, x: S }];
+  const W_ = (w) => { const grp = new THREE.Group(); grp.rotation.y = w.a; if (w.z !== undefined) grp.position.set(0, 0, w.z); else grp.position.set(w.x, 0, 0); d.add(grp); return grp; };
+  const back = W_(walls[0]), left = W_(walls[1]), right = W_(walls[2]);
+  // wainscot: dark panels + chair rail on all three walls (skip the bench / stair stretches where it is hidden anyway)
+  for (const [wg, u0, u1] of [[back, -S, S], [left, -S, S], [right, -S, S - 2.8]]) {
+    mesh(wg, rbox(u1 - u0, 1.25, 0.06, 0.01), panel, (u0 + u1) / 2, 0.63, 0.03);
+    mesh(wg, rbox(u1 - u0, 0.09, 0.12, 0.02), trim, (u0 + u1) / 2, 1.28, 0.06);
+    mesh(wg, rbox(u1 - u0, 0.16, 0.1, 0.02), trim, (u0 + u1) / 2, 0.08, 0.05);
+    for (let u = u0 + 0.55; u < u1 - 0.3; u += 1.1) mesh(wg, rbox(0.8, 0.8, 0.03, 0.01), wood("#563824"), u, 0.66, 0.075);
+  }
+  // copper pipes + brackets along back and left wall, conduit with a switch box
+  const cu = MAT.copper(), ir = MAT.iron();
+  for (const [wg, y, rad] of [[back, 2.62, 0.06], [back, 2.8, 0.045], [left, 2.62, 0.06], [left, 2.8, 0.045]]) {
+    const p = mesh(wg, new THREE.CylinderGeometry(rad, rad, 2 * S, 10), cu, 0, y, 0.16, 0, 0, PI / 2);
+    for (let u = -S + 0.5; u < S; u += 1.4) mesh(wg, rbox(0.06, 0.16, 0.2, 0.01), ir, u, y, 0.1);
+  }
+  mesh(back, new THREE.CylinderGeometry(0.06, 0.06, 2.62, 10), cu, -S + 0.16, 1.31, 0.16);       // drop into the floor in the corner
+  mesh(back, new THREE.CylinderGeometry(0.025, 0.025, H - 3.4, 6), ir, 4.6, 3.4 + (H - 3.4) / 2, 0.08);  // conduit up to the ceiling
+  mesh(back, rbox(0.32, 0.42, 0.12, 0.02), M("#3a4a40", 0.5, 0.4), 4.6, 3.3, 0.08); mesh(back, rbox(0.06, 0.14, 0.05, 0.01), MAT.brass(), 4.6, 3.32, 0.16);
+  // shelves on the back wall, left column (u -5.2..-3.8): jars, boxes, books, spare wheels
+  const shelfAt = (wg, uc, w, ys) => { for (const y of ys) { mesh(wg, rbox(w, 0.06, 0.42, 0.01), wood("#6a4428"), uc, y, 0.21); for (const s of [-1, 1]) mesh(wg, rbox(0.05, 0.22, 0.3, 0.01), ir, uc + s * (w / 2 - 0.15), y - 0.13, 0.15); } };
+  const jarCols = ["#c79a4a", "#8a5a2a", "#5a7a5a", "#a8a090", "#7a3a2a"];
+  const fill = (wg, uc, w, y) => { let u = uc - w / 2 + 0.14;
+    while (u < uc + w / 2 - 0.14) { const k = r(); let dw = 0.2;
+      if (k < 0.3) { const h = 0.18 + r() * 0.12; mesh(wg, new THREE.CylinderGeometry(0.07, 0.07, h, 12), new THREE.MeshPhysicalMaterial({ color: jarCols[Math.floor(r() * 5)], roughness: 0.25, transmission: 0, clearcoat: 0.6 }), u, y + 0.03 + h / 2, 0.22); mesh(wg, new THREE.CylinderGeometry(0.075, 0.075, 0.03, 12), MAT.brass(), u, y + 0.04 + h, 0.22); dw = 0.18; }
+      else if (k < 0.6) { const n = 3 + Math.floor(r() * 5); for (let i = 0; i < n; i++) { const bh = 0.24 + r() * 0.1; mesh(wg, rbox(0.05, bh, 0.26, 0.005), M(["#6a2a22", "#2a3a5a", "#3a5a3a", "#7a6040", "#4a3a5a"][Math.floor(r() * 5)], 0.7), u + i * 0.055, y + 0.03 + bh / 2, 0.2, 0, 0, i === n - 1 ? 0.25 : 0); } dw = n * 0.055 + 0.1; }
+      else if (k < 0.8) { const bw = 0.22 + r() * 0.12, bh = 0.14 + r() * 0.1; const b = mesh(wg, rbox(bw, bh, 0.28, 0.01), M(r() < 0.5 ? "#b89a6a" : "#8a6a48", 0.85), u + bw / 2 - 0.1, y + 0.03 + bh / 2, 0.21); mesh(wg, new THREE.PlaneGeometry(bw * 0.6, bh * 0.45), new THREE.MeshStandardMaterial({ map: labelTex(["SPRINGS", "PINS", "WICKS", "OIL", "BOLTS"][Math.floor(r() * 5)]), roughness: 0.9 }), u + bw / 2 - 0.1, y + 0.03 + bh / 2, 0.352); dw = bw + 0.06; }
+      else { const R = 0.12 + r() * 0.08; const gw = mesh(wg, new THREE.TorusGeometry(R, 0.03, 6, 20), MAT.brass(), u + 0.02, y + 0.03 + R + 0.03, 0.12, 0.15, 0, 0); for (let t = 0; t < 12; t++) { const a = t / 12 * PI * 2; mesh(gw, rbox(0.04, 0.05, 0.03, 0.005), MAT.brass(), Math.cos(a) * (R + 0.03), Math.sin(a) * (R + 0.03), 0, 0, 0, a); } dw = 2 * R + 0.08; }
+      u += dw; } };
+  shelfAt(back, -4.5, 1.3, [3.4, 4.5, 5.6, 6.7]); for (const y of [3.4, 4.5, 5.6, 6.7]) fill(back, -4.5, 1.3, y);
+  // pegboard with tools on the back wall, right column
+  mesh(back, rbox(1.3, 1.9, 0.04, 0.01), M("#a88a62", 0.9), 4.45, 5.6, 0.04);
+  for (let i = 0; i < 9; i++) { const u = 3.95 + (i % 3) * 0.48, y = 6.2 - Math.floor(i / 3) * 0.6, k = i % 4;
+    mesh(back, new THREE.CylinderGeometry(0.012, 0.012, 0.1, 5), ir, u, y + 0.22, 0.1, PI / 2);
+    if (k === 0) { mesh(back, rbox(0.06, 0.34, 0.04, 0.01), wood("#a06a3a"), u, y, 0.1); mesh(back, rbox(0.2, 0.08, 0.05, 0.01), MAT.steel(), u, y + 0.18, 0.1); }      // hammer
+    else if (k === 1) mesh(back, rbox(0.05, 0.42, 0.02, 0.005), MAT.steel(), u, y, 0.1, 0, 0, 0.1);                                                                    // spanner
+    else if (k === 2) { mesh(back, rbox(0.05, 0.2, 0.05, 0.01), M("#b8402a", 0.5), u, y + 0.08, 0.1); mesh(back, new THREE.CylinderGeometry(0.01, 0.01, 0.22, 5), MAT.steel(), u, y - 0.12, 0.1); }   // screwdriver
+    else mesh(back, new THREE.TorusGeometry(0.11, 0.02, 6, 16), MAT.steel(), u, y, 0.1); }
+  // signs, blueprints, calendar
+  mesh(back, new THREE.PlaneGeometry(1.25, 0.39), new THREE.MeshStandardMaterial({ map: signTex(), roughness: 0.6 }), 4.45, 7.0, 0.03);
+  for (const [wg, u, y, s] of [[left, -4.5, 5.2, 11], [left, 4.4, 5.6, 12], [right, -4.45, 5.4, 13]]) {
+    mesh(wg, rbox(1.12, 1.46, 0.04, 0.01), wood("#3a2618"), u, y, 0.03);
+    mesh(wg, new THREE.PlaneGeometry(1.0, 1.33), new THREE.MeshStandardMaterial({ map: blueprintTex(s), roughness: 0.75 }), u, y, 0.055); }
+  mesh(left, new THREE.PlaneGeometry(0.52, 0.73), new THREE.MeshStandardMaterial({ map: calendarTex(), roughness: 0.9 }), 4.4, 3.55, 0.03, 0, 0, 0.03);
+  // coat hooks with a coat + scarf on the right wall near the stair
+  mesh(right, rbox(1.0, 0.1, 0.06, 0.01), trim, -3.0, 2.3, 0.05);
+  { const coat = mesh(right, new THREE.CylinderGeometry(0.22, 0.34, 1.1, 12, 1, true), M("#3a3a4a", 0.9, 0, { side: THREE.DoubleSide }), -3.2, 1.7, 0.22); coat.scale.z = 0.5;
+    mesh(right, new THREE.CylinderGeometry(0.06, 0.05, 0.8, 8), M("#a8382a", 0.9), -2.75, 1.9, 0.12, 0, 0, 0.08); }
+  // floor clutter
+  const fl = new THREE.Group(); d.add(fl);
+  { const tb = new THREE.Group(); tb.position.set(-1.2, 0, -3.9); tb.rotation.y = 0.2; fl.add(tb);    // open toolbox
+    mesh(tb, rbox(0.7, 0.3, 0.32, 0.02), M("#9a2a22", 0.45, 0.3), 0, 0.15, 0); mesh(tb, rbox(0.7, 0.03, 0.32, 0.01), M("#8a241e", 0.45, 0.3), 0, 0.42, -0.26, 1.1, 0, 0);
+    for (let i = 0; i < 4; i++) mesh(tb, rbox(0.04, 0.26, 0.04, 0.005), i % 2 ? MAT.steel() : wood("#a06a3a"), -0.24 + i * 0.15, 0.36, 0.02, 0.2 * (i - 1.5), 0, 0.15); }
+  for (const [x, z, s, ry] of [[-4.6, 4.5, 1, 0.3], [-4.1, 4.75, 0.85, -0.4]]) { const sk = mesh(fl, new THREE.SphereGeometry(0.36 * s, 12, 8), M("#b09a72", 0.95), x, 0.28 * s, z, 0, ry, 0); sk.scale.set(1, 0.85, 0.75); }   // sacks
+  { const br = new THREE.Group(); br.position.set(3.0, 0, -4.6); fl.add(br); mesh(br, new THREE.CylinderGeometry(0.34, 0.34, 0.95, 18), M("#5a3a24", 0.7), 0, 0.475, 0);   // oil barrel
+    for (const y of [0.15, 0.8]) mesh(br, new THREE.TorusGeometry(0.345, 0.02, 6, 24), ir, 0, y, 0, PI / 2); mesh(br, new THREE.CylinderGeometry(0.08, 0.08, 0.05, 10), MAT.brass(), 0.15, 0.97, 0.1); }
+  { const st = new THREE.Group(); st.position.set(-3.7, 0, 2.6); fl.add(st); mesh(st, new THREE.CylinderGeometry(0.22, 0.22, 0.05, 16), wood("#7a5030"), 0, 0.6, 0);   // stool
+    for (let i = 0; i < 3; i++) { const a = i * 2.09; mesh(st, new THREE.CylinderGeometry(0.025, 0.03, 0.62, 6), wood("#6a4428"), Math.cos(a) * 0.14, 0.3, Math.sin(a) * 0.14, Math.sin(a) * 0.15, 0, -Math.cos(a) * 0.15); } }
+  { const bm = new THREE.Group(); bm.position.set(-S + 0.2, 0, -2.9); bm.rotation.z = -0.14; fl.add(bm); mesh(bm, new THREE.CylinderGeometry(0.02, 0.02, 1.4, 6), wood("#a07040"), 0, 0.85, 0); mesh(bm, rbox(0.1, 0.22, 0.34, 0.02), M("#a8905a", 0.95), 0, 0.12, 0); }  // broom
+  { const bk = mesh(fl, new THREE.CylinderGeometry(0.17, 0.13, 0.32, 14, 1, true), M("#8a9098", 0.4, 0.8, { side: THREE.DoubleSide }), 1.6, 0.16, -4.6); mesh(fl, new THREE.CircleGeometry(0.13, 14), M("#7a8088", 0.4, 0.8), 1.6, 0.005, -4.6, -PI / 2); }  // bucket
+  for (let i = 0; i < 4; i++) mesh(fl, new THREE.PlaneGeometry(0.21, 0.3), M(i % 2 ? "#e8e0cc" : "#dcd2b8", 0.95, 0, { side: THREE.DoubleSide }), -2.2 + r.s(0.6), 0.012 + i * 0.002, 3.4 + r.s(0.5), -PI / 2, 0, r.s(1.2));  // dropped notes
+  for (const [x, z, R] of [[2.4, -4.95, 0.55], [1.7, -5.0, 0.4]]) { const gw = mesh(fl, new THREE.TorusGeometry(R, 0.06, 6, 28), MAT.brass(), x, R + 0.02, z, -0.18, 0, 0);   // spare wheels leaning on the wall
+    for (let t = 0; t < 24; t++) { const a = t / 24 * PI * 2; mesh(gw, rbox(0.07, 0.08, 0.06, 0.005), MAT.brass(), Math.cos(a) * (R + 0.05), Math.sin(a) * (R + 0.05), 0, 0, 0, a); }
+    for (let s = 0; s < 4; s++) mesh(gw, rbox(0.04, 2 * R, 0.04, 0.005), MAT.brass(), 0, 0, 0, 0, 0, s * PI / 4); }
+  // chain hoist hanging from a beam over the movement
+  { const ch = new THREE.Group(); ch.position.set(-1.6, 0, -3.0); d.add(ch);
+    for (let y = 4.6; y < H - 0.4; y += 0.12) mesh(ch, new THREE.TorusGeometry(0.035, 0.012, 4, 8), ir, 0, y, 0, 0, (Math.round(y / 0.12) % 2) * PI / 2, 0);
+    mesh(ch, rbox(0.3, 0.38, 0.16, 0.03), M("#7a6a2a", 0.5, 0.6), 0, H - 0.65, 0); mesh(ch, new THREE.TorusGeometry(0.09, 0.025, 6, 14, PI * 1.4), ir, 0, 4.45, 0, 0, 0, PI * 0.8); }
+  return d;
 }

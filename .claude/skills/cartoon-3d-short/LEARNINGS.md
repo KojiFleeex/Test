@@ -264,3 +264,19 @@ Goldrahmen (Ecktürme mit Kuppeln, Reliefpaneele, Wappen) auf poliertem Mahagoni
 - Captions (`shorts/bigben/captions.py` -> ASS, ffmpeg `ass=`): ein Wort pro Event, Mini-Wörter (<= 2 Buchstaben) ans
   nächste geklebt, Segoe UI Bold weiß, dunkle Kontur + leichter Schatten, Größe 3.6 % der Höhe, auf ~71 % Höhe, harte
   Wechsel. Zeiten = words.json + PRE.
+
+## 2026-12-12 (6) – v7: eigene Musik, Requisiten, Uhr-Übergang, "AI-Slop" raus
+Nutzer: Musik = eigener Track (C:/KojiFleeex/Musik/Simple Pleasantries.mp3), Intro-SFX zu laut, "keine Szene mit leerem
+Hintergrund, mehr Props, realistischer", "Übergang mit der Uhr schäbig", "man merkt noch, dass es AI-Slop ist".
+- Musik: Track ersetzt die Synth-Partitur (sound.py nach `prep`), Fade 0.8/2.5 s, Ducking unter der Stimme, vL - 8 dB.
+- Intro-Pops/Whooshes -7..-8 dB.
+- `roomDressing()` in clock.js: Holzvertäfelung, Kupferrohre + Halterungen, Kabelrohr + Schaltkasten, Regal mit Gläsern/
+  Büchern/beschrifteten Kisten/Ersatzrädern, Lochwand mit Werkzeug, Blaupausen + Kalender + Schild, Mantelhaken, Boden-
+  Kram (Werkzeugkiste, Säcke, Fass, Hocker, Besen, Eimer, Zettel, angelehnte Zahnräder), Kettenzug. Frei von Zifferblatt-
+  Löchern (|u| < 3.7, y 2.9..10.1), Uhrwerk, Treppe.
+- Slop-Merkmale entfernt: Lampen-Glühkugeln (x8 emissiv, Bloom) -> in den Schirm versteckt, x0.35; Staubpartikel 400 ->
+  160, nicht mehr toneMapped:false; Zifferblatt innen emissive .32 -> .13 (war weiß ausgebrannt); Schnee 7000 -> 3200 kleiner.
+- Uhr-Übergang: Deckel RASTET erst aus (springt 0.35 vor, Licht aus der Fuge), schwingt dann 40 Frames smootherstep
+  (kein Gummi-Spring), 1.5 %-Nachknarzen, Staubwolke aus der Fuge. Deckelfront mit Maßwerk-Textur, Zierleisten,
+  Goldknäufen und Riegel statt glattem Beige-Block.
+- Vorschau in 720p rendern (Nutzerwunsch, schneller); 2K erst nach OK.

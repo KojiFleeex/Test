@@ -110,7 +110,7 @@ sfx = np.zeros((2, N)); r = rng(11)
 def ev(x, f, g=0.0, p=0.0):
     x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x
     place(sfx, x * dbg(g), fr(f))
-for f, g in [(8, -7), (62, -9), (146, -7), (176, -8), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
+for f, g in [(8, -14), (62, -14), (146, -9), (176, -8), (204, -6), (262, -5), (314, -6), (462, -6), (505, -6), (650, -6), (702, -4), (790, -7), (880, -7), (1100, -6), (1206, -3), (1400, -3), (1712, -6), (1764, -6), (1836, -5)]:
     ev(widen(G.whoosh(0.9, r, peak=0.18, tail=0.3), r), f - 3, g)
 nrm = lambda x: x / (np.max(np.abs(x)) + 1e-9)
 for s, d0, sp in [(80, 46, 18), (1260, 1243, 9), (1468, 1451, 9)]:   # ENTER (v5): the whole clock front swings open like a watch lid, room inside, dive in
@@ -201,16 +201,20 @@ PRE = 60; NP = ns(PRE / FPS); frp = lambda f: (f + PRE) / FPS            # f in 
 pre_s = np.zeros((2, NP + ns(1.5))); pre_m = np.zeros((2, NP + ns(1.5)))
 def evp(x, f, g=0.0, p=0.0):
     x = np.asarray(x); x = pan(x, p) if x.ndim == 1 else x; place(pre_s, x * dbg(g), frp(f))
-evp(G.popup(r, 0.7), -50, -5, -0.3)                                      # parliament
-for k in range(7): evp(G.popup(r, 1.3 + 0.1 * k), -40 + k * 1.6, -12, r.uniform(-0.6, 0.6))   # trees
-evp(G.popup(r, 0.6), -33, -6, 0.3)                                       # bridge
-for k in range(9): evp(G.popup(r, 1.1 + 0.08 * k), -44 + k * 3.5, -14, r.uniform(-0.7, 0.7))   # house wave
-for k in range(2): evp(G.popup(r, 1.6), -24 + 3 * k, -10, 0.4)          # buses
+evp(G.popup(r, 0.7), -50, -13, -0.3)                                      # parliament
+for k in range(7): evp(G.popup(r, 1.3 + 0.1 * k), -40 + k * 1.6, -19, r.uniform(-0.6, 0.6))   # trees
+evp(G.popup(r, 0.6), -33, -14, 0.3)                                       # bridge
+for k in range(9): evp(G.popup(r, 1.1 + 0.08 * k), -44 + k * 3.5, -22, r.uniform(-0.7, 0.7))   # house wave
+for k in range(2): evp(G.popup(r, 1.6), -24 + 3 * k, -18, 0.4)          # buses
 for k, m in enumerate([72, 76, 79, 84, 79, 76, 77, 74]):                 # music box hums the theme while the board builds
     place(pre_m, pan(I.glock(m2f(m + 12), 0.35, R, dur=1.6), 0.2 * (-1) ** k), frp(-58 + k * 7))
 def prep(main, pre):
     o = np.zeros((2, NP + main.shape[1])); o[:, NP:] += main; o[:, :pre.shape[1]] += pre[:, :o.shape[1]]; return o
 voice = prep(voice, np.zeros((2, 1))); music = prep(music, pre_m); sfx = prep(sfx, pre_s)
+# v7 (user): background music = the user's own track "Simple Pleasantries" (C:/KojiFleeex/Musik), replaces the synth score
+_m, _sr = read_wav(os.path.join(HERE, "sfx_dl", "music_simple_pleasantries.wav"))
+_m = _m if _m.ndim == 2 else np.stack([_m, _m]); _m = _m[:, :voice.shape[1]]
+music = np.zeros_like(voice); music[:, :_m.shape[1]] = _m; music = fades(music, 0.8, 2.5)
 N = voice.shape[1]; words = [{**w, "s": w["s"] + PRE / FPS, "e": w["e"] + PRE / FPS} for w in words]
 
 # ------------------------------------------------------------------ duck music under words, mix, master
@@ -219,7 +223,7 @@ for w in words:
     a, b = ns(w["s"] - 0.05), ns(w["e"] + 0.12); duck[max(0, a):min(N, b)] = dbg(-3)
 k = ns(0.12); duck = np.convolve(duck, np.ones(k) / k, mode="same")
 vL = integrated(voice); mL = integrated(music)
-music *= dbg(vL - 7.0 - mL) * duck[None, :]
+music *= dbg(vL - 8.0 - mL) * duck[None, :]
 mix = voice + music + sfx
 g = dbg(-15.0 - integrated(mix)); mix *= g
 peak = np.max(np.abs(mix), 0); lim = np.minimum(1, dbg(-2.0) / np.maximum(peak, 1e-9))

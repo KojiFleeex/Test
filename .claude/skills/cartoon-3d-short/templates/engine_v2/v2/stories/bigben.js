@@ -7,7 +7,7 @@ import * as P from "../props.js";
 import { Puppet } from "../cast3d.js";
 import { ease } from "../camera.js";
 import { LOOKS } from "../look.js";
-import { clockTower, clockRoom, STAIR_A0 } from "../clock.js";
+import { clockTower, clockRoom, STAIR_A0, gothicPanelTexture } from "../clock.js";
 import { bridge, parliament, bus, lampStandard, swingSet, embankment } from "../city.js";
 import { snowfall, fireworks, flock, flash, water, label } from "../fx.js";
 import { giantHand } from "../hand.js";
@@ -36,8 +36,13 @@ const insideAt = (f) => (f >= 80 && f < 978) || (f >= 1260 && f < 1366) || (f >=
 // pull (everything melts into tilt-shift bokeh, the outside comes into focus), POP-UP = buildings spring up from the board.
 const ENTERS = [80, 1260, 1468], EXITS = [978, 1366, 1786];
 const spring = (u) => (u <= 0 ? 0 : u >= 1.6 ? 1 : 1 - Math.exp(-4.2 * u) * Math.cos(7.5 * u));      // 0 -> 1 with overshoot
-const DOOR0 = { 80: 46, 1260: 1243, 1468: 1451 };   // v6: first lid opens on "hiding" (44), camera is inside on "pennies" (77)   // door starts opening when the camera is close enough to see it
-const doorAt = (f) => { let k = 0; for (const s of ENTERS) if (f >= DOOR0[s] && f < s + 30) k = Math.max(k, spring((f - DOOR0[s]) / (s === 80 ? 18 : 9))); return k; };
+const DOOR0 = { 80: 30, 1260: 1236, 1468: 1444 };   /* v7: unlatch -> slow swing */   // v6: first lid opens on "hiding" (44), camera is inside on "pennies" (77)   // door starts opening when the camera is close enough to see it
+/* v7 (user: "Übergang mit der Uhr ist schäbig"): the lid first UNLATCHES (pops forward a hair, light leaks out of the seam),
+   then swings open slowly with a smootherstep (no rubbery spring), and settles with a 1.5 % creak. */
+const DOORL = (s) => (s === 80 ? [6, 40] : [4, 20]);
+const doorAt = (f) => { let k = 0; for (const s of ENTERS) { const d = DOOR0[s], [la, L] = DOORL(s); if (f >= d && f < s + 30) { const u = Math.min(1, Math.max(0, (f - d - la) / L)), q = u * u * u * (u * (u * 6 - 15) + 10);
+  const settle = f > d + la + L ? 0.015 * Math.sin(Math.min(1, (f - d - la - L) / 10) * Math.PI) : 0; k = Math.max(k, q - settle + 0.02 * sm(d, d + la, f) * (1 - q)); } } return k; };
+const latchAt = (f) => { let k = 0; for (const s of ENTERS) { const d = DOOR0[s], [la, L] = DOORL(s); if (f >= d && f < d + la + L) k = Math.max(k, sm(d, d + la * 0.7, f) * (1 - sm(d + la, d + la + L * 0.5, f))); } return k; };
 const pullAt = (f) => { let k = 0; for (const s of EXITS) { if (f >= s - 12 && f < s) k = Math.max(k, Math.pow((f - (s - 12)) / 12, 1.5)); if (f >= s && f < s + 16) k = Math.max(k, Math.pow(1 - (f - s) / 16, 1.3)); } return k; };
 const flashAt = (f) => (globalThis.__DIO ? (EXITS.some((s) => Math.abs(f - s) < 10) ? 0 : 0) : 1) * flashAt0(f);   // v5: enters are continuous (open lid), no flash
 // v5: dollhouse cut walls slide DOWN after each entry (room stands complete inside the tower first). [in, out, cut from, to]
@@ -117,6 +122,14 @@ export async function build({ scene, look, camera }) {
       o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); });
     const piv = new THREE.Group(); piv.position.set(-X0, 0, ZF); T.add(piv);
     const slab = new THREE.Mesh(P.rbox(2 * X0, Y1 - Y0, 1.0, 0.05), P.M("#d8c49a", 0.88).clone()); slab.position.set(X0, (Y0 + Y1) / 2, -0.5); piv.add(slab);
+    { /* v7: carved front so the lid is not a plain beige block: blind tracery, raised border mouldings, corner bosses */
+      const tx = gothicPanelTexture("#d8c49a").clone(); tx.needsUpdate = true; tx.repeat.set(2 * X0 / 2, (Y1 - Y0) / 5.5);
+      const fr = new THREE.Mesh(new THREE.PlaneGeometry(2 * X0 - 0.3, Y1 - Y0 - 0.3), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 })); fr.position.set(X0, (Y0 + Y1) / 2, 0.012); fr.receiveShadow = true; piv.add(fr);
+      const mo = P.M("#cdb88c", 0.85).clone(), gd = P.M("#d9a84a", 0.3, 1.0).clone();
+      for (const [x, y, w, h] of [[X0, Y0 + 0.25, 2 * X0, 0.5], [X0, Y1 - 0.25, 2 * X0, 0.5], [0.25, (Y0 + Y1) / 2, 0.5, Y1 - Y0], [2 * X0 - 0.25, (Y0 + Y1) / 2, 0.5, Y1 - Y0]]) { const m = new THREE.Mesh(P.rbox(w, h, 0.35, 0.08), mo); m.position.set(x, y, 0.12); piv.add(m); }
+      for (const [x, y, w, h] of [[X0, Y0 + 0.75, 2 * X0 - 1.2, 0.16], [X0, Y1 - 0.75, 2 * X0 - 1.2, 0.16], [0.75, (Y0 + Y1) / 2, 0.16, Y1 - Y0 - 1.2], [2 * X0 - 0.75, (Y0 + Y1) / 2, 0.16, Y1 - Y0 - 1.2]]) { const m = new THREE.Mesh(P.rbox(w, h, 0.2, 0.04), mo); m.position.set(x, y, 0.08); piv.add(m); }
+      for (const x of [0.75, 2 * X0 - 0.75]) for (const y of [Y0 + 0.75, Y1 - 0.75]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), gd); b.position.set(x, y, 0.2); piv.add(b); }
+      const latch = new THREE.Mesh(P.rbox(0.3, 1.1, 0.3, 0.06), gd); latch.position.set(2 * X0 - 0.1, (Y0 + Y1) / 2, 0.25); piv.add(latch); }
     // inside of the lid = like the back of a pocket-watch case: dark wood panel, engraved brass plate, gold hinges
     const inner = new THREE.Mesh(new THREE.PlaneGeometry(2 * X0 - 0.5, Y1 - Y0 - 0.5), P.M("#5a3c26", 0.6).clone()); inner.position.set(X0, (Y0 + Y1) / 2, -1.01); inner.rotation.y = Math.PI; piv.add(inner);
     const brass = P.M("#d9a84a", 0.3, 1.0).clone();
@@ -125,7 +138,16 @@ export async function build({ scene, look, camera }) {
     for (const y of [48.6, 52.9, 57.2]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.5, 16), brass); h.position.set(0, y, 0.05); piv.add(h); }
     P.shadowAll(piv); T.updateMatrixWorld(true); piv.updateMatrixWorld(true); piv.attach(d);
     const pl = new THREE.PointLight("#ffc888", 0, 18, 1.4); pl.position.set(0, 52.5, 3.0); scene.add(pl);
-    return { piv, pl, update(f, outside) { const k = doorAt(f); piv.rotation.y = -1.95 * k; pl.intensity = outside ? 70 * Math.min(1, k) : 0; } }; })();
+    // v7: a puff of old dust from the seam when the lid unlatches (lit warm from inside), drifts and settles
+    const dust = (() => { const n = 90, im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 4), new THREE.MeshStandardMaterial({ color: "#d8c4a0", roughness: 1, transparent: true, opacity: 0.55, depthWrite: false }), n);
+      im.castShadow = false; im.frustumCulled = false; T.add(im); const R = Array.from({ length: n }, (_, i) => [Math.sin(i * 12.9898) * 43758.5453 % 1, Math.sin(i * 78.233) * 12543.1 % 1, Math.sin(i * 39.42) * 9431.7 % 1].map(Math.abs)), m4 = new THREE.Matrix4();
+      return { update(f, outside) { let a = -1; for (const s of ENTERS) if (f >= DOOR0[s] && f < DOOR0[s] + 70) a = f - DOOR0[s]; im.visible = outside && a >= 0; if (!im.visible) return;
+        for (let i = 0; i < n; i++) { const [p, q, w] = R[i], side = i % 3, t = Math.max(0, a - 3 * w) / 30, e = 1 - Math.exp(-2.4 * t);
+          const x0 = side === 0 ? X0 : side === 1 ? -X0 + 2 * X0 * p : -X0 + 2 * X0 * p, y0 = side === 0 ? Y0 + (Y1 - Y0) * p : side === 1 ? Y1 : Y0;
+          const sc = (0.5 + q) * (1 - Math.min(1, t / 2.2)) * (t > 0 ? 1 : 0);
+          m4.makeScale(sc, sc, sc).setPosition(x0 + (side === 0 ? 1.6 : (p - 0.5) * 1.2) * e, y0 + (side === 1 ? 0.9 : -0.4) * e - 0.5 * t * t * 0.3 + (q - 0.5) * e, ZF + 0.2 + (0.8 + 2.2 * w) * e); im.setMatrixAt(i, m4); }
+        im.instanceMatrix.needsUpdate = true; } }; })();
+    return { piv, pl, update(f, outside) { const k = doorAt(f), lk = latchAt(f); piv.rotation.y = -1.95 * k; piv.position.z = ZF + 0.35 * lk; pl.intensity = outside ? 70 * Math.min(1, k) + 25 * lk : 0; dust.update(f, outside); } }; })();
   const parl = parliament({ x0: -12, L: 170, z: -4 }); world.add(parl);
   const br = bridge({ z0: 18, z1: 200, width: 16, deckY: 1.0 }); br.position.x = 40; world.add(br);
   { const ramp = new THREE.Mesh(P.rbox(16, 1.0, 14, 0.05), P.M("#3a3b40", 0.92)); ramp.position.set(40, 0.0, 11); ramp.rotation.x = -0.07; ramp.receiveShadow = true; world.add(ramp); }
@@ -199,7 +221,7 @@ export async function build({ scene, look, camera }) {
   const parkLights = parkLamps.map((l) => { const pl = new THREE.PointLight("#ffbf70", 0, 14, 1.6); pl.position.copy(l.position).add(V(0, 3.7, 0)); world.add(pl); return pl; });
   const bridgeLights = [[33.8, 1.0 + 5.6, 30], [33.8, 1.0 + 5.6, 44]].map(([x, y, z]) => { const pl = new THREE.PointLight("#ffbf70", 0, 18, 1.5); pl.position.set(x, y, z); world.add(pl); return pl; });
   // story fx outside
-  const snow = snowfall(7000, { box: 30, size: 0.05 }); scene.add(snow);
+  const snow = snowfall(3200, { box: 30, size: 0.035 });   /* v7: less confetti-snow */ scene.add(snow);
   const fw = fireworks([{ f: 1189, pos: [30, 48, 108], color: "#ff5a4a", r: 15 }, { f: 1195, pos: [48, 58, 122], color: "#ffd45a", r: 17 }, { f: 1203, pos: [22, 40, 98], color: "#5ad2ff", r: 12 },
     { f: 1212, pos: [44, 52, 112], color: "#c86bff", r: 16 }, { f: 1222, pos: [36, 62, 130], color: "#7dff8a", r: 18 }]);
   world.add(fw); fw.userData.lights.forEach((l) => world.add(l));
@@ -503,7 +525,7 @@ export async function build({ scene, look, camera }) {
         pend.setAngle(pendAngle(f));
         RU.regHand.rotation.z = -Math.floor(t) * Math.PI / 30;
         const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
-        RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.3 : 0.32; });
+        RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.2 : 0.13; d.userData.glass.color.set("#e9dcc2"); });   /* v7: was blown-out white */
         RU.lamps.forEach((l) => { l.intensity = rk * (f >= 1260 && f < 1690 ? (globalThis.__DIO ? 22 : 30) : globalThis.__V3 ? 8 : 14); });
         winL.intensity = rk * (DIO ? (f >= 1260 && f < 1690 ? 0.9 : 1.6) : 0); keySpot.intensity = 260 * rk; if (DIO) winL.color.set(f >= 1690 ? "#ffe2c0" : "#d6e6ff");
         if (globalThis.__V3) { const nt = f >= 1260 && f < 1690; keyL.intensity = rk * (nt ? 0.9 : 2.4); keyL.color.set(nt ? "#ffc890" : "#fff0e0"); rimL.intensity = rk * (nt ? 2.2 : 1.8); camRel(keyL, cm, 40, 35); camRel(rimL, cm, 155, 25); }
