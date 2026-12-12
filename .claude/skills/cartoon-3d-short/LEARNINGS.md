@@ -87,3 +87,9 @@ Format pro Eintrag:
 - 9:16-Falle: Bei 44° vertikalem FOV ist das Bild in 7 m Abstand nur ~3 m breit -> Figurengruppen enger stellen
   (probe.cjs mit project() zeigt NDC-x > 1 = außerhalb).
 - Runde 5: Vignette .22 -> .12, Nacht heller/blauer, mehr Bewegung in Halte-Shots, Ingenieure vor die Plattform.
+- Runde 6 (1 Bewerter): Ø 5,8 - Runde 7 (2 Bewerter, Mittel): Ø 6,1 (A 5,8 / B 6,4). **Ein Bewerter schwankt ±1 ->
+  ab jetzt immer 2 parallel und mitteln.** Plateau ~6: die Bewerter nennen immer wieder grau-blauen Schleier,
+  wiederholte Jubel-Pose, zu wenig Halte-Momente auf Gag-Pointen, Requisiten "lesbar machen" (Schwamm = Brot).
+- Encode-Kurve mit S-Form (`0/0.03 0.15/0.15 0.5/0.49 0.8/0.84 1/1`) gibt mehr Kontrast/weiße Lichter und bleibt ALL PASS.
+- Requisiten müssen per Silhouette/Farbe sofort lesbar sein: Schwamm = gelb + grüne Scheuerschicht; Banane = Sommersprossen.
+- 9:16: Kamera, die Läufern folgt, lässt sie "stehen" - für Fluchten Kamera fix, nur schwenken.

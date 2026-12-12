@@ -86,12 +86,13 @@ function banana(H = 52) {
   const g = new THREE.Group(); g.add(m); return g;
 }
 function sponge() {
-  const g = new THREE.Group(), body = new THREE.Mesh(P.rbox(1.6, 0.95, 1.1, 0.12), P.M("#f0c63a", 0.85)); body.position.y = 0.475; g.add(body);
-  const pool = new P.Pool(), R = P.rng(3), pore = new THREE.SphereGeometry(0.06, 8, 6);
+  const g = new THREE.Group(), body = new THREE.Mesh(P.rbox(1.6, 0.78, 1.1, 0.12), P.M("#ffd93a", 0.85)); body.position.y = 0.39; g.add(body);
+  const scour = new THREE.Mesh(P.rbox(1.62, 0.2, 1.12, 0.06), P.M("#2f9a44", 0.95)); scour.position.y = 0.86; g.add(scour);   // green scouring layer: reads as a kitchen sponge, not bread
+  const pool = new P.Pool(), R = P.rng(3), pore = new THREE.SphereGeometry(0.045, 8, 6);
   for (let i = 0; i < 160; i++) {
     const f = i % 4; let p;
-    if (f === 0) p = V(R.s(0.75), 0.95, R.s(0.5)); else if (f === 1) p = V(R.s(0.75), 0.08 + R() * 0.8, 0.55); else if (f === 2) p = V(0.8, 0.08 + R() * 0.8, R.s(0.5)); else p = V(-0.8, 0.08 + R() * 0.8, R.s(0.5));
-    pool.add(pore, P.M("#b88a1e", 0.9), p, null, V(1 + R() * 0.8, 0.5 + R() * 0.5, 1 + R() * 0.8));
+    if (f === 0) p = V(R.s(0.75), 0.08 + R() * 0.66, -0.55); else if (f === 1) p = V(R.s(0.75), 0.08 + R() * 0.66, 0.55); else if (f === 2) p = V(0.8, 0.08 + R() * 0.66, R.s(0.5)); else p = V(-0.8, 0.08 + R() * 0.66, R.s(0.5));
+    pool.add(pore, P.M("#c99a1c", 0.9), p, null, V(0.8 + R() * 0.6, 0.8 + R() * 0.6, 0.8 + R() * 0.6));
   }
   pool.build(g); P.shadowAll(g); return g;
 }
@@ -313,6 +314,12 @@ export async function build({ scene, look, camera }) {
     const tri = new THREE.Group(); for (let k = 0; k < 3; k++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 6), P.M("#c9a24a", 0.5)); const a = k * 2.09; l.position.set(Math.sin(a) * 0.25, 0.7, Math.cos(a) * 0.25); l.rotation.set(Math.cos(a) * 0.32, 0, -Math.sin(a) * 0.32); tri.add(l); }
     const th = new THREE.Mesh(P.rbox(0.28, 0.2, 0.2, 0.03), P.M("#f2c230", 0.45)); th.position.y = 1.5; tri.add(th); tri.position.set(-10.2, 0, 8.4); site.add(tri);
     P.shadowAll(site); }
+  // Pisan banners (red with white cross) around the square: saturated colour accents (evaluator: grey-white frames)
+  const banners = [];
+  { const cv = document.createElement("canvas"); cv.width = 64; cv.height = 96; const x = cv.getContext("2d"); x.fillStyle = "#c4262e"; x.fillRect(0, 0, 64, 96); x.fillStyle = "#f4efe2"; x.fillRect(27, 12, 10, 60); x.fillRect(12, 30, 40, 10); x.fillStyle = "#e0b040"; x.fillRect(0, 88, 64, 8);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const bm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, side: THREE.DoubleSide });
+    for (const [x0, z0] of [[15.5, 8.5], [14.5, -12], [-15, 13], [-6, 17.5], [17, 30], [-12, -14]]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 6.4, 8), P.M("#6a4a30", 0.8)); pole.position.set(x0, 3.2, z0); const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), P.M("#e0b040", 0.35, 0.6)); ball.position.set(x0, 6.5, z0);
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.65, 6, 6), bm); fl.position.set(x0 + 0.58, 5.3, z0); fl.rotation.y = Math.atan2(-x0, -z0) + Math.PI / 2; const g = new THREE.Group(); g.add(pole, ball, fl); P.shadowAll(g); scene.add(g); banners.push(fl); } }
   const cast = [bruno, boss, ...masons, ...kids, farmer, farmer2, ...engs];
   for (const p of cast) { scene.add(p.object); p.object.visible = false; }
   // hand props
@@ -369,7 +376,8 @@ export async function build({ scene, look, camera }) {
     [1356, S([11.8, 0.6, 27.5], [3, 8.5, 10], 52, 0), "outExpo", 6],
     [1398, S([4.0, 4.2, 16.2], [-1.6, -3.0, 9.4], 50, 0), "outCubic"],
     [1424, S([10.6, 1.6, 22.6], [6.4, 1.5, 16.6], 40, 0), "inOutSine", 1.5],
-    [1536, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],
+    [1514, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],
+    [1536, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],   // payoff hold
     [1572, S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), "outExpo", 2.5],
     [1640, creep(S([3.3, 2.5, 13.3], [-1.4, -3.8, 8.6], 50, 0), 1572, 0.5, [-0.012, -0.002, 0.004]), "linear"],
     [1654, S([4.2, 7.5, 17.5], [-0.5, -1.5, 7.5], 50, 0), "inOutSine"],
@@ -389,14 +397,14 @@ export async function build({ scene, look, camera }) {
   // ---------------- light per beat
   const NIGHT0 = 1358, NIGHT1 = 1640;
   // look-check round 2 (green targets): deeper darks, richer colour, warmer highlights
-  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0009, shadowSoft: 1.5, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.7, ao: { radius: 2.2, intensity: 3.8 },
+  const DAYX = { relAz: undefined, sunAz: 112, sunEl: 30, envI: 0.78, fogDensity: 0.0006, shadowSoft: 1.5, bloom: { threshold: 1.3, intensity: 0.22 }, skyTop: "#1b58cc", skyMid: "#4a8be2", skyHor: "#b3d2f2", fog: "#a9c8ea", clouds: 0.6, cloudShade: "#9fb3d6", sunColor: "#ffe2b4", sunI: 4.7, ao: { radius: 2.2, intensity: 3.8 },
     grade: { sat: 1.14, contrast: 1.08, lift: [0.008, 0.016, 0.04], gain: [1.04, 1.0, 0.95], warmHi: 0.14, coolLo: 0.09 } };
   // orange (not pink) golden hour: warm sky mid, brown cloud shade, saturated grade
   const GOLDX = { relAz: undefined, sunAz: 205, sunEl: 12, exposure: 1.28, sunColor: "#ffaa55", sunI: 4.6, skyMid: "#f2c58e", skyHor: "#ffcf8a", skyTop: "#4a7cc8", cloudShade: "#a8805e", cloudLit: "#ffd9a8",
     fog: "#f3c690", fogDensity: 0.0016, shadowSoft: 3.5, envI: 0.7, bloom: { threshold: 1.0, intensity: 0.4 }, godrays: 0.35,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.88], warmHi: 0.16, coolLo: 0.1 } };
   const LSEQ = [[0, "day", DAYX], [686, "golden", GOLDX], [790, "day", DAYX], [1286, "golden", { ...GOLDX, sunEl: 9 }],
-    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.0, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.3, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.7, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
+    [NIGHT0, "night", { relAz: undefined, sunAz: 200, sunEl: 38, sunI: 1.0, sunColor: "#a8bcff", fog: "#1a2a52", fogDensity: 0.0035, exposure: 1.3, skyTop: "#050a1c", skyMid: "#0e1838", skyHor: "#2a3a6a", envI: 0.95, shadowSoft: 4 }], [NIGHT1, "day", { ...DAYX, sunAz: 58, sunEl: 34 }], [1895, "golden", { ...GOLDX, sunAz: 150, sunEl: 15, exposure: 1.15, fogDensity: 0.0009, skyTop: "#2f63c0", grade: { ...GOLDX.grade, contrast: 1.2 } }]];
   const full = ([, n, o]) => ({ ...structuredClone(LOOKS[n]), ...structuredClone(o) });
   const mixv = (a, b, k) => {
     if (typeof a === "number" && typeof b === "number") return lerp(a, b, k);
@@ -544,12 +552,13 @@ export async function build({ scene, look, camera }) {
         }
       }
       // engineers (1990-2001)
+      for (const [bi, fl] of banners.entries()) { const pa = fl.geometry.attributes.position; for (let v = 0; v < pa.count; v++) { const xx = pa.getX(v) + 0.55; pa.setZ(v, Math.sin(xx * 3.4 - t * 4.2 + bi) * 0.1 * xx); } pa.needsUpdate = true; }
       site.visible = f >= 1700; if (site.visible) { const fl = site.userData.flag, pa = fl.geometry.attributes.position; for (let v = 0; v < pa.count; v++) { const x = pa.getX(v) + 0.65; pa.setZ(v, Math.sin(x * 3 - t * 6) * 0.12 * x); } pa.needsUpdate = true; }
       if (f >= 1700) {
         show(engs[0], -14.1, 0, 8.7); show(engs[1], -12.2, 0, 9.3);   // in front of the rig platform
         const cheer = f >= 1885;
-        engs[0].pose(t, { action: cheer ? "cheer" : "push", emotion: cheer ? "happy" : "neutral", actionStart: cheer ? 1885 / 30 : 1730 / 30, lookAt: { x: 1, y: -0.3 } });
-        engs[1].pose(t, { action: cheer ? "cheer" : f >= 1712 && f < 1760 ? "point" : "idle", emotion: cheer ? "happy" : "deadpan", actionStart: cheer ? 1888 / 30 : 1712 / 30, lookAt: { x: -1, y: 0.2 } });
+        engs[0].pose(t, { action: cheer ? "cheer" : f < 1752 ? "push" : f < 1776 ? "point" : "think", emotion: cheer ? "happy" : "neutral", actionStart: cheer ? 1885 / 30 : f < 1752 ? 1730 / 30 : f < 1776 ? 1752 / 30 : 1776 / 30, lookAt: { x: 1, y: -0.3 } });
+        engs[1].pose(t, { lookAtWorld: f >= 1752 && f < 1790 ? V(-14.1, 1.6, 8.7) : undefined, action: cheer ? "cheer" : f >= 1712 && f < 1744 ? "point" : f < 1768 ? "shrug" : "hips", emotion: cheer ? "happy" : "deadpan", actionStart: cheer ? 1888 / 30 : f < 1744 ? 1712 / 30 : f < 1768 ? 1744 / 30 : 1768 / 30, lookAt: { x: -1, y: 0.2 } });
       }
     },
   };

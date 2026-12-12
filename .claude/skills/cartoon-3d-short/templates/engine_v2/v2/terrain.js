@@ -864,8 +864,8 @@ void main(){
   float lf = vL / max(uLayers - 1.0, 1.0);
   vec3 base = mix(uColor, uColor2, lf);
   float gully = tN2(vP.xz*0.02 + vP.y*0.03);
-  float amb = 0.55 * clamp(length(uSunCol) * 1.2, 0.2, 1.0);   // night: hills darken with the (moon) sun
-  vec3 c = base * (amb + 0.75*lam*uSunCol) * (0.85 + 0.3*gully);
+  float sl = length(uSunCol); float amb = 0.55 * clamp(sl * sl * 1.4, 0.08, 1.0);   // night: hills darken with the (moon) sun
+  vec3 c = base * (amb + 0.75*lam*uSunCol*clamp(sl, 0.2, 1.0)) * (0.85 + 0.3*gully);
   float sn = smoothstep(uSnowLine - 0.06, uSnowLine + 0.02, vT + (tN2(vP.xz*0.03)-0.5)*0.25 + n.y*0.12 - 0.06);
   c = mix(c, uSnow * (0.62 + 0.55*lam), sn);
   float haze = mix(uHazeNear, uHazeFar, lf) + (1.0 - smoothstep(0.0, 0.8, vT)) * uBaseHaze;
