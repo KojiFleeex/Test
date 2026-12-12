@@ -4,6 +4,21 @@
 // Swap a story from 2D cards to 3D figures by changing one import:  import { Puppet } from "../cast3d.js";
 import * as THREE from "three";
 import { makeChar3D } from "./char3d.js";
+import { StickPuppet } from "./stick3d.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+
+// v3: ink outline on the figures (inverted hull). The references read as lively largely because every figure carries
+// a dark contour; the world stays ink-free. Hull = smooth-normal copy of each mesh pushed out, back faces only.
+const INK = new THREE.MeshBasicMaterial({ color: "#16100c", side: THREE.BackSide });
+INK.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <begin_vertex>", "vec3 transformed = position + normal * 0.016;"); };
+function addInk(root) {
+  const list = []; root.traverse((m) => { if (m.isMesh && !m.userData.noOutline && !m.userData.isInk && m.material?.isMeshStandardMaterial && !m.material.transparent) list.push(m); });
+  for (const m of list) {
+    const g = m.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== "position") g.deleteAttribute(k);
+    const mg = mergeVertices(g, 1e-4); mg.computeVertexNormals();
+    const h = new THREE.Mesh(mg, INK); h.userData.isInk = true; h.userData.noAO = true; h.castShadow = false; h.receiveShadow = false; m.add(h);
+  }
+}
 
 let C3 = null;
 export let DEFAULT_STYLE = "facet";
@@ -44,10 +59,12 @@ function toPerson(sp) {
 
 export class Puppet {
   constructor(spec = {}) {
+    if (globalThis.__DIO) return new StickPuppet(spec);   // diorama look: our stick game pieces
     if (!C3) C3 = makeChar3D(THREE, {});
     this.spec = spec;
     this.object = C3.person(toPerson(spec));
-    this.object.traverse((m) => { if (m.isMesh && m.material?.isMeshStandardMaterial) m.material.envMapIntensity = 0.55; });   // v2 IBL fill
+    this.object.traverse((m) => { if (m.isMesh && m.material?.isMeshStandardMaterial) m.material.envMapIntensity = globalThis.__V3 ? 0.35 : 0.55; });   // v2 IBL fill
+    if (globalThis.__V3) addInk(this.object);
     this.camYaw = 0; this.H = spec.height || 1.7;
   }
   /** keep the rig2d call order; 3D figures need no billboard - we only remember where the camera is */

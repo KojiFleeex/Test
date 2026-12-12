@@ -27,6 +27,22 @@ Rules that still apply (user):
   never copy their scripts/characters/shots, never say a channel name in voice-over or description.
 - Save after every step. "Just do it" once the script is approved.
 
+## CURRENT DIRECTION: DIORAMA look (2026-12-12, user liked it: "gefällt mir sogar gut, aber verbesserungswürdig")
+The story world is a hand-built tabletop model; our own stick figures are game pieces on round bases. Turn it on with
+`?dio=1` (`globalThis.__DIO`). Reference implementation: `stories/bigben.js` (search `DIO`), clean demo: `stories/diorama.js`.
+- `tabletop.js`: `buildTabletop(scene,{clipRoot, heightAt, bounds, tableY, resin})` (clip-plane plinth, earth-strata skirt
+  following the terrain profile, resin where rivers hit the edge, workshop table/walls/window/pots/pencil),
+  `dioramaLook(L, inside)` for lookAt (NO fog/god rays, warm workshop env, neutral grade), `tiltShift(rig(f), inside)` for
+  dofAt, `makePenny()/pennyDrop()` (pure-function coin drop with bounce + wobble).
+- `stick3d.js`: `StickPuppet` (same API as Puppet: actions -> arm poses, emotions -> mouth/brows, walk = hop of the whole
+  piece) - `cast3d.Puppet` returns one automatically under `__DIO`. `stick()` for hand-animated pieces.
+- Camera: open on the table wide and DIVE into the model; end by flying back OUT to the table with a payoff object
+  (penny). These two moments sell the miniature most. `hand.js` (giant maker's hand) exists but is OFF (`?hand=1`) -
+  the user preferred the short without it.
+- Still weak (do next): interiors read as a normal room -> dollhouse cut-away (missing wall, table visible behind),
+  stronger interior tilt-shift; sitting/swinging pieces; more facial acting. See LEARNINGS 2026-12-12.
+- v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
+
 ## Modules (`templates/v2/`, plain three.js r170 ES modules - same code in harness and Remotion)
 | file | what | key API |
 |---|---|---|
@@ -40,6 +56,7 @@ Rules that still apply (user):
 | `fx.js` | `snowfall(n,{box,size})` (flakes near the lens shrink away), `fireworks(bursts)`, `flock(n)` (birds with head/beak/tail, land on target points, `face` = perch yaw), `flash()` (white plane for glass fly-throughs), `water`, `label(text)` (sprite, always on top; place it camera-relative from the rig: `cp + fw*d + up*h`) | `.userData.update(...)` each frame |
 | `rig2d.js` | (legacy, only if a 2D look is asked for) 2D puppet characters on lit camera-facing cards with silhouette shadows: 2-bone IK, curved tapered limbs, analytic springs (anticipation, overshoot, hat/hair lag), walk/run with planted feet, 13 actions (`idle walk run talk point shrug cheer facepalm shock sit hold push climb`), 8 emotions, blinks, eye darts, talk flaps; outfits overalls/plaid/armour/tunic/suit/tshirt, hats, hair, beard | `new Puppet(spec)`; per frame FIRST `p.update(cam, look.sunDir())` THEN `p.pose(t,{action,emotion,actionStart,prev,talk,lookAt,speed,dist,heading,turn})`; `p.anchor('handA')` for props |
 | **`cast3d.js` + `char3d.js` + `facet3d.js`** (DEFAULT cast; since 2026-12-12 in the **FACET** style: grown-up low-poly figures, ~5.7 heads, hard facets with per-facet tone jitter, layered clothes - open jacket + hood + accent drawstrings, rolled cuffs, chunky sneakers - small readable face with exaggerated expressions, body build + height varied by seed; `style:"classic"` in a Puppet spec = old chibi; new outfit kind `jacket` with `outfit.shirt`, `accent`; look-dev page `t_cast.html` frames 0-7) | REAL 3D low-poly figures from the studio branch (faceted, joint rig, geometric eyes/brows/10 mouth shapes, blush, walk/run, hop/shake/laugh, contact blob) behind the SAME API as rig2d `Puppet`; hats `none cap beanie hardhat helm top bowler slouch akubra bonnet` | `import { Puppet } from "../cast3d.js"` - same `new Puppet(spec)`, `update(cam)`, `pose(t,{action,emotion,actionStart,prev,talk,lookAt,speed,dist,heading})`, `anchor('handA')`; no `heading` = turns 3/4 to the camera. Raw API: `makeChar3D(THREE).person({...})` + `act(c,t,{pose,expr,...})` |
+| `tabletop.js` / `stick3d.js` / `hand.js` | DIORAMA kit, stick game pieces, optional giant hand - see "CURRENT DIRECTION" above | `buildTabletop`, `dioramaLook`, `tiltShift`, `pennyDrop`, `StickPuppet`, `giantHand().userData.pose(k)/pinch()` |
 | `engine.js` | renderer + scene + look + post + story → `renderFrame(f)`; `localClippingEnabled` on (cut-aways); optional story hooks `timeAt(f)` (sky/cloud time, e.g. time-lapse) and `afterLook(f, cam)` (override light after look.update, e.g. sweeping sun) | `createEngine(canvas, story, {w,h})` |
 | `remotion/V2Short.tsx` | Remotion composition: plain canvas, `delayRender` per frame | see file header |
 

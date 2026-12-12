@@ -94,7 +94,7 @@ export function makePost(renderer, scene, camera, look, w, h, o = {}) {
   ao.configuration.aoRadius = p.ao.radius;
   ao.configuration.distanceFalloff = 1.0;
   ao.configuration.intensity = p.ao.intensity;
-  ao.configuration.color = new THREE.Color(p.fog).multiplyScalar(0.08);  // tinted, never pure black
+  ao.configuration.color = globalThis.__V3 ? new THREE.Color("#1a120c") : new THREE.Color(p.fog).multiplyScalar(0.08);  // v3: dark warm contact shadow, no milky tint  // tinted, never pure black
   ao.configuration.halfRes = o.aoHalf ?? false;
   ao.configuration.aoSamples = 16; ao.configuration.denoiseSamples = 8; ao.configuration.denoiseRadius = 12;
   ao.configuration.gammaCorrection = false;
@@ -114,9 +114,9 @@ export function makePost(renderer, scene, camera, look, w, h, o = {}) {
   rays.blendMode.opacity.value = p.godrays;
 
   const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, mipmapBlur: true, luminanceThreshold: p.bloom.threshold, luminanceSmoothing: 0.25, intensity: p.bloom.intensity, radius: 0.7, levels: 7 });
-  const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
+  const tone = new ToneMappingEffect({ mode: globalThis.__V3 ? ToneMappingMode.ACES_FILMIC : ToneMappingMode.AGX });   // v3: AgX read as grey/pastel vs refs
   const grade = new GradeEffect(p.grade);
-  const vig = new VignetteEffect({ offset: 0.4, darkness: 0.12 })   // evaluator r4: dark corners read as crushed;
+  const vig = new VignetteEffect({ offset: 0.4, darkness: globalThis.__V3 ? 0.3 : 0.12 })   // evaluator r4: dark corners read as crushed;
   const fx = [bloom, tone, grade, vig];
   if (p.godrays > 0) fx.unshift(rays);
   if (o.smaa !== false && (o.msaa ?? 4) === 0) fx.push(new SMAAEffect());

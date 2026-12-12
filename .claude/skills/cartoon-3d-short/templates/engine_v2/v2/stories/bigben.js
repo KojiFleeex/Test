@@ -10,6 +10,8 @@ import { LOOKS } from "../look.js";
 import { clockTower, clockRoom, STAIR_A0 } from "../clock.js";
 import { bridge, parliament, bus, lampStandard, swingSet, embankment } from "../city.js";
 import { snowfall, fireworks, flock, flash, water, label } from "../fx.js";
+import { giantHand } from "../hand.js";
+import { buildTabletop, dioramaLook, tiltShift, makePenny, pennyDrop } from "../tabletop.js";
 
 export const frames = 1862, fps = 30, preset = "golden";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -126,6 +128,20 @@ export async function build({ scene, look, camera }) {
   const snowCaps = new THREE.Group(); { const sm_ = P.MAT.snow(); for (const [x, y, z, w, d] of [[0, 56.6, 7.0, 9.2, 0.6], [0, 48.6, 7.0, 9.2, 0.6], [0, 60.3, 7.0, 13.5, 1.0], [0, 70.9, 0, 12.8, 12.8]]) { const m = new THREE.Mesh(P.rbox(w, 0.18, d, 0.06), sm_); m.position.set(x, y, z); snowCaps.add(m); }
     for (const s of [-1, 1]) { const m = new THREE.Mesh(P.rbox(0.3, 0.1, 182, 0.04), sm_); m.position.set(40 + s * 7.9, 2.16, 109); snowCaps.add(m); } P.shadowAll(snowCaps); } scene.add(snowCaps);
 
+  // ================================================================ DIORAMA (?dio=1): London is a tabletop model
+  // Plinth = clip box around the action; sides show the terrain profile as earth strata (river channel filled with
+  // resin), the model stands on a workshop table; everything beyond is a dim workshop (no sky).
+  const DIO = !!globalThis.__DIO, DX0 = -105, DX1 = 125, DZ0 = -75, DZ1 = 255, DT = -13;
+  if (DIO) { ridges.visible = false;
+    buildTabletop(scene, { clipRoot: world, heightAt: ter.heightAt, bounds: [DX0, DX1, DZ0, DZ1], tableY: DT,
+      resin: [DX0, DX1].map((x) => ({ axis: "x", at: x, from: DZ0, to: DZ1, y0: -7.7, y1: -3.5 })) }); }
+  // ending gag ("kept by pocket change"): a real-size penny drops onto the table next to the model. The maker's hand
+  // that lays it down is optional (?hand=1) - the user preferred the short WITHOUT the hand (2026-12-12).
+  const HS = 1.05, HAND = DIO && new URLSearchParams(globalThis.location?.search || "").get("hand") === "1";
+  const hand = HAND ? giantHand({ sleeve: "#3f5f8a" }) : null, penny = DIO ? makePenny() : new THREE.Group();
+  if (HAND) { hand.scale.setScalar(HS); hand.visible = false; scene.add(hand); }
+  if (DIO) scene.add(penny);
+
   // ================================================================ INSIDE (clock room at dial height)
   const room = clockRoom({ look }); room.position.set(0, IY, 0); scene.add(room);
   const RU = room.userData, pend = RU.pendulum.userData;
@@ -138,6 +154,12 @@ export async function build({ scene, look, camera }) {
   keySpot.castShadow = true; keySpot.shadow.mapSize.set(2048, 2048); keySpot.shadow.camera.near = 2; keySpot.shadow.camera.far = 16; keySpot.shadow.bias = -0.0004; keySpot.shadow.normalBias = 0.025; keySpot.shadow.radius = 3;
   room.add(keySpot); room.add(keySpot.target);
   const moonFill = new THREE.HemisphereLight("#8fa8ff", "#2a2a3a", 0); room.add(moonFill);
+  // v3: camera-relative studio key (warm, front-3/4 from screen right) + cool rim from behind-left, like the refs'
+  // sunlit figures. No shadows (the dial sun + AO ground everything); only inside the room.
+  const keyL = new THREE.DirectionalLight("#ffe4c4", 0), rimL = new THREE.DirectionalLight("#cfe0ff", 0);
+  room.add(keyL, keyL.target, rimL, rimL.target);
+  const camRel = (L, cm, relAz, el, d = 8) => { const fw = cm.getWorldDirection(V()); const yaw = Math.atan2(fw.x, fw.z) + Math.PI - relAz * Math.PI / 180, e = el * Math.PI / 180;
+    const tg = cm.position.clone().addScaledVector(fw, 3); L.target.position.copy(tg); L.position.copy(tg).add(V(Math.sin(yaw) * Math.cos(e), Math.sin(e), Math.cos(yaw) * Math.cos(e)).multiplyScalar(d)); };
   const fl = flash(); scene.add(fl);
 
   // ================================================================ cast
@@ -260,6 +282,10 @@ export async function build({ scene, look, camera }) {
   const SNOWN = { relAz: undefined, sunAz: 200, sunEl: 40, sunI: 0.8, sunColor: "#a8bcff", exposure: 1.4, fog: "#2c3c68", fogDensity: 0.0055, skyTop: "#070d22", skyMid: "#16244a", skyHor: "#36487a", envI: 0.9, shadowSoft: 4, bloom: { threshold: 0.7, intensity: 0.9 } };
   const INNIGHT = { relAz: undefined, sunAz: 90, sunEl: 30, sunI: 1.6, sunColor: "#9fb6ff", exposure: 1.45, envI: 0.5, fogDensity: 0.0, shadowSoft: 3, ao: { radius: 0.9, intensity: 3.0 }, bloom: { threshold: 0.75, intensity: 0.9 } };
   const PARK = { ...SNOWN, fogDensity: 0.004, exposure: 1.75, sunI: 1.3, skyHor: "#3e5288" };
+  // v3 interior: the room is lit by the SUN through the dials (hard, bright, warm) + low cool ambient, not by a flat
+  // sky env. Deeper darks, neutral whites, sharper shadows (user 12.12.: "dull, stumpf, leblos").
+  if (globalThis.__V3) Object.assign(INDAY, { sunI: 14, sunColor: "#fff4e8", exposure: 1.3, envI: 0.4, shadowSoft: 0.9, ao: { radius: 0.9, intensity: 3.3 }, bloom: { threshold: 0.9, intensity: 0.6 },
+    grade: { sat: 0.9, contrast: 1.1, lift: [0.0, 0.006, 0.02], gain: [0.93, 0.99, 1.08], warmHi: -0.1, coolLo: 0.18 } });
   const INDAWN = { ...INDAY, sunAz: 90, sunEl: 9, sunI: 5.2, sunColor: "#ffb36a", exposure: 1.15, grade: { sat: 1.16, contrast: 1.1, lift: [0.01, 0.0, 0.02], gain: [1.09, 0.99, 0.88], warmHi: 0.1, coolLo: 0.12 } };
   const DAWN = { relAz: undefined, sunAz: 70, sunEl: 11, sunI: 4.6, sunColor: "#ffbe7a", exposure: 1.18, fog: "#f1c9a2", fogDensity: 0.0016, skyTop: "#2f66c4", skyMid: "#9fc0e8", skyHor: "#ffd9a0", envI: 0.75, shadowSoft: 3, godrays: 0.45,
     grade: { sat: 1.16, contrast: 1.12, lift: [0.0, 0.0, 0.02], gain: [1.08, 1.0, 0.9], warmHi: 0.09, coolLo: 0.12 } };
@@ -273,24 +299,48 @@ export async function build({ scene, look, camera }) {
     return k < 0.5 ? a : b;
   };
   const XF = (i) => (LSEQ[i][0] === 1143 || LSEQ[i][0] === 1690 ? 14 : 8);
-  const lookAt = (f) => {
+  const lookAt0 = (f) => {
     let i = 0; while (i + 1 < LSEQ.length && f >= LSEQ[i + 1][0]) i++;
     const cur = LSEQ[i], xf = XF(i);
     if (i > 0 && f < cur[0] + xf) { const k = sm(0, 1, (f - cur[0] + 1) / xf); return { preset: cur[1], over: mixv(full(LSEQ[i - 1]), full(cur), k) }; }
     return { preset: cur[1], over: cur[2] };
+  };  // diorama: no aerial haze (the "air" is a workshop a few metres across), slightly stronger sun
+  const lookAt = (f) => (DIO ? dioramaLook(lookAt0(f), insideAt(f)) : lookAt0(f));
+
+  const WIDE0 = { pos: [255, 92, 335], look: [10, 34, 40] }, WIDE1 = { pos: [345, 128, 430], look: [70, 0, 150] };
+  const PEN = V(158, DT + 0.75, 268);
+  const rigD = (f) => {
+    if (f < 62) { const k = f / 62, e = k * k * k * (k * (6 * k - 15) + 10) * 0.6 + k * k * 0.4, o = rigF(62);
+      return { ...o, pos: L3(WIDE0.pos, o.pos, e), look: L3(WIDE0.look, o.look, Math.min(1, e * 1.15)), fov: lerp(32, o.fov, e), roll: 0 }; }
+    if (f >= 1790) { const o = rigF(1790), k = sm(1790, 1850, f), e = 1 - Math.pow(1 - k, 3), c = (f - 1850) * 0.12;
+      return { ...o, pos: L3(o.pos, [WIDE1.pos[0] - c, WIDE1.pos[1], WIDE1.pos[2] - c], e), look: L3(o.look, WIDE1.look, Math.min(1, e * 1.2)), fov: lerp(o.fov, 32, e), roll: 0 }; }
+    return rigF(f);
+  };
+  const handAt = (f, cm) => {   // no hand: penny drops at 1822. ?hand=1: hand brings it down 1814-1838, lets go, leaves
+    if (!DIO) return; if (!HAND) { pennyDrop(penny, f, 1822, PEN); return; }
+    const on = f >= 1808; hand.visible = penny.visible = on; if (!on) return;
+    const down = sm(1814, 1838, f), away = sm(1846, 1875, f), grip = 1 - sm(1839, 1845, f);
+    const py = PEN.y + (1 - down) * 70;
+    penny.position.set(PEN.x + (1 - down) * 25, f < 1839 ? py : PEN.y, PEN.z - (1 - down) * 30); penny.rotation.set((1 - down) * 0.5, 0, (1 - down) * 0.3);
+    hand.userData.pose(0.2 + 0.8 * grip);
+    const toCam = Math.atan2(cm.position.x - PEN.x, cm.position.z - PEN.z);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, toCam - Math.PI / 2, 0, "YXZ")).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, 0, 0.45)));
+    hand.quaternion.copy(q);
+    const rim = penny.position.clone().add(V(-15.2, 0.4, 0).applyEuler(penny.rotation)); rim.y += away * 90; rim.x -= away * 10;
+    hand.position.copy(rim).sub(hand.userData.pinch().multiplyScalar(HS).applyQuaternion(q));
   };
   const nightK = (f) => Math.max(sm(1143, 1157, f) * (1 - sm(1690, 1704, f)), 0);
   const tVis = (o, v) => { if (o.visible !== v) o.visible = v; };
 
   return {
-    rig: rigF, lookAt,
+    rig: DIO ? rigD : rigF, lookAt,
     timeAt: (f) => f / 30,
     shadowFocus: (f) => {
       if (insideAt(f)) return [0, IY + 2.5, 0.5];
       if (f < 66) return [0, 40, 8]; if (f < 1180) return [1, 50, 6]; if (f < 1260) return [37, 1, 32]; if (f < 1468) return [24, 0, 3]; return [10, 20, 20];
     },
     shadowRadius: (f) => (insideAt(f) ? 9 : f < 66 ? 60 : f < 1180 ? 14 : f < 1260 ? 16 : f < 1468 ? 12 : 90),
-    dofAt: (f) => (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
+    dofAt: (f) => DIO ? tiltShift(rigD(f), insideAt(f)) : (f >= 76 && f < 112 ? { focus: 1.05, range: 0.6, bokeh: 1.3 } : f >= 880 && f < 940 ? { focus: 1.25, range: 0.6, bokeh: 1.2 } : f >= 340 && f < 387 ? { focus: 1.0, range: 0.6, bokeh: 1.0 } : f >= 1288 && f < 1352 ? { focus: 1.6, range: 0.8, bokeh: 1.0 } : { focus: 10, range: 6, bokeh: 0 }),
     mbAt: (f) => (SWAPS.some((s) => Math.abs(f - s) < 8) ? 0.1 : f >= 1786 && f < 1820 ? 0.07 : 0.16),
     afterLook(f) {
       // interior: beams through the sunlit dial, dial backs glow, lamps
@@ -299,6 +349,7 @@ export async function build({ scene, look, camera }) {
     },
     update(f, cm) {
       const t = f / fps, inside = insideAt(f), sd = look.sunDir(), nk = nightK(f);
+      handAt(f, cm);
       tVis(world, !inside); tVis(T, !inside); tVis(room, inside); tVis(snowCaps, !inside && f >= 1143 && f < 1262); tVis(snow, !inside && f >= 1143 && f < 1262);
       fl.userData.update(cm, flashAt(f));
       // ---- outside
@@ -331,8 +382,9 @@ export async function build({ scene, look, camera }) {
         RU.regHand.rotation.z = -Math.floor(t) * Math.PI / 30;
         const dayK = f < 978 ? 1 : f >= 1690 ? 1 : 0.15;
         RU.dialBacks.forEach((d) => { d.userData.glass.emissiveIntensity = f >= 1260 && f < 1690 ? 0.3 : 0.32; });
-        RU.lamps.forEach((l) => { l.intensity = f >= 1260 && f < 1690 ? 30 : 14; });
-        lampFill.intensity = f >= 1260 && f < 1690 ? 0.35 : 0.25; moonFill.intensity = f >= 1260 && f < 1690 ? 0.55 : 0;
+        RU.lamps.forEach((l) => { l.intensity = f >= 1260 && f < 1690 ? 30 : globalThis.__V3 ? 8 : 14; });
+        if (globalThis.__V3) { const nt = f >= 1260 && f < 1690; keyL.intensity = nt ? 0.9 : 2.4; keyL.color.set(nt ? "#ffc890" : "#fff0e0"); rimL.intensity = nt ? 2.2 : 1.8; camRel(keyL, cm, 40, 35); camRel(rimL, cm, 155, 25); }
+        lampFill.intensity = f >= 1260 && f < 1690 ? 0.35 : 0.25; if (globalThis.__V3) { lampFill.color.set("#f4ecdf"); lampFill.groundColor.set("#5a4636"); } moonFill.intensity = f >= 1260 && f < 1690 ? 0.55 : 0;
         // tin lid + coins on the tray
         RU.tinLid.rotation.z = -1.9 * sm(700, 714, f) * (f < 1468 ? 1 : 0);
         let nCoins = 5; if (f >= 1490) nCoins = 6; if (f >= 1712) nCoins = 6 - Math.min(4, Math.floor((f - 1712) / 6));

@@ -2,6 +2,8 @@
 <body style="margin:0"><script type="module">
 import { createEngine } from "/v2/engine.js";
 const q = new URLSearchParams(location.search), W = +q.get("w"), H = +q.get("h");
+globalThis.__V3 = q.get("v3") !== "0";
+globalThis.__DIO = q.get("dio") === "1";   // diorama look: world = tabletop model, stick game pieces, tilt-shift   // v3 look (punchy light + ink figures) is default; ?v3=0 = old v2 look
 const story = await import(`/v2/stories/${q.get("story") || "demo"}.js`);
 const c = document.createElement("canvas"); c.style.width = W + "px"; c.style.height = H + "px"; document.body.appendChild(c);
 const eng = await createEngine(c, story, { w: W, h: H, preset: story.preset || "day" });

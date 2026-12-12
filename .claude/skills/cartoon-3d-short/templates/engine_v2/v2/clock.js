@@ -302,6 +302,7 @@ export function clockRoom({ S = 5.4, H = 11, dialY = 6.5, R = 3.5, seed = 91, lo
   const r = rng(seed);
   const brick = brickTexture(look?.brick || "#857868"); brick.repeat.set(3.2, 3.2);
   const wallM = new THREE.MeshStandardMaterial({ map: brick, roughness: 0.9 });
+  if (globalThis.__V3) wallM.color.setRGB(0.76, 0.74, 0.76);   // v3: darker walls so lit figures + brass read against them
   const T = 0.6;   // wall thickness
   // walls with a round hole for each dial (shape with hole), plus outer skin so the sun only enters through the dials
   for (let i = 0; i < 4; i++) {

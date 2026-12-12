@@ -151,3 +151,28 @@ Format pro Eintrag:
   Außen-Referenzen ist hier nur bedingt sinnvoll; nächstes Mal ein Innen-Biome in targets.json anlegen.
 - Nächstes Mal: Gesten-Wechsel alle 20-30 f in Dialogen, mehr Außenanteil (Hook/Outro länger, Drohne über Stadt),
   Schatten-Spot von Anfang an im Innenraum (`keySpot`, castShadow 2048).
+
+## 2026-12-12 – Look-Wende: v3-Licht, dann DIORAMA (Nutzer: "dull, stumpf, leblos" -> Diorama "gefällt mir sogar gut")
+- Diagnose Big Ben gegen refs (lookcheck): Schatten milchig (p10 .22 vs .16), Lichter orange (hi_warm .13 vs .03),
+  kaum Detail/Kontur. Reines ffmpeg-Grading macht es SCHLIMMER (Grünstich, Rauschen) -> Fix gehört in den Renderer.
+- **v3-Look** (`?v3=0` = alt): ACES statt AgX (AgX liest sich grau/pastell), AO-Farbe dunkel-warm statt Nebel-Tönung,
+  Vignette .3, Innenraum env .4 + kamerarelatives Key (40°, warm) + Rim (155°, kühl) ohne Schatten, Wände ×.76,
+  Figuren mit Inverted-Hull-Kontur (cast3d `addInk`, mergeVertices für glatte Normalen, `noOutline` respektieren).
+  Runden: ACES überzieht Holz/Haut orange -> Grade sat .9, gain [.93,.99,1.08], warmHi -.1; halbe Schritte nach Overshoot.
+- **DIORAMA** (`?dio=1`, `v2/tabletop.js`, aktuelle Richtung): Welt = Modell auf Werkstatttisch. Sockel per Clip-Planes,
+  Schürze mit Erdschichten (Oberkante = Terrainprofil), Fluss-Anschnitt als Harz, Tisch/Wände/Fenster/Farbtöpfe/Bleistift
+  als Maßstab. Tilt-Shift: Fokus = Kamera->Look-Distanz, Band 9 % (außen, bokeh 5,5) / 14 % (innen, 3,4).
+  Figuren: eigene Strich-Spielfiguren `stick3d.js` (weißer Bohnenkopf mit Kontur, Strichkörper, EIN Farbakzent pro Rolle
+  = Schal + Hut, runder Holzsockel mit Messingrand); `StickPuppet` = gleiche API wie Puppet, cast3d schaltet bei __DIO um.
+  Laufen = ganze Figur hüpft (Spielfigur), Jubel = Sprünge.
+- Kamera: Start auf dem Tisch weit, Sturzflug INS Modell (rigD f<62); Ende fliegt RAUS auf den Tisch, ein echter Penny
+  fällt neben London ("kept by pocket change"). Das liest den Miniatur-Effekt am stärksten.
+- Fallen: Außen-Presets haben Dunst -> bei Diorama-Distanzen alles Milch: fogDensity 0. Blauer Himmels-env färbt den
+  Tisch lila, Golden-Grade färbt alles rot -> env = warmer Werkstatt-Ton, neutrales Grade (`dioramaLook`).
+  Kamera-Hermite durch Halte-Keys überschießt (zeigt nur Gras) -> Tangente 0 an Halte-Keys (`hold:true`).
+  Hochformat: horizontales FOV nur ~17° bei fov 30 -> Figuren eng stellen (≤3,5 m Abstand bei 17 m Distanz).
+  Straßen-Decal liegt über dem Terrain -> Sockel +0,16 m. Penny/Metall wirkt im dunklen env schwarz -> metal .7, rough .22.
+- Riesenhand (`hand.js`, Daumen-Pinch numerisch gelöst) gebaut, Nutzer mag es OHNE Hand -> nur noch `?hand=1`.
+- Offen (nächster Chat): Innenraum (Großteil des Shorts) liest sich noch nicht als Modell -> Puppenhaus-Schnitt
+  (offene Wand, Tisch/Werkstatt dahinter sichtbar), stärkerer Tilt-Shift innen; Sitzen/Schaukel ohne Sockel;
+  mehr Mimik/Gesten; danach Final in 2K.
