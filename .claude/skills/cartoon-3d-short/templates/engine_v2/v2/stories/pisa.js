@@ -224,6 +224,7 @@ export async function build({ scene, look, camera }) {
   // the "what if" tower lying flat in a field
   const fallenHold = new THREE.Group(); fallenHold.position.set(120, 3.2, -30); fallenHold.rotation.z = -Math.PI / 2 + 0.03; scene.add(fallenHold);
   const T2 = P.campanile({ seed: 43, foundation: 0 }); fallenHold.add(T2); T2.userData.set({ tilt: 0 });
+  const rubble = new THREE.Group(); { const R = P.rng(91), pool = new P.Pool(); for (let i = 0; i < 90; i++) { const x = 116 + R() * 60, side = R() < 0.5 ? -1 : 1, z = -30 + side * (7.2 + R() * 4.5), sz = 1.0 + R() * 2.2; pool.add(P.rbox(sz, sz * 0.7, sz * 0.9, 0.06), P.M("#d8ccb4", 0.9), V(x, sz * 0.3, z), { x: R() * 2, y: R() * 3, z: R() }, null, P.tint("#d2c4aa", R, 0.08)); } pool.build(rubble); P.shadowAll(rubble); } scene.add(rubble);
   { const R = P.rng(21); for (let i = 0; i < 26; i++) { const b = new THREE.Mesh(P.rbox(0.6 + R() * 1.2, 0.4 + R() * 0.7, 0.5 + R(), 0.08), P.M("#ede3cc", 0.6)); b.position.set(112 + R() * 66, 0.2, -30 + R.s(12)); b.rotation.set(R.s(0.4), R() * 3, R.s(0.4)); P.shadowAll(b); scene.add(b); } }
   const sheeps = [[110, -16, 0.6], [104, -22, 2.2], [132, -12, 3.6], [170, -14, 1.2]].map(([x, z, r], i) => { const s = sheep(i + 1); s.position.set(x, 0, z); s.rotation.y = r; scene.add(s); return s; });
 
@@ -393,7 +394,7 @@ export async function build({ scene, look, camera }) {
     [1514, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],
     [1536, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],   // payoff hold
     [1572, S([4.6, 6.8, 16.4], [-0.6, -3.6, 10.2], 50, 0), "outExpo", 2.5],
-    [1640, creep(S([4.6, 6.8, 16.4], [-0.6, -3.6, 10.2], 50, 0), 1572, 0.12, [0, -0.005, 0]), "linear"],
+    [1640, S([3.0, 4.0, 14.0], [-1.0, -3.7, 9.6], 46, 0), "inOutSine"],   // push down into the strata (third pit insert must move)
     [1654, S([4.2, 7.5, 17.5], [-0.5, -1.5, 7.5], 50, 0), "inOutSine"],
     [1690, S([46, 52, 96], [0, 13, 0], 40, 0), "outExpo", 3],   // aerial: fields, town, tower straightening
     [1712, S([46, 52, 96], [0, 13, 0], 40, 0), "linear"],   // hold: let the straightening read
@@ -463,7 +464,7 @@ export async function build({ scene, look, camera }) {
       const nk = sm(NIGHT0, NIGHT0 + 12, f) * (1 - sm(NIGHT1, NIGHT1 + 12, f));
       nightHemi.intensity = 0.8 * nk;
       for (const l of lamps) { l.l.intensity = nk * l.I; l.bulb.visible = nk > 0.05; }
-      pitFill.intensity = Math.max(105 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#fff3e2").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
+      pitFill.intensity = Math.max(70 * sm(1566, 1580, f) * (1 - sm(1680, 1692, f)), 105 * sm(370, 382, f) * (1 - sm(514, 526, f)), 72 * nk * (1 - sm(1400, 1412, f) * (1 - sm(1544, 1560, f)))); pitFill.color.set("#fff3e2").lerp(new THREE.Color("#a9bdf2"), nk); kidKey.intensity = 22 * sm(1416, 1426, f) * (1 - sm(1540, 1550, f));
       // banana gag (pops in on "like", leaves when the camera turns away)
       ban.visible = f >= 1232 && f < 1300; { const k = cl((f - 1232) / 9); ban.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - k, 3) * Math.cos(k * 9))); ban.rotation.z = -(ts.tilt * Math.PI) / 180; }
       // sponge squash + spray
@@ -491,7 +492,7 @@ export async function build({ scene, look, camera }) {
       fgLantern.visible = f >= 1400 && f < 1560;
       rig.visible = lead.visible = soil.visible = f >= 1640; oldSword.visible = f >= 1640;
       // fallen tower + sheep only exist as the "what if" (keeps later wides clean)
-      fallenHold.visible = f < 300;
+      fallenHold.visible = rubble.visible = f < 300;
       // cart pushed by kid 3
       const kc = kidPos(2, f); cartM.position.set(kc[0] - 1.6, 0, kc[2] - 1.4); cartM.rotation.y = Math.atan2(-8, -6.3); cartM.userData.animate?.(t, f > 862 && f < 945 ? 1.2 : 0);
       blocks.visible = f < 1080;
