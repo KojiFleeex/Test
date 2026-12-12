@@ -93,3 +93,11 @@ Format pro Eintrag:
 - Encode-Kurve mit S-Form (`0/0.03 0.15/0.15 0.5/0.49 0.8/0.84 1/1`) gibt mehr Kontrast/weiße Lichter und bleibt ALL PASS.
 - Requisiten müssen per Silhouette/Farbe sofort lesbar sein: Schwamm = gelb + grüne Scheuerschicht; Banane = Sommersprossen.
 - 9:16: Kamera, die Läufern folgt, lässt sie "stehen" - für Fluchten Kamera fix, nur schwenken.
+- Runden 8-10 (je 2 Bewerter): Ø 6,2 / 6,2 / 6,2 - Plateau. Kleine Licht-/Kamera-Tweaks bewegen den Mittelwert kaum;
+  konstant schwach: Figuren-Animation (5), Kamerawinkel/-fahrten (6), Props (6).
+- Erkenntnisse: Orbit um einen RUNDEN Turm liest sich als Standbild (alle Seiten gleich) -> Kran/Höhe ändern.
+  Goldlicht von hinten = schwarze Silhouetten -> Sonne hinter die Kamera. Gegen-Kamera-Schwenk mit Läufern = "stehen".
+- **Code-Falle (2x passiert):** `// Kommentar` mitten in einer langen Einzeiler-Zeile kommentiert den Rest aus
+  (Syntaxfehler bzw. stilles `col.push` weg -> schwarze Banane). Kommentare nur ans ZEILENENDE nach dem letzten Statement.
+  Immer `node --check` vor dem Rendern.
+- cast3d: BEATS = Gesten-Wechsel alle 1,4 s bei idle/talk; asymmetrische Posen cheer1/cheer2/reachOne/thinkPoint.
