@@ -1072,6 +1072,26 @@
  {
   "k": "c01_3",
   "seg": "c01",
+  "cue": "Army: three soldiers",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Report card row: three tiny soldiers, two guns, an ammo crate 10,000",
+  "text": "ARMY: 3 SOLDIERS, 2 GUNS",
+  "gag": "mock report card"
+ },
+ {
+  "k": "c01_4",
+  "seg": "c01",
+  "cue": "Result: a retreat",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Report card row: tiny army truck driving away from a smug emu, white flag on the truck",
+  "text": "RESULT: RETREAT",
+  "gag": "white flag"
+ },
+ {
+  "k": "c01_5",
+  "seg": "c01",
   "cue": "a headline nobody forgot",
   "framing": "medium",
   "krog": "none",
