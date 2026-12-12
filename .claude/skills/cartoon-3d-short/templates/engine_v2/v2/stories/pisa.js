@@ -359,7 +359,7 @@ export async function build({ scene, look, camera }) {
     [0, S([7, 0.9, 36], [0, 32, 0], 58, -4)],
     [70, S([24, 30, 33], [0, 44, 0], 44, 3), "outCubic"],
     [104, S([12.5, 1.7, 25.5], [5.5, 1.6, 14.5], 40, 0), "inOutSine", 4],
-    [146, creep(S([12.5, 1.7, 25.5], [5.5, 1.6, 14.5], 40, 0), 104, 0.3)],
+    [146, creep(S([12.5, 1.7, 25.5], [5.5, 1.6, 14.5], 40, 0), 104, 0.1)],
     [166, S([12.5, 1.9, 24.5], [140, 6, -30], 40, 6), "smoother"],
     [242, S([104, 20, 6], [142, 4, -30], 48, 0), "outExpo", 8],
     [266, creep(S([104, 20, 6], [142, 4, -30], 48, 0), 242, 0.15, [0.03, -0.01, 0])],
@@ -378,22 +378,25 @@ export async function build({ scene, look, camera }) {
     [944, (f) => { const k = kidPos(0, f); return S([k[0] + 2.7, 1.0, k[2] + 2.4], [k[0] - 4, 3.0, k[2] - 4.5], 46, 0); }, "linear"],
     [994, S([31, 1.6, 41], [8, 16, 6], 48, -3), "inOutSine"],
     [1008, S([22.0, 0.55, 31.8], [16.6, 2.2, 25.6], 44, 4), "outExpo"],
+    [1030, S([22.0, 0.55, 31.8], [16.6, 2.2, 25.6], 44, 4), "linear"],
     [1068, S([21.1, 0.6, 30.7], [16.6, 2.2, 25.6], 42, 5), "linear"],
     [1090, S([30, 46, 56], [0, 12, 0], 46, 0), "outExpo"],   // high drone angle (evaluators: too many low tower shots)
     [1190, (f) => { const top = T.userData.storeyTop(Math.max(0, Math.floor(towerAt(f).built) - 1)); return S([top.x + 36, top.y + 20, top.z + 62], [top.x * 0.6, top.y * 0.7, 0], 46, 0); }, "inOutSine"],
     [1262, S([16, 26, 102], [-8, 25, 0], 44, 0), "outExpo"],
-    [1290, S([2, 22, 84], [-10, 24, 0], 42, 0), "linear"],   // lateral orbit + dolly toward the banana
+    [1290, S([2, 22, 84], [-10, 24, 0], 42, 0), "outCubic"],   // lateral orbit + dolly toward the banana
+    [1316, S([2, 22, 84], [-10, 24, 0], 42, 0), "linear"],   // hold on the banana punchline
     [1356, S([11.8, 0.6, 27.5], [3, 8.5, 10], 52, 0), "outExpo", 6],
     [1398, S([4.0, 4.2, 16.2], [-1.6, -3.0, 9.4], 50, 0), "outCubic"],
     [1424, S([10.6, 1.6, 22.6], [6.4, 1.5, 16.6], 40, 0), "inOutSine", 1.5],
     [1514, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],
     [1536, S([9.8, 1.6, 21.4], [6.3, 1.6, 16.6], 38, 0), "linear"],   // payoff hold
     [1572, S([4.6, 6.8, 16.4], [-0.6, -3.6, 10.2], 50, 0), "outExpo", 2.5],
-    [1640, creep(S([4.6, 6.8, 16.4], [-0.6, -3.6, 10.2], 50, 0), 1572, 0.55, [-0.02, -0.02, 0]), "linear"],
+    [1640, creep(S([4.6, 6.8, 16.4], [-0.6, -3.6, 10.2], 50, 0), 1572, 0.12, [0, -0.005, 0]), "linear"],
     [1654, S([4.2, 7.5, 17.5], [-0.5, -1.5, 7.5], 50, 0), "inOutSine"],
     [1690, S([46, 52, 96], [0, 13, 0], 40, 0), "outExpo", 3],   // aerial: fields, town, tower straightening
-    [1712, S([40, 47, 88], [0, 13, 0], 40, 0), "linear"],
+    [1712, S([46, 52, 96], [0, 13, 0], 40, 0), "linear"],   // hold: let the straightening read
     [1736, S([-14.2, 2.2, 17.6], [-13.1, 1.3, 9.0], 44, 0), "outExpo", 5],   // both engineers mid-frame, waist height
+    [1758, S([-14.2, 2.2, 17.6], [-13.1, 1.3, 9.0], 44, 0), "linear"],
     [1790, S([-13.0, 2.0, 16.0], [-13.1, 1.3, 9.0], 42, 0), "linear"],
     [1812, S([4, 13, 74], [0.5, 19, 0], 40, 0), "outExpo", 5],
     [1895, (f) => { const k = sm(1812, 1895, f), a = (14 - 30 * k) * Math.PI / 180, R = 74 - 26 * k; return S([Math.sin(a) * R, 8 + 30 * k, Math.cos(a) * R], [0.5, 14 + 18 * k, 0], 40, 0); }, "linear"],
@@ -444,7 +447,7 @@ export async function build({ scene, look, camera }) {
     },
     shadowRadius: (f) => (f < 70 || (f >= 1080 && f < 1360) || (f >= 1640 && f < 1712) || f >= 1790 ? 78 : f >= 150 && f < 262 ? 60 : 26),
     dofAt: (f) => (f >= 600 && f < 690 ? { focus: 4.3, range: 3, bokeh: 1.6 } : f >= 1424 && f < 1540 ? { focus: 5, range: 3, bokeh: 1.4 } : f >= 1008 && f < 1068 ? { focus: 8.6, range: 4, bokeh: 1.2 } : { focus: 10, range: 6, bokeh: 0 }),
-    mbAt: () => 0.15,
+    mbAt: (f) => ((f > 150 && f < 250) || (f > 290 && f < 335) ? 0.07 : 0.15),   // whips: half blur (evaluators: smeared frames)
     update(f, cam) {
       const t = f / fps, sd = look.sunDir();
       ridges.update?.(cam); hills.update?.(cam); rolling.update?.(cam); for (const g of grass) g.update?.(t);
