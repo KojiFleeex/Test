@@ -104,7 +104,8 @@ export function ornateFrame([x0, x1, z0, z1], tableY, { topY = 3, T = 5, front =
 
 /** clip the world to a plinth, skirt it with earth strata (top edge = terrain profile), fill river cuts with resin,
  *  put it on a workshop table with walls, a bright window, clutter, paint pots and a pencil (scale cues). */
-export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, z1], tableY = -13, resin = [], frame = null, pencil = [170, 190], pots = [[190, 40, "#c0392b"], [212, 0, "#2f6aa8"], [176, 90, "#f2b632"]] }) {
+export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, z1], tableY = -13, resin = [], frame = null, pencil = [170, 190], pots = [[190, 40, "#c0392b"], [212, 0, "#2f6aa8"], [176, 90, "#f2b632"]], outdoor = false }) {
+  // outdoor:true (2026-12-13) = no infinite table plane, no workshop box/window/clutter: outdoor.js builds a finite garden table + sky
   const planes = [new THREE.Plane(V(1, 0, 0), -x0), new THREE.Plane(V(-1, 0, 0), x1), new THREE.Plane(V(0, 0, 1), -z0), new THREE.Plane(V(0, 0, -1), z1)];
   if (clipRoot) clipRoot.traverse((o) => { if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.clippingPlanes = planes; m.clipShadows = true; } });
   const g = new THREE.Group(); g.name = "tabletop"; scene.add(g);
@@ -120,10 +121,10 @@ export function buildTabletop(scene, { clipRoot, heightAt, bounds: [x0, x1, z0, 
     if (r.axis === "x") { m.rotation.y = Math.PI / 2; m.position.set(r.at + Math.sign(r.at) * -0.05, (r.y0 + r.y1) / 2, (r.from + r.to) / 2); }
     else m.position.set((r.from + r.to) / 2, (r.y0 + r.y1) / 2, r.at + Math.sign(r.at) * -0.05);
     g.add(m); }
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), frame ? new THREE.MeshPhysicalMaterial({ map: mahoganyTexture(), roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.18 }) : new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, color: "#e6dedb" })); /* v5: tint, the shared grade made it orange */ table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
-  const shop = new THREE.Mesh(new THREE.BoxGeometry(3400, 1800, 3400), new THREE.MeshStandardMaterial({ color: "#3a2e26", roughness: 0.9, side: THREE.BackSide })); shop.position.y = tableY + 880; shop.userData.noShadow = true; g.add(shop);
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(900, 620), new THREE.MeshBasicMaterial({ color: new THREE.Color("#cfe2ff").multiplyScalar(2.0) })); win.position.set(-300, tableY + 650, -1695); win.userData.noShadow = true; g.add(win);
-  const R = P.rng(12); for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(P.rbox(60 + R() * 90, 80 + R() * 220, 60 + R() * 70, 5), P.M(["#6a2f24", "#2f4a5a", "#c9a24a", "#4a3a2a", "#e0d6c0"][i % 5], 0.7)); b.position.set(-500 + i * 110, tableY + 60, -900 - R() * 200); g.add(b); }
+  const table = outdoor ? new THREE.Group() : new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), frame ? new THREE.MeshPhysicalMaterial({ map: mahoganyTexture(), roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.18 }) : new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, color: "#e6dedb" })); /* v5: tint, the shared grade made it orange */ table.rotation.x = -Math.PI / 2; table.position.y = tableY; g.add(table);
+  const shop = outdoor ? new THREE.Group() : new THREE.Mesh(new THREE.BoxGeometry(3400, 1800, 3400), new THREE.MeshStandardMaterial({ color: "#3a2e26", roughness: 0.9, side: THREE.BackSide })); shop.position.y = tableY + 880; shop.userData.noShadow = true; g.add(shop);
+  const win = outdoor ? new THREE.Group() : new THREE.Mesh(new THREE.PlaneGeometry(900, 620), new THREE.MeshBasicMaterial({ color: new THREE.Color("#cfe2ff").multiplyScalar(2.0) })); win.position.set(-300, tableY + 650, -1695); win.userData.noShadow = true; g.add(win);
+  const R = P.rng(12); for (let i = 0; i < (outdoor ? 0 : 12); i++) { const b = new THREE.Mesh(P.rbox(60 + R() * 90, 80 + R() * 220, 60 + R() * 70, 5), P.M(["#6a2f24", "#2f4a5a", "#c9a24a", "#4a3a2a", "#e0d6c0"][i % 5], 0.7)); b.position.set(-500 + i * 110, tableY + 60, -900 - R() * 200); g.add(b); }
   for (const [x, z, c] of pots) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 24, 32), P.M("#d9d9d9", 0.3, 0.8)); pot.position.set(x, tableY + 12, z); g.add(pot);
     const pt = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.6, 32), P.M(c, 0.2)); pt.position.set(x, tableY + 24, z); g.add(pt); }
   if (pencil) { const pen = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 170, 6), P.M("#f2b632", 0.5)); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.6; pen.position.set(pencil[0], tableY + 3.2, pencil[1]); g.add(pen); }

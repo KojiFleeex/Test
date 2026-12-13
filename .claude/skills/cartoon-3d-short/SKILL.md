@@ -29,6 +29,11 @@ Rules that still apply (user):
 - Save after every step. "Just do it" once the script is approved.
 
 ## CURRENT DIRECTION: DIORAMA look (2026-12-12, user liked it: "gefällt mir sogar gut, aber verbesserungswürdig")
+**Since 2026-12-13 the board stands OUTDOORS** (user: "Brett soll draußen stehen, Himmel, Sonne, Berge"): use
+`buildTabletop(..., {outdoor:true})` + `outdoor.js` `buildOutdoor(scene, look, {bounds, tableY})` / `outdoorLook(L)` instead of
+the workshop + `dioramaLook`. City content: `buildings1919.js` (detailed merged brick rows, warehouse, firehouse, courthouse,
+tankSkin) and `streetlife1919.js` (`applyGround` cobbles + `buildStreetLife` traffic/flags/smoke/birds/passers-by).
+Camera = moving shots blended (see `stories/molasses.js` camera block). Reference: `stories/molasses.js`, LEARNINGS (9).
 The story world is a hand-built tabletop model; our own stick figures are game pieces on round bases. Turn it on with
 `?dio=1` (`globalThis.__DIO`). Reference implementation: `stories/bigben.js` (search `DIO`), clean demo: `stories/diorama.js`.
 - `tabletop.js`: `buildTabletop(scene,{clipRoot, heightAt, bounds, tableY, resin})` (clip-plane plinth, earth-strata skirt

@@ -307,3 +307,55 @@ Hervorheben)", "Kamera noch langweilig", "am Ende durch die offene Uhr zurück, 
   (auch Totalen), Motion Blur .05. Uhrwerk (`clockMovement`): ein Modul (0.0086) für alle Räder, Ritzel im Teilkreis-
   Abstand 1.02*(Ra+Rb), Winkel = -r*Ta/Tb + Phase (Zahn in Lücke), Hinterrad + Zwischenrad ebenso; das Werk läuft NICHT
   frei, sondern springt pro Pendelschlag (`update(t, 1, PHASE/π)`, Nulldurchgang = Schritt, kurzer Rückprall). Musik vL - 16.
+
+## 2026-12-13 (8) – Molasses-Flut Boston 1919 (Diorama, Story `molasses.js`)
+Bewerter: R1 (540p) Licht 5 / Farbe 4 / Tiefe 3 -> R2 5/10 -> R3 5.5/10. Ziel 8 nicht erreicht; 720p an Nutzer.
+- Flüssigkeit (Höhenfeld-Sheet 232x226 Segmente, pro Frame neu): Hue-Falle! "#4a1c06" (sattbraun) rendert unter dem warmen
+  Diorama-Grade ROT/Ketchup. Lösung: fast neutrale Albedo "#32302a" + Emissive "#3a3420" * .55 (hebt Schattenseiten),
+  roughness .26, KEIN clearcoat (spiegelt den hellen Himmel -> grau/silbern). Erst als Still bei 2 Lichtlagen prüfen.
+- Flüssigkeit `receiveShadow = false`: Schatten von Häusern/Hochbahn auf dunkler Melasse wurden pechschwarz
+  (Y_p10 0.013). Figuren im Sirup brauchen dann keine Kontaktschatten - liest trotzdem.
+- Hintergrund: Straßen-Shots sahen die flache Werkstattwand (Bewerter "brauner Void", Tiefe 3/10). Fix wie bei der
+  Modellbahn: gemalte Himmelskulisse = offener Zylinder BackSide (Canvas-Verlauf + Wolken + Hügel-Silhouette, keine
+  Hochhäuser), Ellipse rx 178 / rz 220 um die Platte, 200 hoch, `visible` nur wenn Kamera INNERHALB der Ellipse und
+  y < 75 (sonst steht von oben ein Ring über dem Brett). -> in `tabletop.js` als Option übernehmen.
+- Labels: generisches `fit`-Pass nach allen placeL: Breite ≤ 82 % Bildbreite, Rand 10 %, oben 14 % frei
+  (Kamera-Basis aus rigD, hw = d*tan(fov/2)*9/16). Kein Label wird mehr abgeschnitten - in jede Story übernehmen.
+- Objekte, die eigene clippingPlanes brauchen (Tank-Farblinie), in `scene` statt `world` hängen: buildTabletop
+  überschreibt clippingPlanes in clipRoot.
+- Metall-Trümmer/Kegeldach mit metalness .5 werden im Gegenlicht schwarze Silhouetten -> metalness 0 + leichtes Emissive.
+- Pinsel-Kegel (Spitze im Ursprung) per `quaternion.setFromUnitVectors(Y, dir)` ausrichten; Box3 loggen, wenn er fehlt.
+- Offene Punkte für nächstes Mal (Bewerter R3): Wellenfront "Cord-Rüschen" (Höhenfeld-Ripples zu fein -> glatte rollende
+  Lippe), Straßenboden ohne Textur, Waage-Shot mit schwarzen Werkstatt-Klötzen dahinter, lange statische Halte
+  (240-360, 1200-1290), fehlende Story-Requisiten (Pferde, Schaufeln, Richterbank), Fenster überstrahlt.
+- Audio: sfx_gen-Funktionen liefern teils schon Stereo (splash_big, water_bed, babble, hurrah, bird_chirps, breeze) ->
+  nie in st()/widen() wickeln; water_bed lang erzeugen sprengt RAM (8 s erzeugen + kacheln).
+- Whisper: av.open-Bug (metadata_errors) -> PCM-Array statt Dateiname übergeben. TTS sprach "hard" als "heart":
+  Zeile neu erzeugen, nur das Wort einspleißen, mit medium.en gegenprüfen.
+
+## 2026-12-13 (9) – Molasses v2: Team-Umbau (4 parallele Agents) – Brett DRAUSSEN
+Nutzer zu v1: "Gebäude zu wenig Textur/Realismus", "zu wenig Props, manches nur Dreiecke/Rechtecke", "Licht wie die
+Referenzen fühl ich nicht", "am Ende glitcht das Brett", "Brett soll draußen stehen (Himmel, Sonne, Berge)", "lebendiger",
+"Kamera langweilig". Umgesetzt mit 4 Opus-Agents, jeder mit EIGENEN Dateien + eigener Test-Story-Kopie; Lead integriert:
+- `v2/outdoor.js` (NEU, Standard ab jetzt): `buildOutdoor(scene, look, {bounds, tableY, avoid})` = Gartentisch, Rasen mit
+  Mähstreifen + Blumen, Bäume/Büsche, Lattenzaun, 3 Bergschichten (wandern mit der Kamera = unendlich weit), Dunst;
+  `outdoorLook(L)` ersetzt `dioramaLook` (blauer Himmel, Sonnenscheibe, Hemisphere-Fill, kühle Tiefen). `buildTabletop`
+  bekommt `outdoor: true` (keine Werkstatt). lookcheck 4/9 -> 7/9 PASS. WIDE1 so wählen, dass ~25 % Himmel im Bild ist.
+- OUTRO-GLITCH = Tiefenpuffer, nicht Schatten: near 0.1 / far 6000 -> bei ~900 Abstand nur ~0.5 Einheiten Auflösung, Straßen
+  stechen durch die Melasse. Fix in `OD.update`: near = clamp(lookDist*0.015, 0.1, 25). `fitShadow`: normalBias mit
+  Frustum skalieren + Mittelpunkt auf Texel snappen (keine schwimmenden Schattenkanten beim Rausfahren).
+- `v2/buildings1919.js` (NEU): `houseRow` (3-5-stöckige Mietshäuser, Ziegeltextur+Bump, Fenster mit Sims/Sturz, Gesims,
+  Feuertreppen, Läden mit Markise, Dachaufbauten), `warehouse`, `shed`, `firehouse`, `courthouse`, `tankSkin`. Alles
+  pro Material gemerged (~125 Meshes statt Tausende) -> SCHNELLER als vorher. `floors`-Option hält Kamera-Sichtachsen frei.
+- `v2/streetlife1919.js` (NEU): `applyGround(ter)` (Kopfstein-Shader mit Spurrillen/Schienen, Ziegelgehwege, Höfe) +
+  `buildStreetLife(world, {ter, floodH, burst, houses, scene, scatterTrees})` (Lkw/Pferdewagen fahren, Fahnen/Wimpel/
+  Wäsche im Wind-Shader, Schornsteinrauch, Tauben/Möwen, Hund, 13 Passanten; nach dem Bruch schwimmen Fässer, Bretter).
+  Muss VOR buildTabletop gebaut werden (Clip-Planes).
+- Kamera: jeder Key ist ein bewegter Shot (dolly/orbit als Funktion von f), Übergänge mischen zwei BEWEGTE Shots,
+  `"hold"` spielt weiter -> keine toten Halte mehr. Drift um einen Pivot ≤ 20 m vor der Kamera (sonst schwenkt die Kamera bei
+  fernem Blickpunkt meterweit in Säulen). Snap-Zoom-`punches` auf Treffern. Variablen nie wie Modul-Konstanten nennen
+  (Shot `TH` überschrieb Tankhöhe -> NaN). motion_profile.py misst bei großen texturlosen Flächen falsch (Median-Fluss 0):
+  nur Pixel mit Textur messen (out_cam/tex_motion.py).
+- Melasse unter outdoorLook neu abgestimmt: color #3a2412, emissive #3a220e × 1.0 (Wand im Gegenlicht nicht schwarz).
+- Teamarbeit-Regel: Agents bekommen getrennte Dateien + eine eigene Kopie der Story zum Testen, Lead integriert per
+  exakter Snippets aus den Berichten. Lief ohne Konflikte, ~40 min parallel.
