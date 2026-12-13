@@ -15,6 +15,9 @@ import { buildTabletop, dioramaLook } from "../tabletop.js";
 import * as B19 from "../buildings1919.js";
 import { buildOutdoor, outdoorLook } from "../outdoor.js";
 import { applyGround, buildStreetLife } from "../streetlife1919.js";
+import { makeProps, strands, blobs } from "../charprops.js";
+import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
+import { PlanarReflection, planarMaterial, wetGround, reflectFrame, sceneEnv, envToMetals, noReflect, NOREFL } from "../reflect.js";
 
 export const PRE = 3;
 export const END = 1996;
@@ -93,7 +96,7 @@ function tankPanels(scene, N = 12) {
   for (let i = 0; i < 12; i++) { x.fillStyle = `rgba(40,44,50,${0.25 + R() * 0.2})`; x.fillRect(0, i * 42.7, 256, 3); }      // riveted seams
   for (let i = 0; i < 9; i++) { const sx = R() * 256, w = 3 + R() * 7, L = 120 + R() * 300; const g = x.createLinearGradient(0, 512 - L, 0, 512);
     g.addColorStop(0, "rgba(70,30,8,0)"); g.addColorStop(0.3, "rgba(70,30,8,0.65)"); g.addColorStop(1, "rgba(50,20,5,0.9)"); x.fillStyle = g; x.fillRect(sx, 512 - L, w, L); }   // leak streaks
-  const SK = B19.tankSkin({ N }), tex = SK.map;
+  const SK = B19.tankSkin({ N, wordU: 0.46 }), tex = SK.map;
   const canv2 = document.createElement("canvas"); canv2.width = 256; canv2.height = 512; const y = canv2.getContext("2d");
   y.fillStyle = "#5e3c24"; y.fillRect(0, 0, 256, 512); for (let i = 0; i < 12; i++) { y.fillStyle = "rgba(30,16,8,0.35)"; y.fillRect(0, i * 42.7, 256, 3); }
   for (let i = 0; i < 40; i++) { y.fillStyle = `rgba(${R() < 0.5 ? "90,60,35" : "40,22,10"},0.25)`; y.fillRect(R() * 256, R() * 512, 2 + R() * 10, 20 + R() * 120); }   // brush strokes
@@ -208,7 +211,7 @@ function giantBrush() {
   return P.shadowAll(g);
 }
 
-export async function build({ scene, look, camera }) {
+export async function build({ scene, look, camera, renderer, w, h }) {
   try { TALK = await (await fetch("/shorts_molasses_talk.json")).json(); } catch { TALK = []; }
   const DIO = true; globalThis.__DIO = true;
 
@@ -267,7 +270,7 @@ export async function build({ scene, look, camera }) {
     const t = f / 30, key = T.toFixed(4) + "|" + (f % 1000); if (key === lastMolKey) return; lastMolKey = key;
     for (let i = 0; i < mpa.count; i++) { const x = mbase[i * 3], z = mbase[i * 3 + 2], h = floodH(x, z, T, t); mpa.setY(i, h > 0.03 ? h : -0.4); }
     mpa.needsUpdate = true; mgeo.computeVertexNormals();
-    const cool = sm(1381, 1440, f); molM.roughness = lerp(0.42, 0.55, cool); molM.color.set(cool > 0 ? "#" + new THREE.Color("#3a2412").lerp(new THREE.Color("#302010"), cool).getHexString() : "#3a2412");
+    const cool = sm(1381, 1440, f); molM.roughness = lerp(0.24, 0.42, cool); molM.color.set(cool > 0 ? "#" + new THREE.Color("#3a2412").lerp(new THREE.Color("#302010"), cool).getHexString() : "#3a2412");
   };
   // spray: dark droplets thrown off the wall front
   const nS = 500, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 6, 4), molM, nS); spray.frustumCulled = false; scene.add(spray);
@@ -282,11 +285,11 @@ export async function build({ scene, look, camera }) {
   // ================================================================ workshop-scale props (1:105 real objects on the table)
   const brush = giantBrush(); scene.add(brush); brush.visible = false;
   const thermo = (() => { const g = new THREE.Group();
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 92, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: "#e8f2ff", roughness: 0.05, transparent: true, opacity: 0.35, clearcoat: 1, depthWrite: false })); glass.position.y = 46; g.add(glass);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 92, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: "#e8f2ff", roughness: 0.05, transparent: true, opacity: 0.12, envMapIntensity: 0.2, depthWrite: false })); glass.position.y = 46; g.add(glass);
     const back = new THREE.Mesh(P.rbox(7, 96, 1.2, 0.4), P.M("#f4efe2", 0.6)); back.position.set(0, 48, -3.2); g.add(back);
     for (let k = 0; k < 18; k++) { const t = new THREE.Mesh(P.rbox(k % 3 ? 2.2 : 3.6, 0.35, 0.2, 0.05), P.M("#2a2a2a", 0.5)); t.position.set(-1.6, 8 + k * 4.6, -2.5); g.add(t); }
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(4.2, 24, 16), P.M("#c8201a", 0.25, 0.1)); bulb.position.y = 0; g.add(bulb);
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 1, 16), P.M("#d8261c", 0.25, 0.1)); col.position.y = 0; g.add(col);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 1, 16), new THREE.MeshStandardMaterial({ color: "#d8261c", emissive: "#a01008", emissiveIntensity: 0.6, roughness: 0.3 })); col.position.y = 0; g.add(col);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), P.M("#cfd3d6", 0.3, 1)); cap.position.y = 92; g.add(cap);
     P.shadowAll(g); glass.castShadow = false; g.position.set(-62, 0, 44); g.rotation.y = 0.5; scene.add(g); return { g, col }; })();
   const lblCold = label("2°F", { h: 7, color: "#bfe0ff" }), lblWarm = label("41°F", { h: 7, color: "#ffb070" }); scene.add(lblCold, lblWarm); lblCold.visible = lblWarm.visible = false;
@@ -300,10 +303,10 @@ export async function build({ scene, look, camera }) {
     const pans = [-40, 40].map((x) => { const pan = new THREE.Group(); pan.position.set(x, 0, 0); beam.add(pan);
       for (const a of [0, 2.09, 4.19]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 46, 6), brass); r.position.set(Math.cos(a) * 9, -23, Math.sin(a) * 9); r.rotation.set(Math.sin(a) * 0.2, 0, -Math.cos(a) * 0.2); pan.add(r); }
       const dish = new THREE.Mesh(new THREE.CylinderGeometry(19, 15, 2.6, 40), brass); dish.position.y = -47; pan.add(dish); return pan; });
-    const jar = (fill) => { const j = new THREE.Group(); const gl = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 32, 40, 1, true), new THREE.MeshPhysicalMaterial({ color: "#eef6ff", roughness: 0.04, transparent: true, opacity: 0.12, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide }));
-      gl.position.y = 16; j.add(gl); const fl = new THREE.Mesh(new THREE.CylinderGeometry(11.4, 11.4, 25, 40), fill); fl.position.y = 12.7; j.add(fl);
+    const jar = (fill) => { const j = new THREE.Group(); const gl = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 32, 40, 1, true), new THREE.MeshPhysicalMaterial({ color: "#eef6ff", roughness: 0.04, transparent: true, opacity: 0.1, envMapIntensity: 0.25, depthWrite: false, side: THREE.FrontSide }));
+      gl.position.y = 16; j.add(gl); gl.visible = false; const fl = new THREE.Mesh(new THREE.CylinderGeometry(11.4, 11.4, 25, 40), fill); fl.position.y = 12.7; j.add(fl);
       const lid = new THREE.Mesh(new THREE.CylinderGeometry(12.4, 12.4, 2.4, 40), P.M("#c9a24a", 0.35, 0.9)); lid.position.y = 33; j.add(lid); return { j, fl, gl }; };
-    const wj = jar(new THREE.MeshPhysicalMaterial({ color: "#6fb0e8", roughness: 0.05, transparent: true, opacity: 0.7, clearcoat: 1 })), mj = jar(new THREE.MeshPhysicalMaterial({ color: "#6a3a14", emissive: "#4a2a0c", emissiveIntensity: 0.5, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 }));
+    const wj = jar(new THREE.MeshPhysicalMaterial({ color: "#6fb0e8", roughness: 0.05, transparent: true, opacity: 0.7, clearcoat: 1 })), mj = jar(new THREE.MeshBasicMaterial({ color: "#3e2610" }));
     wj.j.position.y = -45.6; pans[0].add(wj.j); mj.j.position.y = -45.6; pans[1].add(mj.j);
     P.shadowAll(g); return { g, beam, pans, wj, mj }; })();
   scene.add(bal.g); bal.g.visible = false;
@@ -333,27 +336,63 @@ export async function build({ scene, look, camera }) {
     l.visible = op > 0.01; l.position.copy(cp).addScaledVector(fw, d).addScaledVector(u, up).addScaledVector(r, rt); l.material.opacity = op; };
   const win = (f, a, b, fade = 6) => sm(a, a + fade, f) * (1 - sm(b - fade, b, f));
 
-  // ================================================================ cast (StickPuppet game pieces)
+  // ================================================================ cast (StickPuppet game pieces)   [CHARS v9 BUILD - replaces the old cast block]
   const kid = new Puppet({ outfit: { color: "#f2b632" }, hat: { kind: "cap" }, height: 1.2, seed: 63 });
   const treas = new Puppet({ outfit: { color: "#3f6a3a" }, hat: { kind: "top" }, height: 1.75, seed: 61 });
   const judge = new Puppet({ outfit: { color: "#1f2024" }, hat: { kind: "top" }, height: 1.8, seed: 72 });
   const crowdCols = ["#c0392b", "#2f6aa8", "#e8672a", "#6a4a7a", "#3f6a3a", "#2f4f5f", "#9a6a3a", "#8a3a3a"];
   const crowd = crowdCols.map((c, i) => new Puppet({ outfit: { color: c }, ...(i % 3 === 0 ? { hat: { kind: "cap" } } : i % 3 === 1 ? { hat: { kind: "beanie" } } : {}), height: 1.62 + 0.06 * (i % 4), seed: 80 + i }));
   const sailors = [0, 1, 2].map((i) => new Puppet({ outfit: { color: "#e9eef4" }, hat: { kind: "cap" }, height: 1.75, seed: 90 + i }));
-  const cast = [kid, treas, judge, ...crowd, ...sailors];
-  for (const p of cast) { scene.add(p.object); p.object.visible = false; }
-  const stickProp = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 6), P.M("#8a5a30", 0.8)); scene.add(stickProp); stickProp.visible = false;
-  const clip = new THREE.Mesh(P.rbox(0.32, 0.42, 0.03, 0.01), P.M("#e9dcc0", 0.7)); scene.add(clip); clip.visible = false;
-  const shovels = sailors.map(() => { const s = new THREE.Group(); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.2, 6), P.M("#8a5a30", 0.8)); s.add(h); const b = new THREE.Mesh(P.rbox(0.28, 0.34, 0.03, 0.01), P.MAT.steel()); b.position.y = -0.65; s.add(b); scene.add(s); s.visible = false; return s; });
-  const _cp = V(), _tc = V();
+  // extras: one piece per job (each beat uses its own; a piece is only ever in one place per frame)
+  const mk = (c, hat, h, seed) => new Puppet({ outfit: { color: c }, ...(hat ? { hat: { kind: hat } } : {}), height: h, seed });
+  const X = { kid2: mk("#2f8a6a", "beanie", 1.12, 201), kid3: mk("#e05a8a", null, 1.08, 202), eater: mk("#8a6a3a", "cap", 1.7, 203), reader: mk("#2a2a40", "top", 1.75, 204),
+    carter: mk("#7a4a5a", "cap", 1.68, 205), rider: mk("#c05a2a", null, 3.6, 206), painter: mk("#f2f2f2", "cap", 1.72, 207), engineer: mk("#e8b030", "hardhat", 1.75, 208),
+    fire1: mk("#c0392b", "cap", 1.75, 209), fire2: mk("#c0392b", "cap", 1.72, 210), clinger: mk("#4a6a8a", "beanie", 1.65, 211), faller: mk("#6a8a3a", "cap", 1.7, 213),
+    stuck1: mk("#8a3a3a", null, 1.68, 214), stuck2: mk("#2f6aa8", "beanie", 1.62, 215), victim: mk("#e8672a", null, 1.6, 216), hoser: mk("#c0392b", "cap", 1.75, 217),
+    carry1: mk("#5a6a4a", "cap", 1.7, 218), carry2: mk("#7a7a5a", null, 1.7, 219), court1: mk("#2f4f5f", "top", 1.7, 220), court2: mk("#9a6a3a", "beanie", 1.65, 221),
+    presenter: mk("#f2b632", "cap", 11, 222), sniff1: mk("#6a4a7a", "beanie", 1.66, 223), sniff2: mk("#2f6aa8", "cap", 1.7, 224) };
+  const cast = [kid, treas, judge, ...crowd, ...sailors, ...Object.values(X)]; globalThis.__CH = { X, kid, crowd };   // (debug probe handle)
+  for (const p of cast) { scene.add(p.object); p.object.visible = false; p.object.rotation.order = "YXZ"; }
+  // hand props, strands, puffs (charprops.js)
+  const CP = makeProps(scene), G = (n, ...a) => CP.get(n, ...a);
+  const PR = { sand: [0, 1, 2, 3, 4, 5].map(() => G("sandwich")), paper: G("paper"), carts: [G("cart"), G("cart")], benches: [G("bench"), G("bench"), G("bench")], stick: G("stick"),
+    cups: [G("cup"), G("cup")], brush: G("brush"), scaffold: G("scaffold"), report: G("report"), ball: G("ball"), plank: G("plank"), bucket: G("bucket"), hose: G("hose"),
+    shovels: [G("shovel"), G("shovel"), G("shovel")], gavel: G("gavel"), podium: G("podium"), easel: G("easel"), shoe: G("shoe") };
+  const scarfP = new Map(); const scarfOf = (p) => { if (!scarfP.has(p)) scarfP.set(p, G("scarf", p.inner.userData.accent)); return scarfP.get(p); };
+  const allProps = [...Object.values(PR).flat()];
+  const STR = strands(scene, molM, 20);
+  const hoseLine = strands(scene, P.M("#2a2a2a", 0.6), 2);
+  const PUFF = blobs(scene, new THREE.MeshStandardMaterial({ color: "#f4f8ff", transparent: true, opacity: 0.5, roughness: 1, depthWrite: false }), 220, [8, 6]);
+  const SPR = blobs(scene, new THREE.MeshStandardMaterial({ color: "#d6ecff", transparent: true, opacity: 0.75, roughness: 0.1, depthWrite: false }), 260, [6, 4]);
+  const GLOB = blobs(scene, molM, 140, [8, 6]);
+  // table-scale presenter props: a small water jar + a small molasses jar he can (not) lift, and the spill
+  const miniW = new THREE.Group(), miniM = new THREE.Group();
+  miniW.add(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 4, 24), new THREE.MeshPhysicalMaterial({ color: "#7fc0f0", roughness: 0.05, transparent: true, opacity: 0.75, clearcoat: 1 }))); miniW.children[0].position.y = 2;
+  miniM.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 4.2, 24), new THREE.MeshBasicMaterial({ color: "#3e2610" }))); miniM.children[0].position.y = 2.1;
+  for (const [g, y] of [[miniW, 4.1], [miniM, 4.3]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.65, 0.5, 24), P.M("#c9a24a", 0.35, 0.9)); l.position.y = y; g.add(l); P.shadowAll(g); g.visible = false; scene.add(g); }
+  const spill = new THREE.Mesh(new THREE.CircleGeometry(1, 48), molM); spill.rotation.x = -Math.PI / 2; spill.visible = false; scene.add(spill);
+  // the lamp post the kid licks in summer (same model as the street lamps)
+  { const l = lampStandard({ h: 4.4, n: 1, color: "#2a3a30" }); l.position.set(17.2, 0, 21.6); world.add(l); }
+  const LAMP_A = [10, 21.5], LAMP_B = [-45, 38.5], SCAF_A = -1.35;   // lamps the clingers hold; scaffold angle on the tank
+  const _cp = V(), _tc = V(), _a = V(), _b = V(), _c = V(), _q = new THREE.Quaternion();
   const holdIn = (o, p, cm, hand = "handA", lift = 0, face = true) => { o.visible = true; p.anchor(hand, o.position); cm.getWorldPosition(_cp); _tc.copy(_cp).sub(o.position).normalize(); o.position.addScaledVector(_tc, 0.05); o.position.y += lift; if (face) o.lookAt(_cp); };
+  /** point a prop's local -Y from the hand toward a world target */
+  const aimProp = (o, p, hand, tx, ty, tz) => { o.visible = true; p.anchor(hand, o.position); _a.set(tx, ty, tz).sub(o.position).normalize(); o.quaternion.setFromUnitVectors(V(0, -1, 0), _a); };
+  // timeline: [[frame, action, emotion, extra], ...] -> pose options with prev blend
+  const seq = (f, list) => { let i = 0; while (i + 1 < list.length && f >= list[i + 1][0]) i++; const c = list[i], p = i > 0 ? list[i - 1] : null;
+    return { action: c[1], emotion: c[2], actionStart: c[0] / 30, prev: p ? { action: p[1], actionStart: p[0] / 30 } : undefined, ...(c[3] || {}) }; };
 
-  // crowd blocking: street spots; after the burst each piece runs away from the tank until the front catches it
+  // crowd blocking: street spots; after the burst each piece runs away from the tank until the front catches it, is lifted onto
+  // the surface and surfs a few metres before it sinks to the waist (same catch maths as before; positions continue from there)
   const SPOTS = [[-28, 23.5], [-6, 37.5], [14, 23.0], [30, 37.0], [-44, 37.5], [6, 44], [-22, 46], [40, 23.5]];
-  const runPos = (i, T) => { const [x0, z0] = SPOTS[i], dx = x0 - OX, dz = z0 - OZ, d0 = Math.hypot(dx, dz), ux = dx / d0, uz = dz / d0, a = Math.atan2(dz, dx), v = 3.2 + 0.8 * hash(i);
-    if (T <= 0.25) return { x: x0, z: z0, caught: false, run: false };
-    let tc = null; for (let s = 0.25; s <= T; s += 0.05) { if (Rf(s, a) >= d0 + v * (s - 0.25)) { tc = s; break; } }
-    const tt = tc == null ? T : tc, dd = v * (tt - 0.25); return { x: x0 + ux * dd, z: z0 + uz * dd, caught: tc != null, run: tc == null, h: Math.atan2(ux, uz) }; };
+  const flee = (x0, z0, T, v, stopAt = 99) => { const dx = x0 - OX, dz = z0 - OZ, d0 = Math.hypot(dx, dz), ux = dx / d0, uz = dz / d0, a = Math.atan2(dz, dx);
+    if (T <= 0.25) return { x: x0, z: z0, caught: false, run: false, ux, uz, h: Math.atan2(ux, uz), sT: 0 };
+    const ds = (s) => v * (Math.min(s, stopAt) - 0.25);
+    let tc = null; for (let s = 0.25; s <= T; s += 0.05) { if (Rf(s, a) >= d0 + ds(s)) { tc = s; break; } }
+    if (tc == null) { const dd = ds(T); return { x: x0 + ux * dd, z: z0 + uz * dd, caught: false, run: T < stopAt, ux, uz, h: Math.atan2(ux, uz), sT: 0 }; }
+    const sT = T - tc, dd = ds(tc) + 14 * (1 - Math.exp(-sT / 1.3));
+    return { x: x0 + ux * dd, z: z0 + uz * dd, caught: true, run: false, ux, uz, h: Math.atan2(ux, uz), sT }; };
+  const runPos = (i, T) => flee(SPOTS[i][0], SPOTS[i][1], T, 3.2 + 0.8 * hash(i));
 
   // ================================================================ camera plan (voice frames; words.json)
   // ---- shot builders: every shot MOVES (u runs linearly f0..f1, clamped). A key = [arrive frame, shot, ease, arc]; the same
@@ -370,17 +409,30 @@ export async function build({ scene, look, camera }) {
   // "mild January lunchtime ... North End": fast low dolly along the El, columns whipping past 1.4 m to the right
   const ST = dolly({ f0: 126, f1: 215, p: [[44, 4.0, 25.6], [2, 3.4, 25.6]], l: [[-70, 4, 31], [-80, 4, 33]], fov: [46, 46] });
   // "fifty feet tall": crane from worm's-eye at the tank foot to above the roof, orbiting with the kid in front as the scale
-  const TC = orbit({ f0: 240, f1: 375, c: [OX, 0, OZ], R: [36, 46], a: [-50, -10], y: [0.8, 32], l: [[OX, 8, OZ], [OX, 11, OZ]], fov: [56, 44] });
+  const TC = orbit({ f0: 240, f1: 335, c: [OX, 0, OZ], R: [36, 46], a: [-50, -10], y: [0.8, 32], l: [[OX, 8, OZ], [OX, 11, OZ]], fov: [56, 44] });
+  // ---- EXPLANATORY CLOSE-UPS (CU): tight lens, shallow DOF (CUF focus windows below), slow creep; wides stay between them
+  // CU1 "two million gallons of molasses ... It leaks": macro grazing the riveted seam at the tank foot, rack to the tiny kid
+  const TS = dolly({ f0: 330, f1: 404, p: [[-3.3, 0.5, 56.1], [-2.7, 0.6, 56.5]], l: [[-1.27, 2.3, 59.44], [1.2, 1.0, 60.4]], fov: [36, 32], e: (x) => s5(cl((x - 0.3) / 0.45)) });
   // kid scrapes the drips: swoop down, slow close orbit
   const KD = orbit({ f0: 370, f1: 450, c: [1.2, 0, 60.6], R: [6.5, 5], a: [-85, 5], y: [1.5, 1.1], l: [[0.9, 1.0, 60.9], [0.9, 1.0, 60.9]], fov: [44, 40] });
   // brush paints the tank: high orbit
   const BR = orbit({ f0: 447, f1: 525, c: [OX, 0, OZ], R: [60, 55], a: [-35, -5], y: [32, 24], l: [[OX, 9, OZ], [OX, 8, OZ]], fov: [42, 42] });
+  // CU2 "It paints the tank brown": close on the bristles wiping down the wall, camera rides the paint line down
+  const paintAt = (f) => Math.max(lerp(TH + 2.5, -0.5, sm(470, 518, f)), 0.5) + 1.5;
+  const BRC = (f) => { const u = cl((f - 478) / 50), ac = lerp(-0.5, -0.4, u), r = TR + lerp(12, 9, u), y = paintAt(Math.min(f, 514)), al = 0.15;
+    return S([OX + r * Math.cos(ac), y + lerp(4.5, 3.0, u), OZ + r * Math.sin(ac)], [OX + TR * Math.cos(al), y + 1.2, OZ + TR * Math.sin(al)], lerp(38, 34, u), lerp(-2, 2, u)); };
   // the treasurer: low-angle push-in from medium to a close-up
   const TQ = orbit({ f0: 516, f1: 645, c: [8.6, 0, 52.1], R: [8, 3.4], a: [-15, -85], y: [0.9, 1.55], l: [[8.6, 1.3, 52.1], [8.6, 1.6, 52.1]], fov: [44, 38], roll: [0, 3] });
+  // CU3 "skips the basic tests": ground-level close on the tossed clipboard, tilt + rack up to the smug treasurer
+  const CB = dolly({ f0: 604, f1: 652, p: [[11.1, 0.3, 55.3], [10.75, 0.42, 54.85]], l: [[9.75, 0.0, 53.5], [9.0, 0.95, 52.6]], fov: [32, 30], e: ease.inOutSine });
   // deep freeze: crane up the giant thermometer with the rising red column
   const FRZ = dolly({ f0: 640, f1: 740, p: [[-36, 14, 82], [-38, 56, 84]], l: [[-62, 14, 44], [-62, 62, 44]], fov: [44, 44] });
-  // 12:30 - worm's-eye creep at the shuddering tank, tension zoom + growing Dutch
-  const BU = dolly({ f0: 728, f1: 770, p: [[27, 2.8, 37], [21.5, 2.2, 42.5]], l: [[OX, 8, 68], [OX, 9, 69]], fov: [50, 40], roll: [0, -7] });
+  // CU4 "the air jumps to forty-one degrees": macro on the column top, the camera rides the red mercury up
+  const TF = [Math.sin(0.5), Math.cos(0.5)], TSd = [Math.cos(0.5), -Math.sin(0.5)];
+  const FZC = (f) => { const u = cl((f - 676) / 64), y = lerp(14, 64, sm(690, 716, f)), d = lerp(34, 27, u), s = lerp(7, 4, u);
+    return S([-62 + TF[0] * d + TSd[0] * s, y + 2.4, 44 + TF[1] * d + TSd[1] * s], [-62, y + 0.4, 44], lerp(34, 30, u), 0); };
+  // CU5 "At twelve thirty, the tank bursts": extreme close on the bulging seam as the rivets pop out at the lens
+  const RV = dolly({ f0: 728, f1: 768, p: [[6.6, 0.9, 68.4], [4.9, 0.6, 67.6]], l: [[2.2, 5.0, 63.3], [2.0, 5.8, 63.3]], fov: [40, 34], roll: [0, -6] });
   // the wall: camera races ahead of the front at street level (the wave gains), then cranes up over it
   const AW = -0.25, DW = [Math.cos(AW), Math.sin(AW)], NW = [-DW[1], DW[0]];
   const CH = (f) => { const T = Math.max(0.3, Tflood(f)), R = Rf(T, AW), u = cl((f - 776) / (851 - 776)), gap = lerp(40, 14, u), side = lerp(14, 8, u), up = sm(851, 895, f);
@@ -399,10 +451,14 @@ export async function build({ scene, look, camera }) {
   const KQ = dolly({ f0: 1052, f1: 1130, p: [[30.4, 10.6, 24.0], [27.6, 10.3, 26.4]], l: [[24.5, 9.5, 30.3], [24.5, 9.5, 30.3]], fov: [44, 38] });
   // the balance on the table: orbit
   const BA = orbit({ f0: 1122, f1: 1305, c: [BX, 0, BZ], R: [210, 175], a: [40, 125], y: [DT + 60, DT + 50], l: [[BX, DT + 40, BZ], [BX, DT + 38, BZ]], fov: [40, 40] });
-  // honey dipper: push in + crane down the strand
-  const DP = dolly({ f0: 1298, f1: 1380, p: [[BX + 50, DT + 52, 170], [BX + 44, DT + 44, 128]], l: [[BX + 40, DT + 36, BZ], [BX + 41, DT + 37, BZ]], fov: [42, 38] });
+  // CU6 "half again as heavy as water": low close along the beam from the molasses side, the near jar sinks; rack to the water jar
+  const BAC = dolly({ f0: 1166, f1: 1232, p: [[440, 44, 112], [428, 36, 104]], l: [[302, 20, 58], [302, 22, 58]], fov: [36, 34] });
+  // CU7 "thickens ... like honey straight from the fridge": macro on the dipper, crane down the slow thick strand
+  const DP = dolly({ f0: 1306, f1: 1384, p: [[372, 58, 112], [361, 45, 93]], l: [[340.6, 50, 61], [340.6, 41, 61]], fov: [34, 30] });
   // "cools, slows ... like glue": the track itself decelerates to a crawl
   const GL = dolly({ f0: 1392, f1: 1470, p: [[-70, 3.4, 46], [-38, 2.8, 45]], l: [[-50, 1.2, 32], [-24, 1.2, 41.7]], fov: [46, 44], e: ease.outCubic });
+  // CU8 "grabs everything like glue": knee-high close on a stuck piece's legs sunk in the glossy brown
+  const FT = dolly({ f0: 1426, f1: 1474, p: [[-27.6, 1.25, 43.6], [-26.7, 1.05, 43.15]], l: [[-23.85, 1.05, 42.15], [-23.85, 1.1, 42.15]], fov: [36, 32] });
   // sailors: track ahead of them as they wade toward us, push in on "every step is a fight"
   const sailC = (f) => { const u = cl((f - 1471) / 80); return [lerp(65.2, 57.8, u), lerp(110, 82, u)]; };
   const SA = (f) => { const [x, z] = sailC(f), k = sm(1518, 1545, f), an = lerp(-150, -95, cl((f - 1462) / 100)) * D2R, r = lerp(10, 5.2, k); return S([x + r * Math.cos(an), lerp(2.4, 1.7, k), z + r * Math.sin(an)], [x, 1.2, z], lerp(46, 40, k), lerp(0, -4, k)); };
@@ -410,8 +466,11 @@ export async function build({ scene, look, camera }) {
   const HB = orbit({ f0: 1550, f1: 1650, c: [40, 0, 108], R: [70, 50], a: [-120, -50], y: [58, 44], l: [[40, 0, 112], [42, 0, 116]], fov: [44, 44] });
   // court: arc with Dutch on "anarchists", whip-pan + snap zoom to the judge on "the court blames the tank"
   const CT = orbit({ f0: 1640, f1: 1700, c: [-40, 0, -89], R: [9, 7], a: [72, 48], y: [2.6, 2.0], l: [[-41.5, 1.5, -88.5], [-42, 1.5, -88.5]], fov: [44, 40], roll: [0, -8] });
-  const JU = dolly({ f0: 1690, f1: 1730, p: [[-35.5, 1.9, -84], [-36, 1.8, -84.8]], l: [[-37.6, 1.8, -90], [-38.4, 1.8, -90]], fov: [32, 30], roll: [6, 3] });
-  // locals: low orbit + crane around the sniffing group
+  // CU9 "the court blames the tank": whip to the judge, then a slow push down to the gavel hand on the bench
+  const JU = dolly({ f0: 1690, f1: 1736, p: [[-35.5, 1.9, -84], [-36.5, 1.35, -86.0]], l: [[-37.6, 1.7, -90], [-37.7, 1.15, -90]], fov: [32, 26], roll: [6, 2] });
+  // CU10 "smelled sweet on hot days": close on the sniffing face through the drifting scent curls
+  const NS = dolly({ f0: 1748, f1: 1806, p: [[18.6, 1.8, 19.1], [18.95, 1.68, 19.5]], l: [[20.6, 1.42, 21.0], [20.6, 1.48, 21.0]], fov: [34, 30] });
+  // locals: low orbit + crane around the sniffing group (wide before the outro)
   const LO = orbit({ f0: 1736, f1: 1835, c: [20.3, 0, 20.8], R: [7, 5.5], a: [25, 70], y: [1.4, 2.6], l: [[19.6, 1.5, 20.6], [19.6, 1.6, 20.6]], fov: [44, 42] });
   const cam = camTrack([
     [0, H],
@@ -420,17 +479,25 @@ export async function build({ scene, look, camera }) {
     [146, ST, "inOutSine"],           // "mild January lunchtime ... North End": low dolly along the El
     [212, ST, "hold"],
     [240, TC, "inOutSine"],           // "beside a giant steel tank": turn through the El columns
-    [370, TC, "hold"],                // "fifty feet tall ... two million gallons": crane up
-    [390, KD, "outCubic"],            // "It leaks, and a kid scrapes the drips"
+    [322, TC, "hold"],                // "fifty feet tall": crane up (wide)
+    [348, TS, "inOutSine", 2],        // CU1 "two million gallons of molasses": macro on the seam ...
+    [386, TS, "hold"],                // ... "It leaks, and a kid": rack to the kid
+    [404, KD, "inOutSine"],           // "scrapes the drips off with a stick"
     [447, KD, "hold"],
-    [470, BR, "inOutSine", 6],        // "paints the tank brown"
-    [516, BR, "hold"],
-    [536, TQ, "outCubic"],            // the treasurer
-    [640, TQ, "hold"],
-    [664, FRZ, "inOutSine", 25],       // deep freeze -> forty-one degrees
-    [728, FRZ, "hold"],
-    [748, BU, "inOutSine", 12],       // "At twelve thirty"
-    [766, BU, "hold"],                // BURST
+    [470, BR, "inOutSine", 6],        // "The company's fix is simple" (wide)
+    [476, BR, "hold"],
+    [492, BRC, "inOutSine"],          // CU2 "It paints the tank brown": bristles
+    [520, BRC, "hold"],
+    [540, TQ, "outCubic"],            // the treasurer
+    [600, TQ, "hold"],
+    [614, CB, "inOutSine"],           // CU3 "skips the basic tests": the clipboard lands, rack to his face
+    [646, CB, "hold"],
+    [664, FRZ, "inOutSine", 25],      // "a deep freeze breaks" (wide crane)
+    [684, FRZ, "hold"],
+    [700, FZC, "inOutSine"],          // CU4 "jumps to forty-one degrees": ride the column up
+    [728, FZC, "hold"],
+    [748, RV, "inOutSine", 10],       // CU5 "At twelve thirty": rivets popping at the lens
+    [766, RV, "hold"],                // BURST
     [780, CH, "outCubic"],            // "A wall of molasses" - snap back, race ahead of the front
     [884, CH, "hold"],                // "twenty-five feet high" - crane up over it
     [900, GV, "inOutSine"],           // "thirty-five miles an hour" - god view
@@ -443,25 +510,49 @@ export async function build({ scene, look, camera }) {
     [1052, HO, "hold"],
     [1068, KQ, "inOutSine"],          // "Wait, how can syrup hit that hard?"
     [1122, KQ, "hold"],
-    [1160, BA, "inOutSine", 70],      // out to the table: the balance
+    [1160, BA, "inOutSine", 70],      // out to the table: the balance (wide)
+    [1168, BA, "hold"],
+    [1190, BAC, "inOutSine"],         // CU6 "as heavy as water": the molasses jar sinks, rack to water
+    [1226, BAC, "hold"],
+    [1252, BA, "inOutSine"],          // "over ten thousand tons" (wide)
     [1298, BA, "hold"],
-    [1326, DP, "inOutSine"],          // honey dipper
-    [1370, DP, "hold"],
-    [1392, S([BX - 80, DT + 150, 280], [40, 0, 60], 46), "inOutSine", 20],
-    [1414, GL, "inOutSine", 10],      // "cools, slows, and grabs everything like glue"
-    [1462, GL, "hold"],
-    [1486, SA, "inOutSine", 24],          // sailors wade in
+    [1326, DP, "inOutSine"],          // CU7 honey dipper macro
+    [1376, DP, "hold"],
+    [1394, S([BX - 80, DT + 150, 280], [40, 0, 60], 46), "inOutSine", 20],
+    [1414, GL, "inOutSine", 10],      // "the wave cools, slows" (wide street)
+    [1428, GL, "hold"],
+    [1446, FT, "inOutSine"],          // CU8 "grabs everything like glue": stuck legs
+    [1468, FT, "hold"],
+    [1490, SA, "inOutSine", 24],      // sailors wade in
     [1550, SA, "hold"],
     [1572, HB, "inOutSine", 10],      // four days; the harbour turns brown
     [1638, HB, "hold"],
     [1660, CT, "inOutSine", 20],      // court: "blames anarchists"
     [1690, CT, "hold"],
-    [1697, JU, "outCubic"],           // "but the court blames the tank" - whip to the judge
-    [1722, JU, "hold"],
-    [1738, S([14, 24, 34], [20, 1.5, 21], 44), "inOutSine", 30],
-    [1752, LO, "inOutSine"],          // locals: smells sweet
+    [1697, JU, "outCubic"],           // CU9 "but the court blames the tank" - whip to the judge, push to the gavel
+    [1726, JU, "hold"],
+    [1740, S([14, 24, 34], [20, 1.5, 21], 44), "inOutSine", 30],
+    [1758, NS, "inOutSine"],          // CU10 "smelled sweet on hot days": sniffing face through the curls
+    [1800, NS, "hold"],
+    [1820, LO, "inOutSine"],          // pull back to the group before the outro
     [1830, LO, "hold"],
   ]);
+  // CU focus windows [a, b, focus point(f)]: the DOF focuses on this point instead of the look point (rack focus),
+  // range shrinks to a macro band. Blur only inside these windows (and EMPH), sharp elsewhere.
+  const rack = (A, B, r0, r1) => (f) => L3(A, B, s5(cl((f - r0) / (r1 - r0))));
+  const CUF = [
+    [340, 404, rack([-1.27, 2.0, 59.44], [1.6, 0.9, 60.3], 362, 382)],               // seam -> kid
+    [486, 526, (f) => { const y = paintAt(Math.min(f, 516)); return [OX + (TR + 0.6) * Math.cos(0.15), y + 0.6, OZ + (TR + 0.6) * Math.sin(0.15)]; }],
+    [606, 650, rack([9.8, 0.08, 53.6], [8.6, 1.5, 52.1], 622, 636)],               // clipboard -> treasurer
+    [692, 736, (f) => [-62, lerp(14, 64, sm(690, 716, f)) + 0.4, 44], 0.2],              // mercury top
+    [740, 770, () => [2.2, 4.6, 63.6]],                                              // seam
+    [1182, 1232, rack([339, 16, 60], [262, 30, 60], 1200, 1212)],                   // molasses jar -> water jar
+    [1318, 1384, () => [340.6, 42, 61]],                                             // dipper strand
+    [1438, 1474, () => [-23.9, 0.9, 42.1]],                                       // stuck legs
+    [1702, 1732, () => [-37.6, 1.2, -90]],                                           // judge / gavel
+    [1752, 1806, () => [20.6, 1.45, 21.0]],                                          // sniffing face
+  ];
+  const cuK = (f) => { let k = 0, P = null, rk = 0.07; for (const [a, b, fn, r = 0.07] of CUF) { const w = sm(a, a + 8, f) * (1 - sm(b - 8, b, f)); if (w > k) { k = w; P = fn(f); rk = r; } } return { k, P, rk }; };
   // hits: camera kicks (vertical shake + roll) and snap-zoom punches (fov multiplier, fast attack, exponential release)
   const kicks = [{ f: BURST, amp: 0.06 }, { f: 944, amp: 0.04 }, { f: 986, amp: 0.04 }, { f: 1700, amp: 0.02 }];
   const punches = [{ f: 597, k: -0.16, len: 40 }, { f: BURST, k: 0.3, len: 14 }, { f: 944, k: -0.14, len: 16 }, { f: 986, k: 0.16, len: 14 }, { f: 1695, k: -0.12, len: 30 }];
@@ -496,7 +587,7 @@ export async function build({ scene, look, camera }) {
     if (i > 0 && f < cur[0] + xf) { const k = sm(0, 1, (f - cur[0] + 1) / xf); return { preset: cur[1], over: mixv(full(LSEQ[i - 1]), full(cur), Math.round(k * 7) / 7) }; }
     return { preset: cur[1], over: cur[2] }; };
   const lookAt = (f) => { const L = outdoorLook(lookAt0(f)); if (f >= OUT0 || f < 30) { const r = rigD(f), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]); L.over.exposure = (L.over.exposure ?? 1.3) * lerp(1, 0.68, sm(200, 600, d)); L.over.exposure = Math.round(L.over.exposure * 40) / 40; } return L; };
-  const EMPH = [[392, 442], [1072, 1118], [1338, 1372]];
+  const EMPH = [[392, 442], [1072, 1118]];
   const emphK = (f) => { let k = 0; for (const [a, b] of EMPH) k = Math.max(k, sm(a, a + 8, f) * (1 - sm(b - 8, b, f))); return k; };
   const BS = () => (globalThis.innerHeight || 1280) / 1280;
   const tVis = (o, v) => { if (o.visible !== v) o.visible = v; };
@@ -507,14 +598,16 @@ export async function build({ scene, look, camera }) {
     timeAt: (f) => f / 30,
     shadowFocus: (f) => { const r = rigD(f); return [r.look[0], Math.max(r.look[1] - 2, DT), r.look[2]]; },
     shadowRadius: (f) => { const r = rigD(f), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]); return cl(d * 0.9, 22, 420); },
-    dofAt: (f) => { const r = rigD(f), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]), k = emphK(f);
+    dofAt: (f) => { const r = rigD(f), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]), k = emphK(f), c = cuK(f);
+      if (c.k > k && c.P) { const fd = Math.hypot(r.pos[0] - c.P[0], r.pos[1] - c.P[1], r.pos[2] - c.P[2]);   // CU: rack focus + macro band
+        return { focus: lerp(d, fd, c.k), range: lerp(Math.max(4, d * 0.3), Math.max(0.12, fd * c.rk), c.k), bokeh: lerp(0, 5.5, c.k) * BS() }; }
       return { focus: d, range: lerp(Math.max(4, d * 0.3), Math.max(0.8, d * 0.1), k), bokeh: lerp(0, 5.0, k) * BS() }; },
     mbAt: () => 0.05,
     update(f, cm) {
       const t = f / fps, T = Tflood(f), sd = look.sunDir();
       // ---- board life
       ter.group.children.forEach(() => {}); harbor.userData.update(t);
-      { const k = sm(1566, 1600, f) * (f < 1830 ? 1 : 0); harbor.material.metalness = 0.25 * (1 - k); harbor.material.roughness = 0.12 + 0.2 * k; } harbor.material.color.set("#" + new THREE.Color("#3e6c74").lerp(new THREE.Color("#3e3426"), sm(1566, 1600, f) * (f < 1830 ? 1 : 0)).getHexString());
+      { const k = sm(1566, 1600, f) * (f < 1830 ? 1 : 0); harbor.material.metalness = 0.25 * (1 - k); harbor.material.envMapIntensity = 1.2 * (1 - 0.85 * k); harbor.material.roughness = 0.12 + 0.2 * k; } harbor.material.color.set("#" + new THREE.Color("#3e6c74").lerp(new THREE.Color("#3e3426"), sm(1566, 1600, f) * (f < 1830 ? 1 : 0)).getHexString());
       const stopT = T > 0 ? T : 0;
       train.position.x = f < BURST ? -140 + ((f * 0.35) % 280) : -140 + ((BURST * 0.35) % 280) + 10 * (1 - Math.exp(-stopT));
       train.position.x = f < 108 ? -140 + ((BURST * 0.35) % 280) + 10 * (1 - Math.exp(-FROZEN)) : train.position.x;
@@ -555,22 +648,28 @@ export async function build({ scene, look, camera }) {
       // scent curls
       curls.forEach((c, i) => { const u = ((f - 1742) / 45 + i / 5) % 1, on = f >= 1742 && f < 1830; c.visible = on; if (!on) return; c.position.set(17.5 + i * 0.6 + 0.3 * Math.sin(f * 0.1 + i), 0.6 + u * 2.4, 19.6 + 0.2 * Math.sin(f * 0.13 + i)); c.lookAt(cm.position); c.rotation.z += f * 0.02; c.material.opacity = 0.75 * Math.sin(u * Math.PI); });
       { const r = rigD(f); OD.update(f, cm, Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2])); }
-      // ---- labels
+      // ---- labels (undo last frame's focal-plane scale first: see the fit pass)
+      for (const l of [...Object.values(LB).flat(), lblCold, lblWarm]) if (l.userData.dk) { l.scale.multiplyScalar(1 / l.userData.dk); l.userData.dk = 0; }
       placeL(LB.gal, f, cm, 6, 2.3, 0, win(f, 320, 372));
       placeL(LB.tests, f, cm, 8.5, 1.5, 0, win(f, 600, 646));
       placeL(LB.time, f, cm, 6, 2.4, 0, win(f, 736, 764));
       placeL(LB.ft, f, cm, 9, 3.2, 0, win(f, 816, 870));
       placeL(LB.mph, f, cm, 12, 4.2, 0, win(f, 890, 936));
       placeL(LB.q, f, cm, 4, 0.75, 0.55, win(f, 1070, 1124) * (0.9 + 0.1 * Math.sin(f * 0.2)));
-      placeL(LB.water, f, cm, 260, 46, -30, win(f, 1150, 1222)); placeL(LB.mol, f, cm, 260, 34, 28, win(f, 1150, 1222));
+      { const cr = win(f, 1150, 1186), cw = win(f, 1188, 1226);   // wide: camera-relative; CU6: pinned above each jar
+        placeL(LB.water, f, cm, 260, 46, -30, cr); placeL(LB.mol, f, cm, 260, 34, 28, cr);
+        if (cw > 0.01) { bal.g.updateMatrixWorld(true); for (const [l, j] of [[LB.water, bal.wj.j], [LB.mol, bal.mj.j]]) { j.getWorldPosition(l.position); l.position.y += 40; l.visible = true; l.material.opacity = cw; } } }
       placeL(LB.tons, f, cm, 280, 58, 0, win(f, 1228, 1296));
-      placeL(LB.cold, f, cm, 120, 30, 0, win(f, 1340, 1372));
+      placeL(LB.cold, f, cm, 120, -24, 0, win(f, 1340, 1372));
       LB.day.forEach((l, i) => placeL(l, f, cm, 70, 24, 0, f >= 1562 + i * 9 && f < (i === 3 ? 1640 : 1571 + i * 9) ? 1 : 0));
       placeL(LB.anar, f, cm, 6, 1.5, 0, win(f, 1660, 1694, 4)); placeL(LB.tank, f, cm, 6, 1.5, 0, win(f, 1700, 1726, 3));
       [LB.water, LB.mol].forEach((l) => l.scale.set(l.scale.x / l.scale.y * 8, 8, 1)); LB.tons.scale.set(LB.tons.scale.x / LB.tons.scale.y * 12, 12, 1); LB.cold.scale.set(LB.cold.scale.x / LB.cold.scale.y * 7, 7, 1);
       LB.day.forEach((l) => l.scale.set(l.scale.x / l.scale.y * 7, 7, 1)); LB.ft.scale.set(LB.ft.scale.x / LB.ft.scale.y * 0.8, 0.8, 1); LB.mph.scale.set(LB.mph.scale.x / LB.mph.scale.y * 1.0, 1.0, 1);
       { const rs = rigD(f), cp = V(...rs.pos), fw = V(...rs.look).sub(cp).normalize(), u = V(0, 1, 0).sub(fw.clone().multiplyScalar(fw.y)).normalize(), r = fw.clone().cross(u).normalize(), th = Math.tan((rs.fov || 45) * Math.PI / 360);
-        for (const l of [...Object.values(LB).flat(), lblCold, lblWarm]) { if (!l.visible) continue; const v = l.position.clone().sub(cp), d = v.dot(fw), hh = d * th, hw = hh * 9 / 16; let w = l.scale.x, h = l.scale.y;
+        const dz = API.dofAt(f), fD = dz.bokeh > 0.05 ? dz.focus : 0;   // DOF on: slide labels along their view ray onto the focal plane (same screen size, never blurred)
+        for (const l of [...Object.values(LB).flat(), lblCold, lblWarm]) { if (!l.visible) continue;
+          if (fD) { const v0 = l.position.clone().sub(cp), d0 = v0.dot(fw); if (d0 > 0.01) { const k = fD / d0; l.position.copy(cp).addScaledVector(v0, k); l.scale.multiplyScalar(k); l.userData.dk = k; } }
+          const v = l.position.clone().sub(cp), d = v.dot(fw), hh = d * th, hw = hh * 9 / 16; let w = l.scale.x, h = l.scale.y;
           if (w > 1.64 * hw) { const k = 1.64 * hw / w; w *= k; h *= k; l.scale.set(w, h, 1); }
           const x = v.dot(r), y = v.dot(u), nx = Math.sign(x) * Math.min(Math.abs(x), 0.9 * hw - w / 2), ny = Math.min(y, 0.86 * hh - h / 2);
           l.position.addScaledVector(r, nx - x).addScaledVector(u, ny - y); } }
@@ -578,53 +677,327 @@ export async function build({ scene, look, camera }) {
       if (f >= 1850) { brush.visible = true; const u = cl((f - 1856) / 14), fall = (1 - u * u) * 160, b = f >= 1870 ? 3 * Math.exp(-(f - 1870) / 5) * Math.abs(Math.sin((f - 1870) * 0.6)) : 0;
         brush.position.set(150, DT + 6.5 + fall + b, 235); brush.rotation.set(0, 0.25, Math.PI / 2 - 0.04 + 0.6 * (1 - u)); }
 
-      // ---- characters
-      for (const p of cast) p.object.visible = false; stickProp.visible = clip.visible = false; shovels.forEach((s) => (s.visible = false));
+      // ---- characters   [CHARS v9 UPDATE - replaces the old characters block]
+      for (const p of cast) { p.object.visible = false; p.object.rotation.x = p.object.rotation.z = 0; for (const m of p.inner.userData.scarf) m.visible = true; }
+      for (const o of allProps) o.visible = false; for (const s of scarfP.values()) s.visible = false;
+      miniW.visible = miniM.visible = spill.visible = false;
+      STR.begin(); hoseLine.begin(); PUFF.begin(); SPR.begin(); GLOB.begin();
       const show = (p, x, y, z) => { p.object.visible = true; p.object.position.set(x, y, z); p.update(cm, sd); };
-      const frozenT = f < 124 ? 40 : t;     // the hook is a frozen model: pieces hold their panic poses
-      const inMol = (x, z) => Math.max(0, floodH(x, z, T > 0 ? T : 0) - 0.95);
-      // crowd
-      if (f < 1150 || (f >= 1375 && f < 1560)) crowd.forEach((p, i) => {
-        const rp = runPos(i, T > 0 ? T : 0), panicked = T > 0 || f < 124;
-        const y = rp.caught ? inMol(rp.x, rp.z) : 0; show(p, rp.x, y, rp.z);
-        let act = "walk", emo = "content", st = 0, head, prev;
-        if (!panicked) { const tw = (f % 200) / 200; act = i % 3 === 2 ? "talk" : i % 2 ? "idle" : "walk"; head = act === "walk" ? (i % 4 < 2 ? Math.PI / 2 : -Math.PI / 2) : undefined;
-          if (act === "walk") { const dir = i % 4 < 2 ? 1 : -1; p.object.position.x = SPOTS[i][0] + dir * ((f * 0.035 + i * 3) % 6 - 3); }
-          if (f >= 742 && f < BURST) { act = "shock"; emo = "worried"; st = (744 + i * 2) / 30; head = Math.atan2(OX - rp.x, OZ - rp.z); } }
-        else if (rp.run) { act = "run"; emo = "scared"; st = (BURST + 8) / 30; head = rp.h; }
-        else { act = f >= 1375 && f < 1470 ? "push" : "shock"; emo = f >= 1375 ? "worried" : "shocked"; st = f >= 1375 ? 1376 / 30 : (BURST + 30) / 30; head = rp.h + Math.PI; }
-        p.pose(f < 124 ? frozenT + i * 0.13 : t, { action: act, emotion: emo, actionStart: f < 124 ? 39.5 : st, prev, heading: head, speed: 1.6, dist: t * 1.8, talk: act === "talk" ? 0.4 * (0.5 + 0.5 * Math.sin(t * 9 + i)) : 0 });
-        if (f >= 1375 && f < 1470) { p.object.position.x += 0.04 * Math.sin(t * 17 + i); p.object.rotation.z = 0.05 * Math.sin(t * 13 + i); } });
-      // the kid: near the tank (126-460), scraping (373-447), watches the brush, on the El after the burst
-      if (f >= 126 && f < 760) { const kx = 1.6, kz = 60.3; show(kid, kx, 0, kz);
-        let act = "idle", emo = "happy", st = 126 / 30, prev, look_;
-        const toTank = Math.atan2(OX - kx, OZ - kz);
-        if (f < 373) { act = f < 300 ? "idle" : "point"; emo = "curious"; st = f < 300 ? 126 / 30 : 300 / 30; look_ = V(OX, 8, OZ); }
-        else if (f < 447) { act = "push"; emo = "happy"; st = 380 / 30; }
-        else if (f < 530) { act = f < 486 ? "shock" : "laugh" in {} ? "cheer" : "cheer"; emo = f < 486 ? "surprised" : "laugh"; st = f < 486 ? 466 / 30 : 488 / 30; look_ = V(OX + 10, 25, OZ - 12); }
-        else { act = "idle"; emo = "content"; st = 530 / 30; }
-        kid.pose(t, { action: act, emotion: emo, actionStart: st, prev, lookAtWorld: look_, heading: f >= 373 && f < 447 ? toTank + 0.5 : undefined });
-        if (f >= 373 && f < 447) { holdIn(stickProp, kid, cm, "handA", 0, false); stickProp.rotation.set(0.9 + 0.35 * Math.sin(f * 0.5), toTank, 0); } }
-      if (f >= 1040 && f < 1150) { show(kid, 24.5, RW.Y + 0.42, 30.4); kid.pose(t, { action: f < 1066 ? "shock" : f < 1100 ? "scratch" : "shrug", emotion: f < 1066 ? "shocked" : "curious", actionStart: f < 1066 ? 1042 / 30 : f < 1100 ? 1066 / 30 : 1100 / 30, prev: f >= 1066 ? { action: f < 1100 ? "shock" : "scratch", actionStart: f < 1100 ? 1042 / 30 : 1066 / 30 } : undefined, talk: talkAt(f) * 0 }); }
-      if (f >= 1742 && f < OUT0 + 20) { show(kid, 18.2, 0, 21.2); kid.pose(t, { action: f < 1790 ? "idle" : "cheer", emotion: f < 1790 ? "happy" : "laugh", actionStart: f < 1790 ? 1742 / 30 : 1790 / 30, lookAtWorld: V(18, 3, 20) }); }
-      // the treasurer: clipboard, waves off the tests (521-643); court (1643-1726)
+      const Tp = T > 0 ? T : 0, mh = (x, z) => floodH(x, z, Tp, t);
+      const toTankH = (x, z) => Math.atan2(OX - x, OZ - z), faceH = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+      const tank = V(OX, 9, OZ);
+      // breath puffs (deep freeze): three growing puffs in front of the mouth, staggered per piece
+      const breath = (p, k = 1) => { if (k <= 0.01) return; p.anchor("head", _a); const yw = p.object.rotation.y, s0 = p.k0 || 0.8, sd2 = p.seed * 0.37;
+        for (let j = 0; j < 3; j++) { const u = (t / 1.3 + sd2 + j / 3) % 1; if (u > 0.7) continue; const r = (0.05 + 0.16 * u) * s0 * k, d = (0.3 + 0.55 * u) * s0;
+          PUFF.add(_a.x + Math.sin(yw) * d, _a.y - 0.12 * s0 + 0.2 * u * s0, _a.z + Math.cos(yw) * d, r * Math.sin(Math.min(1, u / 0.7) * Math.PI) * 1.6); } };
+      // scarf off: hide the neck scarf, swing it in the hand
+      const scarfOff = (p) => { for (const m of p.inner.userData.scarf) m.visible = false; const s = scarfOf(p); s.visible = true; p.anchor("handA", s.position); s.rotation.set(0.5 * Math.sin(t * 9 + p.seed), p.object.rotation.y, 1.2 + 0.5 * Math.sin(t * 9 + p.seed + 1)); };
+      // the street-wide clock beats every piece in town reacts to (pre-burst): cold, warm, rumble, rivets
+      const townBeat = (i, base) => {
+        if (f >= 650 && f < 700) return { ...seq(f, [[650, i % 2 ? "shiver" : "rub", "worried"]]), cold: 1 };
+        if (f >= 700 && f < 737) return seq(f, [[700, "shock", "surprised"], [712 + (i % 3) * 3, i % 2 ? "scarf" : "fan", "happy"]]);
+        if (f >= 737 && f < BURST) return { ...seq(f, [[737, "lookup", "surprised"], [748 + (i % 3), i % 2 ? "pointup" : "shock", "worried"], [757 + (i % 4), "duck", "scared"]]), lookTank: 1 };
+        return base; };
+      const applyBeat = (p, o) => { if (o.cold) breath(p, 1); if (o.action === "scarf") scarfOff(p); };
+
+      // ---------------- crowd: lunch on the street -> town beats -> flee / caught / surf -> glue
+      const LUNCH = [
+        { seat: [-28, 22.6], b: 0, sand: 0, list: [[124, "eat", "content"], [300, "talk", "happy", { talk: 0.45 }], [380, "eat", "content"], [520, "laugh", "laugh"], [560, "eat", "content"]] },
+        { cart: 0, list: [[124, "push", "determined"]] },
+        { paper: 1, list: [[124, "read", "curious"], [330, "read", "surprised"], [370, "read", "curious"]] },
+        { sand: 1, list: [[124, "eat", "happy"], [260, "talk", "happy", { talk: 0.5 }], [340, "eat", "content"], [480, "laugh", "laugh"], [540, "eat", "content"]] },
+        { walk: 1, list: [[124, "walk", "content"]] },
+        { list: [[124, "wave", "happy"], [260, "talk", "happy", { talk: 0.5 }], [400, "wave", "happy"], [470, "clap", "laugh"], [540, "talk", "content", { talk: 0.4 }]] },
+        { list: [[124, "talk", "content", { talk: 0.45 }], [330, "laugh", "laugh"], [400, "beat", "happy", { talk: 0.4 }], [520, "think", "curious"]] },
+        { seat: [40, 22.6], b: 1, sand: 2, list: [[124, "eat", "content"], [350, "laugh", "laugh"], [420, "eat", "content"]] },
+      ];
+      const inCrowdWin = f < 1150 || (f >= 1375 && f < 1560);
+      if (inCrowdWin) crowd.forEach((p, i) => {
+        const rp = runPos(i, Tp), panicked = T > 0 || f < 124, tt = f < 124 ? 40 + i * 0.13 : t, L = LUNCH[i];
+        if (!panicked) {
+          let x = SPOTS[i][0], z = SPOTS[i][1], y = 0, o = seq(f, L.list), head;
+          if (L.walk || L.cart != null) { const dir = i % 4 < 2 ? 1 : -1, u = (f * 0.03 + i * 3) % 12, k = u < 6 ? u : 12 - u; x += dir * (k - 3); head = (u < 6 ? dir : -dir) * Math.PI / 2; }
+          if (L.seat && f < 650) { x = L.seat[0]; z = L.seat[1] + 0.08; y = 0.5; o.seated = true; o.heading = 0; }
+          o = townBeat(i, o); if (o.lookTank) o.heading = toTankH(x, z); else if (head != null && o.heading == null) o.heading = head;
+          show(p, x, y, z); p.pose(t, { ...o, talk: o.talk ? o.talk * (0.5 + 0.5 * Math.sin(t * 9 + i)) : 0 }); applyBeat(p, o);
+          if (L.seat) { const b = PR.benches[L.b]; b.visible = true; b.position.set(L.seat[0], 0, L.seat[1] - 0.1); b.rotation.y = 0; }
+          if (L.sand != null && o.action === "eat") { const s = PR.sand[L.sand]; s.visible = true; p.anchor("handA", s.position); s.rotation.set(0.3, p.object.rotation.y, 0); }
+          if (L.paper && o.action === "read") { const s = PR.paper; s.visible = true; p.anchor("handA", _a); p.anchor("handB", _b); s.position.copy(_a).add(_b).multiplyScalar(0.5); s.position.y += 0.12; s.rotation.set(-0.25, p.object.rotation.y, 0.04 * Math.sin(t * 1.3)); }
+          if (L.cart != null) { const c = PR.carts[L.cart]; c.visible = true; const hy = p.object.rotation.y; c.position.set(x + Math.sin(hy) * 1.25, 0, z + Math.cos(hy) * 1.25); c.rotation.y = hy - Math.PI / 2; }
+          return; }
+        // after the burst (and the frozen hook): flee with look-backs / caught and carried on the surface / stuck in the glue
+        let x = rp.x, z = rp.z, y = 0, o;
+        if (rp.run) { const lb = Math.max(0, Math.sin(tt * 2.4 + i * 1.7)) > 0.93 ? 1 : 0;
+          o = { action: "flee", emotion: "scared", actionStart: (BURST + 8) / 30, heading: rp.h, yawAdd: lb * 2.6, body: { headYaw: lb * 0.6 } };
+          if (i === 2 && Tp > 0.55) { const k = sm(0.55, 0.75, Tp); o = { action: "fall", emotion: "shocked", actionStart: (BURST + 17) / 30, heading: rp.h }; p.object.rotation.x = 1.45 * k; } }
+        else { const glue = f >= 1375, carry = rp.sT < 3.5 && !glue;
+          y = Math.max(0, mh(x, z) - (carry ? 0.35 + 0.15 * cl(rp.sT / 3.5) : glue ? 0.6 : 0.95));
+          if (glue) o = { action: "stuck", emotion: "worried", actionStart: (1376 + i * 3) / 30, heading: rp.h + Math.PI + 0.4 * Math.sin(i * 2.1) };
+          else { o = { action: carry ? "flail" : "shock", emotion: "shocked", actionStart: carry ? (BURST + 20) / 30 : (BURST + 30) / 30, heading: rp.h + Math.PI };
+            p.object.rotation.x = carry ? 0.25 * Math.sin(tt * 3 + i) : 0; p.object.rotation.z = carry ? 0.3 * Math.sin(tt * 2.3 + i * 1.3) : 0; } }
+        show(p, x, y, z); p.pose(tt, { ...o, actionStart: f < 124 ? 39.5 : o.actionStart });
+        if (o.action === "stuck") { p.anchor("footB", _a); const hs = mh(_a.x, _a.z); if (_a.y > hs + 0.04) STR.add(_b.set(_a.x, hs - 0.02, _a.z), _a, 0.05); } });
+
+      // ---------------- the kids at the tank: play, look up at the giant, scrape + lick the drips, cups under the seam
+      const DR = V(-1.27, 2.0, 59.44), DN = [0.637, -0.771], KW = [0.55, 61.17];   // KW = the kid's own wall spot (rack target)   // seam drip (close-up anchor) and outward wall normal there
+      if (f >= 126 && f < 760) { const kx = 1.6, kz = 60.3; let o, x = kx, z = kz;
+        if (f < 240) { const a = t * 2.2; x = kx + 0.9 + 0.6 * Math.cos(a); z = kz + 0.8 + 0.6 * Math.sin(a); o = { ...seq(f, [[126, "cheer", "happy"], [180, "walk", "laugh"], [210, "cheer", "happy"]]), heading: a + Math.PI };   // skipping in a circle
+        } else if (f < 373) o = { ...seq(f, [[240, "lookup", "surprised"], [268, "pointup", "curious"], [300, "tada", "happy"], [330, "scratch", "curious"], [348, "reach", "curious"]]), lookAtWorld: tank };
+        else if (f < 447) o = { ...seq(f, [[373, "reach", "determined"], [404, "reach", "happy"], [418, "lick", "happy", { mouth: "grin" }], [436, "cheer", "laugh"]]), heading: faceH(kx, kz, KW[0], KW[1]) - 0.35 };
+        else if (f < 530) o = { ...seq(f, [[447, "idle", "curious"], [466, "shock", "surprised"], [488, "cheer", "laugh"]]), lookAtWorld: V(OX + 10, 25, OZ - 12) };
+        else o = townBeat(5, seq(f, [[530, "lick", "happy"], [600, "idle", "content"]]));
+        if (o.lookTank) o.heading = toTankH(x, z);
+        // scraping: the stick arm strokes up and down the seam
+        if (f >= 348 && f < 418) { const sc = Math.sin(t * 7); o.arms = [[0.4, 0.4, 0.3], [2.1 + 0.35 * sc, 0.2, 0.9]]; }
+        show(kid, x, 0, z); kid.pose(t, o); applyBeat(kid, o);
+        if (f >= 348 && f < 418) aimProp(PR.stick, kid, "handA", KW[0], 1.1 + 0.55 * (0.5 + 0.5 * Math.sin(t * 7)), KW[1]);
+        else if (f >= 418 && f < 447 || (f >= 530 && f < 600)) { kid.anchor("head", _c); aimProp(PR.stick, kid, "handA", _c.x, _c.y + 2, _c.z); PR.stick.quaternion.multiply(_q.setFromAxisAngle(V(0, 0, 1), Math.PI)); }
+        // kid 2 + kid 3: cups under the seam
+        const k2 = [-0.53, 59.34], k3 = [2.9, 61.6];
+        if (f >= 240) { const o2 = f < 650 ? seq(f, [[240, "lookup", "surprised"], [300, "hold", "happy"], [376, "reach", "curious"], [420, "lick", "happy"], [470, "shock", "surprised"], [490, "cheer", "laugh"], [540, "reach", "happy"]]) : townBeat(6, {});
+          if (o2.lookTank) o2.heading = toTankH(...k2); else if (o2.action === "reach") o2.heading = faceH(...k2, DR.x, DR.z);
+          show(X.kid2, k2[0], 0, k2[1]); X.kid2.pose(t, o2); applyBeat(X.kid2, o2);
+          if (f < 737) { const c = PR.cups[0]; c.visible = true; X.kid2.anchor("handA", c.position); c.rotation.set(0, 0, 0); } }
+        if (f >= 300) { const o3 = f < 650 ? seq(f, [[300, "idle", "curious"], [380, "reach", "determined"], [430, "eat", "happy"], [470, "shock", "surprised"], [490, "clap", "laugh"], [540, "reach", "happy"]]) : townBeat(7, {});
+          if (o3.lookTank) o3.heading = toTankH(...k3); else if (o3.action === "reach") o3.heading = faceH(...k3, KW[0], KW[1]);
+          show(X.kid3, k3[0], 0, k3[1]); X.kid3.pose(t, o3); applyBeat(X.kid3, o3);
+          if (f < 737) { const c = PR.cups[1]; c.visible = true; X.kid3.anchor("handA", c.position); } } }
+      // the seam drips: two thin strands seeping down the wall + beads sliding down it (348-460, plus a slow ooze before/after)
+      if (f >= 300 && f < BURST) { const k = sm(300, 340, f), wx = (dx) => DR.x + DN[0] * 0.04 + 0.771 * dx, wz = (dx) => DR.z + DN[1] * 0.04 - 0.637 * dx;
+        { const kn = [0.767, -0.642]; for (const [dy, ph] of [[0, 0.4], [0.4, 2.2]]) { const x = KW[0] + kn[0] * 0.04 + dy * 0.5, z = KW[1] + kn[1] * 0.04 + dy * 0.6, L = (0.6 + dy) * k; STR.add(_a.set(x, 1.9 + dy, z), _b.set(x, 1.9 + dy - L, z), 0.03);
+          const uu = (t * 0.5 + ph) % 1; GLOB.add(x + kn[0] * 0.02, 1.9 + dy - L - uu * (1.8 + dy - L), z + kn[1] * 0.02, 0.045 * k, 0.8, 1.4, 0.8); } }
+        for (const [dx, y0, len, ph] of [[0, 2.0, 1.4, 0], [0.22, 2.1, 0.9, 1.7], [-0.3, 1.9, 0.6, 3.1]]) { const L = len * k * (0.85 + 0.15 * Math.sin(t * 1.3 + ph)); STR.add(_a.set(wx(dx), y0, wz(dx)), _b.set(wx(dx), y0 - L, wz(dx)), 0.035);
+          for (let j = 0; j < 2; j++) { const u = (t * 0.45 + ph + j * 0.5) % 1, yy = y0 - L - u * (y0 - L - 0.05); GLOB.add(wx(dx) + DN[0] * 0.02, Math.max(0.03, yy), wz(dx) + DN[1] * 0.02, 0.05 * k, 0.8, 1.4, 0.8); } }
+        if (f >= 376 && f < 737) { const c = PR.cups[0]; if (c.visible) STR.add(_a.set(wx(0), 0.62, wz(0)), _b.copy(c.position).add(V(0, 0.06, 0)), 0.02); } }
+
+      // ---------------- painter on the scaffold (lunch on the plank, paints with the giant brush, shivers, ducks, thrown at the burst)
+      if (f >= 240 && f < BURST + 45) { const n = [Math.cos(SCAF_A), Math.sin(SCAF_A)], wy = Math.atan2(n[0], n[1]), sx = OX + (TR + 0.25) * n[0], sz = OZ + (TR + 0.25) * n[1];
+        const sc = PR.scaffold; sc.visible = true; const tb = Math.max(0, T), fl = cl(tb / 0.9); sc.position.set(sx + n[0] * 5 * fl, -1.5 * fl * fl, sz + n[1] * 5 * fl); sc.rotation.set(1.3 * fl * fl, wy, 0.2 * fl, "YXZ");
+        const along = f < 470 ? 0.6 : f < 640 ? 1.1 * Math.sin((f - 470) / 30 * 0.6) : 0.3;
+        const loc = V(along, 4.26, 0.45).applyEuler(sc.rotation).add(sc.position);
+        let o = f < 447 ? seq(f, [[240, "eat", "content", { seated: true }], [330, "laugh", "laugh", { seated: true }], [360, "eat", "content", { seated: true }]]) :
+          f < 650 ? seq(f, [[447, "grab", "curious"], [462, "paint", "determined"], [520, "paint", "happy"], [600, "facepalm", "worried"], [615, "paint", "deadpan"]]) : townBeat(8, {});
+        if (T > 0) o = { action: "flail", emotion: "shocked", actionStart: (BURST + 3) / 30 };
+        o.heading = o.seated ? wy : o.lookTank ? wy + Math.PI : wy + Math.PI; if (o.seated) loc.y -= 0.0;
+        show(X.painter, loc.x, loc.y + (T > 0 ? 1.2 * Math.sin(Math.min(1, tb / 0.9) * Math.PI) : 0), loc.z); X.painter.pose(t, o); applyBeat(X.painter, o);
+        if (T > 0) { X.painter.object.rotation.x = 2.5 * fl; }
+        if (o.action === "eat") { const s = PR.sand[3]; s.visible = true; X.painter.anchor("handA", s.position); s.rotation.set(0.3, wy, 0); }
+        if (o.action === "paint" || o.action === "grab") aimProp(PR.brush, X.painter, "handA", sx - n[0] * 0.3, loc.y + 1.2 + 0.6 * Math.sin(t * 5), sz - n[1] * 0.3); }
+
+      // ---------------- the treasurer + the engineer: "not an engineer, and he skips the basic tests" (clipboard lands ~614 at (9.8, 0, 53.6))
       if (f >= 521 && f < 646) { show(treas, 8.6, 0, 52.1);
-        const act = f < 594 ? "talk" : f < 612 ? "shrug" : "hips", st = f < 594 ? 523 / 30 : f < 612 ? 596 / 30 : 612 / 30;
-        treas.pose(t, { action: act, emotion: f < 594 ? "smug" : "proud", actionStart: st, prev: f >= 594 ? { action: f < 612 ? "talk" : "shrug", actionStart: f < 612 ? 523 / 30 : 596 / 30 } : undefined, talk: f < 594 ? 0.5 + 0.5 * Math.sin(t * 8) : 0, lookAtWorld: V(OX, 6, OZ) });
-        if (f < 600) { holdIn(clip, treas, cm, "handB", 0.1); } else { clip.visible = true; const u = cl((f - 600) / 14); clip.position.set(8.6 + 1.2 * u, Math.max(0.05, 1.2 + 1.6 * u - 3.2 * u * u), 52.1 + 1.5 * u); clip.rotation.set(-Math.PI / 2 * u, u * 4, 0); } }
+        const o = seq(f, [[521, "talk", "smug", { talk: 0.6 }], [545, "hips", "proud"], [566, "waveoff", "smug"], [580, "read", "deadpan"], [594, "shrug", "smug"], [600, "toss", "smug"], [618, "hips", "laugh"], [632, "hips", "smug"]]);
+        treas.pose(t, { ...o, talk: o.talk ? o.talk * (0.5 + 0.5 * Math.sin(t * 8)) : 0, lookAtWorld: f < 566 ? V(OX, 6, OZ) : f < 600 ? V(6.9, 1.6, 53.3) : undefined });
+        const r = PR.report; if (f < 566) { r.visible = false; } else if (f < 600) { holdIn(r, treas, cm, f < 580 ? "handB" : "handA", 0.1); }
+        else { r.visible = true; const u = cl((f - 602) / 12), b = f > 614 ? 0.18 * Math.exp(-(f - 614) / 4) * Math.abs(Math.sin((f - 614) * 0.7)) : 0;
+          if (f < 602) holdIn(r, treas, cm, "handA", 0.1); else { treas.anchor("handA", _a); r.position.set(lerp(_a.x, 9.8, u), Math.max(0.03, lerp(_a.y, 0.03, u) + 2.2 * u * (1 - u)) + b, lerp(_a.z, 53.6, u)); r.rotation.set(-Math.PI / 2 * u, u * 5, 0.3 * u); } }
+        // the engineer walks in with the safety report, gets waved off, watches it fly, facepalms
+        const ex = f < 560 ? 4.6 : lerp(4.6, 6.9, sm(560, 572, f)), ez = f < 560 ? 53.6 : lerp(53.6, 53.3, sm(560, 572, f));
+        if (f >= 552) { const oe = seq(f, [[552, "walk", "worried"], [572, "point", "worried", { talk: 0.5 }], [578, "hold", "worried"], [600, "shock", "shocked"], [614, "facepalm", "sad"], [632, "shrug", "sad"]]);
+          show(X.engineer, ex, 0, ez); X.engineer.pose(t, { ...oe, heading: f < 572 ? Math.PI / 2 : oe.action === "point" ? toTankH(ex, ez) : faceH(ex, ez, 8.6, 52.1), talk: oe.talk ? 0.5 * (0.5 + 0.5 * Math.sin(t * 9)) : 0 });
+          if (f < 578) holdIn(r, X.engineer, cm, "handB", 0.05); } }
+
+      // ---------------- deep freeze: a piece rides the mercury inside the giant thermometer (shivers, breath puffs -> jumps to 41°F, scarf off)
+      if (thermo.g.visible && f >= 644) { const lv = thermo.col.scale.y, y = thermo.g.position.y + lv + 0.05, o = seq(f, [[644, "shiver", "worried"], [668, "rub", "sad"], [692, "shock", "surprised"], [704, "cheer", "happy"], [716, "scarf", "laugh"], [728, "fan", "happy"]]);
+        show(X.rider, -62, y, 44); X.rider.pose(t, o); if (f < 696) breath(X.rider, 1); applyBeat(X.rider, o); }
+
+      // ---------------- 12:30 rumble witnesses (foreground of the worm's-eye shot) -> then they flee with everyone
+      const WIT = [[X.eater, 17.0, 47.0, 0.9], [X.reader, 14.6, 49.2, 1.1], [X.faller, 22.0, 62.5, 1.3]];
+      if ((f >= 640 && f < 930) || f < 124) WIT.forEach(([p, x0, z0, sdv], j) => {
+        const r = j === 2 ? flee(x0, z0, Tp, 3.6, 0.5) : flee(x0, z0, Tp, 3.0 + sdv), tt = f < 124 ? 40 + j * 0.2 : t; let o, y = 0;
+        if (!(T > 0) && f >= 124) { o = townBeat(j + 9, seq(f, [[640, j === 1 ? "read" : j === 2 ? "talk" : "eat", "content"]])); o.heading = toTankH(x0, z0);
+          if (o.action === "eat") { const s = PR.sand[4 + (j & 1)]; s.visible = true; } }
+        else if (r.run || (!r.caught && j === 2)) { o = { action: "flee", emotion: "scared", actionStart: (BURST + 6) / 30, heading: r.h, yawAdd: Math.max(0, Math.sin(tt * 2.6 + j)) > 0.9 ? 2.6 : 0 };
+          if (j === 2 && Tp > 0.5) { o = { action: "fall", emotion: "shocked", actionStart: (BURST + 15) / 30, heading: r.h }; } }
+        else { y = Math.max(0, mh(r.x, r.z) - (0.35 + 0.15 * cl(r.sT / 3.5))); o = { action: "flail", emotion: "shocked", actionStart: (BURST + 20) / 30, heading: r.h + Math.PI }; }
+        show(p, r.x, y, r.z); p.pose(tt, { ...o, actionStart: f < 124 ? 39.5 : o.actionStart }); applyBeat(p, o);
+        if (o.action === "fall") p.object.rotation.x = 1.45 * sm(0.5, 0.7, Tp || FROZEN); else if (o.action === "flail") { p.object.rotation.z = 0.3 * Math.sin(tt * 2.3 + j); p.object.rotation.x = 0.2 * Math.sin(tt * 3 + j); }
+        if (o.action === "eat") { const s = PR.sand[4 + (j & 1)]; p.anchor("handA", s.position); s.rotation.set(0.3, p.object.rotation.y, 0); }
+        if (o.action === "read") { const s = PR.paper; s.visible = true; p.anchor("handA", _a); p.anchor("handB", _b); s.position.copy(_a).add(_b).multiplyScalar(0.5); s.position.y += 0.12; s.rotation.set(-0.25, p.object.rotation.y, 0); } });
+
+      // ---------------- the cart worker: pushes his handcart by the tank yard, the wave lifts him + cart and he rides it like a raft
+      if (f < 930 && (f >= 240 || f < 124)) { const x0 = 30, z0 = 58.5, cart = PR.carts[1]; cart.visible = true; const r = flee(x0 + 1.2, z0, Tp, 2.6), tt = f < 124 ? 40.3 : t;
+        let cx = x0 + (T > 0 ? 0 : 1.5 * Math.sin(t * 0.35)), cz = z0, cy = 0, o, px, pz, py = 0;
+        if (r.caught) { cx = r.x; cz = r.z; cy = Math.max(0, mh(cx, cz) - 0.5); px = cx; pz = cz; py = cy + 0.88; o = { action: "cling", emotion: "scared", actionStart: (BURST + 30) / 30, heading: r.h + Math.PI };
+          cart.rotation.set(0.15 * Math.sin(tt * 2.1), r.h + 0.8 * Math.sin(tt * 0.6), 0.12 * Math.sin(tt * 1.7)); }
+        else if (T > 0) { px = r.x; pz = r.z; o = { action: "flee", emotion: "scared", actionStart: (BURST + 8) / 30, heading: r.h, yawAdd: Math.max(0, Math.sin(tt * 2.4)) > 0.9 ? 2.6 : 0 }; cart.rotation.set(0, Math.PI / 2, 0); }
+        else { const hy = Math.cos(t * 0.35) >= 0 ? Math.PI / 2 : -Math.PI / 2; px = cx - Math.sin(hy) * 1.25; pz = cz; o = townBeat(12, { action: "push", emotion: "determined", actionStart: 240 / 30, heading: hy }); if (o.lookTank) o.heading = toTankH(px, pz); cart.rotation.set(0, hy - Math.PI / 2, 0); }
+        cart.position.set(cx, cy, cz); show(X.carter, px, py, pz); X.carter.pose(tt, { ...o, actionStart: f < 124 ? 39.5 : o.actionStart }); applyBeat(X.carter, o);
+        if (r.caught) { X.carter.object.rotation.z = 0.15 * Math.sin(tt * 1.7); } }
+
+      // ---------------- the lamp-post clinger (Commercial St, horse shot) and the glue-beat clinger
+      const clingAt = (p, L, x0, z0, list, Tarr) => { const n = [OX - L[0], OZ - L[1]], nl = Math.hypot(...n), ux = n[0] / nl, uz = n[1] / nl;
+        const px = L[0] - ux * 0.32, pz = L[1] - uz * 0.32, k = sm(0.25, 0.7, Tp), up = 1.45 * sm(Tarr - 0.2, Tarr + 0.5, Tp);
+        show(p, lerp(x0, px, k), up + 0.05 * Math.sin(t * 3), lerp(z0, pz, k));
+        if (T > 0) p.pose(t, { action: "cling", emotion: "scared", actionStart: (BURST + 12) / 30, heading: Math.atan2(ux, uz) });
+        else { const o = townBeat(13, seq(f, list)); if (o.lookTank) o.heading = toTankH(x0, z0); p.pose(t, o); applyBeat(p, o); if (o.action === "eat") { const s = PR.sand[5]; s.visible = true; p.anchor("handA", s.position); s.rotation.set(0.3, p.object.rotation.y, 0); } } };
+      const arrive = (x, z) => { const a = Math.atan2(z - OZ, x - OX), d = Math.hypot(x - OX, z - OZ); for (let s = 0.1; s < 40; s += 0.1) if (Rf(s, a) >= d) return s; return 40; };
+      if (f < 1150 && (f >= 126 || f < 124)) clingAt(X.clinger, LAMP_A, 11.0, 22.4, [[126, "eat", "content"], [400, "talk", "happy", { talk: 0.4 }], [500, "eat", "content"]], arrive(...LAMP_A));
+      if (f >= 1375 && f < 1560) clingAt(X.stuck2, LAMP_B, -44.5, 39.4, [[0, "idle", "content"]], arrive(...LAMP_B));
+
+      // ---------------- horses rear as the wall comes at them (and shy at the rumble)
+      for (const w of wagons) { const a = Math.atan2(w.z - OZ, w.g.position.x - OX), d = Math.hypot(w.g.position.x - OX, w.z - OZ) - (T > 0 ? Rf(T, a) : 999);
+        const rear = T > 0 ? sm(16, 3, d) * (1 - sm(-2, -8, d)) : f >= 740 && f < BURST ? 0.3 * Math.abs(Math.sin(f * 0.25)) : 0;
+        w.hs.rotation.z = 0.75 * rear + 0.05 * rear * Math.sin(f * 0.9); w.hs.position.y += 0.4 * rear; }
+
+      // ---------------- the El: passengers grab the railing as the spans crack and sag; the kid on the El
+      if (f >= 900 && f < 1040) { const sagK = sm(941, 958, f), wob = sagK * (1 - 0.6 * sm(980, 1030, f));
+        [[X.court1, 6.5, 32.6, 0], [X.court2, 9.5, 27.4, Math.PI]].forEach(([p, x, z, hd], j) => {
+          const o = seq(f, [[900, j ? "lookup" : "point", "worried"], [941, "shock", "shocked"], [950, "cling", "scared"], [990, "cling", "worried"]]);
+          show(p, x, RW.Y + 0.42, z); p.pose(t, { ...o, heading: o.action === "cling" ? hd : hd + Math.PI / 2 * (j ? -1 : 1), body: o.action === "point" || o.action === "lookup" ? { nod: 0.35 } : null });
+          p.object.rotation.z = 0.16 * wob * Math.sin(t * 9 + j); p.object.rotation.x = 0.08 * wob * Math.sin(t * 7 + j); }); }
+      if (f >= 1040 && f < 1150) { show(kid, 24.5, RW.Y + 0.42, 30.4);
+        const o = seq(f, [[1040, "cling", "scared"], [1066, "scratch", "curious"], [1100, "shrug", "curious"], [1126, "grab", "surprised"]]);
+        kid.pose(t, { ...o, heading: o.action === "cling" ? 0 : o.action === "grab" ? 0 : undefined, body: o.action === "grab" ? { nod: 0.5 } : null });
+        if (f < 1066) kid.object.rotation.z = 0.1 * Math.sin(t * 8) * (1 - sm(1050, 1066, f)); }
+
+      // ---------------- firemen at Engine 31, swept with their firehouse
+      if (f >= 960 && f < 1040) { const k = f >= 980 ? sm(982, 1004, f) : 0;
+        [[X.fire1, 33.0, 71.0], [X.fire2, 39.2, 71.6]].forEach(([p, x0, z0], j) => { const x = x0 + 6 * k + 0.6 * Math.sin(t * 0.8 + j), z = z0 + 5 * k;
+          show(p, x, Math.max(0, mh(x, z) - (j ? 0.55 : 0.3)), z); p.pose(t, { action: j ? "flail" : "cling", emotion: "shocked", actionStart: 962 / 30, heading: j ? Math.PI + 0.5 * Math.sin(t) : Math.PI });
+          p.object.rotation.z = 0.25 * Math.sin(t * 2.2 + j); }); }
+
+      // ---------------- table: the presenter piece (water jar easy, molasses jar impossible, the spill, the honey-dipper strand)
+      if (f >= 1122 && f < 1420) { const PZ = 82, wj = [294, PZ + 2.2], mj = [306, PZ + 2.2], pre = X.presenter;
+        let px = 300, pz = PZ, py = DT, o;
+        if (f < 1144) { px = lerp(320, 299, sm(1122, 1144, f)); o = { action: "walk", emotion: "happy", actionStart: 1122 / 30, heading: -Math.PI / 2 }; }
+        else if (f < 1176) { px = 297; o = seq(f, [[1144, "tada", "proud"], [1150, "point", "happy"], [1156, "idle", "happy"]]); if (f >= 1156) o.arms = [[0.4, 0.4, 0.2], [2.75 + 0.06 * Math.sin(t * 5), 0.15, 0.25]]; }
+        else if (f < 1184) { px = lerp(297, 304, sm(1176, 1184, f)); o = { action: "walk", emotion: "curious", actionStart: 1176 / 30, heading: Math.PI / 2 }; }
+        else if (f < 1226) { px = 304; o = { action: "lift", emotion: "worried", actionStart: 1184 / 30, arms: [[0.55, 0.45 + 0.08 * Math.sin(t * 37), 1.25], [0.55, 0.45 + 0.08 * Math.sin(t * 39), 1.25]] }; }
+        else if (f < 1262) { px = lerp(304, 301.5, sm(1226, 1234, f)); o = seq(f, [[1226, "shock", "shocked"], [1240, "facepalm", "sad"]]); }
+        else if (f < 1294) { px = 301.5; o = { action: "stuck", emotion: "worried", actionStart: 1262 / 30 }; }
+        // water jar: lifted overhead with one hand 1156-1172; molasses jar: barely lifts 1188-1226, dropped, spills
+        miniW.visible = miniM.visible = true; miniW.position.set(...[wj[0], DT, wj[1]]); miniM.position.set(mj[0], DT, mj[1]); miniM.rotation.set(0, 0, 0);
+        // 1294+: a big leap onto the honey-dipper strand; he hangs from the drop, his weight stretches it, cold = it stops giving
+        let hang = false; const D = V();
+        if (f >= 1294 && dip.g.visible) {
+          if (f >= 1312) { const ext = 3 * sm(1312, 1340, f) + 0.8 * Math.sin(t * 3) * (1 - sm(1338, 1360, f)), L0 = dip.strand.scale.y + ext; dip.strand.scale.y = L0; dip.strand.position.y = -L0 / 2; dip.drop.position.y = -L0 - 1.4; }
+          dip.g.updateMatrixWorld(true); dip.drop.getWorldPosition(D); D.y += 14 - 5 * sm(1312, 1338, f);   // grip point up the strand: he slides down slowly, then the cold goo holds him
+          if (f < 1312) { const u = cl((f - 1294) / 18); px = lerp(301.5, D.x, u); pz = lerp(PZ, D.z + 1, u); py = lerp(DT, D.y - 9, u) + 30 * 4 * u * (1 - u); o = { action: "cheer", emotion: "happy", actionStart: 1294 / 30 }; }
+          else { hang = true; px = D.x; pz = D.z; py = D.y - 9; o = seq(f, [[1312, "reach", "determined"], [1338, "reach", "worried"], [1366, "reach", "laugh"]]);
+            o.arms = [[3.0, -0.45, 0.35 + 0.1 * Math.sin(t * 2)], [3.0, -0.45, 0.35 + 0.1 * Math.sin(t * 2)]]; const kk = f < 1338 ? 1 : f < 1366 ? 0.3 : 0.7; o.legs = [[0.3 + 0.5 * kk * Math.sin(t * 6), 0.5 + 0.4 * kk * Math.max(0, Math.sin(t * 6)), 0.2], [0.3 - 0.5 * kk * Math.sin(t * 6), 0.5 + 0.4 * kk * Math.max(0, -Math.sin(t * 6)), 0.2]]; o.lifeK = 0.2; } }
+        show(pre, px, py, pz); pre.pose(t, o);
+        if (hang) { pre.object.rotation.z = 0.12 * Math.sin(t * 2); pre.anchor("handA", _a); pre.anchor("handB", _b); _a.add(_b).multiplyScalar(0.5); pre.object.position.add(D.clone().sub(_a)); pre.object.position.y -= 0.6; cm.getWorldPosition(_c).sub(D).setY(0).normalize(); pre.object.position.addScaledVector(_c, 2.3);   // strand runs just behind his hands
+          const cold = sm(1338, 1360, f); GLOB.add(D.x, D.y - 0.3, D.z, 1.1 * (1 + 0.6 * cold), 1, 1.4, 1); }
+        if (f >= 1156 && f < 1174) { pre.anchor("handA", _a); miniW.position.set(_a.x, _a.y - 0.3, _a.z); }
+        if (f >= 1188 && f < 1226) { const lift = 0.9 * sm(1188, 1200, f) + 0.25 * Math.sin(t * 31) * sm(1188, 1200, f); miniM.position.y = DT + lift; miniM.rotation.z = 0.05 * Math.sin(t * 23); }
+        if (f >= 1226) { const u = sm(1226, 1290, f); miniM.rotation.set(0, 0, f < 1232 ? 0 : 0.0); spill.visible = true; spill.position.set(mj[0] - 1, DT + 0.06, mj[1] - 0.5); spill.scale.setScalar(0.5 + 9 * u);
+          if (f < 1232) miniM.position.y = DT + 0.9 * (1 - sm(1226, 1230, f)); miniM.scale.set(1 + 0.25 * sm(1228, 1232, f), 1 - 0.3 * sm(1228, 1232, f), 1 + 0.25 * sm(1228, 1232, f)); }
+        else miniM.scale.set(1, 1, 1);
+        if (f >= 1262 && f < 1300) { for (const ft of ["footA", "footB"]) { pre.anchor(ft, _a); if (_a.y > DT + 0.3) STR.add(_b.set(_a.x, DT + 0.05, _a.z), _a, 0.35); } }
+        }
+
+      // ---------------- the glue: the close-up piece pulls a foot out on a stretched strand, the shoe stays behind
+      if (f >= 1375 && f < 1560) { const x = -23.95, z = 41.95, h = mh(x, z); show(X.stuck1, x, Math.max(0, h - 0.45), z);
+        const o = seq(f, [[1375, "stuck", "worried"], [1430, "pull", "determined"], [1452, "stuck", "shocked"], [1500, "stuck", "sad"]]);
+        const leg = f >= 1430 && f < 1452 ? sm(1430, 1450, f) : f < 1430 ? 0.4 * Math.max(0, Math.sin(t * 2.4)) : 0.6 * Math.max(0, Math.sin(t * 2.4));
+        X.stuck1.pose(t, { ...o, heading: -1.05, legs: [[1.1 * leg, 1.5 * leg, 0.2], [-0.12, 0.1, 0.2]], arms: o.action === "pull" ? [[1.6, 0.4, 0.9], [1.6 + 0.1 * Math.sin(t * 9), 0.4, 0.9]] : undefined });
+        X.stuck1.anchor("footA", _a); const sh = PR.shoe, hold = f >= 1452 ? 1 : 0;
+        sh.visible = true; if (hold) sh.position.set(x - 0.2, h - 0.02, z + 0.1); else sh.position.copy(_a);
+        if (_a.y > h + 0.04) STR.add(_b.set(_a.x, h - 0.03, _a.z), _a, f >= 1440 && f < 1452 ? 0.06 : 0.05);
+        if (f >= 1452 && f < 1462) { const u = (f - 1452) / 10; STR.add(_b.set(x - 0.2, h, z + 0.1), _c.copy(_a).lerp(_b, u), 0.04 * (1 - u)); } }
+
+      // ---------------- sailors wade in (high steps, arms out), rescue a stuck man, then dig with throws; searchers hose + carry planks
+      const VIC = [58.3, 79.4];
+      if (f >= 1471 && f < 1640) { sailors.forEach((p, i) => { const u = cl((f - 1471) / 80), x1 = i === 0 ? 58.6 : 60 - i * 2.2, z1 = i === 0 ? 80.9 : 80 + i * 2.0, x = lerp(67 - i * 1.8, x1, u), z = lerp(110, z1, u), dig = f >= 1553;
+          show(p, x, Math.max(0, mh(x, z) - 0.4), z);
+          const resc = i === 0 && f >= 1530 && f < 1553;
+          p.pose(t, { action: dig ? "shovel" : resc ? "pull" : "wade", emotion: dig ? "determined" : resc ? "determined" : f >= 1513 ? "angry" : "worried", actionStart: dig ? (1556 + i * 9) / 30 : resc ? 1530 / 30 : 1471 / 30,
+            heading: dig ? undefined : resc ? faceH(x, z, ...VIC) : Math.atan2(x1 - x, z1 - z || -1) });
+          if (dig) { const s = PR.shovels[i], si = t - (1556 + i * 9) / 30, ph = ((si / 1.5) % 1 + 1) % 1, thr = sm(0.45, 0.62, ph) * (1 - sm(0.8, 1, ph)), yw = p.object.rotation.y;
+            p.anchor("handA", s.position); s.visible = true; _a.set(Math.sin(yw) * (1 - 2 * thr), -1 + 2.2 * thr, Math.cos(yw) * (1 - 2 * thr)).normalize(); s.quaternion.setFromUnitVectors(V(0, -1, 0), _a);
+            if (ph > 0.55 && ph < 0.95) { const v = (ph - 0.55) * 1.5, bx = s.position.x - Math.sin(yw) * 0.6 + Math.cos(yw) * v * 2.5, bz = s.position.z - Math.cos(yw) * 0.6 - Math.sin(yw) * v * 2.5; GLOB.add(bx, s.position.y + 0.5 + 3 * v - 4.9 * v * v * 2, bz, 0.12); } } });
+        if (f < 1556) { const lift = f < 1530 ? 0 : sm(1534, 1552, f), h = mh(...VIC), y = Math.max(0, h - 1.05 + 1.0 * lift);
+          show(X.victim, VIC[0], y, VIC[1]); X.victim.pose(t, { ...seq(f, [[1471, "stuck", "scared"], [1530, "reach", "worried"], [1552, "cheer", "happy"]]), heading: faceH(...VIC, 58.6, 80.9) });
+          if (lift > 0.05 && lift < 1) for (const ft of ["footA", "footB"]) { X.victim.anchor(ft, _a); if (_a.y > h) STR.add(_b.set(_a.x, h - 0.02, _a.z), _a, 0.05 * (1 - lift * 0.6)); } } }
+      if (f >= 1553 && f < 1640) {
+        // hose crew on the wharf edge, spraying the street
+        { const x = 38, z = 112.2; show(X.hoser, x, 0, z); X.hoser.pose(t, { action: "hose", emotion: "determined", actionStart: 1553 / 30, heading: Math.PI + 0.25 * Math.sin(t * 0.7) });
+          const nz = PR.hose; X.hoser.anchor("handA", nz.position); nz.visible = true; const yw = X.hoser.object.rotation.y; nz.rotation.set(-1.1, yw, 0, "YXZ");
+          hoseLine.add(_a.copy(nz.position), _b.set(x + 0.4, 0.05, z + 1.6), 0.04);
+          const dx = Math.sin(yw), dz = Math.cos(yw); for (let j = 0; j < 60; j++) { const u = (t * 1.2 + j / 60) % 1, tt2 = u * 1.3, sp = 9;
+            const px = nz.position.x + dx * sp * tt2 * 0.85 + 0.3 * Math.sin(j * 7.1), pz = nz.position.z + dz * sp * tt2 * 0.85 + 0.3 * Math.cos(j * 5.3), py = nz.position.y + sp * 0.5 * tt2 - 4.9 * tt2 * tt2;
+            if (py > 0) SPR.add(px, py, pz, 0.07 + 0.08 * u); } }
+        // two searchers carry a plank, one with a bucket
+        { const u = ((f - 1553) * 0.05) % 14, x = 34 + u, z = 104.5, h = mh(x, z);
+          for (const [p, dx] of [[X.carry1, 1.1], [X.carry2, -1.1]]) { show(p, x + dx, Math.max(0, h - 0.4), z); p.pose(t, { action: "carry", emotion: "determined", actionStart: 1553 / 30, heading: Math.PI / 2, body: { leanF: 0.1 } }); }
+          X.carry1.anchor("handA", _a); X.carry2.anchor("handA", _b); const pl = PR.plank; pl.visible = true; pl.position.copy(_a).add(_b).multiplyScalar(0.5); pl.rotation.set(0, 0, Math.atan2(_a.y - _b.y, _a.x - _b.x));
+          const bx = 46 - u * 0.6, bz = 101.5; show(X.kid2, bx, Math.max(0, mh(bx, bz) - 0.3), bz); X.kid2.pose(t, { action: "bucket", emotion: "determined", actionStart: 1553 / 30, heading: -Math.PI / 2 });
+          const bk = PR.bucket; X.kid2.anchor("handA", bk.position); bk.position.y -= 0.12; bk.visible = true; bk.rotation.set(0, 0, 0.1 * Math.sin(t * 5)); } }
+
+      // ---------------- court: the company's lawyer points at a bomb drawing ("anarchists"), the judge bangs the gavel, the gallery cheers
       if (f >= 1640 && f < 1730) { show(treas, -42, 0, -88.5); show(judge, -37.6, 0, -90);
-        treas.pose(t, { action: f < 1696 ? "point" : "facepalm", emotion: f < 1696 ? "angry" : "sad", actionStart: f < 1696 ? 1658 / 30 : 1698 / 30, heading: f < 1696 ? 0.6 : undefined, talk: f < 1690 ? 0.4 : 0 });
-        judge.pose(t, { action: f < 1696 ? "think" : "beat", emotion: f < 1696 ? "deadpan" : "determined", actionStart: f < 1696 ? 1642 / 30 : 1700 / 30, lookAtWorld: V(-42, 1.4, -88.5) }); }
-      // sailors wade in (sunk to the knees), then dig (1471-1640)
-      if (f >= 1471 && f < 1640) sailors.forEach((p, i) => { const u = cl((f - 1471) / 80), x = lerp(67 - i * 1.8, 60 - i * 2.2, u), z = lerp(110, 80 + i * 2.0, u), dig = f >= 1553;
-        show(p, x, Math.max(0, floodH(x, z, T > 0 ? T : 0) - 0.4), z);
-        p.pose(t, { action: dig ? "push" : "walk", emotion: dig ? "determined" : "worried", actionStart: dig ? (1556 + i * 4) / 30 : 1471 / 30, speed: 0.6, dist: u * 18, heading: dig ? undefined : Math.atan2(-7, -30) });
-        if (dig) { const s = shovels[i]; p.anchor("handA", s.position); s.visible = true; s.rotation.set(0.5 + 0.4 * Math.sin(t * 5 + i), 0, 0.2); } });
-      // locals in summer (1742-1830): two pieces sniff the air
-      if (f >= 1742 && f < OUT0 + 20) [crowd[1], crowd[4]].forEach((p, i) => { show(p, 20.6 + i * 2.2, 0, 21.0 - i * 0.6); p.pose(t, { action: i ? "think" : "idle", emotion: "happy", actionStart: (1744 + i * 10) / 30, lookAtWorld: V(19, 3.5, 20) }); });
+        const ez = PR.easel; ez.visible = true; ez.position.set(-44, 0, -87.9); ez.rotation.set(0, 0.74, 0);
+        const ot = seq(f, [[1640, "talk", "smug", { talk: 0.5 }], [1658, "point", "angry"], [1696, "facepalm", "sad"]]);
+        treas.pose(t, { ...ot, heading: ot.action === "point" ? -0.5 : undefined, talk: ot.talk ? 0.5 * (0.5 + 0.5 * Math.sin(t * 8)) : f < 1690 ? 0.4 * (0.5 + 0.5 * Math.sin(t * 9)) : 0,
+          arms: ot.action === "point" ? [[1.55 + 0.12 * Math.max(0, Math.sin(t * 8)), 0.05, 1.0], [0.35, 0.5, -0.2]] : undefined });
+        const oj = seq(f, [[1640, "think", "deadpan"], [1680, "hips", "deadpan"], [1697, "gavel", "determined"]]), jh = 0.33;
+        judge.pose(t, { ...oj, heading: jh, lookAtWorld: f < 1697 ? V(-42, 1.4, -88.5) : undefined });
+        const pd = PR.podium; pd.visible = true; pd.scale.set(0.8, 0.82, 0.8); pd.position.set(-37.6 + 0.6 * Math.cos(jh) + 0.25 * Math.sin(jh), 0, -90 - 0.6 * Math.sin(jh) + 0.25 * Math.cos(jh)); pd.rotation.y = jh;
+        if (f >= 1640) { const gv = PR.gavel; judge.anchor("head", _c); _c.y -= 0.5; judge.anchor("handA", _a); _b.copy(_a).sub(_c).normalize(); gv.visible = true; gv.position.copy(_a); gv.quaternion.setFromUnitVectors(V(0, -1, 0), _b); }
+        [[X.court1, -39.8, -92.6], [X.court2, -35.9, -92.3]].forEach(([p, x, z], j) => { show(p, x, 0, z);
+          const o = seq(f, [[1640, j ? "think" : "talk", "curious", { talk: 0.3 }], [1660, j ? "shock" : "point", "surprised"], [1672, "think", "worried"], [1700 + j * 4, "lookup", "surprised"], [1718 + j * 3, "cheer", "laugh"]]);
+          p.pose(t, { ...o, lookAtWorld: f >= 1700 ? V(-37.6, 1.5, -90) : V(-42, 1.4, -88.5), talk: o.talk ? 0.3 : 0 }); }); }
+
+      // ---------------- locals, summer: sniffing the sweet air (crowd[1] close-up), fanning, nose pinching, the kid licks the lamp post
+      if (f >= 1736 && f < OUT0 + 20) {
+        { const p = crowd[1]; show(p, 20.6, 0, 21.0); const o = seq(f, [[1736, "idle", "curious"], [1752, "sniff", "content"], [1800, "laugh", "laugh"]]);
+          const sn = o.action === "sniff", sniffK = sn ? Math.max(0, Math.sin(t * 9)) : 0;
+          p.pose(t, { ...o, eyes: sn ? "happy" : undefined, mouth: sn ? "smile" : undefined, nose: true, noseK: sniffK, body: sn ? { tilt: 0.18, leanF: -0.05 * sniffK } : null, lookAtWorld: sn ? undefined : V(19, 3.5, 20) }); }
+        { const p = crowd[4]; show(p, 22.8, 0, 20.4); p.pose(t, { ...seq(f, [[1736, "fan", "happy"], [1770, "pinch", "deadpan"], [1800, "laugh", "laugh"]]), lookAtWorld: V(19, 2.5, 20) }); }
+        { const p = X.sniff1; show(p, 21.8, 0.5, 18.4); p.pose(t, { ...seq(f, [[1736, "eat", "content"], [1766, "sniff", "happy"], [1800, "clap", "laugh"]]), seated: true, heading: 0.3 });
+          const b = PR.benches[2]; b.visible = true; b.position.set(21.8, 0, 18.2); b.rotation.y = 0.3;
+          if (f < 1766) { const s = PR.sand[0]; s.visible = true; p.anchor("handA", s.position); s.rotation.set(0.3, 0.3, 0); } }
+        { const lx = 17.2, lz = 21.6, lk = f >= 1758 && f < 1800, x = lk ? lx + 0.3 : 18.2, z = lk ? lz + 0.12 : 21.2;
+          show(kid, lerp(18.2, x, sm(1752, 1760, f)) , 0, lerp(21.2, z, sm(1752, 1760, f)));
+          const o = seq(f, [[1736, "idle", "happy"], [1752, "walk", "curious"], [1760, "cling", "happy", { mouth: "grin" }], [1800, "cheer", "laugh"]]);
+          kid.pose(t, { ...o, heading: lk ? faceH(x, z, lx, lz) : o.action === "walk" ? faceH(18.2, 21.2, lx, lz) : undefined, legs: lk ? [[0.05, 0.05, 0.16], [0.05, 0.05, 0.16]] : undefined,
+            body: lk ? { nod: 0.12 * Math.sin(t * 8), leanF: 0.15, bodyY: 0.03 * Math.sin(t * 8) } : null }); } }
+      PUFF.end(); SPR.end(); GLOB.end();
     },
   };
+  // ================================================================ LIGHT FX (sunfx.js + reflect.js, 2026-12-13)
+  // visible low winter sun (behind the North End = in frame on the freeze, balance, court, locals and outro shots),
+  // lens glare + god rays, cool rim light, planar mirrors for the harbour + molasses + wet thaw streets, scene env for metals.
+  const QS = new URLSearchParams(globalThis.location?.search || "");   // debug: nofl=1 nogr=1 norf=1
+  camera.layers.enable(NOREFL);
+  scene.traverse((o) => { if (o.isSprite) noReflect(o); });
+  noReflect(harbor); noReflect(mol);
+  const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4();
+  const inView = (c, box) => { _pv.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv); return _fr.intersectsBox(box); };
+  const HBOX = new THREE.Box3(V(DX0, -4.5, 114), V(DX1, -2.5, DZ1)), SBOX = new THREE.Box3(V(DX0, -0.5, DZ0), V(DX1, 8, 116));
+  const WET = { value: 0 }, wetAt = (f) => 0.8 * sm(700, 760, f) * (1 - sm(1830, 1880, f));   // thaw after the freeze = melt-water puddles; outro dry (puddles glare white from afar)
+  const RFH = new PlanarReflection(renderer, scene, { y: -3.6, w, h, res: 0.5, visible: (c) => inView(c, HBOX) });
+  const RFS = new PlanarReflection(renderer, scene, { y: 0.4, w, h, res: 0.5, visible: (c) => (mol.visible || WET.value > 0.01) && inView(c, SBOX) });
+  { const plain = molM.clone(); dip.g.traverse((o) => { if (o.material === molM) o.material = plain; }); }   // table-scale dipper: no street mirror
+  const harRF = planarMaterial(harbor.material, RFH, { strength: 0.75, f0: 0.05, fmax: 0.55, distort: 0.05, tint: "#d4e6ff", key: "rfH" });
+  const molRF = planarMaterial(molM, RFS, { strength: 0.32, f0: 0.04, fmax: 0.35, distort: 0.035, tint: "#e8c49a", key: "rfM" });
+  wetGround(ter.mesh.material, RFS, { wetU: WET, key: "wetG" });
+  ter.group.traverse((o) => { if (o.name === "road" && o.isMesh) wetGround(o.material, RFS, { wetU: WET, key: "wetR" }); });
+  OD.table.traverse((o) => { if (o.isMesh) o.material.roughness = 0.8; });   // low sun ahead: a 0.6 table top glared pure white
+  const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.4, elev: -6 });
+  // sun path: [frame, az, el, intensity x, warmth]. Winter noon el ~24 (Boston 15 Jan: 26), sinks to a low afternoon sun
+  const SUNK = [[0, 205, 24, 1.1, 0.15], [700, 205, 24, 1.1, 0.15], [1100, 207, 19, 1.2, 0.25], [1400, 208, 16, 1.3, 0.35], [1990, 209, 15, 1.35, 0.45]];
+  let ENV = null, FL = null;
+  const envOnce = () => { if (ENV) return;
+    ENV = sceneEnv(renderer, scene, look, { at: V(40, 30, 50), hide: [mol, spray, snow, brush, dip.g, bal.g, thermo.g, ...cast.map((p) => p.object), ...curls] });
+    envToMetals(scene, ENV, { intensity: 1.0 }); };
+  { const la0 = API.lookAt, up0 = API.update, al0 = API.afterLook;
+    API.lookAt = (f) => { const L = la0(f); L.over = { ...L.over, godrays: QS.get("nogr") ? 0 : 0.22, grade: { ...L.over.grade, sat: 1.06, coolLo: 0.2 } }; return L; };
+    API.update = function (f, cm) { sunPath(look, f, SUNK); return up0.call(this, f, cm); };
+    API.afterLook = (f, c) => { al0(f, c); envOnce(); WET.value = wetAt(f); reflectFrame(renderer, QS.get("norf") ? [] : [RFH, RFS], c);
+      if (FL) FL.track(c, look);
+      // far views INTO the low sun: the whole flood / harbour turned into one white sheen -> tame the glints with distance
+      { const r = rigD(f), far = sm(150, 500, Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2])) * (FL ? FL.near : 0);
+        molM.specularIntensity = 0.45 * (1 - 0.8 * far); molRF.uRefStr.value = 0.32 * (1 - 0.6 * far);
+        harbor.material.metalness *= 1 - 0.85 * far; harbor.material.roughness = lerp(harbor.material.roughness, 0.045, far); /* sheet of glare -> sparkling glitter path */ harRF.uRefStr.value = 0.75 * (1 - 0.75 * far); harbor.material.envMapIntensity *= 1 - 0.6 * far; }
+      RIM.update(c, look, V(...API.shadowFocus(f))); }; }
   // engine frames -> voice time (pre-roll = negative f)
   const out = {}; for (const [k, v] of Object.entries(API)) out[k] = typeof v === "function" ? (f, ...a) => v.call(API, f - PRE, ...a) : v;
-  return out;
+  out.post = (post) => { if (!QS.get("nofl")) FL = addSunFlare(post, camera, { intensity: 0.8, rays: 0.8, ghosts: 0.7, veil: 0.08 });
+    // the god-ray source sphere is drawn in the scene too: make it an HDR disc the size of the sky's sun disc (else it reads as a dark spot)
+    post.sunMesh.scale.setScalar(2.0); const u0 = post.update; post.update = (o) => { u0(o); post.sunMesh.material.color.multiplyScalar(2.5);
+      post.rays.blendMode.opacity.value = look.p.godrays * (FL ? FL.near : 0);
+      if (QS.get("nobl")) post.bloom.intensity = 0; }; };   // no rays from a sun behind the camera
+    return out;
 }

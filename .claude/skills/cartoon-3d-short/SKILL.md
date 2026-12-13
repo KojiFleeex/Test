@@ -33,7 +33,10 @@ Rules that still apply (user):
 `buildTabletop(..., {outdoor:true})` + `outdoor.js` `buildOutdoor(scene, look, {bounds, tableY})` / `outdoorLook(L)` instead of
 the workshop + `dioramaLook`. City content: `buildings1919.js` (detailed merged brick rows, warehouse, firehouse, courthouse,
 tankSkin) and `streetlife1919.js` (`applyGround` cobbles + `buildStreetLife` traffic/flags/smoke/birds/passers-by).
-Camera = moving shots blended (see `stories/molasses.js` camera block). Reference: `stories/molasses.js`, LEARNINGS (9).
+Camera = moving shots blended + macro close-ups with rack focus on every explaining line (see `stories/molasses.js`).
+Light: `sunfx.js` (visible sun/glare/rim) + `reflect.js` (planar reflections, wet ground, scene env for metals).
+Acting: `charprops.js` + the extra `stick3d.js` actions - every narration line is acted with a prop.
+Reference: `stories/molasses.js`, LEARNINGS (9) + (10).
 The story world is a hand-built tabletop model; our own stick figures are game pieces on round bases. Turn it on with
 `?dio=1` (`globalThis.__DIO`). Reference implementation: `stories/bigben.js` (search `DIO`), clean demo: `stories/diorama.js`.
 - `tabletop.js`: `buildTabletop(scene,{clipRoot, heightAt, bounds, tableY, resin})` (clip-plane plinth, earth-strata skirt

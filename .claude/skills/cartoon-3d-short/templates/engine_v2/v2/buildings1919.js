@@ -755,8 +755,8 @@ export function courthouse({ w = 22, d = 14, seed = 7, cupola = true } = {}) {
 // =====================================================================================================================
 // TANK SKIN: riveted steel plates, horizontal + vertical seams, rust runs, painted "MOLASSES" band.
 // tankSkin({N}) -> { map, bump, panelMaterial(i, base) }: panel i of N gets offset/repeat so the lettering wraps the tank.
-export function tankSkin({ N = 12, rows = 7, text = "MOLASSES", color = "#8f969c" } = {}) {
-  const map = ctex(`tank_${N}_${text}`, 4096, 1024, null, (x, W, H) => {
+export function tankSkin({ N = 12, rows = 7, text = "MOLASSES", color = "#8f969c", wordU = 0.5 } = {}) {
+  const map = ctex(`tank_${N}_${text}_${wordU}`, 4096, 1024, null, (x, W, H) => {
     const R = rng(81); x.fillStyle = color; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(${R() < 0.5 ? "60,64,70" : "200,205,210"},${0.03 + R() * 0.06})`; x.beginPath(); x.ellipse(R() * W, R() * H, 20 + R() * 120, 10 + R() * 60, 0, 0, 7); x.fill(); }
     const pw = W / (N * 2), ph = H / rows;
@@ -770,7 +770,7 @@ export function tankSkin({ N = 12, rows = 7, text = "MOLASSES", color = "#8f969c
     // lettering band, wraps the whole circumference (text repeated twice)
     const by = H * 0.3, bh = H * 0.16; x.fillStyle = "rgba(240,236,224,0.92)"; x.fillRect(0, by, W, bh); x.fillStyle = "rgba(60,40,30,0.5)"; x.fillRect(0, by - 6, W, 4); x.fillRect(0, by + bh + 2, W, 4);
     x.fillStyle = "#3a2618"; x.font = `bold ${bh * 0.78}px Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle";
-    for (const cx of [W * 0.25, W * 0.75]) { x.save(); x.translate(cx, by + bh / 2 + 4); x.scale(1.4, 1); x.fillText(text, 0, 0); x.restore(); }
+    for (const cx of [W * wordU]) { x.save(); x.translate(cx, by + bh / 2 + 4); x.scale(1.25, 1); x.font = `bold ${bh * 0.74}px Georgia, serif`; x.fillText(text, 0, 0); x.restore(); }
     for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(${R() < 0.5 ? "90,60,40" : "255,255,255"},${0.05 + R() * 0.1})`; x.fillRect(R() * W, by + R() * bh, 2 + R() * 8, 1 + R() * 3); }
     for (let r = 0; r < rows; r++) { x.fillStyle = "rgba(40,44,50,0.55)"; x.fillRect(0, r * ph, W, 4); }
   });

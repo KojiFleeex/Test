@@ -359,3 +359,26 @@ Referenzen fühl ich nicht", "am Ende glitcht das Brett", "Brett soll draußen s
 - Melasse unter outdoorLook neu abgestimmt: color #3a2412, emissive #3a220e × 1.0 (Wand im Gegenlicht nicht schwarz).
 - Teamarbeit-Regel: Agents bekommen getrennte Dateien + eine eigene Kopie der Story zum Testen, Lead integriert per
   exakter Snippets aus den Berichten. Lief ohne Konflikte, ~40 min parallel.
+
+## 2026-12-13 (10) – Molasses v3: Figuren spielen den Text, Sonne + Reflexionen, Erklär-Close-ups (Team 3)
+Nutzer: "Figuren sollen viel mehr mit ihrer Welt interagieren, passend zum Narrator", "Reflexionen, Sonne sichtbar wie in
+den Referenzen", "richtige Close-ups, wenn der Narrator kurz etwas erklärt". Bewerter v2: 6.5/10 (v1 5.5).
+- `v2/charprops.js` (NEU): `makeProps(scene).get(name)` (Sandwich, Zeitung, Becher, Stock, Bericht, Pinsel, Eimer,
+  Brett, Schaufel, Hammer, Schuh, Schal, Schlauch, Karren, Bank, Leiter, Gerüst, Staffelei, Pult), `strands()`
+  (gedehnte Melassefäden zwischen zwei Punkten), `blobs()` (Atemwolken, Spritzer, Tropfen).
+  `stick3d.js` +30 Aktionen (eat read shiver rub fan pinch sniff lick paint crumple toss waveoff duck lookup pointup
+  flee flail cling wade pull shovel carry bucket hose gavel stuck lift grab scarf fall reach) + Nase optional.
+  REGEL: jede Sprechzeile bekommt eine Handlung MIT Requisit; Statisten pro Job (Objekt X), nie ein Stück an zwei Orten.
+- Close-ups (ref-Stil): bei jedem Erklär-Satz Makro mit kleiner Schärfezone + Rack-Focus (`CUF`-Fenster in dofAt),
+  Labels gleiten auf die Fokusdistanz (nie unscharf). Zwischen Close-ups immer ein Wide zur Orientierung.
+  Die Kamera-Agent gibt dem Figuren-Agent die Close-up-ANKERPUNKTE -> Figuren dort platzieren (Lead leitet weiter).
+- `v2/sunfx.js` (NEU): `addSunFlare` (HDR-Glare, Tiefen-Sichtbarkeit, Rand-Glühen), `sunPath`, `RimLight`
+  (leicht von UNTEN, sonst milchiger Glanz auf allen glänzenden Böden). Godrays mit `FL.near` skalieren (Sonne hinter
+  der Kamera = Geister-Strahlen). `v2/reflect.js` (NEU): `PlanarReflection` (Hafen, Melasse), `wetGround` (Pfützen nach
+  dem Tauwetter), `sceneEnv`/`envToMetals` (CubeCamera des echten Bretts für Messing/Fenster), Integration per
+  `out.post = (post) => ...` NACH dem f-PRE-Wrapper. engine.js: opt-in Hook `S.post(post, ctx)`.
+- Glas-Falle (2x passiert: Waage-Gläser, Thermometer): transparentes Glas mit clearcoat/envMap legt einen vollen
+  Himmels-Schleier über den Inhalt -> Melasse sah aus wie Milch, Quecksilber rosa. Glas: opacity ≤0.12, envMapIntensity
+  ≤0.25, kein clearcoat; Füllung kräftig + emissive (oder MeshBasic).
+- Schrift auf runden Objekten: nur EIN Wort und so drehen (`tankSkin({wordU})`), dass der Bildrand nur das Ende abschneidet
+  ("MOLASS"), nie den Anfang ("ASSES"!). Mit 4 wordU-Werten an den Tank-Frames testen.

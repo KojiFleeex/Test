@@ -10,7 +10,8 @@
 //                         shadowFocus?(f) -> [x,y,z], shadowRadius?(f)
 //                         mbAt?(f) -> motion blur strength (default 0.5 = 180 deg shutter)
 //                         timeAt?(f) -> sky/cloud time in s (time-lapse: run faster than f/30)
-//                         afterLook?(f, camera) -> per-frame tweaks after look.update (e.g. animated sun) }
+//                         afterLook?(f, camera) -> per-frame tweaks after look.update (e.g. animated sun)
+//                         post?(post, ctx) -> once, after makePost (extra passes, e.g. sunfx.addSunFlare) }
 //   ctx = { THREE, scene, camera, renderer, look, w, h }
 import * as THREE from "three";
 import { Look, makeRenderer } from "./look.js";
@@ -29,6 +30,7 @@ export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4
   const ctx = { THREE, scene, camera, renderer, look, w, h };
   const S = await story.build(ctx);
   const post = makePost(renderer, scene, camera, look, w, h, { msaa });
+  if (S.post) S.post(post, ctx);                 // opt-in: story adds its own post passes (sunfx.js flare)
   let lastLook = first;
 
   async function renderFrame(f) {
