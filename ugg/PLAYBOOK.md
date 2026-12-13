@@ -11,6 +11,7 @@ Fertige Videos (als Vorlage nutzen):
 | Wikinger | `src/video/viking/` | `Viking` | `publish/vikings.md` |
 | Sparta | `src/video/spartan/` | `Spartan` | `publish/spartan.md` |
 | Emu War | `src/video/emu/` | `Emu` | `publish/emu.md` |
+| Cleopatra / Time is fake | `src/video/cleo/` | `Cleo` | `publish/cleo.md` |
 
 Ideen-Liste: `IDEAS.md` (✅ = gemacht). Stil + Fehler-Checkliste: `LEARNINGS.md`. monke-Analyse: `../monke_visual_rules.md`, `../analyse_monke.md`.
 
@@ -87,5 +88,6 @@ python3 voice/build_voice.py gemini $W/voice_<v>/lines --video <v> --whisper-lib
 - Agenten-Commits: Stop-Hook verlangt commit+push bei Änderungen → WIP-Dateien laufender Agenten ruhig als „(WIP)“ committen.
 - `faster_whisper` mit Dateipfad scheitert (av) → Audio als numpy-Array via ffmpeg übergeben (so macht es split_chunks.py).
 - HF-Download: `HF_HUB_DISABLE_XET=1` setzen (xet-Host ist im Proxy gesperrt).
+- Krog sitzt auf Holz statt Stein: Prop `seat: '<farbe>'` (nie globale Farben wie `F.rock` umschreiben).
 - Krog-Wrapper (`Krog` aus kit) hat kein `flip`-Prop → `p={{..., flip: true}}`.
 - Nach Push auf Branch `claude/...` arbeiten; Commits enden mit Co-Authored-By/Claude-Session-Zeilen.
