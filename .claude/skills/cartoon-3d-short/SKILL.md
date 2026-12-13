@@ -80,6 +80,11 @@ Details + numbers: LEARNINGS (11)-(13). Reference implementation: `stories/molas
   whooshes on moves, props, crowd, birds per flock, liquids, label pops, build/destroy. SFX bus ≥6 dB under the voice
   (sidechain), music ≥16 LU under the voice, -14 LUFS, no hiss. All animation-tied times in ONE `TIMINGS` dict.
 - **Captions**: Segoe UI Black, H×.05, outline fs×.12, hold until the next word.
+- **Team setup that worked on Ice (2026-12-13)**: write a shared CONTRACT file first (`stories/<name>_layout.js`: board
+  bounds, regions, SPOT coords, SHOTS frame windows from words.json, effect timelines) -> 4 parallel agents on separate
+  modules (world / hero fx / cast+acting / sound+captions), each with its own test story -> 1 integrator (story, camera, DOF,
+  light, render) -> a FRESH evaluator per round. Copy `camTrack` from `stories/ice.js` (creep baked into the segment end key;
+  the molasses version jumps at every linear key). Max 3 object wipes (hook, "Wait" reset, loop), never covering a key word.
 - **Workflow that worked**: 4 analysis agents (characters / camera / look+sound / code audit) -> 3-4 build agents on
   SEPARATE files -> lead integrates, measures, renders 1080 -> 720p + phone copy < 30 MB.
 The story world is a hand-built tabletop model; our own stick figures are game pieces on round bases. Turn it on with

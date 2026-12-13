@@ -1,0 +1,200 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Segoe UI Black,96,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,12,5,2,60,60,547,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.27,W,,0,0,0,,Why
+Dialogue: 0,0:00:00.27,0:00:00.50,W,,0,0,0,,would
+Dialogue: 0,0:00:00.50,0:00:00.93,W,,0,0,0,,anyone
+Dialogue: 0,0:00:00.93,0:00:01.27,W,,0,0,0,,ship
+Dialogue: 0,0:00:01.27,0:00:01.63,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.63,0:00:02.03,W,,0,0,0,,to the
+Dialogue: 0,0:00:02.03,0:00:02.53,W,,0,0,0,,tropics?
+Dialogue: 0,0:00:02.53,0:00:03.27,W,,0,0,0,,In 1806,
+Dialogue: 0,0:00:03.27,0:00:03.37,W,,0,0,0,,one
+Dialogue: 0,0:00:03.37,0:00:03.73,W,,0,0,0,,Boston
+Dialogue: 0,0:00:03.73,0:00:03.93,W,,0,0,0,,man
+Dialogue: 0,0:00:03.93,0:00:04.33,W,,0,0,0,,did,
+Dialogue: 0,0:00:04.33,0:00:04.43,W,,0,0,0,,and
+Dialogue: 0,0:00:04.43,0:00:05.00,W,,0,0,0,,the
+Dialogue: 0,0:00:05.00,0:00:05.13,W,,0,0,0,,whole
+Dialogue: 0,0:00:05.13,0:00:05.37,W,,0,0,0,,town
+Dialogue: 0,0:00:05.37,0:00:05.83,W,,0,0,0,,laughed.
+Dialogue: 0,0:00:05.83,0:00:06.03,W,,0,0,0,,Frederic
+Dialogue: 0,0:00:06.03,0:00:06.30,W,,0,0,0,,Tudor
+Dialogue: 0,0:00:06.30,0:00:07.17,W,,0,0,0,,is 23.
+Dialogue: 0,0:00:07.17,0:00:07.47,W,,0,0,0,,He cuts
+Dialogue: 0,0:00:07.47,0:00:07.73,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.73,0:00:07.93,W,,0,0,0,,from
+Dialogue: 0,0:00:07.93,0:00:08.03,W,,0,0,0,,his
+Dialogue: 0,0:00:08.03,0:00:08.40,W,,0,0,0,,family's
+Dialogue: 0,0:00:08.40,0:00:08.67,W,,0,0,0,,{\c&H00FFD86A&}frozen{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.67,0:00:09.03,W,,0,0,0,,pond,
+Dialogue: 0,0:00:09.03,0:00:09.50,W,,0,0,0,,buys
+Dialogue: 0,0:00:09.50,0:00:09.97,W,,0,0,0,,a ship,
+Dialogue: 0,0:00:09.97,0:00:10.13,W,,0,0,0,,and
+Dialogue: 0,0:00:10.13,0:00:10.43,W,,0,0,0,,sails
+Dialogue: 0,0:00:10.43,0:00:10.73,W,,0,0,0,,for
+Dialogue: 0,0:00:10.73,0:00:11.30,W,,0,0,0,,Martinique.
+Dialogue: 0,0:00:11.30,0:00:11.43,W,,0,0,0,,The
+Dialogue: 0,0:00:11.43,0:00:11.67,W,,0,0,0,,newspaper
+Dialogue: 0,0:00:11.67,0:00:12.17,W,,0,0,0,,writes,
+Dialogue: 0,0:00:12.17,0:00:12.73,W,,0,0,0,,no joke.
+Dialogue: 0,0:00:12.73,0:00:12.87,W,,0,0,0,,Then
+Dialogue: 0,0:00:12.87,0:00:13.13,W,,0,0,0,,it hopes
+Dialogue: 0,0:00:13.13,0:00:13.37,W,,0,0,0,,this
+Dialogue: 0,0:00:13.37,0:00:13.50,W,,0,0,0,,won't
+Dialogue: 0,0:00:13.50,0:00:13.87,W,,0,0,0,,be a
+Dialogue: 0,0:00:13.87,0:00:14.53,W,,0,0,0,,slippery
+Dialogue: 0,0:00:14.53,0:00:15.33,W,,0,0,0,,speculation.
+Dialogue: 0,0:00:15.33,0:00:15.47,W,,0,0,0,,Three
+Dialogue: 0,0:00:15.47,0:00:15.63,W,,0,0,0,,weeks
+Dialogue: 0,0:00:15.63,0:00:15.97,W,,0,0,0,,later,
+Dialogue: 0,0:00:15.97,0:00:16.07,W,,0,0,0,,the
+Dialogue: 0,0:00:16.07,0:00:16.23,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.23,0:00:16.63,W,,0,0,0,,arrives,
+Dialogue: 0,0:00:16.63,0:00:16.77,W,,0,0,0,,but
+Dialogue: 0,0:00:16.77,0:00:16.93,W,,0,0,0,,the
+Dialogue: 0,0:00:16.93,0:00:17.13,W,,0,0,0,,island
+Dialogue: 0,0:00:17.13,0:00:17.37,W,,0,0,0,,has
+Dialogue: 0,0:00:17.37,0:00:17.73,W,,0,0,0,,nowhere
+Dialogue: 0,0:00:17.73,0:00:18.03,W,,0,0,0,,to keep
+Dialogue: 0,0:00:18.03,0:00:18.63,W,,0,0,0,,it {\c&H00FFD86A&}cold.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.63,0:00:18.97,W,,0,0,0,,It {\c&H004040FF&}melts{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.97,0:00:19.43,W,,0,0,0,,away,
+Dialogue: 0,0:00:19.43,0:00:19.57,W,,0,0,0,,and
+Dialogue: 0,0:00:19.57,0:00:19.77,W,,0,0,0,,Tudor
+Dialogue: 0,0:00:19.77,0:00:20.13,W,,0,0,0,,{\c&H004040FF&}loses{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.13,0:00:21.07,W,,0,0,0,,$4,500.
+Dialogue: 0,0:00:21.07,0:00:21.77,W,,0,0,0,,By 1812,
+Dialogue: 0,0:00:21.77,0:00:22.03,W,,0,0,0,,he's
+Dialogue: 0,0:00:22.03,0:00:22.60,W,,0,0,0,,in debtor's
+Dialogue: 0,0:00:22.60,0:00:23.07,W,,0,0,0,,{\c&H004040FF&}prison.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.07,0:00:23.37,W,,0,0,0,,Next,
+Dialogue: 0,0:00:23.37,0:00:23.67,W,,0,0,0,,he ships
+Dialogue: 0,0:00:23.67,0:00:23.93,W,,0,0,0,,fruit
+Dialogue: 0,0:00:23.93,0:00:24.13,W,,0,0,0,,packed
+Dialogue: 0,0:00:24.13,0:00:24.80,W,,0,0,0,,in {\c&H00FFD86A&}ice.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.80,0:00:24.97,W,,0,0,0,,The
+Dialogue: 0,0:00:24.97,0:00:25.23,W,,0,0,0,,fruit
+Dialogue: 0,0:00:25.23,0:00:25.93,W,,0,0,0,,{\c&H004040FF&}rots.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.93,0:00:26.03,W,,0,0,0,,Wait,
+Dialogue: 0,0:00:26.03,0:00:26.57,W,,0,0,0,,so how
+Dialogue: 0,0:00:26.57,0:00:26.77,W,,0,0,0,,do you
+Dialogue: 0,0:00:26.77,0:00:27.03,W,,0,0,0,,keep
+Dialogue: 0,0:00:27.03,0:00:27.23,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.23,0:00:27.43,W,,0,0,0,,from
+Dialogue: 0,0:00:27.43,0:00:27.67,W,,0,0,0,,melting
+Dialogue: 0,0:00:27.67,0:00:27.93,W,,0,0,0,,in the
+Dialogue: 0,0:00:27.93,0:00:28.23,W,,0,0,0,,heat?
+Dialogue: 0,0:00:28.23,0:00:28.30,W,,0,0,0,,You
+Dialogue: 0,0:00:28.30,0:00:28.57,W,,0,0,0,,see,
+Dialogue: 0,0:00:28.57,0:00:28.73,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.73,0:00:28.97,W,,0,0,0,,doesn't
+Dialogue: 0,0:00:28.97,0:00:29.17,W,,0,0,0,,need
+Dialogue: 0,0:00:29.17,0:00:29.53,W,,0,0,0,,{\c&H00FFD86A&}cold.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.53,0:00:30.07,W,,0,0,0,,It needs
+Dialogue: 0,0:00:30.07,0:00:30.30,W,,0,0,0,,to be
+Dialogue: 0,0:00:30.30,0:00:30.43,W,,0,0,0,,kept
+Dialogue: 0,0:00:30.43,0:00:30.70,W,,0,0,0,,away
+Dialogue: 0,0:00:30.70,0:00:30.97,W,,0,0,0,,from
+Dialogue: 0,0:00:30.97,0:00:31.23,W,,0,0,0,,warm
+Dialogue: 0,0:00:31.23,0:00:31.77,W,,0,0,0,,air.
+Dialogue: 0,0:00:31.77,0:00:31.83,W,,0,0,0,,Think
+Dialogue: 0,0:00:31.83,0:00:32.03,W,,0,0,0,,of a
+Dialogue: 0,0:00:32.03,0:00:32.17,W,,0,0,0,,picnic
+Dialogue: 0,0:00:32.17,0:00:32.63,W,,0,0,0,,cooler.
+Dialogue: 0,0:00:32.63,0:00:33.23,W,,0,0,0,,So Tudor
+Dialogue: 0,0:00:33.23,0:00:33.63,W,,0,0,0,,stacks
+Dialogue: 0,0:00:33.63,0:00:33.83,W,,0,0,0,,the
+Dialogue: 0,0:00:33.83,0:00:34.07,W,,0,0,0,,blocks
+Dialogue: 0,0:00:34.07,0:00:34.40,W,,0,0,0,,tight
+Dialogue: 0,0:00:34.40,0:00:34.67,W,,0,0,0,,like
+Dialogue: 0,0:00:34.67,0:00:35.10,W,,0,0,0,,bricks
+Dialogue: 0,0:00:35.10,0:00:35.53,W,,0,0,0,,and
+Dialogue: 0,0:00:35.53,0:00:35.83,W,,0,0,0,,buries
+Dialogue: 0,0:00:35.83,0:00:36.03,W,,0,0,0,,them
+Dialogue: 0,0:00:36.03,0:00:37.17,W,,0,0,0,,in sawdust.
+Dialogue: 0,0:00:37.17,0:00:37.33,W,,0,0,0,,{\c&H0038C8FF&}Free{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.33,0:00:37.57,W,,0,0,0,,trash
+Dialogue: 0,0:00:37.57,0:00:37.77,W,,0,0,0,,from
+Dialogue: 0,0:00:37.77,0:00:37.87,W,,0,0,0,,the
+Dialogue: 0,0:00:37.87,0:00:38.03,W,,0,0,0,,lumber
+Dialogue: 0,0:00:38.03,0:00:38.47,W,,0,0,0,,mills.
+Dialogue: 0,0:00:38.47,0:00:39.10,W,,0,0,0,,A horse-drawn
+Dialogue: 0,0:00:39.10,0:00:39.40,W,,0,0,0,,blade
+Dialogue: 0,0:00:39.40,0:00:39.70,W,,0,0,0,,cuts
+Dialogue: 0,0:00:39.70,0:00:40.23,W,,0,0,0,,perfect
+Dialogue: 0,0:00:40.23,0:00:40.63,W,,0,0,0,,square
+Dialogue: 0,0:00:40.63,0:00:41.13,W,,0,0,0,,blocks,
+Dialogue: 0,0:00:41.13,0:00:41.33,W,,0,0,0,,and
+Dialogue: 0,0:00:41.33,0:00:41.47,W,,0,0,0,,his
+Dialogue: 0,0:00:41.47,0:00:41.77,W,,0,0,0,,harvest
+Dialogue: 0,0:00:41.77,0:00:42.57,W,,0,0,0,,{\c&H0038C8FF&}triples.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.57,0:00:42.93,W,,0,0,0,,He builds
+Dialogue: 0,0:00:42.93,0:00:43.17,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.17,0:00:43.40,W,,0,0,0,,houses
+Dialogue: 0,0:00:43.40,0:00:44.23,W,,0,0,0,,in Havana,
+Dialogue: 0,0:00:44.23,0:00:44.73,W,,0,0,0,,Charleston,
+Dialogue: 0,0:00:44.73,0:00:44.80,W,,0,0,0,,and
+Dialogue: 0,0:00:44.80,0:00:44.93,W,,0,0,0,,New
+Dialogue: 0,0:00:44.93,0:00:45.23,W,,0,0,0,,Orleans,
+Dialogue: 0,0:00:45.23,0:00:45.63,W,,0,0,0,,and
+Dialogue: 0,0:00:45.63,0:00:45.77,W,,0,0,0,,the
+Dialogue: 0,0:00:45.77,0:00:46.13,W,,0,0,0,,tropics
+Dialogue: 0,0:00:46.13,0:00:46.30,W,,0,0,0,,learn
+Dialogue: 0,0:00:46.30,0:00:46.87,W,,0,0,0,,to love
+Dialogue: 0,0:00:46.87,0:00:47.20,W,,0,0,0,,{\c&H00FFD86A&}cold{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.20,0:00:47.77,W,,0,0,0,,drinks.
+Dialogue: 0,0:00:47.77,0:00:47.97,W,,0,0,0,,Then
+Dialogue: 0,0:00:47.97,0:00:48.97,W,,0,0,0,,in 1833,
+Dialogue: 0,0:00:48.97,0:00:49.23,W,,0,0,0,,a ship
+Dialogue: 0,0:00:49.23,0:00:49.53,W,,0,0,0,,carries
+Dialogue: 0,0:00:49.53,0:00:50.37,W,,0,0,0,,180
+Dialogue: 0,0:00:50.37,0:00:50.67,W,,0,0,0,,tons
+Dialogue: 0,0:00:50.67,0:00:51.00,W,,0,0,0,,of {\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.00,0:00:51.73,W,,0,0,0,,to Calcutta
+Dialogue: 0,0:00:51.73,0:00:52.20,W,,0,0,0,,four
+Dialogue: 0,0:00:52.20,0:00:52.40,W,,0,0,0,,months
+Dialogue: 0,0:00:52.40,0:00:52.87,W,,0,0,0,,away.
+Dialogue: 0,0:00:52.87,0:00:53.07,W,,0,0,0,,People
+Dialogue: 0,0:00:53.07,0:00:53.33,W,,0,0,0,,there
+Dialogue: 0,0:00:53.33,0:00:53.53,W,,0,0,0,,think
+Dialogue: 0,0:00:53.53,0:00:53.70,W,,0,0,0,,it's
+Dialogue: 0,0:00:53.70,0:00:54.13,W,,0,0,0,,a joke.
+Dialogue: 0,0:00:54.13,0:00:54.57,W,,0,0,0,,100
+Dialogue: 0,0:00:54.57,0:00:54.93,W,,0,0,0,,tons
+Dialogue: 0,0:00:54.93,0:00:55.13,W,,0,0,0,,are
+Dialogue: 0,0:00:55.13,0:00:55.47,W,,0,0,0,,still
+Dialogue: 0,0:00:55.47,0:00:55.97,W,,0,0,0,,{\c&H00FFD86A&}frozen.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.97,0:00:56.37,W,,0,0,0,,Calcutta
+Dialogue: 0,0:00:56.37,0:00:56.63,W,,0,0,0,,becomes
+Dialogue: 0,0:00:56.63,0:00:56.77,W,,0,0,0,,his
+Dialogue: 0,0:00:56.77,0:00:57.03,W,,0,0,0,,{\c&H0038C8FF&}richest{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.03,0:00:57.37,W,,0,0,0,,market,
+Dialogue: 0,0:00:57.37,0:00:57.73,W,,0,0,0,,and
+Dialogue: 0,0:00:57.73,0:00:58.10,W,,0,0,0,,Boston
+Dialogue: 0,0:00:58.10,0:00:58.47,W,,0,0,0,,calls
+Dialogue: 0,0:00:58.47,0:00:58.70,W,,0,0,0,,him
+Dialogue: 0,0:00:58.70,0:00:59.00,W,,0,0,0,,the
+Dialogue: 0,0:00:59.00,0:00:59.17,W,,0,0,0,,{\c&H00FFD86A&}Ice{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.17,0:00:59.60,W,,0,0,0,,{\c&H0038C8FF&}King.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.60,0:00:59.67,W,,0,0,0,,Turns
+Dialogue: 0,0:00:59.67,0:01:00.13,W,,0,0,0,,out,
+Dialogue: 0,0:01:00.13,0:01:00.17,W,,0,0,0,,the
+Dialogue: 0,0:01:00.17,0:01:00.37,W,,0,0,0,,secret
+Dialogue: 0,0:01:00.37,0:01:00.70,W,,0,0,0,,to selling
+Dialogue: 0,0:01:00.70,0:01:00.93,W,,0,0,0,,{\c&H00FFD86A&}ice{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.93,0:01:01.13,W,,0,0,0,,in the
+Dialogue: 0,0:01:01.13,0:01:01.50,W,,0,0,0,,tropics
+Dialogue: 0,0:01:01.50,0:01:01.77,W,,0,0,0,,was
+Dialogue: 0,0:01:01.77,0:01:02.53,W,,0,0,0,,a pile
+Dialogue: 0,0:01:02.53,0:01:02.93,W,,0,0,0,,of {\c&H0038C8FF&}free{\c&H00FFFFFF&}
+Dialogue: 0,0:01:02.93,0:01:03.43,W,,0,0,0,,sawdust.

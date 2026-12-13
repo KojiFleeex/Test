@@ -450,3 +450,33 @@ Regel: nach jeder Kamera-/DOF-Änderung die Probe laufen lassen (30 s, kein Rend
   Hufe/Tok, Whooshes, Stoff/Papier, Werkzeuge, Menge, Bahn, Pferde, Vögel, Sirup, Knarzen, Label-Pops, Zerstörung,
   Aufbau (Amboss-Klänge pro Wandplatte auf exakten Frames, Nieten-Ticks, Latch + Clunk + Chime beim Dach). `TIMINGS`-Dict
   oben in sound.py = alle animationsabhängigen Zeiten an einer Stelle.
+
+## 2026-12-13 (14) – Neues Short "How He Got Rich Selling Ice" (Frederic Tudor), komplett im Team gebaut
+Story `stories/ice.js` + Module `iceworld.js` / `icefx.js` / `icecast.js`, Vertrag `stories/ice_layout.js`, Ton `shorts/ice/`.
+Bewerter (frisch, je Runde neu): R1 Licht 7 / Schatten 6 / Farbe 7 / Terrain 6 / Tiefe 6 / Props 6 / Kamerafahrt 5 / Winkel 5 /
+Fluss 5 / Figuren 4 / Story 4 -> Final: 7/6/7/6/6/7/6/5/5/4/5 (Ziel 8 nicht erreicht; Hauptkritik: Miniatur kaum lesbar, Figuren
+  spielen zu wenig mit dem Körper, Rahmung schneidet Figuren an). lookcheck final 8/9 PASS (detail 4.25 vs 7.9 bleibt FAIL).
+motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
+- TEAM-WORKFLOW, der funktioniert hat: ZUERST ein gemeinsamer Vertrag (`ice_layout.js`: Brett-Grenzen, Regionen, Wasserweg,
+  SPOT-Koordinaten, SHOTS-Framefenster aus words.json, HERO/LOOP-Zeitleisten). Dann 4 Agenten PARALLEL auf getrennten Dateien
+  (Welt / Hero-Effekte / Figuren+Acting / Ton+Untertitel, je mit eigener Test-Story + Stills), danach EIN Integrator-Agent
+  (Story, Kamera, DOF, Licht, Render) und pro Runde ein FRISCHER Bewerter. Erste komplette Vorschau nach ~1,5 h.
+- Astra (ChatGPT Work): Regieplan sehr brauchbar (Eisblock als 2. Hauptfigur, ein Brett Winter links -> Tropen rechts,
+  Hero-Querschnitt, Loop). ACHTUNG Denkstufe: der Schieberegler im Modellmenü endete bei "Mittel" - die echte Liste
+  (Keinen..Max/Ultra/Ausdauernd) steht unter dem Composer, dort wählen.
+- Stimme gratis: Gemini TTS Algenib, Stil "brisk, upbeat ... quick pace" (ruhiger Stil = 90 s für 230 Wörter!), dann
+  `cut_gaps.py` 0.16 + atempo 1.05 -> 63.2 s. faster-whisper auf der GPU scheitert (cublas64_12.dll fehlt) -> CPU int8, medium.en.
+- KAMERA-BUG im camTrack (molasses): Kriech-Bewegung (arc + push) pro Segment, die am nächsten Key zurückspringt = Sprung an
+  JEDEM linearen Key. Fix in ice.js: Kriechen in den End-Key des Segments einbacken. In künftigen Storys von ice.js kopieren.
+- ÜBERGÄNGE: 14 Schal-Wipes (je 8 f deckend, auf Schlüsselwörtern) haben die Wertung gedrückt - sie verdecken das Bild zum Wort.
+  REGEL: max. 3 Objekt-Wipes (Hook, "Wait"-Reset, Loop), nie auf einem Schlüsselwort deckend, ≤6 f; sonst echte Flüge ≥30 f
+  mit Burst-Ease (3-f-Rampe), Bewegungsunschärfe in Flügen -60 %. Flüge <30 f über das Brett liest motion_profile als Schnitt.
+- Jede Zeile braucht ihr EIGENES Bild (Bewerter R1: "$4,500", "100 tons", "Ice King", "free sawdust" ohne Bild = Story 4/10);
+  Emotion muss zur Zeile passen (Grinsen bei "melts away" war falsch). Leere Makros (nur Bretter/Schnee) sofort raus.
+- Eis: MeshPhysicalMaterial transmission, ior 1.31, Rauheitskarte an den Kanten, Innenblasen opak (transparente verschwinden),
+  wirkt auf dunklem Holz dunkler (bricht den Untergrund). Sägemehl: flache halb gelockte Späne + feine Körner, sonst "Nudeln".
+- Sign-Pop mit scale 0 = degenerierte Matrix -> komplett weiße Frames. Pop bei k=0 mit scale 1e-4 statt 0.
+- Kamera durch Wände (Gefängnis-Flug) fiel erst dem Bewerter auf: vor dem Render jede Flugbahn gegen Region-Boxen prüfen.
+- Offen fürs nächste Mal: detail-Metrik (mehr Geometrie/Textur, weniger Weichzeichnung in Weiten), Gefängnis-Flug zu schnell,
+  Pappkarton im Kai-Vordergrund 1440-1500, Pferde-Shot mit viel Schnee im Vordergrund, Händler am Bildrand in Kalkutta,
+  Astra-Kritik der Vorschau (Video muss der Nutzer im ChatGPT-Fenster anhängen) noch nicht genutzt.
