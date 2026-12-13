@@ -46,6 +46,7 @@ export type KrogFlatProps = {
 	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll' | 'comb' | 'axe' | 'soap' | 'spear' | 'shield' | 'fox' | 'bowl' | 'rifle'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
 	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan' | 'slouch' | 'nemes';
 	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan' | 'digger' | 'pharaoh'; // spartan = red cloak, shaved head
+	seat?: string; // colour of the sit rock (e.g. wood for a stump)
 	dirt?: boolean; // mud smudges + stink lines + flies // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
@@ -331,6 +332,7 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 	hat,
 	costume,
 	dirt = false,
+	seat,
 }) => {
 	const clip = useId();
 	const RA = rightArm(right, sit);
@@ -610,7 +612,7 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 				{sit ? (
 					<g>
 						{/* big rock, ~1.5x torso width */}
-						<P d="M40,640 C24,560 110,500 230,496 C340,492 520,500 560,580 C584,630 540,680 420,684 L150,684 C80,682 50,668 40,640 Z" fill={F.rock} />
+						<P d="M40,640 C24,560 110,500 230,496 C340,492 520,500 560,580 C584,630 540,680 420,684 L150,684 C80,682 50,668 40,640 Z" fill={seat ?? F.rock} />
 						<Line d="M150,560 C180,548 214,548 236,556 M420,540 C446,536 470,544 482,556" w={4} c="#6F6A63" />
 						<g transform={`translate(0 ${bodyY}) rotate(${lean} 310 560)`}>{upper}</g>
 						{/* far leg hangs down the rock front */}

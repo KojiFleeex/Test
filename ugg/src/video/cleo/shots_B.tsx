@@ -268,12 +268,6 @@ const DeadChat: React.FC<{s?: number}> = ({s = 1}) => (
 	</Svg>
 );
 
-// pelt Krog rendered sitting on a wooden stump: KrogFlat's built-in sit rock gets wood colours for this one render
-const SetRock: React.FC<{c: string}> = ({c}) => {
-	F.rock = c;
-	return null;
-};
-
 // ---------------- shots ----------------
 export const SHOTS_B: Record<string, React.FC> = {
 	// "Proof three. Oxford University."
@@ -874,9 +868,7 @@ export const SHOTS_B: Record<string, React.FC> = {
 		return (
 			<BG>
 				<Pop x={1400} y={GROUND} at={0}><Tree w={560} /></Pop>
-				<SetRock c={WOOD} />
-				<Krog x={760} y={GROUND - 20} h={720} talk p={K({sit: true, mouth: 'grin'})} />
-				<SetRock c="#A19C95" />
+				<Krog x={760} y={GROUND - 20} h={720} talk p={K({sit: true, mouth: 'grin', seat: WOOD})} />
 				{/* roots + bark lines turn the seat into a stump */}
 				<Layer>
 					{(() => {
