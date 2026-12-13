@@ -6,6 +6,7 @@ import {BIG} from './fonts';
 import {Comb, Helmet} from './video/viking/props';
 import {Emu, Truck, Crate, Paper, Medal, LewisGun} from './video/emu/props';
 import {Broth, Reeds, Fox, Bread, Baby, Mountain, Shield} from './video/spartan/props';
+import {Pyramid, Phone, Mammoth, Timeline, Oxford, AztecTemple, Sphinx} from './video/cleo/props';
 
 const INK = '#1E1A17';
 const RED = '#C8202A';
@@ -408,5 +409,52 @@ export const ThumbEmuE: React.FC = () => (
 		<At x={620} y={1000} anchor="bottom"><div style={{transform: 'rotate(-6deg)'}}><Truck w={900} gun /></div></At>
 		<At x={1560} y={1030} anchor="bottom"><Emu w={560} pose="run" flip /></At>
 		{[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 1210, top: 640 + i * 70, width: 120 - i * 20, height: 12, borderRadius: 6, background: INK}} />)}
+	</AbsoluteFill>
+);
+
+// Cleo A: hero centre, pyramid left, phone right
+export const ThumbCleoA: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={210}>TIME IS FAKE</Big>
+		<At x={330} y={1060} anchor="bottom"><Pyramid w={600} /></At>
+		<Krog x={960} y={1330} h={1000} p={{eyes: 'wide', brow: 'raised', mouth: 'open', costume: 'pharaoh', hat: 'nemes', right: 'point', left: 'hang'}} />
+		<At x={1620} y={1000} anchor="bottom"><div style={{transform: 'rotate(8deg)'}}><Phone w={260} /></div></At>
+		<At x={1780} y={420}><Spark s={1.1} /></At>
+	</AbsoluteFill>
+);
+
+// Cleo B: mock numbers on the timeline
+export const ThumbCleoB: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={165}>CLOSER TO IPHONE</Big>
+		<At x={960} y={760}><Timeline w={1640} size={62} pins={[{x: 0, label: 'PYRAMID'}, {x: 0.55, label: 'CLEOPATRA', color: '#E8B923'}, {x: 1, label: 'IPHONE', color: '#2F5FA8'}]} gaps={[{a: 0, b: 1, label: '2,500 YRS'}, {a: 1, b: 2, label: '2,075 YRS', color: RED}]} /></At>
+		<At x={330} y={620} anchor="bottom"><Pyramid w={440} /></At>
+		<At x={1620} y={620} anchor="bottom"><Phone w={190} /></At>
+		<At x={1000} y={630} anchor="bottom"><Roman kind="cleopatra" h={360} mouth="o" eyes="wide" /></At>
+	</AbsoluteFill>
+);
+
+// Cleo C: mystery stamp - mammoth next to the pyramid
+export const ThumbCleoC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={160}>MAMMOTHS SAW IT</Big>
+		<At x={1330} y={1040} anchor="bottom"><Pyramid w={720} /></At>
+		<At x={560} y={1040} anchor="bottom"><Mammoth w={720} flip /></At>
+		<Stamp2 text="REAL" x={1640} y={360} size={150} />
+	</AbsoluteFill>
+);
+
+// Cleo D: two halves OLD | NEW (Oxford vs Aztec)
+export const ThumbCleoD: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#E3D9B8'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#CFE3DC'}} />
+		<Big x={480} y={130} size={200}>OLDER</Big>
+		<Big x={1440} y={130} size={200}>NEWER</Big>
+		<Txt x={480} y={300} size={120} color={RED}>1096</Txt>
+		<Txt x={1440} y={300} size={120} color={RED}>1325</Txt>
+		<At x={480} y={1040} anchor="bottom"><Oxford w={560} /></At>
+		<At x={1440} y={1040} anchor="bottom"><AztecTemple w={680} /></At>
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
 	</AbsoluteFill>
 );
