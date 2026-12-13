@@ -415,11 +415,11 @@ const Panel: React.FC<{x: number; w: number; children?: React.ReactNode}> = ({x,
 const Band: React.FC<{x0: number; y0: number; x1: number; y1: number; gap?: number; wob?: number; color?: string; w?: number}> = ({x0, y0, x1, y1, gap = 40, wob = 0, color = '#D9583F', w = 22}) => {
 	const mx = (x0 + x1) / 2;
 	const my = (y0 + y1) / 2;
-	const top = `M${x0},${y0 - gap / 2} Q${mx},${my - gap / 2 - wob} ${x1},${y1 - gap / 2}`;
-	const bot = `M${x0},${y0 + gap / 2} Q${mx},${my + gap / 2 + wob} ${x1},${y1 + gap / 2}`;
+	const g = gap / 2;
+	const loop = `M${x0},${y0 - g} Q${mx},${my - g - wob} ${x1},${y1 - g} A${g},${g} 0 0 1 ${x1},${y1 + g} Q${mx},${my + g + wob} ${x0},${y0 + g} A${g},${g} 0 0 1 ${x0},${y0 - g} Z`;
 	return (
 		<FullSvg>
-			{[top, bot].map((d, i) => (
+			{[loop].map((d, i) => (
 				<g key={i}>
 					<path d={d} fill="none" stroke={INK} strokeWidth={w + 12} />
 					<path d={d} fill="none" stroke={color} strokeWidth={w} />
@@ -455,7 +455,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 					{x: 1100, c: C_ROM, label: 'CLEOPATRA'},
 					{x: 1600, c: C_NOW, label: 'iPHONE'},
 				]} />
-				<Pop at={6} x={960} y={720} rot={rot}><div style={{fontFamily: BIG, fontSize: 300, color: RRED, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill', lineHeight: 1}}>?</div></Pop>
+				<Pop at={6} x={960} y={760} rot={rot}><div style={{fontFamily: BIG, fontSize: 420, color: RRED, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', lineHeight: 1}}>?</div></Pop>
 			</BG>
 		);
 	},
@@ -479,9 +479,9 @@ export const SHOTS_C: Record<string, React.FC> = {
 			<BG>
 				<Base x={960} y={1100}><Bucket w={1000} part="back" /></Base>
 				<div style={{position: 'absolute', inset: 0, filter: 'blur(5px)'}}>
-					<Base x={720} y={560} rot={-14 + wob}><Pyramid w={460} old /></Base>
-					<Base x={1230} y={560} rot={12 - wob}><Mammoth w={440} /></Base>
-					<Base x={980} y={520} rot={8}><Sword h={420} /></Base>
+					<Base x={700} y={420} rot={-14 + wob}><Pyramid w={460} old /></Base>
+					<Base x={1230} y={430} rot={12 - wob}><Mammoth w={440} /></Base>
+					<Base x={980} y={400} rot={8}><Sword h={340} /></Base>
 				</div>
 				<Base x={960} y={1100}><Bucket w={1000} part="front" label="ANCIENT" /></Base>
 			</BG>
@@ -509,8 +509,8 @@ export const SHOTS_C: Record<string, React.FC> = {
 		return (
 			<BG>
 				<Base x={bx} y={1070}><Bucket w={560} part="back" /></Base>
-				<Base x={bx - 90} y={780} rot={-12}><Pyramid w={300} /></Base>
-				<Base x={bx + 110} y={800 + sink} rot={14}><Mammoth w={320} /></Base>
+				<Base x={bx - 100} y={700} rot={-12}><Pyramid w={300} /></Base>
+				<Base x={bx + 110} y={720 + sink} rot={14}><Mammoth w={320} /></Base>
 				<Base x={bx} y={1070}><Bucket w={560} part="front" label="ANCIENT" /></Base>
 				<MedK x={620} talk p={{right: 'shrug', left: 'hang', mouth: 'smirk', eyes: 'side', brow: 'normal'}} />
 				<Base x={px + 10} y={py - 8} rot={20}><Phone w={110} /></Base>
@@ -519,11 +519,11 @@ export const SHOTS_C: Record<string, React.FC> = {
 	},
 	// "Egypt, mammoths, Romans, knights, all in the bucket."
 	t03_1: () => {
-		const tags: [string, string, number, number][] = [
-			['EGYPT', C_EGY, -34, 0],
-			['MAMMOTHS', C_MAM, -12, 8],
-			['ROMANS', C_ROM, 10, 16],
-			['KNIGHTS', C_KNI, 32, 24],
+		const tags: [string, string, number, number, number][] = [
+			['EGYPT', C_EGY, -45, 0, 480],
+			['MAMMOTHS', C_MAM, -18, 8, 470],
+			['ROMANS', C_ROM, 14, 16, 400],
+			['KNIGHTS', C_KNI, 40, 24, 520],
 		];
 		const bx = 470;
 		return (
@@ -531,8 +531,8 @@ export const SHOTS_C: Record<string, React.FC> = {
 				<T text="ONE BUCKET" y={110} size={120} />
 				<MiniLine x0={120} x1={1800} y={900} size={56} dots={[{x: 1660, c: C_NOW, label: 'NOW', up: false}]} />
 				<Base x={bx} y={900}><Bucket w={420} part="back" /></Base>
-				{tags.map(([l, c, rot, at]) => (
-					<Pop key={l} at={at} x={bx} y={860}><FlagPin label={l} color={c} rot={rot} len={330} size={48} /></Pop>
+				{tags.map(([l, c, rot, at, len]) => (
+					<Pop key={l} at={at} x={bx} y={880}><FlagPin label={l} color={c} rot={rot} len={len} size={48} /></Pop>
 				))}
 				<Base x={bx} y={900}><Bucket w={420} part="front" label="ANCIENT" /></Base>
 				<Word text="empty?" x={1140} y={820} size={60} color="#9A8F70" />
@@ -697,7 +697,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 					))}
 				</FullSvg>
 				<WideK x={420} h={600} talk p={{right: 'shrug', left: 'hang', mouth: 'o', eyes: 'wide', brow: 'raised', costume: 'toga'}} />
-				<Pop at={10} x={560} y={330}><Sym kind="sweat" s={0.5} /></Pop>
+				<Pop at={10} x={580} y={530}><Sym kind="sweat" s={0.5} /></Pop>
 			</BG>
 		);
 	},
@@ -782,13 +782,13 @@ export const SHOTS_C: Record<string, React.FC> = {
 			<BG>
 				<T text="RUBBER BAND" y={130} size={120} />
 				<div style={{position: 'absolute', left: -20, top: 520, width: 1960, height: 200, background: '#B5773E', border: `10px solid ${INK}`, boxSizing: 'border-box'}} />
-				<Band x0={190} y0={560} x1={1730} y1={560} gap={60} wob={wob} w={26} />
-				<Base x={190} y={640}><Peg h={140} /></Base>
-				<Base x={1730} y={640}><Peg h={140} /></Base>
+				<Band x0={190} y0={600} x1={1730} y1={600} gap={110} wob={wob} w={34} />
+				<Base x={190} y={690}><Peg h={150} /></Base>
+				<Base x={1730} y={690}><Peg h={150} /></Base>
 				<FullSvg>
 					{([[500, C_EGY], [760, C_MAM], [1120, C_ROM], [1460, C_KNI]] as const).map(([x, c], i) => {
 						const t = (x - 190) / 1540;
-						const y = 530 - 4 * t * (1 - t) * wob;
+						const y = 545 - 4 * t * (1 - t) * wob;
 						return <circle key={i} cx={x} cy={y} r={24} fill={c} stroke={INK} strokeWidth={6} />;
 					})}
 				</FullSvg>
@@ -884,14 +884,14 @@ export const SHOTS_C: Record<string, React.FC> = {
 		const kx = 820;
 		const [fx, fy] = kp(kx, 1560, 1500, 550, 70);
 		const [ax, ay] = kp(kx, 1560, 1500, 345, 128);
-		const tipX = ax + 130;
-		const tipY = ay + 10;
+		const tipX = ax + 175;
+		const tipY = ay + 30;
 		const len = Math.hypot(fx - tipX, fy - tipY);
 		const ang = (Math.atan2(fy - tipY, fx - tipX) * 180) / Math.PI;
 		return (
 			<BG>
 				<CloseK x={kx} p={{right: 'fistUp', left: 'hang', mouth: 'smirk', eyes: 'closed', brow: 'normal'}} />
-				<div style={{position: 'absolute', left: ax - 20, top: ay, transform: 'translate(-50%,-50%) rotate(-6deg)', fontFamily: BIG, fontSize: 120, color: RRED, lineHeight: 1}}>
+				<div style={{position: 'absolute', left: ax + 40, top: ay + 20, transform: 'translate(-50%,-50%) rotate(-6deg)', fontFamily: BIG, fontSize: 130, color: RRED, lineHeight: 1}}>
 					{f >= 2 ? 'A' : ''}{f >= 14 ? '+' : ''}
 				</div>
 				<div style={{position: 'absolute', left: tipX, top: tipY - 25, transform: `rotate(${ang}deg)`, transformOrigin: '0 25px'}}><Pencil len={len + 30} /></div>
@@ -930,7 +930,6 @@ export const SHOTS_C: Record<string, React.FC> = {
 				<Base x={1440} y={1000}><Tree w={330} /></Base>
 				<Word text="450M YEARS" x={470} y={660} size={64} color={C_KNI} />
 				<Word text="385M YEARS" x={1440} y={460} size={64} color={C_NOW} />
-				<Word text=">" x={960} y={700} size={120} big color={GOLD} />
 			</BG>
 		);
 	},
@@ -1025,7 +1024,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 			</FullSvg>
 			<At x={1500} y={160}><Tally n={3} s={0.6} /></At>
 			<Base x={960} y={1010}><Rug w={1100} /></Base>
-			<LyingK cx={960} floor={985} h={620} p={{right: 'hang', left: 'hang', mouth: 'flat', eyes: 'closed', brow: 'normal'}} />
+			<LyingK cx={960} floor={985} h={780} p={{right: 'hang', left: 'hang', mouth: 'flat', eyes: 'closed', brow: 'normal'}} />
 		</BG>
 	),
 	// KROG: "Krog count ceiling."
