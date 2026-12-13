@@ -190,8 +190,8 @@ export function buildOutdoor(scene, look, { bounds: [x0, x1, z0, z1], tableY = -
     group: g, mountains: mt, groundY: GY, table: tableG, hemi, haze: H.u.value,
     /** per frame (story.update): near plane proportional to the look distance. near 0.1 at 900 m gave 0.5 m depth
      *  steps -> molasses sheet / snow sheet / roads z-fought with the terrain ("buildings glitch" in the outro). */
-    update(f, camera, lookDist) {
-      const n = cl(lookDist * 0.015, 0.1, 25);
+    update(f, camera, lookDist, nearMax = 25) {   // nearMax: story cap for ultra-wide lens-close foreground shots
+      const n = Math.min(cl(lookDist * 0.015, 0.1, 25), nearMax);
       if (Math.abs(camera.near - n) > 1e-4 || camera.far !== 9000) { camera.near = n; camera.far = 9000; camera.updateProjectionMatrix(); }
     },
     /** after look.update (story.afterLook): scale shadow bias with the frustum size and snap the frustum centre to whole
@@ -211,9 +211,9 @@ export function buildOutdoor(scene, look, { bounds: [x0, x1, z0, z1], tableY = -
  *  Use instead of dioramaLook(L, false); keeps the story's sunAz/sunEl/sunI/exposure overrides unless `force`. */
 export function outdoorLook(L, { force = false } = {}) {
   const night = L.preset === "night";
-  const GR = { sat: 1.09, contrast: 1.08, lift: [0.02, 0.021, 0.034], gain: [1.0, 0.97, 0.92], warmHi: 0.22, coolLo: 0.09 };
+  const GR = { sat: 1.09, contrast: 1.08, lift: [0.016, 0.016, 0.021], gain: [1.0, 0.95, 0.86], warmHi: 0.32, coolLo: 0.09 };   // cam pass: warmer highlights (ref)
   const sky = night ? {} : {
-    skyTop: "#3a78d4", skyMid: "#7fb2e8", skyHor: "#c4dbee", ground: "#9aa36a",
+    skyTop: "#2a66cc", skyMid: "#4f8fe0", skyHor: "#94c3ef",   // ref: deeper blue sky ground: "#9aa36a",
     clouds: 0.5, cloudScale: 0.9, cloudLit: "#ffffff", cloudShade: "#a8b4c8", sunDisc: 1.0,
     sunColor: "#ffe2b8", envI: 0.85, hemiI: 0.0, bloom: { threshold: 1.0, intensity: 0.35 } };
   const base = { fogDensity: 0, godrays: 0, ...sky, grade: night ? { ...GR, gain: [0.92, 0.98, 1.1] } : GR };

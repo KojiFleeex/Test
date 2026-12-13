@@ -390,7 +390,7 @@ function signQuad(list, i, w, h, m) {   // plane (+Z facing) with atlas UVs for 
  * @returns { group, update(f, T, cam, sunDir), items }
  */
 export function buildStreetLife(world, o = {}) {
-  const { ter, floodH = () => 0, burst = 766, houses = [], scene = world, freezeUntil = 124, puppets = true } = o;
+  const { ter, floodH = () => 0, burst = 766, houses = [], scene = world, freezeUntil = 124, puppets = true, hookEnd = 108, hookT = 3.2 } = o;
   const calmAt = o.calm || ((f) => f >= 1734 && f < 1832);
   const heightAt = o.heightAt || ter?.heightAt || (() => 0);
   const OX = o.tank?.[0] ?? -10, OZ = o.tank?.[1] ?? 70;
@@ -613,15 +613,22 @@ export function buildStreetLife(world, o = {}) {
   const wingTri = (span, chord, col) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, chord * 0.6, 0, 0, -chord * 0.4, span, 0, -chord * 0.1, span * 0.55, 0, chord * 0.35, 0, 0, chord * 0.6, span, 0, -chord * 0.1], 3)); g.computeVertexNormals(); return new Kit().add(g, col).geo(); };
   const pigeonGroups = [[6, 48, 9], [21.5, 44, 6], [-20, 19.5, 7], [60, 95, 8], [-56, 42, 6], [36, 68.5, 5], [70, 130, 6], [-10, -24, 6]].map(([x, z, n], gi) => ({ x, z, n, gi, per: 8 + hash(gi + 3) * 6, off: hash(gi + 9) * 10, tA: arrival(x, z, 0.05) }));
   const pigeons = []; pigeonGroups.forEach((G) => { for (let i = 0; i < G.n; i++) pigeons.push({ G, ox: (hash(G.gi * 31 + i) - 0.5) * 3.2, oz: (hash(G.gi * 17 + i + 0.5) - 0.5) * 3.2, ph: hash(i * 13.7 + G.gi) * 6.28 }); });
-  // perched rows on a few roof ridges
-  houses.forEach((h, i) => { if (i % 7 !== 3) return; const ridge = (h.userData.height || 10) + 0.32; for (let j = 0; j < 4; j++) { const p = V(-2.4 + j * 0.55 + hash(i + j) * 0.2, ridge, 0).applyMatrix4(h.matrixWorld); pigeons.push({ perch: p, ry: h.rotation.y + (j % 2 ? 0.2 : -0.2) + PI / 2, ph: hash(i * 7 + j) * 6, G: { tA: Infinity, x: p.x, z: p.z, per: 1e9, off: 0 } }); } });
-  const pigScale = 1.2;
-  const IP = new THREE.InstancedMesh(pigG.geo(), VMAT, pigeons.length), IPw = new THREE.InstancedMesh(wingTri(0.38, 0.26, "#7a808a"), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), pigeons.length * 2);
-  const gulls = Array.from({ length: 16 }, (_, i) => { const c = i < 8 ? [60, 150] : i < 12 ? [-30, 130] : [-30, -50]; return { cx: c[0] + (hash(i + 70) - 0.5) * 30, cz: c[1] + (hash(i + 71) - 0.5) * 20, cy: 16 + hash(i + 72) * 16, r: 10 + hash(i + 73) * 16, w: (0.18 + hash(i + 74) * 0.12) * (i % 3 ? 1 : -1), ph: hash(i + 75) * 6.28 }; });
+  // perched rows on a few roof ridges: they preen and hop, now and then the whole row takes a lap round the block, and all scatter at the burst
+  houses.forEach((h, i) => { if (i % 7 !== 3) return; const ridge = (h.userData.height || 10) + 0.32; for (let j = 0; j < 4; j++) { const p = V(-2.4 + j * 0.55 + hash(i + j) * 0.2, ridge, 0).applyMatrix4(h.matrixWorld);
+    pigeons.push({ perch: p, ry: h.rotation.y + (j % 2 ? 0.2 : -0.2) + PI / 2, ph: hash(i * 7 + j) * 6, j, hi: i, rper: 17 + hash(i * 3 + 1) * 10, roff: hash(i * 5 + 2) * 40 - j * 0.22, rdir: hash(i + 0.37) > 0.5 ? 1 : -1, rR: 4.5 + hash(i + 0.61) * 2.5,
+      dl: 0.35 + Math.hypot(p.x - OX, p.z - OZ) / 70 + j * 0.13 + hash(i * 11 + j) * 0.2, G: { tA: Infinity, x: p.x, z: p.z, per: 1e9, off: 0 } }); } });
+  const pigScale = 1.3;
+  const IP = new THREE.InstancedMesh(pigG.geo(), VMAT, pigeons.length), IPw = new THREE.InstancedMesh(wingTri(0.42, 0.28, "#7a808a"), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), pigeons.length * 2);
+  IP.name = "birdsPigeon";
+  const gulls = Array.from({ length: 16 }, (_, i) => { const c = i < 8 ? [60, 150] : i < 12 ? [-30, 130] : [-30, -50]; return { cx: c[0] + (hash(i + 70) - 0.5) * 30, cz: c[1] + (hash(i + 71) - 0.5) * 20, cy: 16 + hash(i + 72) * 16, r: 10 + hash(i + 73) * 16, w: (0.2 + hash(i + 74) * 0.12) * (i % 3 ? 1 : -1), ph: hash(i + 75) * 6.28 }; });
   const gullG = new Kit(); gullG.sph(0.28, "#f2f2ee", [0, 0, 0, 0, 0, 0, 0.8, 0.75, 2.0], 8, 6); gullG.sph(0.17, "#f2f2ee", [0, 0.1, 0.5], 8, 6); gullG.add(new THREE.ConeGeometry(0.05, 0.2, 4), "#e8b030", [0, 0.08, 0.72, PI / 2]); gullG.box(0.3, 0.04, 0.35, "#d8d8d8", [0, 0, -0.6]);
-  const IG = new THREE.InstancedMesh(gullG.geo(), VMAT, gulls.length), IGw = new THREE.InstancedMesh(wingTri(1.5, 0.55, "#d8dadc"), IPw.material, gulls.length * 2);
-  for (const im of [IP, IPw, IG, IGw]) { im.frustumCulled = false; im.castShadow = true; root.add(im); }
-  // wing tips of the gulls: grey-black
+  const IG = new THREE.InstancedMesh(gullG.geo(), VMAT, gulls.length), IGw = new THREE.InstancedMesh(wingTri(1.5, 0.55, "#d8dadc"), IPw.material, gulls.length * 2); IG.name = "birdsGull";
+  // sky flocks: small pigeon flocks that wheel over the town, follow-the-leader on a wandering loop (always on the real bird clock)
+  const skyF = [{ cx: -10, cz: 66, R: 40, y: 31, w: 0.24, n: 7, ph: 0.4 }, { cx: 52, cz: 118, R: 30, y: 25, w: -0.27, n: 6, ph: 2.6 }, { cx: -48, cz: 8, R: 32, y: 28, w: 0.25, n: 5, ph: 4.4 }];
+  const sky = []; skyF.forEach((F, fi) => { for (let k = 0; k < F.n; k++) sky.push({ F, fi, k, lag: k * 0.3 * (0.8 + 0.4 * hash(fi * 9 + k)), lat: (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.9, dy: (hash(fi * 5 + k + 0.3) - 0.5) * 1.6, ph: hash(fi * 13 + k) * 6.28 }); });
+  const skyScale = 2.4;
+  const IF = new THREE.InstancedMesh(pigG.geo(), VMAT, sky.length), IFw = new THREE.InstancedMesh(wingTri(0.42, 0.28, "#6a707a"), IPw.material, sky.length * 2); IF.name = "birdsSky";
+  for (const im of [IP, IPw, IG, IGw, IF, IFw]) { im.frustumCulled = false; im.castShadow = true; root.add(im); }
   // ---------------------------------------------------------------- the dog
   const dog = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#8a5a30", roughness: 0.8 }), dk = new THREE.MeshStandardMaterial({ color: "#3a2618", roughness: 0.8 }), wt = new THREE.MeshStandardMaterial({ color: "#efe6d6", roughness: 0.8 });
     const add = (geo, mm, x, y, z, par = g, rx = 0, ry = 0, rz = 0) => { const o2 = new THREE.Mesh(geo, mm); o2.position.set(x, y, z); o2.rotation.set(rx, ry, rz); o2.castShadow = true; par.add(o2); return o2; };
@@ -655,7 +662,7 @@ export function buildStreetLife(world, o = {}) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), pv = new THREE.Vector3(), sc = new THREE.Vector3(), mW = new THREE.Matrix4(), mR = new THREE.Matrix4(), mS = new THREE.Matrix4();
   const setI = (im, i, x, y, z, rx, ry, rz, s, ord = "YXZ") => { e.set(rx, ry, rz, ord); q.setFromEuler(e); pv.set(x, y, z); sc.setScalar(s); m4.compose(pv, q, sc); im.setMatrixAt(i, m4); };
 
-  function update(f, T = -1, cam = null, sunDir = null) {
+  function update(f, T = -1, cam = null, sunDir = null, bird = null) {   // bird = {f: real frame, add: extra flood seconds} (story time remaps: birds keep flying)
     const calm = !(T > 0) || calmAt(f);
     const TT = calm ? -1 : T;
     const frozen = f < freezeUntil;
@@ -696,24 +703,65 @@ export function buildStreetLife(world, o = {}) {
       const size = s * (0.45 + 1.6 * u) * Math.min(1, u * 8) * (1 - sm(0.72, 1, u)), sp = size * 0.75;
       setI(ISM, i, x0 + pf.jx * sp, y0 + pf.jy * sp * 0.6, z0 + pf.jz * sp, u * 3 + pf.c, pf.k + pf.c, 0, size * (0.7 + 0.3 * (pf.c === 0 ? 1 : Math.abs(pf.jy) * 2))); }); ISM.instanceMatrix.needsUpdate = true;
 
+    // ---- birds (2026-12-13 bird pass). Bird clock tb = f/30 is NEVER frozen (the hook freezes the flood, not the sky);
+    // in the hook the fleeing pigeons get the real seconds added (hookAdd) and ease back with the rewind 108-124.
+    const tb = (bird ? bird.f : f) / 30, TTb = TT > 0 ? TT + (bird ? bird.add : 0) : TT, hookAdd = frozen && TTb > 0 ? (f < hookEnd ? f / 30 : (hookEnd / 30) * cl(TTb / hookT)) : 0;
+    const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    const orient = (fn, u, d = 0.05) => { const A = fn(u - d), B = fn(u), C = fn(u + d), y1 = Math.atan2(B[0] - A[0], B[2] - A[2]), y2 = Math.atan2(C[0] - B[0], C[2] - B[2]);
+      const dh = Math.hypot(C[0] - A[0], C[2] - A[2]), sp = Math.hypot(dh, C[1] - A[1]) / (2 * d);
+      return { P: B, yaw: dh > 1e-4 ? Math.atan2(C[0] - A[0], C[2] - A[2]) : 0, pitch: -0.7 * Math.atan2(C[1] - A[1], Math.max(dh, 1e-4)), bank: cl(-1.5 * wrapA(y2 - y1) / d, -0.9, 0.9), sp }; };
+    // wing: env 1 = flapping (hz, amplitude A), 0 = gliding (slight dihedral); bob lifts the body on the downstroke
+    const wingAt = (hz, ph, A, env, glide = 0.14) => { const phi = 2 * PI * hz * tb + ph, sn = Math.sin(phi);
+      return { w: lerp(glide + 0.04 * Math.sin(tb * 1.9 + ph), 0.3 + A * sn, env), sp: lerp(1, 0.8 + 0.2 * Math.max(sn, -0.2), env), bob: -env * Math.cos(phi) };
+    };
+    const pose = (im, imw, i, x, y, z, pitch, yaw, bank, s, wg, wy, fold = false) => {
+      setI(im, i, x, y, z, pitch, yaw, bank, s); mW.compose(pv.set(x, y + wy * s, z), q.setFromEuler(e.set(pitch, yaw, bank, "YXZ")), sc.setScalar(s));
+      for (const sd of [1, -1]) { mR.makeRotationZ(sd * (fold ? -1.35 : wg.w)); mS.makeScale(sd * (fold ? 0.55 : wg.sp), 1, fold ? 0.8 : 1); m4.multiplyMatrices(mW, mR.multiply(mS)); imw.setMatrixAt(i * 2 + (sd > 0 ? 0 : 1), m4); } };
+    const burstEnv = (u, ph, k = 1.6) => sm(-0.15, 0.25, Math.sin(u * k + ph));   // flap bursts between glides
+    const dbg = []; root.userData.birds = dbg;
     // ---- pigeons
-    pigeons.forEach((b, i) => { let x, y, z, yaw, pitch = 0, flap = 0, fly = false, s = pigScale;
-      const G = b.G, fleeT = TT > 0 ? TT - (G.tA - 0.4) : -1;
-      if (b.perch) { x = b.perch.x; y = b.perch.y; z = b.perch.z; yaw = b.ry + 0.3 * Math.sin(t * 0.7 + b.ph); pitch = 0.4 * Math.max(0, Math.sin(t * 1.3 + b.ph)) ** 6; }
-      else if (fleeT > 0) { const [ux, uz] = awayDir(G.x, G.z), d = fleeT * 7; x = G.x + b.ox + ux * d + Math.sin(b.ph) * fleeT * 2; z = G.z + b.oz + uz * d + Math.cos(b.ph) * fleeT * 2; y = gy(G.x, G.z) + Math.min(fleeT * 5, 16 + 4 * Math.sin(b.ph)); yaw = Math.atan2(ux, uz) + 0.3 * Math.sin(b.ph); fly = true; flap = Math.sin(t * 24 + b.ph); if (fleeT > 7) s = 0; }
-      else { const cyc = ((t + G.off) % G.per), fl = cyc < 2.6 && !frozen; const wx = 0.45 * Math.sin(t * 0.35 + b.ph), wz = 0.45 * Math.cos(t * 0.29 + b.ph * 1.3);
-        x = G.x + b.ox + wx; z = G.z + b.oz + wz; y = gy(x, z); yaw = Math.atan2(Math.cos(t * 0.35 + b.ph) * 0.35, -Math.sin(t * 0.29 + b.ph * 1.3) * 0.29) + 0.5 * Math.sin(t * 2 + b.ph);
-        pitch = 0.6 * Math.max(0, Math.sin(t * 3.1 + b.ph)) ** 4;
-        if (fl) { const e2 = cyc / 2.6, a = e2 * 2 * PI * (b.ph > 3 ? 1 : -1); x += Math.sin(a) * 3 * Math.sin(PI * e2); z += (1 - Math.cos(a)) * 1.5 * Math.sin(PI * e2); y += 3.2 * Math.sin(PI * e2); yaw = a + PI / 2; fly = true; flap = Math.sin(t * 22 + b.ph); pitch = 0; } }
-      setI(IP, i, x, y, z, pitch, yaw, 0, s);
-      mW.compose(pv.set(x, y + 0.24 * s, z), q.setFromEuler(e.set(0, yaw, 0, "YXZ")), sc.setScalar(s));
-      for (const sd of [1, -1]) { const fold = fly ? 0.9 * flap : -1.35; mR.makeRotationZ(sd * fold); mS.makeScale(sd * (fly ? 1 : 0.55), 1, fly ? 1 : 0.8); m4.multiplyMatrices(mW, mR.multiply(mS)); if (!fly && b.perch) m4.multiply(mS.makeScale(1, 1, 1)); IPw.setMatrixAt(i * 2 + (sd > 0 ? 0 : 1), m4); }
+    pigeons.forEach((b, i) => { const G = b.G, s = pigScale; let fl = null, env = 0, fold = true, x, y, z, yaw, pitch = 0;
+      if (b.perch) { const p = b.perch, fx = Math.sin(b.ry), fz = Math.cos(b.ry), nx = fz * b.rdir, nz = -fx * b.rdir;
+        const us = TTb > 0 ? (frozen ? Math.min(TTb - b.dl, 0.2 + 0.5 * hash(b.hi + b.j)) : TTb - b.dl) + hookAdd : -1, Ls = 12 + 2 * hash(b.hi), ur = (((tb + b.roff) % b.rper) + b.rper) % b.rper, Lr = 5.5;
+        let L = 0, R = 0, H = 0, u = -1;
+        if (us > 0 && us < Ls) { u = us; L = Ls; R = b.rR * 2.6; H = 10 + 3 * hash(b.hi + 1); }
+        else if (ur < Lr && !(us > -1 && us < Ls + 6)) { u = ur; L = Lr; R = b.rR; H = 3.8; }
+        if (u >= 0) { const path = (uu) => { const e3 = cl(uu / L), a = e3 * 2 * PI, h = Math.sin(PI * e3) ** 0.6;
+            return [p.x + (fx * Math.sin(a) + nx * (1 - Math.cos(a))) * R + b.j * 0.3 * h, p.y + H * h + 0.5 * h * Math.sin(uu * 2 + b.ph), p.z + (fz * Math.sin(a) + nz * (1 - Math.cos(a))) * R]; };
+          fl = orient(path, u); const e3 = u / L; env = Math.max(1 - sm(0.18, 0.32, e3), sm(0.84, 0.92, e3), burstEnv(tb, b.ph)); fold = false;
+          if (e3 > 0.9) fl.pitch -= 0.7 * sm(0.9, 1, e3);   // landing flare
+          if (e3 < 0.04 || e3 > 0.97) fl.yaw = lerp(b.ry, fl.yaw, sm(0, 0.04, Math.min(e3, 1 - e3))); }
+        else { x = p.x; z = p.z; yaw = b.ry + 0.3 * Math.sin(tb * 0.7 + b.ph); pitch = 0.5 * Math.max(0, Math.sin(tb * 1.3 + b.ph)) ** 6;
+          const hc = (tb * 0.31 + b.ph) % 1; y = p.y + (hc < 0.05 ? 0.18 * Math.sin(PI * hc / 0.05) : 0);
+          if (hc < 0.05) { fold = false; env = 1; } } }
+      else { const fb = TTb - (G.tA - 0.4), fleeT = TTb > 0 ? (frozen ? Math.min(fb, 0.3 + 0.6 * hash(b.ph + 7)) : fb) + hookAdd : -1;   // hook: everyone just took off at f=0
+        if (fleeT > 0) { const [ux, uz] = awayDir(G.x, G.z), h0 = Math.atan2(ux, uz) + 0.35 * Math.sin(b.ph * 2), Rt = (b.ph > 3 ? 1 : -1) * (26 + 14 * hash(b.ph)), x0 = G.x + b.ox, z0 = G.z + b.oz, y0 = gy(x0, z0);
+          const path = (uu) => { uu = Math.max(0, uu); const ss = 8.5 * (uu - 0.45 * (1 - Math.exp(-uu / 0.45))), a2 = h0 + ss / Rt;
+            return [x0 + Rt * (Math.cos(h0) - Math.cos(a2)), y0 + 15 * (1 - Math.exp(-uu / 1.3)) + 3 * hash(b.ph + 2) * sm(0.5, 3, uu) + 1.2 * Math.sin(uu * 0.9 + b.ph) * sm(1, 3, uu), z0 + Rt * (Math.sin(a2) - Math.sin(h0))]; };
+          fl = orient(path, fleeT); env = Math.max(1 - sm(1.6, 2.2, fleeT), burstEnv(tb, b.ph, 1.9)); fold = false; if (fleeT > 9.5) fl = { ...fl, gone: true }; }
+        else { const cyc = (((tb + G.off) % G.per) + G.per) % G.per, Lf = 3.0; const wx = 0.45 * Math.sin(tb * 0.35 + b.ph), wz = 0.45 * Math.cos(tb * 0.29 + b.ph * 1.3);
+          x = G.x + b.ox + wx; z = G.z + b.oz + wz; y = gy(x, z); yaw = Math.atan2(Math.cos(tb * 0.35 + b.ph) * 0.35, -Math.sin(tb * 0.29 + b.ph * 1.3) * 0.29) + 0.5 * Math.sin(tb * 2 + b.ph);
+          pitch = 0.7 * Math.max(0, Math.sin(tb * 3.1 + b.ph)) ** 4;   // pecking
+          const hc = (tb * 0.6 + b.ph * 0.37) % 1; if (hc < 0.07) y += 0.14 * Math.sin(PI * hc / 0.07);   // little hops
+          if (cyc < Lf) { const x1 = x, z1 = z, y1 = y, dir = b.ph > 3 ? 1 : -1, a0 = yaw;
+            const path = (uu) => { const e2 = cl(uu / Lf), a = e2 * 2 * PI * dir, h = Math.sin(PI * e2) ** 0.7; return [x1 + (Math.sin(a0) * Math.sin(a) + Math.cos(a0) * (1 - Math.cos(a)) * dir) * 2.8, y1 + 3.2 * h, z1 + (Math.cos(a0) * Math.sin(a) - Math.sin(a0) * (1 - Math.cos(a)) * dir) * 2.8]; };
+            fl = orient(path, cyc); const e2 = cyc / Lf; env = Math.max(1 - sm(0.3, 0.45, e2), sm(0.78, 0.88, e2)); fold = false; if (e2 > 0.88) fl.pitch -= 0.6 * sm(0.88, 1, e2); } } }
+      if (fl) { const wg = wingAt(7.5 + 0.8 * hash(i + 0.5), b.ph * 3, 1.05, env); x = fl.P[0]; y = fl.P[1] + 0.07 * s * wg.bob; z = fl.P[2];
+        pose(IP, IPw, i, x, y, z, fl.pitch, fl.yaw, fl.bank, fl.gone ? 0 : s, wg, 0.24); dbg.push(["pig", x, y, z, fl.gone ? 0 : 1]); }
+      else { const wg = env > 0 ? wingAt(8, b.ph, 0.6, 1) : null; pose(IP, IPw, i, x, y, z, pitch, yaw, 0, s, wg || { w: 0, sp: 1 }, 0.24, !wg); }
     }); IP.instanceMatrix.needsUpdate = IPw.instanceMatrix.needsUpdate = true;
-    gulls.forEach((g, i) => { const a = g.ph + t * g.w, x = g.cx + g.r * Math.cos(a), z = g.cz + g.r * Math.sin(a), y = g.cy + 1.5 * Math.sin(t * 0.4 + g.ph), yaw = Math.atan2(-Math.sin(a) * g.w, Math.cos(a) * g.w), bank = -Math.sign(g.w) * 0.35;
-      setI(IG, i, x, y, z, 0, yaw, bank, 1); mW.compose(pv.set(x, y, z), q.setFromEuler(e.set(0, yaw, bank, "YXZ")), sc.setScalar(1));
-      const cyc = (t * 0.5 + g.ph) % 3, flap = frozen ? 0.15 : cyc < 1.1 ? 0.65 * Math.sin(t * 9 + g.ph) : 0.12 + 0.05 * Math.sin(t * 2);
-      for (const sd of [1, -1]) { mR.makeRotationZ(sd * flap); mS.makeScale(sd, 1, 1); m4.multiplyMatrices(mW, mR.multiply(mS)); IGw.setMatrixAt(i * 2 + (sd > 0 ? 0 : 1), m4); } });
+    // ---- gulls: wandering circles over the harbour, a few strong flaps then long glides, banked into the turn
+    gulls.forEach((g, i) => { const path = (u) => { const a = g.ph + u * g.w, r = g.r * (1 + 0.22 * Math.sin(u * 0.23 + g.ph)); return [g.cx + r * Math.cos(a) + 5 * Math.sin(u * 0.11 + g.ph), g.cy + 2 * Math.sin(u * 0.4 + g.ph), g.cz + r * Math.sin(a)]; };
+      const fl = orient(path, tb, 0.15), env = sm(0.3, 0.6, Math.sin(tb * 0.85 + g.ph * 3)), wg = wingAt(4.2 + 0.5 * hash(i + 3), g.ph * 5, 0.7, env, 0.2);
+      pose(IG, IGw, i, fl.P[0], fl.P[1] + 0.12 * wg.bob, fl.P[2], fl.pitch * 0.5, fl.yaw, fl.bank * 0.8, 1.3, wg, 0); dbg.push(["gull", fl.P[0], fl.P[1], fl.P[2], 1]); });
     IG.instanceMatrix.needsUpdate = IGw.instanceMatrix.needsUpdate = true;
+    // ---- sky flocks: follow the leader along a wandering loop, everyone flaps in bursts (slightly out of sync), banks together
+    sky.forEach((o, i) => { const F = o.F, lead = (u) => { const a = F.ph + u * F.w, r = F.R * (1 + 0.3 * Math.sin(u * 0.17 + F.ph)); return [F.cx + r * Math.cos(a) + 9 * Math.sin(u * 0.09 + F.ph), F.y + 3 * Math.sin(u * 0.31 + F.ph), F.cz + 0.8 * r * Math.sin(a)]; };
+      const u = tb - o.lag, fl = orient(lead, u, 0.08), sx = Math.cos(fl.yaw), sz = -Math.sin(fl.yaw), jit = 0.35 * Math.sin(tb * 0.7 + o.ph);
+      const env = Math.max(burstEnv(u, F.ph + o.k * 0.15, 1.3), 0), wg = wingAt(7 + 0.6 * hash(i + 9), o.ph * 4, 1.0, env, 0.16);
+      const x = fl.P[0] + sx * (o.lat + jit), y = fl.P[1] + o.dy + 0.4 * Math.sin(tb * 0.9 + o.ph) + 0.1 * skyScale * wg.bob, z = fl.P[2] + sz * (o.lat + jit);
+      pose(IF, IFw, i, x, y, z, fl.pitch, fl.yaw, fl.bank, skyScale, wg, 0.24); dbg.push(["sky" + o.fi, x, y, z, 1]); });
+    IF.instanceMatrix.needsUpdate = IFw.instanceMatrix.needsUpdate = true;
 
     // ---- dog: trots along the south sidewalk, sniffs; bolts away from the wave
     { const per = 26, u = ((calm ? t : burst / 30) % per) / per, pp2 = u < 0.5 ? u * 2 : 2 - u * 2, x0 = lerp(36, 64, sm(0, 1, pp2)), dir = u < 0.5 ? 1 : -1;

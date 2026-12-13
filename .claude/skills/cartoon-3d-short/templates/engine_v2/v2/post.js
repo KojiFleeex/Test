@@ -17,6 +17,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   c = mix(vec3(l), c, uSat);                                     // saturation around luma
   c = (c - 0.5) * uContrast + 0.5;                               // contrast around mid grey
+  c = max(c, inputColor.rgb * 0.45);                             // soft toe: dark browns keep their hue (no clip to pure red -> lift turned molasses mauve)
   c = c * uGain + uLift * (1.0 - c);                             // lift (shadows) / gain (highlights)
   float hi = smoothstep(0.45, 0.95, l), lo = 1.0 - smoothstep(0.05, 0.5, l);
   c += uWarmHi * hi * vec3(0.10, 0.03, -0.08);                   // warm highlights
@@ -128,6 +129,7 @@ export function makePost(renderer, scene, camera, look, w, h, o = {}) {
     composer, ao, dof, mb, bloom, rays, grade, tone, vig, sunMesh,
     /** per frame. focus: world distance (m) to focus on, cInf: bokeh scale (0 = sharp). prevVP: viewProj at f-1. */
     update({ focus = 10, range = 6, bokeh = 0, prevVP = null, mb: mbs } = {}) {
+      dof.cocMaterial.uniforms.cameraNear.value = camera.near; dof.cocMaterial.uniforms.cameraFar.value = camera.far;   // near/far change per frame (story near-plane fit): stale values decoded the depth wrong -> whole frame blurred
       dof.cocMaterial.worldFocusDistance = focus;
       dof.cocMaterial.worldFocusRange = range;
       dof.bokehScale = bokeh;

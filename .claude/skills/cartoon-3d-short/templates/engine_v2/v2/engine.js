@@ -27,7 +27,8 @@ export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4
   const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 6000);
   const first = story.lookAt ? null : preset;
   const look = new Look(renderer, preset ?? "day").attach(scene);
-  const ctx = { THREE, scene, camera, renderer, look, w, h };
+  const overlay = new THREE.Scene();   // drawn AFTER post: labels/plaques never get DOF or motion blur
+  const ctx = { THREE, scene, camera, renderer, look, w, h, overlay };
   const S = await story.build(ctx);
   const post = makePost(renderer, scene, camera, look, w, h, { msaa });
   if (S.post) S.post(post, ctx);                 // opt-in: story adds its own post passes (sunfx.js flare)
@@ -54,6 +55,7 @@ export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4
     const d = S.dofAt ? S.dofAt(f) : { focus: 10, range: 6, bokeh: 0 };
     post.update({ ...d, prevVP: f > 0 ? vpAt(S.rig, f - 1, camera) : null, mb: S.mbAt ? S.mbAt(f) : 0.5 });
     post.render();
+    if (overlay.children.length) { const ac = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(null); renderer.render(overlay, camera); renderer.autoClear = ac; }
   }
   return { renderFrame, frames: story.frames, renderer, scene, camera, look, post };
 }

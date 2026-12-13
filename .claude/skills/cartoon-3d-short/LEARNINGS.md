@@ -382,3 +382,71 @@ den Referenzen", "richtige Close-ups, wenn der Narrator kurz etwas erklärt". Be
   ≤0.25, kein clearcoat; Füllung kräftig + emissive (oder MeshBasic).
 - Schrift auf runden Objekten: nur EIN Wort und so drehen (`tankSkin({wordU})`), dass der Bildrand nur das Ende abschneidet
   ("MOLASS"), nie den Anfang ("ASSES"!). Mit 4 wordU-Werten an den Tank-Frames testen.
+
+## 2026-12-13 (11) – Molasses v4: Referenz-Vergleich "Second Draw" (30 fps, 4 Analyse- + 4 Umbau-Agents)
+Nutzer: Figuren der Referenz "richtig lebendig, flüssig, viele gute Mimiken", Kamera mit "0.5"-Weitwinkel bei Figuren im
+Vordergrund, Hintergrund geblurrt, Fokus-Wechsel in derselben Szene, Slomo auf Kugel-Effekten; bei uns stand die Waage auf
+der Tischkante. Gemessen (Referenz vs. unser v3): Gesicht lesbar 70 % vs 18 % der Zeit, Figur ≥20 % Bildhöhe 85 % vs 27 %,
+starker DOF 33 % vs 9 %, Ultra-Weitwinkel (vFOV ≥80) 18 % vs 0 %, Tele-CUs (vFOV ≤36) 2 % vs 25 %, mittlere Frame-Differenz
+9 vs 17 (wir zu unruhig), Sättigung .44 vs .32, Himmel-Sättigung .65 vs .28.
+- TISCH: `buildOutdoor` ohne `table`-Option = Default-Tischplatte; Waage (BX 300) lag zu 3/4 über der Kante. Fix:
+  `table: [DX0-85, 380, DZ0-80, DZ1+155]`. REGEL: alle Tisch-Requisiten gegen die Tischmaße prüfen (Box3 vs table).
+- FIGUREN (`stick3d.js` v10, API kompatibel): Ringaugen mit Pupillen + Glanzpunkt, Lid, Augen x/spiral/dot, Zähne,
+  Schweiß-Pop/-Ring, Ader; `faces`-Zeitleiste (Mimik POPPT auf dem Frame, Körper federt ~6 f, 2 f Squint vor Schock,
+  Zwangs-Blinzeln), `beats` (Nicken/Handschlag auf betonten Wörtern), `faceCam`, `lookCam`/`look`, Gummi-Arme mit
+  Nachschwingen, echtes Gehen, Pose→HALT→schnelle Feder (zustandslose Feder `spr`, ζ .45, 2.6 Hz) statt Sinus-Drift.
+  Mützen höher, damit Brauen sichtbar sind. Mimikwechsel alle 0.8-1.5 s, Zuhörer reagieren mit.
+- KAMERA: 4 Ultra-Weitwinkel-Shots vFOV 100 ganz tief neben der Figur (near plane ≤0.05 in diesen Fenstern), Character-
+  CUs vFOV 45-55 und näher ran statt Tele, `CHR`-Fenster = Hintergrund weich bei jedem Figuren-Shot, 3 Rack-Focus-Two-Shots
+  (11 f s5, landet auf dem Wort), ruhigere Drift (.8°), Motion Blur .22 Basis, max .38 + Streifenlänge ≤1.3°/f (.8 =
+  unlesbare Schlieren).
+- SLOMO als reiner Time-Remap `SF(f)`: Welt läuft auf SF, Kamera/DOF/Labels/Stimme auf echtem f; Abbremsen auf .2x, Freeze
+  15 f, danach unauffälliges Aufholen (1.3x vorher, 1.55x in einer Kranfahrt), damit SF(938)=938 und die Stimme synchron
+  bleibt. Gesichter/Beats per `W(sf)=SF(sf)/30` umrechnen. Ton: Reverse-Whoosh in den Freeze, Lowpass auf Musik/Atmo,
+  Herzschlag, Whoosh + Knall beim Weiterlaufen.
+- FARBE: Ursache des "Mauve/Ketchup"-Sirups war post.js (Kontrast clippte dunkles Braun -> Rot, Blau-Lift -> Mauve). Weicher
+  Toe in post.js; Sirup #423a14 / Emissive #322c0c, sat 1.38, Himmel #2a66cc/#4f8fe0/#94c3ef.
+- MAKRO-DOF-FALLE: ein CUF-Fenster mit kleinem Band auf einer 11-Einheiten-Figur machte den ganzen Shot unscharf (auch mit
+  head-Anker) -> Fenster entfernt. Immer ein Still mit und ohne Fenster vergleichen.
+- Untertitel: Segoe UI Black, H*0.05, Kontur fs*.12, bleiben bis zum nächsten Wort stehen. Mix -14 LUFS, Stimme +2 dB,
+  SFX-Hochpass 45 Hz, Musik bleibt 16 LU unter der Stimme (Nutzerwunsch leise).
+- Offen: Gesichter in Totalen zu klein (Thermometer-Reiter, Kind am Tank von hinten), Court-Anwalt halb angeschnitten,
+  Pinsel-Shot ~10 f brauner Tank, Cross-Dissolves + Farbdramaturgie (golden/sunset) nicht gemacht; Skript-Tipps der Analyse
+  (Hook ohne "In 1919", Fragestellung früher, 2. Person) nicht umgesetzt (Stimme unverändert).
+
+## 2026-12-13 (12) – v5: Text + Figuren falsch geblurrt, Blur-Timing (Nutzer zu v4)
+Gemessen statt geschätzt: Probe (`scratchpad/blur/probe.cjs`-Muster: pro Frame rig+update+dofAt, Kopf jeder Figur per
+`anchor("head")` in View-Tiefe, CoC wie im postprocessing-Shader) -> v4 hatte 628 Frames, in denen ALLE großen Figuren
+unscharf waren. Ursachen + Fixes (alle im Engine-Kern, gelten für jede Story):
+1. postprocessing `DepthOfFieldEffect` übernimmt camera.near/far NUR im Konstruktor. Unsere Storys ändern near pro Frame
+   (Near-Plane-Fit 0.05..25) -> Tiefe falsch dekodiert -> ganze Frames im Blur. Fix `post.js` update(): cocMaterial
+   uniforms cameraNear/cameraFar jedes Frame setzen (nicht copyCameraSettings: das setzt needsUpdate).
+2. Labels (Sprites, depthWrite/depthTest false) bekamen Tiefe + Blur + Motion Blur des Hintergrunds. Fix: `engine.js`
+   `ctx.overlay` = eigene Szene, wird NACH dem Post gerendert; Story-Labels dorthin (`LAY.add`). Labels nie mehr unscharf.
+3. Fokus auf festen Koordinaten verfehlt bewegte Figuren. Fix (molasses.js `out.dofAt`-Wrapper): Charakter-Shots fokussieren
+   den Kopf der größten Figur im Bild; Zweierszenen: alle dominanten Figuren in der Schärfezone; Rack/Prop-CUs rasten auf
+   einen Kopf ein, wenn der Fokus ruht und ein Kopf in der Nähe ist.
+4. Postprocessing-CoC hat KEINE scharfe Zone (smoothstep(0, range)) -> CoC-Shader gepatcht auf smoothstep(0.4R, R);
+   range nie < 3x near (sonst negativer focusRange = Shader-Müll, alles unscharf).
+5. Blur-Nachlauf: Charakter-Fenster ohne Figur im Bild -> bokeh 0; CU-Fenster, deren Ziel das Bild verlassen hat -> bokeh 0.
+6. Motion Blur verschmierte Figuren direkt vor der Linse: mb skaliert mit der größten Figur (×0.25 ab 50 % Bildhöhe).
+Ergebnis: 628 -> 149 Frames mit unscharfer Hauptfigur, Rest = gewollte Racks (Ziel scharf erst auf dem Wort) + Prop-Makros.
+Regel: nach jeder Kamera-/DOF-Änderung die Probe laufen lassen (30 s, kein Rendern) statt nach Augenmaß.
+
+## 2026-12-13 (13) – v6: Rücklauf-Intro, Vögel, echte SFX (Nutzer: "Anfang cool, aber Animation schlecht")
+- REWIND (molasses.js `REW`/`WF`/`Thook`, `tankPanels`, `molUpdate`, Kamera-Spline `HR`): Hook = Welt bei Story 862
+  (T 3.2 s) eingefroren; dann Band-Stopp-Ruckler (82-91), Rückfluss s5 (86-120), ruhiges Rückwärts beim Tank-Aufbau,
+  schneller Rücklauf des Morgens wenn die Kamera weg ist. Alles, was an T hängt, läuft automatisch rückwärts (Leute stehen
+  auf, Fässer/Trümmer fliegen zurück). 12 Wandplatten fliegen auf eigenen Bögen heim (Hopser, Drehung, 6 % Überschwinger,
+  Wackler), Dach hebt ab, dreht sich, landet mit Bounce (136), Farbe pellt hoch. Overlay-Akzent: leichte Scanlines + "◀◀".
+  REGEL: Rücklauf/Rewind nie unter ~45 Frames, Aufbau gestaffelt (hinten -> vorne), Ziel-Objekt groß im Bild beim Aufbau.
+- VÖGEL (`streetlife1919.js`): Ursache = Vögel liefen auf der eingefrorenen Hook-/Flutzeit. Eigene Vogeluhr:
+  `LIFE.update(f, T, cm, sd, {f: echtes f, add: Extra-Flutsekunden})` -> fliegen im Hook in Echtzeit weg und im Rücklauf
+  rückwärts heim. Flügelschlag 7-8 Hz Tauben / 4.5 Hz Möwen mit großer Amplitude, Gleiten, Querneigung in Kurven,
+  Schwärme, Auffliegen bei der Welle. REGEL: jede Animation, die in einer Zeitlupe/Freeze/Rewind weiterleben soll, braucht
+  eine eigene Echtzeit-Uhr.
+- SFX (`shorts/molasses/sound.py` + `sfxlib.py`): ~490 echte Samples von Openverse (nur CC0/CC BY, `sfx_dl/CREDITS.md`),
+  jedes gereinigt (HP/LP, Gate, Trim), SFX-Bus komprimiert + per Voice-Sidechain ≥6 dB unter der Stimme. Kategorien: Schritte/
+  Hufe/Tok, Whooshes, Stoff/Papier, Werkzeuge, Menge, Bahn, Pferde, Vögel, Sirup, Knarzen, Label-Pops, Zerstörung,
+  Aufbau (Amboss-Klänge pro Wandplatte auf exakten Frames, Nieten-Ticks, Latch + Clunk + Chime beim Dach). `TIMINGS`-Dict
+  oben in sound.py = alle animationsabhängigen Zeiten an einer Stelle.

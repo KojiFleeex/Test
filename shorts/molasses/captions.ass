@@ -1,0 +1,211 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Segoe UI Black,64,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,8,3,2,60,60,365,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.94,W,,0,0,0,,In 1919,
+Dialogue: 0,0:00:00.94,0:00:01.28,W,,0,0,0,,a wave
+Dialogue: 0,0:00:01.28,0:00:01.88,W,,0,0,0,,of syrup
+Dialogue: 0,0:00:01.88,0:00:02.28,W,,0,0,0,,hit
+Dialogue: 0,0:00:02.28,0:00:02.88,W,,0,0,0,,Boston,
+Dialogue: 0,0:00:02.88,0:00:03.00,W,,0,0,0,,and
+Dialogue: 0,0:00:03.00,0:00:03.28,W,,0,0,0,,it killed
+Dialogue: 0,0:00:03.28,0:00:04.30,W,,0,0,0,,21 people.
+Dialogue: 0,0:00:04.30,0:00:04.38,W,,0,0,0,,It's
+Dialogue: 0,0:00:04.38,0:00:04.76,W,,0,0,0,,a mild
+Dialogue: 0,0:00:04.76,0:00:05.24,W,,0,0,0,,January
+Dialogue: 0,0:00:05.24,0:00:05.82,W,,0,0,0,,lunchtime
+Dialogue: 0,0:00:05.82,0:00:06.08,W,,0,0,0,,in the
+Dialogue: 0,0:00:06.08,0:00:06.40,W,,0,0,0,,crowded
+Dialogue: 0,0:00:06.40,0:00:06.60,W,,0,0,0,,North
+Dialogue: 0,0:00:06.60,0:00:07.08,W,,0,0,0,,End,
+Dialogue: 0,0:00:07.08,0:00:07.38,W,,0,0,0,,beside
+Dialogue: 0,0:00:07.38,0:00:07.80,W,,0,0,0,,a giant
+Dialogue: 0,0:00:07.80,0:00:08.06,W,,0,0,0,,steel
+Dialogue: 0,0:00:08.06,0:00:08.62,W,,0,0,0,,tank.
+Dialogue: 0,0:00:08.62,0:00:08.72,W,,0,0,0,,The
+Dialogue: 0,0:00:08.72,0:00:08.86,W,,0,0,0,,tank
+Dialogue: 0,0:00:08.86,0:00:09.38,W,,0,0,0,,is 50
+Dialogue: 0,0:00:09.38,0:00:09.60,W,,0,0,0,,feet
+Dialogue: 0,0:00:09.60,0:00:09.90,W,,0,0,0,,tall
+Dialogue: 0,0:00:09.90,0:00:10.18,W,,0,0,0,,and
+Dialogue: 0,0:00:10.18,0:00:10.38,W,,0,0,0,,holds
+Dialogue: 0,0:00:10.38,0:00:10.66,W,,0,0,0,,over
+Dialogue: 0,0:00:10.66,0:00:10.88,W,,0,0,0,,two
+Dialogue: 0,0:00:10.88,0:00:11.26,W,,0,0,0,,million
+Dialogue: 0,0:00:11.26,0:00:11.68,W,,0,0,0,,gallons
+Dialogue: 0,0:00:11.68,0:00:12.54,W,,0,0,0,,of molasses.
+Dialogue: 0,0:00:12.54,0:00:13.18,W,,0,0,0,,It leaks,
+Dialogue: 0,0:00:13.18,0:00:13.28,W,,0,0,0,,and
+Dialogue: 0,0:00:13.28,0:00:13.46,W,,0,0,0,,a kid
+Dialogue: 0,0:00:13.46,0:00:13.82,W,,0,0,0,,scrapes
+Dialogue: 0,0:00:13.82,0:00:13.94,W,,0,0,0,,the
+Dialogue: 0,0:00:13.94,0:00:14.10,W,,0,0,0,,drips
+Dialogue: 0,0:00:14.10,0:00:14.26,W,,0,0,0,,off
+Dialogue: 0,0:00:14.26,0:00:14.42,W,,0,0,0,,with
+Dialogue: 0,0:00:14.42,0:00:14.54,W,,0,0,0,,the
+Dialogue: 0,0:00:14.54,0:00:15.00,W,,0,0,0,,stick.
+Dialogue: 0,0:00:15.00,0:00:15.08,W,,0,0,0,,The
+Dialogue: 0,0:00:15.08,0:00:15.42,W,,0,0,0,,company's
+Dialogue: 0,0:00:15.42,0:00:15.54,W,,0,0,0,,fix
+Dialogue: 0,0:00:15.54,0:00:16.20,W,,0,0,0,,is simple.
+Dialogue: 0,0:00:16.20,0:00:16.54,W,,0,0,0,,It paints
+Dialogue: 0,0:00:16.54,0:00:16.70,W,,0,0,0,,the
+Dialogue: 0,0:00:16.70,0:00:16.92,W,,0,0,0,,tank
+Dialogue: 0,0:00:16.92,0:00:17.46,W,,0,0,0,,brown.
+Dialogue: 0,0:00:17.46,0:00:17.54,W,,0,0,0,,The
+Dialogue: 0,0:00:17.54,0:00:17.64,W,,0,0,0,,man
+Dialogue: 0,0:00:17.64,0:00:17.92,W,,0,0,0,,in charge
+Dialogue: 0,0:00:17.92,0:00:18.32,W,,0,0,0,,is the
+Dialogue: 0,0:00:18.32,0:00:18.90,W,,0,0,0,,treasurer,
+Dialogue: 0,0:00:18.90,0:00:19.02,W,,0,0,0,,not
+Dialogue: 0,0:00:19.02,0:00:19.72,W,,0,0,0,,an engineer,
+Dialogue: 0,0:00:19.72,0:00:19.90,W,,0,0,0,,and
+Dialogue: 0,0:00:19.90,0:00:20.28,W,,0,0,0,,he skips
+Dialogue: 0,0:00:20.28,0:00:20.44,W,,0,0,0,,the
+Dialogue: 0,0:00:20.44,0:00:20.66,W,,0,0,0,,basic
+Dialogue: 0,0:00:20.66,0:00:21.52,W,,0,0,0,,tests.
+Dialogue: 0,0:00:21.52,0:00:21.68,W,,0,0,0,,Then
+Dialogue: 0,0:00:21.68,0:00:22.06,W,,0,0,0,,a deep
+Dialogue: 0,0:00:22.06,0:00:22.32,W,,0,0,0,,freeze
+Dialogue: 0,0:00:22.32,0:00:22.82,W,,0,0,0,,breaks,
+Dialogue: 0,0:00:22.82,0:00:22.92,W,,0,0,0,,and
+Dialogue: 0,0:00:22.92,0:00:23.00,W,,0,0,0,,the
+Dialogue: 0,0:00:23.00,0:00:23.16,W,,0,0,0,,air
+Dialogue: 0,0:00:23.16,0:00:23.40,W,,0,0,0,,jumps
+Dialogue: 0,0:00:23.40,0:00:23.94,W,,0,0,0,,to 41
+Dialogue: 0,0:00:23.94,0:00:24.58,W,,0,0,0,,degrees.
+Dialogue: 0,0:00:24.58,0:00:25.36,W,,0,0,0,,At 12:30,
+Dialogue: 0,0:00:25.36,0:00:25.46,W,,0,0,0,,the
+Dialogue: 0,0:00:25.46,0:00:25.64,W,,0,0,0,,tank
+Dialogue: 0,0:00:25.64,0:00:26.16,W,,0,0,0,,bursts.
+Dialogue: 0,0:00:26.16,0:00:26.48,W,,0,0,0,,A wall
+Dialogue: 0,0:00:26.48,0:00:27.04,W,,0,0,0,,of molasses
+Dialogue: 0,0:00:27.04,0:00:27.36,W,,0,0,0,,about
+Dialogue: 0,0:00:27.36,0:00:28.08,W,,0,0,0,,25 feet
+Dialogue: 0,0:00:28.08,0:00:28.48,W,,0,0,0,,high
+Dialogue: 0,0:00:28.48,0:00:29.00,W,,0,0,0,,charges
+Dialogue: 0,0:00:29.00,0:00:29.32,W,,0,0,0,,down
+Dialogue: 0,0:00:29.32,0:00:29.48,W,,0,0,0,,the
+Dialogue: 0,0:00:29.48,0:00:29.66,W,,0,0,0,,street
+Dialogue: 0,0:00:29.66,0:00:30.40,W,,0,0,0,,at 35
+Dialogue: 0,0:00:30.40,0:00:30.64,W,,0,0,0,,miles
+Dialogue: 0,0:00:30.64,0:00:31.42,W,,0,0,0,,an hour.
+Dialogue: 0,0:00:31.42,0:00:31.72,W,,0,0,0,,It cracks
+Dialogue: 0,0:00:31.72,0:00:31.90,W,,0,0,0,,the
+Dialogue: 0,0:00:31.90,0:00:32.22,W,,0,0,0,,elevated
+Dialogue: 0,0:00:32.22,0:00:32.80,W,,0,0,0,,railway,
+Dialogue: 0,0:00:32.80,0:00:33.06,W,,0,0,0,,wrecks
+Dialogue: 0,0:00:33.06,0:00:33.98,W,,0,0,0,,a firehouse,
+Dialogue: 0,0:00:33.98,0:00:34.06,W,,0,0,0,,and
+Dialogue: 0,0:00:34.06,0:00:34.38,W,,0,0,0,,sweeps
+Dialogue: 0,0:00:34.38,0:00:34.64,W,,0,0,0,,away
+Dialogue: 0,0:00:34.64,0:00:35.24,W,,0,0,0,,horses.
+Dialogue: 0,0:00:35.24,0:00:35.62,W,,0,0,0,,Wait,
+Dialogue: 0,0:00:35.62,0:00:35.74,W,,0,0,0,,how
+Dialogue: 0,0:00:35.74,0:00:35.92,W,,0,0,0,,can
+Dialogue: 0,0:00:35.92,0:00:36.40,W,,0,0,0,,syrup
+Dialogue: 0,0:00:36.40,0:00:36.78,W,,0,0,0,,hit
+Dialogue: 0,0:00:36.78,0:00:37.02,W,,0,0,0,,that
+Dialogue: 0,0:00:37.02,0:00:37.82,W,,0,0,0,,hard?
+Dialogue: 0,0:00:37.82,0:00:37.90,W,,0,0,0,,You
+Dialogue: 0,0:00:37.90,0:00:38.22,W,,0,0,0,,see,
+Dialogue: 0,0:00:38.22,0:00:38.42,W,,0,0,0,,molasses
+Dialogue: 0,0:00:38.42,0:00:38.92,W,,0,0,0,,is almost
+Dialogue: 0,0:00:38.92,0:00:39.32,W,,0,0,0,,half
+Dialogue: 0,0:00:39.32,0:00:39.66,W,,0,0,0,,again
+Dialogue: 0,0:00:39.66,0:00:40.06,W,,0,0,0,,as heavy
+Dialogue: 0,0:00:40.06,0:00:40.78,W,,0,0,0,,as water.
+Dialogue: 0,0:00:40.78,0:00:40.94,W,,0,0,0,,That's
+Dialogue: 0,0:00:40.94,0:00:41.10,W,,0,0,0,,over
+Dialogue: 0,0:00:41.10,0:00:41.88,W,,0,0,0,,10,000
+Dialogue: 0,0:00:41.88,0:00:42.18,W,,0,0,0,,tons
+Dialogue: 0,0:00:42.18,0:00:42.40,W,,0,0,0,,let
+Dialogue: 0,0:00:42.40,0:00:42.56,W,,0,0,0,,loose
+Dialogue: 0,0:00:42.56,0:00:43.20,W,,0,0,0,,at once,
+Dialogue: 0,0:00:43.20,0:00:43.32,W,,0,0,0,,and
+Dialogue: 0,0:00:43.32,0:00:43.78,W,,0,0,0,,it thickens
+Dialogue: 0,0:00:43.78,0:00:44.04,W,,0,0,0,,as it
+Dialogue: 0,0:00:44.04,0:00:44.56,W,,0,0,0,,cools,
+Dialogue: 0,0:00:44.56,0:00:44.64,W,,0,0,0,,like
+Dialogue: 0,0:00:44.64,0:00:44.88,W,,0,0,0,,honey
+Dialogue: 0,0:00:44.88,0:00:45.20,W,,0,0,0,,straight
+Dialogue: 0,0:00:45.20,0:00:45.36,W,,0,0,0,,from
+Dialogue: 0,0:00:45.36,0:00:45.50,W,,0,0,0,,the
+Dialogue: 0,0:00:45.50,0:00:45.92,W,,0,0,0,,fridge.
+Dialogue: 0,0:00:45.92,0:00:46.14,W,,0,0,0,,So the
+Dialogue: 0,0:00:46.14,0:00:46.30,W,,0,0,0,,wave
+Dialogue: 0,0:00:46.30,0:00:47.06,W,,0,0,0,,cools,
+Dialogue: 0,0:00:47.06,0:00:47.46,W,,0,0,0,,slows,
+Dialogue: 0,0:00:47.46,0:00:47.56,W,,0,0,0,,and
+Dialogue: 0,0:00:47.56,0:00:47.98,W,,0,0,0,,grabs
+Dialogue: 0,0:00:47.98,0:00:48.40,W,,0,0,0,,everything
+Dialogue: 0,0:00:48.40,0:00:48.70,W,,0,0,0,,like
+Dialogue: 0,0:00:48.70,0:00:49.12,W,,0,0,0,,glue.
+Dialogue: 0,0:00:49.12,0:00:49.30,W,,0,0,0,,Sailors
+Dialogue: 0,0:00:49.30,0:00:49.48,W,,0,0,0,,wade
+Dialogue: 0,0:00:49.48,0:00:49.72,W,,0,0,0,,in to
+Dialogue: 0,0:00:49.72,0:00:49.94,W,,0,0,0,,rescue
+Dialogue: 0,0:00:49.94,0:00:50.42,W,,0,0,0,,people,
+Dialogue: 0,0:00:50.42,0:00:50.54,W,,0,0,0,,but
+Dialogue: 0,0:00:50.54,0:00:50.98,W,,0,0,0,,every
+Dialogue: 0,0:00:50.98,0:00:51.24,W,,0,0,0,,step
+Dialogue: 0,0:00:51.24,0:00:51.50,W,,0,0,0,,is a
+Dialogue: 0,0:00:51.50,0:00:51.88,W,,0,0,0,,fight.
+Dialogue: 0,0:00:51.88,0:00:52.02,W,,0,0,0,,Searchers
+Dialogue: 0,0:00:52.02,0:00:52.24,W,,0,0,0,,dig
+Dialogue: 0,0:00:52.24,0:00:52.44,W,,0,0,0,,for
+Dialogue: 0,0:00:52.44,0:00:52.66,W,,0,0,0,,four
+Dialogue: 0,0:00:52.66,0:00:53.20,W,,0,0,0,,days,
+Dialogue: 0,0:00:53.20,0:00:53.36,W,,0,0,0,,and
+Dialogue: 0,0:00:53.36,0:00:53.46,W,,0,0,0,,the
+Dialogue: 0,0:00:53.46,0:00:53.58,W,,0,0,0,,harbor
+Dialogue: 0,0:00:53.58,0:00:53.84,W,,0,0,0,,stays
+Dialogue: 0,0:00:53.84,0:00:54.12,W,,0,0,0,,brown
+Dialogue: 0,0:00:54.12,0:00:54.34,W,,0,0,0,,until
+Dialogue: 0,0:00:54.34,0:00:54.88,W,,0,0,0,,summer.
+Dialogue: 0,0:00:54.88,0:00:55.00,W,,0,0,0,,The
+Dialogue: 0,0:00:55.00,0:00:55.26,W,,0,0,0,,company
+Dialogue: 0,0:00:55.26,0:00:55.58,W,,0,0,0,,blames
+Dialogue: 0,0:00:55.58,0:00:56.22,W,,0,0,0,,anarchists,
+Dialogue: 0,0:00:56.22,0:00:56.40,W,,0,0,0,,but
+Dialogue: 0,0:00:56.40,0:00:56.60,W,,0,0,0,,the
+Dialogue: 0,0:00:56.60,0:00:56.84,W,,0,0,0,,court
+Dialogue: 0,0:00:56.84,0:00:57.24,W,,0,0,0,,blames
+Dialogue: 0,0:00:57.24,0:00:57.44,W,,0,0,0,,the
+Dialogue: 0,0:00:57.44,0:00:57.62,W,,0,0,0,,tank.
+Dialogue: 0,0:00:57.62,0:00:58.02,W,,0,0,0,,Locals
+Dialogue: 0,0:00:58.02,0:00:58.16,W,,0,0,0,,say
+Dialogue: 0,0:00:58.16,0:00:58.32,W,,0,0,0,,the
+Dialogue: 0,0:00:58.32,0:00:58.54,W,,0,0,0,,North
+Dialogue: 0,0:00:58.54,0:00:58.76,W,,0,0,0,,End
+Dialogue: 0,0:00:58.76,0:00:58.96,W,,0,0,0,,smelled
+Dialogue: 0,0:00:58.96,0:00:59.32,W,,0,0,0,,sweet
+Dialogue: 0,0:00:59.32,0:00:59.74,W,,0,0,0,,on hot
+Dialogue: 0,0:00:59.74,0:00:59.96,W,,0,0,0,,days
+Dialogue: 0,0:00:59.96,0:01:00.16,W,,0,0,0,,for
+Dialogue: 0,0:01:00.16,0:01:01.04,W,,0,0,0,,decades.
+Dialogue: 0,0:01:01.04,0:01:01.08,W,,0,0,0,,Turns
+Dialogue: 0,0:01:01.08,0:01:01.54,W,,0,0,0,,out,
+Dialogue: 0,0:01:01.54,0:01:01.58,W,,0,0,0,,they
+Dialogue: 0,0:01:01.58,0:01:01.78,W,,0,0,0,,painted
+Dialogue: 0,0:01:01.78,0:01:02.00,W,,0,0,0,,over
+Dialogue: 0,0:01:02.00,0:01:02.14,W,,0,0,0,,the
+Dialogue: 0,0:01:02.14,0:01:02.52,W,,0,0,0,,leak,
+Dialogue: 0,0:01:02.52,0:01:02.54,W,,0,0,0,,and
+Dialogue: 0,0:01:02.54,0:01:02.64,W,,0,0,0,,the
+Dialogue: 0,0:01:02.64,0:01:02.78,W,,0,0,0,,leak
+Dialogue: 0,0:01:02.78,0:01:02.96,W,,0,0,0,,came
+Dialogue: 0,0:01:02.96,0:01:03.24,W,,0,0,0,,back
+Dialogue: 0,0:01:03.24,0:01:04.10,W,,0,0,0,,sweet,
+Dialogue: 0,0:01:04.10,0:01:04.52,W,,0,0,0,,sticky,
+Dialogue: 0,0:01:04.52,0:01:04.70,W,,0,0,0,,and
+Dialogue: 0,0:01:04.70,0:01:05.28,W,,0,0,0,,35 miles
+Dialogue: 0,0:01:05.28,0:01:06.12,W,,0,0,0,,an hour.

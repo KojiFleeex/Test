@@ -28,6 +28,21 @@ Rules that still apply (user):
   never copy their scripts/characters/shots, never say a channel name in voice-over or description.
 - Save after every step. "Just do it" once the script is approved.
 
+## WORKFLOW: Claude + ChatGPT "GPT-6.3 Astra" together (user decision 2026-12-13, for EVERY new video)
+Astra = director/ideas, Claude = builds. Astra's own video edits are NOT usable as final (test 2026-12-13: concept
+images with zooms only, Pixar look clashes with our low-poly board, rough Blender renders, own figure redesigns).
+- Where: built-in browser pane, chatgpt.com (user logged in), switch to **Work** tab (Astra only exists there),
+  turn OFF the "Bild erstellen" chip, raise the reasoning level (menu goes Mittel/Hoch/.../Ultra/Ausdauernd).
+- Browser pane cannot upload files: type the prompt, ask the user to attach the video, then send.
+  Downloads open a save dialog for the user: ask them to save into `C:\Users\ionli\Videos\bloky`.
+- Loop per video: (1) script/storyboard → Astra: hooks, shot plan, figure acting, SFX list with frames, loop ending,
+  3 concept images (9:16); (2) Claude builds it in three.js/Remotion in OUR style, concept images only as light/
+  composition targets; (3) preview render → Astra critiques with timestamps → Claude fixes; repeat until good.
+- Prompt template that worked: the "Short verbessern" prompt (critique + swipe risks, 3 hooks, shot table with
+  camera/acting/props/SFX/music/overlays/transitions, figures, hero effect, SFX list, loop, 3 concept images;
+  facts + narration stay the same; never copy other creators).
+- First result: molasses V7 plan = `Videos\bloky\Boston_V7.xlsx` + `astra_v7_1_hook/2_welle/3_ende.png`.
+
 ## CURRENT DIRECTION: DIORAMA look (2026-12-12, user liked it: "gefällt mir sogar gut, aber verbesserungswürdig")
 **Since 2026-12-13 the board stands OUTDOORS** (user: "Brett soll draußen stehen, Himmel, Sonne, Berge"): use
 `buildTabletop(..., {outdoor:true})` + `outdoor.js` `buildOutdoor(scene, look, {bounds, tableY})` / `outdoorLook(L)` instead of
@@ -37,6 +52,36 @@ Camera = moving shots blended + macro close-ups with rack focus on every explain
 Light: `sunfx.js` (visible sun/glare/rim) + `reflect.js` (planar reflections, wet ground, scene env for metals).
 Acting: `charprops.js` + the extra `stick3d.js` actions - every narration line is acted with a prop.
 Reference: `stories/molasses.js`, LEARNINGS (9) + (10).
+
+### STANDARD since Molasses v6 (2026-12-13, measured against the reference "Second Draw" at 30 fps) - apply in EVERY new short
+Details + numbers: LEARNINGS (11)-(13). Reference implementation: `stories/molasses.js` (v6).
+- **Characters alive** (`stick3d.js` v10): every featured piece gets a `faces` timeline (expression change every 0.8-1.5 s,
+  matched to the words, pops on the frame), `beats` on stressed words, `faceCam` ~.6-.85, `lookCam` when it "talks to us";
+  listeners react. Pose -> hold -> fast spring move (no sine drift). Faces must be READABLE: head ≥10 % of frame height in
+  ≥60 % of runtime, no backs of heads on lines about that person, hats never cover brows. Look-dev page: `story=chartest`.
+- **Camera**: character close-ups wide-and-close (vFOV 45-55, not tele); 4+ "0.5" ultra-wide shots (vFOV ~100, camera at
+  knee height beside a piece, near plane ≤.05 there); background blur on every character shot (`CHR` windows); 2-3
+  character->character rack focuses (11 f s5, landing ON the word); calm drift (.8°); motion blur ≤.38 and damped when a
+  piece is big in frame; aerial/board shots ≤20 % of frames.
+- **DOF engine rules (bugs fixed in the core, keep them)**: `post.js` sets the CoC near/far uniforms every frame (near
+  changes per frame!); story `out.dofAt` wrapper focuses the REAL head of the biggest piece (`anchor("head")`), two-shots
+  keep all dominant pieces sharp, CoC shader has a sharp zone (smoothstep(.4R, R)), range ≥ 3×near, blur off as soon as no
+  piece / CU target is in frame. After ANY camera/DOF change run the blur probe: `node templates/scripts/blur_probe.cjs out.json <story>` +
+  `python templates/scripts/blur_report.py out.json` (per-frame head CoC, ~30 s, no render). Reference sheets at 30 fps:
+  `templates/scripts/ref_sheets.py <dir with f/*.jpg>`.
+- **Labels/plaques/UI** go into `ctx.overlay` (drawn after post): never blurred, never motion-blurred.
+- **Time effects**: slow motion / freeze / rewind as pure time remaps (`SF`, `WF`), voice stays on real f, compensate
+  elsewhere so sync returns; anything that should stay alive through a freeze (birds!) needs its own real-time clock.
+  Rewinds ≥45 frames, eased, with visible reassembly (pieces on arcs, staggered, overshoot + settle).
+- **Props on the table**: check every table-scale prop's bounds against the garden table (`buildOutdoor({table})`).
+- **Sound**: real samples (Openverse, CC0/CC BY only, credits file) cleaned by `shorts/molasses/sfxlib.py`; reuse the
+  library `shorts/molasses/sfx_dl/raw/` before downloading new ones (local only: `*.wav` is git-ignored; every
+  file's source URL is in `sfx_dl/CREDITS.md` to re-download). ~10-15 hits per 10 s: steps/tok,
+  whooshes on moves, props, crowd, birds per flock, liquids, label pops, build/destroy. SFX bus ≥6 dB under the voice
+  (sidechain), music ≥16 LU under the voice, -14 LUFS, no hiss. All animation-tied times in ONE `TIMINGS` dict.
+- **Captions**: Segoe UI Black, H×.05, outline fs×.12, hold until the next word.
+- **Workflow that worked**: 4 analysis agents (characters / camera / look+sound / code audit) -> 3-4 build agents on
+  SEPARATE files -> lead integrates, measures, renders 1080 -> 720p + phone copy < 30 MB.
 The story world is a hand-built tabletop model; our own stick figures are game pieces on round bases. Turn it on with
 `?dio=1` (`globalThis.__DIO`). Reference implementation: `stories/bigben.js` (search `DIO`), clean demo: `stories/diorama.js`.
 - `tabletop.js`: `buildTabletop(scene,{clipRoot, heightAt, bounds, tableY, resin})` (clip-plane plinth, earth-strata skirt
