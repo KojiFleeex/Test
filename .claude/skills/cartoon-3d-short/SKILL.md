@@ -41,7 +41,7 @@ images with zooms only, Pixar look clashes with our low-poly board, rough Blende
 - Prompt template that worked: the "Short verbessern" prompt (critique + swipe risks, 3 hooks, shot table with
   camera/acting/props/SFX/music/overlays/transitions, figures, hero effect, SFX list, loop, 3 concept images;
   facts + narration stay the same; never copy other creators).
-- First result: molasses V7 plan = `Videos\bloky\Boston_V7.xlsx` + `astra_v7_1_hook/2_welle/3_ende.png`.
+- First result: molasses V7 plan = `refs/astra_molasses_v7/` (Boston_V7.xlsx + astra_v7_1_hook/2_welle/3_ende.png; copies also in `Videos\bloky`).
 
 ## CURRENT DIRECTION: DIORAMA look (2026-12-12, user liked it: "gefällt mir sogar gut, aber verbesserungswürdig")
 **Since 2026-12-13 the board stands OUTDOORS** (user: "Brett soll draußen stehen, Himmel, Sonne, Berge"): use
