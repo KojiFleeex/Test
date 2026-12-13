@@ -126,9 +126,9 @@ export const Rock: React.FC<{s?: number; label?: string}> = ({s = 1, label}) => 
 );
 
 // generic Roman: bean body, round head. kind changes outfit.
-export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine' | 'viking' | 'vikingWoman' | 'monk' | 'traveller' | 'modern' | 'spartan' | 'spartanBoy' | 'elder' | 'archaeologist' | 'athenian' | 'king' | 'digger' | 'major' | 'farmer' | 'politician' | 'birder';
+export type RomanKind = 'senator' | 'emperor' | 'guard' | 'general' | 'general2' | 'historian' | 'soldier' | 'barbarian' | 'byzantine' | 'viking' | 'vikingWoman' | 'monk' | 'traveller' | 'modern' | 'spartan' | 'spartanBoy' | 'elder' | 'archaeologist' | 'athenian' | 'king' | 'digger' | 'major' | 'farmer' | 'politician' | 'birder' | 'cleopatra' | 'egyptian' | 'professor' | 'aztec';
 export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'scream' | 'flat' | 'smile' | 'x'; eyes?: 'dot' | 'x' | 'wide' | 'angry'; flip?: boolean; arm?: 'up' | 'down' | 'out' | 'stab'; run?: boolean}> = ({kind = 'senator', h = 300, mouth = 'flat', eyes = 'dot', flip, arm = 'down', run}) => {
-	const toga = kind === 'digger' || kind === 'major' ? '#A8925E' : kind === 'farmer' ? '#4E78A8' : kind === 'politician' ? '#3A3F4A' : kind === 'birder' ? '#6E8A4A' : kind === 'spartan' || kind === 'spartanBoy' ? '#B8332B' : kind === 'elder' ? '#E9E1C8' : kind === 'archaeologist' ? '#C2A878' : kind === 'athenian' ? '#7FA7C9' : kind === 'king' ? '#7B3FA0' : kind === 'viking' ? '#3F6E8C' : kind === 'vikingWoman' ? '#4E8A55' : kind === 'monk' ? '#6B4A2E' : kind === 'traveller' ? '#F3EBD3' : kind === 'modern' ? '#9AA3AA' : kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
+	const toga = kind === 'cleopatra' || kind === 'egyptian' ? '#F3EBD3' : kind === 'professor' ? '#2A2A33' : kind === 'aztec' ? '#2E9C8E' : kind === 'digger' || kind === 'major' ? '#A8925E' : kind === 'farmer' ? '#4E78A8' : kind === 'politician' ? '#3A3F4A' : kind === 'birder' ? '#6E8A4A' : kind === 'spartan' || kind === 'spartanBoy' ? '#B8332B' : kind === 'elder' ? '#E9E1C8' : kind === 'archaeologist' ? '#C2A878' : kind === 'athenian' ? '#7FA7C9' : kind === 'king' ? '#7B3FA0' : kind === 'viking' ? '#3F6E8C' : kind === 'vikingWoman' ? '#4E8A55' : kind === 'monk' ? '#6B4A2E' : kind === 'traveller' ? '#F3EBD3' : kind === 'modern' ? '#9AA3AA' : kind === 'barbarian' ? '#8B5A2B' : kind === 'byzantine' ? '#E8B923' : kind === 'emperor' ? '#7B3FA0' : kind === 'guard' || kind === 'soldier' ? '#C8202A' : kind === 'general' ? '#C8202A' : kind === 'general2' ? '#2D6CC0' : F.bone;
 	const s = h / 300;
 	const ex = (x: number) => {
 		if (eyes === 'x') return <path d={`M${x - 9},104 l18,18 M${x + 9},104 l-18,18`} stroke={INK} strokeWidth={6} />;
@@ -282,6 +282,41 @@ export const Roman: React.FC<{kind?: RomanKind; h?: number; mouth?: 'o' | 'screa
 						<rect x={72} y={186} width={22} height={30} rx={6} fill="#3A3A3A" stroke={INK} strokeWidth={4} />
 						<rect x={106} y={186} width={22} height={30} rx={6} fill="#3A3A3A" stroke={INK} strokeWidth={4} />
 						<path d="M60,160 C70,184 130,184 140,160" fill="none" stroke={INK} strokeWidth={3} />
+					</g>
+				)}
+				{kind === 'cleopatra' && (
+					<g>
+						<path d="M42,128 C30,40 170,40 158,128 L160,184 L134,184 L138,100 C120,82 80,82 62,100 L66,184 L40,184 Z" fill="#1E1A24" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M62,98 L70,74 L130,74 L138,98" fill="none" stroke="#1E1A24" strokeWidth={14} />
+						<path d="M48,80 C80,64 120,64 152,80" fill="none" stroke="#E8B923" strokeWidth={10} />
+						<path d="M100,52 C92,56 94,70 100,76 C106,70 108,56 100,52 Z" fill="#E8B923" stroke={INK} strokeWidth={4} />
+						<path d="M68,104 L56,100 M132,104 L144,100" stroke={INK} strokeWidth={5} />
+						<path d="M64,182 C84,206 116,206 136,182" fill="none" stroke="#2F5FA8" strokeWidth={10} />
+						<path d="M60,182 C84,214 116,214 140,182" fill="none" stroke="#E8B923" strokeWidth={6} transform="translate(0 10)" />
+					</g>
+				)}
+				{kind === 'egyptian' && (
+					<g>
+						<path d="M46,104 C40,50 160,50 154,104 C140,84 60,84 46,104 Z" fill="#1E1A24" stroke={INK} strokeWidth={6} />
+						<rect x={60} y={226} width={80} height={10} rx={4} fill="#E8B923" stroke={INK} strokeWidth={3} />
+					</g>
+				)}
+				{kind === 'professor' && (
+					<g>
+						<path d="M58,72 C58,52 142,52 142,72 Z" fill="#1E1A24" stroke={INK} strokeWidth={5} />
+						<path d="M30,56 L100,32 L170,56 L100,80 Z" fill="#1E1A24" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+						<path d="M100,56 L156,64 L160,98" fill="none" stroke="#E8B923" strokeWidth={5} />
+						<path d="M86,176 L100,200 L114,176 Z" fill="#FFFFFF" stroke={INK} strokeWidth={4} />
+						<path d="M70,160 C80,176 120,176 130,160" fill="none" stroke="#C8C8C8" strokeWidth={10} />
+					</g>
+				)}
+				{kind === 'aztec' && (
+					<g>
+						{[-60, -36, -12, 12, 36, 60].map((a, i) => (
+							<ellipse key={a} cx={100} cy={40} rx={11} ry={40} fill={i % 2 ? '#2E9C8E' : '#C8202A'} stroke={INK} strokeWidth={4} transform={`rotate(${a} 100 90)`} />
+						))}
+						<path d="M48,92 C60,68 140,68 152,92" fill="#E8B923" stroke={INK} strokeWidth={6} />
+						<path d="M60,184 L140,184 L134,206 L66,206 Z" fill="#E8B923" stroke={INK} strokeWidth={4} />
 					</g>
 				)}
 				{kind === 'modern' && <path d="M48,96 C40,46 160,46 152,96 C130,76 70,76 48,96 Z" fill="#3A2A1E" stroke={INK} strokeWidth={6} />}

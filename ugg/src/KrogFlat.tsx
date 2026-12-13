@@ -44,8 +44,8 @@ export type KrogFlatProps = {
 	blink?: number; // 0..1
 	lean?: number; // degrees, body tilt
 	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll' | 'comb' | 'axe' | 'soap' | 'spear' | 'shield' | 'fox' | 'bowl' | 'rifle'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
-	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan' | 'slouch';
-	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan' | 'digger'; // spartan = red cloak, shaved head
+	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan' | 'slouch' | 'nemes';
+	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan' | 'digger' | 'pharaoh'; // spartan = red cloak, shaved head
 	dirt?: boolean; // mud smudges + stink lines + flies // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
@@ -412,6 +412,17 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 					<rect x={308} y={458} width={44} height={38} rx={5} fill="#C9A13B" stroke={F.ink} strokeWidth={5} />
 				</g>
 			)}
+			{costume === 'pharaoh' && (
+				<g>
+					<path d="M150,300 C190,254 250,236 300,240 C320,250 340,250 360,240 C410,236 470,254 480,300 L462,540 C400,566 240,566 166,540 Z" fill="#F3EBD3" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+					<path d="M330,470 L300,560 M330,470 L360,560 M330,470 L330,566" fill="none" stroke="#D8CDA8" strokeWidth={5} />
+					<rect x={168} y={452} width={292} height={30} rx={6} fill="#E8B923" stroke={F.ink} strokeWidth={6} />
+					{[0, 1, 2].map((i) => (
+						<path key={i} d={`M${206 - i * 26},${262 + i * 6} C${250 - i * 10},${330 + i * 26} ${410 + i * 10},${330 + i * 26} ${454 + i * 26},${262 + i * 6}`} fill="none" stroke={i === 1 ? '#2F5FA8' : '#E8B923'} strokeWidth={22} />
+					))}
+					<path d="M154,274 C220,374 440,374 506,274 M232,256 C270,316 390,316 428,256" fill="none" stroke={F.ink} strokeWidth={5} />
+				</g>
+			)}
 			{/* bone necklace (shows under the chin) */}
 			<Line d="M262,300 C286,334 310,346 330,346 C352,346 372,330 392,300" w={4} />
 			<g transform="translate(330 356) rotate(-10)">
@@ -465,6 +476,17 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 						<path d="M280,172 C272,92 432,92 424,172 L424,236 L398,236 L394,190 C380,176 324,176 310,190 L306,236 L280,236 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
 						<path d="M344,180 L360,180 L358,222 L346,222 Z" fill="#C9A13B" stroke={F.ink} strokeWidth={5} strokeLinejoin="round" />
 						<path d="M290,140 C320,128 384,128 414,140" fill="none" stroke={F.ink} strokeWidth={4} />
+					</g>
+				)}
+				{hat === 'nemes' && (
+					<g>
+						<clipPath id={clip + 'n'}><path d="M268,140 C260,66 444,66 436,140 L464,300 L420,300 L422,152 C398,134 306,134 282,152 L284,300 L240,300 Z" /></clipPath>
+						<path d="M268,140 C260,66 444,66 436,140 L464,300 L420,300 L422,152 C398,134 306,134 282,152 L284,300 L240,300 Z" fill="#E8B923" />
+						<g clipPath={`url(#${clip}n)`} stroke="#2F5FA8" strokeWidth={11} fill="none">
+							{[92, 114, 136, 180, 210, 240, 270].map((y) => <path key={y} d={`M220,${y} C300,${y - 14} 404,${y - 14} 484,${y}`} />)}
+						</g>
+						<path d="M268,140 C260,66 444,66 436,140 L464,300 L420,300 L422,152 C398,134 306,134 282,152 L284,300 L240,300 Z" fill="none" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M352,74 C340,80 344,100 352,108 C360,100 364,80 352,74 Z" fill="#C8202A" stroke={F.ink} strokeWidth={4} />
 					</g>
 				)}
 				{hat === 'slouch' && (

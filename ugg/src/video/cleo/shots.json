@@ -1,0 +1,1222 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "When Cleopatra was born,",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline bar with one pin labelled CLEOPATRA at 69 BC",
+  "text": "69 BC",
+  "gag": ""
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "the pyramids were already ancient.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Pyramids with cobwebs and a moss patch, a banner reading ALREADY ANCIENT, a tiny baby Cleopatra in a basket in front",
+  "text": "ALREADY ANCIENT",
+  "gag": ""
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "Not old. Ancient.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "A sign reading OLD crossed out in red, ANCIENT written underneath",
+  "text": "OLD -> ANCIENT",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "h01_4",
+  "seg": "h01",
+  "cue": "To her, the pyramids were older than she is to you.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline with pins PYRAMID, CLEOPATRA, YOU and a long gap bracket between the first two",
+  "text": "BIGGER GAP",
+  "gag": ""
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Krog confused.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog in pelt with a question mark above his head",
+  "text": "",
+  "gag": "question mark"
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Krog head hurt already.",
+  "framing": "close",
+  "krog": "right arm hang, left arm scratch, mouth frown, eyes squint, brows worried, costume pelt",
+  "desc": "Krog holding his head, little spiral above it",
+  "text": "",
+  "gag": "spiral"
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "Welcome to history, where time is fake.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "A melting clock on a cream background",
+  "text": "TIME IS FAKE",
+  "gag": ""
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "Today, five facts that make your school timeline look like a drawing by a toddler.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "A wobbly crayon timeline on paper with a stick figure sun, stuck on a fridge",
+  "text": "SCHOOL TIMELINE",
+  "gag": "mock crayon drawing"
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "Krog like drawing.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog proudly holding up a crayon scribble",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog draw sun.",
+  "framing": "wide",
+  "krog": "right arm point, left arm hang, mouth grin, eyes up, brows normal, costume pelt",
+  "desc": "Krog next to a huge crayon sun with a face drawn on the wall",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Meet Krog.",
+  "framing": "medium",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog in pelt waving with a name tag KROG",
+  "text": "KROG",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "He lives at the very left of every timeline, and he thinks it is all one afternoon.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline bar with Krog pin at the far left, a sun and clock above it",
+  "text": "KROG LIVES HERE / ONE AFTERNOON",
+  "gag": "mock label"
+ },
+ {
+  "k": "h05_3",
+  "seg": "h05",
+  "cue": "Today he is our professor. Please do not ask why.",
+  "framing": "wide",
+  "krog": "right arm point, left arm hang, mouth smirk, eyes normal, brows normal, costume pelt, glasses",
+  "desc": "Krog in pelt and glasses with a pointer stick next to a chalkboard with a scribbled line",
+  "text": "PROFESSOR KROG",
+  "gag": ""
+ },
+ {
+  "k": "h06_1",
+  "seg": "h06",
+  "cue": "Krog professor now. Krog have glasses.",
+  "framing": "medium",
+  "krog": "right arm chin, left arm hang, mouth grin, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Professor Krog pushing up his glasses",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h06_2",
+  "seg": "h06",
+  "cue": "Krog see nothing.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes squint, brows worried, costume pelt, glasses",
+  "desc": "Krog squinting through glasses that are fogged white",
+  "text": "",
+  "gag": "fogged glasses"
+ },
+ {
+  "k": "h07_1",
+  "seg": "h07",
+  "cue": "Five proofs, one twist, one report card.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Checklist with five boxes, then TWIST, then REPORT CARD",
+  "text": "5 PROOFS / TWIST / REPORT",
+  "gag": ""
+ },
+ {
+  "k": "h07_2",
+  "seg": "h07",
+  "cue": "Let us begin with the one that gave this video its name.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, brows normal, costume pelt, glasses",
+  "desc": "Professor Krog pointing at a chalkboard reading CLEOPATRA",
+  "text": "CLEOPATRA",
+  "gag": ""
+ },
+ {
+  "k": "b101_1",
+  "seg": "b101",
+  "cue": "Proof one.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card with a number one in a circle and the words pyramid vs Cleopatra",
+  "text": "PROOF 1",
+  "gag": ""
+ },
+ {
+  "k": "b101_2",
+  "seg": "b101",
+  "cue": "The Great Pyramid of Giza was finished around twenty five sixty BC.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "The Great Pyramid with a ribbon being cut, tiny workers cheering",
+  "text": "2560 BC",
+  "gag": "ribbon cutting"
+ },
+ {
+  "k": "b101_3",
+  "seg": "b101",
+  "cue": "Cleopatra was born in sixty nine BC.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Baby Cleopatra in a tiny crown sitting in a basket, birth certificate beside it",
+  "text": "69 BC",
+  "gag": ""
+ },
+ {
+  "k": "b101_4",
+  "seg": "b101",
+  "cue": "Do the math. That is roughly twenty five hundred years.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline PYRAMID to CLEOPATRA with a big gap bracket",
+  "text": "~2,500 YEARS",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "b102_1",
+  "seg": "b102",
+  "cue": "Long time.",
+  "framing": "medium",
+  "krog": "right arm chin, left arm hang, mouth flat, eyes up, brows normal, hat nemes, costume pharaoh",
+  "desc": "Krog in pharaoh headdress counting on fingers",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b102_2",
+  "seg": "b102",
+  "cue": "Krog wait for lunch that long once.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes side, brows worried, hat nemes, costume pharaoh",
+  "desc": "Krog in pharaoh headdress sitting by an empty plate covered in cobwebs",
+  "text": "",
+  "gag": "cobwebs"
+ },
+ {
+  "k": "b103_1",
+  "seg": "b103",
+  "cue": "The iPhone came out in two thousand seven.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Calendar page with the year in big numerals and an iPhone with a tiny crown",
+  "text": "iPHONE 2007",
+  "gag": ""
+ },
+ {
+  "k": "b103_2",
+  "seg": "b103",
+  "cue": "From her birth to then is about two thousand seventy five years.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel baby Cleopatra, right panel iPhone, bracket between them",
+  "text": "~2,075 YEARS",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "b103_3",
+  "seg": "b103",
+  "cue": "Cleopatra lived closer to the iPhone than to the pyramids.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Full timeline PYRAMID, CLEOPATRA, IPHONE with a long bracket on the left and a shorter one on the right",
+  "text": "CLOSER TO iPHONE",
+  "gag": "timeline with two brackets"
+ },
+ {
+  "k": "b104_1",
+  "seg": "b104",
+  "cue": "Krog want selfie with Cleopatra.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes wide, brows raised, hat nemes, costume pharaoh",
+  "desc": "Krog in pharaoh headdress holding up a phone for a selfie",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b104_2",
+  "seg": "b104",
+  "cue": "Cleopatra want selfie with pyramid.",
+  "framing": "wide",
+  "krog": "right arm thumb, left arm hang, mouth smirk, eyes normal, brows normal, hat nemes, costume pharaoh",
+  "desc": "Cleopatra posing with the pyramid for a selfie while Krog photobombs in the corner",
+  "text": "",
+  "gag": "photobomb"
+ },
+ {
+  "k": "b105_1",
+  "seg": "b105",
+  "cue": "She was Greek, actually, from the Ptolemy family.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Cleopatra portrait with a Greek meander border and a label",
+  "text": "GREEK-MACEDONIAN",
+  "gag": ""
+ },
+ {
+  "k": "b105_2",
+  "seg": "b105",
+  "cue": "And Greeks were already touring the pyramids.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Tour group in sun hats following a guide with a flag in front of the pyramids",
+  "text": "GUIDED TOUR",
+  "gag": ""
+ },
+ {
+  "k": "b105_3",
+  "seg": "b105",
+  "cue": "Herodotus wrote about them around four fifty BC.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Man with a scroll and a quill writing, a speech bubble WOW",
+  "text": "450 BC",
+  "gag": "speech bubble"
+ },
+ {
+  "k": "b105_4",
+  "seg": "b105",
+  "cue": "Presumably the gift shop came later.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "A shop sign with an arrow and a sticker",
+  "text": "GIFT SHOP: LATER",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "b106_1",
+  "seg": "b106",
+  "cue": "Krog buy tiny pyramid.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth grin, eyes wide, brows raised, hat nemes, costume pharaoh, hold rock",
+  "desc": "Krog in pharaoh headdress holding a tiny pyramid on his palm",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b106_2",
+  "seg": "b106",
+  "cue": "Krog lose tiny pyramid.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth o, eyes wide, brows worried, hat nemes, costume pharaoh",
+  "desc": "Krog looking at an empty palm, tiny pyramid rolling away in the corner",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b201_1",
+  "seg": "b201",
+  "cue": "Proof two. Woolly mammoths.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card with a number two in a circle and a woolly mammoth silhouette",
+  "text": "PROOF 2",
+  "gag": ""
+ },
+ {
+  "k": "b201_2",
+  "seg": "b201",
+  "cue": "Everyone files them next to the dinosaurs.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Filing cabinet drawer labelled OLD STUFF with a mammoth and a dinosaur sticking out",
+  "text": "OLD STUFF",
+  "gag": ""
+ },
+ {
+  "k": "b201_3",
+  "seg": "b201",
+  "cue": "But a small group lived on Wrangel Island, in the Arctic,",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Small snowy island with a few mammoths and a flag",
+  "text": "WRANGEL ISLAND",
+  "gag": ""
+ },
+ {
+  "k": "b201_4",
+  "seg": "b201",
+  "cue": "until about four thousand years ago.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Mammoth holding a calendar page",
+  "text": "~4,000 YEARS AGO",
+  "gag": ""
+ },
+ {
+  "k": "b202_1",
+  "seg": "b202",
+  "cue": "Mammoth! Krog know mammoth.",
+  "framing": "wide",
+  "krog": "right arm wave, left arm hang, mouth open, eyes wide, brows raised, costume pelt",
+  "desc": "Krog in pelt waving at a huge mammoth",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b202_2",
+  "seg": "b202",
+  "cue": "Mammoth friend.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog hugging a mammoth trunk with hearts",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "b203_1",
+  "seg": "b203",
+  "cue": "Four thousand years ago is around two thousand BC.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline with pins PYRAMID 2560 BC and MAMMOTHS 2000 BC",
+  "text": "~2000 BC",
+  "gag": ""
+ },
+ {
+  "k": "b203_2",
+  "seg": "b203",
+  "cue": "The Great Pyramid was already standing.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Pyramid with a mammoth walking by in the foreground",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b203_3",
+  "seg": "b203",
+  "cue": "The mammoths outlived the pyramid by more than five hundred years.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel pyramid, right panel mammoth, bracket between them",
+  "text": "500+ YEARS",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "b204_1",
+  "seg": "b204",
+  "cue": "Mammoth see pyramid?",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog pointing at a pyramid while a mammoth looks at it",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b204_2",
+  "seg": "b204",
+  "cue": "Mammoth not impressed.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes closed, brows normal, costume pelt",
+  "desc": "Mammoth yawning, Krog smirking beside it",
+  "text": "",
+  "gag": "yawn"
+ },
+ {
+  "k": "b205_1",
+  "seg": "b205",
+  "cue": "Same timeline, new pins. Pyramid, then mammoth.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline PYRAMID, MAMMOTH, CLEOPATRA, IPHONE",
+  "text": "NEW PINS",
+  "gag": ""
+ },
+ {
+  "k": "b205_2",
+  "seg": "b205",
+  "cue": "Your brain filed these in different museum wings,",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Museum floor plan with wing signs STONE AGE and EGYPT, a pin in each",
+  "text": "WING A / WING B",
+  "gag": ""
+ },
+ {
+  "k": "b205_3",
+  "seg": "b205",
+  "cue": "and the museum was wrong.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Museum guard shrugging with a sweat drop",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "b301_1",
+  "seg": "b301",
+  "cue": "Proof three. Oxford University.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card with a number three in a circle and an old college tower",
+  "text": "PROOF 3",
+  "gag": ""
+ },
+ {
+  "k": "b301_2",
+  "seg": "b301",
+  "cue": "Teaching was happening there by ten ninety six.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Medieval college building with a banner",
+  "text": "1096",
+  "gag": ""
+ },
+ {
+  "k": "b301_3",
+  "seg": "b301",
+  "cue": "Students were already complaining about homework.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Medieval student with a huge scroll and a grumpy face",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b302_1",
+  "seg": "b302",
+  "cue": "Krog hate homework.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes side, brows angry, costume pelt, hold scroll",
+  "desc": "Krog glaring at a pile of scrolls",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b302_2",
+  "seg": "b302",
+  "cue": "Krog invent homework hate.",
+  "framing": "close",
+  "krog": "right arm fistUp, left arm hang, mouth smirk, eyes normal, brows angry, costume pelt",
+  "desc": "Krog with a proud smirk, lightbulb above his head",
+  "text": "",
+  "gag": "lightbulb"
+ },
+ {
+  "k": "b303_1",
+  "seg": "b303",
+  "cue": "The Aztec city of Tenochtitlan was founded in thirteen twenty five.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline pins OXFORD 1096 and TENOCHTITLAN 1325",
+  "text": "1096 | 1325",
+  "gag": ""
+ },
+ {
+  "k": "b303_2",
+  "seg": "b303",
+  "cue": "That is roughly two hundred thirty years after Oxford started.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel Oxford tower, right panel Aztec temple, bracket between them",
+  "text": "~230 YEARS",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "b303_3",
+  "seg": "b303",
+  "cue": "The university is older than the Aztec Empire.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Scoreboard with two columns, a trophy by Oxford",
+  "text": "OXFORD 1 / AZTECS 0",
+  "gag": "mock scoreboard"
+ },
+ {
+  "k": "b304_1",
+  "seg": "b304",
+  "cue": "Oxford old. Aztec new.",
+  "framing": "wide",
+  "krog": "right arm point, left arm hang, mouth flat, eyes up, brows normal, costume pelt",
+  "desc": "Krog between an old tower and a temple, pointing at each",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b304_2",
+  "seg": "b304",
+  "cue": "Krog brain go squish.",
+  "framing": "close",
+  "krog": "right arm hang, left arm scratch, mouth o, eyes wide, brows worried, costume pelt",
+  "desc": "Krog with a squished head and a spiral above it",
+  "text": "",
+  "gag": "spiral"
+ },
+ {
+  "k": "b305_1",
+  "seg": "b305",
+  "cue": "Medieval England and the Aztecs feel like different eras.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Two boxes labelled ENGLAND and AZTECS with a big question mark between them",
+  "text": "DIFFERENT ERAS?",
+  "gag": ""
+ },
+ {
+  "k": "b305_2",
+  "seg": "b305",
+  "cue": "They are not.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Red stamp",
+  "text": "SAME ERA",
+  "gag": "stamp"
+ },
+ {
+  "k": "b305_3",
+  "seg": "b305",
+  "cue": "Same era, different continents, zero group chat.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Two continents with a phone on each, crossed-out chat bubbles",
+  "text": "0 MESSAGES",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "b401_1",
+  "seg": "b401",
+  "cue": "Proof four.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card with a number four in a circle and two dinosaur silhouettes",
+  "text": "PROOF 4",
+  "gag": ""
+ },
+ {
+  "k": "b401_2",
+  "seg": "b401",
+  "cue": "Stegosaurus and Tyrannosaurus rex.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel Stegosaurus, right panel T rex",
+  "text": "STEGO | T REX",
+  "gag": ""
+ },
+ {
+  "k": "b401_3",
+  "seg": "b401",
+  "cue": "Every kid puts them in the same dinosaur box.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Toy box full of dinosaurs with a label",
+  "text": "DINOSAURS",
+  "gag": ""
+ },
+ {
+  "k": "b401_4",
+  "seg": "b401",
+  "cue": "Same movie, same toy shelf, same fight.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Kid bedroom shelf with the two toys facing off",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b402_1",
+  "seg": "b402",
+  "cue": "Rex bonk Stego.",
+  "framing": "close",
+  "krog": "right arm club, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog bonking two toy dinosaurs together",
+  "text": "",
+  "gag": "bonk"
+ },
+ {
+  "k": "b402_2",
+  "seg": "b402",
+  "cue": "Krog see in movie.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth smirk, eyes up, brows normal, costume pelt",
+  "desc": "Krog eating popcorn in front of a screen",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b403_1",
+  "seg": "b403",
+  "cue": "Stegosaurus lived roughly one hundred fifty million years ago.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline with a pin STEGOSAURUS at 150 million years ago and NOW at the right",
+  "text": "150 MILLION YEARS AGO",
+  "gag": ""
+ },
+ {
+  "k": "b403_2",
+  "seg": "b403",
+  "cue": "T rex lived about sixty eight to sixty six million years ago.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "T rex stomping with a label",
+  "text": "68-66 MILLION YEARS AGO",
+  "gag": ""
+ },
+ {
+  "k": "b403_3",
+  "seg": "b403",
+  "cue": "The gap between them is about eighty million years.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline STEGOSAURUS | T REX with a very long bracket",
+  "text": "~80 MILLION YEARS",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "b404_1",
+  "seg": "b404",
+  "cue": "Now check the other side.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Professor Krog pointing at the right end of a chalkboard timeline",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b404_2",
+  "seg": "b404",
+  "cue": "T rex is only about sixty six million years from you.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline STEGOSAURUS | T REX | YOU with a long bracket on the left and a shorter one on the right",
+  "text": "66M < 80M",
+  "gag": ""
+ },
+ {
+  "k": "b404_3",
+  "seg": "b404",
+  "cue": "So T rex lived closer to you than to Stegosaurus.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel T rex waving at a phone, right panel Stegosaurus far away",
+  "text": "CLOSER TO YOU",
+  "gag": ""
+ },
+ {
+  "k": "b405_1",
+  "seg": "b405",
+  "cue": "Rex and Stego never meet?",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes up, brows worried, costume pelt",
+  "desc": "Krog with a sad face and a tear",
+  "text": "",
+  "gag": "tear"
+ },
+ {
+  "k": "b405_2",
+  "seg": "b405",
+  "cue": "Krog sad. Krog cancel fight.",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm hang, mouth frown, eyes closed, brows worried, costume pelt",
+  "desc": "Krog holding a sign FIGHT CANCELLED next to two toy dinosaurs",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b501_1",
+  "seg": "b501",
+  "cue": "Proof five. Trees.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card with a number five in a circle and a tree",
+  "text": "PROOF 5",
+  "gag": ""
+ },
+ {
+  "k": "b501_2",
+  "seg": "b501",
+  "cue": "Pretty old, right?",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Wrinkled tree trunk with a smug face",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b501_3",
+  "seg": "b501",
+  "cue": "The first trees showed up around three hundred eighty five million years ago.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline with pin TREES at 385 million years ago",
+  "text": "385M YEARS AGO",
+  "gag": ""
+ },
+ {
+  "k": "b501_4",
+  "seg": "b501",
+  "cue": "Hold that number.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "A big number 385 held up like a sign by a tiny hand",
+  "text": "385",
+  "gag": ""
+ },
+ {
+  "k": "b502_1",
+  "seg": "b502",
+  "cue": "Tree old. Krog sit on tree.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog sitting on a tree stump",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b502_2",
+  "seg": "b502",
+  "cue": "Tree not complain.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth smirk, eyes side, brows normal, costume pelt",
+  "desc": "Krog patting a tree trunk",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b503_1",
+  "seg": "b503",
+  "cue": "Sharks were already swimming around four hundred fifty million years ago.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline SHARKS 450M, TREES 385M, YOU",
+  "text": "450M > 385M",
+  "gag": ""
+ },
+ {
+  "k": "b503_2",
+  "seg": "b503",
+  "cue": "Sharks are older than trees.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Shark smirking with a small tree sapling in front of it",
+  "text": "SHARKS FIRST",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "b503_3",
+  "seg": "b503",
+  "cue": "The oceans had top predators before the land had shade.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Bare brown land on the left and an ocean with a shark fin on the right",
+  "text": "NO SHADE YET",
+  "gag": ""
+ },
+ {
+  "k": "b504_1",
+  "seg": "b504",
+  "cue": "Shark beat tree.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog looking at a shark fin and a tree",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b504_2",
+  "seg": "b504",
+  "cue": "Krog afraid of both. Krog stay on rock.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes wide, brows worried, costume pelt, hold rock",
+  "desc": "Krog clutching a rock, sweat drops",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "t01_1",
+  "seg": "t01",
+  "cue": "So why does this feel so wrong?",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big question mark above a timeline",
+  "text": "WHY?",
+  "gag": ""
+ },
+ {
+  "k": "t01_2",
+  "seg": "t01",
+  "cue": "Because your brain files everything before about a thousand years ago",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Cartoon brain with a drawer that says EVERYTHING OLD",
+  "text": "1000 YEARS AGO",
+  "gag": ""
+ },
+ {
+  "k": "t01_3",
+  "seg": "t01",
+  "cue": "into one blurry bucket labelled ancient.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Blurry bucket labelled ANCIENT with a pyramid, mammoth and sword sticking out",
+  "text": "ANCIENT",
+  "gag": "label"
+ },
+ {
+  "k": "t02_1",
+  "seg": "t02",
+  "cue": "Krog bucket.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog wearing the bucket as a hat",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t02_2",
+  "seg": "t02",
+  "cue": "Krog put everything in bucket.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth smirk, eyes normal, brows normal, costume pelt",
+  "desc": "Krog stuffing a mammoth, a pyramid and a phone into a bucket",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t03_1",
+  "seg": "t03",
+  "cue": "Egypt, mammoths, Romans, knights, all in the bucket.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline squished so all pins sit in one clump",
+  "text": "ONE BUCKET",
+  "gag": ""
+ },
+ {
+  "k": "t03_2",
+  "seg": "t03",
+  "cue": "Inside it, everything feels equally far away.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Pins stacked on top of each other at the same spot",
+  "text": "SAME PLACE?",
+  "gag": ""
+ },
+ {
+  "k": "t03_3",
+  "seg": "t03",
+  "cue": "In real life, the gaps are enormous. That is the trick.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel squished timeline, right panel the same timeline stretched out with big gaps",
+  "text": "FEELS / REALLY",
+  "gag": "before-after"
+ },
+ {
+  "k": "t04_1",
+  "seg": "t04",
+  "cue": "Even the Romans did it. Roman visitors toured Egypt",
+  "framing": "wide",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, brows normal, costume toga",
+  "desc": "Krog in a toga with tourists in sun hats in front of the pyramids",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t04_2",
+  "seg": "t04",
+  "cue": "and scratched their names into monuments.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Stone wall with scratched letters",
+  "text": "MARCUS WAS HERE",
+  "gag": "graffiti"
+ },
+ {
+  "k": "t04_3",
+  "seg": "t04",
+  "cue": "To them, the pyramids were ancient history, and tourist stops.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline with pins PYRAMID and ROMAN TOURIST and a long bracket",
+  "text": "ANCIENT TO THEM TOO",
+  "gag": "gap bracket"
+ },
+ {
+  "k": "t05_1",
+  "seg": "t05",
+  "cue": "Krog also write name on wall. Krog write KROG.",
+  "framing": "medium",
+  "krog": "right arm club, left arm hang, mouth grin, eyes normal, brows normal, costume toga",
+  "desc": "Krog in a toga writing on a wall with a rock",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t05_2",
+  "seg": "t05",
+  "cue": "Krog spell it wrong.",
+  "framing": "wide",
+  "krog": "right arm shrug, left arm hang, mouth o, eyes wide, brows raised, costume toga",
+  "desc": "Wall reading KORG with a dribble",
+  "text": "KORG",
+  "gag": "typo"
+ },
+ {
+  "k": "t06_1",
+  "seg": "t06",
+  "cue": "One bonus.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Gift box with a bow",
+  "text": "BONUS",
+  "gag": ""
+ },
+ {
+  "k": "t06_2",
+  "seg": "t06",
+  "cue": "The fax machine was patented in eighteen forty three,",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Old-fashioned man in a top hat standing next to a boxy fax machine",
+  "text": "1843",
+  "gag": ""
+ },
+ {
+  "k": "t06_3",
+  "seg": "t06",
+  "cue": "long before the American Civil War.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Timeline with pins FAX 1843 and CIVIL WAR 1861",
+  "text": "1843 | 1861",
+  "gag": ""
+ },
+ {
+  "k": "t06_4",
+  "seg": "t06",
+  "cue": "Somehow, offices still use it.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Office with a fax machine covered in cobwebs, a worker staring at it",
+  "text": "",
+  "gag": "cobwebs"
+ },
+ {
+  "k": "t07_1",
+  "seg": "t07",
+  "cue": "Time is not a line you walk along.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "A straight line with a crossed-out walking figure",
+  "text": "NOT A LINE",
+  "gag": ""
+ },
+ {
+  "k": "t07_2",
+  "seg": "t07",
+  "cue": "It is a rubber band,",
+  "framing": "close",
+  "krog": "none",
+  "desc": "A timeline made of a stretched rubber band",
+  "text": "RUBBER BAND",
+  "gag": ""
+ },
+ {
+  "k": "t07_3",
+  "seg": "t07",
+  "cue": "and your brain stretched it wrong.",
+  "framing": "medium",
+  "krog": "right arm club, left arm hang, mouth smirk, eyes side, brows normal, costume pelt",
+  "desc": "Krog stretching the rubber band timeline until it snaps",
+  "text": "",
+  "gag": "snap"
+ },
+ {
+  "k": "r01_1",
+  "seg": "r01",
+  "cue": "Report card.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "A report card with five rows",
+  "text": "REPORT CARD",
+  "gag": ""
+ },
+ {
+  "k": "r01_2",
+  "seg": "r01",
+  "cue": "One: Cleopatra lived closer to the iPhone than to the pyramids.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Report card row with a big green check mark",
+  "text": "1. CLEOPATRA ✓",
+  "gag": "stamp"
+ },
+ {
+  "k": "r01_3",
+  "seg": "r01",
+  "cue": "Two: mammoths outlived the Great Pyramid.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Report card row with a mammoth icon and a check mark",
+  "text": "2. MAMMOTHS ✓",
+  "gag": ""
+ },
+ {
+  "k": "r01_4",
+  "seg": "r01",
+  "cue": "Three: Oxford is older than the Aztec Empire.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Report card row with a tower icon and a check mark",
+  "text": "3. OXFORD ✓",
+  "gag": ""
+ },
+ {
+  "k": "r02_1",
+  "seg": "r02",
+  "cue": "Krog give all A.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog holding a pencil, grinning at a row of As",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r02_2",
+  "seg": "r02",
+  "cue": "Krog give self A plus.",
+  "framing": "close",
+  "krog": "right arm fistUp, left arm hang, mouth smirk, eyes closed, brows normal, costume pelt",
+  "desc": "Krog writing A+ on his own forehead",
+  "text": "A+",
+  "gag": ""
+ },
+ {
+  "k": "r03_1",
+  "seg": "r03",
+  "cue": "Four: T rex lived closer to you than to Stegosaurus.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Report card row with a T rex icon and a check mark",
+  "text": "4. T REX ✓",
+  "gag": ""
+ },
+ {
+  "k": "r03_2",
+  "seg": "r03",
+  "cue": "Five: sharks are older than trees.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Report card row with a shark and a tree",
+  "text": "5. SHARKS ✓",
+  "gag": ""
+ },
+ {
+  "k": "r03_3",
+  "seg": "r03",
+  "cue": "Final grade for your sense of time: needs improvement.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Red pen writing a grade on the card",
+  "text": "NEEDS IMPROVEMENT",
+  "gag": "mock grade"
+ },
+ {
+  "k": "r04_1",
+  "seg": "r04",
+  "cue": "Krog fail.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes closed, brows worried, costume pelt",
+  "desc": "Krog looking at a big red F",
+  "text": "F",
+  "gag": ""
+ },
+ {
+  "k": "r04_2",
+  "seg": "r04",
+  "cue": "Krog okay with fail.",
+  "framing": "wide",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog giving a thumbs up in front of the big red F",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "o01_1",
+  "seg": "o01",
+  "cue": "If your brain just reorganized itself, subscribe.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Subscribe button with a bell",
+  "text": "SUBSCRIBE",
+  "gag": ""
+ },
+ {
+  "k": "o01_2",
+  "seg": "o01",
+  "cue": "Next time, more history that your teacher filed in the wrong drawer. Thanks for watching.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Filing cabinet with one drawer open and papers flying",
+  "text": "WRONG DRAWER",
+  "gag": ""
+ },
+ {
+  "k": "o02_1",
+  "seg": "o02",
+  "cue": "Krog go lie down.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes closed, brows normal, costume pelt",
+  "desc": "Krog lying on the floor looking up",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o02_2",
+  "seg": "o02",
+  "cue": "Krog count ceiling.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth flat, eyes up, brows normal, costume pelt",
+  "desc": "Krog pointing at tally marks on the ceiling",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o02_3",
+  "seg": "o02",
+  "cue": "Stay Krog.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog giving a thumbs up",
+  "text": "STAY KROG",
+  "gag": ""
+ }
+]

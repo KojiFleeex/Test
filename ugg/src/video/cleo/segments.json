@@ -1,0 +1,317 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "When Cleopatra was born, the pyramids were already ancient. Not old. Ancient. To her, the pyramids were older than she is to you.",
+  "tt": "[dramatic] When Cleopatra was born, the pyramids were already ancient. Not old. Ancient. To her, the pyramids were older than she is to you."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog confused. Krog head hurt already.",
+  "tt": "[confused] Krog confused. Krog head hurt already."
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Welcome to history, where time is fake. Today, five facts that make your school timeline look like a drawing by a toddler.",
+  "tt": "[sarcastic] Welcome to history, where time is fake. Today, five facts that make your school timeline look like a drawing by a toddler."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog like drawing. Krog draw sun.",
+  "tt": "[happy] Krog like drawing. Krog draw sun."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog. He lives at the very left of every timeline, and he thinks it is all one afternoon. Today he is our professor. Please do not ask why.",
+  "tt": "[deadpan] Meet Krog. He lives at the very left of every timeline, and he thinks it is all one afternoon. Today he is our professor. Please do not ask why."
+ },
+ {
+  "id": "h06",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog professor now. Krog have glasses. Krog see nothing.",
+  "tt": "[excited] Krog professor now. Krog have glasses. Krog see nothing."
+ },
+ {
+  "id": "h07",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Five proofs, one twist, one report card. Let us begin with the one that gave this video its name.",
+  "tt": "[narration] Five proofs, one twist, one report card. Let us begin with the one that gave this video its name."
+ },
+ {
+  "id": "b101",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "Proof one. The Great Pyramid of Giza was finished around twenty five sixty BC. Cleopatra was born in sixty nine BC. Do the math. That is roughly twenty five hundred years.",
+  "tt": "[narration] Proof one. The Great Pyramid of Giza was finished around twenty five sixty BC. Cleopatra was born in sixty nine BC. Do the math. That is roughly twenty five hundred years."
+ },
+ {
+  "id": "b102",
+  "chapter": "b1",
+  "speaker": "krog",
+  "t": "Long time. Krog wait for lunch that long once.",
+  "tt": "[confused] Long time. Krog wait for lunch that long once."
+ },
+ {
+  "id": "b103",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "The iPhone came out in two thousand seven. From her birth to then is about two thousand seventy five years. Cleopatra lived closer to the iPhone than to the pyramids.",
+  "tt": "[dramatic] The iPhone came out in two thousand seven. From her birth to then is about two thousand seventy five years. Cleopatra lived closer to the iPhone than to the pyramids."
+ },
+ {
+  "id": "b104",
+  "chapter": "b1",
+  "speaker": "krog",
+  "t": "Krog want selfie with Cleopatra. Cleopatra want selfie with pyramid.",
+  "tt": "[excited] Krog want selfie with Cleopatra. Cleopatra want selfie with pyramid."
+ },
+ {
+  "id": "b105",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "She was Greek, actually, from the Ptolemy family. And Greeks were already touring the pyramids. Herodotus wrote about them around four fifty BC. Presumably the gift shop came later.",
+  "tt": "[deadpan] She was Greek, actually, from the Ptolemy family. And Greeks were already touring the pyramids. Herodotus wrote about them around four fifty BC. Presumably the gift shop came later."
+ },
+ {
+  "id": "b106",
+  "chapter": "b1",
+  "speaker": "krog",
+  "t": "Krog buy tiny pyramid. Krog lose tiny pyramid.",
+  "tt": "[happy] Krog buy tiny pyramid. Krog lose tiny pyramid."
+ },
+ {
+  "id": "b201",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Proof two. Woolly mammoths. Everyone files them next to the dinosaurs. But a small group lived on Wrangel Island, in the Arctic, until about four thousand years ago.",
+  "tt": "[narration] Proof two. Woolly mammoths. Everyone files them next to the dinosaurs. But a small group lived on Wrangel Island, in the Arctic, until about four thousand years ago."
+ },
+ {
+  "id": "b202",
+  "chapter": "b2",
+  "speaker": "krog",
+  "t": "Mammoth! Krog know mammoth. Mammoth friend.",
+  "tt": "[excited] Mammoth! Krog know mammoth. Mammoth friend."
+ },
+ {
+  "id": "b203",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Four thousand years ago is around two thousand BC. The Great Pyramid was already standing. The mammoths outlived the pyramid by more than five hundred years.",
+  "tt": "[dramatic] Four thousand years ago is around two thousand BC. The Great Pyramid was already standing. The mammoths outlived the pyramid by more than five hundred years."
+ },
+ {
+  "id": "b204",
+  "chapter": "b2",
+  "speaker": "krog",
+  "t": "Mammoth see pyramid? Mammoth not impressed.",
+  "tt": "[surprised] Mammoth see pyramid? Mammoth not impressed."
+ },
+ {
+  "id": "b205",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Same timeline, new pins. Pyramid, then mammoth. Your brain filed these in different museum wings, and the museum was wrong.",
+  "tt": "[sarcastic] Same timeline, new pins. Pyramid, then mammoth. Your brain filed these in different museum wings, and the museum was wrong."
+ },
+ {
+  "id": "b301",
+  "chapter": "b3",
+  "speaker": "narrator",
+  "t": "Proof three. Oxford University. Teaching was happening there by ten ninety six. Students were already complaining about homework.",
+  "tt": "[narration] Proof three. Oxford University. Teaching was happening there by ten ninety six. Students were already complaining about homework."
+ },
+ {
+  "id": "b302",
+  "chapter": "b3",
+  "speaker": "krog",
+  "t": "Krog hate homework. Krog invent homework hate.",
+  "tt": "[angry] Krog hate homework. Krog invent homework hate."
+ },
+ {
+  "id": "b303",
+  "chapter": "b3",
+  "speaker": "narrator",
+  "t": "The Aztec city of Tenochtitlan was founded in thirteen twenty five. That is roughly two hundred thirty years after Oxford started. The university is older than the Aztec Empire.",
+  "tt": "[dramatic] The Aztec city of Tenochtitlan was founded in thirteen twenty five. That is roughly two hundred thirty years after Oxford started. The university is older than the Aztec Empire."
+ },
+ {
+  "id": "b304",
+  "chapter": "b3",
+  "speaker": "krog",
+  "t": "Oxford old. Aztec new. Krog brain go squish.",
+  "tt": "[confused] Oxford old. Aztec new. Krog brain go squish."
+ },
+ {
+  "id": "b305",
+  "chapter": "b3",
+  "speaker": "narrator",
+  "t": "Medieval England and the Aztecs feel like different eras. They are not. Same era, different continents, zero group chat.",
+  "tt": "[deadpan] Medieval England and the Aztecs feel like different eras. They are not. Same era, different continents, zero group chat."
+ },
+ {
+  "id": "b401",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "Proof four. Stegosaurus and Tyrannosaurus rex. Every kid puts them in the same dinosaur box. Same movie, same toy shelf, same fight.",
+  "tt": "[narration] Proof four. Stegosaurus and Tyrannosaurus rex. Every kid puts them in the same dinosaur box. Same movie, same toy shelf, same fight."
+ },
+ {
+  "id": "b402",
+  "chapter": "b4",
+  "speaker": "krog",
+  "t": "Rex bonk Stego. Krog see in movie.",
+  "tt": "[happy] Rex bonk Stego. Krog see in movie."
+ },
+ {
+  "id": "b403",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "Stegosaurus lived roughly one hundred fifty million years ago. T rex lived about sixty eight to sixty six million years ago. The gap between them is about eighty million years.",
+  "tt": "[narration] Stegosaurus lived roughly one hundred fifty million years ago. T rex lived about sixty eight to sixty six million years ago. The gap between them is about eighty million years."
+ },
+ {
+  "id": "b404",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "Now check the other side. T rex is only about sixty six million years from you. So T rex lived closer to you than to Stegosaurus.",
+  "tt": "[dramatic] Now check the other side. T rex is only about sixty six million years from you. So T rex lived closer to you than to Stegosaurus."
+ },
+ {
+  "id": "b405",
+  "chapter": "b4",
+  "speaker": "krog",
+  "t": "Rex and Stego never meet? Krog sad. Krog cancel fight.",
+  "tt": "[surprised] Rex and Stego never meet? Krog sad. Krog cancel fight."
+ },
+ {
+  "id": "b501",
+  "chapter": "b5",
+  "speaker": "narrator",
+  "t": "Proof five. Trees. Pretty old, right? The first trees showed up around three hundred eighty five million years ago. Hold that number.",
+  "tt": "[narration] Proof five. Trees. Pretty old, right? The first trees showed up around three hundred eighty five million years ago. Hold that number."
+ },
+ {
+  "id": "b502",
+  "chapter": "b5",
+  "speaker": "krog",
+  "t": "Tree old. Krog sit on tree. Tree not complain.",
+  "tt": "[happy] Tree old. Krog sit on tree. Tree not complain."
+ },
+ {
+  "id": "b503",
+  "chapter": "b5",
+  "speaker": "narrator",
+  "t": "Sharks were already swimming around four hundred fifty million years ago. Sharks are older than trees. The oceans had top predators before the land had shade.",
+  "tt": "[dramatic] Sharks were already swimming around four hundred fifty million years ago. Sharks are older than trees. The oceans had top predators before the land had shade."
+ },
+ {
+  "id": "b504",
+  "chapter": "b5",
+  "speaker": "krog",
+  "t": "Shark beat tree. Krog afraid of both. Krog stay on rock.",
+  "tt": "[surprised] Shark beat tree. Krog afraid of both. Krog stay on rock."
+ },
+ {
+  "id": "t01",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "So why does this feel so wrong? Because your brain files everything before about a thousand years ago into one blurry bucket labelled ancient.",
+  "tt": "[narration] So why does this feel so wrong? Because your brain files everything before about a thousand years ago into one blurry bucket labelled ancient."
+ },
+ {
+  "id": "t02",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog bucket. Krog put everything in bucket.",
+  "tt": "[confused] Krog bucket. Krog put everything in bucket."
+ },
+ {
+  "id": "t03",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Egypt, mammoths, Romans, knights, all in the bucket. Inside it, everything feels equally far away. In real life, the gaps are enormous. That is the trick.",
+  "tt": "[deadpan] Egypt, mammoths, Romans, knights, all in the bucket. Inside it, everything feels equally far away. In real life, the gaps are enormous. That is the trick."
+ },
+ {
+  "id": "t04",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Even the Romans did it. Roman visitors toured Egypt and scratched their names into monuments. To them, the pyramids were ancient history, and tourist stops.",
+  "tt": "[narration] Even the Romans did it. Roman visitors toured Egypt and scratched their names into monuments. To them, the pyramids were ancient history, and tourist stops."
+ },
+ {
+  "id": "t05",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog also write name on wall. Krog write KROG. Krog spell it wrong.",
+  "tt": "[happy] Krog also write name on wall. Krog write KROG. Krog spell it wrong."
+ },
+ {
+  "id": "t06",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "One bonus. The fax machine was patented in eighteen forty three, long before the American Civil War. Somehow, offices still use it.",
+  "tt": "[sarcastic] One bonus. The fax machine was patented in eighteen forty three, long before the American Civil War. Somehow, offices still use it."
+ },
+ {
+  "id": "t07",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Time is not a line you walk along. It is a rubber band, and your brain stretched it wrong.",
+  "tt": "[dramatic] Time is not a line you walk along. It is a rubber band, and your brain stretched it wrong."
+ },
+ {
+  "id": "r01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Report card. One: Cleopatra lived closer to the iPhone than to the pyramids. Two: mammoths outlived the Great Pyramid. Three: Oxford is older than the Aztec Empire.",
+  "tt": "[narration] Report card. One: Cleopatra lived closer to the iPhone than to the pyramids. Two: mammoths outlived the Great Pyramid. Three: Oxford is older than the Aztec Empire."
+ },
+ {
+  "id": "r02",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog give all A. Krog give self A plus.",
+  "tt": "[excited] Krog give all A. Krog give self A plus."
+ },
+ {
+  "id": "r03",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Four: T rex lived closer to you than to Stegosaurus. Five: sharks are older than trees. Final grade for your sense of time: needs improvement.",
+  "tt": "[deadpan] Four: T rex lived closer to you than to Stegosaurus. Five: sharks are older than trees. Final grade for your sense of time: needs improvement."
+ },
+ {
+  "id": "r04",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog fail. Krog okay with fail.",
+  "tt": "[happy] Krog fail. Krog okay with fail."
+ },
+ {
+  "id": "o01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If your brain just reorganized itself, subscribe. Next time, more history that your teacher filed in the wrong drawer. Thanks for watching.",
+  "tt": "[narration] If your brain just reorganized itself, subscribe. Next time, more history that your teacher filed in the wrong drawer. Thanks for watching."
+ },
+ {
+  "id": "o02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog go lie down. Krog count ceiling. Stay Krog.",
+  "tt": "[happy] Krog go lie down. Krog count ceiling. Stay Krog."
+ }
+]
