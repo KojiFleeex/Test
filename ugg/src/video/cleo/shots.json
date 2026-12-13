@@ -422,7 +422,7 @@
  {
   "k": "b203_3",
   "seg": "b203",
-  "cue": "The mammoths outlived the pyramid by more than five hundred years.",
+  "cue": "Mammoths were still walking around",
   "framing": "split",
   "krog": "none",
   "desc": "Left panel pyramid, right panel mammoth, bracket between them",
@@ -812,7 +812,7 @@
  {
   "k": "b503_1",
   "seg": "b503",
-  "cue": "Sharks were already swimming around four hundred fifty million years ago.",
+  "cue": "Early sharks were already swimming",
   "framing": "card",
   "krog": "none",
   "desc": "Timeline SHARKS 450M, TREES 385M, YOU",
@@ -1082,7 +1082,7 @@
  {
   "k": "r01_3",
   "seg": "r01",
-  "cue": "Two: mammoths outlived the Great Pyramid.",
+  "cue": "Two: mammoths were still alive",
   "framing": "close",
   "krog": "none",
   "desc": "Report card row with a mammoth icon and a check mark",
