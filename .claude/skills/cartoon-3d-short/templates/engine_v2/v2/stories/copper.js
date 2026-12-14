@@ -23,6 +23,9 @@ export const THUMBS = {
   A: { label: "Authentisch", cam: { pos: [-3.1, 1.3, 53.75], look: [-2.76, 1.3, 51.5], fov: 42, roll: 1 } },
   B: { label: "Dynamisch", emo: "surprised", face: { eyes: "wide", mouth: "oh", brow: [-0.62, -0.12], look: [0.6, -0.8] }, pantsScale: 1.55, pantsAt: [0.22, -0.24, 0.22],
        cam: { pos: [-3.2, 0.95, 53.55], look: [-2.76, 1.35, 51.5], fov: 48, roll: -4 } },
+  // D (Creator-Wahl): Untersicht aus B + Aufbau/Schrift aus C; Hand sichtbar am Bund, Gesicht UND Hose scharf
+  D: { label: "Final", emo: "surprised", face: { eyes: "wide", mouth: "oh", brow: [-0.62, -0.12], look: [0.6, -0.8] }, pantsScale: 1.4, pantsAt: [0.18, -0.27, 0.2], grip: [0.13, -0.02, -0.03],
+       cam: { pos: [-3.14, 0.85, 53.95], look: [-2.77, 1.5, 51.5], fov: 50, roll: -4 }, fill: 1.4, fillUp: 3, focusBoth: 1, range: 0.3, bokeh: 2.4, text: ["COPPER", "PANTS?!"] },
   C: { label: "Neugier", cam: { pos: [-3.1, 1.3, 54.0], look: [-2.74, 1.45, 51.5], fov: 50, roll: 1 }, text: ["COPPER", "PANTS?!"] },
 };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -67,6 +70,7 @@ function thumbPants(pz, TN) {
   const P = add(new THREE.BoxGeometry(0.085, 0.075, 0.012), patch, -0.096 * k, -0.27 * k, 0.07 * k, 0.08);                                // riveted patch, left leg
   for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(rv, bm, P.position.x + dx * 0.032, P.position.y + dy * 0.027, P.position.z + 0.008).scale.setScalar(0.7);
   for (const [x, y, r] of [[0.03, -0.1, 0.5], [0.07, -0.13, 0.2], [0.11, -0.28, -0.3]]) add(new THREE.BoxGeometry(0.05, 0.004, 0.003), scr, x * k, y * k, 0.067 * k, r);   // fine scratches
+  if (TN.grip) for (const c of pz.children) c.position.add(new THREE.Vector3(...TN.grip));   // AFTER all details: grip point -> waistband corner (hand visible)
 }
 
 export async function build({ scene, look, camera, renderer, w, h, overlay }) {
@@ -387,7 +391,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   planarMaterial(W.water.material, RF, { strength: 0.65, f0: 0.05, fmax: 0.55, distort: 0.05, tint: "#e2f4ff", key: "rfCu" });
   const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.0, elev: -6 });
   let FL = null;
-  if (TN) thumbLight(scene, TN);
+  if (TN) thumbLight(scene, TN, { fillUp: TN.fillUp ?? 18 });
   API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); reflectFrame(renderer, QS.get("norf") ? [] : [RF], c); if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
 
   // engine frames -> voice frames (dev: ?pick=v0,v1,... renders those voice frames as engine frames 0,1,...)
@@ -405,7 +409,9 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
       if (z <= 0 || Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) continue;
       r.push({ z, sz: (Math.min(1, y1) - Math.max(-1, y0)) / 2, H: _bx.max.y - _bx.min.y }); }
     return r.filter((g) => g.sz >= 0.06); };
-  out.dofAt = (F) => { if (TN) return thumbDof(TN, TN.cam.pos, head("jack", wrap(mapF(F)), 1.3), BSC());
+  out.dofAt = (F) => { if (TN) { const hj = head("jack", wrap(mapF(F)), 1.3); let fp = hj;
+      if (TN.focusBoth) { const c = new THREE.Box3().setFromObject(CC.props.pants).getCenter(V()); fp = L3(hj, toA(c), 0.5); }   // face + pants share the focal plane
+      return thumbDof(TN, TN.cam.pos, fp, BSC()); }
     const d = dofRaw(F); if (!(d.bokeh > 0.05)) return d;
     const f = wrap(mapF(F)), c = cuK(f).k, hk = chK(f).k, mode = c >= hk ? "cu" : "chr", G = figsNow(), nr = camera.near;
     let focus = d.focus, R = d.range, bokeh = d.bokeh;

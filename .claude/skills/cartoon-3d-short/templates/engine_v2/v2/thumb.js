@@ -20,13 +20,13 @@ export function thumbVariant(QS, THUMBS) {
 
 /** soft warm fill from the camera side (removes the green grass/sky cast on white faces) + warm rim from behind.
  *  Deliberately weak: natural sunlight stays the key light; no flare, no glow. */
-export function thumbLight(scene, TN, { fill = 0.9, fillColor = "#ffe6cc", rim = 1.4, rimColor = "#fff0dc" } = {}) {
+export function thumbLight(scene, TN, { fill = 0.9, fillColor = "#ffe6cc", rim = 1.4, rimColor = "#fff0dc", fillUp = 18 } = {}) {   // fillUp low = fill more frontal (cancels green ground bounce under the chin)
   const F = new THREE.DirectionalLight(TN.fillColor || fillColor, TN.fill ?? fill); F.castShadow = false;
   const R = new THREE.DirectionalLight(TN.rimColor || rimColor, TN.rim ?? rim); R.castShadow = false;
   scene.add(F, F.target, R, R.target);
   const c = TN.cam, d = new THREE.Vector3(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), side = new THREE.Vector3(-d.z, 0, d.x);
   const L = new THREE.Vector3(...c.look);
-  F.target.position.copy(L); F.position.copy(L).addScaledVector(d, -30).addScaledVector(side, -14).add(new THREE.Vector3(0, 18, 0));   // front-left, above
+  F.target.position.copy(L); F.position.copy(L).addScaledVector(d, -30).addScaledVector(side, -14).add(new THREE.Vector3(0, fillUp, 0));   // front-left, above
   R.target.position.copy(L); R.position.copy(L).addScaledVector(d, 30).addScaledVector(side, 16).add(new THREE.Vector3(0, 14, 0));    // behind-right
   F.target.updateMatrixWorld(); R.target.updateMatrixWorld();
   return { fill: F, rim: R };

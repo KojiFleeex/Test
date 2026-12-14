@@ -63,6 +63,11 @@ Sie zeigt einen echten Moment des Clips, darf aber Objektgrößen, Pose, Mimik, 
 - Material fürs Thumbnail: etwas tieferer Grundton, roughness ~.24, weiches `glossBand` diagonal, Nieten im **Objektton statt Messing** (kein Goldlook), Flicken, dunkler Saum, 2-3 feine Kratzer.
 - Licht: schwache warme Fülle von der Kameraseite (entfernt den Grünstich auf weißen Köpfen) + warme Kante von hinten, **kein Flare, kein Glow**; Hintergrund mit leichtem DOF, Schiff/Ort an Silhouette erkennbar.
 - Text (nur eine Variante): max. 2 Zeilen, Segoe UI Black weiß/gelb, schwarze Kontur, oben über Himmel, **nicht auf Hut/Gesicht** (Abstand prüfen).
+- **Hand sichtbar am Objekt:** Griffpunkt an die Bund-/Objektecke legen (`grip` in THUMBS), Versatz NACH allen Details anwenden (sonst schweben Säume/Nieten daneben). Etwas Abstand zwischen Mund und Objekt.
+- **Gesicht und Objekt gleichzeitig scharf:** Fokus auf die Mitte zwischen Kopf und Objekt (`focusBoth`, range ~.3), Hintergrund bokeh ~2,4.
+- **Grünstich weg:** Fülllicht flach von vorn (`fillUp` ~3 statt 18). Copper D: Gesicht von RGB 198/195/174 auf 220/214/199.
+- **Kamera aus gemessenen Positionen rechnen** (`pdbg=1` loggt `[tn]` Kopf + Objekt-BBox): Breite der Motivbox × 16/9 = Bildhöhe, daraus Abstand/FOV. Drei geschätzte Kameras verfehlten (angeschnitten).
+- **Untersicht mit Text** (Creator-Wahl Copper D): Kamera unter Kopfhöhe (Roll −4°), Schrift ~8 % schmaler (`--text-width 0.72`), deutlicher Himmel zwischen Schrift und Hut.
 - Prüfen bei 180 px Breite in Farbe UND Graustufen (Feed-Vergleich): Objekt erkennbar, Emotion lesbar, Frage entsteht. Die Wahl trifft extern (ChatGPT/Creator).
 
 ## Referenzszenen (beste eigene Szenen, mit Parametern)
