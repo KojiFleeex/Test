@@ -1,0 +1,74 @@
+{
+ "_hinweis": "Alle Zeiten in Sekunden im fertigen Video (Engine-Frame = Zeit * fps). Pfade relativ zu diesem Ordner. Schlüssel mit _ werden ignoriert.",
+ "episode": "<name>",
+ "fps": 30,
+ "page": "t_story.html",
+ "query": "story=<name>",
+ "audio": "mix.wav",
+ "audio_offset_s": 0.0,
+ "words": "words.json",
+ "words_offset_s": 0.0,
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 63.5,
+  "tolerance_s": 0.5
+ },
+ "keyframes": {
+  "A": 1.0,
+  "B": 30.0,
+  "C": 50.0,
+  "preview": 2.0
+ },
+ "thumb_candidates": [
+  2.0,
+  50.0
+ ],
+ "thumb_video": "<optional: Export OHNE Untertitel für saubere Thumbnail-Frames, sonst weglassen>",
+ "critical_shots": [
+  {
+   "id": "held",
+   "start": 27.0,
+   "peak": 28.0,
+   "end": 29.5
+  }
+ ],
+ "probes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.0,
+   "turn": 1.0
+  },
+  {
+   "id": "held",
+   "start": 26.5,
+   "end": 30.0,
+   "turn": 28.0,
+   "contacts": [
+    28.0
+   ]
+  }
+ ],
+ "transitions": [],
+ "scenes": [
+  {
+   "id": "S1_hook",
+   "start": 0.0,
+   "end": 3.0
+  },
+  {
+   "id": "S2",
+   "start": 3.0,
+   "end": 9.0
+  }
+ ],
+ "impacts": [
+  28.0
+ ],
+ "cuts": [],
+ "planned_jumps": [],
+ "dense_budget": 480,
+ "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+ "qa_dir": "qa"
+}

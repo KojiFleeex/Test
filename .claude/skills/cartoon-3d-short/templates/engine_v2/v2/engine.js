@@ -57,5 +57,5 @@ export async function createEngine(canvas, story, { w = 1080, h = 1920, msaa = 4
     post.render();
     if (overlay.children.length) { const ac = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(null); renderer.render(overlay, camera); renderer.autoClear = ac; }
   }
-  return { renderFrame, frames: story.frames, renderer, scene, camera, look, post };
+  return { renderFrame, frames: story.frames, renderer, scene, camera, look, post, story: S };   // story: S for probes (camcheck.cjs)
 }

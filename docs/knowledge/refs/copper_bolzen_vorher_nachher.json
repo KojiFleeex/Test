@@ -1,0 +1,237 @@
+{
+ "id": "copper_bolzen_vorher_nachher",
+ "episode": "copper",
+ "page": "t_story.html",
+ "query": "story=copper",
+ "frame": 1047,
+ "t": 34.9,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "figur",
+  "beweis",
+  "material",
+  "closeup"
+ ],
+ "why": "Phase 5 Vorher/Nachher-Gewinn: rostiger Bolzen neben dem Gesicht, intakter Nachbar vorher im Bild (qa/patch_r_bolzen)",
+ "date": "2026-12-14",
+ "story_hash": "ff3ccceb8563",
+ "engine_hash": "243292a068ee",
+ "probe": {
+  "frame": 1047,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    44.375,
+    0.878,
+    44.099
+   ],
+   "look": [
+    42.375,
+    1.309,
+    42.272
+   ],
+   "fov": 42,
+   "roll": 0,
+   "near": 0.1,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 3.003,
+   "range": 1.6,
+   "bokeh": 2.1
+  },
+  "motionBlur": 0.055,
+  "look": {
+   "sunAz": 125,
+   "sunEl": 32,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.14,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     53.489,
+     8.788,
+     34.489
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ff8a3a",
+    "intensity": 7.501,
+    "pos": [
+     -61.5,
+     1.45,
+     25.7
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 1.296,
+    "pos": [
+     -31.052,
+     -10.144,
+     -24.804
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.011,
+  "cover": [
+   {
+    "name": "copperPlates",
+    "share": 0.452,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.28,
+     "metalness": 0.85,
+     "envMapIntensity": 1.7,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "alarm",
+    "share": 0.15,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.55,
+     "metalness": 0,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "SphereGeometry",
+    "share": 0.093,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "CylinderGeometry",
+    "share": 0.067,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "bolt",
+    "share": 0.062,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.9,
+     "metalness": 0,
+     "opacity": 1,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "LatheGeometry",
+    "share": 0.042,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "cw_gloss",
+    "share": 0.032,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.4,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "terrain",
+    "share": 0.021,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.9,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   }
+  ]
+ }
+}

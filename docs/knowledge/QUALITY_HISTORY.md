@@ -1,0 +1,57 @@
+# QUALITY_HISTORY.md
+Qualitätsentwicklung jeder Produktion mit konkreten visuellen Belegen und externem Feedback. Neueste unten.
+**Belege** = Dateien mit Zeitcode. **Extern** = Creator, ChatGPT/Astra. Alte Noten (1-10, frische Bewerter-Agenten) stehen nur
+historisch da: subjektiv, Streuung ±1, zwischen Folgen NICHT vergleichbar, kein Ziel (SHORTS_REGIE §15).
+Seit 2026-12-14 erzeugt `regie_qa.py learn shorts/<folge>` einen Entwurf aus QA.md, BEOBACHTUNGEN.md, CHATGPT_REVIEW.md,
+VERBESSERUNG.md und camcheck.
+
+## Pisa – "The Tower That War Saved" (2026-12-11/12)
+- Versionen: 21 Bewertungsrunden, Plateau ~6,3 (historisch).
+- Belege: `shorts/pisa/preview_r1..r5.mp4`, `master_crf18.mp4`.
+- Extern: Creator "die Figuren sind 2D, wir hatten doch 3D-Figuren" → 3D-Cast.
+- Messbar besser: Kamerasprünge 39 → 0 (motion_profile), hold 49 % → 17 %.
+- Offen geblieben: Figuren-Animation, Requisiten-Lesbarkeit.
+
+## Big Ben – "Why Big Ben Runs on Pennies" (2026-12-12)
+- Versionen v1 → v8b. Größte Wende: Diorama-Look (v1) nach "dull, stumpf, leblos".
+- Belege: `shorts/bigben/qa_v3.jpg … qa_v7.jpg`, `look_v3_vorher_nachher.jpg`, `v8_frames.jpg`, `fin_sheet.jpg`;
+  Final `Videos\bloky\Why Big Ben Runs on Pennies DIORAMA v8b 2K.mp4`.
+- Extern (Creator pro Version): Brett ganz zeigen (v4), Uhr öffnet sich komplett (v4), Vorlauf/Kamera zu schnell (v5),
+  "AI-Slop" + leere Hintergründe (v6), Stimme zu spät + Ganzbild-Blur (v7), Blur/Zahnräder/Musik (v8) → "passt erstmal" (v8b).
+- Offen: Nacht-Innenraum ohne Außenblick; Schaukelkinder unscharf.
+
+## Molasses / Boston – "Why A Wave Of Syrup Hit Boston" (2026-12-13) · abgeschlossene Fallstudie
+- Versionen v1 → v6 (+ Astra-V7-Plan, nicht gebaut).
+- Belege: `Videos\bloky\molasses_v4/v5/v6_720p.mp4`, `refs/astra_molasses_v7/`; Analyse in `docs/SHORTS_REGIE.md` §11-15.
+- Extern: Creator v1 (Texturen, Props, Licht, "draußen"), v2 (Figuren spielen Text, Sonne/Reflexionen, Close-ups), v4 (Referenz
+  "Second Draw": Lebendigkeit, 0.5-Weitwinkel, Rack Focus, Zeitlupe), v5 (Text/Figuren geblurrt), v6 ("Anfang cool, Animation
+  schlecht"). SHORTS_REGIE (extern): Einstieg, Vorschaukarte, Flut-Lesbarkeit schwach; Wiedererkennung stark.
+- Messbar besser: Frames mit unscharfer Hauptfigur 628 → 149 (Blur-Probe v4 → v5).
+
+## Ice – "How He Got Rich Selling Ice" (2026-12-13)
+- Version: 1 Final nach 3 Vorschauen (`shorts/ice/ice_p1..p3_540.mp4`, `ice_final_720/1080.mp4`).
+- Extern: Astra-Regieplan (Eisblock als 2. Hauptfigur, Brett-Reise). Astra-Kritik der Vorschau nicht genutzt.
+- Nachträgliche Sichtprüfung 2026-12-14 (Scratchpad, Werkzeug-Test): Hook 01,2-02,4 s Figur verlässt das Bild; Vorschau 02,0 s
+  angeschnitten; 15,37 s Near-Clipping (schwarzer Keil); 10,03 s Segel-Wipe 100 % deckend; Fokus-Verdacht 11,4 s widerlegt.
+- Offen: Miniatur-Gefühl, Körper-Acting, Rahmung (Figuren angeschnitten).
+
+## copper – "Why Old Ships Wore Copper Pants" (2026-12-14)
+- Versionen: First Take copper_final_1080.mp4 (Phase 3, 64,4 s) → EINE Korrekturrunde (Phase 5) per Teilrender F0-86, F473-646, F864-1108, F1316-1475, F1504-1650 + zwei Nachkorrekturen; kein Komplettrender
+- Belege: qa/patch_r_*/vn_review.jpg (Vorher/Nachher an den Review-Zeitcodes), qa/dense/index.md, review/thumb_T1_neu_karten.png
+- Extern ChatGPT (X1): stärkste Szenen 8,9-15,7 s (Plankenbruch), 41,8-44,1 s (Seife); Hauptkritik 33,5-35,2 s Bolzen ohne Vorher-Zustand, 44,1-48,7 s Schnittmodell halbtransparent + Rost zu spät, 0-2,1 s Hook ohne Kupferkontakt · übernommen 5, teilweise 2, später 1, abgelehnt 1
+- Extern Creator (X2): ausstehend
+- Besser als bisher (mit Beleg): Beweis-Shot intakt → rostig am selben Objekt (33,1-35,1 s); Schnittmodell deckend mit Labels (44,3-48,6 s); ein Schnitt statt Reißschwenk (15,93 s) · Schlechter/gleich: Figuren am Bildrand (CM-05, 5 Tags), Saintes unverändert
+- Neue Technik: Schnittmodell mit Zeitraffer-Abtrag + Kontakt-Ring; wandernder Glanzreflex auf dem Schlüsselwort · Neue Referenzszene: copper_plankenbruch (refshot)
+- Offen: Handschieben der Gegenmittel (ChatGPT Nr. 4), Saintes vereinfachen (Nr. 5), Schild-NDC-Check (CM-27)
+
+## Eintrag pro Produktion (Vorlage)
+```
+## <Folge> – "<Titel>" (<Datum>)
+- Versionen: First Take <datei> → Korrekturrunde <datei> (Teilrender: <Bereiche>)
+- Belege: review/kontaktbogen.jpg, qa/dense/index.md, qa/patch_*/vorher_nachher.jpg, Referenzvergleich qa/refcompare.jpg
+- Extern ChatGPT (X1): <Top-Punkte mit Zeitcode> · übernommen <n>, angepasst <n>, abgelehnt <n>
+- Extern Creator (X2): <Freigabe/Zitat>
+- Besser als bisher (mit Beleg): <…> · Schlechter/gleich: <…>
+- Neue Technik: <…> (Status in ANIMATION_LIBRARY) · Neue Referenzszene: <id>
+- Offen: <…>
+```

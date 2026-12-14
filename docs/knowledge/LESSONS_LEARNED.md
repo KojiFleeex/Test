@@ -1,0 +1,81 @@
+# LESSONS_LEARNED.md
+Fehler, Ursachen und erfolgreiche Lösungen aus ALLEN Produktionen (TEAM_WORKFLOW Phase 6). Nicht komplett laden: in Phase 1 per
+`regie_qa.py kb "<thema>"` nur ähnliche Einträge holen. Wiederkehrendes steht verdichtet in `COMMON_MISTAKES.md` (IDs CM-xx),
+technische Detailwerte in `.claude/skills/cartoon-3d-short/LEARNINGS.md` (Abschnittsnummern in Klammern).
+Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erkannt** · **Wiederverwendbar** · **Für künftige Videos**.
+
+## Vor 2026-12-11 – frühere Pipeline (s01-s12, Hannibal)
+- Videos in `Videos\bloky` (s01 Glass Drop … s12, S11 Hannibal). Keine dokumentierten Befunde in diesem System; nicht als
+  Qualitätsmaßstab verwenden.
+
+## 2026-12-11 – Snow Rail (v2-Demo, 5 s) (LEARNINGS: Demo)
+- Env-Map pro Frame neu gebacken → Neu-Bake bei Kamerawinkel → nur bei Preset-Wechsel backen (50 s → 0,15 s/Frame).
+- Kamera taucht durch Schienen → zwei bewegte Rigs über Distanz geblendet → `move(prevRig(f0), …, arc)` mit blend 0. [CM-08]
+- Für künftige Videos: Szene-Probleme (Detail, Himmel) am Aufbau lösen, nicht am Grade.
+
+## 2026-12-11/12 – Pisa "The Tower That War Saved" (LEARNINGS: Pisa 1-5)
+- 39 Sprünge → harte Preset-Wechsel, outExpo, gelerpter Blickpunkt → Crossfade 12 f, Burst-Ease, Richtungs-Slerp. [CM-07, CM-09]
+- "Kein Turmschatten" → Sonne warf Schatten von der Kamera weg → Azimut so, dass der Hauptschatten diagonal zur Kamera fällt.
+- Figuren am Rand / hinter Zaun → Platzierung nach Augenmaß → NDC-Projektion über alle Frames. [CM-05]
+- Notenschleife 21 Runden, Plateau ~6,3 → Tweaks unsichtbar auf 1-fps-Bögen → echte neue Animation/Assets nötig. [CM-24]
+- Wiederverwendbar: `campanile`, `scaffold`, Felder-/Hügel-Terrain, Burst-Ease, Hold-Bögen. Für künftige Videos: Gags mit
+  Menschen im Schlussbild; runde Objekte nicht umkreisen (liest sich als Standbild).
+
+## 2026-12-12 – Big Ben "Why Big Ben Runs on Pennies" v1-v8b (LEARNINGS: Big Ben, Look-Wende, (2)-(7))
+- "dull, stumpf, leblos" (Creator) → v2-Licht/Grade → Diorama-Look + Spielfiguren (größte Wende, vom Creator gelobt).
+- Innenraum liest sich nicht als Modell → nur nahe Kamera → Puppenhaus-Schnitt + 2-3 Keys vor der offenen Front.
+- Stimme zu spät, Ganzbild-Blur, Musik zu laut (Creator) → stummer Vorlauf, Tilt-Shift-Band 7,5 % → PRE 3, Blur nur in EMPH,
+  Musik -16 LU. [CM-21, CM-12, CM-22]
+- Clip-Plane-Bug: `new THREE.Plane(n, c)` hält Referenz auf n; Z-Fighting Turmboden; Lichter als Raum-Kinder doppelt hoch. [CM-19]
+- Wiederverwendbar: `clock.js` (Uhrwerk physikalisch korrekt), Uhrdeckel-Übergang, Pop-up-Aufbau, `pennyDrop`, Captions-Skript,
+  `cut_gaps.py`. Für künftige Videos: Ein- und Ausgang symmetrisch (raus = umgekehrter Eingang).
+
+## 2026-12-13 – Molasses / Boston v1-v6 (abgeschlossene Fallstudie, nicht ändern) (LEARNINGS (8)-(13))
+- Melasse rot/mauve/milchig → Grade clippt Braun, Clearcoat spiegelt Himmel → weicher Toe in post.js, Werte in VISUAL_STANDARDS. [CM-15]
+- Outro-Glitch → Tiefenpuffer (near .1/far 6000) → near an Blickdistanz koppeln. [CM-19]
+- 628 Frames mit unscharfer Hauptfigur → CoC-Uniforms nur im Konstruktor, Labels im Blur, Fokus auf Koordinate → im Kern behoben,
+  Blur-Probe als Pflicht nach Kamera-/DOF-Änderung. [CM-12, CM-13]
+- Waage über der Tischkante, Glas mit Himmels-Schleier (2x). [CM-06, CM-16]
+- Vögel eingefroren in Zeitlupe → teilen die Story-Uhr → eigene Echtzeit-Uhr. [CM-20]
+- Extern (SHORTS_REGIE-Analyse): Einstieg Brettübersicht, Vorschaukarte unlesbar (braune Wand), Flut liest sich als Boden. [CM-01, CM-02]
+- Wiederverwendbar: `outdoor.js`, `buildings1919.js`, `streetlife1919.js`, `charprops.js`, `sunfx.js`, `reflect.js`, stick3d v10,
+  SFX-Bibliothek (~490 CC0/CC-BY), Zeitlupe/Rewind als Zeit-Remap.
+
+## 2026-12-13 – Ice "How He Got Rich Selling Ice" (LEARNINGS (14))
+- Kamerasprung an jedem linearen Key → Kriechen im camTrack springt zurück → Kriechen in den End-Key einbacken (nur ice.js). [CM-07]
+- 14 Schal-Wipes verdecken Schlüsselwörter → max. 3 Wipes ≤ 6 f. [CM-10]
+- Zeilen ohne Bild, falsche Mimik ("melts away" mit Grinsen) → Shotliste ohne Bildbeweis pro Sinneinheit. [CM-03]
+- Weiße Frames → Pop mit scale 0. [CM-17] · Kamera durchs Gefängnis erst vom Bewerter bemerkt. [CM-08, CM-25]
+- Nachträglich mit regie_qa geprüft (2026-12-14): Hook-Figur verlässt das Bild 01,2-02,4 s [CM-01], Vorschau 02,0 s
+  angeschnitten [CM-02], Near-Clipping 15,37 s [CM-08], Segel-Wipe 10,03 s deckt 100 % [CM-10], Export endet 0,16 s nach dem
+  letzten Wort [CM-23].
+- Astra (ChatGPT) erkannt: Eisblock als zweite Hauptfigur, Brett-Reise Winter → Tropen, Hero-Querschnitt, Loop.
+- Wiederverwendbar: `iceworld/icefx/icecast` als Muster für Themen-Module, Layout-Vertrag `ice_layout.js`, `camTrack` aus ice.js.
+
+## 2026-12-13/14 – Produktionssystem (keine Videoproduktion)
+- SHORTS_REGIE (Sichtprüfung statt Noten), QA-Regeln 1-8 (camcheck, dense, Review-Export), Team-Workflow (6 Phasen), Lernsystem
+  (dieses Verzeichnis). Für künftige Videos: Phase 1 beginnt mit COMMON_MISTAKES + CREATIVE_MEMORY.
+
+## 2026-12-14 – copper (Why Old Ships Wore Copper Pants)
+- Bolzen 33,5-35,2 s unklar → kein Vorher-Zustand, Beweisstück nur ein Kopf, Kamera hinter der Figur → intakter Nachbarbolzen gleicher Form, ganzer Bolzen mit eingeschnürtem Hals, Figur dreht sich zur Linse (3/4-Kamera) [CM-26]
+- Schnittmodell 44,1-44,6 s halbtransparent → Front-Platte glitt mit transparentem Material weg → deckend und offen im Schnitt [CM-16]
+- COPPER-Label unscharf trotz Fokus → Label ohne depthWrite, DOF las die Tiefe des Hintergrunds hinter transparentem Wasser → depthWrite + alphaTest für Labels in DOF-Fenstern [CM-12]
+- Intakter Bolzen las sich blau → metallischer Sechskant spiegelt im Rumpfschatten den Himmel → metalness 0,2 + leichte emissive Eigenfarbe [CM-15]
+- Schild 50,4-50,8 s in Untertitelzone → Kranfahrt schiebt es nach unten → Schild nach hinten versetzen, über die ganze Wortzeit per Pick-Render prüfen; zwei Varianten verworfen (Mast verdeckt, Rand) [CM-27]
+- Doppelschnitt 15,93/16,3 s → Folgekamera springt beim Standortwechsel der Figur schon mit → Szenenschnitt auf denselben Frame legen [CM-07]
+- ChatGPT/extern erkannt: fehlender Vorher-Zustand (allgemeine Regel), Schild in Untertitelzone, Reißschwenk bei 15,9 s – Claude hatte den Bolzen nur als „Gesicht abgewandt“ notiert, nicht als Erklärungsproblem
+- Wiederverwendbar: FX.bolt (intact + eaten, copperfx.js), FX.galvanic Labels/Ring, Story-Muster Thumbnail-Kamera `?thumb=x,y,z,lx,ly,lz,fov`
+- In Komponenten behoben: copperfx.js (Labels depthWrite, Bolzenmaterialien) · OFFEN: Thumbnail-Kamera und Schild-Prüfung nur in stories/copper.js bzw. manuell
+- Für künftige Videos: „intakt → Veränderung am selben Objekt → Reaktion“ (VISUAL_STANDARDS); eine nähere Linse braucht Haltepunkte je Objekt statt linearer Fahrt
+- Korrekturrunden: 1 (mit 2 kleinen Nachkorrekturen nach eigenem Vorher/Nachher) · Teilrender statt Komplettrender: ja
+
+## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
+```
+## <Datum> – <Folge> (<Titel>)
+- <Fehler, Zeitcode> → <Ursache> → <Lösung> [CM-xx]
+- ChatGPT/extern erkannt: <was Claude übersehen hatte>
+- Wiederverwendbar: <Komponente/Technik, Datei>
+- In Komponenten behoben: <Datei> · OFFEN: <was noch Story-lokal ist>
+- Für künftige Videos: <Regel; ggf. nach COMMON_MISTAKES / VISUAL_STANDARDS übernommen>
+- Korrekturrunden: <n> · Teilrender statt Komplettrender: <ja/nein>
+```

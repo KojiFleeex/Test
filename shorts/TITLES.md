@@ -40,7 +40,7 @@ Vorbild: erfolgreiche Story-Shorts im Stil "Why They Put Skis On a Plane" (584k)
 |---|---|---|---|
 | 6 | Why The Eiffel Tower Grows In Summer | Wärmeausdehnung von Eisen, Turm wird im Sommer einige cm höher und neigt sich von der Sonne weg | prüfen |
 | 7 | How He Got Rich Selling Ice | Frederic Tudor verschiffte Neuengland-Eis in die Tropen, Sägespäne als Isolierung | prüfen |
-| 8 | Why Old Ships Wore Copper Pants | Kupferbeschlag am Rumpf gegen Schiffsbohrwurm und Bewuchs ("copper-bottomed") | prüfen |
+| 8 | Why Old Ships Wore Copper Pants | Kupferbeschlag am Rumpf gegen Schiffsbohrwurm und Bewuchs ("copper-bottomed") | Korrekturrunde fertig, Creator-Freigabe offen (shorts/copper) |
 | 9 | Why Every Town Had Its Own Clock Time | Ortszeit nach Sonnenstand, Eisenbahn erzwang Einheitszeit ("railway time") | prüfen |
 | 10 | Why A Wave Of Syrup Hit Boston | Melasse-Flut 1919: geplatzter Tank, zähe Welle, Kälte machte sie noch zäher | prüfen |
 | 11 | How A Pigeon Saved 194 Soldiers | Cher Ami, 1918: Brieftaube mit Nachricht durchs Feuer | prüfen |

@@ -1,0 +1,194 @@
+{
+  "_hinweis": "Alle Zeiten in Sekunden im fertigen Video (Engine-Frame = Zeit * fps). Pfade relativ zu diesem Ordner. Schlüssel mit _ werden ignoriert.",
+  "episode": "copper",
+  "fps": 30,
+  "page": "t_story.html",
+  "query": "story=copper",
+  "audio": "mix.wav",
+  "audio_offset_s": 0.0,
+  "words": "words.json",
+  "words_offset_s": 0.1,
+  "export": {
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 64.43,
+    "tolerance_s": 0.5
+  },
+  "keyframes": {
+    "A": 1.8,
+    "B": 46.1,
+    "C": 33.7,
+    "preview": 1.8
+  },
+  "thumb_candidates": [
+    1.8,
+    50.2,
+    63.2
+  ],
+  "thumb_video": "<optional: Export OHNE Untertitel für saubere Thumbnail-Frames, sonst weglassen>",
+  "critical_shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "peak": 1.7,
+      "end": 2.3
+    },
+    {
+      "id": "bolzen",
+      "start": 32.1,
+      "peak": 33.7,
+      "end": 35.1
+    },
+    {
+      "id": "galvanik",
+      "start": 44.2,
+      "peak": 48.0,
+      "end": 48.6
+    },
+    {
+      "id": "brett_bruch",
+      "start": 13.5,
+      "peak": 14.9,
+      "end": 15.7
+    }
+  ],
+  "probes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.0,
+      "turn": 1.7,
+      "contacts": [
+        1.7
+      ]
+    },
+    {
+      "id": "bolzen",
+      "start": 31.5,
+      "end": 35.1,
+      "turn": 33.7,
+      "contacts": [
+        33.7
+      ]
+    },
+    {
+      "id": "galvanik",
+      "start": 44.0,
+      "end": 48.7,
+      "turn": 47.7
+    }
+  ],
+  "transitions": [
+    2.1,
+    15.93,
+    28.8,
+    37.0,
+    41.77,
+    44.27,
+    64.1
+  ],
+  "scenes": [
+    {
+      "id": "S01_hook",
+      "start": 0.0,
+      "end": 2.2
+    },
+    {
+      "id": "S02_dock1761",
+      "start": 2.2,
+      "end": 6.9
+    },
+    {
+      "id": "S03_planke_wurm",
+      "start": 6.9,
+      "end": 12.4
+    },
+    {
+      "id": "S04_bruch",
+      "start": 12.4,
+      "end": 15.8
+    },
+    {
+      "id": "S05_gegenmittel",
+      "start": 15.8,
+      "end": 20.7
+    },
+    {
+      "id": "S06_bewuchs",
+      "start": 20.7,
+      "end": 24.5
+    },
+    {
+      "id": "S07_reise",
+      "start": 24.5,
+      "end": 28.7
+    },
+    {
+      "id": "S08_strand",
+      "start": 28.7,
+      "end": 32.1
+    },
+    {
+      "id": "S09_bolzen",
+      "start": 32.1,
+      "end": 35.2
+    },
+    {
+      "id": "S10_wait",
+      "start": 35.2,
+      "end": 36.9
+    },
+    {
+      "id": "S11_film",
+      "start": 36.9,
+      "end": 41.4
+    },
+    {
+      "id": "S12_seife",
+      "start": 41.4,
+      "end": 44.1
+    },
+    {
+      "id": "S13_batterie",
+      "start": 44.1,
+      "end": 48.7
+    },
+    {
+      "id": "S14_flotte",
+      "start": 48.7,
+      "end": 54.7
+    },
+    {
+      "id": "S15_saintes",
+      "start": 54.7,
+      "end": 57.7
+    },
+    {
+      "id": "S16_bolzen_neu",
+      "start": 57.7,
+      "end": 60.3
+    },
+    {
+      "id": "S17_hose_loop",
+      "start": 60.3,
+      "end": 64.43
+    }
+  ],
+  "impacts": [
+    1.6,
+    14.9,
+    33.7,
+    59.9
+  ],
+  "cuts": [
+    15.93,
+    28.8,
+    37.0,
+    41.77,
+    44.27
+  ],
+  "planned_jumps": [],
+  "dense_budget": 480,
+  "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+  "qa_dir": "qa"
+}

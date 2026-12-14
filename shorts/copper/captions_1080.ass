@@ -1,0 +1,219 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Segoe UI Black,96,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,12,5,2,60,60,547,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.30,W,,0,0,0,,Why
+Dialogue: 0,0:00:00.30,0:00:00.43,W,,0,0,0,,did
+Dialogue: 0,0:00:00.43,0:00:00.63,W,,0,0,0,,old
+Dialogue: 0,0:00:00.63,0:00:00.97,W,,0,0,0,,warships
+Dialogue: 0,0:00:00.97,0:00:01.33,W,,0,0,0,,wear
+Dialogue: 0,0:00:01.33,0:00:01.67,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.67,0:00:02.23,W,,0,0,0,,{\c&H004A9AFF&}pants?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.23,0:00:03.37,W,,0,0,0,,In 1761,
+Dialogue: 0,0:00:03.37,0:00:03.47,W,,0,0,0,,the
+Dialogue: 0,0:00:03.47,0:00:03.63,W,,0,0,0,,Royal
+Dialogue: 0,0:00:03.63,0:00:03.87,W,,0,0,0,,Navy
+Dialogue: 0,0:00:03.87,0:00:04.20,W,,0,0,0,,covered
+Dialogue: 0,0:00:04.20,0:00:04.40,W,,0,0,0,,the
+Dialogue: 0,0:00:04.40,0:00:04.67,W,,0,0,0,,whole
+Dialogue: 0,0:00:04.67,0:00:05.03,W,,0,0,0,,bottom
+Dialogue: 0,0:00:05.03,0:00:05.40,W,,0,0,0,,of a
+Dialogue: 0,0:00:05.40,0:00:05.57,W,,0,0,0,,frigate
+Dialogue: 0,0:00:05.57,0:00:06.37,W,,0,0,0,,in shiny
+Dialogue: 0,0:00:06.37,0:00:06.87,W,,0,0,0,,{\c&H004A9AFF&}copper.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.87,0:00:07.27,W,,0,0,0,,Because
+Dialogue: 0,0:00:07.27,0:00:07.70,W,,0,0,0,,something
+Dialogue: 0,0:00:07.70,0:00:08.07,W,,0,0,0,,was
+Dialogue: 0,0:00:08.07,0:00:08.33,W,,0,0,0,,{\c&H004040FF&}eating{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.33,0:00:08.60,W,,0,0,0,,their
+Dialogue: 0,0:00:08.60,0:00:09.07,W,,0,0,0,,ships.
+Dialogue: 0,0:00:09.07,0:00:09.23,W,,0,0,0,,The
+Dialogue: 0,0:00:09.23,0:00:09.90,W,,0,0,0,,{\c&H004040FF&}shipworm.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.90,0:00:10.20,W,,0,0,0,,It looks
+Dialogue: 0,0:00:10.20,0:00:10.33,W,,0,0,0,,like
+Dialogue: 0,0:00:10.33,0:00:10.67,W,,0,0,0,,a worm,
+Dialogue: 0,0:00:10.67,0:00:10.83,W,,0,0,0,,but
+Dialogue: 0,0:00:10.83,0:00:11.03,W,,0,0,0,,it's
+Dialogue: 0,0:00:11.03,0:00:11.43,W,,0,0,0,,a clam
+Dialogue: 0,0:00:11.43,0:00:11.63,W,,0,0,0,,that
+Dialogue: 0,0:00:11.63,0:00:11.93,W,,0,0,0,,eats
+Dialogue: 0,0:00:11.93,0:00:12.63,W,,0,0,0,,wood.
+Dialogue: 0,0:00:12.63,0:00:12.93,W,,0,0,0,,It drills
+Dialogue: 0,0:00:12.93,0:00:13.27,W,,0,0,0,,tunnels
+Dialogue: 0,0:00:13.27,0:00:13.53,W,,0,0,0,,through
+Dialogue: 0,0:00:13.53,0:00:13.70,W,,0,0,0,,the
+Dialogue: 0,0:00:13.70,0:00:14.27,W,,0,0,0,,planks.
+Dialogue: 0,0:00:14.27,0:00:14.47,W,,0,0,0,,They're
+Dialogue: 0,0:00:14.47,0:00:14.63,W,,0,0,0,,called
+Dialogue: 0,0:00:14.63,0:00:14.87,W,,0,0,0,,the
+Dialogue: 0,0:00:14.87,0:00:15.20,W,,0,0,0,,termites
+Dialogue: 0,0:00:15.20,0:00:15.47,W,,0,0,0,,of the
+Dialogue: 0,0:00:15.47,0:00:15.93,W,,0,0,0,,sea.
+Dialogue: 0,0:00:15.93,0:00:16.07,W,,0,0,0,,Ships
+Dialogue: 0,0:00:16.07,0:00:16.37,W,,0,0,0,,tried
+Dialogue: 0,0:00:16.37,0:00:17.07,W,,0,0,0,,tar,
+Dialogue: 0,0:00:17.07,0:00:17.27,W,,0,0,0,,whale
+Dialogue: 0,0:00:17.27,0:00:17.77,W,,0,0,0,,oil,
+Dialogue: 0,0:00:17.77,0:00:18.20,W,,0,0,0,,hair,
+Dialogue: 0,0:00:18.20,0:00:18.43,W,,0,0,0,,even
+Dialogue: 0,0:00:18.43,0:00:18.83,W,,0,0,0,,a spare
+Dialogue: 0,0:00:18.83,0:00:19.10,W,,0,0,0,,skin
+Dialogue: 0,0:00:19.10,0:00:19.53,W,,0,0,0,,of wood
+Dialogue: 0,0:00:19.53,0:00:19.70,W,,0,0,0,,for
+Dialogue: 0,0:00:19.70,0:00:19.83,W,,0,0,0,,the
+Dialogue: 0,0:00:19.83,0:00:19.97,W,,0,0,0,,worms
+Dialogue: 0,0:00:19.97,0:00:20.27,W,,0,0,0,,to eat
+Dialogue: 0,0:00:20.27,0:00:20.83,W,,0,0,0,,first.
+Dialogue: 0,0:00:20.83,0:00:21.03,W,,0,0,0,,But
+Dialogue: 0,0:00:21.03,0:00:21.40,W,,0,0,0,,weed
+Dialogue: 0,0:00:21.40,0:00:21.67,W,,0,0,0,,and
+Dialogue: 0,0:00:21.67,0:00:22.03,W,,0,0,0,,barnacles
+Dialogue: 0,0:00:22.03,0:00:22.27,W,,0,0,0,,grew
+Dialogue: 0,0:00:22.27,0:00:23.27,W,,0,0,0,,on everything
+Dialogue: 0,0:00:23.27,0:00:23.57,W,,0,0,0,,and
+Dialogue: 0,0:00:23.57,0:00:23.83,W,,0,0,0,,slowed
+Dialogue: 0,0:00:23.83,0:00:23.97,W,,0,0,0,,the
+Dialogue: 0,0:00:23.97,0:00:24.13,W,,0,0,0,,ships
+Dialogue: 0,0:00:24.13,0:00:24.57,W,,0,0,0,,down.
+Dialogue: 0,0:00:24.57,0:00:25.33,W,,0,0,0,,So the
+Dialogue: 0,0:00:25.33,0:00:25.53,W,,0,0,0,,frigate
+Dialogue: 0,0:00:25.53,0:00:25.83,W,,0,0,0,,Alarm
+Dialogue: 0,0:00:25.83,0:00:26.03,W,,0,0,0,,put
+Dialogue: 0,0:00:26.03,0:00:26.57,W,,0,0,0,,on {\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.57,0:00:26.83,W,,0,0,0,,and
+Dialogue: 0,0:00:26.83,0:00:27.13,W,,0,0,0,,sailed
+Dialogue: 0,0:00:27.13,0:00:27.30,W,,0,0,0,,the
+Dialogue: 0,0:00:27.30,0:00:27.43,W,,0,0,0,,warm
+Dialogue: 0,0:00:27.43,0:00:27.77,W,,0,0,0,,Caribbean
+Dialogue: 0,0:00:27.77,0:00:28.03,W,,0,0,0,,for
+Dialogue: 0,0:00:28.03,0:00:28.30,W,,0,0,0,,two
+Dialogue: 0,0:00:28.30,0:00:28.80,W,,0,0,0,,years.
+Dialogue: 0,0:00:28.80,0:00:28.97,W,,0,0,0,,When
+Dialogue: 0,0:00:28.97,0:00:29.07,W,,0,0,0,,they
+Dialogue: 0,0:00:29.07,0:00:29.27,W,,0,0,0,,pulled
+Dialogue: 0,0:00:29.27,0:00:29.33,W,,0,0,0,,her
+Dialogue: 0,0:00:29.33,0:00:29.53,W,,0,0,0,,up on
+Dialogue: 0,0:00:29.53,0:00:29.63,W,,0,0,0,,the
+Dialogue: 0,0:00:29.63,0:00:29.83,W,,0,0,0,,beach,
+Dialogue: 0,0:00:29.83,0:00:30.10,W,,0,0,0,,the
+Dialogue: 0,0:00:30.10,0:00:30.27,W,,0,0,0,,hull
+Dialogue: 0,0:00:30.27,0:00:30.47,W,,0,0,0,,was
+Dialogue: 0,0:00:30.47,0:00:30.90,W,,0,0,0,,{\c&H0038C8FF&}clean.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.90,0:00:31.57,W,,0,0,0,,No worms,
+Dialogue: 0,0:00:31.57,0:00:32.20,W,,0,0,0,,no weed.
+Dialogue: 0,0:00:32.20,0:00:32.37,W,,0,0,0,,But
+Dialogue: 0,0:00:32.37,0:00:32.57,W,,0,0,0,,the
+Dialogue: 0,0:00:32.57,0:00:32.77,W,,0,0,0,,iron
+Dialogue: 0,0:00:32.77,0:00:33.30,W,,0,0,0,,fastenings
+Dialogue: 0,0:00:33.30,0:00:33.53,W,,0,0,0,,near
+Dialogue: 0,0:00:33.53,0:00:33.73,W,,0,0,0,,the
+Dialogue: 0,0:00:33.73,0:00:33.93,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.93,0:00:34.17,W,,0,0,0,,were
+Dialogue: 0,0:00:34.17,0:00:34.63,W,,0,0,0,,{\c&H004040FF&}rotting{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.63,0:00:35.27,W,,0,0,0,,away.
+Dialogue: 0,0:00:35.27,0:00:35.40,W,,0,0,0,,Wait,
+Dialogue: 0,0:00:35.40,0:00:35.87,W,,0,0,0,,so what
+Dialogue: 0,0:00:35.87,0:00:36.13,W,,0,0,0,,was
+Dialogue: 0,0:00:36.13,0:00:36.33,W,,0,0,0,,the
+Dialogue: 0,0:00:36.33,0:00:36.53,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.53,0:00:37.00,W,,0,0,0,,doing?
+Dialogue: 0,0:00:37.00,0:00:37.07,W,,0,0,0,,You
+Dialogue: 0,0:00:37.07,0:00:37.33,W,,0,0,0,,see,
+Dialogue: 0,0:00:37.33,0:00:37.93,W,,0,0,0,,in seawater,
+Dialogue: 0,0:00:37.93,0:00:38.07,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.07,0:00:38.30,W,,0,0,0,,grows
+Dialogue: 0,0:00:38.30,0:00:38.93,W,,0,0,0,,a thin,
+Dialogue: 0,0:00:38.93,0:00:39.27,W,,0,0,0,,{\c&H004040FF&}poisonous{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.27,0:00:39.57,W,,0,0,0,,film
+Dialogue: 0,0:00:39.57,0:00:39.77,W,,0,0,0,,that
+Dialogue: 0,0:00:39.77,0:00:39.93,W,,0,0,0,,keeps
+Dialogue: 0,0:00:39.93,0:00:40.33,W,,0,0,0,,washing
+Dialogue: 0,0:00:40.33,0:00:40.63,W,,0,0,0,,away
+Dialogue: 0,0:00:40.63,0:00:41.17,W,,0,0,0,,so nothing
+Dialogue: 0,0:00:41.17,0:00:41.37,W,,0,0,0,,can
+Dialogue: 0,0:00:41.37,0:00:41.53,W,,0,0,0,,take
+Dialogue: 0,0:00:41.53,0:00:42.03,W,,0,0,0,,hold,
+Dialogue: 0,0:00:42.03,0:00:42.30,W,,0,0,0,,like
+Dialogue: 0,0:00:42.30,0:00:42.50,W,,0,0,0,,trying
+Dialogue: 0,0:00:42.50,0:00:42.77,W,,0,0,0,,to stick
+Dialogue: 0,0:00:42.77,0:00:43.03,W,,0,0,0,,a note
+Dialogue: 0,0:00:43.03,0:00:43.33,W,,0,0,0,,on a
+Dialogue: 0,0:00:43.33,0:00:43.40,W,,0,0,0,,wet
+Dialogue: 0,0:00:43.40,0:00:43.57,W,,0,0,0,,bar
+Dialogue: 0,0:00:43.57,0:00:44.27,W,,0,0,0,,of soap.
+Dialogue: 0,0:00:44.27,0:00:44.43,W,,0,0,0,,But
+Dialogue: 0,0:00:44.43,0:00:44.67,W,,0,0,0,,touch
+Dialogue: 0,0:00:44.67,0:00:44.93,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.93,0:00:45.40,W,,0,0,0,,to iron
+Dialogue: 0,0:00:45.40,0:00:45.83,W,,0,0,0,,in salt
+Dialogue: 0,0:00:45.83,0:00:46.27,W,,0,0,0,,water,
+Dialogue: 0,0:00:46.27,0:00:46.37,W,,0,0,0,,and
+Dialogue: 0,0:00:46.37,0:00:46.50,W,,0,0,0,,they
+Dialogue: 0,0:00:46.50,0:00:46.67,W,,0,0,0,,act
+Dialogue: 0,0:00:46.67,0:00:46.80,W,,0,0,0,,like
+Dialogue: 0,0:00:46.80,0:00:47.23,W,,0,0,0,,a tiny
+Dialogue: 0,0:00:47.23,0:00:47.70,W,,0,0,0,,battery.
+Dialogue: 0,0:00:47.70,0:00:47.87,W,,0,0,0,,The
+Dialogue: 0,0:00:47.87,0:00:48.07,W,,0,0,0,,iron
+Dialogue: 0,0:00:48.07,0:00:48.33,W,,0,0,0,,gets
+Dialogue: 0,0:00:48.33,0:00:48.80,W,,0,0,0,,{\c&H004040FF&}eaten.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.80,0:00:49.10,W,,0,0,0,,Still,
+Dialogue: 0,0:00:49.10,0:00:49.97,W,,0,0,0,,by {\c&H0038C8FF&}1781,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.97,0:00:50.27,W,,0,0,0,,almost
+Dialogue: 0,0:00:50.27,0:00:50.87,W,,0,0,0,,{\c&H0038C8FF&}400{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.87,0:00:51.23,W,,0,0,0,,Navy
+Dialogue: 0,0:00:51.23,0:00:51.50,W,,0,0,0,,ships
+Dialogue: 0,0:00:51.50,0:00:51.83,W,,0,0,0,,wore
+Dialogue: 0,0:00:51.83,0:00:52.40,W,,0,0,0,,{\c&H004A9AFF&}copper,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.40,0:00:52.57,W,,0,0,0,,and
+Dialogue: 0,0:00:52.57,0:00:52.67,W,,0,0,0,,they
+Dialogue: 0,0:00:52.67,0:00:52.80,W,,0,0,0,,could
+Dialogue: 0,0:00:52.80,0:00:53.03,W,,0,0,0,,stay
+Dialogue: 0,0:00:53.03,0:00:53.33,W,,0,0,0,,at sea
+Dialogue: 0,0:00:53.33,0:00:53.73,W,,0,0,0,,far
+Dialogue: 0,0:00:53.73,0:00:54.07,W,,0,0,0,,longer
+Dialogue: 0,0:00:54.07,0:00:54.33,W,,0,0,0,,without
+Dialogue: 0,0:00:54.33,0:00:54.77,W,,0,0,0,,cleaning.
+Dialogue: 0,0:00:54.77,0:00:55.03,W,,0,0,0,,A year
+Dialogue: 0,0:00:55.03,0:00:55.43,W,,0,0,0,,later,
+Dialogue: 0,0:00:55.43,0:00:55.63,W,,0,0,0,,those
+Dialogue: 0,0:00:55.63,0:00:55.83,W,,0,0,0,,{\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.83,0:00:56.07,W,,0,0,0,,ships
+Dialogue: 0,0:00:56.07,0:00:56.37,W,,0,0,0,,beat
+Dialogue: 0,0:00:56.37,0:00:56.53,W,,0,0,0,,the
+Dialogue: 0,0:00:56.53,0:00:56.70,W,,0,0,0,,French
+Dialogue: 0,0:00:56.70,0:00:57.07,W,,0,0,0,,at the
+Dialogue: 0,0:00:57.07,0:00:57.20,W,,0,0,0,,Battle
+Dialogue: 0,0:00:57.20,0:00:57.53,W,,0,0,0,,of the
+Dialogue: 0,0:00:57.53,0:00:57.73,W,,0,0,0,,{\c&H0038C8FF&}Saintes.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.73,0:00:58.07,W,,0,0,0,,Then
+Dialogue: 0,0:00:58.07,0:00:58.20,W,,0,0,0,,the
+Dialogue: 0,0:00:58.20,0:00:58.37,W,,0,0,0,,Navy
+Dialogue: 0,0:00:58.37,0:00:58.67,W,,0,0,0,,swapped
+Dialogue: 0,0:00:58.67,0:00:58.83,W,,0,0,0,,the
+Dialogue: 0,0:00:58.83,0:00:59.03,W,,0,0,0,,iron
+Dialogue: 0,0:00:59.03,0:00:59.23,W,,0,0,0,,for
+Dialogue: 0,0:00:59.23,0:00:59.40,W,,0,0,0,,{\c&H004A9AFF&}bolts{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.40,0:00:59.83,W,,0,0,0,,of {\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.83,0:01:00.03,W,,0,0,0,,and
+Dialogue: 0,0:01:00.03,0:01:00.43,W,,0,0,0,,{\c&H004A9AFF&}zinc.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.43,0:01:00.50,W,,0,0,0,,Turns
+Dialogue: 0,0:01:00.50,0:01:00.93,W,,0,0,0,,out,
+Dialogue: 0,0:01:00.93,0:01:01.00,W,,0,0,0,,the
+Dialogue: 0,0:01:01.00,0:01:01.17,W,,0,0,0,,best
+Dialogue: 0,0:01:01.17,0:01:01.43,W,,0,0,0,,armor
+Dialogue: 0,0:01:01.43,0:01:01.67,W,,0,0,0,,for
+Dialogue: 0,0:01:01.67,0:01:01.93,W,,0,0,0,,a wooden
+Dialogue: 0,0:01:01.93,0:01:02.47,W,,0,0,0,,warship
+Dialogue: 0,0:01:02.47,0:01:02.73,W,,0,0,0,,was
+Dialogue: 0,0:01:02.73,0:01:03.13,W,,0,0,0,,a pair
+Dialogue: 0,0:01:03.13,0:01:03.57,W,,0,0,0,,of {\c&H004A9AFF&}copper{\c&H00FFFFFF&}
+Dialogue: 0,0:01:03.57,0:01:03.93,W,,0,0,0,,{\c&H004A9AFF&}pants.{\c&H00FFFFFF&}

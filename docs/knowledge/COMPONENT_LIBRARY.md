@@ -1,0 +1,60 @@
+# COMPONENT_LIBRARY.md
+Wiederverwendbare technische Komponenten mit Eigenschaften und Einsatz. Volle API-Details: SKILL.md "Modules" und Dateikopf.
+Pfade: Module `templates/engine_v2/v2/`, Werkzeuge `templates/scripts/` (unter `.claude/skills/cartoon-3d-short/`).
+Status: **stabil** · **Story-lokal → OFFEN** (Lernregel 3: in ein Modul überführen) · **Fallstudie** (nur lesen).
+Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referenzszenen dürfen sich nicht ungewollt ändern).
+
+## Kern
+| Komponente | Zweck | Wichtigste API / Eigenschaften | Fallen |
+|---|---|---|---|
+| `engine.js` | Renderer + Szene + Look + Post + Story | `createEngine(canvas, story, {w,h})` → `{renderFrame, story}`; Hooks `timeAt`, `afterLook`, `S.post`; `ctx.overlay` (nach Post) | Story-Objekt `story` nur für Proben |
+| `post.js` | AO → DOF → Motion Blur → God Rays/Bloom → Tonemap → Grade → Vignette | `makePost`, `post.update({focus,range,bokeh,prevVP,mb})`; CoC-Uniforms pro Frame, Schärfezone smoothstep(.4R,R) | range ≥ 3×near |
+| `look.js` | Himmel, Sonne mit VSM, IBL, Nebel, Presets | `new Look(r,'day')`, `apply`, `update(cam,focus,radius,t)`, `mat()` | Env nur bei Preset-Wechsel backen |
+| `camera.js` | Kamerasprache (hold/move/flyThrough/drone/follow/orbit/whipPan/crane/dollyZoom/sequence) | `sequence(keys)`, `applyCam`, `vpAt`, `auditRig` | outExpo-Sprung im 1. Frame; `camTrack` (ice.js) noch nicht hier |
+
+## Welt
+| Komponente | Zweck | API | Einsatz |
+|---|---|---|---|
+| `tabletop.js` | Diorama-Sockel, Schürze mit Erdschichten, Goldrahmen, Puppenhaus, Penny | `buildTabletop({outdoor,frame})`, `ornateFrame`, `dollhouse`, `tiltShift`, `pennyDrop` | jede Folge |
+| `outdoor.js` | Gartentisch draußen, Rasen, Bäume, Zaun, Bergschichten | `buildOutdoor(scene, look, {bounds, tableY, table, avoid})`, `outdoorLook(L)` | Standard seit Molasses v2; `table` setzen [CM-06] |
+| `terrain.js` | Hügel, Wege, Biome, Gras, Bäume, Felder, Bergkämme | `makeTerrain`, `scatterGrass/Trees/Rocks`, `makeRidges` | Gras nur im Blickkorridor |
+| `buildings1919.js` | detaillierte Stadtgebäude 1900-1920 | `houseRow`, `warehouse`, `shed`, `firehouse`, `courthouse`, `tankSkin({wordU})` | gemerged, schnell |
+| `streetlife1919.js` | Pflaster-Shader, Verkehr, Fahnen, Rauch, Vögel, Passanten | `applyGround`, `buildStreetLife(...)`, `LIFE.update(f,T,…,{f})` | vor buildTabletop |
+| `props.js` / `city.js` / `clock.js` | Assets (Mauern, Turm, Loks, Wagen, Kisten …), Stadt/Brücke, Uhrturm + Uhrwerk + Raum | siehe SKILL.md | `campanile({color})` bricht den Turm |
+| `sunfx.js` / `reflect.js` | sichtbare Sonne/Glare/Rim; planare Spiegelung, nasser Boden, Szene-Env für Metalle | `addSunFlare`, `RimLight`, `PlanarReflection`, `wetGround`, `sceneEnv/envToMetals` | Godrays mit `FL.near` skalieren |
+| `fx.js` | Schnee, Feuerwerk, Schwarm, Blitz, Wasser, Label | `.userData.update` | Labels → `ctx.overlay` |
+
+## Figuren und Requisiten
+| Komponente | Zweck | API | Status |
+|---|---|---|---|
+| `stick3d.js` v10 | unsere Bohnenkopf-Spielfiguren | `StickPuppet` (Puppet-API), `faces`, `beats`, `faceCam`, `lookCam`, 22 Emotionen, ~50 Aktionen | stabil, Standard |
+| `charprops.js` | Handrequisiten + Fäden + Tropfen | `makeProps(scene).get(name)`, `strands`, `blobs`, `atHand` | stabil |
+| `cast3d/char3d/facet3d/rig2d` | ältere Figurenstile | Puppet-API | nur auf Wunsch |
+| `icecast/icefx/iceworld.js` | Themen-Module der Ice-Folge | `makeIceCast`, `iceBlock`, `buildIceWorld` | Muster für Themen-Module |
+
+## Story-lokale Lösungen (OFFEN: verallgemeinern)
+| Lösung | Wo | Ziel-Modul | Warum |
+|---|---|---|---|
+| `camTrack` (Kriechen im End-Key, Hold-Bögen) | `stories/ice.js` | `camera.js` | [CM-07] wurde in jeder Folge neu kopiert |
+| `burst`-Ease | `stories/pisa.js` | `camera.js` `ease` | [CM-07] |
+| Pop mit Untergrenze 1e-4 | ice.js | gemeinsamer Helfer (`fx.js` `popScale`) | [CM-17] |
+| Label-`fit`-Pass (≤ 82 % Breite, Ränder) | molasses.js | `fx.js` `label` | [CM-05] |
+| `dofAt`-Wrapper (Kopf der größten Figur, Rack-Einrasten) | molasses.js | `post.js`/Story-Helfer | [CM-12] |
+| Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind) | molasses.js | eigener Helfer | wiederverwendbar |
+| gemalte Himmelskulisse (Zylinder BackSide) | molasses.js | `tabletop.js` Option | Tiefe in Straßen-Shots |
+
+- Copper `copperfx.js` FX.bolt: Bolzen-Beweis mit intaktem Nachbarn (`userData.intact`, `intactLocal`), ganzer Bolzen gleitet entlang der
+  Normalen heraus, Halt über `set(f,{hand, up})` mit Griff am intakten Schaft. OFFEN: als generisches „Beweisstück intakt/beschädigt“-Modul.
+- Copper FX.galvanic: deckendes Schnittmodell, Kontakt-Ring, Labels (Canvas, depthWrite) mit Führungslinien, Abtrag in 2 Zeitraffer-Stufen.
+- Copper `stories/copper.js` `?thumb=x,y,z,lx,ly,lz,fov`: Thumbnail-Kamera überschreibt das Rig für Pick-Renders. OFFEN: in die Engine.
+
+## Werkzeuge (`templates/scripts/`, `templates/engine_v2/`)
+| Werkzeug | Zweck |
+|---|---|
+| `regie_qa.py` | init, briefing, stills/sheet/cards/render/probe/compare, check (final+review+camcheck+dense), reviewpack, patch, gate; Lernsystem: kb, refshot, refcompare, regress, learn, analytics |
+| `camcheck.cjs` | Kamera-Mathematik per GPU-Probe (Sprünge, Clipping, In-Objekt, Fokus), 15 s pro Short |
+| `stills.cjs` / `seq.cjs` | Einzelframes / Bereiche aus dem echten Renderer |
+| `blur_probe.cjs` + `blur_report.py` | Kopf-Schärfe pro Frame |
+| `short_qa.py`, `motion_profile.py`, `lookcheck.py` | Messhilfen (leere Frames, Bewegung, Belichtung) – keine Abnahme |
+| `shorts/molasses/sfxlib.py` + `sfx_dl/raw/` | Geräusch-Reinigung + Bibliothek (Fallstudie: nur lesen) |
+| `shorts/bigben/captions.py`, `cut_gaps.py` | wortweise Untertitel, Pausen kürzen |

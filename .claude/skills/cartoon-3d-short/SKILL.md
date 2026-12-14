@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: Use when the user says "bloky short", "blocky short" or "3D cartoon short" (then follow MASTER_PROMPT.md + LEARNINGS.md). Makes a ~55-70 s vertical cartoon story short - 2D bean-head stick-figure characters in a lush, softly lit 3D game-engine-style world (PBR + sky light + soft shadows + AO, rolling terrain with dense grass, detailed bevelled buildings and vehicles, drone/FPV camera flights with motion blur, no hard cuts) rendered with three.js inside Remotion. v2 (2026-12) replaces the v1 toon/ink look. Use when the user asks for a history/science story short with cartoon characters in 3D, "like the bridge video", "like those Segment-Zero-style shorts", or says "use the cartoon short skill".
+description: Use when the user says "bloky short", "blocky short" or "3D cartoon short" (then read docs/SHORTS_REGIE.md first and follow MASTER_PROMPT.md + LEARNINGS.md). Makes a ~55-70 s vertical cartoon story short - 2D bean-head stick-figure characters in a lush, softly lit 3D game-engine-style world (PBR + sky light + soft shadows + AO, rolling terrain with dense grass, detailed bevelled buildings and vehicles, drone/FPV camera flights preferred over cuts) rendered with three.js inside Remotion. v2 (2026-12) replaces the v1 toon/ink look. Use when the user asks for a history/science story short with cartoon characters in 3D, "like the bridge video", "like those Segment-Zero-style shorts", or says "use the cartoon short skill".
 ---
 
 # Cartoon 3D story short - v2 "soft game-engine" look
@@ -28,7 +28,60 @@ Rules that still apply (user):
   never copy their scripts/characters/shots, never say a channel name in voice-over or description.
 - Save after every step. "Just do it" once the script is approved.
 
-## WORKFLOW: Claude + ChatGPT "GPT-6.3 Astra" together (user decision 2026-12-13, for EVERY new video)
+## REGIE + SICHTPRÜFUNG (since 2026-12-13, binding for every new short; replaces the score loop)
+The production standard is `docs/SHORTS_REGIE.md` (repo root, imported by CLAUDE.md). It wins over every older rule in this
+file. Boston/Molasses is a closed case study: never edit, re-render or overwrite its files.
+- Order: facts/script -> `REGIE.md` (two openings, key frames A/B/C + preview, palette, scale object, riskiest move, one row per
+  meaning unit) -> build only what key frames + probes need -> contact sheet, recommendation cards, motion probes from the REAL
+  renderer -> fix the setup -> `gate` -> remaining shots -> full render -> technical checks -> acceptance in `QA.md`.
+- Tool `templates/scripts/regie_qa.py` (templates in `templates/regie/`), all times = seconds in the final video, F = t*fps:
+  | step | command | output (in `<episode>/qa/`) |
+  |---|---|---|
+  | set up | `regie_qa.py init shorts/<ep>` | REGIE.md, QA.md, qa_plan.json |
+  | stills | `regie_qa.py stills <plan> [--w 360 --h 640]` (stills.cjs, importmap inlined) | `stills/s_NNNNN.png` |
+  | contact sheet | `regie_qa.py sheet <plan> [--src dir or .mp4]` | `contact_sheet.jpg` (0/0.5/1/2/3 s, A/B/C, preview, critical start/peak/end; timecode BELOW the image) |
+  | cards | `regie_qa.py cards <plan> [--title "TEXT?"]` | `cards.jpg` 160x284 colour + greyscale, `card_K1.png`... |
+  | motion probes | `regie_qa.py render <plan> [--probe id]` then `regie_qa.py probe <plan>` | `probe_<id>_stumm.mp4`, `_ton.mp4`, `_punkte.jpg`, `_kontakt_F.jpg` (-2..+2 frames) |
+  | before/after | `regie_qa.py compare before/ after/ qa/compare_<n>.jpg --t 2.1,5 [--plan]` | same frames side by side + difference map |
+  | export | `regie_qa.py final <plan> <video.mp4>` | `final_export.md` (size, fps, length, audio, LUFS, gaps, tail after last word), `final_transitions.jpg` |
+  | after full render (ONE call) | `regie_qa.py check <plan> <video> [--fresh]` | final_export.md, `<ep>_review_720p.mp4` (< 30 MB, + copy to `review_copy_dir`), camcheck.md, `dense/*.jpg` + index.md, BEOBACHTUNGEN.md skeleton |
+  | camera math | `regie_qa.py camcheck <plan>` (`scripts/camcheck.cjs`, GPU probe 72x128, ~15 s / 1900 f) | speed/position/fov jumps, hitch, ghost risk, near clipping, inside/behind object, focus on empty depth, focus jump |
+  | adaptive sheets | `regie_qa.py dense <plan> <video>` | calm 1-2/s, dynamic 6-12/s, impacts + camera suspicions frame by frame (red) |
+  | phase 1 briefing | `regie_qa.py briefing shorts/<ep>` | REGIE_BRIEFING.md AUTO blocks: script, VO sentence timecodes, length, modules/stories/SFX, tech limits |
+  | phase 4 review pack | `regie_qa.py reviewpack <plan> <video>` | `review/` (720p+sound, kontaktbogen.jpg, thumb_1-3.png + cards, REVIEW.md AUTO blocks) + review_paket.zip |
+  | phase 5 partial re-render | `regie_qa.py patch <plan> <frames_dir> --t0 --t1 --id` | renders only F(t0)-F(t1) via seq.cjs, keeps originals, vorher_nachher.jpg; then re-mux only |
+  | knowledge lookup | `regie_qa.py kb "<word|regex>" [--files X]` | matching sections of docs/knowledge/*.md only (saves context) |
+  | reference scene | `regie_qa.py refshot <plan> --t <s> --id <id> --tags a,b --why ".."` | docs/knowledge/refs/<id>.jpg + .json (camera, DOF, look preset, lights, materials of the biggest areas, story/engine hash) |
+  | regression | `regie_qa.py regress [--only id] [--accept id]` | re-renders every reference scene, diff vs stored (0.00 when unchanged), refs/_regress/regress.jpg |
+  | compare with best | `regie_qa.py refcompare <plan> <video|frames> --t 2,33 --tags figur` | qa/refcompare.jpg (new frames above, best own references below) |
+  | after production | `regie_qa.py learn shorts/<ep>` → `gate --stage abschluss` | CM counters + cause alerts, draft entries in QUALITY_HISTORY / LESSONS_LEARNED |
+  | analytics | `regie_qa.py analytics shorts/<ep> retention.csv [--duration s]` | hook drop + steepest drops mapped to scenes -> PERFORMANCE_HISTORY (level "Beobachtung") |
+  | order check | `regie_qa.py gate shorts/<ep> [--stage full or final]` | exit 1 = not released (empty REGIE fields, missing probes, unchecked V rows, `belegt` without timecode, adopted fix without compare file) |
+- The tool makes evidence files; it does not judge. Claude must LOOK at every sheet/card/probe (Read the images) and write
+  the finding with timecode into QA.md. Not looked at = **ungeprüft**, said so in the report.
+- TEAM WORKFLOW 2026-12-14 (`docs/TEAM_WORKFLOW.md`): creator = creative director, ChatGPT = director + independent reviewer,
+  Claude = technical director/animator. Stop after phase 1 (REGIE_BRIEFING.md) and phase 4 (review_paket.zip) for the hand-off;
+  REGIE.md gets a reconciliation table vs CHATGPT_KONZEPT.md (adopted / adapted / rejected with reason); max ONE correction round;
+  gate stages: full / review / final / abschluss.
+- LEARNING SYSTEM 2026-12-14 (`docs/knowledge/INDEX.md`): read COMMON_MISTAKES + CREATIVE_MEMORY before every production, pull
+  other knowledge by section with `regie_qa.py kb "<word>"`; tag known faults `[CM-xx]`; `refshot` best scenes (image + camera/light/
+  material JSON), `refcompare` new key frames against them, `regress` after ANY change to shared modules (re-renders all reference
+  scenes, flags image changes, separates story vs engine changes; `--accept <id>` for a wanted improvement); `learn` + `gate --stage
+  abschluss` after every production; `analytics` only on creator-supplied retention CSVs. `refprobe.cjs` = parameter probe.
+- QA rules 2026-12-14 (`docs/SHORTS_QA_REGELN.md`): open every sheet yourself, concrete findings per scene in
+  `BEOBACHTUNGEN.md` (gate rejects 'sieht gut aus'), U1-U6 (sound by ear, real-time sync/flow, effect, phone colour, flicker) stay
+  ungeprüft/extern, X1 = ChatGPT review, X2 = creator's final sign-off (never set by Claude). `engine.js` returns
+  `story: S` for probes. Mark planned cuts in qa_plan `cuts` / `planned_jumps`, impacts in `impacts`.
+- lookcheck / motion_profile / short_qa / blur_probe stay as TECHNICAL checks. Their PASS is no acceptance of composition.
+- Second look = ChatGPT via the phase-4 review pack (no extra subagent by default); it and returns findings with timecode per question
+  (K1-K9), never scores. Verify each finding on the image before it counts.
+- Tested 2026-12-13 on the finished Ice short (read-only, renders into the scratchpad): stills 10 frames 11 s, probe 0-3 s at
+  360x640 16 s on the RTX 3060. Example finding: Ice preview candidate 02,0 s shows the ice block in the sun on the deck, the
+  piece is cut to a black sliver at the left edge -> as a card it reads "ice block on wood", not "man + ice".
+
+## WORKFLOW: Claude + ChatGPT "GPT-6.3 Astra" together (user decision 2026-12-13, SUPERSEDED 2026-12-14 by `docs/TEAM_WORKFLOW.md`)
+Since 2026-12-14 the CREATOR carries files to/from ChatGPT (REGIE_BRIEFING.md → CHATGPT_KONZEPT.md, review_paket.zip →
+CHATGPT_REVIEW.md). Claude only drives chatgpt.com in the browser pane when the creator explicitly asks; then the notes below apply.
 Astra = director/ideas, Claude = builds. Astra's own video edits are NOT usable as final (test 2026-12-13: concept
 images with zooms only, Pixar look clashes with our low-poly board, rough Blender renders, own figure redesigns).
 - Where: built-in browser pane, chatgpt.com (user logged in), switch to **Work** tab (Astra only exists there),
@@ -37,7 +90,8 @@ images with zooms only, Pixar look clashes with our low-poly board, rough Blende
   Downloads open a save dialog for the user: ask them to save into `C:\Users\ionli\Videos\bloky`.
 - Loop per video: (1) script/storyboard → Astra: hooks, shot plan, figure acting, SFX list with frames, loop ending,
   3 concept images (9:16); (2) Claude builds it in three.js/Remotion in OUR style, concept images only as light/
-  composition targets; (3) preview render → Astra critiques with timestamps → Claude fixes; repeat until good.
+  composition targets; (3) probes/preview → Astra critiques with timestamps = FINDINGS for QA.md (no scores) → Claude
+  fixes each via the correction protocol (one change, same frames, `regie_qa.py compare`).
 - Prompt template that worked: the "Short verbessern" prompt (critique + swipe risks, 3 hooks, shot table with
   camera/acting/props/SFX/music/overlays/transitions, figures, hero effect, SFX list, loop, 3 concept images;
   facts + narration stay the same; never copy other creators).
@@ -62,7 +116,7 @@ Details + numbers: LEARNINGS (11)-(13). Reference implementation: `stories/molas
 - **Camera**: character close-ups wide-and-close (vFOV 45-55, not tele); 4+ "0.5" ultra-wide shots (vFOV ~100, camera at
   knee height beside a piece, near plane ≤.05 there); background blur on every character shot (`CHR` windows); 2-3
   character->character rack focuses (11 f s5, landing ON the word); calm drift (.8°); motion blur ≤.38 and damped when a
-  piece is big in frame; aerial/board shots ≤20 % of frames.
+  piece is big in frame; board overview ~10 % of frames, deliberate scale changes ~15 %, inner world ~75 % (SHORTS_REGIE §4).
 - **DOF engine rules (bugs fixed in the core, keep them)**: `post.js` sets the CoC near/far uniforms every frame (near
   changes per frame!); story `out.dofAt` wrapper focuses the REAL head of the biggest piece (`anchor("head")`), two-shots
   keep all dominant pieces sharp, CoC shader has a sharp zone (smoothstep(.4R, R)), range ≥ 3×near, blur off as soon as no
@@ -83,7 +137,7 @@ Details + numbers: LEARNINGS (11)-(13). Reference implementation: `stories/molas
 - **Team setup that worked on Ice (2026-12-13)**: write a shared CONTRACT file first (`stories/<name>_layout.js`: board
   bounds, regions, SPOT coords, SHOTS frame windows from words.json, effect timelines) -> 4 parallel agents on separate
   modules (world / hero fx / cast+acting / sound+captions), each with its own test story -> 1 integrator (story, camera, DOF,
-  light, render) -> a FRESH evaluator per round. Copy `camTrack` from `stories/ice.js` (creep baked into the segment end key;
+  light, render) -> sheets/cards/probes -> findings with timecode in QA.md (a fresh reviewer may help, no scores). Copy `camTrack` from `stories/ice.js` (creep baked into the segment end key;
   the molasses version jumps at every linear key). Max 3 object wipes (hook, "Wait" reset, loop), never covering a key word.
 - **Workflow that worked**: 4 analysis agents (characters / camera / look+sound / code audit) -> 3-4 build agents on
   SEPARATE files -> lead integrates, measures, renders 1080 -> 720p + phone copy < 30 MB.
@@ -95,8 +149,8 @@ The story world is a hand-built tabletop model; our own stick figures are game p
   dofAt, `makePenny()/pennyDrop()` (pure-function coin drop with bounce + wobble).
 - `stick3d.js`: `StickPuppet` (same API as Puppet: actions -> arm poses, emotions -> mouth/brows, walk = hop of the whole
   piece) - `cast3d.Puppet` returns one automatically under `__DIO`. `stick()` for hand-animated pieces.
-- Camera: open on the table wide and DIVE into the model; end by flying back OUT to the table with a payoff object
-  (penny). These two moments sell the miniature most. `hand.js` (giant maker's hand) exists but is OFF (`?hand=1`) -
+- Camera: the board dive / fly-out sells the miniature, BUT since SHORTS_REGIE it is never the automatic opener: open on a
+  readable danger or odd object (two openings in REGIE.md), place the scale change where it explains something (~15 %). `hand.js` (giant maker's hand) exists but is OFF (`?hand=1`) -
   the user preferred the short without it.
 - **Interiors = DOLLHOUSE** (`dollhouse(room, {y0, ax, az, open, keep, hide})` in `tabletop.js`): front wall (behind the
   camera) removed, ONE slanted clip plane cuts walls/ceiling/dial backs (full height at the back-left, knee-high at the
@@ -117,7 +171,7 @@ The story world is a hand-built tabletop model; our own stick figures are game p
 - **Grade (v4, `dioramaLook` inside)**: day interior = cool sky-blue env from the workshop window + warm key, sat 1.16,
   contrast 1.16, coolLo .24, bloom .3, sun 7.5 (the open dollhouse lets the sun in - full sun blows out the floor), cool
   window DirectionalLight from behind (room-local coords! lights that are children of the room must NOT add IY).
-- **v5 (2026-12-12)**: intro/outro frame the WHOLE board (log-distance dive, `logMix`); ENTER = the whole clock-stage front
+- **v5 (2026-12-12)** (historical; whole-board opener superseded by SHORTS_REGIE): intro/outro frame the WHOLE board (log-distance dive, `logMix`); ENTER = the whole clock-stage front
   is one watch lid (`DOOR` in bigben.js), the tower is hollowed by a clip box (`clipIntersection`) and the real room stands
   inside - continuous fly-in, dollhouse cut slides down after entering (`cutK`); ONE shared grade for all diorama shots
   (`dioramaLook` GR, only exposure per beat); pieces have emotion body language + anticipation + loudness lip sync (`EMO`).
@@ -156,10 +210,12 @@ All animation is a pure function of the frame (Remotion renders out of order). S
    Pennies". Line 1 of the script states the odd fact from the title; the payoff answers the title's question.
 2. **Script** ~3.7 words/s, 55-70 s: hook paradox → setting → 3-6 escalation beats → "You see," mechanism with an
    everyday analogy → ironic payoff (see `references/STYLE_BIBLE.md`).
-3. **Voice** `voice.wav` + word timings `words.json` (hand-fixed) + per-frame loudness for mouth flaps
+3. **Voice** (from the short AFTER copper on: VoiceStudio profile "Bloky Spark" `25e9bd14`, whole script in one pass via
+   `templates/scripts/voicestudio_takes.mjs`, then `atempo` only - recipe in LEARNINGS "STIMME SEIT 2026-12-14")
+   `voice.wav` + word timings `words.json` (hand-fixed) + per-frame loudness for mouth flaps
    (`python3 scripts/voice_env.py voice.wav talk.json`).
 4. **Shot plan = camera plan.** Write `src/stories/<name>.js` (copy `templates/v2/stories/demo.js`):
-   - one continuous `sequence()` for the whole short - **no hard cuts**. Place changes are camera flights:
+   - prefer one continuous `sequence()`; a cut is allowed where it makes the action clearer (SHORTS_REGIE §5). Place changes are camera flights:
      fly through a gate/tunnel/window, follow the moving object (train, cart, arrow) to the next subject,
      rise-and-drop over a wall, whip pan (8-14 f) with motion blur.
    - Speed budget (reference): hold <1.5 px/f only ~20 % of frames, slow creep ~20 %, fast (>12 px/f) ~30-40 %,
@@ -171,19 +227,19 @@ All animation is a pure function of the frame (Remotion renders out of order). S
    One light preset per beat via `lookAt(f)` (day → golden → night for the explanation, like the refs).
 6. **Characters**: one `Puppet` per role; drive `pose(t,{action,emotion,talk,lookAt,actionStart})` from the word
    timeline. Gestures land on the punch word with anticipation 3-5 f before.
-7. **Look check + self-correction loop** (mandatory, max 4 rounds per shot):
+7. **Look measurement (technical aid, NOT acceptance)** - acceptance = visual check in QA.md (section REGIE + SICHTPRÜFUNG):
    1. Targets: `references/targets.json` (stored medians, always available) and/or frames/mp4s in `refs/` (git-ignored).
    2. Render 1 still per shot (`harness/run_seq.sh` on the story page, or `npx remotion still`).
    3. `python3 scripts/lookcheck.py --targets references/targets.json --biome snow|green|all --ours out/<name>/stills/*.png` (or `--ref refs/*`) → numbers + concrete knobs.
    4. `python3 scripts/sbs_sheet.py out.jpg --ours ... --ref ...` and LOOK at it (Read tool / eyes skill).
-   5. Apply the knobs (`look.apply`, preset values, AO, grade, prop density), re-render, repeat until lookcheck
-      passes AND the side-by-side looks right. Report the final table (ref / ours / status) to the user.
+   5. Apply knobs only for a concrete visible finding (correction protocol: one change, same frames, `regie_qa.py compare`).
+      A lookcheck PASS alone proves nothing about composition or understanding; no score/measurement table as the result.
    6. Motion: render the whole short at 0.5 scale, `python3 scripts/motion_profile.py ours.mp4` vs the refs;
       fix the camera plan if hold % > 30 or fast % < 20.
 8. **Sound** (unchanged from v1, `templates/audio/`): event table → synthesized SFX + original score, ducked.
 9. **Final render** 2K, encode with a light unsharp (`-vf unsharp=13:13:0.8:5:5:0` at 1440 w, `5:5:0.8` at 540 w:
    lookcheck `detail` 5.5 → 7.0). At 2K the darks come out deeper than in 540 previews (Y_p10 .13 → .06): run lookcheck on
-   frames of the ENCODED 2K file and lift with `curves=all='0/0.085 0.15/0.235 0.5/0.535 1/1',eq=saturation=1.17` if needed. Interior-heavy shorts (orange highlights, dull p90): `curves=all='0/0.03 0.15/0.165 0.5/0.54 0.8/0.9 1/1':r='0/0 1/0.98':b='0/0.015 1/1',eq=saturation=0.96` (p90 .64 -> .70); do NOT pull red down further / lift blue lows more - it turns whites teal. Mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, deep visual audit, deliver.
+   frames of the ENCODED 2K file and lift with `curves=all='0/0.085 0.15/0.235 0.5/0.535 1/1',eq=saturation=1.17` if needed. Interior-heavy shorts (orange highlights, dull p90): `curves=all='0/0.03 0.15/0.165 0.5/0.54 0.8/0.9 1/1':r='0/0 1/0.98':b='0/0.015 1/1',eq=saturation=0.96` (p90 .64 -> .70); do NOT pull red down further / lift blue lows more - it turns whites teal. Mux `-map 0:v:0 -map 1:a:0`, `short_qa.py` frame QA, `regie_qa.py final`, watch the export in real time with sound, `gate --stage final`, deliver.
 
 ## Harness tools
 - **Schatten-Lesbarkeit:** Sonne so drehen, dass der Hauptschatten diagonal zur Kamera fällt; prüfen mit `probe_top.cjs <frame> out.png` (Draufsicht). Figurennahe Szenen auf Eigenschatten prüfen.

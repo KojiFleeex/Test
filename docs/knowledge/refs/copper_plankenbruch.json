@@ -1,0 +1,244 @@
+{
+ "id": "copper_plankenbruch",
+ "episode": "copper",
+ "page": "t_story.html",
+ "query": "story=copper",
+ "frame": 450,
+ "t": 15.0,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "figur",
+  "bruch",
+  "holz",
+  "requisit",
+  "closeup"
+ ],
+ "why": "ChatGPT-Review: stärkste Szene 14,8-15,7 s, Zimmermann zeigt das zerfressene Brett, das in der Hand bricht",
+ "date": "2026-12-14",
+ "story_hash": "ff3ccceb8563",
+ "engine_hash": "243292a068ee",
+ "probe": {
+  "frame": 450,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    -52.712,
+    1.433,
+    52.305
+   ],
+   "look": [
+    -54.027,
+    1.152,
+    48.602
+   ],
+   "fov": 42.622,
+   "roll": 0,
+   "near": 0.1,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 4.302,
+   "range": 1.6,
+   "bokeh": 1.8
+  },
+  "motionBlur": 0.055,
+  "look": {
+   "sunAz": 125,
+   "sunEl": 32,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.14,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     -41.985,
+     9.337,
+     40.17
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ff8a3a",
+    "intensity": 8.942,
+    "pos": [
+     -61.5,
+     1.45,
+     25.7
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 0.86,
+    "pos": [
+     -87.317,
+     -10.301,
+     -45.113
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.205,
+  "cover": [
+   {
+    "name": "terrain",
+    "share": 0.288,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.9,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "cw_matte",
+    "share": 0.113,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.92,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "outdoor",
+    "share": 0.088,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#6a9a5a",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.85,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "CylinderGeometry",
+    "share": 0.061,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#7a5a32",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.3,
+     "metalness": 0.05,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "BoxGeometry",
+    "share": 0.05,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "SphereGeometry",
+    "share": 0.044,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "cw_plank",
+    "share": 0.035,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.78,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "b1919_shingle",
+    "share": 0.023,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.85,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true,
+     "map": true
+    }
+   }
+  ]
+ }
+}

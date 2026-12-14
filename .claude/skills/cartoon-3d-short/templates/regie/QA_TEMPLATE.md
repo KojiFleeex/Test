@@ -1,0 +1,87 @@
+# QA – <Folge>
+Bekannte Fehlerarten mit `[CM-xx]` aus docs/knowledge/COMMON_MISTAKES.md taggen (z. B. "15,37 s Near-Clipping [CM-08]"); `regie_qa.py learn` zählt sie.
+Status je Zeile: **belegt** (mit Zeitcode UND Prüfdatei; Beleg = eigene Beobachtung, keine Note) · **Mangel** · **ungeprüft** · **entfällt** (mit Grund).
+Ein Blick in den Quellcode belegt keine Bildwirkung. Keine Noten, keine erfundenen Zuschauerreaktionen.
+`python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py gate <folge> --stage full|final` prüft diese Datei.
+
+## Vorabprüfung (vor dem ersten vollständigen Render)
+| Prüfung | Status | Zeitcode | Datei/Clip | Beobachtung (wörtlich, was sichtbar ist) | Konsequenz |
+|---|---|---|---|---|---|
+| V1 Kontaktbogen (Hook 0/0,5/1/2/3 s, A/B/C, kritische Shots) | ungeprüft | | qa/contact_sheet.jpg | | |
+| V2 Empfehlungstest 2 Karten 160x284, erst ohne Text | ungeprüft | | qa/cards.jpg | K1: … / K2: … | |
+| V3 Bewegungsprobe 0-3 s (stumm, dann Ton) | ungeprüft | | qa/probe_hook_stumm.mp4 | | |
+| V4 Bewegungsprobe schwierigster Moment (Anfang/Wendepunkt/Ende, Kontakt-Nachbarframes) | ungeprüft | | qa/probe_… | | |
+| V5 Material, Fokus, Text an Einzelbildern in Zielauflösung | ungeprüft | | | | |
+
+## Abnahme (docs/SHORTS_REGIE.md Abschnitt 3)
+| Prüffrage | Status | Zeitcode | Datei/Clip | Konkreter Beleg | Konsequenz |
+|---|---|---|---|---|---|
+| K1 Ausgangslage erkennbar? (Motiv, Handlung, Maßstab im kleinen Bild) | ungeprüft | | | | |
+| K2 Entsteht bis 3 s eine Frage? (Veränderung Anfang → Ende) | ungeprüft | | | | |
+| K3 Erklärung stumm verständlich? (Ursache + Wirkung in zwei vergleichbaren Frames) | ungeprüft | | | | |
+| K4 Wohin geht der Blick? (Hauptmotiv klein + Graustufen erkennbar) | ungeprüft | | | | |
+| K5 Haben die Figuren Gewicht? (Fuß/Sockel/Kontakt vor + nach Bewegung) | ungeprüft | | | | |
+| K6 Material glaubwürdig? (zwei sichtbare Eigenschaften in Bewegung) | ungeprüft | | | | |
+| K7 Trägt jede Kamerafahrt etwas bei? (neue Rauminfo oder Reaktion) | ungeprüft | | | | |
+| K8 Marke sichtbar? (Handlung, die vom Brett/Miniaturmaßstab abhängt) | ungeprüft | | | | |
+| K9 Text und Ton? (im fertigen Clip: Verständlichkeit, Synchronität, Überdeckung) | ungeprüft | | | | |
+| F1 Finaler Export: Übergänge (qa/final_transitions.jpg), Länge, Format, FPS, Tonspur | ungeprüft | | qa/final_export.md | | |
+
+## Automatische Messungen (`regie_qa.py check <plan> <video>`)
+| Prüfung | Status | Zeitcode | Datei | Ergebnis | Konsequenz |
+|---|---|---|---|---|---|
+| T1 Kamera-Mathematik: Geschwindigkeits-/Positions-/Brennweitensprünge, Hänger, Clipping, in/hinter Objekt, Fokus | ungeprüft | | qa/camcheck.md | jeder Verdacht frameweise am Bild bestätigt oder verworfen | |
+| T2 Adaptive Prüfbögen gesehen (ruhig 2/s, dynamisch 6-12/s, Aufprall/Verdacht frameweise), Beobachtungen in BEOBACHTUNGEN.md | ungeprüft | | qa/dense/index.md | | |
+| T3 Review-Export 720p mit Ton < 30 MB erstellt | ungeprüft | | qa/*_review_720p.mp4 | | |
+
+## Technisch nicht zuverlässig beurteilbar (bleibt ungeprüft oder extern, nie "belegt" durch Claude)
+| Bereich | Status | Ersatzmessung | Datei | Hinweis | Wer prüft |
+|---|---|---|---|---|---|
+| U1 Ton hören: Verständlichkeit, Mischung, Rauschen, Musikwirkung | ungeprüft | LUFS, Tonlücken, Ende letztes Wort | qa/final_export.md | | ChatGPT / Creator |
+| U2 Lippen-/Bild-Ton-Synchronität in Echtzeit | ungeprüft | Wortzeiten vs. Frames | | | Creator |
+| U3 Bewegungsfluss in Echtzeit, Ruckeln zwischen den Abtastbildern | ungeprüft | camcheck, Doppelbilder, Stichproben | qa/camcheck.md | | Creator |
+| U4 Wirkung: Humor, Spannung, Emotion beim Zuschauer | ungeprüft | - | | | ChatGPT / Creator |
+| U5 Farbe/Helligkeit auf dem Handy-Display | ungeprüft | lookcheck-Werte | | | Creator |
+| U6 Flimmern/Aliasing, das nur in Bewegung auffällt | ungeprüft | Frame-Differenzen | | | Creator |
+
+## Externe Prüfung und Freigabe (bleiben immer externe Schritte, Claude setzt sie nie selbst)
+| Schritt | Status | Datum | Datei | Rückmeldung | Konsequenz |
+|---|---|---|---|---|---|
+| X1 Unabhängiger Review durch ChatGPT (review_paket.zip → CHATGPT_REVIEW.md) | extern ausstehend | | review/REVIEW.md | | VERBESSERUNG.md |
+| X2 Finale Freigabe durch den Creator | extern ausstehend | | qa/*_review_720p.mp4 | | |
+
+Pro Szene konkrete Beobachtungen: `BEOBACHTUNGEN.md` (entsteht mit `regie_qa.py dense`; Gate lehnt 'sieht gut aus' ab).
+
+## Prüffälle aus früheren Folgen (nur konkret beobachtete, wiederkehrende Fehler)
+| Prüffall | Status | Zeitcode | Datei/Clip | Beobachtung | Konsequenz |
+|---|---|---|---|---|---|
+| P1 Gesichter lesbar: Kopf groß genug, kein Hinterkopf bei Zeilen über die Person, Hut verdeckt keine Brauen (Molasses v4) | ungeprüft | | | | |
+| P2 Schilder/Zahlen/Untertitel nie geblurrt, nie bewegungsverwischt (Molasses v5) | ungeprüft | | | | |
+| P3 Kein weißer/schwarzer Frame durch Pop mit scale 0 (Ice) | ungeprüft | | | | |
+| P4 Kamera fliegt nicht durch Wände/Objekte, kein Near-Clipping (Ice, Pisa) | ungeprüft | | | | |
+| P5 Höchstens 3 Objekt-Wipes, keiner deckend auf einem Schlüsselwort (Ice) | ungeprüft | | | | |
+| P6 Requisiten auf dem Tisch, Sockel schweben nicht, Kontaktschatten da (Molasses v4, Boston-Vorschau) | ungeprüft | | | | |
+| P7 Jede Sinneinheit hat ihr eigenes Bild, kein leeres Makro (Ice) | ungeprüft | | | | |
+| P8 Mimik passt zur Zeile (Ice: Grinsen bei "melts away") | ungeprüft | | | | |
+| P9 Kein Kamerasprung an Keys, kein Licht-/Schatten-Pop beim Preset-Wechsel (Ice camTrack, Pisa) | ungeprüft | | | | |
+| P10 Unschärfe nur gezielt: Fokus auf dem echten Kopf, kein Ganzbild-Blur (Molasses v5, Pisa) | ungeprüft | | | | |
+| P11 Musik leise unter der Stimme, kein Rauschen/Raumton (Big Ben, Norm Films) | ungeprüft | | | | |
+| P12 Flut/Stoff liest sich nicht als Boden, Schlamm oder senkrechte Wand (Boston) | ungeprüft | | | | |
+| P13 Beweis-Shot: erst intaktes Objekt/Gegenstück, dann Veränderung am SELBEN Objekt, dann Reaktion; Beweis ≥ 0,7 s scharf neben dem Gesicht (Copper, CM-26) | ungeprüft | | | | |
+| P14 Schilder/Labels über ihre ganze Wortzeit (Anfang/Mitte/Ende per Pick-Render) über der Untertitelzone (≤ 60 % Höhe), nicht verdeckt, nicht angeschnitten (Copper, CM-27) | ungeprüft | | | | |
+| P15 Schnittmodelle öffnen deckend im Schnitt, keine halbtransparente Platte; Labels in DOF-Fenstern mit depthWrite (Copper, CM-16/CM-12) | ungeprüft | | | | |
+
+## Korrekturprotokoll
+Ursache benennen → EINE gezielte Änderung → dieselben Frames, gleicher Zeitcode + Seed neu rendern → `regie_qa.py compare`.
+Nur übernehmen, wenn das Problem sichtbar kleiner ist und nichts Wichtigeres leidet. Nach 2 erfolglosen Varianten: Inszenierung
+vereinfachen oder Perspektive wechseln. Keine Komplettdurchläufe für eine höhere Zahl.
+
+| Nr | Zeitcode | Mangel | Ursache | Änderung | Vorher/Nachher-Datei | Ergebnis |
+|---|---|---|---|---|---|---|
+
+## Abschlussbericht an den Creator
+- Stärkster Moment (Zeitcode):
+- Gewählter Vorschauframe (Zeitcode + was man sieht):
+- Belegte Änderungen:
+- Ungeprüft / offen:
+- Dateien: Kontaktbogen, Karten, Proben, finaler Export

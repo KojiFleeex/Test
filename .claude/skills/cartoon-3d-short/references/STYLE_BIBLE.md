@@ -4,7 +4,7 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
 
 ## Format
 - Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).
-- Voice: one male narrator, fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
+- Voice: one male narrator (ours: VoiceStudio "Bloky Spark", lively young-to-mature, from the short after copper on), fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
 - Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech.
 - Captions: one word (sometimes 2-3) at a time, white bold sans, thin black outline, lower-middle, hard swaps on each word.
   (OUR RULE: no captions unless the user asks.)

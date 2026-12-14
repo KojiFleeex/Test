@@ -1,0 +1,345 @@
+// copper.js - "Why Old Ships Wore Copper Pants" - the INTEGRATED story: copperworld (board + ships) + copperfx (macro props,
+// signs, splash, smoke) + coppercast (pieces + acting), one camera track (flights + 3 planned hard cuts), DOF windows, light, loop.
+// Frames: engine F = voice f + PRE. Render F 0..END+PRE-1 (1933 frames); story frame END == frame 0 (loop).
+//   cd templates/engine_v2 && bash run_seq.sh t_story.html out_copper 0 1932 "story=copper"
+//   dev: "story=copper&pick=120,450,..." renders the listed VOICE frames as engine frames 0,1,2,...
+import * as THREE from "three";
+import { buildCopperWorld } from "../copperworld.js";
+import { makeCopperFX } from "../copperfx.js";
+import { makeCopperCast } from "../coppercast.js";
+import { ease } from "../camera.js";
+import { outdoorLook } from "../outdoor.js";
+import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
+import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL } from "../reflect.js";
+import { PRE, END, SPOT, WATER_Y, BOARD } from "./copper_layout.js";
+
+export { PRE, END };
+export const frames = END + PRE, fps = 30, preset = "day";
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const s5 = (k) => { k = cl(k); return k * k * k * (k * (6 * k - 15) + 10); };
+const L3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const A3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const hyp3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const toA = (v) => [v.x, v.y, v.z];
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+const wrap = (f) => (f < 0 ? f + END : f >= END ? f - END : f);   // voice frame -> [0, END)
+export const CUTS = [475, 861, 1106, 1250, 1325];                           // hard cuts (voice frames): beach (Alarm teleports), soap, battery
+const TY = BOARD.tableY;
+
+// ----------------------------------------------------------------- camera (camTrack from ice.js r2: creep baked into end keys)
+const ARC = (i) => (i % 2 ? 1 : -1) * 0.12 * D2R, PUSH = 0.07;
+const BURST = (() => { const n = 400, tab = new Float32Array(n + 1); let acc = 0; const v = (t) => (t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5));
+  for (let i = 0; i <= n; i++) { tab[i] = acc; acc += v(i / n) / n; } for (let i = 0; i <= n; i++) tab[i] /= acc; return (t) => tab[Math.round(cl(t) * n)]; })();
+function camTrack(keys) {
+  const st = (k, f) => (typeof k[1] === "function" ? k[1](f) : k[1]);
+  const bake = (s, arc, push) => { let pos = L3(s.pos, s.look, push); const ox = pos[0] - s.look[0], oz = pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc);
+    pos = [s.look[0] + ox * c - oz * sn, pos[1], s.look[2] + ox * sn + oz * c]; return { ...s, pos }; };
+  for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1], n = b[0] - a[0];
+    if ((b[2] === "linear" || b[2] === "hold") && n >= 12 && b[0] < END && !b[4]) { const s0 = b[1], arc = ARC(i) * Math.min(n, 60), push = PUSH * Math.min(1, n / 40);
+      b[1] = (f) => bake(typeof s0 === "function" ? s0(f) : s0, arc, push); } }
+  const dA = new THREE.Vector3(), dB = new THREE.Vector3(), q = new THREE.Quaternion(), qa = new THREE.Quaternion();
+  return (f) => {
+    let i = 0; while (i + 1 < keys.length && f >= keys[i + 1][0]) i++;
+    const a = keys[i], b = keys[i + 1]; let s;
+    if (!b || f < a[0]) s = { ...st(a, f) };
+    else if (b[2] === "cut") s = { ...st(a, f) };                   // hard cut: hold a until b's frame
+    else {
+      const en = b[2] || "inOutSine", e = en === "hold" || en === "lin" || en === "linear" ? ease.linear : en === "burst" ? BURST : ease[en] || en;
+      const t = e(cl((f - a[0]) / (b[0] - a[0]))), A = st(a, f), B = st(b, f), p = L3(A.pos, B.pos, t);
+      p[1] += Math.sin(Math.PI * t) * (b[3] || 0);
+      dA.set(A.look[0] - A.pos[0], A.look[1] - A.pos[1], A.look[2] - A.pos[2]); dB.set(B.look[0] - B.pos[0], B.look[1] - B.pos[1], B.look[2] - B.pos[2]);
+      const la = dA.length(), lb = dB.length(); dA.normalize(); dB.normalize();
+      if (dA.dot(dB) < -0.999) dB.x += 0.02;
+      qa.setFromUnitVectors(dA, dB.normalize()); q.identity().slerp(qa, t); const d = dA.clone().applyQuaternion(q).multiplyScalar(lerp(la, lb, t));
+      s = { pos: p, look: [p[0] + d.x, p[1] + d.y, p[2] + d.z], fov: lerp(A.fov ?? 40, B.fov ?? 40, t), roll: lerp(A.roll ?? 0, B.roll ?? 0, t) };
+    }
+    // calm drift, PERIODIC over END so the loop closes exactly (less on macros + ultra-wides)
+    const fw = wrap(f), th = (0.8 * Math.sin(TAU * 6 * fw / END) + 0.2 * Math.sin(TAU * 16 * fw / END + 1.3)) * D2R;
+    { const dx = s.look[0] - s.pos[0], dz = s.look[2] - s.pos[2], dh = Math.hypot(dx, dz) || 1, k = Math.min(dh, 20) / dh, cx = s.pos[0] + dx * k, cz = s.pos[2] + dz * k;
+      const ox = s.pos[0] - cx, oz = s.pos[2] - cz, small = s.fov > 80 ? 0.35 : s.fov < 30 ? 0.25 : 1, c = Math.cos(th * small), sn = Math.sin(th * small);
+      s.pos = [cx + ox * c - oz * sn, s.pos[1] + 0.02 * small * Math.sin(TAU * 13 * fw / END + 0.7), cz + ox * sn + oz * c]; }
+    return s;
+  };
+}
+const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
+
+export async function build({ scene, look, camera, renderer, w, h, overlay }) {
+  const LAY = overlay || scene;
+  const QS = new URLSearchParams(globalThis.location?.search || "");
+  const words = await (await fetch("/shorts_copper_words.json")).json(), talk = await (await fetch("/shorts_copper_talk.json")).json();
+  globalThis.__DIO = true;
+  const W = buildCopperWorld(scene, look, { renderer, w, h });
+  const FX = makeCopperFX(scene, LAY, { renderer });
+  const CC = makeCopperCast(scene, { words, talk });
+  const cast = CC.cast;
+  const groundAt = (x, z) => W.heightAt(x, z);
+  const ctxBase = { groundAt };
+  const where = (n, f) => CC.where(n, wrap(f), ctxBase);
+  const head = (n, f, dy = 1.45) => { const p = where(n, f); return p ? [p[0], p[1] + dy, p[2]] : [0, 1.5, 50]; };
+
+  // ================================================================ ALIGN the three modules (real world points -> cast tune + FX)
+  const _p = V(), _q = new THREE.Quaternion(), _n = V();
+  // (1) iron bolt on the careened hull: world boltSpot (local +Z = outward normal)
+  W.update(950, 950 / 30); W.alarm.updateMatrixWorld(true);
+  const BS = W.alarm.userData.boltSpot; BS.getWorldPosition(_p); BS.getWorldQuaternion(_q); _n.set(0, 0, 1).applyQuaternion(_q);
+  const BW = toA(_p), BN = toA(_n), BQ = _q.clone();
+  CC.tune.boltWorld = BW.slice(); CC.tune.hullN = BN.slice();
+  // (2) last copper plate on the docked hull: raycast the hull side at the worker's spot
+  W.update(100, 100 / 30); W.alarm.updateMatrixWorld(true);
+  { const rc = new THREE.Raycaster(V(-27.5, -1.3, 40), V(0, 0, -1), 0, 20), hit = rc.intersectObject(W.alarm, true).find((x) => x.face);
+    if (hit) { const nW = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); nW.y = 0; nW.normalize();
+      CC.tune.dockPlate = toA(hit.point.clone().addScaledVector(nW, 0.025)); CC.tune.dockN = toA(nW); }
+    console.log("[copper] dockPlate", JSON.stringify(CC.tune.dockPlate), "bolt", JSON.stringify(BW), "boltN", JSON.stringify(BN.map((x) => +x.toFixed(2)))); }
+  // (3) soap note: FX note hangs from (-1.3, 1.95, front) on the soap, 1.0 tall -> Jack presses its centre
+  const SOAPF = SPOT.soap[1] + 3.0;
+  CC.tune.note = [SPOT.soap[0] - 1.3, TY + 1.42, SOAPF + 0.01]; CC.tune.soapFrom = [SPOT.soap[0] - 1.6, SOAPF + 2.0];
+  // (4) plank: FX plank (museum cutaway) scaled to the carpenter's grip, mirrored so the held piece A is in his right hand
+  const PS = 0.42, PB = SPOT.bench, PLANK0 = [PB[0], 0.95, PB[1]];
+  CC.tune.plankRest = [PB[0], 0.95 + 0.175 * PS, PB[1]];
+  FX.plank.scale.set(-PS, PS, PS); FX.plankCrumbs.scale.set(-PS, PS, PS); FX.plankCrumbs.position.set(...PLANK0);
+  const T = CC.targets();
+  console.log("[copper] stands", JSON.stringify(T.stands));
+  FX.bolts2.visible = false; FX.pants.visible = false;
+
+  // hook glint (Review Nr. 3): a light reflex wanders along the copper plates and peaks on "pants?" (voice ~48)
+  const glT = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const q = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    q.addColorStop(0, "rgba(255,250,225,1)"); q.addColorStop(0.12, "rgba(255,220,150,0.85)"); q.addColorStop(0.4, "rgba(255,170,90,0.18)"); q.addColorStop(1, "rgba(255,150,80,0)"); g.fillStyle = q; g.fillRect(0, 0, 256, 256);
+    g.globalCompositeOperation = "lighter"; for (const [w, h] of [[256, 10], [10, 200]]) { const r = g.createLinearGradient(128 - w / 2, 0, 128 + w / 2, 0); g.fillStyle = "rgba(255,240,200,0.55)"; g.fillRect(128 - w / 2, 128 - h / 2, w, h); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const GLINT = new THREE.Sprite(new THREE.SpriteMaterial({ map: glT, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); GLINT.renderOrder = 20; scene.add(GLINT);
+  const glintAt = (f) => { const u = sm(30, 58, f), a = sm(28, 36, f) * (1 - sm(56, 64, f)), x = lerp(-6.5, 4.5, u), y = 0.75 + 0.3 * Math.sin(u * 3);
+    GLINT.visible = a > 0.01; if (!GLINT.visible) return; GLINT.position.set(x, y, 44.95 - 0.35 * Math.max(0, (x - 2) / 3)); GLINT.material.opacity = a; GLINT.scale.setScalar(0.9 + 0.9 * Math.exp(-Math.pow((f - 48) / 4, 2))); };
+
+  // signs (wooden, springy pop on the word)
+  const SIGNS = [];
+  const addSign = (text, x, z, f0, opts = {}, scale = 1, yaw = 0) => { const s = FX.sign(text, opts); s.position.set(x, groundAt(x, z), z); s.scale.setScalar(scale); s.rotation.y = yaw; scene.add(s); SIGNS.push([s, f0]); return s; };
+  addSign("1761", -26.2, 36.6, 66, {}, 1.0, Math.atan2(-23.6 + 26.2, 37.0 - 36.6));   // dock floor, left foreground of the dock shot
+  addSign("1781", SPOT.fleetSign[0] - 1.1, SPOT.fleetSign[1], 1470, {}, 2.2, 0.25);
+  addSign("ALMOST 400", SPOT.fleetSign[0] + 1.9, SPOT.fleetSign[1] - 3.7, 1501, FX.SIGNPAINT ? { paint: FX.SIGNPAINT.gold } : {}, 2.2, 0.25);
+  addSign("1782", SPOT.saintesSign[0], SPOT.saintesSign[1], 1646, {}, 2.4, 0.35);
+
+  // ================================================================ CAMERA PLAN (voice frames) - REGIE.md table
+  const PK = [PB[0] - 0.97 * PS, 0.95 + 0.17 * PS, PB[1] + 0.12 * PS];          // shipworm head in the cutaway pocket (mirrored plank)
+  const FP = SPOT.macroStage, GV = [FP[0] + 4, FP[1]], MY = 1.0;            // macro props yawed MY toward the sun (grazing light, CM-15)
+  FX.filmPlate.rotation.y = MY; FX.galvanic.rotation.y = MY;
+  const RY = (o, d) => [o[0] + d[0] * Math.cos(MY) + d[2] * Math.sin(MY), o[1] + d[1], o[2] - d[0] * Math.sin(MY) + d[2] * Math.cos(MY)];
+  const FPo = [FP[0], 0, FP[1]], GVo = [GV[0], 0, GV[1]];
+  const JB = T.stands.jackBeach, JP = T.stands.jackPants, SM = T.stands.smith;
+  const gB = groundAt(JB[0], JB[1]);
+  const carpAt = (f) => where("carpenter", f) || [PB[0], 0, PB[1] + 1.6];
+  // follow cam for the voyage: 3/4 rear, camera side (+Z), low
+  const VOY = (f) => { const a = W.alarmAt(Math.min(860, Math.max(734, f))), y = a.yaw, d = [Math.sin(y), 0, Math.cos(y)], sd = [-d[2], 0, d[0]], p = a.pos;
+    return S([p[0] - d[0] * 9 + sd[0] * 6.5, WATER_Y + 2.4, p[2] - d[2] * 9 + sd[2] * 6.5], [p[0] + d[0] * 5, p[1] + 1.4, p[2] + d[2] * 5], 55); };
+  const HOOK0 = S([-4.2, 0.45, 54.8], [0.0, 2.4, 43.2], 92);      // Jack lower left 3.9 in front, hull + copper centre, left sheerleg right third
+  const HOOKE = S([-4.3, 0.5, 54.6], [-1.2, 2.0, 43.2], 86);       // Review Nr. 3 (angepasst): end a bit lower + tighter -> more copper on "pants?"
+  const CARP = (d, hh, fov, ly = 1.15) => (f) => { const p = carpAt(f), a = 15 * D2R; return S([p[0] + Math.sin(a) * d, p[1] + hh, p[2] + Math.cos(a) * d], [p[0], p[1] + ly, p[2]], fov); };
+  const CNT = (x, o = 0.17) => S([x - 1.45, 0.8, 55.4], [x - o, 0.35, 53.0], 38);   // from the left: the carpenter (right of the props) stays out
+  const JB3Q = (f) => { const p = head("jack", f, 1.2); return S([p[0] + 2.2, p[1] - 0.35, p[2] + 2.0], [p[0] + 0.15, p[1] + 0.1, p[2] + 0.2], 42); };   // low: the bolt reads against the dark hull band   // Review Nr. 1: 3/4 front-right
+  const BWC = (() => { const o = new THREE.Object3D(); o.position.set(...BW); o.quaternion.copy(BQ); o.updateMatrixWorld(true); return toA(o.localToWorld(V(0.25, 0, 0.05))); })();   // between rotten + intact bolt
+  const JPOR = (f) => { const p = head("jack", f, 1.3); return S([p[0] + 1.3, p[1] + 0.1, p[2] + 3.2], p, 40); };
+  const cam = camTrack([
+    [0, HOOK0],
+    [56, HOOKE, "linear"],
+    // --- dock (UW 2): knee height beside the worker, slide along the plate rows, pull back on "whole bottom"
+    [84, S([-22.8, -2.0, 35.6], [-30.0, -1.25, 33.4], 85), "burst", 6],       // clear of the plate stack at (-24.5, 37.2)
+    [126, S([-23.9, -1.95, 35.4], [-31.5, -1.1, 33.3], 82), "linear"],
+    [146, S([-22.4, 0.55, 41.8], [-31, -1.0, 32.6], 62), "inOutSine"],
+    [200, S([-22.1, 0.75, 42.3], [-31, -1.0, 32.6], 60), "linear"],
+    // --- shipworm: along the plank, around the cut edge, macro on the shells
+    [226, S([PB[0] + 1.2, 1.55, PB[1] + 1.5], [PB[0] - 0.1, 1.02, PB[1]], 46), "burst", 4],
+    [272, S([PB[0] + 0.15, 1.42, PB[1] + 0.95], [PB[0] - 0.35, 1.0, PB[1] + 0.03], 34), "inOutSine"],
+    [298, S([PB[0] - 0.45 * PS + 0.05, 0.95 + 1.0 * PS, PB[1] + 1.55 * PS], PK, 26), "inOutSine"],
+    [372, S([PB[0] - 0.5 * PS + 0.04, 0.95 + 0.92 * PS, PB[1] + 1.4 * PS], PK, 24), "linear"],
+    // --- tunnels: the carpenter shows the board, it breaks
+    [396, CARP(4.6, 1.5, 44), "inOutSine"],
+    [470, CARP(3.9, 1.4, 42), "linear"],
+    // --- countermeasures: lateral dolly along the four props
+    [475, S([-50.6, 1.3, 56.6], [-48.4, 0.4, 53.0], 50), "cut"],            // Review Nr. 8: ONE clean cut on "Ships" (the carpenter changes stand at 475 too) -> carpenter + tar bucket
+    [500, S([-50.4, 1.25, 56.5], [-48.2, 0.4, 53.0], 50), "linear"],
+    // Review Nr. 4: close + stable on each prop on its word (oil 509, hair 530, board 550); SPOT.counters x -46.4 / -44.2 / -41.6
+    [510, CNT(-46.4), "inOutSine"], [526, CNT(-46.3), "linear"],
+    [533, CNT(-44.2, 0.32), "inOutSine"], [546, CNT(-44.1, 0.32), "linear"],
+    [557, S([-42.7, 0.9, 55.4], [-41.7, 0.45, 53.1], 42), "inOutSine"],
+    [592, S([-42.6, 0.88, 55.3], [-41.7, 0.45, 53.1], 41), "linear"],
+    [616, S([-42.9, 0.9, 55.1], [-41.9, 0.5, 53.1], 40), "inOutSine"],    // Review Nr. 8: keep the carpenter out of the lens
+    // --- fouling: static pile reference at water level
+    [644, S([-3.0, WATER_Y + 0.4, 29.0], [5.0, 0.2, 19.5], 60), "burst", 8],
+    [733, S([-3.0, WATER_Y + 0.4, 29.0], [5.0, 0.2, 19.5], 60), "hold"],
+    // --- voyage: follow the Alarm
+    [752, VOY, "inOutSine"],
+    [860, VOY, "linear", 0, true],
+    // --- beach (CUT 861, UW 3): knee height right of Jack, push to the copper, rack to the bolt
+    [861, S([BW[0] + 1.9, gB + 0.45, BW[2] + 3.8], [BW[0] + 0.5, BW[1] - 0.5, BW[2]], 90), "cut"],      // front-right of Jack: bolt beside his head, not behind it
+    [962, S([BW[0] + 1.5, gB + 0.55, BW[2] + 3.2], [BW[0] + 0.2, BW[1] - 0.3, BW[2]], 84), "linear"],
+    [1000, S(A3(BWC, [1.25, -0.05, 0.9]), A3(BWC, [-0.15, 0, 0]), 44), "inOutSine"],     // close on both bolts: intact neighbour + rotten one, Jack's hand reaching in
+    [1022, S(A3(BWC, [1.3, 0.0, 1.0]), A3(BWC, [-0.2, 0.02, 0.05]), 44), "linear"],
+    [1040, JB3Q, "inOutSine"],                                                                     // 3/4 on Jack: face + the eaten bolt beside it
+    [1056, JB3Q, "linear"],
+    // --- wait: portrait
+    [1062, JPOR, "inOutSine"],
+    [1104, JPOR, "linear", 0, true],
+    // --- film macro
+    [1106, S(RY(FPo, [1.0, 1.0, 3.5]), RY(FPo, [0.2, 0.6, 0]), 28), "cut"],   // hard cut on "You see": no fly-over of the town
+    [1128, S(RY(FPo, [0.75, 0.95, 3.0]), RY(FPo, [0.15, 0.6, 0]), 26), "inOutSine"],
+    [1249, S(RY(FPo, [0.3, 0.92, 2.8]), RY(FPo, [-0.05, 0.58, 0]), 26), "linear"],
+    // --- soap (CUT 1250): giant soap on the garden table, size change, board in the background
+    [1250, S([SPOT.soap[0] + 4.2, TY + 1.7, SOAPF + 5.4], [SPOT.soap[0] - 1.6, TY + 1.25, SOAPF], 35), "cut"],
+    [1324, S([SPOT.soap[0] + 7.0, TY + 3.2, SOAPF + 9.0], [SPOT.soap[0] - 2.4, TY + 1.0, SOAPF - 1.0], 50), "inOutSine"],
+    // --- battery (CUT 1325): galvanic cutaway
+    [1325, S(RY(GVo, [0.1, 1.05, 4.6]), RY(GVo, [0.05, 0.7, 0]), 26), "cut"],
+    [1460, S(RY(GVo, [0.08, 0.98, 3.9]), RY(GVo, [0.04, 0.7, 0]), 26), "linear"],
+    // --- fleet: crane up from a mast to the rows
+    [1482, S([12.5, 3.8, -0.5], [3.5, 1.0, -13.5], 55), "burst", 10],
+    [1578, S([4.2, 26, 6.0], [2.0, -2.0, -27], 58), "inOutSine"],
+    [1638, S([3.8, 27, 7.4], [2.0, -2.0, -27], 58), "linear"],
+    // --- saintes: descend into the gap
+    [1662, S([60, 17, -12], [43, 0, -31], 46), "burst", 6],          // high 3/4: the French line + the gap read as a line with a hole
+    [1728, S([54, 8, -16], [44, 0.3, -31.5], 48), "linear"],
+    // --- bolts: half-near at the anvil, forge glows behind
+    [1752, S([SM[0] + 3.2, 1.5, SM[1] + 2.7], [SM[0] - 0.2, 1.0, SM[1] - 0.3], 36), "burst", 20],   // smith waist-up with both bolts, anvil + forge behind
+    [1808, S([SM[0] + 2.9, 1.45, SM[1] + 2.4], [SM[0] - 0.2, 0.95, SM[1] - 0.3], 36), "linear"],
+    // --- pants (UW 4) -> back to HOOK0 (loop)
+    [1834, S([JP[0] + 2.0, 0.5, JP[1] + 2.6], [5.0, 1.25, 53.4], 75), "burst", 10],
+    [1878, S([JP[0] + 1.7, 0.5, JP[1] + 2.4], [5.0, 1.3, 53.4], 75), "linear"],
+    [1926, HOOK0, "smoother"],
+    [END, HOOK0, "hold"],
+  ]);
+  // thumbnail camera (Review Nr. 6): ?thumb=x,y,z,lx,ly,lz,fov overrides the rig (dev/thumbnail only)
+  const TH = QS.get("thumb") ? QS.get("thumb").split(",").map(Number) : null;
+  const rigV = TH ? () => S(TH.slice(0, 3), TH.slice(3, 6), TH[6]) : (fv) => cam(wrap(fv));
+
+  // ================================================================ DOF windows (voice frames)
+  const rackP = (A, B, r0, r1) => (f) => L3(typeof A === "function" ? A(f) : A, typeof B === "function" ? B(f) : B, s5((f - r0) / (r1 - r0)));
+  const HULLMID = A3(BW, [1.0, -0.25, -0.1]);
+  const BWI = (() => { const o = new THREE.Object3D(); o.position.set(...BW); o.quaternion.copy(BQ); o.updateMatrixWorld(true); return toA(o.localToWorld(V(...FX.bolt.userData.intactLocal))); })();
+  const CUF = [   // [a, b, focus(f), range k, min band]
+    [282, 376, () => PK, 0.07, 0.08],                                              // shipworm shells
+    [985, 1034, rackP(BWI, BW, 1004, 1016), 0.25, 0.6],                          // intact neighbour -> rotten bolt (Review Nr. 1)
+    [1106, 1250, () => RY(FPo, [0.05, 0.56, 0.05]), 0.08, 0.1],             // film edge
+    [1325, 1461, () => RY(GVo, [0.035, 0.7, 0]), 0.14, 0.45],                   // copper/iron contact + both labels sharp (Review Nr. 2)
+    [1752, 1810, (f) => head("smith", f, 1.0), 0.12, 0.3],   // the two bolts
+  ];
+  const CHR = [   // [a, b, focus(f), bokeh]
+    [398, 474, (f) => head("carpenter", f, 1.3), 3.6],
+    [1030, 1106, (f) => head("jack", f, 1.3), 4.2],                            // face + bolt beside it share one focal plane
+    [1262, 1324, (f) => head("jack", f, 1.3), 3.0],
+    [1836, 1878, (f) => head("jack", f, 1.3), 3.6],
+  ];
+  const cuK = (f) => { let k = 0, P = null, rk = 0.07, mn = 0.12; for (const [a, b, fn, r = 0.07, m = 0.12] of CUF) { const wv = sm(a, a + 8, f) * (1 - sm(b - 8, b, f)); if (wv > k) { k = wv; P = fn(f); rk = r; mn = m; } } return { k, P, rk, mn }; };
+  const chK = (f) => { let k = 0, P = null, bo = 4.2; for (const [a, b, fn, o = 4.2] of CHR) { const wv = sm(a, a + 8, f) * (1 - sm(b - 8, b, f)); if (wv > k) { k = wv; P = fn(f); bo = o; } } return { k, P, bo }; };
+  const BSC = () => (globalThis.innerHeight || 1280) / 1280;
+
+  // ================================================================ per-frame module drive
+  const _h = V(), _hA = V();
+  const _X = V(), _Y = V(), _Z = V(), _m = new THREE.Matrix4();
+  const basis = (o, Y, Z) => { _Y.set(...Y).normalize(); _Z.set(...Z); _Z.addScaledVector(_Y, -_Z.dot(_Y)).normalize(); _X.crossVectors(_Y, _Z); _m.makeBasis(_X, _Y, _Z); o.quaternion.setFromRotationMatrix(_m); };
+  function placePlank(f) {
+    const P = FX.plank;
+    P.position.set(...PLANK0); P.quaternion.identity(); P.userData.set(f, { floorY: 0 });
+    if (f >= 388) P.visible = false;   // lifted: the cast board takes over (readable holes + break at half-total size)
+    return;
+    const pc = CC.P.carpenter, ff = Math.min(f, 440.99), k = sm(388, 396, f);
+    const ppF = CC.env.plankPose(Math.max(ff, 396), pc), pp = CC.env.plankPose(ff, pc);
+    const Y = L3([0, 1, 0], ppF.Y, k), Z = L3([0, 0, 1], ppF.Z, k);
+    const c0 = [PLANK0[0], PLANK0[1] + 0.175 * PS, PLANK0[2]], rest = CC.tune.plankRest;
+    const cen = A3(pp.pos, [c0[0] - rest[0], c0[1] - rest[1], c0[2] - rest[2]], 1 - k);
+    basis(P, Y, Z);
+    let pos = A3(cen, toA(_Y), -0.175 * PS);
+    if (f >= 441) { const tgt = A3(A3(A3(pp.pos, toA(_X), 0.34), toA(_Y), -0.06), toA(_Z), -0.05); CC.handPos("carpenter", "handA", _hA);
+      pos = A3(pos, [_hA.x - tgt[0], _hA.y - tgt[1], _hA.z - tgt[2]]); }
+    P.position.set(...pos);
+    P.userData.set(f, { floorY: (0.02 - pos[1]) / PS });
+  }
+  const smokeEm = (f) => { const S2 = W.saintesAt(f), em = []; [1666, 1684, 1700, 1714].forEach((f0, i) => { const b = S2.british[i % 3], y = b.yaw, d = [Math.sin(y), 0, Math.cos(y)];
+      for (const sd of [1, -1]) em.push({ pos: [b.pos[0] - d[2] * sd * 1.2, b.pos[1] + 0.75, b.pos[2] + d[0] * sd * 1.2], dir: [-d[2] * sd, 0.05, d[0] * sd], f0: f0 + (sd > 0 ? 0 : 3), size: 0.55 }); });
+    return em; };
+  function driveFX(f) {
+    placePlank(f);
+    FX.counters.userData.set(f); FX.filmPlate.userData.set(f); FX.soap.userData.set(f); FX.galvanic.userData.set(f);
+    // iron bolt on the careened hull, head into Jack's hand
+    FX.bolt.position.set(...BW); FX.bolt.quaternion.copy(BQ);
+    const hand = f >= 1003 && f < 1107 ? CC.handPos("jack", "handA", _h).clone() : null;
+    FX.bolt.userData.set(f, { hand, up: V(0.3, 1, 0.15), groundY: groundAt(BW[0], BW[2] + 0.4) + 0.02 });   // held upright: head on top, eaten neck between hand and head
+    FX.bolt.visible = f >= 861 && f < 1250;
+    if (f >= 36 && f < 66) { W.alarm.updateMatrixWorld(true); FX.splash.userData.set(f, { hull: W.alarm.children[0], waterY: WATER_Y }); } else FX.splash.visible = false;
+    if (f >= 1640 && f < 1800) FX.smoke.userData.set(f, smokeEm(f)); else FX.smoke.visible = false;
+    for (const [s, f0] of SIGNS) s.userData.set(f, f0);
+    glintAt(f);
+  }
+  function hideDupes(f) {   // cast stand-ins replaced by the FX hero props
+    const PR = CC.props; for (const k of ["note", "boltHead"]) if (PR[k]) PR[k].visible = false;
+    if (f < 388 && PR.plank) PR.plank.visible = false;
+  }
+
+  // ================================================================ light
+  const LOOKO = { sunAz: 125, sunEl: 32, sunI: 4.4, exposure: 1.0, shadowSoft: 4, ao: { radius: 1.2, intensity: 2.4 } };
+  const lookAt = () => { const L = outdoorLook({ preset: "day", over: LOOKO }); L.over.grade = { ...L.over.grade, sat: (L.over.grade?.sat ?? 1.09) + 0.05 }; return L; };
+  const API = {
+    rig: rigV, lookAt,
+    timeAt: (f) => wrap(f) / 30,
+    shadowFocus: (f) => { const r = rigV(f); return [r.look[0], Math.max(TY, r.look[1] - 1), r.look[2]]; },
+    shadowRadius: (f) => { const r = rigV(f), d = hyp3(r.pos, r.look); return cl(d * 1.1, 4, 110); },
+    dofAt: (f) => { const r = rigV(f), d = hyp3(r.pos, r.look), c = cuK(wrap(f)), hh = chK(wrap(f));
+      if (c.k >= hh.k && c.k > 0 && c.P) { const fd = hyp3(r.pos, c.P); return { focus: lerp(d, fd, c.k), range: lerp(Math.max(4, d * 0.3), Math.max(c.mn, fd * c.rk), c.k), bokeh: lerp(0, 6.2, c.k) * BSC() }; }
+      if (hh.k > 0 && hh.P) { const fd = hyp3(r.pos, hh.P); return { focus: lerp(d, fd, hh.k), range: lerp(Math.max(4, d * 0.3), Math.max(1.6, fd * 0.2), hh.k), bokeh: lerp(0, hh.bo, hh.k) * BSC() }; }
+      return { focus: d, range: Math.max(4, d * 0.3), bokeh: 0 }; },
+    mbAt: (f) => { const fw = wrap(f); if (CUTS.includes(fw)) return 0;
+      const a = rigV(f - 1), b = rigV(f), da = [0, 1, 2].map((i) => a.look[i] - a.pos[i]), db = [0, 1, 2].map((i) => b.look[i] - b.pos[i]), la = Math.hypot(...da), lb = Math.hypot(...db);
+      const ang = Math.acos(cl((da[0] * db[0] + da[1] * db[1] + da[2] * db[2]) / (la * lb), -1, 1)) / D2R, tr = hyp3(a.pos, b.pos) / Math.max(1, lb) / D2R, sp = ang + tr + Math.abs(b.fov - a.fov) * 0.3;
+      return Math.min(lerp(0.22, 0.38, sm(2.2, 5.5, sp)), 1.3 / Math.max(sp, 0.1)); },
+    update(fv, cm) {
+      const f = wrap(fv), t = f / 30;
+      sunPath(look, f, [[0, 125, 32, 1, 0]]);
+      const r = rigV(fv), dLook = hyp3(r.pos, r.look);
+      W.od.update(f, cm, dLook, r.fov > 80 ? 0.04 : 25);
+      W.update(f, t, cm);
+      CC.act(f, t, { ...ctxBase, cam: cm });
+      hideDupes(f);
+      driveFX(f);
+    },
+  };
+
+  // ================================================================ LIGHT FX: sun flare, rim, planar mirror on the water
+  camera.layers.enable(NOREFL); noReflect(W.water);
+  const RF = new PlanarReflection(renderer, scene, { y: WATER_Y, w, h, res: 0.5 });
+  planarMaterial(W.water.material, RF, { strength: 0.65, f0: 0.05, fmax: 0.55, distort: 0.05, tint: "#e2f4ff", key: "rfCu" });
+  const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.0, elev: -6 });
+  let FL = null;
+  API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); reflectFrame(renderer, QS.get("norf") ? [] : [RF], c); if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
+
+  // engine frames -> voice frames (dev: ?pick=v0,v1,... renders those voice frames as engine frames 0,1,...)
+  const PICK = QS.get("pick") ? QS.get("pick").split(",").map(Number) : null;
+  const mapF = (F) => (PICK ? PICK[Math.min(PICK.length - 1, F)] : F - PRE);
+  const out = {}; for (const [k, v] of Object.entries(API)) out[k] = typeof v === "function" ? (F, ...a) => v.call(API, mapF(F), ...a) : v;
+  // ---- DOF: focus the REAL head of the biggest piece in character windows, blur off when empty
+  const dofRaw = out.dofAt, _bx = new THREE.Box3(), _v = V(), _hd = V();
+  const figsNow = () => { camera.updateMatrixWorld(); const r = [];
+    for (const p of cast) { if (!p.object.visible) continue; p.object.updateMatrixWorld(true); _bx.setFromObject(p.object);
+      let y0 = 9, y1 = -9, x0 = 9, x1 = -9, front = false;
+      for (const x of [_bx.min.x, _bx.max.x]) for (const y of [_bx.min.y, _bx.max.y]) for (const z of [_bx.min.z, _bx.max.z]) { _v.set(x, y, z).project(camera); if (_v.z < 1) front = true; y0 = Math.min(y0, _v.y); y1 = Math.max(y1, _v.y); x0 = Math.min(x0, _v.x); x1 = Math.max(x1, _v.x); }
+      if (!front || y1 < -1 || y0 > 1 || x1 < -1 || x0 > 1) continue;
+      p.anchor("head", _hd); const z = -_hd.clone().applyMatrix4(camera.matrixWorldInverse).z; _v.copy(_hd).project(camera);
+      if (z <= 0 || Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) continue;
+      r.push({ z, sz: (Math.min(1, y1) - Math.max(-1, y0)) / 2, H: _bx.max.y - _bx.min.y }); }
+    return r.filter((g) => g.sz >= 0.06); };
+  out.dofAt = (F) => { const d = dofRaw(F); if (!(d.bokeh > 0.05)) return d;
+    const f = wrap(mapF(F)), c = cuK(f).k, hk = chK(f).k, mode = c >= hk ? "cu" : "chr", G = figsNow(), nr = camera.near;
+    let focus = d.focus, R = d.range, bokeh = d.bokeh;
+    if (mode === "chr") { if (!G.length) bokeh = 0; else { const s = G.reduce((a, b) => (b.sz > a.sz ? b : a)); focus = s.z; R = Math.max(R, 0.6 * s.H); } }
+    if (QS.get("nob")) bokeh = 0;
+    if (QS.get("dbg")) console.log("[dof]", f, mode, JSON.stringify({ d0: d, focus, R, bokeh, nr, far: camera.far, G: G.length }));
+    return { focus, range: Math.max(R, 3 * nr, 0.08), bokeh }; };
+  const mbRaw = out.mbAt; out.mbAt = (F) => { if (PICK) return 0; const v = mbRaw(F), G = figsNow(); const big = G.length ? Math.max(...G.map((g) => g.sz)) : 0;
+    return Math.min(0.38, v * (1 - 0.75 * Math.min(1, Math.max(0, (big - 0.2) / 0.3)))); };
+  out.post = (post) => {
+    { const m = post.dof.cocMaterial; const a0 = "smoothstep(0.0,focusRange,abs(signedDistance))";
+      if (m.fragmentShader.includes(a0)) { m.fragmentShader = m.fragmentShader.replace(a0, "smoothstep(0.4*focusRange,focusRange,abs(signedDistance))"); m.needsUpdate = true; } }
+    if (!QS.get("nofl")) FL = addSunFlare(post, camera, { intensity: 0.8, rays: 0.7, ghosts: 0.6, veil: 0.06 });
+    post.sunMesh.scale.setScalar(2.0); const u0 = post.update; post.update = (o) => { u0(o); post.sunMesh.material.color.multiplyScalar(2.5); post.rays.blendMode.opacity.value = 0.18 * (FL ? FL.near : 0); }; };
+  globalThis.__CU = { W, FX, CC, rig: rigV, T };
+  globalThis.__CAST = cast;
+  return out;
+}

@@ -1,12 +1,19 @@
-# LEARNINGS – Logbuch pro Short (neuester Eintrag unten = Messlatte für den nächsten)
+# LEARNINGS – technisches Logbuch pro Short (neuester Eintrag unten)
 
-Format pro Eintrag:
+Seit 2026-12-14 ist das projektübergreifende Lernsystem `docs/knowledge/` führend (Index: `docs/knowledge/INDEX.md`). Hier stehen
+nur noch technische Detailwerte und Messungen; Fehler/Lösungen/Feedback kommen zusätzlich in die Wissensdateien (`regie_qa.py learn`).
+
+Seit 2026-12-13 gilt `docs/SHORTS_REGIE.md`: Einträge sind KONKRETE BEFUNDE, keine Noten-Messlatte. Ältere Einträge mit
+Bewerter-Noten bleiben als Historie stehen; ihre Zahlen sind keine Zielwerte.
+
+Format pro Eintrag (ab Eintrag 15):
 ## <Datum> – <Titel>
-- Bewerter-Noten final (1-10): Licht · Schatten · Farbe · Terrain · Hintergrund · Props · Kamerafahrten · Winkel · Bewegung
-- lookcheck (biome): FIX-Anzahl Runde 1 → final; motion: hold % / fast % / cuts
-- Neu verbessert (in den Skill eingebaut): …
-- Bugs gefunden + Ursache: …
-- Nächstes Mal besser: …
+- Stärkster Moment (Zeitcode) · gewählter Vorschauframe (Zeitcode, was man klein sieht)
+- Befunde mit Zeitcode: Mangel → Ursache → Änderung → Vorher/Nachher-Datei → übernommen/verworfen
+- Ungeprüft geblieben: …
+- Technik: short_qa / motion_profile / lookcheck nur als Messhilfe (z. B. cuts, hold %)
+- Neuer Prüffall (nur wenn wiederkehrend, dann auch in `templates/regie/QA_TEMPLATE.md`): …
+- In den Skill eingebaut: …
 
 ## 2026-12-11 – v2-Demo "Snow Rail" (5 s Test, kein Voll-Short)
 - Bewerter-Noten: noch keine (Demo vor Einführung des Bewerter-Agenten)
@@ -464,7 +471,21 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - Astra (ChatGPT Work): Regieplan sehr brauchbar (Eisblock als 2. Hauptfigur, ein Brett Winter links -> Tropen rechts,
   Hero-Querschnitt, Loop). ACHTUNG Denkstufe: der Schieberegler im Modellmenü endete bei "Mittel" - die echte Liste
   (Keinen..Max/Ultra/Ausdauernd) steht unter dem Composer, dort wählen.
-- Stimme gratis: Gemini TTS Algenib, Stil "brisk, upbeat ... quick pace" (ruhiger Stil = 90 s für 230 Wörter!), dann
+- STIMME SEIT 2026-12-14 (ersetzt Algenib AB DER FOLGE NACH COPPER; Copper behält Algenib): VoiceStudio-Profil "Bloky Spark" `25e9bd14` (lokal, OmniVoice, RTX 3060,
+  MCP http://127.0.0.1:3900/mcp/, App muss laufen). Entstanden als Klon einer Gemini-Design-Stimme (free-voice `design`
+  mit Vortragsstil in der Beschreibung, dann `speak` ~17 s, dann VoiceStudio `clone_voice`). VoiceStudio-Design allein
+  kennt nur Geschlecht/Alter/Tonlage/Akzent -> klingt flach.
+  REZEPT: GANZES Skript AM STÜCK (`templates/scripts/voicestudio_takes.mjs <voice.txt> <out> 25e9bd14 3 1.1`:
+  bis 3 Takes, jeder per transcribe gegen das Skript geprüft, bester -> take_best.wav), dann
+  `silenceremove` NUR am Anfang + `atempo=<Ist/Ziel>` auf ~3.7 W/s (Copper: 73.0 s -> 66.5 s, Faktor 1.097).
+  KEIN rubberband: Creator "Qualität der Stimme nicht mehr so gut"; gemessen -1.6 dB über 6 kHz (dumpf),
+  atempo hält die Höhen. Höheres VoiceStudio-speed dämpft ebenfalls (1.15: -1.3 dB HF ggü. 1.1).
+  NICHT zeilenweise erzeugen und zusammensetzen (voicestudio_lines.mjs/voice_join.py nur Notlösung): klingt
+  "als würde er jede Line einzeln sprechen" (Creator). NICHT speed 1.2 am Stück: OmniVoice legt die Gesamtlänge fest
+  (4 Takes je 66.8 s) und verschluckt dann 7-22 Wörter. Satzenden nie hart trimmen ("abgehakt").
+  KEINE Inline-Tags ([emphasis], [laughter]): sie zerlegen den Text und erzeugen 0.4-0.6 s Pausen. transcribe nimmt
+  nur base64 (< ~2 MB -> 16 kHz mono); bei Last kann es 504 (>300 s) geben -> einfach erneut.
+- (alt) Stimme gratis: Gemini TTS Algenib, Stil "brisk, upbeat ... quick pace" (ruhiger Stil = 90 s für 230 Wörter!), dann
   `cut_gaps.py` 0.16 + atempo 1.05 -> 63.2 s. faster-whisper auf der GPU scheitert (cublas64_12.dll fehlt) -> CPU int8, medium.en.
 - KAMERA-BUG im camTrack (molasses): Kriech-Bewegung (arc + push) pro Segment, die am nächsten Key zurückspringt = Sprung an
   JEDEM linearen Key. Fix in ice.js: Kriechen in den End-Key des Segments einbacken. In künftigen Storys von ice.js kopieren.
@@ -480,3 +501,46 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - Offen fürs nächste Mal: detail-Metrik (mehr Geometrie/Textur, weniger Weichzeichnung in Weiten), Gefängnis-Flug zu schnell,
   Pappkarton im Kai-Vordergrund 1440-1500, Pferde-Shot mit viel Schnee im Vordergrund, Händler am Bildrand in Kalkutta,
   Astra-Kritik der Vorschau (Video muss der Nutzer im ChatGPT-Fenster anhängen) noch nicht genutzt.
+
+## 2026-12-13 (15) – Produktionsstandard SHORTS_REGIE: Sichtprüfung statt Notenschleife (keine Videoproduktion)
+- Nutzer-Entscheidung: `docs/SHORTS_REGIE.md` ist dauerhafter Standard. Boston/Molasses = abgeschlossene Fallstudie, unverändert.
+- Alte Schleife lag NICHT im Code, sondern in den Anweisungen: MASTER_PROMPT Schritt 4 (frischer Bewerter, Noten 1-10, bis alle
+  ≥ 8 oder 4 Runden, Komplett-Neurender je Runde), SKILL Pipeline 7 ("repeat until lookcheck passes", Messtabelle), PROMPTS 1,
+  LEARNINGS-Kopf ("Messlatte"). Ersetzt durch: REGIE.md vor dem Code → Kontaktbogen/Karten/Proben aus dem echten Renderer →
+  Gate → Vollrender → QA.md mit belegt/Mangel/ungeprüft/entfällt + Korrekturprotokoll mit Vorher/Nachher.
+- Neu: `templates/scripts/regie_qa.py` + Vorlagen `templates/regie/`. Getestet am fertigen Ice-Short (nur gelesen, Ausgabe im
+  Scratchpad): 10 Stills 360x640 in 11 s, Hook-Probe 90 Frames in 16 s, Karten, Vergleich, Exportprüfung, Gate positiv/negativ.
+- Erste echte Befunde mit dem Werkzeug (Ice, nicht korrigiert, Folge ist fertig): 02,0 s Vorschaukandidat = Eisblock in der
+  Sonne, die Figur ist am linken Rand bis auf einen schwarzen Streifen abgeschnitten → Karte liest sich "Eisblock auf Holz", nicht
+  "Mann + Eis". 33,0 s Karte = Holzkiste "TUDOR" mit unscharfem Eis dahinter, keine Figur. Export endet 0,16 s nach dem
+  letzten Wort laut words.json (+PRE) – per Gehör ungeprüft, ob das Wort abgeschnitten klingt.
+- Technische Tests bleiben (short_qa, motion_profile, lookcheck, blur_probe), aber nur als Messhilfe.
+- Widersprüche bereinigt: Brettübersicht nicht mehr automatischer Einstieg; "keine harten Schnitte" → Fahrten bevorzugt, Schnitt
+  erlaubt, wenn er die Handlung klärt; Brett-/Luftanteil ≤20 % → ~10 % Übersicht + ~15 % Größenwechsel.
+
+## 2026-12-14 (16) – QA-Regeln 1-8: adaptive Prüfdichte, Kamera-Mathematik, Review-Export, externe Endabnahme
+- Neu: `docs/SHORTS_QA_REGELN.md` (über CLAUDE.md geladen), `templates/scripts/camcheck.cjs`, `regie_qa.py check|camcheck|dense|review`,
+  Gate-Regeln für BEOBACHTUNGEN.md, U1-U6 und X1. `engine.js` gibt `story: S` zurück (nur für Proben, Bild unverändert).
+- camcheck: erst CPU-Raycasts gegen zusammengeführte Meshes -> > 10 min für 300 Frames, abgebrochen. GPU-Probe (72x128, Tiefe +
+  Vorder-/Rückseite + Objekt-ID) -> 1905 Frames in 15 s. Fehlalarme beseitigt: Himmelskugel/Tinten-Hüllen (BackSide), God-Ray-Sonne
+  (depthWrite false). Fokus "Mitte/Blickziel" gab 11 Fehlalarm-Abschnitte (Story fokussiert Köpfe) -> neu: "Schärfeebene trifft
+  keine sichtbare Fläche".
+- Test Ice (gelesen, nicht geändert), am Bild bestätigt: 15,37-15,40 s F461-462 schwarzer Keil rechts = Near-Clipping `ice_paint`;
+  10,03-10,07 s Segel-Wipe deckt das Bild ganz ab; Hook 01,23-02,40 s Figur wandert links aus dem Bild, 02,23 s nur Eisblock.
+  Nicht bestätigt: Fokus-Verdacht 11,43 s (Bild scharf). 15,07 s Sprung = gewollter Übergang -> gehört in `cuts`.
+- check auf 63,5 s Video: 38 s, 418 Prüfbilder (~29k Tokens) statt 732 (~67k) vor der Verdachtsfenster-Begrenzung; Review 24,4 MB.
+
+## Copper Phase 5 (2026-12-14) – technische Details
+- DOF + transparente Flächen: Labels ohne depthWrite bekommen die Tiefe des Hintergrunds hinter transparentem Wasser → unscharf trotz
+  Fokusband. Labels in DOF-Fenstern `depthWrite: true, alphaTest: .05`.
+- Metallischer Sechskant im Rumpfschatten spiegelt den Himmel → liest sich blau. Für „sauberes Eisen“ metalness .2, roughness .45,
+  emissive = Eigenfarbe .22.
+- camTrack „cut“ hält den vorigen Key bis zum Schnittframe. Springt eine Folgekamera (CARP) wegen Standortwechsel der Figur schon früher,
+  den Szenenschnitt auf denselben Frame legen (sonst zwei Schnitte in 0,3 s).
+- Engere Linse (FOV 38-42) über eine Reihe von Requisiten: Haltepunkte je Requisit auf seinem Wort statt linearer Fahrt (lineare Fahrt
+  schnitt das Haar bei 18,4 s an).
+- Schild bei Kranfahrt: nach hinten versetzen hebt es im Bild, aber nur bis zur nächsten Schiffsreihe (z −6,5 verdeckt); per Pick-Render
+  Anfang/Mitte/Ende der Wortzeit prüfen.
+- patch: `vorher/` bleibt bei Wiederholung derselben id das Original (Kopie nur wenn fehlt); eigener Vergleich an Review-Zeitcodes mit
+  `regie_qa.py compare <vorher> <nachher> <out> --t ...`, da patch nur Anfang/Mitte/Ende zeigt.
+
