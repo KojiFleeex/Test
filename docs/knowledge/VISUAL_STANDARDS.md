@@ -44,9 +44,7 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - 5 Ebenen (Vordergrund unscharf → Motiv → Interaktion → Umgebung → Ferne); Vordergrund nicht als angeschnittener Klumpen.
 - Totale des Bretts: Blickrichtung fast frontal (az 12-25°), Abstand = halbe Breite / 0,205 bei fov 40.
 - Untertitel: Segoe UI Black, H × .05, Kontur fs × .12, auf ~71 % Höhe, bleiben bis zum nächsten Wort; Gesicht/Ursache frei halten.
-- **Pro Satz drei Antworten** (ChatGPT Regie V2, allgemein): was ändert sich sichtbar · wohin geht der Blick · welches Bild (Frame) beweist es.
-  Als Tabelle in REGIE.md vor dem Szenenbau; Beispiel `shorts/copper/V2_AENDERUNGEN.md`. Schlüsselbilder in Handygröße (~180×320) prüfen,
-  BEVOR Hintergrund modelliert wird.
+- **Pro Satz: Änderung · Blick · Beleg-Frame** → Pflichtspalte + Mindeststandard in `templates/regie/REGIE_TEMPLATE.md` (dort gepflegt).
 - Schilder einer Kranfahrt **nebeneinander** in derselben Tiefe, Kamera so weit zurück, dass sie auf 40-55 % Höhe stehen (Copper V2 52 s, [CM-27]).
 
 - **Intakt → Veränderung → Reaktion** (ChatGPT-Review Copper, allgemein): erst das unbeschädigte Objekt (oder ein intaktes Gegenstück im

@@ -16,6 +16,19 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 | `PERFORMANCE_HISTORY.md` | YouTube-Analytics (falls geliefert), vorsichtig mit Entscheidungen verknüpft | Phase 1 kurz (bestätigte Muster), sonst bei neuen Daten |
 | `refs/` | Referenzszenen (Bild + Kamera/Licht/Material-JSON), Regressionsbasis | `refcompare`, `regress` |
 
+## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-14: Copper V2)
+- **Bild:** `refs/copper_v2_qualitaetsreferenz.jpg` (15 Szenen, ein Bogen) in Phase 1 EINMAL ansehen. Der neue First Take muss
+  mindestens dieses Niveau erreichen. Video: `shorts/copper/copper_v2_1080.mp4` (Kopie `Videos\bloky\copper_v2_final_1080.mp4`, nicht im Git).
+- **Was es ausmacht:** `REGIE_TEMPLATE.md` Abschnitt *Erstdurchgang-Mindeststandard* (10 Punkte, `gate` erzwingt) + Spalte Beleg-Frame.
+  Begründung mit Vorher/Nachher: `shorts/copper/V1_V2_ANALYSE.md`. Vergleich: `regie_qa.py refcompare` gegen `refs/copper_v2_*`.
+- **Status:** extern noch nicht abgenommen (ChatGPT X1 / Creator X2 ausstehend). Kommt Kritik, gilt sie, und die Referenz wird angepasst.
+- Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
+
+## Allgemein oder videospezifisch (wohin gehört eine Erkenntnis)
+- **Allgemein** (gilt für jede Folge): `docs/knowledge/*`, `templates/regie/*`, Module in `engine_v2/v2/*.js` (ohne `stories/`), `regie_qa.py`.
+- **Videospezifisch** (nur Beleg/Beispiel, NIE als Regel kopieren): `shorts/<folge>/*` (REGIE, VERBESSERUNG, Analysen),
+  `stories/<folge>*.js`, Folgenabschnitte in `LEARNINGS.md` (technische Details, per `kb` oder grep gezielt lesen).
+
 ## Lernregeln (dauerhaft)
 1. **Vor jeder Produktion** (Phase 1): COMMON_MISTAKES + CREATIVE_MEMORY lesen, ähnliche Einträge per `kb` holen, bestätigte
    Muster aus PERFORMANCE_HISTORY beachten. Im REGIE_BRIEFING unter "Technische Grenzen" die relevanten Fehler-IDs nennen.

@@ -45,13 +45,15 @@ Pro Satz drei Antworten (Pflicht seit Copper V2): **was ändert sich sichtbar** 
 Frame beweist es** (Spalte "Beleg-Frame"). Schlüsselbilder in Handygröße (180×320) prüfen, BEVOR Hintergrund modelliert wird.
 
 ## Erstdurchgang-Mindeststandard (aus Copper V1 → V2, jede Zeile mit Vorher/Nachher belegt; ankreuzen oder "entfällt: Grund")
+Die Punkte sind Prinzipien, keine Copper-Szenen: aufs Thema übertragen (Kupfer → Hauptmaterial der Folge, Bohrwurm → deren
+verborgener Mechanismus). "entfällt: Grund" nur, wenn das Prinzip im Thema keinen Platz hat, Grund in einem Satz.
 - [ ] **Hook = Requisit + Figur + Material im selben Bild**, das Requisit kommt am Ende als Loop zurück (letztes Bild = Bild 0). (`refs/copper_v2_hook_hose`)
 - [ ] **Verborgener Mechanismus als Schnittmakro** (Schnittfläche, Vorgang wächst sichtbar), dann Schnitt auf die Folge am Objekt. (`refs/copper_v2_bohrmakro`)
 - [ ] **Aufzählungen an EINEM festen Objekt**, jedes Element mit eigener Bewegung, Hände greifen zu (keine Requisitenparade). (`refs/copper_v2_werkbank`)
 - [ ] **Veränderung über Zeit an fester Kamera** (Zeitraffer an einer Stelle) + **Vergleich zweier gleicher Objekte**, nur eine Variable anders.
 - [ ] **Vorbote vor dem Ursachensatz**: ein kleines Teil (Krümel, Tropfen, Funke) fällt von der Ursache, Figur schaut nach, dann hoch.
 - [ ] **Beweis-Shot**: intakt → Veränderung am selben Objekt → Reaktion; Vergleichsobjekt unscharf daneben. [CM-26]
-- [ ] **Metall**: `reflect.js studioEnv` auf die Hero-Metalle, Glanz als `glossBand` auf dem Schlüsselwort, Lichtkante je Platte. (VISUAL_STANDARDS Material)
+- [ ] **Metall** (Kupfer, Messing, Bronze): `reflect.js studioEnv` auf die Hero-Metalle (Glas: kein Preset, [CM-16]), Glanz als `glossBand` auf dem Schlüsselwort, Lichtkante je Platte. (VISUAL_STANDARDS Material)
 - [ ] **Schilder** nebeneinander auf 40-55 % Höhe, über ihre ganze Wortzeit per Pick-Render geprüft. [CM-27]
 - [ ] **Kamera**: `camera.js camTrack` (nicht kopieren); gerahmte Halte mit `noCreep`; Funktions-Keys nur aus `where/head`. [CM-28] [CM-29]
 - [ ] **Übergänge über das Material** (Glanz auf A → Glanz auf B) statt Reißschwenk, wo der Satz zwei Objekte verbindet.

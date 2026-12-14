@@ -15,15 +15,17 @@ Du machst einen neuen Short mit dem Skill `.claude/skills/cartoon-3d-short` (v2)
 `docs/SHORTS_QA_REGELN.md` vollständig (verbindlicher Produktionsstandard, geht allen älteren Regeln vor), dann `SKILL.md` (Abschnitt
 "REGIE + SICHTPRÜFUNG" zuerst), `docs/knowledge/COMMON_MISTAKES.md` + `CREATIVE_MEMORY.md` (immer), ähnliche Folgen per `regie_qa.py kb` und
 `references/targets.json`. Ablauf in 6 Phasen nach `docs/TEAM_WORKFLOW.md`; an den zwei Übergaben an ChatGPT HÄLTST du an.
+Qualitätsmaßstab: Abschnitt "Aktuelle Qualitätsreferenz" in `docs/knowledge/INDEX.md` (Bogen einmal ansehen). Der First Take
+muss mindestens dieses Niveau erreichen; der REGIE.md-Abschnitt *Erstdurchgang-Mindeststandard* ist Pflicht.
 Ziel: ein überzeugender ERSTER vollständiger Schnitt. Kleine Vorabproben statt teurer Komplettdurchläufe.
 Boston (Molasses) ist abgeschlossene Fallstudie: keine Boston-Datei ändern, neu rendern oder überschreiben.
 Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py` (kurz: `regie_qa.py`).
 
 ## Phase 1 · Pre-Production → REGIE_BRIEFING.md (dann ANHALTEN)
-- Fakten mit Quellen und Skript (Hook, Setting, Eskalation, "You see,", Payoff, 55-70 s) nach STYLE_BIBLE; Behauptungen und
+- Fakten mit Quellen und Skript (Hook, Setting, Eskalation, "You see,", Payoff, 55-70 s ≈ 200-260 Wörter bei ~3,7 W/s) nach STYLE_BIBLE (`.claude/skills/cartoon-3d-short/references/`); Behauptungen und
   Größenverhältnisse prüfen, keine erfundene Kausalität. Skript als `shorts/<folge>/SCRIPT.md`, Stimme (`voice.wav`, `words.json`).
 - Stimme ab der Folge NACH Copper (Creator 2026-12-14): VoiceStudio "Bloky Spark" `25e9bd14`, ganzes Skript am Stück,
-  `voicestudio_takes.mjs <voice.txt> <out> 25e9bd14 3 1.1`, dann nur `atempo` auf ~3.7 W/s (Rezept + Verbote: LEARNINGS
+  `voicestudio_takes.mjs <voice.txt> <out> 25e9bd14 3 1.1`, dann nur `atempo` auf ~3.7 W/s (Rezept + Verbote: `.claude/skills/cartoon-3d-short/LEARNINGS.md`
   "STIMME SEIT 2026-12-14"). VoiceStudio-App muss laufen. Copper selbst behält die alte Algenib-Stimme.
 - `regie_qa.py init shorts/<folge>` (alle Vorlagen), dann `regie_qa.py briefing shorts/<folge>` (Skript, VO-Zeitmarken, Länge,
   Assets, Technik automatisch). Von Hand ergänzen: Szenen, Kamerafahrten, Herausforderungen, eigene Ideen, offene Entscheidungen.
@@ -49,6 +51,7 @@ Sonne/Spiegelungen. Bestehende Module und Werkzeuge weiterverwenden. Alle Regiee
 Schauspiel, Physik, Sound, Zuschauerbindung, Thumbnail, Wiedererkennung; SHORTS_REGIE Teil II). Aufwendige Simulationen zuerst
 als kurze Probe.
 
+Neue Story (`templates/engine_v2/v2/stories/<folge>.js`): Kamera `import { camTrack } from "../camera.js"` (nicht kopieren), Hero-Metall `studioEnv`/`glossBand` aus `reflect.js`.
 Sichtprüfung VOR dem vollständigen Render (Pflicht; COMMON_MISTAKES als Checkliste, `regie_qa.py refcompare` gegen die besten
 Referenzszenen, nach Moduländerungen `regie_qa.py regress`):
 1. `regie_qa.py stills qa_plan.json` (360x640) → `regie_qa.py sheet qa_plan.json` → Kontaktbogen ANSEHEN.

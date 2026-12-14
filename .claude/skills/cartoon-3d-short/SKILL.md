@@ -185,7 +185,7 @@ The story world is a hand-built tabletop model; our own stick figures are game p
 - Still open: night interior (1260-1366) has no outside view; kids on the swing sit in the blur (focus = swing-set centre).
 - v3 light (default, `?v3=0` = old v2): ACES tone map, dark AO tint, camera-relative key + rim indoors, ink hull on figures.
 
-## Modules (`templates/v2/`, plain three.js r170 ES modules - same code in harness and Remotion)
+## Modules (`templates/engine_v2/v2/`, plain three.js r170 ES modules - same code in harness and Remotion)
 | file | what | key API |
 |---|---|---|
 | `look.js` | sky dome (gradient + sun + fbm clouds), sun with SOFT VSM shadows fitted to the camera focus, IBL env map baked from our own sky, exp fog (aerial perspective), presets `day golden snow overcast night interior` | `new Look(renderer,'day').attach(scene)`, `look.apply({sunEl:8})`, `look.update(cam, focus, radius, t)`, `look.addLamp(parent,pos)`, `mat(color,{rough,metal})`, `shadows(obj)` |
