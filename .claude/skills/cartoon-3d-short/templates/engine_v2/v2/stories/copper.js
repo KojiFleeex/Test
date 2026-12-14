@@ -10,7 +10,7 @@ import { makeCopperCast } from "../coppercast.js";
 import { ease } from "../camera.js";
 import { outdoorLook } from "../outdoor.js";
 import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
-import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL } from "../reflect.js";
+import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL, sceneEnv, envToMetals } from "../reflect.js";
 import { PRE, END, SPOT, WATER_Y, BOARD } from "./copper_layout.js";
 
 export { PRE, END };
@@ -21,12 +21,13 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const s5 = (k) => { k = cl(k); return k * k * k * (k * (6 * k - 15) + 10); };
 const L3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const nrm3c = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 const A3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 const hyp3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const toA = (v) => [v.x, v.y, v.z];
 const D2R = Math.PI / 180, TAU = Math.PI * 2;
 const wrap = (f) => (f < 0 ? f + END : f >= END ? f - END : f);   // voice frame -> [0, END)
-export const CUTS = [475, 861, 1106, 1250, 1325];                           // hard cuts (voice frames): beach (Alarm teleports), soap, battery
+export const CUTS = [352, 404, 475, 622, 692, 861, 920, 950, 1106, 1250, 1325, 1896, 1918];                           // hard cuts (voice frames): beach (Alarm teleports), soap, battery
 const TY = BOARD.tableY;
 
 // ----------------------------------------------------------------- camera (camTrack from ice.js r2: creep baked into end keys)
@@ -70,10 +71,12 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const LAY = overlay || scene;
   const QS = new URLSearchParams(globalThis.location?.search || "");
   const words = await (await fetch("/shorts_copper_words.json")).json(), talk = await (await fetch("/shorts_copper_talk.json")).json();
-  globalThis.__DIO = true;
+  globalThis.__DIO = true; if (QS.get("pdbg")) globalThis.__PDBG = 1;
   const W = buildCopperWorld(scene, look, { renderer, w, h });
   const FX = makeCopperFX(scene, LAY, { renderer });
   const CC = makeCopperCast(scene, { words, talk });
+  CC.env.remedyGrip = (f) => FX.remedy.userData.gripAt(f);
+  CC.env.firstCrumb = (f) => toA(FX.bolt.userData.firstCrumbAt(f, groundAt(BW[0], BW[2] + 0.4) + 0.02));   // V2 remedy bench: carpenter's hands follow brush / jug / hammer / board
   const cast = CC.cast;
   const groundAt = (x, z) => W.heightAt(x, z);
   const ctxBase = { groundAt };
@@ -82,6 +85,19 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
 
   // ================================================================ ALIGN the three modules (real world points -> cast tune + FX)
   const _p = V(), _q = new THREE.Quaternion(), _n = V();
+  // V2 copper material: capture the REAL quay + sky + basin once (hull hidden) so the sheathing + pants mirror bright sky over a dark quay
+  // (the real quay paving is pale -> its capture mirrors as flat orange; a studio env with bright sky / sharp horizon / DARK quay gives
+  //  the broad soft gloss band along the bilge + readable metal, CM-15 warmth kept by the plate shader)
+  const cuEnv = () => { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, "#8fbdf0"); gr.addColorStop(0.3, "#d4e8fb"); gr.addColorStop(0.47, "#fff8ea"); gr.addColorStop(0.565, "#fff0d8"); gr.addColorStop(0.6, "#8a7462"); gr.addColorStop(0.7, "#5e5046"); gr.addColorStop(1, "#3c342e");
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = "rgba(255,255,255,0.55)"; for (const [x, w] of [[60, 70], [230, 110], [400, 60]]) { g.beginPath(); g.ellipse(x, 70, w, 16, 0, 0, 7); g.fill(); }   // cloud streaks
+    g.fillStyle = "#4a4038"; for (let i = 0; i < 9; i++) g.fillRect(i * 58 + 8, 136, 26 + (i % 3) * 10, 10 + (i % 2) * 6);   // quay silhouettes on the horizon
+    const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+    const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose(); return e; };
+  { const envQ = QS.get("noenv") ? null : QS.get("quayenv") ? (W.update(20, 20 / 30), sceneEnv(renderer, scene, look, { at: V(-1.0, 1.2, 50.5), size: 128, hide: [W.alarm] })) : cuEnv();
+    if (envQ) { let n = 0; W.alarm.traverse((o) => { if (o.name === "copperPlates") { o.material.envMap = envQ; o.material.needsUpdate = true; n++; } });
+      for (const k of ["pants", "pantsLine"]) CC.props[k]?.traverse((o) => { if (o.isMesh && o.material.metalness > 0.5) { o.material.envMap = envQ; o.material.needsUpdate = true; } });
+      console.log("[copper] quay env on", n, "plate meshes"); } }
   // (1) iron bolt on the careened hull: world boltSpot (local +Z = outward normal)
   W.update(950, 950 / 30); W.alarm.updateMatrixWorld(true);
   const BS = W.alarm.userData.boltSpot; BS.getWorldPosition(_p); BS.getWorldQuaternion(_q); _n.set(0, 0, 1).applyQuaternion(_q);
@@ -110,15 +126,21 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     g.globalCompositeOperation = "lighter"; for (const [w, h] of [[256, 10], [10, 200]]) { const r = g.createLinearGradient(128 - w / 2, 0, 128 + w / 2, 0); g.fillStyle = "rgba(255,240,200,0.55)"; g.fillRect(128 - w / 2, 128 - h / 2, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const GLINT = new THREE.Sprite(new THREE.SpriteMaterial({ map: glT, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); GLINT.renderOrder = 20; scene.add(GLINT);
-  const glintAt = (f) => { const u = sm(30, 58, f), a = sm(28, 36, f) * (1 - sm(56, 64, f)), x = lerp(-6.5, 4.5, u), y = 0.75 + 0.3 * Math.sin(u * 3);
-    GLINT.visible = a > 0.01; if (!GLINT.visible) return; GLINT.position.set(x, y, 44.95 - 0.35 * Math.max(0, (x - 2) / 3)); GLINT.material.opacity = a; GLINT.scale.setScalar(0.9 + 0.9 * Math.exp(-Math.pow((f - 48) / 4, 2))); };
+  const glintAt = (f) => { const E = f > 1000, u = E ? sm(1897, 1916, f) : sm(30, 58, f), a = E ? sm(1896, 1899, f) * (1 - sm(1914, 1918, f)) : sm(28, 36, f) * (1 - sm(56, 64, f));
+    const x = E ? lerp(-1.6, 0.3, u) : lerp(-5.6, 0.6, u), y = E ? 0.62 + 0.12 * Math.sin(u * 3) : 0.75 + 0.3 * Math.sin(u * 3), pk = E ? 1905 : 48;   // V2: glint runs behind the lowering pants; 2nd pass on the match cut
+    if (f >= 1799 && f < 1836) {   // V2: the new bolt's highlight carries over into the pants (1799-1809 bolt head, 1822-1835 pants)
+      const B = f < 1812, k = B ? sm(1799, 1802, f) * (1 - sm(1806, 1810, f)) : sm(1822, 1825, f) * (1 - sm(1830, 1836, f)); GLINT.visible = k > 0.01; if (!GLINT.visible) return;
+      const P = B ? [CC.tune.brassHole[0], CC.tune.brassHole[1] + CC.env.brassBoltY(f) + 0.26, CC.tune.brassHole[2]] : toA(CC.handPos("jack", "handA", _h).clone().add(V(0.2, -0.1, 0.06)));
+      if (globalThis.__PDBG) console.log("[glint]", f, JSON.stringify(P.map((v) => +v.toFixed(2))), k.toFixed(2)); GLINT.position.set(...P); GLINT.material.opacity = k; GLINT.material.depthTest = false; GLINT.scale.setScalar(B ? 0.32 : 0.5); return; }
+    GLINT.material.depthTest = true;
+    GLINT.visible = a > 0.01; if (!GLINT.visible) return; GLINT.position.set(x, y, 44.95); GLINT.material.opacity = a; GLINT.scale.setScalar((E ? 0.45 : 0.9) + (E ? 0.5 : 0.9) * Math.exp(-Math.pow((f - pk) / 4, 2))); };
 
   // signs (wooden, springy pop on the word)
   const SIGNS = [];
   const addSign = (text, x, z, f0, opts = {}, scale = 1, yaw = 0) => { const s = FX.sign(text, opts); s.position.set(x, groundAt(x, z), z); s.scale.setScalar(scale); s.rotation.y = yaw; scene.add(s); SIGNS.push([s, f0]); return s; };
   addSign("1761", -26.2, 36.6, 66, {}, 1.0, Math.atan2(-23.6 + 26.2, 37.0 - 36.6));   // dock floor, left foreground of the dock shot
   addSign("1781", SPOT.fleetSign[0] - 1.1, SPOT.fleetSign[1], 1470, {}, 2.2, 0.25);
-  addSign("ALMOST 400", SPOT.fleetSign[0] + 1.9, SPOT.fleetSign[1] - 3.7, 1501, FX.SIGNPAINT ? { paint: FX.SIGNPAINT.gold } : {}, 2.2, 0.25);
+  addSign("ALMOST 400", SPOT.fleetSign[0] + 3.6, SPOT.fleetSign[1] - 0.6, 1501, FX.SIGNPAINT ? { paint: FX.SIGNPAINT.gold } : {}, 2.2, 0.25);
   addSign("1782", SPOT.saintesSign[0], SPOT.saintesSign[1], 1646, {}, 2.4, 0.35);
 
   // ================================================================ CAMERA PLAN (voice frames) - REGIE.md table
@@ -134,46 +156,83 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const VOY = (f) => { const a = W.alarmAt(Math.min(860, Math.max(734, f))), y = a.yaw, d = [Math.sin(y), 0, Math.cos(y)], sd = [-d[2], 0, d[0]], p = a.pos;
     return S([p[0] - d[0] * 9 + sd[0] * 6.5, WATER_Y + 2.4, p[2] - d[2] * 9 + sd[2] * 6.5], [p[0] + d[0] * 5, p[1] + 1.4, p[2] + d[2] * 5], 55); };
   const HOOK0 = S([-4.2, 0.45, 54.8], [0.0, 2.4, 43.2], 92);      // Jack lower left 3.9 in front, hull + copper centre, left sheerleg right third
-  const HOOKE = S([-4.3, 0.5, 54.6], [-1.2, 2.0, 43.2], 86);       // Review Nr. 3 (angepasst): end a bit lower + tighter -> more copper on "pants?"
+  const HOOKE = S([-4.3, 0.5, 54.6], [-1.2, 2.0, 43.2], 86);       // V1 (kept for reference)
+  // V2 (REGIE_V2 Test 1): Jack 3/4 left, mini pants beside his face (frame right), hull behind; no wash line / post in the silhouette
+  const HK0 = S([-2.45, 0.95, 55.3], [-2.95, 1.35, 44.5], 50);
+  const HKE = S([-2.15, 0.72, 56.3], [-2.45, 1.05, 44.5], 58);    // "pants?": pants drop, the copper band behind them opens up
+  const HKW = S([-1.9, 1.05, 57.2], [-2.6, 1.4, 44.5], 56);       // end: Jack + pants + hull, wider
+  const OTS = S([-3.25, 1.62, 52.95], [-0.7, 0.62, 44.5], 40);    // "pair of": over his shoulder, pants held out in front of the copper band
+  const SH0 = S([-0.55, 0.72, 48.9], [-0.7, 0.66, 44.5], 40), SH1 = S([-0.45, 0.7, 48.4], [-0.7, 0.66, 44.5], 38);   // "copper pants": match cut to the real sheathing
   const CARP = (d, hh, fov, ly = 1.15) => (f) => { const p = carpAt(f), a = 15 * D2R; return S([p[0] + Math.sin(a) * d, p[1] + hh, p[2] + Math.cos(a) * d], [p[0], p[1] + ly, p[2]], fov); };
   const CNT = (x, o = 0.17) => S([x - 1.45, 0.8, 55.4], [x - o, 0.35, 53.0], 38);   // from the left: the carpenter (right of the props) stays out
   const JB3Q = (f) => { const p = head("jack", f, 1.2); return S([p[0] + 2.2, p[1] - 0.35, p[2] + 2.0], [p[0] + 0.15, p[1] + 0.1, p[2] + 0.2], 42); };   // low: the bolt reads against the dark hull band   // Review Nr. 1: 3/4 front-right
   const BWC = (() => { const o = new THREE.Object3D(); o.position.set(...BW); o.quaternion.copy(BQ); o.updateMatrixWorld(true); return toA(o.localToWorld(V(0.25, 0, 0.05))); })();   // between rotten + intact bolt
+  // V2 drill macro cameras (FX.drill: block cut face z = 58, entry on the top at x 35.64)
+  const DE = FX.drill.userData.entry, DRW = S([DE[0] + 0.12, DE[1] + 0.06, DE[2] + 1.05], [DE[0] + 0.1, DE[1] - 0.16, DE[2]], 30);
+  const DRF = (f) => { const h = FX.drill.userData.headAt(f), hl = FX.drill.userData.headAt(f - 7); return S([hl[0] + 0.06, hl[1] + 0.07, hl[2] + 0.78], [h[0] * 0.6 + hl[0] * 0.4, h[1] * 0.6 + hl[1] * 0.4 - 0.01, h[2]], 30); };
+  // V2 plate-edge cameras (worker's last plate, dockPlate / dockN from the raycast above)
+  let DPn = CC.tune.dockN, DPp = CC.tune.dockPlate;
+  { W.update(180, 6); W.alarm.updateMatrixWorld(true); const o = V(-24.6, -0.35, 38.6), d = V(-27.6, -0.75, 33.6).sub(o).normalize(), hit = new THREE.Raycaster(o, d, 0, 12).intersectObject(W.alarm, true).find((x) => x.face && x.object.name === "copperPlates");
+    if (hit) { const nW = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize(); if (nW.dot(d) > 0) nW.negate(); DPp = toA(hit.point); DPn = toA(nW); console.log("[copper] sunPlate", JSON.stringify(DPp.map((v) => +v.toFixed(2))), JSON.stringify(DPn.map((v) => +v.toFixed(2)))); } }
+  const DPa = nrm3c([DPn[2], 0, -DPn[0]]);
+  const PL0 = S(A3(A3(A3(DPp, DPn, 0.95), DPa, -0.8), [0, 1, 0], 0.12), A3(DPp, DPa, -0.1), 32);
+  const PL1 = S(A3(A3(A3(DPp, DPn, 0.8), DPa, -0.25), [0, 1, 0], 0.02), A3(DPp, DPa, 0.3), 30);
+  // V2 clean-hull close (return): low, grazing along the sheathing just above the sand, hull fills the upper frame
+  const CTn = nrm3c([BN[2], 0, -BN[0]]), CLA = A3(A3(BW, [0, 1, 0], -1.3), CTn, -1.2);
+  const CLN0 = S(A3(A3(A3(CLA, BN, 1.3), CTn, 1.0), [0, 1, 0], 0.05), A3(CLA, [0, 1, 0], -0.05), 42);
+  const CLN1 = S(A3(A3(A3(CLA, BN, 1.2), CTn, 0.85), [0, 1, 0], 0.05), A3(CLA, [0, 1, 0], -0.05), 41);
+  // V2 smithy: both bolts side by side, close + shallow focus (calm, blurred forge behind)
+  const SMM = (f) => { const h = head("smith", f, 1.12); return [h[0] + 0.06, 1.4, h[2]]; };   // between the two raised bolts (held ~1 m apart along z at y 1.4); pure, no stale hand reads
+  const SMB = (f) => { const M = SMM(f); return S([M[0] + 3.3, 1.52, M[2] + 0.05], [M[0], 1.36, M[2]], 42); };
   const JPOR = (f) => { const p = head("jack", f, 1.3); return S([p[0] + 1.3, p[1] + 0.1, p[2] + 3.2], p, 40); };
   const cam = camTrack([
-    [0, HOOK0],
-    [56, HOOKE, "linear"],
+    [0, HK0],
+    [46, HK0, "linear", 0, 1],                                   // [.., 0, 1] = no baked creep/arc (V2: Jack must stay framed)
+    [60, HKE, "inOutSine"],
     // --- dock (UW 2): knee height beside the worker, slide along the plate rows, pull back on "whole bottom"
     [84, S([-22.8, -2.0, 35.6], [-30.0, -1.25, 33.4], 85), "burst", 6],       // clear of the plate stack at (-24.5, 37.2)
     [126, S([-23.9, -1.95, 35.4], [-31.5, -1.1, 33.3], 82), "linear"],
-    [146, S([-22.4, 0.55, 41.8], [-31, -1.0, 32.6], 62), "inOutSine"],
-    [200, S([-22.1, 0.75, 42.3], [-31, -1.0, 32.6], 60), "linear"],
+    // V2: between two shores, the year sign readable; then onto the edge of ONE plate: on "shiny copper" the broad gloss band runs over the curve
+    [146, S([-24.3, 0.25, 39.6], [-28.6, -0.55, 34.4], 52), "inOutSine"],
+    [166, S([-24.5, 0.22, 39.3], [-28.7, -0.55, 34.3], 50), "linear", 0, 1],
+    [178, PL0, "inOutSine"],
+    [203, PL1, "linear", 0, 1],
     // --- shipworm: along the plank, around the cut edge, macro on the shells
-    [226, S([PB[0] + 1.2, 1.55, PB[1] + 1.5], [PB[0] - 0.1, 1.02, PB[1]], 46), "burst", 4],
-    [272, S([PB[0] + 0.15, 1.42, PB[1] + 0.95], [PB[0] - 0.35, 1.0, PB[1] + 0.03], 34), "inOutSine"],
+    [226, S([PB[0] + 1.2, 1.55, PB[1] + 1.5], [PB[0] - 0.1, 1.02, PB[1]], 46), "burst", 4],   // V2: no orbit key at 272 - one straight push to the macro
     [298, S([PB[0] - 0.45 * PS + 0.05, 0.95 + 1.0 * PS, PB[1] + 1.55 * PS], PK, 26), "inOutSine"],
-    [372, S([PB[0] - 0.5 * PS + 0.04, 0.95 + 0.92 * PS, PB[1] + 1.4 * PS], PK, 24), "linear"],
-    // --- tunnels: the carpenter shows the board, it breaks
-    [396, CARP(4.6, 1.5, 44), "inOutSine"],
+    [350, S([PB[0] - 0.5 * PS + 0.04, 0.95 + 0.92 * PS, PB[1] + 1.4 * PS], PK, 24), "linear"],
+    // --- V2 drill macro (REGIE_V2 Test 2): cut-open section, the shell bores, the bright tunnel grows behind it; camera follows on "drills"
+    [352, DRW, "cut"],
+    [376, DRW, "linear", 0, 1],
+    [386, DRF, "inOutSine"],
+    [403, DRF, "linear", 0, 1],
+    // --- the SAME hole in the carpenter's board: ECU -> pull back; tilt into the light; peek through the hole; break
+    [404, S([-53.57, 1.27, 49.6], [-53.70, 1.216, 49.03], 30), "cut"],          // ECU: the same (bright-lined) hole, then pull back
+    [413, CARP(2.4, 1.35, 38, 1.2), "inOutSine"],
+    [419, S([-53.66, 1.75, 49.95], [-53.91, 1.734, 48.81], 28), "inOutSine"],    // on the hole axis: his eye appears behind it
+    [432, S([-53.68, 1.75, 49.85], [-53.91, 1.734, 48.81], 27), "linear", 0, 1],
+    [440, CARP(3.6, 1.45, 42), "inOutSine"],
     [470, CARP(3.9, 1.4, 42), "linear"],
     // --- countermeasures: lateral dolly along the four props
-    [475, S([-50.6, 1.3, 56.6], [-48.4, 0.4, 53.0], 50), "cut"],            // Review Nr. 8: ONE clean cut on "Ships" (the carpenter changes stand at 475 too) -> carpenter + tar bucket
-    [500, S([-50.4, 1.25, 56.5], [-48.2, 0.4, 53.0], 50), "linear"],
-    // Review Nr. 4: close + stable on each prop on its word (oil 509, hair 530, board 550); SPOT.counters x -46.4 / -44.2 / -41.6
-    [510, CNT(-46.4), "inOutSine"], [526, CNT(-46.3), "linear"],
-    [533, CNT(-44.2, 0.32), "inOutSine"], [546, CNT(-44.1, 0.32), "linear"],
-    [557, S([-42.7, 0.9, 55.4], [-41.7, 0.45, 53.1], 42), "inOutSine"],
-    [592, S([-42.6, 0.88, 55.3], [-41.7, 0.45, 53.1], 41), "linear"],
-    [616, S([-42.9, 0.9, 55.1], [-41.9, 0.5, 53.1], 40), "inOutSine"],    // Review Nr. 8: keep the carpenter out of the lens
-    // --- fouling: static pile reference at water level
-    [644, S([-3.0, WATER_Y + 0.4, 29.0], [5.0, 0.2, 19.5], 60), "burst", 8],
-    [733, S([-3.0, WATER_Y + 0.4, 29.0], [5.0, 0.2, 19.5], 60), "hold"],
+    // V2 remedy bench (REGIE_V2): ONE fixed workbench view - trough (front), board, carpenter + oil cask (frame)
+    [475, S([-45.0, 1.5, 57.4], [-45.0, 1.0, 53.3], 40), "cut"],
+    [621, S([-45.0, 1.46, 57.0], [-45.0, 0.95, 53.4], 39), "linear", 0, 1],
+    // V2 (REGIE_V2 Test 3): fixed waterline time-lapse on the old ship's planks (barnacles -> clusters -> weed), then the twin race past a buoy
+    [622, S([-8.0, WATER_Y + 0.5, 26.9], [-8.9, WATER_Y + 0.32, 22.9], 42), "cut"],
+    [691, S([-8.0, WATER_Y + 0.5, 26.9], [-8.9, WATER_Y + 0.32, 22.9], 42), "hold"],
+    [692, S([26, WATER_Y + 1.4, 19.5], [0, WATER_Y + 0.9, 19.5], 40), "cut"],
+    [733, S([26, WATER_Y + 1.4, 19.5], [0, WATER_Y + 0.9, 19.5], 40), "hold"],
     // --- voyage: follow the Alarm
     [752, VOY, "inOutSine"],
     [860, VOY, "linear", 0, true],
     // --- beach (CUT 861, UW 3): knee height right of Jack, push to the copper, rack to the bolt
     [861, S([BW[0] + 1.9, gB + 0.45, BW[2] + 3.8], [BW[0] + 0.5, BW[1] - 0.5, BW[2]], 90), "cut"],      // front-right of Jack: bolt beside his head, not behind it
-    [962, S([BW[0] + 1.5, gB + 0.55, BW[2] + 3.2], [BW[0] + 0.2, BW[1] - 0.3, BW[2]], 84), "linear"],
+    [919, S([BW[0] + 1.73, gB + 0.5, BW[2] + 3.52], [BW[0] + 0.36, BW[1] - 0.41, BW[2]], 87.5), "linear"],
+    // V2 (REGIE_V2 return): "No worms. No weed." - the clean copper at the waterline, framed like the fouling seam at 21 s
+    [920, CLN0, "cut"],
+    [949, CLN1, "linear", 0, 1],
+    [950, S([BW[0] + 1.75, BW[1] - 0.48, BW[2] + 3.1], [BW[0] + 0.12, BW[1] - 0.5, BW[2] + 0.25], 46), "cut"],      // V2: tight on Jack + bolt - the first rust crumb, his eyes follow it, then up
+    [962, S([BW[0] + 1.68, BW[1] - 0.44, BW[2] + 2.95], [BW[0] + 0.12, BW[1] - 0.42, BW[2] + 0.25], 45), "linear", 0, 1],
     [1000, S(A3(BWC, [1.25, -0.05, 0.9]), A3(BWC, [-0.15, 0, 0]), 44), "inOutSine"],     // close on both bolts: intact neighbour + rotten one, Jack's hand reaching in
     [1022, S(A3(BWC, [1.3, 0.0, 1.0]), A3(BWC, [-0.2, 0.02, 0.05]), 44), "linear"],
     [1040, JB3Q, "inOutSine"],                                                                     // 3/4 on Jack: face + the eaten bolt beside it
@@ -182,9 +241,9 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     [1062, JPOR, "inOutSine"],
     [1104, JPOR, "linear", 0, true],
     // --- film macro
-    [1106, S(RY(FPo, [1.0, 1.0, 3.5]), RY(FPo, [0.2, 0.6, 0]), 28), "cut"],   // hard cut on "You see": no fly-over of the town
-    [1128, S(RY(FPo, [0.75, 0.95, 3.0]), RY(FPo, [0.15, 0.6, 0]), 26), "inOutSine"],
-    [1249, S(RY(FPo, [0.3, 0.92, 2.8]), RY(FPo, [-0.05, 0.58, 0]), 26), "linear"],
+    // V2 (REGIE_V2 surface): grazing camera over the plate edge; flakes + the larva drift off to frame right (same direction as the soap note)
+    [1106, S(RY(FPo, [1.3, 0.8, 0.62]), RY(FPo, [-0.3, 0.6, 0.02]), 30), "cut"],
+    [1249, S(RY(FPo, [1.12, 0.76, 0.55]), RY(FPo, [-0.35, 0.6, 0.02]), 28), "linear", 0, 1],
     // --- soap (CUT 1250): giant soap on the garden table, size change, board in the background
     [1250, S([SPOT.soap[0] + 4.2, TY + 1.7, SOAPF + 5.4], [SPOT.soap[0] - 1.6, TY + 1.25, SOAPF], 35), "cut"],
     [1324, S([SPOT.soap[0] + 7.0, TY + 3.2, SOAPF + 9.0], [SPOT.soap[0] - 2.4, TY + 1.0, SOAPF - 1.0], 50), "inOutSine"],
@@ -193,19 +252,26 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     [1460, S(RY(GVo, [0.08, 0.98, 3.9]), RY(GVo, [0.04, 0.7, 0]), 26), "linear"],
     // --- fleet: crane up from a mast to the rows
     [1482, S([12.5, 3.8, -0.5], [3.5, 1.0, -13.5], 55), "burst", 10],
-    [1578, S([4.2, 26, 6.0], [2.0, -2.0, -27], 58), "inOutSine"],
-    [1638, S([3.8, 27, 7.4], [2.0, -2.0, -27], 58), "linear"],
+    // V2 (REGIE_V2 fleet): crane ends earlier; signs sit mid-frame ABOVE the caption band, fleet fills the top, open water under the caption
+    [1552, S([4.0, 20, 14], [2.2, -2.0, -13], 50), "inOutSine"],
+    [1638, S([4.2, 19.6, 13.4], [2.6, -2.0, -13], 49), "linear", 0, 1],
     // --- saintes: descend into the gap
     [1662, S([60, 17, -12], [43, 0, -31], 46), "burst", 6],          // high 3/4: the French line + the gap read as a line with a hole
-    [1728, S([54, 8, -16], [44, 0.3, -31.5], 48), "linear"],
+    [1728, S([57, 13, -13], [44, 0, -31], 48), "linear"],   // V2: stays slightly raised: both lines + open water between them
     // --- bolts: half-near at the anvil, forge glows behind
-    [1752, S([SM[0] + 3.2, 1.5, SM[1] + 2.7], [SM[0] - 0.2, 1.0, SM[1] - 0.3], 36), "burst", 20],   // smith waist-up with both bolts, anvil + forge behind
-    [1808, S([SM[0] + 2.9, 1.45, SM[1] + 2.4], [SM[0] - 0.2, 0.95, SM[1] - 0.3], 36), "linear"],
+    // V2 (REGIE_V2 smithy): low, looking up: old + new bolt side by side against calm sky, then down to the hammer blow
+    [1752, SMB, "burst", 20],
+    [1778, SMB, "linear", 0, 1],
+    [1790, S([SM[0] + 2.9, 1.45, SM[1] + 2.4], [SM[0] - 0.2, 0.95, SM[1] - 0.3], 36), "inOutSine"],
+    [1808, S([SM[0] + 2.75, 1.4, SM[1] + 2.25], [SM[0] - 0.2, 0.95, SM[1] - 0.3], 35), "linear", 0, 1],
     // --- pants (UW 4) -> back to HOOK0 (loop)
-    [1834, S([JP[0] + 2.0, 0.5, JP[1] + 2.6], [5.0, 1.25, 53.4], 75), "burst", 10],
-    [1878, S([JP[0] + 1.7, 0.5, JP[1] + 2.4], [5.0, 1.3, 53.4], 75), "linear"],
-    [1926, HOOK0, "smoother"],
-    [END, HOOK0, "hold"],
+    [1822, HKW, "burst", 10],
+    [1864, S([-2.2, 1.0, 55.9], [-2.75, 1.38, 44.5], 52), "linear", 0, 1],
+    [1895, S([-2.0, 1.12, 54.7], [-2.95, 1.42, 44.5], 42), "inOutSine", 0, 1],   // slow push: pants held out in front of the copper band
+    [1896, SH0, "cut"],
+    [1917, SH1, "linear", 0, 1],
+    [1918, HK0, "cut"],
+    [END, HK0, "hold"],
   ]);
   // thumbnail camera (Review Nr. 6): ?thumb=x,y,z,lx,ly,lz,fov overrides the rig (dev/thumbnail only)
   const TH = QS.get("thumb") ? QS.get("thumb").split(",").map(Number) : null;
@@ -216,17 +282,19 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const HULLMID = A3(BW, [1.0, -0.25, -0.1]);
   const BWI = (() => { const o = new THREE.Object3D(); o.position.set(...BW); o.quaternion.copy(BQ); o.updateMatrixWorld(true); return toA(o.localToWorld(V(...FX.bolt.userData.intactLocal))); })();
   const CUF = [   // [a, b, focus(f), range k, min band]
-    [282, 376, () => PK, 0.07, 0.08],                                              // shipworm shells
-    [985, 1034, rackP(BWI, BW, 1004, 1016), 0.25, 0.6],                          // intact neighbour -> rotten bolt (Review Nr. 1)
-    [1106, 1250, () => RY(FPo, [0.05, 0.56, 0.05]), 0.08, 0.1],             // film edge
+    [282, 351, () => PK, 0.07, 0.08],                                              // shipworm shells
+    [352, 403, (f) => FX.drill.userData.headAt(f), 0.08, 0.1],                     // V2 drill macro: shell + tunnel sharp, block edges soft
+    [985, 1034, () => BW, 0.08, 0.14],   // V2 (REGIE_V2 bolt): focus stays on the rotten bolt, the intact neighbour drops out of focus                          // intact neighbour -> rotten bolt (Review Nr. 1)
+    [1106, 1250, () => RY(FPo, [-0.1, 0.58, 0.04]), 0.3, 0.35],             // V2 grazing: plate edge sharp across the frame             // film edge
     [1325, 1461, () => RY(GVo, [0.035, 0.7, 0]), 0.14, 0.45],                   // copper/iron contact + both labels sharp (Review Nr. 2)
-    [1752, 1810, (f) => head("smith", f, 1.0), 0.12, 0.3],   // the two bolts
+    [1752, 1788, SMM, 0.08, 0.16],   // V2: both bolts sharp, forge soft
+    [1788, 1810, (f) => head("smith", f, 1.0), 0.12, 0.3],
   ];
   const CHR = [   // [a, b, focus(f), bokeh]
-    [398, 474, (f) => head("carpenter", f, 1.3), 3.6],
+    [413, 474, (f) => head("carpenter", f, 1.3), 3.6],
     [1030, 1106, (f) => head("jack", f, 1.3), 4.2],                            // face + bolt beside it share one focal plane
     [1262, 1324, (f) => head("jack", f, 1.3), 3.0],
-    [1836, 1878, (f) => head("jack", f, 1.3), 3.6],
+    [1824, 1868, (f) => head("jack", f, 1.3), 2.4],
   ];
   const cuK = (f) => { let k = 0, P = null, rk = 0.07, mn = 0.12; for (const [a, b, fn, r = 0.07, m = 0.12] of CUF) { const wv = sm(a, a + 8, f) * (1 - sm(b - 8, b, f)); if (wv > k) { k = wv; P = fn(f); rk = r; mn = m; } } return { k, P, rk, mn }; };
   const chK = (f) => { let k = 0, P = null, bo = 4.2; for (const [a, b, fn, o = 4.2] of CHR) { const wv = sm(a, a + 8, f) * (1 - sm(b - 8, b, f)); if (wv > k) { k = wv; P = fn(f); bo = o; } } return { k, P, bo }; };
@@ -258,7 +326,15 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     return em; };
   function driveFX(f) {
     placePlank(f);
-    FX.counters.userData.set(f); FX.filmPlate.userData.set(f); FX.soap.userData.set(f); FX.galvanic.userData.set(f);
+    FX.drill.userData.set(f);
+    // V2 broad soft gloss band over the curved sheathing: dock plate edge on "shiny copper", hook "pants?" and the end match cut
+    { const U = W.alarm.userData.cuU, A = U.uSwA.value, P = U.uSwP.value; P.w = 0;
+      if (f >= 168 && f < 206) { const d = nrm3c([DPa[0], 0.45, DPa[2]]), k = sm(168, 176, f) * (1 - sm(198, 206, f)); A.set(d[0], d[1], d[2], lerp(-0.9, 1.1, sm(170, 200, f))); P.set(DPp[0], DPp[1], DPp[2], 0.24 * k); }
+      else if (f >= 40 && f < 66) { A.set(0.94, 0.34, 0, lerp(-5.5, 1.5, sm(42, 62, f))); P.set(0, 0.6, 44.5, 0.22 * sm(40, 46, f) * (1 - sm(60, 66, f))); }
+      else if (f >= 1896 && f < 1918) { A.set(0.94, 0.34, 0, lerp(-2.0, 0.8, sm(1897, 1916, f))); P.set(0, 0.6, 44.5, 0.24 * sm(1896, 1899, f) * (1 - sm(1913, 1918, f))); } }
+    FX.counters.userData.set(f); FX.remedy.userData.set(f);
+    { const I = FX.counters.userData.items, v2 = f >= 470 && f < 622; for (const k of ["tar", "hair", "skin"]) if (v2) I[k].visible = false;
+      if (v2) { I.oil.visible = true; I.oil.position.set(-45.66, 0, 52.72); I.oil.userData.inner.scale.set(1, 1, 1); I.oil.userData.inner.rotation.z = 0; } else I.oil.position.set(SPOT.counters[1][0], 0, SPOT.counters[1][1]); } FX.filmPlate.userData.set(f); FX.soap.userData.set(f); FX.galvanic.userData.set(f);
     // iron bolt on the careened hull, head into Jack's hand
     FX.bolt.position.set(...BW); FX.bolt.quaternion.copy(BQ);
     const hand = f >= 1003 && f < 1107 ? CC.handPos("jack", "handA", _h).clone() : null;
@@ -293,7 +369,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     update(fv, cm) {
       const f = wrap(fv), t = f / 30;
       sunPath(look, f, [[0, 125, 32, 1, 0]]);
-      const r = rigV(fv), dLook = hyp3(r.pos, r.look);
+      const r = rigV(fv), dLook = hyp3(r.pos, r.look); if (globalThis.__PDBG && fv > 940 && fv < 965) console.log("[crumb]", fv, JSON.stringify(CC.env.firstCrumb(fv).map((v) => +v.toFixed(2))), JSON.stringify(BW.map((v) => +v.toFixed(2)))); if (globalThis.__PDBG) console.log("[cam]", fv, r.pos.map((v) => v.toFixed(2)).join(","), r.look.map((v) => v.toFixed(2)).join(","), r.fov.toFixed(1));
       W.od.update(f, cm, dLook, r.fov > 80 ? 0.04 : 25);
       W.update(f, t, cm);
       CC.act(f, t, { ...ctxBase, cam: cm });

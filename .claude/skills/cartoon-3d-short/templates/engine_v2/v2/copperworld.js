@@ -435,12 +435,12 @@ float hn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix
 }
 /** copper plate material: per-plate tone (vertex colour), rivet/nail rows from plate uv, hammer mottling, setCopper discard by aK */
 function plateMat(rough, U) {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.85, roughness: rough, envMapIntensity: 1.7, side: THREE.DoubleSide });
-  m.onBeforeCompile = (s) => { s.uniforms.uK = U.uK; s.uniforms.uEm = U.uEm;
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aK; attribute vec2 aWH; varying float vK; varying vec2 vPU; varying vec2 vWH;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvK = aK; vPU = uv; vWH = aWH;");
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.95, roughness: rough, envMapIntensity: 1.5, side: THREE.DoubleSide });   // V2: fresh copper 0.95 / ~0.3
+  m.onBeforeCompile = (s) => { s.uniforms.uK = U.uK; s.uniforms.uEm = U.uEm; s.uniforms.uSwA = U.uSwA; s.uniforms.uSwP = U.uSwP;
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aK; attribute vec2 aWH; varying float vK; varying vec2 vPU; varying vec2 vWH; varying vec3 vSwW;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvK = aK; vPU = uv; vWH = aWH; vSwW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
-uniform float uK, uEm; varying float vK; varying vec2 vPU; varying vec2 vWH;
+uniform float uK, uEm; uniform vec4 uSwA, uSwP; varying float vK; varying vec2 vPU; varying vec2 vWH; varying vec3 vSwW;
 float ch(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float cn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(ch(i), ch(i+vec2(1,0)), f.x), mix(ch(i+vec2(0,1)), ch(i+vec2(1,1)), f.x), f.y); }
 float nailD(vec2 p, vec2 wh){ float sp = 0.075, e = 0.032, d = 1e3;
@@ -451,13 +451,15 @@ float nailD(vec2 p, vec2 wh){ float sp = 0.075, e = 0.032, d = 1e3;
       .replace("#include <color_fragment>", `#include <color_fragment>
   float nd = nailD(vPU, vWH), head = 1.0 - smoothstep(0.007, 0.011, nd), rim = smoothstep(0.009, 0.012, nd) * (1.0 - smoothstep(0.012, 0.018, nd));
   float mott = cn(vPU * 22.0) * 0.6 + cn(vPU * 61.0) * 0.4; float edgeD = min(min(vPU.x, vWH.x - vPU.x), min(vPU.y, vWH.y - vPU.y));
-  diffuseColor.rgb *= (0.9 + 0.16 * mott) * (1.0 - 0.22 * rim) * (1.0 - 0.1 * (1.0 - smoothstep(0.0, 0.016, edgeD)));
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.78, 0.62, 0.5), head * 0.7);`)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = clamp(roughnessFactor + 0.1 * (cn(vPU * 30.0) - 0.5) + 0.25 * (1.0 - smoothstep(0.007, 0.011, nailD(vPU, vWH))), 0.12, 0.9);")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * uEm;")
+  float topE = 1.0 - smoothstep(0.0, 0.007, min(vWH.y - vPU.y, vPU.x));   // V2: fine LIGHT edge (top + leading edge of the overlapping sheet), no dark brick joint
+  vec2 sq = vec2(vPU.x * 0.94 + vPU.y * 0.34, vPU.y * 0.94 - vPU.x * 0.34); float scr = smoothstep(0.86, 1.0, cn(vec2(sq.x * 2.0, sq.y * 90.0))) * smoothstep(0.45, 0.8, cn(vPU * 7.0 + 3.1));   // fine scratches
+  diffuseColor.rgb *= (0.94 + 0.1 * mott) * (1.0 - 0.05 * rim) * (1.0 + 0.28 * topE) * (1.0 + 0.18 * scr);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.76, 0.64), head * 0.28);`)
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = clamp(roughnessFactor + 0.06 * (cn(vPU * 30.0) - 0.5) + 0.2 * (1.0 - smoothstep(0.007, 0.011, nailD(vPU, vWH))), 0.12, 0.9);")
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * uEm;\n if (uSwP.w > 0.0) { float sd = dot(vSwW - uSwP.xyz, uSwA.xyz) - uSwA.w; totalEmissiveRadiance += (diffuseColor.rgb * 2.2 + vec3(0.3, 0.2, 0.1)) * uSwP.w * exp(-sd * sd / 0.03); }")   // V2: broad soft gloss band (story drives uSwA/uSwP)
       // sky reflection made neutral-warm: a blue sky times the copper F0 reads brown; the miniature's copper must stay orange (CM-15)
-      .replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\n radiance = mix(radiance, vec3(dot(radiance, vec3(0.299, 0.587, 0.114))) * vec3(1.18, 1.02, 0.86), 0.8);\n#endif"); };
-  m.customProgramCacheKey = () => "cwPlate"; return m;
+      .replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\n radiance = mix(radiance, vec3(dot(radiance, vec3(0.299, 0.587, 0.114))) * vec3(1.18, 1.02, 0.86), 0.45);\n#endif"); };   // V2: lighter neutralisation -> sky + quay stay readable in the metal
+  m.customProgramCacheKey = () => "cwPlate2"; return m;
 }
 /** the copper sheathing: NR rows x NC staggered plates per side, overlapping like shingles (upper row over the lower), small dark gaps
  *  along the length, keel + rudder strips. Three meshes (roughness .28/.36/.45). aK = appear order (row-major from the keel). */
@@ -467,7 +469,7 @@ function buildPlates(seed, U) {
   const addV = (G, x, y, z, nx, ny, nz, col, u, v, k, w, h) => { G.p.push(x, y, z); G.n.push(nx, ny, nz); G.c.push(col.r, col.g, col.b); G.u.push(u, v); G.k.push(k); G.wh.push(w, h); return G.p.length / 3 - 1; };
   for (const side of [1, -1]) for (let r = 0; r < NR; r++) for (let c = -1; c < NC; c++) {
     let s0 = (c + (r % 2) * 0.5) / NC, s1 = s0 + 1 / NC; s0 = Math.max(0.004, s0); s1 = Math.min(0.993, s1); if (s1 - s0 < 0.25 / NC) continue;
-    const gapS = 0.007 / HL; s1 -= gapS;
+    const gapS = 0.0025 / HL; s1 -= gapS;   // V2: narrow joints (0.007 read as brick mortar)
     const G = groups[Math.floor(R() * 3)], col = P.tint(tones[Math.floor(R() * tones.length)], R, 0.035, 0.03, 0.004), k = (r + (c + 1 + R() * 0.4) / (NC + 1)) / NR;
     const v0 = Math.max(0, r / NR - (r ? 0.22 / NR : 0)), v1 = (r + 1) / NR, NS = 3, NV = 2;
     const tilt = V(R.s(0.09), R.s(0.09), R.s(0.09));
@@ -475,7 +477,7 @@ function buildPlates(seed, U) {
     for (let i = 0; i <= NS; i++) { const s = lerp(s0, s1, i / NS);
       for (let j = 0; j <= NV; j++) { const vl = j / NV, v = lerp(v0, v1, vl), A = aOfV(s, v).a, a = side > 0 ? A : 1 - A;
         hullP(s, a, pt); hullN(s, a, nrm); const off = 0.014 + r * 0.0032 + 0.011 * (1 - vl);
-        _v.copy(nrm).addScaledVector(tilt, 1).addScaledVector(_n.set(0, 1, 0), -0.06 * (vl - 0.5)).normalize();   // per-plate tilt: every sheet catches the sun differently
+        _v.copy(nrm).addScaledVector(tilt, 0.3).addScaledVector(_n.set(0, 1, 0), -0.06 * (vl - 0.5)).normalize();   // per-plate tilt: every sheet catches the sun differently
         addV(G, pt[0] + nrm.x * off, pt[1] + nrm.y * off, pt[2] + nrm.z * off, _v.x, _v.y, _v.z, col, (i / NS) * w, (side > 0 ? vl : vl) * h, k, w, h); } }
     for (let i = 0; i < NS; i++) for (let j = 0; j < NV; j++) { const q = base + i * (NV + 1) + j;
       if (side < 0) G.i.push(q, q + NV + 1, q + 1, q + 1, q + NV + 1, q + NV + 2); else G.i.push(q, q + 1, q + NV + 1, q + 1, q + NV + 2, q + NV + 1); }
@@ -483,8 +485,8 @@ function buildPlates(seed, U) {
     const sb = G.p.length / 3;
     for (let i = 0; i <= NS; i++) { const s = lerp(s0, s1, i / NS), A = aOfV(s, v0).a, a = side > 0 ? A : 1 - A; hullP(s, a, pt); hullN(s, a, nrm);
       const o1 = 0.014 + r * 0.0032 + 0.011, o0 = Math.max(0.004, o1 - 0.024), dn = side > 0 ? 1 : 1;
-      addV(G, pt[0] + nrm.x * o1, pt[1] + nrm.y * o1, pt[2] + nrm.z * o1, -nrm.y * dn * 0 + nrm.x, nrm.y, nrm.z, col.clone().multiplyScalar(0.92), (i / NS) * w, 0.001, k, w, h);
-      addV(G, pt[0] + nrm.x * o0, pt[1] + nrm.y * o0, pt[2] + nrm.z * o0, nrm.x, nrm.y, nrm.z, col.clone().multiplyScalar(0.72), (i / NS) * w, 0.001, k, w, h); }
+      addV(G, pt[0] + nrm.x * o1, pt[1] + nrm.y * o1, pt[2] + nrm.z * o1, -nrm.y * dn * 0 + nrm.x, nrm.y, nrm.z, col.clone().multiplyScalar(1.22), (i / NS) * w, 0.001, k, w, h);
+      addV(G, pt[0] + nrm.x * o0, pt[1] + nrm.y * o0, pt[2] + nrm.z * o0, nrm.x, nrm.y, nrm.z, col.clone().multiplyScalar(0.9), (i / NS) * w, 0.001, k, w, h); }
     for (let i = 0; i < NS; i++) { const q = sb + i * 2; if (side > 0) G.i.push(q, q + 1, q + 2, q + 2, q + 1, q + 3); else G.i.push(q, q + 2, q + 1, q + 2, q + 3, q + 1); }
   }
   // keel strip (both faces + bottom) and rudder plates: copper too, first row
@@ -504,7 +506,7 @@ function buildPlates(seed, U) {
     g.setAttribute("position", new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(G.n, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(G.c, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(G.u, 2)); g.setAttribute("aK", new THREE.Float32BufferAttribute(G.k, 1)); g.setAttribute("aWH", new THREE.Float32BufferAttribute(G.wh, 2));
     g.setIndex(G.i); g.computeBoundingSphere();
-    const me = new THREE.Mesh(g, plateMat([0.28, 0.36, 0.45][gi], U)); me.castShadow = false; me.receiveShadow = true; me.name = "copperPlates"; return me; });
+    const me = new THREE.Mesh(g, plateMat([0.26, 0.3, 0.35][gi], U)); me.castShadow = false; me.receiveShadow = true; me.name = "copperPlates"; return me; });
 }
 /** weed strands + barnacle clusters on the underwater hull + the waterline band (instanced, seeded). set(k) 0..1 */
 function buildFoul(group, seed) {
@@ -512,16 +514,16 @@ function buildFoul(group, seed) {
   const bGeo = new THREE.CylinderGeometry(0.42, 1, 0.75, 7, 1); bGeo.translate(0, 0.375, 0);
   const wGeo = (() => { const g = new THREE.PlaneGeometry(0.16, 1, 1, 6); g.translate(0, -0.5, 0); const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const y = -p.getY(i); p.setZ(i, 0.16 * Math.sin(y * 3.2) * y); p.setX(i, p.getX(i) * (1 - 0.7 * y)); } g.computeVertexNormals(); return g; })();
-  const bar = new THREE.InstancedMesh(bGeo, new THREE.MeshStandardMaterial({ roughness: 0.8, color: "#ffffff" }), NB), weed = new THREE.InstancedMesh(wGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, color: "#ffffff", side: THREE.DoubleSide }), NW);
+  const bar = new THREE.InstancedMesh(bGeo, new THREE.MeshStandardMaterial({ roughness: 0.8, color: "#ffffff" }), NB), weed = new THREE.InstancedMesh(wGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, color: "#ffffff", side: THREE.DoubleSide, emissive: "#2c5a1c", emissiveIntensity: 0.45 }), NW);
   bar.castShadow = weed.castShadow = false; bar.receiveShadow = weed.receiveShadow = true; group.add(bar, weed);
   const B = [], Wd = [];
-  const hullPick = (yMax) => { for (let t = 0; t < 40; t++) { const s = 0.05 + R() * 0.9, a = R() < 0.5 ? 0.02 + R() * 0.48 : 0.5 + R() * 0.48; hullP(s, a, pt); if (pt[1] < yMax && pt[1] > -HD + 0.05) return [s, a]; } return [0.5, 0.3]; };
+  const hullPick = (yMax, yMin = -HD + 0.05) => { for (let t = 0; t < 60; t++) { const s = 0.05 + R() * 0.9, a = R() < 0.5 ? 0.02 + R() * 0.48 : 0.5 + R() * 0.48; hullP(s, a, pt); if (pt[1] < yMax && pt[1] > yMin) return [s, a]; } return [0.5, 0.3]; };
   // clusters: centres biased toward the waterline band (light) and the bilge; each cluster has a growth threshold
   const ncl = 120; for (let c = 0; c < ncl; c++) { const [s, a] = hullPick(0.3), thr = R() * 0.75 + 0.05; hullP(s, a, pt); const wl = sm(-1.0, 0.1, pt[1]);
     const n = Math.round(NB / ncl); for (let i = 0; i < n; i++) { const ss = cl(s + R.s(0.025)), aa = cl(a + R.s(0.03)); hullP(ss, aa, pt); if (pt[1] > 0.32) continue; hullN(ss, aa, nrm);
       B.push({ p: [...pt], n: nrm.clone(), thr: cl(thr + R() * 0.18 - wl * 0.12), s: 0.035 + R() * 0.05, col: P.tint(R() < 0.7 ? "#e6e1d4" : "#a9a49a", R, 0.08), ry: R() * 6 }); } }
-  for (let i = 0; i < NW; i++) { const [s, a] = hullPick(0.28); hullP(s, a, pt); hullN(s, a, nrm); const wl = sm(-0.9, 0.2, pt[1]);
-    Wd.push({ p: [...pt], n: nrm.clone(), thr: cl(R() * 0.7 + 0.2 - wl * 0.2), L: 0.22 + R() * 0.55, col: P.tint(R() < 0.5 ? "#3f6f2c" : R() < 0.5 ? "#5a8a34" : "#2f5a2a", R, 0.12), sw: R.s(0.5) }); }
+  for (let i = 0; i < NW; i++) { const band = i % 2 === 0, [s, a] = band ? hullPick(0.3, 0.02) : hullPick(0.28); hullP(s, a, pt); hullN(s, a, nrm); const wl = sm(-0.9, 0.2, pt[1]);   // V2: half the weed starts AT the waterline (readable)
+    Wd.push({ p: [...pt], n: nrm.clone(), thr: cl(R() * 0.32 + 0.52 - wl * 0.06), L: (band ? 0.36 : 0.22) + R() * 0.55, wd: band ? 1.9 : 1.2, col: P.tint(R() < 0.5 ? "#4f8a32" : R() < 0.5 ? "#6aa83c" : "#3c7a2e", R, 0.12), sw: R.s(0.5) }); }
   B.forEach((b, i) => bar.setColorAt(i, b.col)); Wd.forEach((w, i) => weed.setColorAt(i, w.col));
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), sc = V(), ps = V(), up = V(0, 1, 0), aft = V(), tg = V();
   let last = -1;
@@ -531,7 +533,7 @@ function buildFoul(group, seed) {
     Wd.forEach((w, i) => { const g = sm(w.thr, w.thr + 0.2, k), L = w.L * g;
       tg.set(0, -1, -0.35 + w.sw * 0.3); tg.addScaledVector(w.n, -tg.dot(w.n)).normalize();   // hang down + stream aft, along the hull surface
       aft.crossVectors(tg, w.n).normalize(); const mtx = new THREE.Matrix4().makeBasis(aft, tg.clone().negate(), w.n); q.setFromRotationMatrix(mtx);
-      sc.set(1 + g * 0.3, Math.max(1e-4, L), 1); ps.set(w.p[0] + w.n.x * 0.02, w.p[1] + w.n.y * 0.02, w.p[2] + w.n.z * 0.02); m4.compose(ps, q, sc); weed.setMatrixAt(i, m4); });
+      sc.set((w.wd || 1) * (1 + g * 0.3), Math.max(1e-4, L), 1); ps.set(w.p[0] + w.n.x * 0.02, w.p[1] + w.n.y * 0.02, w.p[2] + w.n.z * 0.02); m4.compose(ps, q, g > 0.002 ? sc : sc.set(1e-4, 1e-4, 1e-4)); weed.setMatrixAt(i, m4); });   // V2: no zero-length leaf flecks before growth
     bar.instanceMatrix.needsUpdate = true; weed.instanceMatrix.needsUpdate = true; };
   return { set };
 }
@@ -647,7 +649,7 @@ export function frigate({ seed = 1, flag = "red", name = "ALARM", copper = 1, sa
     fl.position.set(0, r0.top + 1.45, r0.z - 0.55); fl.rotation.y = -PI / 2; g.add(fl); }
   const pen = makeFlag("pen", 2.2, 0.18); pen.position.set(0, DY + mm.h + 0.1, mm.z - 0.07); pen.rotation.y = -PI / 2; g.add(pen);
   // ---- copper plates + iron fastenings near the copper edge + bolt spot
-  const cuU = { uK: { value: copper }, uEm: { value: 0.26 } };
+  const cuU = { uK: { value: copper }, uEm: { value: 0.14 }, uSwA: { value: new THREE.Vector4() }, uSwP: { value: new THREE.Vector4() } };
   const plates = buildPlates(seed * 7 + 3, cuU); plates.forEach((p) => g.add(p));
   { const Bi = new Bag(); const nrm = V();
     for (const sd of [1, -1]) for (let i = 0; i < 30; i++) { const s = 0.06 + i * 0.03, a0 = aAtY(s, CU_TOP + 0.1), a = sd > 0 ? a0 : 1 - a0; hullP(s, a, pt); hullN(s, a, nrm);
@@ -707,13 +709,13 @@ function miniProto({ sails = true, copper = true, decks = 1, flag = "red" }) {
     B.box("cloth", 0.1, 3.6, 3.0, 0, DY + 3.0, MASTS[2].z - 1.8, "#efe6d2", 0, 0, 0, 0.04); }
   const fc = flag === "white" ? "#f2efe6" : "#b8282a", r0 = ring(0);
   B.box("cloth", 0.05, 0.9, 1.4, 0, r0.top + 1.3, r0.z - 0.8, fc, 0, 0, 0, 0.02); if (flag === "red") B.box("cloth", 0.06, 0.45, 0.68, 0, r0.top + 1.53, r0.z - 0.4, "#23336b", 0, 0, 0, 0.02);
-  B.box("cloth", 0.04, 0.16, 1.9, 0, DY + MASTS[1].h + 0.15, MASTS[1].z - 1.0, fc, 0, 0, 0, 0.02);
+  B.box("cloth", 0.05, 0.42, 4.6, 0, DY + MASTS[1].h + 0.2, MASTS[1].z - 2.3, flag === "white" ? "#f6f3ea" : "#c42a2a", 0, 0, 0, 0.02);   // V2: long masthead pennant: red = British, white = French (readable at fleet scale)
   B.build(tmp); return tmp.children.map((me) => ({ geo: me.geometry, mat: me.material, cast: me.castShadow }));
 }
 function instancedFleet(parent, proto, n) {
   const list = proto.map(({ geo, mat, cast }) => { const im = new THREE.InstancedMesh(geo, mat, n); im.castShadow = cast; im.receiveShadow = true; im.frustumCulled = false; parent.add(im); return im; });
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), ps = V(), sc = V();
-  return { list, set(i, pos, yaw, roll, pitch, s) { e.set(pitch, yaw, roll, "YXZ"); q.setFromEuler(e); m4.compose(ps.set(...pos), q, sc.set(s, s, s)); for (const im of list) im.setMatrixAt(i, m4); },
+  return { list, tint(i, c) { for (const im of list) { im.setColorAt(i, c); im.instanceColor.needsUpdate = true; } }, set(i, pos, yaw, roll, pitch, s) { e.set(pitch, yaw, roll, "YXZ"); q.setFromEuler(e); m4.compose(ps.set(...pos), q, sc.set(s, s, s)); for (const im of list) im.setMatrixAt(i, m4); },
     done() { for (const im of list) im.instanceMatrix.needsUpdate = true; } };
 }
 
@@ -729,7 +731,7 @@ const OLD_X = (() => { const F = OLDSHIP.fouling, f0 = F.f[0], f1 = F.f[1], vel 
   for (let f = f0; f < f1; f++) { acc += (vel(f) + vel(f + 1)) / 2; T.push(acc); } return (f) => { const u = cl(f - f0, 0, f1 - f0), i = Math.min(T.length - 2, Math.floor(u)), k = u - i; return lerp(F.x[0], F.x[1], lerp(T[i], T[i + 1], k) / acc); }; })();
 function hoistPose(f, end) {
   const H = ALARM.hoist, Hn = ALARM.hoistEnd;
-  const lift = end ? lerp(H.lift1, H.lift0, s5((f - (END - 52)) / 50)) : lerp(H.lift0, H.lift1, s5((f - H.liftF[0]) / (H.liftF[1] - H.liftF[0])));
+  const lift = end ? (f < END - 12 ? H.lift1 : H.lift0) : lerp(H.lift0, H.lift1, s5((f - H.liftF[0]) / (H.liftF[1] - H.liftF[0])));   // V2: stays up through the end; drops to lift0 on the cut 1918 (hidden by the cut) -> END = f 0
   const amp = end ? 0.016 * (1 - sm(END - 60, END - 8, f)) : 0.016 * sm(38, 58, f);
   const roll = amp * Math.sin(TAU * 21 * f / END) + (end ? 0 : 0.008 * Math.sin(PI * cl((f - H.liftF[0]) / (H.liftF[1] - H.liftF[0])))), pitch = amp * 0.45 * Math.sin(TAU * 13 * f / END + 1.1);
   const p = end ? Hn.pos : H.pos;
@@ -750,8 +752,20 @@ export function alarmAt(f) {
   return hoistPose(f, true);
 }
 /** the OLD uncoppered ship: moored in the channel, then the fouling pass along the PILE (slows to 25 %). visible only 475..733 */
+/** V2 race: x of the fouled (k = 1) or the clean twin (k = 0) bow position along +X */
+export function raceX(f, fouled) { const R = OLDSHIP.race, u = Math.max(0, f - R.f[0]);
+  if (!fouled) return R.x0 + R.v * u;
+  const a = R.slowF[0] - R.f[0], b = R.slowF[1] - R.f[0]; let x = R.x0 + R.v * Math.min(u, a);
+  if (u > a) { const d = Math.min(u, b) - a, L = b - a; x += R.v * d - (R.v - R.vSlow) * d * d / (2 * L); }   // linear speed drop v -> vSlow over [a, b]
+  if (u > b) x += R.vSlow * (u - b); return x; }
+export function cleanShipAt(f) { const R = OLDSHIP.race, t = f / 30, visible = f >= R.f[0] && f <= R.f[1];
+  return { pos: [raceX(f, false), WATER_Y + 0.3 + 0.03 * Math.sin(t * 1.6 + 1), R.zC], yaw: PI / 2, roll: 0.025 + 0.012 * Math.sin(t * 1.2), pitch: 0.012 * Math.sin(t * 1.5), foulK: 0, sailK: 0.95, sails: true, visible }; }
 export function oldShipAt(f) {
   const t = f / 30, O = OLDSHIP, visible = f >= O.moored.f[0] && f <= O.fouling.f[1];
+  if (f >= O.moorV2.f[0] && f < O.race.f[0]) return { pos: [O.moorV2.pos[0], WATER_Y + 0.3 + O.moorV2.lift + 0.02 * Math.sin(t * 1.3), O.moorV2.pos[1]], yaw: PI / 2, roll: 0.01 * Math.sin(t * 0.9), pitch: 0.006 * Math.sin(t * 1.2),
+    foulK: cl((f - HERO.foul[0]) / (HERO.foul[1] - HERO.foul[0])), sailK: 0, sails: false, visible };
+  if (f >= O.race.f[0]) { const slow = sm(O.race.slowF[0], O.race.slowF[1], f);
+    return { pos: [raceX(f, true), WATER_Y + 0.3 + 0.03 * Math.sin(t * 1.5), O.race.zF], yaw: PI / 2, roll: 0.025 * (1 - slow) + 0.012 * Math.sin(t * 1.1), pitch: 0.012 * Math.sin(t * 1.4), foulK: 1, sailK: lerp(0.95, 0.35, slow), sails: true, visible }; }
   if (f < O.fouling.f[0]) return { pos: [O.moored.pos[0], WATER_Y + 0.3 + 0.03 * Math.sin(t * 1.3), O.moored.pos[1]], yaw: O.moored.yaw, roll: 0.018 * Math.sin(t * 0.9), pitch: 0.01 * Math.sin(t * 1.2), foulK: 0, sailK: 0, sails: false, visible };
   const x = OLD_X(f), slow = sm(O.fouling.f[0], 721, f);
   return { pos: [x, WATER_Y + 0.3 + 0.03 * Math.sin(t * 1.5), O.fouling.z], yaw: O.fouling.yaw, roll: 0.03 * (1 - slow) + 0.015 * Math.sin(t * 1.1), pitch: 0.012 * Math.sin(t * 1.4),
@@ -1060,6 +1074,7 @@ export function buildCopperWorld(scene, look, { renderer, w = 540, h = 960 } = {
     for (let i = 0; i < 4; i++) B.box("matte", 2.6, 0.08, 0.08, hx, 1.12, hz, "#9a7650", 0, i * PI / 4, 0, 0.02);
     for (let i = 0; i < 4; i++) B.geo("matte", GC("wrap", () => new THREE.TorusGeometry(0.33, 0.04, 5, 16)), hx, 0.5 + i * 0.1, hz, "#c2a46e", PI / 2, 0, 0);
     // wash line (two posts, sagging line at y 1.55): the mini copper pants hang at [5.3, 53.4] (copperfx)
+    if (!SPOT.noWashLine) {
     const [[ax_, az_], [bx_, bz_]] = SPOT.washLine;
     for (const [x, z] of [[ax_, az_], [bx_, bz_]]) { B.cyl("matte", 0.06, 0.08, 1.75, 8, x, 0.875, z, "#7a5a3c"); B.box("matte", 0.26, 0.08, 0.08, x, 1.62, z, "#6e5236", 0, 0, 0, 0.02); }
     { const pts = []; for (let i = 0; i <= 12; i++) { const k = i / 12; pts.push([lerp(ax_, bx_, k), 1.58 - 0.09 * Math.sin(PI * k), lerp(az_, bz_, k)]); } B.add("matte", tubeGeo(pts, 0.012, 4), new THREE.Matrix4(), "#e6dcc6"); }
@@ -1067,6 +1082,7 @@ export function buildCopperWorld(scene, look, { renderer, w = 540, h = 960 } = {
     B.box("cloth", 0.5, 0.55, 0.03, ax_ + 0.55, 1.26, az_, "#e9e2d0", 0, 0, 0.02, 0.02); for (let i = 0; i < 4; i++) B.box("cloth", 0.51, 0.045, 0.035, ax_ + 0.55, 1.08 + i * 0.12, az_, "#2f4a7a", 0, 0, 0.02, 0.01);
     B.box("cloth", 0.12, 0.34, 0.03, bx_ - 0.45, 1.36, bz_, "#b8302a", 0, 0, 0.05, 0.02);
     for (const x of [ax_ + 0.33, ax_ + 0.77, bx_ - 0.45]) B.box("matte", 0.035, 0.1, 0.05, x, 1.56, az_, "#c9a274", 0, 0, 0, 0.01);
+    }
   }
 
   // ------------------------------------------------ FRONT STRIP between yard and hoist quay: open timber shed, oak knees, handcart, carts
@@ -1159,13 +1175,20 @@ export function buildCopperWorld(scene, look, { renderer, w = 540, h = 960 } = {
   // ------------------------------------------------ SHIPS: Alarm, the old ship, fleet (instanced), Saintes (instanced)
   const alarm = frigate({ seed: 1761, flag: "red", name: "ALARM" }); alarm.name = "alarm"; world.add(alarm);
   const oldShip = frigate({ seed: 1740, flag: "red", name: "ROYAL OAK", copper: 0 }); oldShip.name = "oldShip"; world.add(oldShip);
+  const cleanShip = frigate({ seed: 1740, flag: "red", name: "ROYAL OAK", copper: 0 }); cleanShip.name = "cleanShip"; cleanShip.visible = false; world.add(cleanShip);   // V2 race twin (same build, clean bottom)
+  const buoy = new THREE.Group(); buoy.name = "raceBuoy"; buoy.visible = false; world.add(buoy);
+  { const bm = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 }); const b0 = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), bm("#d8382c")); b0.scale.set(1, 0.8, 1); buoy.add(b0);
+    const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.22, 0.75, 12), bm("#f2ede2")); b1.position.y = 0.62; buoy.add(b1);
+    const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 0.35, 10), bm("#d8382c")); b2.position.y = 1.15; buoy.add(b2);
+    const b3 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), bm("#2b2b2b")); b3.position.y = 1.36; buoy.add(b3); buoy.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); }
   oldShip.userData.hullMat.userData = {}; // (same paint; the uncovered bottom is tarred wood)
   const fleetG = new THREE.Group(); fleetG.name = "fleet"; world.add(fleetG);
   const PR = { set: miniProto({ sails: true }), furl: miniProto({ sails: false }), fr: miniProto({ sails: true, copper: false, decks: 2, flag: "white" }) };
   const FLEET = []; { const Rf = P.rng(1781);
     for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { if (r === 0 && c === 2) continue;
-      FLEET.push({ x: -15.5 + c * 8.0 + (r % 2) * 3.4 + Rf.s(0.8), z: -15.5 - r * 6.6 + Rf.s(0.6), yaw: PI / 2 + 0.12 + Rf.s(0.08), s: 0.44 + Rf() * 0.16, set: Rf() < 0.45, ph: Rf() * 6 }); }
-    FLEET.forEach((s) => { if (s.x > 21.5) s.x -= 40.5; }); }
+      FLEET.push({ x: -15.5 + c * 8.0 + (r % 2) * 3.4 + Rf.s(2.2), z: -15.5 - r * 6.6 + Rf.s(1.8), yaw: PI / 2 + 0.12 + Rf.s(0.22), s: 0.4 + Rf() * 0.22, set: Rf() < 0.5, ph: Rf() * 6, r, tone: Rf() }); }   // V2: looser spacing, varied yaw/size/tone
+    FLEET.forEach((s) => { if (s.x > 21.5) s.x -= 40.5; });
+    { const L = FLEET.filter((s) => s.r <= 1 && s.x > 3 && s.x < 9).sort((a, b) => a.z - b.z).pop() || FLEET[0]; L.leave = true; L.set = true; L.yaw = PI / 2 + 0.05; } }   // V2: on "without cleaning" one ship sails off
   const nSet = FLEET.filter((s) => s.set).length;
   const fleetSet = instancedFleet(fleetG, PR.set, nSet + 3), fleetFurl = instancedFleet(fleetG, PR.furl, FLEET.length - nSet), frLine = instancedFleet(fleetG, PR.fr, 7);
   const fleetHero = frigate({ seed: 1782, flag: "red", name: "AJAX" }); fleetHero.scale.setScalar(0.58); fleetHero.name = "fleetHero"; world.add(fleetHero);
@@ -1215,10 +1238,14 @@ export function buildCopperWorld(scene, look, { renderer, w = 540, h = 960 } = {
     // the old ship
     const O = oldShipAt(f); oldShip.visible = O.visible; applyPose(oldShip, O); oldShip.userData.setCopper(0); oldShip.userData.setFoul(O.foulK);
     if (O.sails !== lastOldSails) { oldShip.userData.setSails(O.sails); lastOldSails = O.sails; } if (O.visible) oldShip.userData.animate(t, O.sailK);
+    { const C2 = cleanShipAt(f); cleanShip.visible = C2.visible; if (C2.visible) { applyPose(cleanShip, C2); cleanShip.userData.setCopper(0); cleanShip.userData.setFoul(0); cleanShip.userData.animate(t, C2.sailK); }
+      const BY = OLDSHIP.race.buoy; buoy.visible = f >= OLDSHIP.race.f[0] - 2 && f <= OLDSHIP.race.f[1]; buoy.position.set(BY[0], WATER_Y + 0.05 + 0.04 * Math.sin(t * 2.1), BY[1]); buoy.rotation.set(0.06 * Math.sin(t * 1.7), 0, 0.05 * Math.sin(t * 1.3)); }
     // fleet (moored, gentle bob) + hero ship of the fleet
     let iS = 0, iF = 0;
     for (const s of FLEET) { const bob = WATER_Y + 0.3 + 0.03 * Math.sin(t * 1.3 + s.ph); const tgt = s.set ? fleetSet : fleetFurl, i = s.set ? iS++ : iF++;
-      tgt.set(i, [s.x, bob, s.z], s.yaw, 0.02 * Math.sin(t * 0.9 + s.ph), 0.012 * Math.sin(t * 1.1 + s.ph * 2), s.s); }
+      if (!s.tinted) { const k = 0.8 + 0.25 * s.tone; tgt.tint(i, new THREE.Color(k * (s.tone > 0.6 ? 1.04 : 1), k, k * (s.tone < 0.3 ? 1.06 : 0.97))); s.tinted = true; }
+      const go = s.leave ? 7.5 * sm(1596, 1642, f) : 0;   // V2: the clean ship leaves the group (+X, open water)
+      tgt.set(i, [s.x + go, bob, s.z + 0.25 * go], s.yaw - 0.06 * go / 7.5, 0.02 * Math.sin(t * 0.9 + s.ph) + 0.03 * sm(1596, 1610, f) * (s.leave ? 1 : 0), 0.012 * Math.sin(t * 1.1 + s.ph * 2), s.s); }
     fleetHero.position.set(FH.x, WATER_Y + 0.1 + 0.03 * Math.sin(t * 1.2), FH.z); fleetHero.rotation.set(0.01 * Math.sin(t * 1.1), FH.yaw, 0.018 * Math.sin(t * 0.9), "YXZ"); fleetHero.userData.animate(t, 0.4);
     // the Saintes
     const SA = saintesAt(f); SA.french.forEach((p, i) => frLine.set(i, p.pos, p.yaw, p.roll, p.pitch, 0.5)); SA.british.forEach((p, i) => fleetSet.set(nSet + i, p.pos, p.yaw, p.roll, p.pitch, 0.5));

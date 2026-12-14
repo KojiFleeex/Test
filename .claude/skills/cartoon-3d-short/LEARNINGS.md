@@ -544,3 +544,16 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - patch: `vorher/` bleibt bei Wiederholung derselben id das Original (Kopie nur wenn fehlt); eigener Vergleich an Review-Zeitcodes mit
   `regie_qa.py compare <vorher> <nachher> <out> --t ...`, da patch nur Anfang/Mitte/Ende zeigt.
 
+
+## Copper V2 (2026-12-14) – Regie V2 von ChatGPT umgesetzt, technische Details
+- Vollrender war nötig: Kupfer-Shader, Glanzband und Mini-Schiff-Proto wirken in fast jeder Einstellung. V1-Frames bleiben in `out_cu_final`, V2 liegt in `out_cu_v2`. Vorher/Nachher mit `shorts/copper/v2_compare.py`.
+- Kupfer: In `stories/copper.js` baut `cuEnv()` ein Canvas-Equirect (Himmelsverlauf, heller Horizont 0,47-0,565, dunkler Kai), umgewandelt per PMREM. Es dient nur als envMap für die Plates und die Hose. Die echte `sceneEnv` (heller Kai) machte das Kupfer flach. `?quayenv=1` / `?noenv=1` zum Vergleich.
+- Glanzband: `cuU.uSwA` (Richtung xyz, Offset w) + `uSwP` (Punkt xyz, Stärke w). Emissive `(diffuse·2,2 + warm) · w · exp(−d²/0,03)`. Eine weiße Farbe brennt aus, deshalb mit der Grundfarbe multipliziert.
+- camTrack: `"linear"`/`"hold"` bekommen Kriechen + Bogen eingebrannt. Für gerahmte Halte `[f, S, ease, 0, 1]` (noCreep) verwenden [CM-28]. Kamera-Keys dürfen Funktionen `(f) => S()` sein, aber nur aus `head/where` [CM-29].
+- `sm`-Signaturen: in `coppercast.js` `sm(x)`, in `copper.js`/`copperfx.js` `sm(a, b, x)`. Ein Verwechseln lässt die Hose „unten kleben“.
+- Bohrmakro `FX.drill`: Halbrohr mit `depthFunc: AlwaysDepth`, renderOrder 1, Ränder als Tubes renderOrder 2, Wachstum per `setDrawRange`. Ein Fehler `number is not iterable` (flache Zahlen statt Arrays) hängte den Render auf. `seq.cjs` druckt jetzt den Stack.
+- Mittel-Werkbank `FX.remedy` (RB −45/53,55): `gripAt(f)` liefert Hand-Ziele, verdrahtet über `CC.env.remedyGrip`. Die alten Counters (Teer/Haar/Skin) sind 470-622 versteckt, das Ölfass ist als Rahmen links umgesetzt.
+- Fleet: `instancedFleet().tint(i, color)` (instanceColor), lockerere Abstände, `s.leave` fährt ab 1596 nach +X. Ein langer Masttop-Wimpel im `miniProto` (rot/weiß) wirkt auf Flotte UND Saintes.
+- Glint-Übergabe: Der GLINT-Sprite bekommt 1799-1835 `depthTest = false` (Bolzen im Amboss/Hose verdeckt sonst). Danach wieder true.
+- Schmiede-Kamera: Die Hände halten die Bolzen ca. 1 m auseinander entlang z auf y 1,4. Die Frontalkamera steht +3,3 in x vom Kopf, fov 42.
+- Offen: Teerrumpf beim Bewuchs liest sich nicht als Holz; Kerbe 48,5 s schwach; weiße französische Wimpel vor Himmel schwach; Arbeiter-Abgang 5,8 s nur angeschnitten.

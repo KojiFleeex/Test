@@ -18,6 +18,8 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
 | Kamera fix bei Flucht (nur schwenken) | Pisa | Regel | folgende Kamera lässt Läufer "stehen" (9:16) |
 | Aus Grube/Raum erst steigen, dann wegfliegen | Pisa | Regel | sonst schneidet die Kamera die Kante [CM-08] |
 | Orbit um runde Objekte | Pisa | vermeiden | liest sich als Standbild → Kran/Höhenwechsel |
+| Streifende Kamera über eine Plattenkante (Kamera fast in der Fläche, vFOV 28-30, Fokusband breit) | copper.js Keys 1106-1249 | bewährt (Copper V2, Vorher/Nachher `shorts/copper/qa/v2/08`) | Oberfläche/Schicht lesbar machen; Bewegungsrichtung der Teilchen gleich der Folgeszene |
+| Kamera-Key als Funktion `(f) => S(...)` | copper.js `SMB`, `JPOR` | bewährt | NUR aus reinen Posen (`where/head`), nie aus `handPos` (Vorframe-Zustand, [CM-29]) |
 
 ## Gesichtsausdrücke und Körpersprache (`stick3d.js`, Bohnenkopf-Figuren)
 - **22 Emotionen** (`EMOTIONS`): neutral happy content smug laugh angry determined scared surprised shocked sad deadpan worried
@@ -48,6 +50,11 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
 | Schnee, Feuerwerk, Vogelschwarm, Wasser | `fx.js` | Modul | Flocken nahe der Linse ausblenden |
 | Straßenleben (Fahrzeuge, Fahnen im Wind, Rauch, Tauben/Möwen, Passanten) | `streetlife1919.js` | Modul | vor buildTabletop bauen (Clip-Planes) |
 | Sockelphysik (Kippen, Nachrutschen, Einsinken) | SHORTS_REGIE §8 | OFFEN (nicht implementiert) | Backlog |
+| Bohr-Schnittmakro: Holzblock mit offener Schnittfläche, Halbrohr-Tunnel wächst per `setDrawRange` hinter der Muschel, Späne | `copperfx.js` 1b `FX.drill` | bewährt (Copper V2, `qa/v2/03`) | verborgene Bewegung im Material zeigen; Tunnel mit `AlwaysDepth` + Randröhren |
+| Zeitraffer-Bewuchs an fester Kamera (Seepocken einzeln → Kolonien → Tang, ungewachsenes auf 1e-4 skaliert) | `copperworld.js` `buildFoul` + moorV2 | bewährt (`qa/v2/05`) | Veränderung über Zeit an EINER Stelle; Kamera steht still |
+| Zwillingsrennen: zwei identische Objekte, nur eine Variable verschieden (bewachsen/sauber) | `copperworld.js` `raceX`, `cleanShip` | bewährt (`qa/v2/05`) | Wirkung als Vergleich statt Behauptung; Boje als Ziellinie |
+| Mittel-Werkbank: EIN Objekt, Mittel nacheinander, jedes mit eigener Bewegung (streichen, gießen, fallen+pressen, nageln), Hände folgen `gripAt(f)` | `copperfx.js` 2b `FX.remedy` | bewährt (`qa/v2/04`) | Aufzählungen nicht als Requisitenparade; feste Perspektive |
+| Erster Krümel als Blickführung: Teil fällt von der Ursache, Figur schaut nach, dann hoch zur Quelle | `copperfx.js` `firstCrumbAt`, Jack-`look` | bewährt (`qa/v2/06`) | Vorbote vor dem Satz, der die Ursache nennt; Krümel ≥ 0,06, langsam (g ≈ .012) |
 
 ## Übergänge
 | Übergang | Wo | Status | Regel |
@@ -59,6 +66,9 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
 | Objekt-Wipe (Schal, Segel) | ice.js | eingeschränkt | max. 3, ≤ 6 f, nie auf Schlüsselwort [CM-10] |
 | Fokus-Zieher als Ausgang | bigben v4 | vermeiden | Creator: Blur nur zum Hervorheben |
 | Rewind-Hook | molasses.js | bewährt | siehe Physik |
+| Glanz-Übergabe: Glanzlicht auf Objekt A (neuer Bolzen) → nach dem Schnitt dasselbe Glanzlicht auf Objekt B (Hose) | copper.js `glintAt` 1799-1835 (`depthTest` aus) | bewährt (`qa/v2/11`) | verbindet zwei Szenen über das Material |
+| Requisiten-Loop: Ende hält dasselbe Requisit wie der Hook, Match-Cut auf das Material, Schnitt zurück ins Eröffnungsbild | copper.js 1810-1930, coppercast `pantsHold` | bewährt (`qa/v2/01`), Echtzeit extern | Loop ohne Fahrt; letztes Bild = Bild 0 |
+| Gag-Schnitt durchs Loch: Schnitt aufs Loch, Brett wird zum Auge gehoben, Auge erscheint im Loch | coppercast `plankPose` kT/kP, copper.js 404-440 | bewährt (`qa/v2/03`) | Loch braucht echte Durchbohrung + helle Auskleidung |
 
 ## Technik-Backlog (Lernregel 8: pro Folge mindestens eine neue, stilpassende Technik)
 Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nachtragen.

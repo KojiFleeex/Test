@@ -258,6 +258,61 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
     FX.plank = plank; FX.plankCrumbs = crumbs;
   }
 
+  // ---------------------------------------------------------------- 1b. V2 DRILL MACRO (REGIE_V2 Test 2): cut-open wood section, the shell bores
+  //  a bright curved tunnel that grows right behind it. Standalone macro stage (hidden outside 348..405). Block top = board surface (y 0),
+  //  cut face = z 0 (toward +Z / the lens). .userData.set(f) ; .userData.headAt(f) -> world head pos ; .userData.entry (world)
+  {
+    const AT = V(36, 2.6, 58), RT = 0.075, BW_ = 3.2, BH = 1.8, BD = 0.7;
+    const g = new THREE.Group(); g.name = "drill"; g.position.copy(AT); g.visible = false; scene.add(g);
+    const faceM = new THREE.MeshStandardMaterial({ map: rep(woodTex(17, "#d8a868", false, 2), 2.4, 1.4), color: "#fff0dc", roughness: 0.82 });
+    const topM = new THREE.MeshStandardMaterial({ map: rep(woodTex(18, "#a9743e", true, 2), 3, 0.7), color: "#e2c6a0", roughness: 0.76 });
+    const blk = mesh(g, new THREE.BoxGeometry(BW_, BH, BD), [faceM, faceM, topM, faceM, faceM, faceM], 0, -BH / 2, -BD / 2); blk.renderOrder = 0;
+    mesh(g, new THREE.PlaneGeometry(12, 6), new THREE.MeshStandardMaterial({ color: "#7a6046", roughness: 0.9 }), 0, 0.6, -3.2).castShadow = false;   // soft workshop backdrop behind the board top (DOF)
+    const pts = [[-0.36, 0.06], [-0.34, -0.1], [-0.24, -0.26], [-0.06, -0.34], [0.14, -0.33], [0.3, -0.24], [0.42, -0.1]].map(([x, y]) => V(x, y, 0));
+    const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
+    // half-pipe groove (opening toward +Z), drawn over the cut face (AlwaysDepth + writes its own depth -> the head sits IN it)
+    const NS = 90, NA = 14, pos = [], nor = [], col = [], idx = [], T = V(), Nn = V(), Z = V(0, 0, 1), q = V();
+    for (let i = 0; i <= NS; i++) { const u = i / NS; curve.getPointAt(u, q); curve.getTangentAt(u, T); Nn.set(-T.y, T.x, 0).normalize();
+      for (let j = 0; j <= NA; j++) { const a = (j / NA) * PI, c = Math.cos(a), sn = Math.sin(a);
+        pos.push(q.x + RT * c * Nn.x, q.y + RT * c * Nn.y, -RT * sn); nor.push(-c * Nn.x, -c * Nn.y, sn);
+        const rim = 1 - Math.pow(sn, 0.6), k = 0.78 + 0.3 * sn; col.push(k * (1 - 0.35 * rim), k * (0.96 - 0.38 * rim), k * (0.88 - 0.4 * rim)); } }
+    for (let i = 0; i < NS; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); tg.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    tg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); tg.setIndex(idx);
+    const tunM = new THREE.MeshStandardMaterial({ color: "#fff4e0", vertexColors: true, roughness: 0.6, emissive: "#c8ab80", emissiveIntensity: 0.8, side: THREE.DoubleSide, depthFunc: THREE.AlwaysDepth });
+    const tun = mesh(g, tg, tunM); tun.renderOrder = 1; tun.castShadow = false;
+    // dark rim lines along both groove edges (cut wood edge) - grow with the tunnel
+    const rimG = (sgn) => { const P2 = []; for (let i = 0; i <= NS; i++) { const u = i / NS; curve.getPointAt(u, q); curve.getTangentAt(u, T); Nn.set(-T.y, T.x, 0).normalize(); P2.push([q.x + sgn * RT * 1.04 * Nn.x, q.y + sgn * RT * 1.04 * Nn.y, 0.002]); }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P2.map((v) => V(...v))), NS, 0.006, 5, false); };
+    const rimM = new THREE.MeshStandardMaterial({ color: "#5a3a1e", roughness: 0.9 });
+    const rims = [1, -1].map((sg) => { const m = mesh(g, rimG(sg), rimM); m.renderOrder = 2; m.castShadow = false; return m; });
+    // entry hole on the board surface (top) - the SAME hole the carpenter shows later (bright ring)
+    const entry = mesh(g, new THREE.CircleGeometry(RT * 0.95, 24, 0, PI), new THREE.MeshStandardMaterial({ color: "#1e130a", roughness: 0.95 }), pts[0].x, 0.002, 0, -PI / 2, 0, 0); entry.rotation.z = PI; entry.castShadow = false;
+    const entryRing = mesh(g, new THREE.RingGeometry(RT * 0.95, RT * 1.25, 24, 1, 0, PI), new THREE.MeshStandardMaterial({ color: "#efe0c2", roughness: 0.9 }), pts[0].x, 0.0025, 0, -PI / 2, 0, 0); entryRing.rotation.z = PI; entryRing.castShadow = false;
+    const wM = new THREE.MeshStandardMaterial({ color: "#d9b0a6", roughness: 0.38, emissive: "#5a2a26", emissiveIntensity: 0.18 });
+    const RH = 0.068, head = wormHead(RH, TX.ridge, wM); g.add(head); head.traverse((o) => { if (o.isMesh) o.renderOrder = 3; });
+    const segs = []; for (let i = 0; i < 16; i++) { const m = mesh(g, new THREE.SphereGeometry(0.044 * (1 - i * 0.012), 14, 10), wM); m.renderOrder = 3; segs.push(m); }
+    const chips = crumbIM(g, 30, 71, WOODCOL); chips.renderOrder = 3;
+    const CH = []; { const r = P.rng(72); for (let i = 0; i < 30; i++) CH.push({ t0: 352 + i * 1.7 + r() * 1.5, v: V(r.s(0.006), 0.006 + r() * 0.008, 0.008 + r() * 0.01), s: 0.008 + r() * 0.01, rot: [r() * 6, r() * 6, r() * 6] }); }
+    const L = curve.getLength(), S0 = (RH * 1.2) / L;
+    const sAt = (f) => S0 + (1 - S0) * sm(358, 402, f) * 0.92 + 0.06 * lin(352, 358, f) * 0;   // progress along the tunnel (head)
+    const loc = (u, out) => curve.getPointAt(cl(u), out);
+    g.userData.set = (f) => {
+      g.visible = f >= 346 && f < 406; if (!g.visible) return;
+      const sH = f < 358 ? S0 * lin(350, 358, f) : sAt(f), grow = cl(sH - RH * 0.6 / L);
+      const n = Math.floor(grow * NS); tg.setDrawRange(0, n * NA * 6); rims.forEach((m) => m.geometry.setDrawRange(0, n * 5 * 6));
+      loc(sH, q); curve.getTangentAt(cl(sH), T); head.position.set(q.x, q.y, -RT * 0.25);
+      head.quaternion.setFromUnitVectors(V(1, 0, 0), T); head.userData.open(0.34 * (0.5 + 0.5 * Math.sin(f * 2 * PI / 9)));
+      segs.forEach((m, i) => { const u = sH - (RH * 1.5 + i * 0.042) / L; m.visible = u > -0.02; loc(Math.max(0, u), q); const w = Math.sin(f * 0.33 - i * 0.75);
+        m.position.set(q.x, q.y + (u < 0 ? -u * L : 0), -RT * 0.35); m.scale.set(1.2 - 0.08 * w, 1 + 0.09 * w, 1 + 0.09 * w); });
+      let c = 0; loc(sH, q); for (const k of CH) { const t = f - k.t0; if (t < 0 || t > 26) continue; ballistic(_p, V(q.x, q.y, 0.01), V(k.v.x - T.x * 0.004, k.v.y, k.v.z), 0.003, t, -9); _e.set(...k.rot); _q.setFromEuler(_e); _m4.compose(_p, _q, _s.setScalar(k.s)); chips.setMatrixAt(c++, _m4); }
+      chips.count = c; chips.instanceMatrix.needsUpdate = true;
+    };
+    g.userData.headAt = (f) => { const sH = f < 358 ? S0 * lin(350, 358, f) : sAt(f); loc(sH, q); return [AT.x + q.x, AT.y + q.y, AT.z]; };
+    g.userData.entry = [AT.x + pts[0].x, AT.y, AT.z];
+    FX.drill = g;
+  }
+
   // ---------------------------------------------------------------- 2. COUNTERMEASURES (tar, whale oil, hair, sacrificial board)
   {
     const counters = new THREE.Group(); counters.name = "counters"; counters.visible = false; scene.add(counters);
@@ -336,6 +391,108 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
     FX.counters = counters;
   }
 
+  // ---------------------------------------------------------------- 2b. V2 REMEDY BENCH (REGIE_V2): ONE board on a trestle, each remedy has its own motion
+  //  tar = brushed on (left -> right), whale oil = poured from a jug (puddle grows), hair = mat dropped + pressed, spare skin = thin plank slid on + 3 nails,
+  //  worm bores up through all of it, then the board is lowered into the water trough in front. set(f) 470..622 ; gripAt(f) -> {A, B} world hand targets
+  {
+    const RB = V(-45.0, 0, 53.55), TOP = 0.84, BL = 0.9, BD = 0.5;
+    const g = new THREE.Group(); g.name = "remedy"; g.position.copy(RB); g.visible = false; scene.add(g);
+    const brd = new THREE.Group(); g.add(brd);     // everything that rides on the board (lowered at the end)
+    const woodM = new THREE.MeshStandardMaterial({ map: rep(woodTex(25, "#d0a068", false, 2), 1.2, 0.8), roughness: 0.78 });
+    const trM = P.M("#6e4a2c", 0.85);
+    for (const sx of [-1, 1]) { mesh(g, P.rbox(0.08, 0.76, 0.5, 0.015), trM, sx * 0.34, 0.38, 0); mesh(g, P.rbox(0.08, 0.06, 0.62, 0.015), trM, sx * 0.34, 0.03, 0); }
+    mesh(g, P.rbox(0.76, 0.05, 0.08, 0.015), trM, 0, 0.62, 0);
+    mesh(brd, P.rbox(BL, 0.06, BD, 0.012), woodM, 0, TOP - 0.03, 0);
+    // tar layer (scaled from the left edge) + brush
+    const tarM2 = new THREE.MeshStandardMaterial({ color: "#2a1608", roughness: 0.62, metalness: 0.0, envMapIntensity: 0.1, emissive: "#1c0c04", emissiveIntensity: 0.6 });
+    const tarL = mesh(brd, P.rbox(BL - 0.02, 0.012, BD - 0.02, 0.004), tarM2, 0, TOP + 0.005, 0); tarL.castShadow = false;
+    const brush = new THREE.Group(); g.add(brush);
+    mesh(brush, P.rbox(0.16, 0.045, 0.06, 0.01), P.M("#7a5a36", 0.8), 0, 0.03, 0); mesh(brush, P.rbox(0.15, 0.035, 0.05, 0.008), tarM2, 0, -0.005, 0);
+    mesh(brush, new THREE.CylinderGeometry(0.014, 0.016, 0.26, 8), P.M("#b08654", 0.8), 0.0, 0.17, -0.05, 0.35, 0, 0);
+    // whale oil: jug + stream + puddle (irregular golden sheen on the tar)
+    const oilM2 = new THREE.MeshPhysicalMaterial({ color: "#e8c35c", roughness: 0.04, metalness: 0.05, iridescence: 0.6, iridescenceIOR: 1.35, envMapIntensity: 1.5, emissive: "#6a4a10", emissiveIntensity: 0.25 });
+    const pud = new THREE.Group(); pud.position.set(0.02, TOP + 0.014, 0.02); brd.add(pud);
+    { const sh = new THREE.Shape(); const n = 28; for (let j = 0; j <= n; j++) { const a = (j / n) * PI * 2, r = 1 + 0.18 * Math.sin(3 * a + 0.4) + 0.1 * Math.sin(5 * a + 1.3); const x = Math.cos(a) * r, y = Math.sin(a) * r; j ? sh.lineTo(x, y) : sh.moveTo(x, y); }
+      mesh(pud, new THREE.ShapeGeometry(sh), oilM2, 0, 0, 0, -PI / 2).castShadow = false; }
+    const jug = new THREE.Group(); g.add(jug);
+    { const jp = [[0.0, 0], [0.07, 0.01], [0.085, 0.08], [0.06, 0.16], [0.045, 0.2], [0.055, 0.22]].map(([x, y]) => V(x, y));
+      mesh(jug, new THREE.LatheGeometry(jp, 18), P.M("#c8b49a", 0.45), 0, -0.1, 0); mesh(jug, new THREE.TorusGeometry(0.045, 0.01, 6, 16, PI), P.M("#c8b49a", 0.45), -0.08, 0.0, 0, 0, 0, PI / 2); }
+    const stream = mesh(g, new THREE.CylinderGeometry(0.008, 0.012, 1, 8), oilM2, 0, 0, 0); stream.castShadow = false;
+    // hair mat (instanced fibres in a flat pad)
+    const hairG = new THREE.Group(); brd.add(hairG);
+    { const curve = new THREE.CatmullRomCurve3([V(-0.12, 0, 0), V(-0.04, 0.012, 0.025), V(0.05, 0.006, -0.02), V(0.12, 0.016, 0.015)]);
+      const fib = new THREE.TubeGeometry(curve, 8, 0.005, 4, false), N = 420, r = P.rng(91);
+      const im = new THREE.InstancedMesh(fib, new THREE.MeshStandardMaterial({ roughness: 0.75 }), N); im.castShadow = im.receiveShadow = true;
+      for (let i = 0; i < N; i++) { const p = V(r.s(0.34), 0.004 + r() * 0.03, r.s(0.19)); _e.set(r.s(0.25), r() * PI * 2, r.s(0.25)); _q.setFromEuler(_e); const sc = 0.7 + r() * 0.7; _m4.compose(p, _q, _s.set(sc, 1, sc)); im.setMatrixAt(i, _m4);
+        im.setColorAt(i, new THREE.Color(r.pick(["#b89b6a", "#8a6a42", "#d2bd8c", "#a5845a", "#6e5032"])).multiplyScalar(0.85 + r() * 0.3)); }
+      hairG.add(im); }
+    // spare skin of wood + nails + hammer
+    const skinM = new THREE.MeshStandardMaterial({ map: rep(woodTex(27, "#e0b47a", false, 2), 1.2, 0.6), roughness: 0.8 });
+    const NH = 12, skinGeo = [];
+    for (let k = 0; k < NH; k++) { const sh = new THREE.Shape(); sh.moveTo(-0.47, -0.26); sh.lineTo(0.47, -0.26); sh.lineTo(0.47, 0.26); sh.lineTo(-0.47, 0.26); sh.closePath();
+      if (k > 0) { const R = 0.07 * Math.pow(k / (NH - 1), 0.8), h = new THREE.Path(); const n = 22; for (let j = 0; j < n; j++) { const a = -(j / n) * PI * 2, rr = R * (1 + 0.15 * Math.sin(3 * a + 0.7) + 0.08 * (hsh(j * 7 + k) - 0.5)); const x = 0.08 + Math.cos(a) * rr, y = 0.02 + Math.sin(a) * rr; j ? h.lineTo(x, y) : h.moveTo(x, y); } sh.holes.push(h); }
+      const eg = new THREE.ExtrudeGeometry(sh, { depth: 0.028, bevelEnabled: false, curveSegments: 4 }); eg.rotateX(-PI / 2); skinGeo.push(eg); }
+    const skin = mesh(brd, skinGeo[0], [skinM, new THREE.MeshStandardMaterial({ color: "#f0d2a2", roughness: 0.9 })], 0, TOP + 0.05, 0);
+    const nails = [-0.36, 0.0, 0.36].map((x) => { const n = new THREE.Group(); n.position.set(x, TOP + 0.08, -0.17); brd.add(n); mesh(n, new THREE.CylinderGeometry(0.018, 0.018, 0.008, 10), nailM, 0, 0.004, 0); mesh(n, new THREE.CylinderGeometry(0.005, 0.005, 0.12, 6), nailM, 0, -0.06, 0); return n; });
+    const hammer = new THREE.Group(); g.add(hammer);
+    mesh(hammer, new THREE.CylinderGeometry(0.014, 0.016, 0.3, 8), P.M("#a57a4a", 0.8), 0, 0.15, 0); mesh(hammer, P.rbox(0.12, 0.045, 0.045, 0.01), P.M("#3a3a3e", 0.4, 0.8), 0, 0.3, 0);
+    // worm bores up through the skin (head pops out of the hole) + crumbs
+    const wM2 = new THREE.MeshStandardMaterial({ color: "#d9b0a6", roughness: 0.38, emissive: "#5a2a26", emissiveIntensity: 0.18 });
+    const wHead = wormHead(0.1, TX.ridge, wM2); wHead.rotation.z = PI / 2; brd.add(wHead);
+    const wCr = crumbIM(brd, 26, 93, ["#e3bf8a", "#d4a66a", "#f0d4a4", "#b88a52", "#140d08"]);
+    const WC = []; { const r = P.rng(94); for (let i = 0; i < 26; i++) WC.push({ t0: 595 + i * 0.6 + r() * 2, v: V(r.s(0.007), 0.008 + r() * 0.01, r.s(0.007)), s: 0.009 + r() * 0.01, rot: [r() * 6, r() * 6, r() * 6] }); }
+    // water trough in front (foreground + where the board goes at the end)
+    const tro = new THREE.Group(); tro.position.set(0, 0, 0.78); g.add(tro);
+    const tw = P.M("#5e3e24", 0.85); mesh(tro, P.rbox(1.25, 0.06, 0.62, 0.015), tw, 0, 0.03, 0);
+    for (const [x, z, w, d] of [[0, 0.29, 1.25, 0.05], [0, -0.29, 1.25, 0.05], [0.6, 0, 0.05, 0.62], [-0.6, 0, 0.05, 0.62]]) mesh(tro, P.rbox(w, 0.42, d, 0.012), tw, x, 0.21, z);
+    const twM = new THREE.MeshStandardMaterial({ color: "#4f9cc0", roughness: 0.08, envMapIntensity: 1.0, transparent: true, opacity: 0.72, depthWrite: false });
+    const twS = mesh(tro, new THREE.PlaneGeometry(1.15, 0.54, 1, 1), twM, 0, 0.36, 0, -PI / 2); twS.castShadow = false;
+    const ring = mesh(tro, new THREE.RingGeometry(0.2, 0.24, 32), new THREE.MeshBasicMaterial({ color: "#eaf6ff", transparent: true, opacity: 0 }), 0, 0.365, 0, -PI / 2); ring.castShadow = false;
+    const K = { tar: [488, 507], oil: [511, 527], hair: [531, 537], press: [540, 549], skin: [556, 566], nails: [572, 579, 586], hole: [595, 606], pop: [604, 613], lower: [612, 621] };
+    const brushAt = (f) => { const u = lin(K.tar[0], K.tar[1], f); return V(-0.42 + 0.84 * u, TOP + 0.04 + 0.02 * Math.abs(Math.sin(f * 0.9)), 0.14 * Math.sin(f * 0.75)); };
+    const jugAt = (f) => V(0.05, TOP + 0.42, -0.06);
+    const hamAt = (f) => { let up = 1; for (const t of K.nails) { const d = f - t; if (d > -5 && d < 2) up = Math.min(up, d < 0 ? (-d) / 5 : d / 2); } const n = f < 575 ? 0 : f < 582 ? 1 : 2; return { pos: V([-0.36, 0.0, 0.36][n] + 0.05, TOP + 0.1 + 0.22 * up, -0.17), up }; };
+    const lowerAt = (f) => { const u = sm(K.lower[0], K.lower[1], f); return V(0, -0.74 * u, 0.78 * u); };
+    g.userData.set = (f) => {
+      g.visible = f >= 470 && f < 622; if (!g.visible) return;
+      const L = lowerAt(f); brd.position.copy(L); brd.rotation.x = 0.25 * sm(K.lower[0], K.lower[0] + 5, f) * (1 - sm(K.lower[1] - 3, K.lower[1], f));
+      // tar
+      const ct = lin(K.tar[0], K.tar[1], f); tarL.visible = ct > 0.001; tarL.scale.set(Math.max(1e-4, ct), 1, 1); tarL.position.x = -(BL - 0.02) / 2 * (1 - ct);
+      brush.visible = f >= K.tar[0] - 4 && f < K.tar[1] + 4; if (brush.visible) { const b = brushAt(f); brush.position.copy(b); brush.rotation.set(0, 0, -0.25 + 0.1 * Math.sin(f * 0.75)); }
+      // oil
+      jug.visible = f >= K.oil[0] - 5 && f < K.oil[1] + 3; const pour = sm(K.oil[0] - 4, K.oil[0], f) * (1 - sm(K.oil[1] - 3, K.oil[1] + 2, f));
+      jug.position.copy(jugAt(f)); jug.rotation.set(0, 0, -1.5 * pour);
+      stream.visible = pour > 0.4 && f < K.oil[1]; if (stream.visible) { const top = TOP + 0.42 - 0.07, bot = TOP + 0.02; stream.position.set(-0.03, (top + bot) / 2, -0.06); stream.scale.set(1, top - bot, 1); }
+      const po = sm(K.oil[0], K.oil[1], f); pud.visible = po > 0.01; pud.scale.setScalar(Math.max(1e-4, 0.24 * po));
+      // hair: drop + squash + press
+      const dh = sm(K.hair[0], K.hair[1], f), land = f - K.hair[1]; hairG.visible = f >= K.hair[0];
+      const sq = land > 0 ? 0.35 * Math.exp(-land / 3) * Math.cos(land * 0.8) : 0, pr = sm(K.press[0], K.press[0] + 3, f) * (1 - 0.4 * sm(K.press[1] - 3, K.press[1], f)) + 0.4 * sm(K.skin[1] - 2, K.skin[1], f);
+      hairG.position.set(0, TOP + 0.02 + 0.5 * (1 - dh * dh), 0); hairG.scale.set(1 + 0.12 * Math.max(0, sq), Math.max(0.3, 1 - Math.max(0, sq) - 0.45 * pr), 1);
+      // skin plank slides in from the right, nails go in on the taps
+      const ss = sm(K.skin[0], K.skin[1], f); skin.visible = f >= K.skin[0]; skin.position.set(1.1 * (1 - ss), TOP + 0.05 + 0.06 * Math.sin(PI * ss), 0);
+      K.nails.forEach((t, i) => { const n = nails[i]; n.visible = f >= t - 6; n.position.y = TOP + 0.078 + (f < t ? 0.07 : 0); });
+      const H = hamAt(f); hammer.visible = f >= K.nails[0] - 8 && f < K.nails[2] + 6; if (hammer.visible) { hammer.position.copy(H.pos).add(V(0.05, 0, 0)); hammer.rotation.set(0, 0, 0.9 + 0.7 * H.up); }
+      // worm
+      const hk = lin(K.hole[0], K.hole[1], f); skin.geometry = skinGeo[Math.round(hk * (NH - 1))];
+      const pp = sm(K.pop[0], K.pop[1], f); wHead.visible = f >= K.pop[0] - 1; wHead.position.set(0.08, TOP + 0.02 + 0.2 * pp, 0.02); wHead.userData.open(f < K.pop[1] + 6 ? 0.3 * (0.5 + 0.5 * Math.sin(f * 2 * PI / 7)) : 0.12);
+      let n = 0; for (const c of WC) { const t = f - c.t0; if (t < 0) continue; ballistic(_p, V(0.08, TOP + 0.08, 0.02), c.v, 0.01, t, TOP + 0.075); _e.set(...c.rot); _q.setFromEuler(_e); _m4.compose(_p, _q, _s.setScalar(c.s)); wCr.setMatrixAt(n++, _m4); }
+      wCr.count = n; wCr.instanceMatrix.needsUpdate = true;
+      // splash ring when the board meets the trough water
+      const rk = f - (K.lower[0] + 6); ring.material.opacity = rk > 0 ? 0.7 * Math.exp(-rk / 5) : 0; ring.scale.setScalar(1 + Math.max(0, rk) * 0.18);
+    };
+    const W2 = (v) => [RB.x + v.x, RB.y + v.y, RB.z + v.z];
+    g.userData.gripAt = (f) => {   // world hand targets for the carpenter (handA = right, handB = left) or null
+      if (f >= K.tar[0] - 3 && f < K.tar[1] + 3) { const b = brushAt(f); return { A: W2(V(b.x + 0.02, b.y + 0.27, b.z - 0.08)) }; }
+      if (f >= K.oil[0] - 5 && f < K.oil[1] + 3) { const j = jugAt(f); return { A: W2(V(j.x - 0.09, j.y + 0.02, j.z)) }; }
+      if (f >= K.press[0] - 2 && f < K.press[1] + 2) { const y = TOP + 0.06; return { A: W2(V(0.18, y, -0.02)), B: W2(V(-0.18, y, -0.02)) }; }
+      if (f >= K.nails[0] - 8 && f < K.nails[2] + 6) { const H = hamAt(f); return { A: W2(V(H.pos.x + 0.05, H.pos.y + 0.02, H.pos.z)) }; }
+      if (f >= K.lower[0] - 2) { const L = lowerAt(f); return { A: W2(V(0.44 + L.x, TOP + L.y, L.z - 0.1)), B: W2(V(-0.44 + L.x, TOP + L.y, L.z - 0.1)) }; }
+      return null; };
+    g.userData.RB = [RB.x, RB.y, RB.z]; g.userData.TOP = TOP;
+    P.shadowAll(g); twS.castShadow = false; ring.castShadow = false;
+    FX.remedy = g;
+  }
+
   // ---------------------------------------------------------------- 3. FILM PLATE (macro) + barnacle larva
   {
     const fp = new THREE.Group(); fp.name = "filmPlate"; fp.position.set(SPOT.macroStage[0], 0, SPOT.macroStage[1]); fp.visible = false; scene.add(fp);
@@ -378,13 +535,17 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
     for (let i = 0; i < 6; i++) { const piv = new THREE.Group(); piv.position.set(0.03 - (i >> 1) * 0.022, -0.03, (i % 2 ? 1 : -1) * 0.012); LB.add(piv);
       const lg = mesh(piv, new THREE.CylinderGeometry(0.0035, 0.002, 0.05, 5), legM, 0, -0.022, 0); lg.castShadow = false; legs.push(piv); }
     for (const s of [-1, 1]) { const a = mesh(LB, new THREE.CylinderGeometry(0.003, 0.002, 0.045, 5), legM, 0.078, -0.02, s * 0.012, 0, 0, 0.9); a.castShadow = false; }
+    larva.scale.setScalar(1.5);   // V2 (REGIE_V2 surface): a LARGER animal that tries to settle and is carried away
+    // V2: fine light rim on the surface layer (the film catches the light along the plate edge)
+    const rimM = new THREE.MeshBasicMaterial({ color: "#f2fff4", transparent: true, opacity: 0.0, depthWrite: false });
+    for (const [cx, y0, y1, w, dz] of plates) for (const yy of [y0 + 0.006, y1 - 0.006]) { const m = mesh(fp, new THREE.PlaneGeometry(w - 0.02, 0.006), rimM, cx, yy, ZB + PT + dz + 0.0032); m.castShadow = false; m.renderOrder = 3; }
     const LP = (f) => {   // larva pose in plate-local space: [x, y, z, roll, legSpeed]
       const t0 = 1190, tL = 1214, tS = 1225, tE = 1245;
       if (f < tL) { const u = eo(lin(t0 - 6, tL, f)); return [lerp(-1.05, -0.12, u) + 0.02 * Math.sin(f * 0.21), lerp(0.86, EDGE + 0.1, u) + 0.025 * Math.sin(f * 0.17), lerp(0.45, zFilm + 0.04, u), 0.15 * Math.sin(f * 0.13), 1]; }
       if (f < tS) { const u = lin(tL, tS, f); return [-0.12 + 0.01 * Math.sin(u * 9), EDGE + 0.1 - 0.012 * u, zFilm + 0.04 - 0.004 * Math.sin(u * PI), 0.05 * Math.sin(u * 14), 0.4]; }
       const u = lin(tS, tE + 8, f), k = ei(u); return [-0.12 + 0.6 * k, EDGE + 0.088 - 0.42 * k, zFilm + 0.04 + 0.45 * ei(lin(tE - 4, tE + 8, f)), -1.6 * k, 1.6]; };
     fp.userData.set = (f) => {
-      fp.visible = f >= 1100 && f < 1252; if (!fp.visible) return;
+      fp.visible = f >= 1100 && f < 1252; if (!fp.visible) return; rimM.opacity = 0.75 * sm(1112, 1130, f);
       for (const F of flakes) { const t = f - F.t0, m = F.m; m.visible = t > -24 && t < 46; if (!m.visible) continue;
         const sc = F.s * (t > 34 ? pop(1 - lin(34, 46, t)) : 1);
         if (t < 0) { m.geometry = flakeGeos[0]; m.position.set(F.x, F.y + F.s * 0.5, zFilm); m.rotation.set(0, 0, F.rz); m.scale.setScalar(F.s); continue; }
@@ -422,7 +583,7 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
     const noteT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#f7df4a"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(200,160,20,0.35)"; g.fillRect(0, 0, w, 40);
       g.strokeStyle = "rgba(40,40,70,0.75)"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(50, 110); g.bezierCurveTo(90, 90, 120, 130, 160, 105); g.moveTo(50, 160); g.bezierCurveTo(100, 150, 150, 175, 200, 150); g.moveTo(50, 205); g.lineTo(130, 200); g.stroke(); });
     const noteM = new THREE.MeshStandardMaterial({ map: noteT, roughness: 0.85, side: THREE.DoubleSide });
-    const NS = 1.0, noteGeos = [0, 0.5, 1].map((c) => { const g = new THREE.PlaneGeometry(NS, NS, 8, 8); const p = g.attributes.position;
+    const NS = 1.45, noteGeos = [0, 0.5, 1].map((c) => { const g = new THREE.PlaneGeometry(NS, NS, 8, 8); const p = g.attributes.position;
       for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const s = cl((0.1 - y) / 0.6) * cl((x + 0.6) / 1.1); p.setZ(i, c * 0.25 * s * s); } g.translate(0, -NS / 2, 0); g.computeVertexNormals(); return g; });
     const note = new THREE.Group(); soap.add(note); const noteMesh = mesh(note, noteGeos[0], noteM); noteMesh.castShadow = true;
     const ZF = SD / 2 + 0.006, N0 = V(-1.3, 1.95, ZF);
@@ -513,8 +674,9 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
       gv.visible = f >= 1318 && f < 1470; if (!gv.visible) return;
       const o = sm(HERO.galvOpen[0], HERO.galvOpen[1], f); front.visible = o < 0.999; front.position.set(-2.7 * o, 0.12 * Math.sin(PI * o), 0.3 * o); front.rotation.y = -0.25 * o;
       const e = eatAt(f);
-      for (const S of slices) { const th = 1 - e * (0.22 + 0.5 * S.prox) * (0.65 + 0.7 * S.n); const r = RB * Math.max(0.18, th); S.m.scale.set(slW * 1.02, r, r * (0.9 + 0.2 * S.n2 * e));
-        S.m.position.y = AX + e * 0.006 * (S.n - 0.5); S.m.material.color.copy(ironC).lerp(rustC, cl(e * (0.4 + 0.6 * S.prox) * 1.3)); S.m.material.roughness = 0.45 + 0.5 * e; }
+      const nk = sm(1436, 1449, f);   // V2 (REGIE_V2): on "iron gets eaten" a clear NOTCH bites into the top of the shank next to the copper; copper edge stays
+      slices.forEach((S, i) => { const th = 1 - e * (0.22 + 0.5 * S.prox) * (0.65 + 0.7 * S.n); const r = RB * Math.max(0.18, th); const d = nk * ([0, 0, 0, 0, 0.3, 0.62, 0.85, 0.85, 0.5, 0][i] || 0); S.m.scale.set(slW * 1.02, r * (1 - d), r * (0.9 + 0.2 * S.n2 * e));
+        S.m.position.y = AX + e * 0.006 * (S.n - 0.5) - r * d; S.m.material.color.copy(ironC).lerp(rustC, cl(e * (0.4 + 0.6 * S.prox) * 1.3)); S.m.material.roughness = 0.45 + 0.5 * e; });
       hd.scale.set(HT * (1 - 0.42 * e), HRR * (1 - 0.3 * e), HRR * (1 - 0.3 * e)); hd.position.x = XP + HT * (1 - 0.42 * e) / 2; headM.color.copy(ironC).lerp(rustC, cl(e * 1.2)); headM.roughness = 0.45 + 0.5 * e;
       for (const p of pits) { const k = cl((e - p.userData.k * 0.7) * 3); p.visible = k > 0.01; p.scale.set(p.userData.s * 0.5 * k, p.userData.s * k, p.userData.s * k); p.position.x = XP + HT * (1 - 0.42 * e) + 0.001; const rr = Math.hypot(p.position.y - AX, p.position.z); if (rr > HRR * (1 - 0.3 * e) * 0.85) p.visible = false; }
       for (const m of plumes) { const g0 = lin(HERO.ironEat[0][0] + m.userData.d * 3, HERO.ironEat[1][1] + 6, f); m.visible = g0 > 0; m.scale.set((m.userData.d ? -1 : 1) * (0.7 + 0.5 * g0), pop(0.08 + 0.5 * eo(g0)), 1); m.material.opacity = 0.9 * Math.min(1, g0 * 2.5); }
@@ -586,6 +748,12 @@ export function makeCopperFX(scene, overlay, { renderer } = {}) {
       if (f >= bf) for (const c of BC) { const t = f - c.t0; if (t < 0) continue; const v = nrm.clone().multiplyScalar(c.out).add(c.lat); ballistic(_p, o, v, 0.008, t, groundY); _e.set(c.rot[0] + Math.min(t, 20) * 0.2, c.rot[1], c.rot[2]); _q.setFromEuler(_e); _m4.compose(_p, _q, _s.setScalar(c.s)); cIM.setMatrixAt(n++, _m4); }
       cIM.count = n; cIM.instanceMatrix.needsUpdate = true;
     };
+    // V2 (REGIE_V2 return): the FIRST rust crumb drops off the still-flush head (949-957) - Jack's eyes follow it, then go up to the bolt
+    const fc1 = mesh(scene, new THREE.IcosahedronGeometry(0.06, 0), new THREE.MeshStandardMaterial({ color: "#5a2410", roughness: 0.85, emissive: "#3a1406", emissiveIntensity: 0.4 }), 0, 0, 0); fc1.visible = false; fc1.castShadow = true;
+    const fcAt = (f, gY) => { bl.updateWorldMatrix(true, false); const o = bl.localToWorld(V(0.03, -0.1, 0.13)), t = Math.max(0, f - 946);
+      const y = Math.max(gY + 0.03, o.y - 0.5 * 0.012 * t * t); return V(o.x + 0.004 * t, y, o.z + 0.006 * t); };
+    bl.userData.firstCrumbAt = (f, gY = 0.05) => fcAt(f, gY);
+    const set0 = bl.userData.set; bl.userData.set = (f, o = {}) => { set0(f, o); fc1.visible = f >= 944 && f < 1030; if (fc1.visible) { fc1.position.copy(fcAt(f, o.groundY ?? 0.05)); fc1.rotation.set(f * 0.3, f * 0.2, 0); } };
     bl.userData.head = boltG; bl.userData.intact = ok; bl.userData.intactLocal = [0.5, 0.02, 0.03]; P.shadowAll(bl); stain.castShadow = false; hole.castShadow = false;
     FX.bolt = bl; FX.boltCrumbs = crumbs;
   }

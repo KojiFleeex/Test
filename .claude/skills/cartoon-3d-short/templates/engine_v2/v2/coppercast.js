@@ -197,7 +197,7 @@ function dress(p, L) {
 function makeProps(scene) {
   const g = (f) => { const o = f(); o.visible = false; PR.shadowAll(o); scene.add(o); return o; };
   const wood = M("#9a6a3e", 0.75), dark = M("#2a2420", 0.6), iron = M("#5a5c62", 0.45, 0.8), rust = M("#6b3a22", 0.85, 0.2), rust2 = M("#8a4a22", 0.9, 0.1);
-  const copper = M("#d9783a", 0.3, 0.85), brass = M("#d8a640", 0.28, 0.9);
+  const copper = M("#de7c3a", 0.3, 0.95), brass = M("#d8a640", 0.28, 0.9);
   const ink = (o, s = 1.08) => { const i = new THREE.Mesh(o.geometry, INKM); i.scale.setScalar(s); o.add(i); return o; };
   // hammer: grip at the origin, handle +Y (0.34), head along local Z, striking face at +Z (0.07)
   const hammer = () => { const o = new THREE.Group(); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.38, 8), wood); h.position.y = 0.15; o.add(ink(h, 1.15));
@@ -236,7 +236,7 @@ function makeProps(scene) {
   P.pants = g(() => { const o = new THREE.Group(); const k = 1.25;
     const w = new THREE.Mesh(PR.rbox(0.34 * k, 0.06 * k, 0.11 * k, 0.015), copper); w.position.y = -0.03 * k; o.add(ink(w, 1.06));
     const hip = new THREE.Mesh(PR.rbox(0.32 * k, 0.1 * k, 0.1 * k, 0.02), copper); hip.position.y = -0.1 * k; o.add(ink(hip, 1.06));
-    for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.075 * k, 0.065 * k, 0.24 * k, 10), copper); l.position.set(s * 0.085 * k, -0.25 * k, 0); l.rotation.z = s * 0.06; o.add(ink(l, 1.08)); }
+    for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.066 * k, 0.058 * k, 0.26 * k, 10), copper); l.position.set(s * 0.098 * k, -0.26 * k, 0); l.rotation.z = s * 0.1; o.add(ink(l, 1.08)); }   // V2: clear gap between the legs (150 px read)
     const rg = new THREE.SphereGeometry(0.011, 6, 4); for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(rg, brass); r.position.set((-0.15 + i * 0.06) * k, -0.03 * k, 0.057 * k); o.add(r); }
     return o; });
   // telescope: grip origin, tube along +Z (objective end), eyepiece at -Z
@@ -247,7 +247,17 @@ function makeProps(scene) {
     const hg = new THREE.CircleGeometry(0.022, 10), hm = new THREE.MeshBasicMaterial({ color: "#2a1a10" });
     for (let i = 0; i < Math.round(L * 9); i++) for (const zs of [1, -1]) { const h = new THREE.Mesh(hg, hm); h.position.set(-L / 2 + 0.05 + ((i + 0.5) / Math.round(L * 9)) * (L - 0.1), (hash(i * 3.1 + L) - 0.5) * 0.16, zs * 0.037); if (zs < 0) h.rotation.y = Math.PI; o.add(h); }
     return o; };
-  P.plank = g(plankG(1.0)); P.stub = g(plankG(0.3)); P.piece1 = g(plankG(0.42)); P.piece2 = g(plankG(0.28));
+  // V2: the held board gets ONE real through-hole (the tunnel exit; the carpenter peeks through it) with a bright tunnel lining
+  P.plank = g(() => { const o = plankG(1.0)(); const HX = 0.2, HY = 0.0, HR = 0.05;
+    o.children.slice().forEach((c) => { if (c.geometry?.type === "CircleGeometry" && Math.abs(c.position.x - HX) < 0.06) o.remove(c); });
+    const body = o.children[0]; const sh = new THREE.Shape(); sh.moveTo(-0.5, -0.12); sh.lineTo(0.5, -0.12); sh.lineTo(0.5, 0.12); sh.lineTo(-0.5, 0.12); sh.closePath();
+    const hp = new THREE.Path(); hp.absarc(HX, HY, HR, 0, 2 * Math.PI, true); sh.holes.push(hp);
+    const eg = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1, curveSegments: 20 }); eg.translate(0, 0, -0.035);
+    body.geometry.dispose(); body.geometry = eg; body.children.forEach((c) => { if (c.geometry) c.geometry = eg; });
+    const lin = new THREE.Mesh(new THREE.CylinderGeometry(HR * 0.99, HR * 0.99, 0.072, 20, 1, true), M("#f4e6c8", 0.7, 0, { side: THREE.BackSide, emissive: "#8a6a40", emissiveIntensity: 0.35 }));
+    lin.rotation.x = Math.PI / 2; lin.position.set(HX, HY, 0); o.add(lin);
+    for (const zs of [1, -1]) { const rg = new THREE.Mesh(new THREE.RingGeometry(HR, HR * 1.35, 24), M("#efe0c2", 0.85)); rg.position.set(HX, HY, zs * 0.0425); if (zs < 0) rg.rotation.y = Math.PI; o.add(rg); }
+    o.userData.hole = [HX, HY, HR]; return o; }); P.stub = g(plankG(0.3)); P.piece1 = g(plankG(0.42)); P.piece2 = g(plankG(0.28));
   P.pantsLine = g(() => P.pants.clone()); P.pinLine = g(() => P.pin.clone());
   return P;
 }
@@ -294,20 +304,19 @@ function buildTracks(env, tune) {
   // ------------------------------------------------------------------ JACK
   const hookLook = (ff) => kf(ff, [[-14, tune.hoistTop], [37, tune.hoistTop], [39, tune.hullLow], [41, tune.hullLow], [43, tune.hoistTop], [45, tune.hoistTop], [47, tune.hullLow]]);
   T.jack = [
-    { a: -30, b: 63, at: () => HOOK, head: [0, 43], bodyPull: 0.72, fc: 0.5, look: hookLook, lookPull: 0.2, maxOff: 0.72, prev0: "hopAir",   // HOOK (+ loop tail ff -30..0)
-      seq: [[-30, "hips", "determined"], [-14, "lookup", "curious"], [46, "whoa", "surprised"], [55, "pointDown", "curious"]],
-      faces: [[-30, "determined", { look: "cam" }], [-14, "curious", { look: "world" }], [47, "surprised", { look: "world" }], [57, "curious", { look: "cam", brow: [-0.55, 0.25] }]],
+    { a: -30, b: 66, at: () => HOOK, head: (ff) => env.pantsHead(ff), bodyPull: 0.45, fc: 0.55, look: (ff) => env.pantsLook(ff), lookPull: 0.35, maxOff: 0.72,   // HOOK (+ loop tail ff -30..0): V2 pants beside the face
+      seq: [[-30, "rest", "curious"], [26, "rest", "curious"], [47, "rest", "surprised"], [56, "rest", "curious"]],
+      faces: [[-30, "curious", { look: "cam" }], [-12, "curious", { look: "world" }], [47, "surprised", { look: "world" }], [57, "curious", { look: "cam", brow: [-0.55, 0.25] }]],
       beats: [47],
-      cust: (ff) => ({ body: { leanF: -0.13 * spr((ff - 47) / 30, 0.5),
-          nod: ff < -14 ? 0.32 * Math.max(0, Math.sin(cl((ff + 27) / 8) * Math.PI)) : 0 },   // serious nod on "pants" (1904 = ff -26)
-        sq: ff < -24 ? -0.16 * Math.exp(-(ff + 30) / 2.2) * Math.cos((ff + 30) * 0.9) : 0 }) },   // landing squash from the last hop
+      cust: (ff) => env.pantsHold(ff),
+      holds: [["handA", "pants", -30, 66]] },
     { a: 861, b: 1107, at: (ff) => kf(ff, [[878, S.beachSailor], [894, env.JB]]), fc: (ff) => (ff < 878 ? 0.75 : ff < 1052 ? 0.5 : 0.95), bodyPull: (ff) => (ff < 878 || ff >= 1052 ? 0 : 0.35),   // BEACH / BOLT / WAIT
       head: (ff) => (ff < 878 ? [env.HULLMID[0], env.HULLMID[2]] : ff < 894 ? env.JB : ff < 1026 ? [tune.boltWorld[0], tune.boltWorld[2]] : ff < 1062 ? [env.JB[0] + 0.5, env.JB[1] + 2.0] : undefined),   // 1026: turns 3/4 to the lens to show the bolt (Review Copper Nr. 1)
-      look: (ff, p) => (ff < 894 ? env.HULLMID : ff < 963 ? env.beachHandT(ff) : ff < 1020 ? tune.boltWorld : ff < 1045 ? toA(p.anchor("handA", V())) : tune.boltWorld),
+      look: (ff, p) => (ff < 894 ? env.HULLMID : ff < 950 ? env.beachHandT(ff) : ff < 957 && env.firstCrumb ? env.firstCrumb(ff) : ff < 1020 ? tune.boltWorld : ff < 1045 ? toA(p.anchor("handA", V())) : tune.boltWorld),
       seq: [[861, "hips", "proud"], [878, "walk", "happy"], [894, "idle", "content"], [945, "showFinger", "happy"], [952, "hips", "content"], [963, "rest", "curious"],
         [1020, "holdLook", "surprised"], [1052, "scratchL", "curious"]],
       faces: [[861, "proud", { look: "world" }], [870, "happy", { look: "cam" }], [880, "happy", { look: "world" }], [897, "content", { look: "world" }], [907, "content", { look: "cam" }],
-        [915, "content", { look: "world" }], [925, "smug", { look: "cam" }], [934, "content", { look: "world" }], [945, "happy", { look: "cam" }], [958, "content", { look: "cam" }],
+        [915, "content", { look: "world" }], [925, "smug", { look: "cam" }], [934, "content", { look: "world" }], [945, "happy", { look: "cam" }], [951, "curious", { look: "world" }], [957, "nervous", { look: "world", brow: [0.5, 0.5] }],
         [964, "curious", { look: "world" }], [986, "nervous", { look: "world" }], [1020, "surprised", { look: "world" }], [1030, "surprised", { look: "world" }],
         [1038, "surprised", { look: "world" }], [1046, "shocked", { look: "cam" }], [1055, "curious", { look: "cam", brow: [-0.6, 0.3] }], [1083, "curious", { look: "cam", mouth: "oh", brow: [-0.65, 0.35] }]],
       beats: [908, 927, 929, 947, 955, 1020, 1056, 1084],
@@ -316,7 +325,7 @@ function buildTracks(env, tune) {
           return [h.x - Math.cos(y) * 0.27 + Math.sin(y) * (0.02 + w), h.y + 0.24 + w, h.z + Math.sin(y) * 0.27 + Math.cos(y) * (0.02 + w)]; } };
         const show = (p) => { const h = p.anchor("head", V()), y = p.object.rotation.y, r = [Math.cos(y), 0, -Math.sin(y)], fw = [Math.sin(y), 0, Math.cos(y)]; return [h.x + r[0] * 0.34 + fw[0] * 0.12, h.y - 0.5, h.z + r[2] * 0.34 + fw[2] * 0.12]; };   // bolt beside the face, lens side
         return { reach: [k > 0 && { hand: "handA", k, target: ff < 1024 ? env.beachHandT(ff) : show }, ks > 0 && scratch].filter(Boolean), body: { leanF: 0.12 * k + (ff >= 1020 && ff < 1030 ? -0.12 * Math.sin(cl((ff - 1020) / 10) * Math.PI) : 0),
-        nod: ff >= 951 && ff < 962 ? 0.22 * Math.sin(cl((ff - 951) / 11) * Math.PI * 2) : 0 } }; },   // content double nod after "weed"
+        nod: ff >= 951 && ff < 957 ? -0.18 * sm((ff - 951) / 4) : ff >= 957 && ff < 963 ? -0.18 + 0.3 * sm((ff - 957) / 5) : 0 } }; },   // V2: head dips after the falling crumb, then tips up to the bolt
       holds: [["handA", "boltHead", 1020, 1107]] },
     { a: 1250, b: 1325, at: () => [env.JS[0], env.JS[1], TY], head: [tune.note[0], tune.note[2]], fc: (ff) => (ff < 1286 ? 0.25 : 0.55), bodyPull: (ff) => kf(ff, [[1296, 0], [1304, 0.55]]),   // SOAP (on the garden table)
       look: (ff) => env.notePos(ff),
@@ -327,15 +336,12 @@ function buildTracks(env, tune) {
         return { reach: k > 0 ? [{ hand: "handA", k, target: add3(add3(n, side, 0.13), N, 0.045) }, { hand: "handB", k, target: add3(add3(n, side, -0.13), N, 0.045) }] : [],
           body: { leanF: kf(ff, [[1274, -0.06], [1278, -0.14], [1281, -0.04], [1296, -0.06], [1302, 0]])   /* EMO determined adds +0.1 */ } }; },
       holds: [["handA", "note", 1250, 1298], ["handB", "note", 1250, 1298]] },
-    { a: 1810, b: LOOP_IN, at: (ff) => (ff < 1872 ? env.JP : env.hop(ff).xz), fc: (ff) => (ff < 1852 ? 0.35 : ff < 1866 ? 0.9 : 0),   // PANTS + hops back to the hook mark
-      head: (ff) => (ff < 1852 ? [tune.pantsClip[0], tune.pantsClip[2]] : ff < 1866 ? undefined : undefined),
-      look: () => tune.pantsClip, maxOff: 0.9,
-      seq: [[1810, "idle", "content"], [1826, "holdUp2", "proud"], [1852, "rest", "determined"], [1866, "hopCrouch", "determined"], [1872, "hopAir", "happy"]],
-      faces: [[1810, "content", { look: "cam" }], [1818, "content", { look: "world" }], [1828, "proud", { look: "cam" }], [1838, "determined", { look: "world" }],
-        [1853, "determined", { look: "cam", lid: 0.35 }], [1872, "happy", { look: "cam" }]],
-      beats: [1832, 1850],
-      cust: (ff, tt, p) => env.pantsCust(ff, tt, p),
-      holds: [["handA", "pin", 1810, 1850], ["handB", "pants", 1822, 1850]] },
+    { a: 1810, b: LOOP_IN, at: () => HOOK, head: (ff) => env.pantsHead(ff), bodyPull: 0.45, fc: 0.55, look: (ff) => env.pantsLook(ff), lookPull: 0.35, maxOff: 0.72,   // V2 END: pants beside the face -> in front of the hull -> (cut) -> start pose
+      seq: [[1810, "rest", "content"], [1871, "rest", "determined"], [1896, "rest", "proud"]],
+      faces: [[1810, "content", { look: "cam" }], [1849, "curious", { look: "world" }], [1871, "determined", { look: "world" }], [1886, "proud", { look: "cam" }]],
+      beats: [1849, 1896],
+      cust: (ff) => env.pantsHold(ff),
+      holds: [["handA", "pants", 1810, LOOP_IN]] },
   ];
   // ------------------------------------------------------------------ CAPTAIN (optional extra on the hoist quay, hook + loop tail)
   T.captain = [{ a: -30, b: 63, at: () => [-6.2, 52.6], head: [0, 43], bodyPull: 0.6, fc: 0.5, lookPull: 0.2, maxOff: 0.8, look: (ff) => (ff < 47 ? [0, 2.4, 43] : tune.hullLow),
@@ -366,14 +372,15 @@ function buildTracks(env, tune) {
         [449, "sad", { look: "world" }], [461, "sad", { look: "cam", lid: 0.5 }]],
       beats: [398, 414, 441, 462], cust: (ff, tt, p) => env.plankCust(ff, tt, p),
       holds: [["handA", "plank", 386, 441], ["handB", "plank", 386, 441], ["handA", "plank", 441, 475]] },
-    { a: 475, b: 622, at: (ff) => env.counterAt(ff), head: (ff) => env.counterHead(ff), fc: (ff) => (env.counterHop(ff) ? 0 : 0.8),   // counter: presents tar / oil / hair / skin
-      look: (ff) => env.counterLook(ff),
-      seq: [[475, "rest", "proud"], [482, "presentL", "proud"], [497, "hopAir", "happy"], [504, "presentL", "proud"], [518, "hopAir", "happy"], [525, "presentL", "proud"],
-        [538, "hopAir", "happy"], [554, "presentL", "proud"], [566, "rest", "content"], [590, "hips", "content"], [612, "whoa", "shocked"]],
-      faces: [[475, "proud", { look: "cam" }], [484, "happy", { look: "world" }], [492, "proud", { look: "cam" }], [505, "happy", { look: "world" }], [513, "proud", { look: "cam" }],
-        [526, "curious", { look: "world" }], [533, "cocky", { look: "cam" }], [556, "proud", { look: "world" }], [567, "content", { look: "world" }], [590, "content", { look: "cam", lid: 0.72 }],
-        [603, "smug", { look: "world" }], [606, "smug", { look: "cam" }], [612, "shocked", { look: "world" }]],
-      beats: [486, 507, 528, 559, 572, 578, 584, 612], cust: (ff, tt, p) => env.counterCust(ff, tt, p) },
+    { a: 475, b: 622, at: () => [-44.8, 52.88], head: [-44.95, 56.0], fc: 0.55, bodyPull: 0.5, look: (ff) => (ff >= 596 && ff < 612 ? [-44.92, 0.98, 53.57] : [-45.0, 0.88, 53.55]), lookPull: 0.3, maxOff: 0.8,   // V2 REMEDY BENCH: one board, one motion per remedy
+      seq: [[475, "rest", "proud"], [486, "rest", "determined"], [509, "rest", "proud"], [530, "rest", "curious"], [552, "rest", "proud"], [592, "rest", "content"], [603, "whoa", "shocked"], [610, "rest", "worried"]],
+      faces: [[475, "proud", { look: "cam" }], [486, "determined", { look: "world" }], [508, "proud", { look: "cam" }], [512, "curious", { look: "world" }], [530, "curious", { look: "world" }],
+        [550, "proud", { look: "cam" }], [557, "determined", { look: "world" }], [588, "smug", { look: "cam" }], [603, "shocked", { look: "world" }], [612, "worried", { look: "world" }]],
+      beats: [488, 509, 531, 557, 603],
+      cust: (ff) => { const G = env.remedyGrip ? env.remedyGrip(ff) : null, R = [];
+        if (G && G.A) R.push({ hand: "handA", k: 1, target: G.A }); if (G && G.B) R.push({ hand: "handB", k: 1, target: G.B });
+        return { reach: R, body: { leanF: (G ? 0.14 : 0) + (ff >= 603 && ff < 611 ? -0.12 * Math.sin(cl((ff - 603) / 8) * Math.PI) : 0) } }; } },
+
   ];
   // ------------------------------------------------------------------ SMITH (bolts)
   T.smith = [{ a: 1729, b: 1810, at: () => env.SM, head: [tune.brassHole[0], tune.brassHole[2]], fc: (ff) => (ff < 1776 ? 0.7 : 0.4), bodyPull: (ff) => (ff < 1776 ? 0.62 : ff < 1797 ? 0.3 : 0.55),
@@ -400,7 +407,7 @@ function buildTracks(env, tune) {
 }
 
 // ================================================================ factory
-export function makeCopperCast(scene, { words = [], talk = [], captain = true, pantsOnLine = true } = {}) {
+export function makeCopperCast(scene, { words = [], talk = [], captain = true, pantsOnLine = false } = {}) {
   const P = {};
   for (const [n, L] of Object.entries(LOOKS)) { const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height || 1.8 }); p.name = n; p.object.rotation.order = "YXZ";
     dress(p, { ...L, coatMap: L.stripes ? stripeTex(L.stripes[0], L.stripes[1], 9) : null }); P[n] = p; }
@@ -479,7 +486,15 @@ export function makeCopperCast(scene, { words = [], talk = [], captain = true, p
     const k = sm((ff - 388) / 8), tilt = ff >= 402 ? 0.05 * Math.sin((ff - 402) * 0.21) : 0;
     const pos = [lerp(rest.pos[0], held.pos[0], k), lerp(rest.pos[1], held.pos[1], k) + 0.12 * Math.sin(k * Math.PI), lerp(rest.pos[2], held.pos[2], k)];
     const Y = nrm3([lerp(rest.Y[0], held.Y[0], k) + r[0] * tilt, lerp(rest.Y[1], held.Y[1], k), lerp(rest.Y[2], held.Y[2], k) + r[2] * tilt]);
-    return { pos, Y, Z: nrm3([lerp(rest.Z[0], held.Z[0], k), lerp(rest.Z[1], held.Z[1], k), lerp(rest.Z[2], held.Z[2], k)]), right: r };
+    let Zf = nrm3([lerp(rest.Z[0], held.Z[0], k), lerp(rest.Z[1], held.Z[1], k), lerp(rest.Z[2], held.Z[2], k)]), Yf = Y, P0 = pos;
+    // V2 (REGIE_V2 Test 2): tilt the face into the light (404-418), then raise the hole to his eye (414-432) and lower again (-440)
+    const kT = ff >= 404 && ff < 441 ? sm((ff - 404) / 6) * (1 - sm((ff - 413) / 5)) : 0;
+    if (kT > 0) { Zf = nrm3(add3(Zf, [0, 1, 0], 0.65 * kT)); Yf = nrm3(add3(Yf, Zf, -0.65 * kT)); }
+    const kP = ff >= 414 && ff < 441 ? sm((ff - 414) / 7) * (1 - sm((ff - 432) / 7)) : 0;
+    if (kP > 0) { const h = p.anchor("head", V()), X = nrm3([held.Y[1] * f[2] - held.Y[2] * f[1], held.Y[2] * f[0] - held.Y[0] * f[2], held.Y[0] * f[1] - held.Y[1] * f[0]]);
+      const eye = [h.x + f[0] * 0.19 + X[0] * 0.075, h.y + 0.105, h.z + f[2] * 0.19 + X[2] * 0.075], hole = add3(eye, f, 0.13), pc = add3(hole, X, -0.2);
+      P0 = [lerp(pos[0], pc[0], kP), lerp(pos[1], pc[1], kP), lerp(pos[2], pc[2], kP)]; Yf = nrm3([lerp(Yf[0], 0, kP), lerp(Yf[1], 1, kP), lerp(Yf[2], 0, kP)]); Zf = nrm3([lerp(Zf[0], f[0], kP), lerp(Zf[1], 0, kP), lerp(Zf[2], f[2], kP)]); }
+    return { pos: P0, Y: Yf, Z: Zf, right: r };
   };
   const plankPt = (pp, lx, ly = 0, lz = 0) => { const Y = pp.Y, Z = pp.Z, X = nrm3([Y[1] * Z[2] - Y[2] * Z[1], Y[2] * Z[0] - Y[0] * Z[2], Y[0] * Z[1] - Y[1] * Z[0]]); return add3(add3(add3(pp.pos, X, lx), Y, ly), Z, lz); };
   env.plankCust = (ff, tt, p) => {
@@ -542,6 +557,17 @@ export function makeCopperCast(scene, { words = [], talk = [], captain = true, p
     return { reach: [kL > 0 && { hand: "handB", k: kL, target: lT }, kR > 0 && { hand: "handA", k: kR, target: rT }].filter(Boolean),
       body: { leanF: 0.08 * kR, nod: ff >= 1854 ? 0.3 * Math.max(0, Math.sin(cl((ff - 1855) / 8) * Math.PI)) + 0.3 * Math.max(0, Math.sin(cl((ff - 1862) / 8) * Math.PI)) : 0 } };
   };
+  // V2 pants (hook + end): right hand holds the mini pants by the waistband beside the face (frame right)
+  env.pantsK = (ff) => (ff < 1000 ? 1 - sm((ff - 47) / 8) : 1);                     // 1 = beside the face, 0 = lowered (hook "pants?")
+  env.pantsOut = (ff) => (ff > 1000 ? sm((ff - 1871) / 19) * (ff < 1917 ? 1 : 0) : 0);   // end: arm out toward the hull on "was a pair of"
+  env.pantsT = (p, ff) => { const h = p.anchor("head", V()), k = env.pantsK(ff), o = env.pantsOut(ff);
+    const face = [h.x + 0.42, h.y + 0.1, h.z + 0.16], low = [h.x + 0.32, h.y - 0.7, h.z + 0.16], out = [h.x + 0.56, h.y - 0.28, h.z + 0.05];   // arm out to the side: pants sit in front of the copper band (camera perspective)
+    const l3 = (a, c, t) => [lerp(a[0], c[0], t), lerp(a[1], c[1], t), lerp(a[2], c[2], t)]; return l3(l3(low, face, k), out, o); };
+  env.pantsHold = (ff) => ({ reach: [{ hand: "handA", k: 1, target: (p) => env.pantsT(p, ff) }], body: { leanF: -0.08 * (ff < 1000 ? sm((ff - 47) / 5) * (1 - sm((ff - 56) / 10)) : 0) } });
+  env.pantsHead = (ff) => { const H = SPOT.sailorHook; return ff > 1000 && ff >= 1866 && ff < 1917 ? [H[0] + 2.6, H[1] - 2.0] : [H[0] + 3.0, H[1] + 0.9]; };   // end "pair of": turns to the hull
+  env.pantsLook = (ff) => { const H = SPOT.sailorHook, P = [H[0] + 0.4, 1.35, H[1] + 0.15], ship = [H[0] + 0.8, 1.2, 44.5];
+    if (ff < 1000) return ff < 26 ? P : ship;                                     // on "wear" the eyes go from the pants to the ship
+    return ff < 1849 ? P : ff < 1866 ? ship : [H[0] + 1.5, 0.7, 44.5]; };
   env.hookYaw = (p) => { const hd = yawTo(SPOT.sailorHook, [0, 43]), h1 = hd + wrapA(p.camYaw - hd) * 0.6; return h1 + wrapA(p.camYaw - h1) * 0.25; };
 
   const TR = buildTracks(env, tune);
@@ -616,9 +642,7 @@ export function makeCopperCast(scene, { words = [], talk = [], captain = true, p
     if (name === "jack") {
       if (ff >= 1020 && ff < 1107) put(PRP.boltHead, hand("handA"), env.hullNorm(), up);
       if (ff >= 1250 && ff < 1325) put(PRP.note, env.notePos(ff), up, env.soapN);
-      if (ff >= 1810 && ff < 1850) put(PRP.pin, hand("handA"), add3(up, f, 0.3), f);
-      if (ff >= 1810 && ff < 1822) { const sh = shoulderOf(p, 0).getWorldPosition(V()); put(PRP.pants, [sh.x - f[0] * 0.02, sh.y + 0.1, sh.z - f[2] * 0.02], add3(up, f, -0.5), add3(r, f, 0.3)); }
-      else if (ff >= 1822 && ff < 1850) { const hb = hand("handB"); put(PRP.pants, add3(add3(hb, r, 0.16), up, 0.02), up, f); }
+      if (ff < 66 || ff >= 1810) { const ha = hand("handA"); put(PRP.pants, [ha[0] + 0.19, ha[1] + 0.03, ha[2] + 0.02], up, [0.15, 0, 1]); }   // V2: waistband in the hand, legs hang, front to the lens
     }
     if (name === "captain") { const k = kf(ff, [[42, 1], [47, 0]]), hp = hand("handA"), aim = nrm3([0 - hp[0], 1.2 - hp[1], 43 - hp[2]]), low = nrm3(add3(f, up, -0.8));
       put(PRP.telescope, hp, up, nrm3([lerp(low[0], aim[0], k), lerp(low[1], aim[1], k), lerp(low[2], aim[2], k)])); }

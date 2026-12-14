@@ -24,6 +24,8 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 | Münze/Messing | metal .7, rough .22; `envToMetals` mit Szene-Env | Big Ben, reflect.js |
 | Mahagoni-Tisch | feine Streifen (repeat 2,4 × 13), nicht zu satt | Big Ben v6 |
 | Ziegel | Textur + Bump, variierende Steine, Fensterrahmen mit Sims/Sturz | buildings1919.js |
+| Kupferbeplankung (Rumpf, Requisit) | metalness .95, roughness .3 (Gruppen .26/.3/.35), helle Ober-/Vorderkante je Platte (+28 %), feine Kratzer, Nieten dezent; Env = Studio-Canvas (Himmelsverlauf → breiter heller Horizont → dunkler Kai) per PMREM statt echter Hafen-Capture (heller Boden macht Kupfer flach); Glanz als breites weiches Band im Shader (`uSwA/uSwP`), kein Sprite | Copper V2 (`qa/v2/01`, `02`): Ziegel-Look weg |
+| Teer/dunkle Beschichtung bei flachem Blick | roughness ≥ .6, envMapIntensity ≤ .1, braunes Emissive (#1c0c04 × .6); sonst spiegelt sie blauen Himmel und liest sich als Farbe | Copper V2 Werkbank |
 
 ## Figuren
 - Bohnenkopf-Spielfiguren (`stick3d.js` v10), EIN Farbakzent pro Rolle, Sockel mit Kontaktschatten (Radial-Alpha).
@@ -42,6 +44,10 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - 5 Ebenen (Vordergrund unscharf → Motiv → Interaktion → Umgebung → Ferne); Vordergrund nicht als angeschnittener Klumpen.
 - Totale des Bretts: Blickrichtung fast frontal (az 12-25°), Abstand = halbe Breite / 0,205 bei fov 40.
 - Untertitel: Segoe UI Black, H × .05, Kontur fs × .12, auf ~71 % Höhe, bleiben bis zum nächsten Wort; Gesicht/Ursache frei halten.
+- **Pro Satz drei Antworten** (ChatGPT Regie V2, allgemein): was ändert sich sichtbar · wohin geht der Blick · welches Bild (Frame) beweist es.
+  Als Tabelle in REGIE.md vor dem Szenenbau; Beispiel `shorts/copper/V2_AENDERUNGEN.md`. Schlüsselbilder in Handygröße (~180×320) prüfen,
+  BEVOR Hintergrund modelliert wird.
+- Schilder einer Kranfahrt **nebeneinander** in derselben Tiefe, Kamera so weit zurück, dass sie auf 40-55 % Höhe stehen (Copper V2 52 s, [CM-27]).
 
 - **Intakt → Veränderung → Reaktion** (ChatGPT-Review Copper, allgemein): erst das unbeschädigte Objekt (oder ein intaktes Gegenstück im
   selben Bild), dann dieselbe Veränderung am SELBEN Objekt, dann die Reaktion der Figur. Beweisstück neben dem Gesicht in 3/4, ≥ 0,7 s

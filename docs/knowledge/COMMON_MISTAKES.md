@@ -25,6 +25,8 @@ Spalten: **Vorkommen** = Folgen mit Befund · **Vorbeugung** = was vor dem Rende
 | CM-09 | Licht-/Schatten-Pop beim Preset- oder Lampenwechsel (liest sich als Schnitt) | Pisa, Snow Rail (Schattenbereich) | Presets 12 f überblenden, shadowFocus/Radius gleiten | `camcheck` meldet keine Licht-Pops → dense + motion_profile | teilweise (Regel; keine Licht-Mathematik) |
 | CM-10 | Zu viele/zu lange deckende Wipes, Weißblitze auf Schlüsselwörtern | Ice (14 Schal-Wipes), Big Ben (Flash, akzeptiert) | max. 3 Objekt-Wipes ≤ 6 f, nie auf Schlüsselwort; sonst Flug ≥ 30 f | dense (100 % deckende Kacheln), camcheck | OFFEN (keine automatische Wipe-Zählung) |
 | CM-11 | Tote Halte / Standbild-Gefühl oder umgekehrt unruhige Kamera | Pisa (hold 49 %), Big Ben, Molasses v3 (Frame-Diff 17 vs 9) | Halte orbiten .2°/f + Push, Drift ≤ .8°; hold ~20 % | `motion_profile.py` (Messhilfe), dense | ja (camTrack Hold-Bögen) |
+| CM-28 | Eingebautes Kriechen/Bogen auf "linear"/"hold"-Keys schiebt die Figur aus dem Bild bzw. die Kamera in den Kopf | Copper V2 (Hook/Ende, 1884) | Bei gerahmten Halten `noCreep` (5. Element = 1) setzen; Figur per Pick-Render an Anfang/Mitte/Ende prüfen | Pick-Render, camcheck | teilweise (Flag da, Default unverändert) |
+| CM-29 | Kamera-/Fokusfunktion liest Figurenzustand (`handPos`) → im Pick-/Teilrender veralteter Wert aus dem Vorframe, falscher Ausschnitt | Copper V2 Schmiede 58,5 s | Kamera/Fokus nur aus reinen Posen (`where`, `head`, SPOT); Hände erst nach `act` lesen (FX, Glint) | Pick-Render einzelner Frames ≠ Sequenz | ja (Regel in ANIMATION_LIBRARY) |
 
 ## Unschärfe, Fokus, Text
 | ID | Fehler | Vorkommen | Vorbeugung vor dem Render | Prüfung | Ursache behoben |

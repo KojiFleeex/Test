@@ -38,6 +38,8 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `camTrack` (Kriechen im End-Key, Hold-Bögen) | `stories/ice.js` | `camera.js` | [CM-07] wurde in jeder Folge neu kopiert |
 | `burst`-Ease | `stories/pisa.js` | `camera.js` `ease` | [CM-07] |
 | Pop mit Untergrenze 1e-4 | ice.js | gemeinsamer Helfer (`fx.js` `popScale`) | [CM-17] |
+| Kupfer-Studio-Env `cuEnv()` + Plattenshader (Lichtkante, Glanzband-Uniforms) | copper.js, copperworld.js `plateMat` | `reflect.js` (Studio-Env) / Material-Preset | in jeder Metall-Folge brauchbar (VISUAL_STANDARDS Kupfer) |
+| `noCreep`-Flag (5. Key-Element) | copper.js camTrack | `camera.js` | [CM-28] |
 | Label-`fit`-Pass (≤ 82 % Breite, Ränder) | molasses.js | `fx.js` `label` | [CM-05] |
 | `dofAt`-Wrapper (Kopf der größten Figur, Rack-Einrasten) | molasses.js | `post.js`/Story-Helfer | [CM-12] |
 | Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind) | molasses.js | eigener Helfer | wiederverwendbar |

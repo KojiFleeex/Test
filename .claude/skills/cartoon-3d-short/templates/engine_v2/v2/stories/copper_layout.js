@@ -47,14 +47,19 @@ export const ALARM = {
 // the OLD uncoppered ship (dark tarred bottom, same frigate builder, copper off) for the countermeasure + fouling beats
 export const OLDSHIP = {
   moored: { f: [475, 621], pos: [-8, 24], yaw: PI / 2 },          // in the channel behind the countermeasure props
-  fouling:{ f: [622, 733], x: [-16, 12], z: 21, yaw: PI / 2, speed: "slows to ~25 % by f 721" },   // passes the PILE, foulK 0 -> 1
+  fouling:{ f: [622, 733], x: [-16, 12], z: 21, yaw: PI / 2, speed: "slows to ~25 % by f 721" },   // V1 (kept for reference)
+  // V2 (REGIE_V2 Test 3): 622-692 moored time-lapse at the waterline (fixed cam), 692-733 race past a BUOY: twin clean ship (lane zC)
+  //  and the fouled ship (lane zF) start level, the fouled one drops back from "slowed" (704)
+  moorV2: { f: [622, 692], pos: [-9, 21.0], lift: 0.22 },   // lift: a little more of the fouled band above the water
+  race:   { f: [692, 733], x0: -9, v: 0.42, zF: 22.4, zC: 16.6, slowF: [700, 716], vSlow: 0.12, buoy: [9.5, 19.5] },
 };
 export const PILE = [-1.5, 25.5];        // fixed wooden mooring pile (fouling shot foreground reference), top y 1.8
 
 // ------------------------------------------------------------------ key spots [x, z] (pieces stand here, cameras aim here)
 export const SPOT = {
-  sailorHook:  [-3.6, 51.0],   // hero sailor on the quay edge (lower left of the hook frame), looking at the ship   // hero sailor ("Jack", red scarf + striped shirt) on the quay edge, looking at the ship
+  sailorHook:  [-3.0, 51.5],   // hero sailor on the quay edge (lower left of the hook frame), looking at the ship   // hero sailor ("Jack", red scarf + striped shirt) on the quay edge, looking at the ship
   hoistTop:    [0, 50.6],      // sheerlegs foot on the quay (legs lean over the basin to ~[0, 10.5 high, 43])
+  noWashLine:  true,           // V2: Jack holds the pants himself; line + posts removed from the hook silhouette
   washLine:    [[3.2, 53.4], [7.4, 53.4]],   // two posts, line at y 1.55; the mini copper pants hang at [5.3, 53.4]
   dockWorker:  [-27.5, 36.4],  // worker on the dry-dock floor (y DOCK_Y) beside the hull, hammering plates
   plateStack:  [-24.5, 37.2],  // stack of copper sheets on the dock floor
@@ -112,7 +117,7 @@ export const HERO = {
   plates: [66, 140],              // last plate rows pressed on (2 hammer hits each ~ 70/76, 96/102)
   plankBreak: 441,                // plank cracks along the tunnels on "termites" (pieces fall 441-470)
   wormEats: [590, 618],           // the worm chews through the sacrificial board ("eat first")
-  foul: [630, 720],               // weed + barnacles grow (time-lapse), bow wave shrinks
+  foul: [636, 690],               // V2: single barnacles (647) -> clusters (660) -> long weed (675-690)               // weed + barnacles grow (time-lapse), bow wave shrinks
   boltBreak: 1020,                // bolt head comes off in Jack's hand (just before "rotting" 1022), crumbs 1020-1034
   filmFlake: [1150, 1245],        // film flakes off the plate edge; larva drifts in at 1190, slides off 1225-1245
   noteSlide: [1300, 1322],        // the note slides down the soap
