@@ -24,6 +24,31 @@ Das Ziel ist ein überzeugender erster vollständiger Schnitt. Kleine Vorabtests
 6. Teile das Voiceover in Sinneinheiten. Jede erhält einen Bildbeweis. Prüfe jede Kamerafahrt auf die Frage „Was weiß ich am Ende dieser Fahrt zusätzlich?“ Streiche rein dekorative Fahrten, wenn sie das Verständnis stören.
 7. Erstelle aus den echten Projektkomponenten günstige Testbilder und kurze Proben nach Abschnitt 3. Behebe Probleme am Aufbau, bevor du die übrigen Shots ausarbeitest. Danach erst den kompletten Short rendern und in Echtzeit prüfen.
 
+### Hook-Werkzeugkasten (Regie-Update V2, Creator 2026-12-14)
+Die erste Sekunde stellt bereits eine visuelle Frage: Hauptmotiv im ersten Frame erkennbar, Handlung möglichst ab Frame 1, klare
+Bildhierarchie, sichtbare Veränderung in den ersten Sekunden, funktioniert ohne Ton. Mechanismen zur Auswahl: scheinbar unsinnige
+Handlung · ungewöhnlicher Gegenstand · überraschender Größenunterschied · unmittelbar bevorstehende Konsequenz · Figur tut sichtbar
+etwas Seltsames · sichtbares physikalisches Rätsel · Situation, deren Ausgang man wissen will. Für jede Eröffnung aus Schritt 3
+diese vier Fragen beantworten: **Was sieht der Zuschauer? Was versteht er sofort? Welche Frage entsteht? Warum will er die nächste
+Sekunde sehen?** Der Bild-Hook stützt den Skript-Hook (STYLE_BIBLE: Paradox als Fakt in Satz 1), er ersetzt ihn nicht.
+
+### Visuelles Erzählen und Spannungsbögen (Regie-Update V2)
+- **Ursache → Handlung → Folge → Reaktion.** Jede wichtige VO-Information wird möglichst eine konkrete Handlung. Keine längeren
+  Passagen, in denen eine Figur nur neben einem Gegenstand steht. Figuren experimentieren, scheitern, entdecken, interagieren,
+  irren sich, werden überrascht und erleben die Folgen ihres Handelns.
+- **Jede Szene verändert etwas**: neue Information, neue Emotion, verändertes Objekt oder Umgebung, neue Perspektive mit
+  Erkenntnisgewinn oder Enthüllung von Verborgenem. Ein bloßer Bildwechsel ist kein Storyfortschritt.
+- **Mehrere kleine Bögen** statt einer langen Erklärung. Flexibles Raster: ungewöhnliche Handlung → offene Frage → sichtbares Problem
+  → erster Lösungsversuch → Komplikation → entscheidende Entdeckung → visuelle Erklärung → größere Konsequenz → befriedigender
+  Abschluss. Es läuft parallel zur Skriptformel der STYLE_BIBLE (Hook · Setting · Eskalation · Mystery-Beat · "You see," · Payoff)
+  und bebildert sie. Werkzeuge: Curiosity Gap, Foreshadowing (Vorbote), Mini-Reveals, falsche Erwartung, Eskalation, Callback.
+- Abschnitte ohne neue Information oder Veränderung im Regieplan benennen und kürzen. Antworten nicht künstlich hinauszögern. Jede
+  Enthüllung muss inhaltlich relevant sein.
+- **Ende**: beantwortet die Hook-Frage und liefert möglichst eine zusätzliche Erkenntnis. Mittel: visueller Callback, Rückkehr zum
+  ersten Gegenstand, unerwartete Konsequenz, Größen-Reveal, Auflösung der Nebenhandlung, natürlicher Loop. Keine Schlussfloskeln,
+  keine Verlängerung; das Video endet auf dem letzten Wort (STYLE_BIBLE), das letzte Bild ist bewusst komponiert.
+- Alle Techniken dieses Updates sind ein Werkzeugkasten. Keine Folge muss alle nutzen; Auswahl nach Thema, Verständlichkeit, Wirkung.
+
 ## 2. Vorlage für den internen Regieplan
 
 Speichere den Plan im jeweiligen Folgenordner als REGIE.md. Fülle alle relevanten Felder mit konkreten Entscheidungen. Verwende die tatsächlichen Zeitmarken der Folge.
@@ -74,6 +99,12 @@ Für jedes Kriterium gilt **belegt**, **Mangel**, **ungeprüft** oder **entfäll
 | Bleibt die Marke sichtbar? | Zeige eine Handlung, die vom Spielbrett oder Miniaturmaßstab abhängt. | Größenwechsel oder mechanische Erklärung einbauen. |
 | Funktionieren Text und Ton? | Prüfe im fertigen Clip Verständlichkeit, Synchronität und Bildüberdeckung. | Timing, Position und Lautstärke gezielt anpassen. |
 
+**Regiefragen seit Update V2** (in `QA.md` als R1-R7, gleiche Statuslogik): Hook stumm neugierig mit Handlung ab Frame 1 ·
+Situation verändert sich mit sichtbarer Ursache und Wirkung · jede Kamerafahrt mit Funktion, genug unterschiedliche Perspektiven,
+Orientierung erhalten · Figuren handeln aktiv, reagieren, Emotion in Handygröße lesbar · Welt lebendig, Atmosphäre stützt die
+Geschichte · ein Moment, der nur mit unserem Diorama geht, eigener Höhepunkt, BLOKY ohne Logo erkennbar · Ende erfüllt das
+Versprechen des Hooks mit gestaltetem letztem Bild. Wirkung auf Zuschauer bleibt U4 (extern).
+
 **Korrekturprotokoll** Bei einem konkreten Mangel zuerst dessen Ursache benennen. Eine gezielte Änderung vornehmen, dieselben Frames mit identischem Zeitcode und Seed erneut rendern und vorher/nachher vergleichen. Nur übernehmen, wenn das ursprüngliche Problem sichtbar kleiner ist und keine wichtigere Eigenschaft leidet. Nach zwei erfolglosen Varianten die Inszenierung vereinfachen oder die Perspektive wechseln. Keine erneuten Komplettdurchläufe für eine höhere Zahl. Wenn ein altes Bewertungssystem erhalten bleiben muss, leite dessen Bericht aus den Befunden ab. Ein Durchschnitt darf keine ungeklärte Hauptaktion, fehlerhafte Darstellung oder defekte Tonspur verdecken.
 
 **Beispiel für einen brauchbaren Befund**  
@@ -90,6 +121,26 @@ Handgebautes, hochwertiges Diorama auf einem Gartentisch im Freien. Sichtbare So
 - Ausgangsverteilung für eine Minute etwa 75 % Innenwelt, 15 % bewusster Größenwechsel und 10 % Brettübersicht. Eine starke Fahrt genügt, wenn sie das Prinzip vermittelt. Beispiel aus der Fallstudie: aus einer Straße aufsteigen, Brett und riesigen Löffel enthüllen, einem Tropfen zurück in die Stadt folgen.
 - Pro Folge einen unverwechselbaren Höhepunkt entwerfen. Denkbar sind eine Fahrt durch Eis, ein aufklappender Berg, ein sinkendes Brett oder eine im Gegenlicht durchscheinende Welle. Unsichtbare Kräfte über Schnittmodelle, transparente Schichten, Druck, Wärme, Strömung oder Vergleich sichtbar machen.
 - Humor entsteht durch Handlung. Eine Figur verschiebt einen Erklärungspfeil, nutzt einen Untertitel als Regenschutz, klettert auf eine Skala oder versucht vom Brett zu entkommen. Bei realen Todesfällen Opfer respektvoll darstellen und Humor auf harmlose Nebenmomente begrenzen.
+
+### Größenebenen (Regie-Update V2)
+Sechs Ebenen als gemeinsames Vokabular: **L1** ganzes Diorama · **L2** Gebäude und Landschaft · **L3** Figurenperspektive · **L4**
+Gegenstand · **L5** Makrodetail · **L6** innerer Mechanismus. Ebenenwechsel nur motiviert (ein kleiner Gegenstand füllt durch die
+Fahrt plötzlich das Bild; ein Detail öffnet sich zu einer großen Ansicht, die seine Bedeutung zeigt). Orientierung und
+nachvollziehbare Größenverhältnisse bleiben erhalten. Die Zeitverteilung oben (75 / 15 / 10 %) gilt weiter.
+
+### Diorama-Mechanik als Markenzeichen (Regie-Update V2)
+Die Miniaturwelt darf sich mechanisch öffnen, zerlegen und verwandeln: aufklappbare Gebäude, abnehmbare Dächer, animierte
+Querschnitte, verschiebbare Bodenschichten, sichtbar werdende Innenräume, Explosionsansichten, herausfahrende Modellteile,
+transparente Schichten, bewegliche Plattformen, mechanische Verwandlungen, Miniatur-Zeitraffer, gleichzeitige Vergleichsmodelle.
+**Grundregel:** Der Zuschauer sieht, wie das zuvor sichtbare Objekt mit seinem Innenleben zusammenhängt (dasselbe Objekt öffnet sich
+vor der Kamera, kein Schnitt auf ein anderes Modell). Bei geeigneten Themen einen großen, wiedererkennbaren Diorama-Reveal planen,
+immer zur Erklärung. Vorhandene Bausteine und Backlog: `docs/knowledge/ANIMATION_LIBRARY.md` Abschnitt "Diorama-Mechaniken".
+
+### Humor und Nebenhandlung (Regie-Update V2)
+Formen: Deadpan-Reaktion, übertriebene Selbstsicherheit, sichtbare Fehlannahme, verzögerte Reaktion, Größenkontrast, kleiner Fehler
+mit großer Folge, wiederkehrender Hintergrundgag, eine Figur versteht es später als die anderen, Callback. Humor entsteht aus der
+Situation. Eine Nebenhandlung darf beim ersten Ansehen übersehen werden und beim zweiten belohnen; sie überlagert nie die
+Haupthandlung. Ernste Ereignisse: siehe oben.
 
 ## 5. Kamera und Bildkomposition
 
@@ -112,6 +163,25 @@ Die Perspektive entsteht durch den Kamerastandort. Prüfe Abstand, Verzerrung am
 - Kamerafahrten bevorzugen. Beispiel durch Fenster, an Arbeiter vorbei, durch Häuserlücke, hinter Laterne, auf Tank. Schnitte nutzen, wenn dadurch Handlung klarer wird. Bei Impact kurze Zeitlupe mit erkennbarem Kontakt und Reaktion. Kein permanenter Bewegungsnebel.
 - Als Ausgangsrepertoire für etwa 60 Sekunden vier tiefe Ultraweitwinkel, drei Makros, zwei Schulterperspektiven, eine POV, ein Größenwechsel, mehrere Vordergrundfahrten und Fokuswechsel einplanen. Einstellungen dürfen mehrere Aufgaben erfüllen. Keine Quote durch Wiederholungen erzwingen.
 
+### Kamera-Werkzeugkasten und Übergänge (Regie-Update V2)
+- **Ergänzend** zu den Einstellungen oben: Character-POV und Objekt-POV, Tracking, kontrollierter Orbit, Top-Down, Reveal-Shot,
+  Parallaxe, extreme Größenübergänge, Fahrt durch ein geöffnetes Schnittmodell.
+- **Jede Bewegung braucht ein Motiv**: entdecken, einer Handlung folgen, Reaktion zeigen, Größenunterschied vermitteln, Zusammenhang
+  erklären, Spannung aufbauen, Verborgenes enthüllen. Vermeiden: orientierungsloses Fliegen, unmotivierte Rotation, lange Fahrten
+  durch leere Bereiche, unlesbare Bewegungsunschärfe, Fahrten durch geschlossene Geometrie, Dauerbewegung ohne Ruhepunkt, wiederholte
+  identische Komposition.
+- **Lesbarkeitsmomente**: wichtige Informationen bekommen einen kurzen stabilen Halt (Richtwert wie beim Beweis-Shot ≥ 0,7 s scharf).
+  Dynamische und ruhige Einstellungen bewusst abwechseln.
+- **Orbit** nur kontrolliert: mit Höhenwechsel oder Parallaxe und einer neuen Information am Ende. Ein reiner Orbit um runde Objekte
+  liest sich als Standbild (Pisa) und bleibt vermieden.
+- **Übergänge** stellen einen visuellen oder inhaltlichen Zusammenhang her: Match Cut, Match on Action, Objekt-Wipe, Verdeckung im
+  Vordergrund, Zoom-Through, Größenübergang, mechanisch öffnendes Modell, gleiche Form oder Farbe, fortlaufende Bewegung (ein rundes
+  Objekt wird zum nächsten, ein Fall setzt sich in der nächsten Szene fort, die Kamera nähert sich einem Material und enthüllt
+  seinen Aufbau). Klare Schnitte, wenn sie die Handlung verständlicher machen.
+- **Grenzen aus früheren Folgen gelten weiter**: Reißschwenk nur, wenn Blick, Wurf oder Bewegung ihn auslöst, sonst Übergang über
+  Material oder Form; Objekt-Wipes höchstens 3 und nie deckend auf einem Schlüsselwort [CM-10]; Rack-Focus-Übergang nur als
+  Schärfewechsel auf ein neues Motiv im selben Bild, nie als Unschärfe-Ausgang (Creator: Blur nur zum Hervorheben).
+
 ## 6. Licht und Farbe
 
 Die Bahnreferenz trennt kühle blaue Schatten, hellen Schnee und dunkle Züge mit warmen Fenstern, Lampen und Gegenlicht im Dampf. Im Boston-Clip konkurrieren sattgrüne Bäume, blauer Himmel, goldene Kanten, rote Gebäude, bunte Helme und Melasse. Lege für jede Folge eine dominante Umgebung, einen Motivkontrast und eine gezielte Akzentfarbe fest.
@@ -122,6 +192,19 @@ Die Bahnreferenz trennt kühle blaue Schatten, hellen Schnee und dunkle Züge mi
 - Schmales warmes Kantenlicht trennt Figuren vom Hintergrund. Lokale Leuchten brauchen sichtbare Wirkung auf angrenzenden Flächen. Glanz auf nassen Straßen folgt dem Licht.
 - Leichter Tiefennebel, Dampf, Rauch oder Staub nur passend zu Wetter und Geschichte. Sonnenstrahlen und selektiver Bloom dürfen Konturen nicht verschlucken.
 - Einheitliche Belichtung und Farbkorrektur über zusammengehörige Shots. In kleiner Ansicht und Graustufen prüfen, ob sich Hauptmotiv und Hintergrund trennen.
+
+### Lichtstimmungen (Regie-Update V2)
+Licht erzählt mit, auf Basis der Outdoor-Diorama-Identität (Sonne bleibt die Hauptquelle):
+| Stimmung | Umsetzung |
+|---|---|
+| Neugier | helles Tageslicht, freundliche Farben, klare Kontraste |
+| Gefahr | dunklere Umgebung über Wolkenschatten, tiefe Sonne oder einen Innenraum; gerichtetes Licht, härtere Schatten |
+| Entdeckung | gezielter Lichtakzent auf dem relevanten Gegenstand |
+| Geheimnis | kühle Umgebungsfarben, warme lokale Lichtquellen |
+| Erfolg | wärmeres Licht, offenere Komposition |
+| Historisch | Materialien, Lichtquellen und Farbtemperatur der Epoche |
+Ein Wechsel der Grundstimmung über die ganze Brettwelt (etwa Nacht) bleibt eine Creator-Entscheidung (CREATIVE_MEMORY, offene
+Frage Farbdramaturgie). Gesichter und Figuren bleiben in jeder Stimmung lesbar.
 
 ## 7. Architektur und Material
 
@@ -138,6 +221,14 @@ Die Feuerwehr bei etwa 33 s zeigt, wie viel ein funktional erkennbares Gebäude 
 | Stein und Glas | Unregelmäßige Feuchte, beschädigte Kanten, leichte Verschmutzung, kontrollierte Spiegelung und Durchsicht |
 
 Gib größeren Objekten kleine Fasen oder Rundungen, damit Kanten Licht fangen. Verwende drei Detailstufen. Nahe Hero-Objekte bekommen echte Geometrie, im Mittelgrund reichen einfachere Bauten mit räumlichen Fenstern, in der Ferne Silhouetten und Texturen. Dichte gezielt entlang der Kamerawege. Vermeide gleichmäßig verteiltes visuelles Rauschen.
+
+### Lebendige Welt (Regie-Update V2)
+Je nach Setting bewegt sich die Welt auch außerhalb der Handlung: ziehende Wolken, Wind in Pflanzen, Stoffe, Rauch, Wasser,
+Reflexionen, kleine Hintergrundfiguren, Fahrzeuge, arbeitende Nebenfiguren, Tiere, Wetter, Kontakt- und Bewegungseffekte. Mindestens
+drei Tiefenebenen planen (Vordergrund für Parallaxe, Mittelgrund mit Handlung, Hintergrund mit Atmosphäre und Nebenbewegung); die
+fünf Ebenen aus Abschnitt 5 sind der volle Ausbau. Hintergrundaktivität überlagert nie die Haupthandlung. Staub und Partikel nur
+sparsam und motiviert (etwa im Lichtstrahl einer Werkstatt), nie als Dauernebel (Creator: kein "AI-Slop"). Handgebauter
+Low-Poly-Miniaturlook bleibt.
 
 ## 8. Figuren und Animation
 
@@ -157,6 +248,9 @@ Boston-Beispiele für Rollenlesbarkeit: gelber Helm, blaue Latzhose und Handschu
 | 1,10–1,25 s | Sockel rutscht, hektischer Fluchtbeginn |
 | 1,50 s | Welle erreicht Kamera |
 
+**Figurensystem V2** (`charv2.js`: Körpertypen, 26 Ausdrücke, Posen, Persönlichkeiten, Aktionsphasen, Greifen) ist gebaut und
+wartet auf die Creator-Abnahme; Einsatz erst nach Freigabe. Regeln und Timing: `docs/knowledge/ANIMATION_LIBRARY.md` "Charakter V2".
+
 ## 9. Physik als Hauptdarsteller
 
 Bestimme vor der Modellierung, woran ein Betrachter den Stoff ohne Beschriftung erkennt. Zeige mindestens die für den Mechanismus entscheidende Eigenschaft und eine Reaktion der Umgebung. Plane eine Nahaufnahme und einen Größenvergleich.
@@ -167,6 +261,13 @@ Bei Boston wirkte die Melasse oft wie Boden, Schlamm oder eine senkrechte Wand. 
 
 Für Remotion Animationen aus Frame und FPS berechnen. Zufallswerte reproduzierbar halten. Physiksimulationen bei Bedarf vorberechnen, damit einzeln oder parallel gerenderte Frames denselben Zustand ergeben. Kamerapfade auf Kollisionen und Fokus auf das bewegte Ziel prüfen.
 
+### Sichtbare Experimente (Regie-Update V2)
+Bei physikalischen, technischen oder wissenschaftlichen Themen die Aussage demonstrieren: A/B-Vergleich, Vorher/Nachher,
+kontrollierter Miniaturversuch, Zeitraffer, vergrößertes Schnittmodell, sichtbare Materialveränderung, Verfolgung eines einzelnen
+Teilchens, mechanische Kettenreaktion. **Vergleich**: gleiche Ausgangsbedingungen, gleicher Kamerawinkel, vergleichbare Größen, nur
+die relevante Variable verändert, Ergebnis deutlich sichtbar, höchstens minimale Labels. Demonstrationen müssen fachlich korrekt
+sein; vereinfachte Modelle und historische Unsicherheit nicht als exakte Messung darstellen.
+
 ## 10. Ton, Schrift und Zahlen
 
 Sprecher führt, leise neugierige Musik unterstützt. Stimme bei Überraschung, Erklärung und stillen Folgen unterschiedlich gewichten. Effekte an sichtbare Kontakte legen. Keine Dauerkulisse aus gleich lauten Effekten.
@@ -175,6 +276,14 @@ Sprecher führt, leise neugierige Musik unterstützt. Stimme bei Überraschung, 
 - Beim Bruch Knarren, Niete, Riss, tiefer Impuls und schwere Flüssigkeit. Danach breites Rauschen, Holz, Glas, Fässer und gedämpfter Klang beim Eintauchen. Zähigkeit über Ziehen, Ablösen, Blasen und abreißende Fäden vermitteln.
 - Weiße wortweise Untertitel mit kräftiger dunkler Kontur beibehalten. Position über den gesamten Shot prüfen. Gesicht, Ursache, Kontaktpunkt und wichtige Requisiten frei halten. Bedienelemente der Zielplattform mitdenken.
 - Schwarze Goldrahmen sparsam verwenden. Temperatur mit Thermometer, Geschwindigkeit mit bewegtem Zeiger oder Vergleich, Höhe an Fassade, Gewicht mit Waage, Uhrzeit mit Uhr, Volumen mit Skala und Gefahr direkt am Objekt zeigen. Große Zahlen brauchen einen anschaulichen Maßstab. Grafiken im passenden Moment wieder entfernen.
+
+### Sound-Ergänzungen (Regie-Update V2)
+- Stimme hat immer Vorrang. Geräusche materialgerecht, kleine Geräusche bei jeder sichtbaren Objektinteraktion, dezente Umgebung.
+- Kurze Stille vor wichtigen Enthüllungen (nicht nur vor dem Bruch), Musiklautstärke dynamisch, unterschiedliche akustische Räume
+  (draußen, Innenraum, Makro).
+- Große und kleine Objekte klingen verschieden (Gewicht, Tiefe, Nachhall).
+- Ein **wiedererkennbarer Klang für mechanische Diorama-Reveals** (Holz und Mechanik, gleiche Signatur in jeder Folge).
+- Keine permanenten Whooshes, keine wahllos gesetzten Effekte.
 
 # Teil III · Fallstudie und Vergleichsmaßstab
 

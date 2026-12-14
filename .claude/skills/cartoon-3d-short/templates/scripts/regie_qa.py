@@ -1193,6 +1193,16 @@ def cmd_gate(a):
         open_ = [l.strip()[6:60] for l in ms.splitlines() if l.strip().startswith("- [ ]") and "entfällt" not in l]
         if open_:
             bad.append(f"REGIE.md: Erstdurchgang-Mindeststandard {len(open_)} Punkt(e) weder abgehakt noch 'entfällt: Grund' ({open_[0]}…)")
+    for fld in ("Hook-Mechanismus", "Vier Hook-Fragen"):   # seit Regie-Update V2, nur wenn das Feld in der Vorlage steht
+        m = re.search(r"\*\*" + re.escape(fld) + r"[^*]*\*\*:?\s*(.*)", R)
+        if m and (not m.group(1).strip() or re.search(r"<[^>]*>|…", m.group(1))):
+            bad.append(f"REGIE.md: '{fld}' nicht ausgefüllt")
+    if "## Erzählbogen" in R:   # seit Regie-Update V2 (REGIE_TEMPLATE); jedes Feld konkret oder "entfällt: Grund"
+        eb = R.split("## Erzählbogen")[1].split("\n## ")[0]
+        for l in eb.splitlines():
+            m = re.match(r"^- \*\*([^*]+)\*\*:?\s*(.*)", l.strip())
+            if m and (not m.group(2).strip() or re.search(r"<[^>]*>|…|\bTODO\b", m.group(2))):
+                bad.append(f"REGIE.md: Erzählbogen '{m.group(1).rstrip(':')}' nicht ausgefüllt (oder 'entfällt: Grund')")
     kp = os.path.join(E, "CHATGPT_KONZEPT.md")
     if os.path.exists(kp) and len([l for l in open(kp, encoding="utf-8").read().splitlines()[2:] if l.strip()]) >= 3:
         ab = R.split("## Abgleich mit dem ChatGPT-Regiekonzept")[-1] if "## Abgleich mit dem ChatGPT-Regiekonzept" in R else ""
@@ -1263,6 +1273,8 @@ def cmd_gate(a):
             if not os.path.exists(os.path.join(Q, fn)):
                 bad.append(f"{what} fehlt")
         check(["T1", "T2", "T3"], False)
+        if any(k.startswith("R") for k in rows):   # Regiefragen seit Regie-Update V2 (ältere QA.md ohne R-Zeilen bleiben gültig)
+            check([f"R{i}" for i in range(1, 8)], False)
         check_observations(E, bad, warn)
         for i, c in rows.items():
             if i.startswith("U") and not c[1].lower().startswith(("ungeprüft", "extern")):

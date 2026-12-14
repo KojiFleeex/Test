@@ -16,7 +16,8 @@ Du machst einen neuen Short mit dem Skill `.claude/skills/cartoon-3d-short` (v2)
 "REGIE + SICHTPRÜFUNG" zuerst), `docs/knowledge/COMMON_MISTAKES.md` + `CREATIVE_MEMORY.md` (immer), ähnliche Folgen per `regie_qa.py kb` und
 `references/targets.json`. Ablauf in 6 Phasen nach `docs/TEAM_WORKFLOW.md`; an den zwei Übergaben an ChatGPT HÄLTST du an.
 Qualitätsmaßstab: Abschnitt "Aktuelle Qualitätsreferenz" in `docs/knowledge/INDEX.md` (Bogen einmal ansehen). Der First Take
-muss mindestens dieses Niveau erreichen; der REGIE.md-Abschnitt *Erstdurchgang-Mindeststandard* ist Pflicht.
+muss mindestens dieses Niveau erreichen; die REGIE.md-Abschnitte *Erstdurchgang-Mindeststandard* und *Erzählbogen*
+(Regie-Update V2: Hook-Fragen, Spannungsbögen, Größenebenen, Diorama-Mechanik, Ende) sind Pflicht, QA.md R1-R7 inklusive.
 Ziel: ein überzeugender ERSTER vollständiger Schnitt. Kleine Vorabproben statt teurer Komplettdurchläufe.
 Boston (Molasses) ist abgeschlossene Fallstudie: keine Boston-Datei ändern, neu rendern oder überschreiben.
 Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py` (kurz: `regie_qa.py`).

@@ -16,6 +16,21 @@ Regeln: `docs/SHORTS_REGIE.md` (Teil I). Alle Zeiten = Zeit im fertigen Video. J
 - **Eröffnung 2:** 0 s <Standbild> · bis 1 s <Veränderung> · bis 3 s <Enthüllung>
 - **Gewählte Eröffnung:** <1 oder 2 + Grund: Silhouette, verständliche Handlung, Eigenständigkeit, Anschluss>  (keine Brettübersicht/Titelsequenz als Automatik)
 - **Erste Sekunde stumm:** <was erkennt man ohne Ton und Text>
+- **Hook-Mechanismus:** <welcher aus SHORTS_REGIE "Hook-Werkzeugkasten": unsinnige Handlung, Gegenstand, Größe, Konsequenz, Rätsel …>
+- **Vier Hook-Fragen:** sieht <…> · versteht sofort <…> · Frage <…> · nächste Sekunde, weil <…>
+
+## Erzählbogen (Regie-Update V2, SHORTS_REGIE Abschnitt 1, 4-7, 10; Werkzeugkasten, "entfällt: Grund" erlaubt)
+- **Spannungsbögen:** <Zeit · Schritt des Rasters (Problem, Lösungsversuch, Komplikation, Entdeckung, Konsequenz) – mind. zwei Bögen>
+- **Mini-Reveals / Vorbote / Callback:** <Zeit · was wird enthüllt, worauf wird zurückgegriffen>
+- **Strecke ohne Veränderung:** <längster Abschnitt ohne neue Information, Zeitcode + wie gekürzt oder gefüllt>
+- **Größenebenen:** <Wechsel L1-L6 mit Zeit und Motiv, z. B. 12 s L4 → L6>
+- **Diorama-Mechanik / Reveal:** <welches Modell öffnet sich wie, Zeit; Zusammenhang außen → innen sichtbar>
+- **Experiment / Vergleich:** <Methode, gleiche Bedingungen, einzige Variable – oder entfällt: Grund>
+- **Lebendige Welt:** <Hintergrundbewegung je Ort, drei Tiefenebenen>
+- **Lichtstimmungen:** <Zeit · Stimmung (Neugier, Gefahr, Entdeckung, Geheimnis, Erfolg) · Umsetzung>
+- **Nebenhandlung / Humor:** <Gag, Zeit, Callback>
+- **Ende:** <Antwort auf die Hook-Frage + zusätzliche Erkenntnis, Mittel (Callback, Loop, Größen-Reveal), letztes Bild>
+- **Reveal-Klang:** <Diorama-Signaturklang an welcher Stelle – oder entfällt>
 
 ## Schlüsselbilder (vor dem Szenencode festlegen, Zeiten auch in qa_plan.json)
 - **Schlüsselbild A (Rätsel):** <Zeit · Motiv · Bildposition · Kamera>

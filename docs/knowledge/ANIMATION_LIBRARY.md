@@ -17,7 +17,7 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
 | Kamera fliegt durch Zifferblatt-Glas | bigben.js + `fx.flash()` | bewährt, Story | Ortswechsel ohne Schnitt (Weißblitz 6/9 f) |
 | Kamera fix bei Flucht (nur schwenken) | Pisa | Regel | folgende Kamera lässt Läufer "stehen" (9:16) |
 | Aus Grube/Raum erst steigen, dann wegfliegen | Pisa | Regel | sonst schneidet die Kamera die Kante [CM-08] |
-| Orbit um runde Objekte | Pisa | vermeiden | liest sich als Standbild → Kran/Höhenwechsel |
+| Orbit um runde Objekte | Pisa | vermeiden | liest sich als Standbild → Kran/Höhenwechsel; erlaubt nur als kontrollierter Orbit mit Höhenwechsel/Parallaxe und neuer Information am Ende (SHORTS_REGIE §5, Update V2) |
 | Streifende Kamera über eine Plattenkante (Kamera fast in der Fläche, vFOV 28-30, Fokusband breit) | copper.js Keys 1106-1249 | bewährt (Copper V2, Vorher/Nachher `shorts/copper/qa/v2/08`) | Oberfläche/Schicht lesbar machen; Bewegungsrichtung der Teilchen gleich der Folgeszene |
 | Kamera-Key als Funktion `(f) => S(...)` | copper.js `SMB`, `JPOR` | bewährt | NUR aus reinen Posen (`where/head`), nie aus `handPos` (Vorframe-Zustand, [CM-29]) |
 
@@ -94,6 +94,18 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
 | Requisiten-Loop: Ende hält dasselbe Requisit wie der Hook, Match-Cut auf das Material, Schnitt zurück ins Eröffnungsbild | copper.js 1810-1930, coppercast `pantsHold` | bewährt (`qa/v2/01`), Echtzeit extern | Loop ohne Fahrt; letztes Bild = Bild 0 |
 | Gag-Schnitt durchs Loch: Schnitt aufs Loch, Brett wird zum Auge gehoben, Auge erscheint im Loch | coppercast `plankPose` kT/kP, copper.js 404-440 | bewährt (`qa/v2/03`) | Loch braucht echte Durchbohrung + helle Auskleidung |
 
+## Diorama-Mechaniken (Markenzeichen seit Regie-Update V2, SHORTS_REGIE §4)
+Grundregel: dasselbe Objekt öffnet sich vor der Kamera, der Zusammenhang außen → innen bleibt sichtbar. Status wie oben.
+| Mechanik | Vorhanden | Status |
+|---|---|---|
+| Aufklappendes Gebäude/Objekt (Front klappt auf, Raum steht drin) | bigben.js `DOOR/ENTERS/EXITS/CLOSE` | bewährt (Creator), Story – OFFEN: als Modul verallgemeinern |
+| Abnehmbare Fassade / Puppenhaus-Schnitt | `tabletop.js` `dollhouse` (`cutK`) | Modul |
+| Animierter Querschnitt / Schnittmodell | `copperfx.js` `FX.galvanic` (deckend offen, Labels, Zeitraffer) | bewährt (Copper), Story |
+| Pop-up-Aufbau aus dem Brett | bigben.js `POPS` | bewährt, Story |
+| Rücklauf / Miniatur-Zeitraffer | molasses.js Rewind, Copper Zeitraffer-Abtrag | bewährt, Story |
+| Gleichzeitige Vergleichsmodelle | Copper Vergleich zweier gleicher Objekte | bewährt, Story |
+| Abnehmbares Dach, Explosionsansicht, herausfahrende Modellteile, verschiebbare Bodenschichten, bewegliche Plattform, transparente Schichten, mechanische Verwandlung | – | Backlog; beim ersten Einsatz als Modul bauen (Kandidat: `v2/diorama.js`), dazu gemeinsamer Reveal-Klang (SHORTS_REGIE §10) |
+
 ## Technik-Backlog (Lernregel 8: pro Folge mindestens eine neue, stilpassende Technik)
 Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nachtragen.
 - Sockelphysik (Kippen beim Beschleunigen, Nachrutschen, Einsinken in Flüssigkeit) – Wiedererkennung + Gewicht.
@@ -106,3 +118,6 @@ Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nacht
 - Hand führt Requisiten nacheinander auf dieselbe Stelle (Wort-synchron, je ein Schub) – ChatGPT Copper Nr. 4, offen.
 - Schlacht als EIN Muster lesen: eine Linie, eine Lücke, ein Schiff fährt hindurch (1-1,5 s) – ChatGPT Copper Nr. 5, offen.
 - Wandernder Glanzreflex über ein Material auf dem Schlüsselwort (Sprite additiv, Spitze auf dem Wort) – EINGESETZT Copper 1,3-2,1 s.
+- Kamera (Update V2): Objekt-POV, Top-Down, Reveal-Shot, Parallaxe, extremer Größenübergang L1↔L6, Fahrt durch ein geöffnetes Schnittmodell.
+- Übergänge (Update V2): Match on Action, Zoom-Through, gleiche Form/Farbe, fortlaufende Bewegung über den Schnitt (Fall setzt sich fort).
+- Sound: wiedererkennbarer Diorama-Reveal-Klang (Holz + Mechanik), in jeder Folge gleich.

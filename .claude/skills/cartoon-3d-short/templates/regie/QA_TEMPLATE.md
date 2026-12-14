@@ -27,6 +27,17 @@ Ein Blick in den Quellcode belegt keine Bildwirkung. Keine Noten, keine erfunden
 | K9 Text und Ton? (im fertigen Clip: Verständlichkeit, Synchronität, Überdeckung) | ungeprüft | | | | |
 | F1 Finaler Export: Übergänge (qa/final_transitions.jpg), Länge, Format, FPS, Tonspur | ungeprüft | | qa/final_export.md | | |
 
+## Regiefragen (Regie-Update V2, SHORTS_REGIE Abschnitt 3; Beleg = sichtbare Beobachtung, Wirkung selbst bleibt U4)
+| Prüffrage | Status | Zeitcode | Datei/Clip | Konkreter Beleg | Konsequenz |
+|---|---|---|---|---|---|
+| R1 Hook: erstes Bild stumm neugierig, Handlung ab Frame 1 erkennbar? (Frame 0 + Karte 160x284) | ungeprüft | | | | |
+| R2 Story: Situation ändert sich laufend, Ursache → Handlung → Folge → Reaktion sichtbar, wichtige Infos demonstriert? (längste Strecke ohne Veränderung nennen) | ungeprüft | | | | |
+| R3 Kamera: jede Fahrt mit Funktion, verschiedene Perspektiven/Größenebenen, Orientierung erhalten, Lesbarkeitshalte? | ungeprüft | | | | |
+| R4 Figuren: handeln aktiv, reagieren auf die Umgebung, Emotion in 160x284 erkennbar? | ungeprüft | | | | |
+| R5 Welt: Hintergrund lebt, ohne die Handlung zu überlagern; Atmosphäre/Licht stützt die Geschichte? | ungeprüft | | | | |
+| R6 Originalität: Moment, der nur mit unserem Diorama geht, eigener Höhepunkt, BLOKY ohne Logo erkennbar (welche Merkmale)? | ungeprüft | | | | |
+| R7 Ende: Hook-Versprechen eingelöst, gestaltetes letztes Bild, keine Verlängerung? | ungeprüft | | | | |
+
 ## Automatische Messungen (`regie_qa.py check <plan> <video>`)
 | Prüfung | Status | Zeitcode | Datei | Ergebnis | Konsequenz |
 |---|---|---|---|---|---|
