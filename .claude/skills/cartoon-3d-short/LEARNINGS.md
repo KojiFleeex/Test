@@ -557,3 +557,9 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - Glint-Übergabe: Der GLINT-Sprite bekommt 1799-1835 `depthTest = false` (Bolzen im Amboss/Hose verdeckt sonst). Danach wieder true.
 - Schmiede-Kamera: Die Hände halten die Bolzen ca. 1 m auseinander entlang z auf y 1,4. Die Frontalkamera steht +3,3 in x vom Kopf, fov 42.
 - Offen: Teerrumpf beim Bewuchs liest sich nicht als Holz; Kerbe 48,5 s schwach; weiße französische Wimpel vor Himmel schwach; Arbeiter-Abgang 5,8 s nur angeschnitten.
+
+## Copper Abschluss (2026-12-14) – Komponenten aus V2
+- `camera.js` exportiert jetzt `camTrack(keys, { end, arcDeg, push, drift })`, `burstEase`, `camS` (Code identisch zur copper.js-Kopie; copper.js nutzt es mit `end: END`, 6 Pick-Frames pixelgleich). Neue Stories IMPORTIEREN, nicht kopieren. Alte Stories (ice, pisa, bigben, molasses*) behalten ihre Kopie.
+- `reflect.js` exportiert `studioEnv(renderer, {stops, clouds, silhouettes})` (Default = Copper-Env) und `glossBand(mat).set(dir, offset, point, strength)` (verkettet onBeforeCompile, eigener Cache-Key). Test: `story=copper&pick=24&glosstest=1`.
+- `regie_qa.py gate`: Bei REGIE.md mit Abschnitt „Erstdurchgang-Mindeststandard“ braucht jede Sinneinheit `f <nr>` in der letzten Spalte, und jeder Punkt muss abgehakt oder „entfällt: Grund“ sein (alte Folgen ohne den Abschnitt bleiben unberührt).
+- Analyse V1→V2: `shorts/copper/V1_V2_ANALYSE.md`. Neue Refs: `copper_v2_hook_hose|bohrmakro|werkbank`. Die Regressionsbasis ist auf V2 umgestellt.

@@ -179,3 +179,53 @@ export function auditRig(rig, f0, f1, camera) {
   const hold = sp.filter((s) => s < 1.5).length / sp.length, fast = sp.filter((s) => s >= 12).length / sp.length;
   return { holdPct: +(hold * 100).toFixed(1), fastPct: +(fast * 100).toFixed(1), median: sp.sort((a, b) => a - b)[sp.length >> 1] };
 }
+
+// ---------------------------------------------------------------- KEY TRACK (Standard ab Copper V2; vorher in jeder Story kopiert, CM-07)
+// keys: [f, S | (f) => S, ease, burstY, noCreep]
+//   S = { pos:[x,y,z], look:[x,y,z], fov, roll }. A function key MUST be pure (where/head/SPOT): never read state that
+//   cast.act() writes (handPos), because pick/partial renders then see the previous frame's value (CM-29).
+//   ease: "inOutSine" (default) | "linear" | "hold" | "burst" (fast start, long settle) | "cut" (hold the previous key
+//   until this frame, then jump) | any ease name / function.
+//   burstY: lifts the path in an arc (sin) by this many units.
+//   noCreep: "linear"/"hold" keys >= 12 f get a baked creep (arc ±arcDeg/f + push) so holds never die; set 1 for framed holds
+//   where the subject must stay put (CM-28: creep pushed Jack out of frame / the camera into his head).
+//   end: loop length; the calm drift is periodic over `end` so a looping short closes exactly (drift: false = off).
+const _cl01 = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const _D2R = Math.PI / 180, _TAU = Math.PI * 2;
+export const burstEase = (() => { const n = 400, tab = new Float32Array(n + 1); let acc = 0; const v = (t) => (t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5));
+  for (let i = 0; i <= n; i++) { tab[i] = acc; acc += v(i / n) / n; } for (let i = 0; i <= n; i++) tab[i] /= acc; return (t) => tab[Math.round(_cl01(t) * n)]; })();
+export function camTrack(keys, { end = Infinity, arcDeg = 0.12, push: PUSH = 0.07, drift = true } = {}) {
+  const ARC = (i) => (i % 2 ? 1 : -1) * arcDeg * _D2R;
+  const wrap = (f) => (f < 0 ? f + end : f >= end ? f - end : f);
+  const st = (k, f) => (typeof k[1] === "function" ? k[1](f) : k[1]);
+  const bake = (s, arc, push) => { let pos = lerp3(s.pos, s.look, push); const ox = pos[0] - s.look[0], oz = pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc);
+    pos = [s.look[0] + ox * c - oz * sn, pos[1], s.look[2] + ox * sn + oz * c]; return { ...s, pos }; };
+  for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1], n = b[0] - a[0];
+    if ((b[2] === "linear" || b[2] === "hold") && n >= 12 && b[0] < end && !b[4]) { const s0 = b[1], arc = ARC(i) * Math.min(n, 60), push = PUSH * Math.min(1, n / 40);
+      b[1] = (f) => bake(typeof s0 === "function" ? s0(f) : s0, arc, push); } }
+  const dA = new THREE.Vector3(), dB = new THREE.Vector3(), q = new THREE.Quaternion(), qa = new THREE.Quaternion();
+  return (f) => {
+    let i = 0; while (i + 1 < keys.length && f >= keys[i + 1][0]) i++;
+    const a = keys[i], b = keys[i + 1]; let s;
+    if (!b || f < a[0]) s = { ...st(a, f) };
+    else if (b[2] === "cut") s = { ...st(a, f) };
+    else {
+      const en = b[2] || "inOutSine", e = en === "hold" || en === "lin" || en === "linear" ? ease.linear : en === "burst" ? burstEase : ease[en] || en;
+      const t = e(_cl01((f - a[0]) / (b[0] - a[0]))), A = st(a, f), B = st(b, f), p = lerp3(A.pos, B.pos, t);
+      p[1] += Math.sin(Math.PI * t) * (b[3] || 0);
+      dA.set(A.look[0] - A.pos[0], A.look[1] - A.pos[1], A.look[2] - A.pos[2]); dB.set(B.look[0] - B.pos[0], B.look[1] - B.pos[1], B.look[2] - B.pos[2]);
+      const la = dA.length(), lb = dB.length(); dA.normalize(); dB.normalize();
+      if (dA.dot(dB) < -0.999) dB.x += 0.02;
+      qa.setFromUnitVectors(dA, dB.normalize()); q.identity().slerp(qa, t); const d = dA.clone().applyQuaternion(q).multiplyScalar(lerp(la, lb, t));
+      s = { pos: p, look: [p[0] + d.x, p[1] + d.y, p[2] + d.z], fov: lerp(A.fov ?? 40, B.fov ?? 40, t), roll: lerp(A.roll ?? 0, B.roll ?? 0, t) };
+    }
+    if (drift) {   // calm drift, periodic over `end` (less on macros + ultra-wides)
+      const fw = isFinite(end) ? wrap(f) : f, P = isFinite(end) ? end : 1920, th = (0.8 * Math.sin(_TAU * 6 * fw / P) + 0.2 * Math.sin(_TAU * 16 * fw / P + 1.3)) * _D2R;
+      const dx = s.look[0] - s.pos[0], dz = s.look[2] - s.pos[2], dh = Math.hypot(dx, dz) || 1, k = Math.min(dh, 20) / dh, cx = s.pos[0] + dx * k, cz = s.pos[2] + dz * k;
+      const ox = s.pos[0] - cx, oz = s.pos[2] - cz, small = s.fov > 80 ? 0.35 : s.fov < 30 ? 0.25 : 1, c = Math.cos(th * small), sn = Math.sin(th * small);
+      s.pos = [cx + ox * c - oz * sn, s.pos[1] + 0.02 * small * Math.sin(_TAU * 13 * fw / P + 0.7), cz + ox * sn + oz * c]; }
+    return s;
+  };
+}
+/** camera state helper for camTrack keys */
+export const camS = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });

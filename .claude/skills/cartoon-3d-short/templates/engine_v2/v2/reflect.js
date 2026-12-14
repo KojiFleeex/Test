@@ -168,3 +168,33 @@ export function envToMetals(root, tex, { minMetal = 0.5, maxRough = 0.5, intensi
       if ((m.metalness ?? 0) >= minMetal || (m.roughness ?? 1) <= 0.15 && (m.metalness ?? 0) > 0.2) { m.envMap = tex; m.envMapIntensity = intensity * (m.envMapIntensity ?? 1); m.needsUpdate = true; n++; } } });
   return n;
 }
+
+// ---------------------------------------------------------------- studio env for metals (Standard ab Copper V2)
+/** Painted equirect env for warm metals (copper sheathing, brass, coins): sky gradient -> BROAD bright horizon band ->
+ *  DARK ground + silhouettes. The real scene capture (sceneEnv) mirrors pale paving and makes metal look flat; this one
+ *  gives a soft gloss band + readable metal. Before/after: shorts/copper/qa/v2/01+02 (brick look gone). Defaults = Copper V2.
+ *  Apply per mesh: m.envMap = studioEnv(renderer); m.needsUpdate = true (keep the scene env for everything else). */
+export function studioEnv(renderer, { stops = [[0, "#8fbdf0"], [0.3, "#d4e8fb"], [0.47, "#fff8ea"], [0.565, "#fff0d8"], [0.6, "#8a7462"], [0.7, "#5e5046"], [1, "#3c342e"]],
+  clouds = [[60, 70], [230, 110], [400, 60]], silhouettes = 9, silColor = "#4a4038" } = {}) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
+  for (const [o, c] of stops) gr.addColorStop(o, c);
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = "rgba(255,255,255,0.55)"; for (const [x, w] of clouds) { g.beginPath(); g.ellipse(x, 70, w, 16, 0, 0, 7); g.fill(); }
+  g.fillStyle = silColor; for (let i = 0; i < silhouettes; i++) g.fillRect(i * 58 + 8, 136, 26 + (i % 3) * 10, 10 + (i % 2) * 6);
+  const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose(); return e;
+}
+
+/** Broad soft gloss band that sweeps over a (curved) metal surface - driven per frame, no sprite. Chains onBeforeCompile.
+ *  const gb = glossBand(mat);  each frame: gb.set(dir[3], offset, point[3], strength)  (strength 0 = off)
+ *  The band is the plane dot(worldPos - point, dir) = offset; width ~0.17 world units; tinted by the base colour
+ *  (white burns out on copper). Same math as the Copper V2 plate shader (copperworld plateMat). */
+export function glossBand(mat, { width2 = 0.03, warm = [0.3, 0.2, 0.1], gain = 2.2, key = "gb" } = {}) {
+  const U = { uGbA: { value: new THREE.Vector4() }, uGbP: { value: new THREE.Vector4() } }, prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (s, r) => { prev && prev.call(mat, s, r); Object.assign(s.uniforms, U);
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vGbW;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvGbW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec4 uGbA, uGbP; varying vec3 vGbW;")
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\nif (uGbP.w > 0.0) { float gd = dot(vGbW - uGbP.xyz, uGbA.xyz) - uGbA.w; totalEmissiveRadiance += (diffuseColor.rgb * ${gain.toFixed(3)} + vec3(${warm.map((v) => v.toFixed(3)).join(", ")})) * uGbP.w * exp(-gd * gd / ${width2.toFixed(4)}); }`); };
+  const pk = mat.customProgramCacheKey?.bind(mat); mat.customProgramCacheKey = () => (pk ? pk() : "") + key;
+  mat.needsUpdate = true;
+  return { uniforms: U, set(dir, offset, point, strength) { const l = Math.hypot(dir[0], dir[1], dir[2]) || 1; U.uGbA.value.set(dir[0] / l, dir[1] / l, dir[2] / l, offset); U.uGbP.value.set(point[0], point[1], point[2], strength); } };
+}

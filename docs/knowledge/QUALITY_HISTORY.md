@@ -43,6 +43,9 @@ VERBESSERUNG.md und camcheck.
 - Besser als bisher (mit Beleg): Beweis-Shot intakt → rostig am selben Objekt (33,1-35,1 s); Schnittmodell deckend mit Labels (44,3-48,6 s); ein Schnitt statt Reißschwenk (15,93 s) · Schlechter/gleich: Figuren am Bildrand (CM-05, 5 Tags), Saintes unverändert
 - Neue Technik: Schnittmodell mit Zeitraffer-Abtrag + Kontakt-Ring; wandernder Glanzreflex auf dem Schlüsselwort · Neue Referenzszene: copper_plankenbruch (refshot)
 - Offen: Handschieben der Gegenmittel (ChatGPT Nr. 4), Saintes vereinfachen (Nr. 5), Schild-NDC-Check (CM-27)
+- **V2** (Regie V2 von ChatGPT, ein Vollrender, Commit 5a9e2b5): Belege `shorts/copper/qa/v2/01-11` (V1/V2 gleiche Frames), Analyse `shorts/copper/V1_V2_ANALYSE.md`
+- Besser mit Beleg: Hook-Requisit + Loop (0,9 s / 63 s), Kupfermaterial (5-7 s), Bohrmakro (12-15 s), Mittel-Werkbank (16-21 s), Zeitraffer + Rennen (21-24 s), Krümel-Vorbote (31,8 s), Schilder nebeneinander (52 s), Glanz-Übergabe (60 s) · Gleich/schwach: Kerbe 48,5 s, weiße Wimpel 56 s, Arbeiter 5,8 s, Teerrumpf
+- Neue Referenzszenen: copper_v2_hook_hose, copper_v2_bohrmakro, copper_v2_werkbank · Extern V2: X1/X2 ausstehend
 
 ## Eintrag pro Produktion (Vorlage)
 ```

@@ -68,6 +68,11 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
 - In Komponenten behoben: copperfx.js (Labels depthWrite, Bolzenmaterialien) · OFFEN: Thumbnail-Kamera und Schild-Prüfung nur in stories/copper.js bzw. manuell
 - Für künftige Videos: „intakt → Veränderung am selben Objekt → Reaktion“ (VISUAL_STANDARDS); eine nähere Linse braucht Haltepunkte je Objekt statt linearer Fahrt
 - Korrekturrunden: 1 (mit 2 kleinen Nachkorrekturen nach eigenem Vorher/Nachher) · Teilrender statt Komplettrender: ja
+- **V2-Lehre (allgemein):** V1 erklärte per Behauptung + Requisit, V2 per sichtbarem Vorgang an EINEM Objekt (Schnittmakro, Werkbank, Zeitraffer, Vorbote). Ursache: Regieplan fragte nicht pro Satz nach Blickziel und Beleg-Frame → jetzt Pflichtspalte + Mindeststandard + gate [CM-03]
+- Kupfer wirkte als Ziegel → Env-Capture mit hellem Kai → gemaltes Studio-Env + Glanzband-Shader, jetzt `reflect.js` (Modul)
+- Figur rutschte aus gerahmten Halten → eingebautes Kriechen → `noCreep` [CM-28]; Pick-Render zeigte falschen Ausschnitt → Kamera las `handPos` [CM-29]
+- camTrack war in 10 Stories kopiert [CM-07] → `camera.js camTrack`, pixelgleich umgestellt
+- Vollrender war gerechtfertigt (Material in fast jeder Einstellung); Teilrender bleibt Standard für lokale Fehler
 
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```

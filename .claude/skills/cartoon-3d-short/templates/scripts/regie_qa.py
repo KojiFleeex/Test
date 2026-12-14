@@ -1185,6 +1185,14 @@ def cmd_gate(a):
     shot_rows = [l for l in R.splitlines() if l.startswith("|") and re.match(r"^\|\s*\d", l)]
     if len(shot_rows) < 3:
         bad.append(f"REGIE.md: Shot-Tabelle hat {len(shot_rows)} Zeilen mit Zeitmarke (mind. 3, eine pro Sinneinheit)")
+    if "## Erstdurchgang-Mindeststandard" in R:   # ab Copper V2 (REGIE_TEMPLATE): pro Satz Beleg-Frame + Mindeststandard abgehakt [CM-03]
+        nof = [l.split("|")[1].strip() for l in shot_rows if not re.search(r"\bf\s*\d{1,5}", l.rstrip(" |").rsplit("|", 1)[-1])]
+        if nof:
+            bad.append(f"REGIE.md: {len(nof)} Sinneinheit(en) ohne Beleg-Frame 'f <nr>' in der letzten Spalte (z. B. {', '.join(nof[:3])})")
+        ms = R.split("## Erstdurchgang-Mindeststandard")[1].split("\n## ")[0]
+        open_ = [l.strip()[6:60] for l in ms.splitlines() if l.strip().startswith("- [ ]") and "entfällt" not in l]
+        if open_:
+            bad.append(f"REGIE.md: Erstdurchgang-Mindeststandard {len(open_)} Punkt(e) weder abgehakt noch 'entfällt: Grund' ({open_[0]}…)")
     kp = os.path.join(E, "CHATGPT_KONZEPT.md")
     if os.path.exists(kp) and len([l for l in open(kp, encoding="utf-8").read().splitlines()[2:] if l.strip()]) >= 3:
         ab = R.split("## Abgleich mit dem ChatGPT-Regiekonzept")[-1] if "## Abgleich mit dem ChatGPT-Regiekonzept" in R else ""

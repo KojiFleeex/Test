@@ -7,10 +7,10 @@ import * as THREE from "three";
 import { buildCopperWorld } from "../copperworld.js";
 import { makeCopperFX } from "../copperfx.js";
 import { makeCopperCast } from "../coppercast.js";
-import { ease } from "../camera.js";
+import { ease, camTrack as camTrackM } from "../camera.js";
 import { outdoorLook } from "../outdoor.js";
 import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
-import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL, sceneEnv, envToMetals } from "../reflect.js";
+import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL, sceneEnv, envToMetals, studioEnv, glossBand } from "../reflect.js";
 import { PRE, END, SPOT, WATER_Y, BOARD } from "./copper_layout.js";
 
 export { PRE, END };
@@ -30,41 +30,8 @@ const wrap = (f) => (f < 0 ? f + END : f >= END ? f - END : f);   // voice frame
 export const CUTS = [352, 404, 475, 622, 692, 861, 920, 950, 1106, 1250, 1325, 1896, 1918];                           // hard cuts (voice frames): beach (Alarm teleports), soap, battery
 const TY = BOARD.tableY;
 
-// ----------------------------------------------------------------- camera (camTrack from ice.js r2: creep baked into end keys)
-const ARC = (i) => (i % 2 ? 1 : -1) * 0.12 * D2R, PUSH = 0.07;
-const BURST = (() => { const n = 400, tab = new Float32Array(n + 1); let acc = 0; const v = (t) => (t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5));
-  for (let i = 0; i <= n; i++) { tab[i] = acc; acc += v(i / n) / n; } for (let i = 0; i <= n; i++) tab[i] /= acc; return (t) => tab[Math.round(cl(t) * n)]; })();
-function camTrack(keys) {
-  const st = (k, f) => (typeof k[1] === "function" ? k[1](f) : k[1]);
-  const bake = (s, arc, push) => { let pos = L3(s.pos, s.look, push); const ox = pos[0] - s.look[0], oz = pos[2] - s.look[2], c = Math.cos(arc), sn = Math.sin(arc);
-    pos = [s.look[0] + ox * c - oz * sn, pos[1], s.look[2] + ox * sn + oz * c]; return { ...s, pos }; };
-  for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1], n = b[0] - a[0];
-    if ((b[2] === "linear" || b[2] === "hold") && n >= 12 && b[0] < END && !b[4]) { const s0 = b[1], arc = ARC(i) * Math.min(n, 60), push = PUSH * Math.min(1, n / 40);
-      b[1] = (f) => bake(typeof s0 === "function" ? s0(f) : s0, arc, push); } }
-  const dA = new THREE.Vector3(), dB = new THREE.Vector3(), q = new THREE.Quaternion(), qa = new THREE.Quaternion();
-  return (f) => {
-    let i = 0; while (i + 1 < keys.length && f >= keys[i + 1][0]) i++;
-    const a = keys[i], b = keys[i + 1]; let s;
-    if (!b || f < a[0]) s = { ...st(a, f) };
-    else if (b[2] === "cut") s = { ...st(a, f) };                   // hard cut: hold a until b's frame
-    else {
-      const en = b[2] || "inOutSine", e = en === "hold" || en === "lin" || en === "linear" ? ease.linear : en === "burst" ? BURST : ease[en] || en;
-      const t = e(cl((f - a[0]) / (b[0] - a[0]))), A = st(a, f), B = st(b, f), p = L3(A.pos, B.pos, t);
-      p[1] += Math.sin(Math.PI * t) * (b[3] || 0);
-      dA.set(A.look[0] - A.pos[0], A.look[1] - A.pos[1], A.look[2] - A.pos[2]); dB.set(B.look[0] - B.pos[0], B.look[1] - B.pos[1], B.look[2] - B.pos[2]);
-      const la = dA.length(), lb = dB.length(); dA.normalize(); dB.normalize();
-      if (dA.dot(dB) < -0.999) dB.x += 0.02;
-      qa.setFromUnitVectors(dA, dB.normalize()); q.identity().slerp(qa, t); const d = dA.clone().applyQuaternion(q).multiplyScalar(lerp(la, lb, t));
-      s = { pos: p, look: [p[0] + d.x, p[1] + d.y, p[2] + d.z], fov: lerp(A.fov ?? 40, B.fov ?? 40, t), roll: lerp(A.roll ?? 0, B.roll ?? 0, t) };
-    }
-    // calm drift, PERIODIC over END so the loop closes exactly (less on macros + ultra-wides)
-    const fw = wrap(f), th = (0.8 * Math.sin(TAU * 6 * fw / END) + 0.2 * Math.sin(TAU * 16 * fw / END + 1.3)) * D2R;
-    { const dx = s.look[0] - s.pos[0], dz = s.look[2] - s.pos[2], dh = Math.hypot(dx, dz) || 1, k = Math.min(dh, 20) / dh, cx = s.pos[0] + dx * k, cz = s.pos[2] + dz * k;
-      const ox = s.pos[0] - cx, oz = s.pos[2] - cz, small = s.fov > 80 ? 0.35 : s.fov < 30 ? 0.25 : 1, c = Math.cos(th * small), sn = Math.sin(th * small);
-      s.pos = [cx + ox * c - oz * sn, s.pos[1] + 0.02 * small * Math.sin(TAU * 13 * fw / END + 0.7), cz + ox * sn + oz * c]; }
-    return s;
-  };
-}
+// ----------------------------------------------------------------- camera: camTrack lives in camera.js since Copper V2 (identical code, end = END)
+const camTrack = (keys) => camTrackM(keys, { end: END });
 const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
 
 export async function build({ scene, look, camera, renderer, w, h, overlay }) {
@@ -88,12 +55,9 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   // V2 copper material: capture the REAL quay + sky + basin once (hull hidden) so the sheathing + pants mirror bright sky over a dark quay
   // (the real quay paving is pale -> its capture mirrors as flat orange; a studio env with bright sky / sharp horizon / DARK quay gives
   //  the broad soft gloss band along the bilge + readable metal, CM-15 warmth kept by the plate shader)
-  const cuEnv = () => { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, "#8fbdf0"); gr.addColorStop(0.3, "#d4e8fb"); gr.addColorStop(0.47, "#fff8ea"); gr.addColorStop(0.565, "#fff0d8"); gr.addColorStop(0.6, "#8a7462"); gr.addColorStop(0.7, "#5e5046"); gr.addColorStop(1, "#3c342e");
-    g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = "rgba(255,255,255,0.55)"; for (const [x, w] of [[60, 70], [230, 110], [400, 60]]) { g.beginPath(); g.ellipse(x, 70, w, 16, 0, 0, 7); g.fill(); }   // cloud streaks
-    g.fillStyle = "#4a4038"; for (let i = 0; i < 9; i++) g.fillRect(i * 58 + 8, 136, 26 + (i % 3) * 10, 10 + (i % 2) * 6);   // quay silhouettes on the horizon
-    const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
-    const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose(); return e; };
+  const cuEnv = () => studioEnv(renderer);   // reflect.js studioEnv (defaults = this copper env)
+  // ?glosstest=1: proves the shared reflect.js glossBand on the pants (off by default, the video does not use it)
+  const GBT = QS.get("glosstest") ? (() => { let m = null; CC.props.pants?.traverse((o) => { if (!m && o.isMesh && o.material.metalness > 0.5) m = o.material; }); console.log("[glosstest] material", !!m); return m ? glossBand(m) : null; })() : null;
   { const envQ = QS.get("noenv") ? null : QS.get("quayenv") ? (W.update(20, 20 / 30), sceneEnv(renderer, scene, look, { at: V(-1.0, 1.2, 50.5), size: 128, hide: [W.alarm] })) : cuEnv();
     if (envQ) { let n = 0; W.alarm.traverse((o) => { if (o.name === "copperPlates") { o.material.envMap = envQ; o.material.needsUpdate = true; n++; } });
       for (const k of ["pants", "pantsLine"]) CC.props[k]?.traverse((o) => { if (o.isMesh && o.material.metalness > 0.5) { o.material.envMap = envQ; o.material.needsUpdate = true; } });
@@ -344,6 +308,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     if (f >= 1640 && f < 1800) FX.smoke.userData.set(f, smokeEm(f)); else FX.smoke.visible = false;
     for (const [s, f0] of SIGNS) s.userData.set(f, f0);
     glintAt(f);
+    if (GBT) { const c = new THREE.Box3().setFromObject(CC.props.pants).getCenter(V()); GBT.set([1, 0.3, 0], 0, toA(c), 0.6); console.log("[glosstest]", toA(c).map((v) => v.toFixed(2)).join(",")); }
   }
   function hideDupes(f) {   // cast stand-ins replaced by the FX hero props
     const PR = CC.props; for (const k of ["note", "boltHead"]) if (PR[k]) PR[k].visible = false;

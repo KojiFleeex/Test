@@ -10,7 +10,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `engine.js` | Renderer + Szene + Look + Post + Story | `createEngine(canvas, story, {w,h})` → `{renderFrame, story}`; Hooks `timeAt`, `afterLook`, `S.post`; `ctx.overlay` (nach Post) | Story-Objekt `story` nur für Proben |
 | `post.js` | AO → DOF → Motion Blur → God Rays/Bloom → Tonemap → Grade → Vignette | `makePost`, `post.update({focus,range,bokeh,prevVP,mb})`; CoC-Uniforms pro Frame, Schärfezone smoothstep(.4R,R) | range ≥ 3×near |
 | `look.js` | Himmel, Sonne mit VSM, IBL, Nebel, Presets | `new Look(r,'day')`, `apply`, `update(cam,focus,radius,t)`, `mat()` | Env nur bei Preset-Wechsel backen |
-| `camera.js` | Kamerasprache (hold/move/flyThrough/drone/follow/orbit/whipPan/crane/dollyZoom/sequence) | `sequence(keys)`, `applyCam`, `vpAt`, `auditRig` | outExpo-Sprung im 1. Frame; `camTrack` (ice.js) noch nicht hier |
+| `camera.js` | Kamerasprache (hold/move/flyThrough/drone/follow/orbit/whipPan/crane/dollyZoom/sequence) | `camTrack(keys,{end})` + `camS` + `burstEase` (Standard-Keykamera seit Copper V2, Keys `[f, S|fn, ease, burstY, noCreep]`), `sequence(keys)`, `applyCam`, `vpAt`, `auditRig` | outExpo-Sprung im 1. Frame; `camTrack` (ice.js) noch nicht hier |
 
 ## Welt
 | Komponente | Zweck | API | Einsatz |
@@ -21,7 +21,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `buildings1919.js` | detaillierte Stadtgebäude 1900-1920 | `houseRow`, `warehouse`, `shed`, `firehouse`, `courthouse`, `tankSkin({wordU})` | gemerged, schnell |
 | `streetlife1919.js` | Pflaster-Shader, Verkehr, Fahnen, Rauch, Vögel, Passanten | `applyGround`, `buildStreetLife(...)`, `LIFE.update(f,T,…,{f})` | vor buildTabletop |
 | `props.js` / `city.js` / `clock.js` | Assets (Mauern, Turm, Loks, Wagen, Kisten …), Stadt/Brücke, Uhrturm + Uhrwerk + Raum | siehe SKILL.md | `campanile({color})` bricht den Turm |
-| `sunfx.js` / `reflect.js` | sichtbare Sonne/Glare/Rim; planare Spiegelung, nasser Boden, Szene-Env für Metalle | `addSunFlare`, `RimLight`, `PlanarReflection`, `wetGround`, `sceneEnv/envToMetals` | Godrays mit `FL.near` skalieren |
+| `sunfx.js` / `reflect.js` | sichtbare Sonne/Glare/Rim; planare Spiegelung, nasser Boden, Szene-Env für Metalle | `addSunFlare`, `RimLight`, `PlanarReflection`, `wetGround`, `studioEnv(renderer)` (gemaltes Metall-Env, Copper V2), `glossBand(mat).set(dir,off,pt,k)` (weiches Glanzband), `sceneEnv/envToMetals` | Godrays mit `FL.near` skalieren |
 | `fx.js` | Schnee, Feuerwerk, Schwarm, Blitz, Wasser, Label | `.userData.update` | Labels → `ctx.overlay` |
 
 ## Figuren und Requisiten
@@ -35,11 +35,11 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 ## Story-lokale Lösungen (OFFEN: verallgemeinern)
 | Lösung | Wo | Ziel-Modul | Warum |
 |---|---|---|---|
-| `camTrack` (Kriechen im End-Key, Hold-Bögen) | `stories/ice.js` | `camera.js` | [CM-07] wurde in jeder Folge neu kopiert |
-| `burst`-Ease | `stories/pisa.js` | `camera.js` `ease` | [CM-07] |
+| ~~`camTrack`~~ ERLEDIGT Copper-Abschluss: `camera.js` `camTrack` (pixelgleich, copper.js nutzt es) | – | `camera.js` | [CM-07]; ältere Stories behalten ihre Kopie (abgeschlossen, nicht anfassen) |
+| ~~`burst`-Ease~~ ERLEDIGT: `camera.js` `burstEase` (Key-Ease `"burst"`) | – | `camera.js` | [CM-07] |
 | Pop mit Untergrenze 1e-4 | ice.js | gemeinsamer Helfer (`fx.js` `popScale`) | [CM-17] |
-| Kupfer-Studio-Env `cuEnv()` + Plattenshader (Lichtkante, Glanzband-Uniforms) | copper.js, copperworld.js `plateMat` | `reflect.js` (Studio-Env) / Material-Preset | in jeder Metall-Folge brauchbar (VISUAL_STANDARDS Kupfer) |
-| `noCreep`-Flag (5. Key-Element) | copper.js camTrack | `camera.js` | [CM-28] |
+| ~~Kupfer-Studio-Env + Glanzband~~ ERLEDIGT: `reflect.js` `studioEnv`, `glossBand` (Beleg: Copper-Regressionsframes pixelgleich, `?glosstest=1` auf der Hose) · OFFEN bleibt die Plattenkante (Lichtkante je Platte) in `copperworld.js plateMat` | copperworld.js | Material-Preset | Plattenmuster ist rumpfspezifisch |
+| ~~`noCreep`-Flag~~ ERLEDIGT: 5. Key-Element in `camera.js camTrack` | – | `camera.js` | [CM-28] |
 | Label-`fit`-Pass (≤ 82 % Breite, Ränder) | molasses.js | `fx.js` `label` | [CM-05] |
 | `dofAt`-Wrapper (Kopf der größten Figur, Rack-Einrasten) | molasses.js | `post.js`/Story-Helfer | [CM-12] |
 | Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind) | molasses.js | eigener Helfer | wiederverwendbar |

@@ -38,6 +38,7 @@ Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py`
   Beweis-Detail, riskanteste Bewegung, Brett-Szene, eine Zeile pro Sinneinheit mit Bildbeweis; jede Kamerafahrt: "Was weiß
   ich am Ende zusätzlich?"
 - REGIE.md-Felder **Neue Technik** (aus dem Backlog der ANIMATION_LIBRARY) und **Vorwissen genutzt** (CM-IDs, Referenzszenen).
+- REGIE.md-Abschnitt **Erstdurchgang-Mindeststandard** (aus Copper V2) abhaken; pro Satz: Änderung · Blick · Beleg-Frame.
 - `qa_plan.json` füllen: keyframes, thumb_candidates (3), critical_shots, probes (0-3 s + schwierigster Moment), scenes,
   impacts, cuts/planned_jumps, transitions. Danach ohne weitere Rückfragen bis Phase 4 durcharbeiten.
 

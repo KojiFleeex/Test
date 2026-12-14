@@ -15,8 +15,8 @@
  ],
  "why": "Phase 5 Vorher/Nachher-Gewinn: rostiger Bolzen neben dem Gesicht, intakter Nachbar vorher im Bild (qa/patch_r_bolzen)",
  "date": "2026-12-14",
- "story_hash": "ff3ccceb8563",
- "engine_hash": "243292a068ee",
+ "story_hash": "8303a81a3547",
+ "engine_hash": "9555bf212cfb",
  "probe": {
   "frame": 1047,
   "preset": "day",

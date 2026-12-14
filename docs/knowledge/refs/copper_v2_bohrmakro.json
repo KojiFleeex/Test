@@ -1,0 +1,158 @@
+{
+ "id": "copper_v2_bohrmakro",
+ "episode": "copper",
+ "page": "t_story.html",
+ "query": "story=copper",
+ "frame": 399,
+ "t": 13.3,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "makro",
+  "schnitt",
+  "mechanismus",
+  "holz",
+  "tier"
+ ],
+ "why": "Copper V2 Vorher/Nachher qa/v2/03: Tunnel waechst sichtbar im Schnittholz",
+ "date": "2026-12-14",
+ "story_hash": "8303a81a3547",
+ "engine_hash": "9555bf212cfb",
+ "probe": {
+  "frame": 399,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    36.267,
+    2.354,
+    58.78
+   ],
+   "look": [
+    36.29,
+    2.349,
+    58
+   ],
+   "fov": 30,
+   "roll": 0,
+   "near": 0.1,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 0.784,
+   "range": 0.3,
+   "bokeh": 2.967
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 125,
+   "sunEl": 32,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.14,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     47.405,
+     9.829,
+     50.218
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ff8a3a",
+    "intensity": 7.822,
+    "pos": [
+     -61.5,
+     1.45,
+     25.7
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 0.562,
+    "pos": [
+     39.214,
+     -9.103,
+     -41.409
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0,
+  "cover": [
+   {
+    "name": "drill",
+    "share": 1,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#fff0dc",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.82,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   }
+  ]
+ }
+}
