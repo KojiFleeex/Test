@@ -12,9 +12,19 @@ import { outdoorLook } from "../outdoor.js";
 import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
 import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL, sceneEnv, envToMetals, studioEnv, glossBand } from "../reflect.js";
 import { PRE, END, SPOT, WATER_Y, BOARD } from "./copper_layout.js";
+import { thumbVariant, thumbLight, thumbDof } from "../thumb.js";
 
 export { PRE, END };
 export const frames = END + PRE, fps = 30, preset = "day";
+// THUMBNAIL SCENE (thumb.js, ?tn=A|B|C&pick=20): own camera, bigger pants, own face + light, never used by the video.
+// pantsAt = waistband relative to the head; cam absolute (hook spot -3.0/51.5). Render: templates/scripts/thumb_build.py
+export const THUMBS = {
+  _base: { frame: 20, emo: "curious", face: { eyes: "wide", mouth: "oh", brow: [-0.42, 0.08], look: [0.55, -0.75] }, pantsScale: 1.4, pantsAt: [0.2, -0.26, 0.16], bokeh: 3.0, fill: 1.1, gloss: 0.32 },
+  A: { label: "Authentisch", cam: { pos: [-3.1, 1.3, 53.75], look: [-2.76, 1.3, 51.5], fov: 42, roll: 1 } },
+  B: { label: "Dynamisch", emo: "surprised", face: { eyes: "wide", mouth: "oh", brow: [-0.62, -0.12], look: [0.6, -0.8] }, pantsScale: 1.55, pantsAt: [0.22, -0.24, 0.22],
+       cam: { pos: [-3.2, 0.95, 53.55], look: [-2.76, 1.35, 51.5], fov: 48, roll: -4 } },
+  C: { label: "Neugier", cam: { pos: [-3.1, 1.3, 54.0], look: [-2.74, 1.45, 51.5], fov: 50, roll: 1 }, text: ["COPPER", "PANTS?!"] },
+};
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -34,14 +44,40 @@ const TY = BOARD.tableY;
 const camTrack = (keys) => camTrackM(keys, { end: END });
 const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
 
+// thumbnail-only copper pants: bigger, per-part tone, seam rivets, a riveted patch, darker worn hems, fine scratches
+function thumbPants(pz, TN) {
+  if (!pz) return; pz.scale.multiplyScalar(TN.pantsScale || 1);
+  const k = 1.25; let base = null, brass = null, i = 0;
+  pz.traverse((o) => { if (!o.isMesh || !(o.material?.metalness > 0.5)) return;
+    if (o.geometry.type === "SphereGeometry") { o.userData.rivet = 1; return; }
+    base = base || o.material; const m = o.material.clone(), t = [0, 0.05, -0.04, 0.03][i++ % 4];
+    m.color.set("#c9682e").offsetHSL(0.004 * Math.sign(t), 0.02 * t, t * 0.6); m.roughness = Math.min(0.6, 0.24 + (t < 0 ? 0.08 : 0)); o.material = m;
+    (TN._gb = TN._gb || []).push(glossBand(m)); });
+  if (!base) return;
+  const add = (g, m, x, y, z, rz = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.z = rz; o.castShadow = true; pz.add(o); return o; };
+  const dark = base.clone(); dark.color.set("#7a3a1e"); dark.roughness = 0.55;
+  const patch = base.clone(); patch.color.offsetHSL(-0.01, -0.06, -0.06); patch.roughness = 0.42;
+  const scr = new THREE.MeshStandardMaterial({ color: "#f3c39a", metalness: 0.6, roughness: 0.35, envMap: base.envMap });
+  const rv = new THREE.SphereGeometry(0.011, 8, 6), bm = base.clone(); bm.color.set("#a8582a"); bm.roughness = 0.38;   // copper rivets, no gold look
+  pz.traverse((o) => { if (o.userData.rivet) o.material = bm; });
+  for (const s of [-1, 1]) {
+    add(new THREE.CylinderGeometry(0.06 * k, 0.06 * k, 0.03, 14, 1, true), dark, s * 0.104 * k, -0.375 * k, 0, s * 0.1);                  // worn hem band
+    for (let j = 0; j < 3; j++) add(rv, bm, s * 0.152 * k - s * j * 0.006, (-0.17 - j * 0.07) * k, 0.03 * k);                            // outer seam rivets
+  }
+  const P = add(new THREE.BoxGeometry(0.085, 0.075, 0.012), patch, -0.096 * k, -0.27 * k, 0.07 * k, 0.08);                                // riveted patch, left leg
+  for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(rv, bm, P.position.x + dx * 0.032, P.position.y + dy * 0.027, P.position.z + 0.008).scale.setScalar(0.7);
+  for (const [x, y, r] of [[0.03, -0.1, 0.5], [0.07, -0.13, 0.2], [0.11, -0.28, -0.3]]) add(new THREE.BoxGeometry(0.05, 0.004, 0.003), scr, x * k, y * k, 0.067 * k, r);   // fine scratches
+}
+
 export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const LAY = overlay || scene;
   const QS = new URLSearchParams(globalThis.location?.search || "");
+  const TN = thumbVariant(QS, THUMBS);
   const words = await (await fetch("/shorts_copper_words.json")).json(), talk = await (await fetch("/shorts_copper_talk.json")).json();
   globalThis.__DIO = true; if (QS.get("pdbg")) globalThis.__PDBG = 1;
   const W = buildCopperWorld(scene, look, { renderer, w, h });
   const FX = makeCopperFX(scene, LAY, { renderer });
-  const CC = makeCopperCast(scene, { words, talk });
+  const CC = makeCopperCast(scene, { words, talk, tn: TN });
   CC.env.remedyGrip = (f) => FX.remedy.userData.gripAt(f);
   CC.env.firstCrumb = (f) => toA(FX.bolt.userData.firstCrumbAt(f, groundAt(BW[0], BW[2] + 0.4) + 0.02));   // V2 remedy bench: carpenter's hands follow brush / jug / hammer / board
   const cast = CC.cast;
@@ -62,6 +98,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     if (envQ) { let n = 0; W.alarm.traverse((o) => { if (o.name === "copperPlates") { o.material.envMap = envQ; o.material.needsUpdate = true; n++; } });
       for (const k of ["pants", "pantsLine"]) CC.props[k]?.traverse((o) => { if (o.isMesh && o.material.metalness > 0.5) { o.material.envMap = envQ; o.material.needsUpdate = true; } });
       console.log("[copper] quay env on", n, "plate meshes"); } }
+  if (TN) thumbPants(CC.props.pants, TN);
   // (1) iron bolt on the careened hull: world boltSpot (local +Z = outward normal)
   W.update(950, 950 / 30); W.alarm.updateMatrixWorld(true);
   const BS = W.alarm.userData.boltSpot; BS.getWorldPosition(_p); BS.getWorldQuaternion(_q); _n.set(0, 0, 1).applyQuaternion(_q);
@@ -239,7 +276,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   ]);
   // thumbnail camera (Review Nr. 6): ?thumb=x,y,z,lx,ly,lz,fov overrides the rig (dev/thumbnail only)
   const TH = QS.get("thumb") ? QS.get("thumb").split(",").map(Number) : null;
-  const rigV = TH ? () => S(TH.slice(0, 3), TH.slice(3, 6), TH[6]) : (fv) => cam(wrap(fv));
+  const rigV = TN ? () => S(TN.cam.pos, TN.cam.look, TN.cam.fov, TN.cam.roll || 0) : TH ? () => S(TH.slice(0, 3), TH.slice(3, 6), TH[6]) : (fv) => cam(wrap(fv));
 
   // ================================================================ DOF windows (voice frames)
   const rackP = (A, B, r0, r1) => (f) => L3(typeof A === "function" ? A(f) : A, typeof B === "function" ? B(f) : B, s5((f - r0) / (r1 - r0)));
@@ -340,6 +377,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
       CC.act(f, t, { ...ctxBase, cam: cm });
       hideDupes(f);
       driveFX(f);
+      if (TN?._gb) { const c = new THREE.Box3().setFromObject(CC.props.pants).getCenter(V()); for (const g of TN._gb) g.set([0.55, -0.8, 0.25], 0, toA(c), TN.gloss ?? 0.3);  if (globalThis.__PDBG) { const bb = new THREE.Box3().setFromObject(CC.props.pants); const jk = CC.cast.find((p) => p.name === "jack"); const h = jk ? jk.anchor("head", V()) : V(); console.log("[tn]", "pants", toA(bb.min).map((v) => v.toFixed(2)).join(","), toA(bb.max).map((v) => v.toFixed(2)).join(","), "head", toA(h).map((v) => v.toFixed(2)).join(",")); } }   // soft diagonal sheen over the pants (thumbnail)
     },
   };
 
@@ -349,6 +387,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   planarMaterial(W.water.material, RF, { strength: 0.65, f0: 0.05, fmax: 0.55, distort: 0.05, tint: "#e2f4ff", key: "rfCu" });
   const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.0, elev: -6 });
   let FL = null;
+  if (TN) thumbLight(scene, TN);
   API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); reflectFrame(renderer, QS.get("norf") ? [] : [RF], c); if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
 
   // engine frames -> voice frames (dev: ?pick=v0,v1,... renders those voice frames as engine frames 0,1,...)
@@ -366,7 +405,8 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
       if (z <= 0 || Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) continue;
       r.push({ z, sz: (Math.min(1, y1) - Math.max(-1, y0)) / 2, H: _bx.max.y - _bx.min.y }); }
     return r.filter((g) => g.sz >= 0.06); };
-  out.dofAt = (F) => { const d = dofRaw(F); if (!(d.bokeh > 0.05)) return d;
+  out.dofAt = (F) => { if (TN) return thumbDof(TN, TN.cam.pos, head("jack", wrap(mapF(F)), 1.3), BSC());
+    const d = dofRaw(F); if (!(d.bokeh > 0.05)) return d;
     const f = wrap(mapF(F)), c = cuK(f).k, hk = chK(f).k, mode = c >= hk ? "cu" : "chr", G = figsNow(), nr = camera.near;
     let focus = d.focus, R = d.range, bokeh = d.bokeh;
     if (mode === "chr") { if (!G.length) bokeh = 0; else { const s = G.reduce((a, b) => (b.sz > a.sz ? b : a)); focus = s.z; R = Math.max(R, 0.6 * s.H); } }
@@ -378,7 +418,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   out.post = (post) => {
     { const m = post.dof.cocMaterial; const a0 = "smoothstep(0.0,focusRange,abs(signedDistance))";
       if (m.fragmentShader.includes(a0)) { m.fragmentShader = m.fragmentShader.replace(a0, "smoothstep(0.4*focusRange,focusRange,abs(signedDistance))"); m.needsUpdate = true; } }
-    if (!QS.get("nofl")) FL = addSunFlare(post, camera, { intensity: 0.8, rays: 0.7, ghosts: 0.6, veil: 0.06 });
+    if (!QS.get("nofl") && !TN) FL = addSunFlare(post, camera, { intensity: 0.8, rays: 0.7, ghosts: 0.6, veil: 0.06 });
     post.sunMesh.scale.setScalar(2.0); const u0 = post.update; post.update = (o) => { u0(o); post.sunMesh.material.color.multiplyScalar(2.5); post.rays.blendMode.opacity.value = 0.18 * (FL ? FL.near : 0); }; };
   globalThis.__CU = { W, FX, CC, rig: rigV, T };
   globalThis.__CAST = cast;

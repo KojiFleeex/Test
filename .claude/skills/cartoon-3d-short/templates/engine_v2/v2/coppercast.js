@@ -304,10 +304,11 @@ function buildTracks(env, tune) {
   // ------------------------------------------------------------------ JACK
   const hookLook = (ff) => kf(ff, [[-14, tune.hoistTop], [37, tune.hoistTop], [39, tune.hullLow], [41, tune.hullLow], [43, tune.hoistTop], [45, tune.hoistTop], [47, tune.hullLow]]);
   T.jack = [
-    { a: -30, b: 66, at: () => HOOK, head: (ff) => env.pantsHead(ff), bodyPull: 0.45, fc: 0.55, look: (ff) => env.pantsLook(ff), lookPull: 0.35, maxOff: 0.72,   // HOOK (+ loop tail ff -30..0): V2 pants beside the face
-      seq: [[-30, "rest", "curious"], [26, "rest", "curious"], [47, "rest", "surprised"], [56, "rest", "curious"]],
-      faces: [[-30, "curious", { look: "cam" }], [-12, "curious", { look: "world" }], [47, "surprised", { look: "world" }], [57, "curious", { look: "cam", brow: [-0.55, 0.25] }]],
-      beats: [47],
+    { a: -30, b: 66, at: () => HOOK, head: (ff) => (env.tn?.headAt ? [HOOK[0] + env.tn.headAt[0], HOOK[1] + env.tn.headAt[1]] : env.pantsHead(ff)), bodyPull: 0.45, fc: env.tn?.fc ?? 0.55,
+      look: (ff, p) => (env.tn && p ? env.pantsT(p, ff, 0.32) : env.pantsLook(ff)), lookPull: env.tn ? 1 : 0.35, maxOff: 0.72,   // HOOK (+ loop tail ff -30..0): V2 pants beside the face
+      seq: env.tn ? [[-30, "rest", env.tn.emo]] : [[-30, "rest", "curious"], [26, "rest", "curious"], [47, "rest", "surprised"], [56, "rest", "curious"]],
+      faces: env.tn ? [[-30, env.tn.emo, { look: "world", ...env.tn.face }]] : [[-30, "curious", { look: "cam" }], [-12, "curious", { look: "world" }], [47, "surprised", { look: "world" }], [57, "curious", { look: "cam", brow: [-0.55, 0.25] }]],
+      beats: env.tn ? [] : [47],
       cust: (ff) => env.pantsHold(ff),
       holds: [["handA", "pants", -30, 66]] },
     { a: 861, b: 1107, at: (ff) => kf(ff, [[878, S.beachSailor], [894, env.JB]]), fc: (ff) => (ff < 878 ? 0.75 : ff < 1052 ? 0.5 : 0.95), bodyPull: (ff) => (ff < 878 || ff >= 1052 ? 0 : 0.35),   // BEACH / BOLT / WAIT
@@ -407,13 +408,13 @@ function buildTracks(env, tune) {
 }
 
 // ================================================================ factory
-export function makeCopperCast(scene, { words = [], talk = [], captain = true, pantsOnLine = false } = {}) {
+export function makeCopperCast(scene, { words = [], talk = [], captain = true, pantsOnLine = false, tn = null } = {}) {
   const P = {};
   for (const [n, L] of Object.entries(LOOKS)) { const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height || 1.8 }); p.name = n; p.object.rotation.order = "YXZ";
     dress(p, { ...L, coatMap: L.stripes ? stripeTex(L.stripes[0], L.stripes[1], 9) : null }); P[n] = p; }
   const cast = Object.values(P); for (const p of cast) { p.object.visible = false; scene.add(p.object); }
   const props = makeProps(scene);
-  const tune = defTune(), env = { reachErr: {} };
+  const tune = defTune(), env = { reachErr: {}, tn };   // tn: thumbnail variant (story THUMBS), never set in the video
   const holdsNow = [];
   // ---------------------------------------------------------------- derived spots + per-window helpers (re-derived every act() from tune)
   function derive() {
@@ -560,8 +561,8 @@ export function makeCopperCast(scene, { words = [], talk = [], captain = true, p
   // V2 pants (hook + end): right hand holds the mini pants by the waistband beside the face (frame right)
   env.pantsK = (ff) => (ff < 1000 ? 1 - sm((ff - 47) / 8) : 1);                     // 1 = beside the face, 0 = lowered (hook "pants?")
   env.pantsOut = (ff) => (ff > 1000 ? sm((ff - 1871) / 19) * (ff < 1917 ? 1 : 0) : 0);   // end: arm out toward the hull on "was a pair of"
-  env.pantsT = (p, ff) => { const h = p.anchor("head", V()), k = env.pantsK(ff), o = env.pantsOut(ff);
-    const face = [h.x + 0.42, h.y + 0.1, h.z + 0.16], low = [h.x + 0.32, h.y - 0.7, h.z + 0.16], out = [h.x + 0.56, h.y - 0.28, h.z + 0.05];   // arm out to the side: pants sit in front of the copper band (camera perspective)
+  env.pantsT = (p, ff, dropY = 0) => { const h = p.anchor("head", V()), k = env.pantsK(ff), o = env.pantsOut(ff), tp = env.tn?.pantsAt;   // dropY: point on the pants (look target)
+    const face = tp ? [h.x + tp[0], h.y + tp[1] - dropY * (env.tn.pantsScale || 1), h.z + tp[2]] : [h.x + 0.42, h.y + 0.1, h.z + 0.16], low = [h.x + 0.32, h.y - 0.7, h.z + 0.16], out = [h.x + 0.56, h.y - 0.28, h.z + 0.05];   // arm out to the side: pants sit in front of the copper band (camera perspective)
     const l3 = (a, c, t) => [lerp(a[0], c[0], t), lerp(a[1], c[1], t), lerp(a[2], c[2], t)]; return l3(l3(low, face, k), out, o); };
   env.pantsHold = (ff) => ({ reach: [{ hand: "handA", k: 1, target: (p) => env.pantsT(p, ff) }], body: { leanF: -0.08 * (ff < 1000 ? sm((ff - 47) / 5) * (1 - sm((ff - 56) / 10)) : 0) } });
   env.pantsHead = (ff) => { const H = SPOT.sailorHook; return ff > 1000 && ff >= 1866 && ff < 1917 ? [H[0] + 2.6, H[1] - 2.0] : [H[0] + 3.0, H[1] + 0.9]; };   // end "pair of": turns to the hull

@@ -69,6 +69,8 @@ P-Fälle, T1-T3. U1-U6 bleiben ungeprüft. Technische Hilfen (`short_qa.py`, `mo
 
 ## Phase 4 · Review-Paket für ChatGPT (dann ANHALTEN)
 - `regie_qa.py reviewpack qa_plan.json <video>` → `review/` (720p mit Ton, Kontaktbogen, 3 Thumbnails, REVIEW.md) + `review_paket.zip`.
+- Eigene Thumbnail-Szene (VISUAL_STANDARDS "Thumbnail"): `THUMBS` + `?tn=` in der Story, `templates/scripts/thumb_build.py` (Vorschau →
+  ansehen → `--final`, Varianten A authentisch / B dynamisch / C mit kurzem Text), `feed_vergleich.png` ins Review-Paket.
 - Kontaktbogen und Thumbnail-Karten selbst ansehen. REVIEW.md ergänzen: ehrliche Selbsteinschätzung (Stärken/Schwächen mit
   Zeitcode, KEINE Note), bekannte technische Schwächen, mind. 3 konkrete Fragen an ChatGPT.
 - `regie_qa.py gate shorts/<folge> --stage review`, dann mir den ZIP-Pfad geben. Ich lege die Antwort als `CHATGPT_REVIEW.md` ab.

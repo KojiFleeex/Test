@@ -48,7 +48,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 - Copper `copperfx.js` FX.bolt: Bolzen-Beweis mit intaktem Nachbarn (`userData.intact`, `intactLocal`), ganzer Bolzen gleitet entlang der
   Normalen heraus, Halt über `set(f,{hand, up})` mit Griff am intakten Schaft. OFFEN: als generisches „Beweisstück intakt/beschädigt“-Modul.
 - Copper FX.galvanic: deckendes Schnittmodell, Kontakt-Ring, Labels (Canvas, depthWrite) mit Führungslinien, Abtrag in 2 Zeitraffer-Stufen.
-- Copper `stories/copper.js` `?thumb=x,y,z,lx,ly,lz,fov`: Thumbnail-Kamera überschreibt das Rig für Pick-Renders. OFFEN: in die Engine.
+- ERLEDIGT (Copper-Thumbnail): `v2/thumb.js` (`thumbVariant`, `thumbLight`, `thumbDof`) + `templates/scripts/thumb_build.py` (Render, Text, Feed-Vergleich Farbe/Grau, `--reuse` für Textänderungen ohne Render). Story liefert `export const THUMBS = { _base, A, B, C }` + `?tn=`-Zweig (Kamera, Prop-Skalierung/-Details, Gesicht über `makeCopperCast({ tn })`). `?thumb=x,…` bleibt als Ad-hoc-Kamera.
 
 ## Werkzeuge (`templates/scripts/`, `templates/engine_v2/`)
 | Werkzeug | Zweck |

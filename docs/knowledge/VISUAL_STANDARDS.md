@@ -53,6 +53,18 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - **Schnittmodelle** öffnen im Schnitt, nicht durch eine gleitende/halbtransparente Platte; Kontaktstelle mit ruhigem Ring (kein Blitz),
   zwei Labels mit Führungslinie direkt an den Materialien (Copper 44-49 s).
 
+## Thumbnail (seit Copper V2, Vorher/Nachher `shorts/copper/thumbs/feed_vergleich.png`)
+Jede Folge bekommt eine **eigene Thumbnail-Szene** (`v2/thumb.js` + Story-`THUMBS` + `?tn=<id>`), unabhängig von der Videokamera.
+Sie zeigt einen echten Moment des Clips, darf aber Objektgrößen, Pose, Mimik, Licht und Kamera ändern; Stil bleibt (Modelle,
+2D-Gesichter, Diorama, Grade). Bau + Vergleich: `templates/scripts/thumb_build.py` (Vorschau 360×640 → ansehen → `--final`).
+- **Figur + Hauptobjekt füllen gemeinsam ~70 % der Karte.** Videoframe (Figur ganz, Sockel, viel Boden) war bei 180 px nur „Matrose neben kleinem orangem Ding“.
+- **Bohnenkopf = großer Kopf:** „ab der Hüfte“ geht im 9:16 nur, wenn das Objekt **diagonal unter/vor dem Kinn** liegt (Gesicht oben links, Objekt unten rechts), nicht neben dem Kopf (sonst angeschnitten oder Totale). Kamera leicht von vorn-links, ~2,3 Einheiten, vFOV 42-50, Rollen ±1-4°.
+- Objekt 35-55 % größer als im Video; **Blick (Pupillen per `look: [x, y]`) zeigt sichtbar aufs Objekt**, Mund „oh“, Brauen asymmetrisch; kein Schock-Grinsen.
+- Material fürs Thumbnail: etwas tieferer Grundton, roughness ~.24, weiches `glossBand` diagonal, Nieten im **Objektton statt Messing** (kein Goldlook), Flicken, dunkler Saum, 2-3 feine Kratzer.
+- Licht: schwache warme Fülle von der Kameraseite (entfernt den Grünstich auf weißen Köpfen) + warme Kante von hinten, **kein Flare, kein Glow**; Hintergrund mit leichtem DOF, Schiff/Ort an Silhouette erkennbar.
+- Text (nur eine Variante): max. 2 Zeilen, Segoe UI Black weiß/gelb, schwarze Kontur, oben über Himmel, **nicht auf Hut/Gesicht** (Abstand prüfen).
+- Prüfen bei 180 px Breite in Farbe UND Graustufen (Feed-Vergleich): Objekt erkennbar, Emotion lesbar, Frage entsteht. Die Wahl trifft extern (ChatGPT/Creator).
+
 ## Referenzszenen (beste eigene Szenen, mit Parametern)
 Gesichert mit `regie_qa.py refshot` → `docs/knowledge/refs/<id>.jpg` + `<id>.json` (Kamera, Licht, DOF, Material der größten
 Flächen, Story-/Engine-Hash). Neue Produktionen damit vergleichen: `regie_qa.py refcompare`; Regressionsschutz: `regie_qa.py regress`.

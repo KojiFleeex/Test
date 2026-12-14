@@ -57,6 +57,7 @@ verborgener Mechanismus). "entfällt: Grund" nur, wenn das Prinzip im Thema kein
 - [ ] **Schilder** nebeneinander auf 40-55 % Höhe, über ihre ganze Wortzeit per Pick-Render geprüft. [CM-27]
 - [ ] **Kamera**: `camera.js camTrack` (nicht kopieren); gerahmte Halte mit `noCreep`; Funktions-Keys nur aus `where/head`. [CM-28] [CM-29]
 - [ ] **Übergänge über das Material** (Glanz auf A → Glanz auf B) statt Reißschwenk, wo der Satz zwei Objekte verbindet.
+- [ ] **Thumbnail-Szene**: Story-`THUMBS` + `?tn=` (`v2/thumb.js`), 2-3 Varianten mit `thumb_build.py`, Feed-Vergleich 180 px angesehen. (VISUAL_STANDARDS Thumbnail)
 
 ## Abgleich mit dem ChatGPT-Regiekonzept (CHATGPT_KONZEPT.md)
 Jeder wesentliche Vorschlag: übernommen · angepasst (gleichwertige Alternative nennen) · abgelehnt (Grund: Machbarkeit, Wirkung,

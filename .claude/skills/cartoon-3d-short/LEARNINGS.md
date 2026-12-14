@@ -563,3 +563,9 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - `reflect.js` exportiert `studioEnv(renderer, {stops, clouds, silhouettes})` (Default = Copper-Env) und `glossBand(mat).set(dir, offset, point, strength)` (verkettet onBeforeCompile, eigener Cache-Key). Test: `story=copper&pick=24&glosstest=1`.
 - `regie_qa.py gate`: Bei REGIE.md mit Abschnitt „Erstdurchgang-Mindeststandard“ braucht jede Sinneinheit `f <nr>` in der letzten Spalte, und jeder Punkt muss abgehakt oder „entfällt: Grund“ sein (alte Folgen ohne den Abschnitt bleiben unberührt).
 - Analyse V1→V2: `shorts/copper/V1_V2_ANALYSE.md`. Neue Refs: `copper_v2_hook_hose|bohrmakro|werkbank`. Die Regressionsbasis ist auf V2 umgestellt.
+
+## Copper Thumbnail (2026-12-14) – eigene Thumbnail-Szene
+- `?tn=A|B|C&pick=20` in copper.js: `THUMBS` (Kamera, `pantsScale`, `pantsAt` = Bund relativ zum Kopf, Gesicht, Fill/Glanz/Bokeh). `makeCopperCast({ tn })` setzt im Hook-Fenster Emotion, Gesicht (`look: [x, y]` = Pupillen direkt) und Blickziel (Mitte der Hose).
+- Achtung: Die Hosen-BBox liegt ~0,2 rechts vom Griffpunkt (Bund-Ursprung). `pantsAt` x deshalb ~0,2 kleiner wählen als die gewünschte Mitte. Debug: `pdbg=1` loggt `[tn]` mit Hosen-BBox und Kopf.
+- 8 Vorschau-Iterationen à 3 Bilder in 360×640 (je ~1 min). Gekippt sind sie bei: zu nah (fov 40, 2,5 m), Dreiviertel von rechts (Hose verdeckt Gesicht), Hose neben dem Kopf (rechts angeschnitten). Gewonnen hat: Hose diagonal unter dem Kinn, Kamera vorn-links.
+- `thumb_build.py --reuse` setzt Text/Vergleich neu aus `raw_<id>.png` ohne Render (der Text in C stieß zuerst an den Hut).
