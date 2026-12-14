@@ -38,6 +38,30 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
   Holz-"tok" phasengenau auf jeder Landung.
 - Fallen: "push" gegenüber einer zweiten Figur liest sich als Abklatschen; Facepalm-Nicken klein halten; jede Pose max. 2x pro Folge.
 
+## Charakter V2 (`charv2.js`, opt-in seit 2026-12-14, Test `stories/chartest_v2.js`, Bogen `shorts/_charakter_v2/`)
+Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Standard für alte Folgen. Status: **Creator-Abnahme offen**.
+- **Körpertypen** `BODY_TYPES` A Tall&Slim (neugierig) · B Short&Wide (skeptisch) · C Balanced&Round (gelassen) · D Tall&Broad
+  (selbstbewusst) · E Small&Compact (nervös). Jede Figur per Silhouette erkennbar: Kopfbreite/-höhe, Rumpf, Beinlänge, Kleidung, Hut.
+- **Mimik** `EXPRESSIONS` (26): neutral curious confused suspicious skeptical deadpan smug proud happy content nervous scared terrified
+  shocked angry frustrated exhausted disappointed thinking realization determined straining relieved embarrassed laughing unimpressed.
+  Kleine schwarze Ovalaugen + Lider (oben/unten), unabhängige Brauen, asymmetrisch über `mods` (`bL/bR/eL/eR/mouth`). Ruhegesicht
+  entspannt (kein Dauergrinsen, keine Daueraugen). `face(t, ex, {dur, over})` blendet über `dur` Frames; Blinzeln deterministisch.
+- **Phasen** `phases(C, t0, [[pose, frames, opts]…])`: Blick → Absicht → Vorbereitung → Hauptaktion → Überschwingen → Nachfedern.
+  Kanal-Verzögerung (Augen → Kopf → Körper → Arme) erzeugt Overlap automatisch. Eases `io out in soft heavy` (`heavy` = Gewicht).
+- **Timing bei 30 fps** (`TIMING`, mit `fr(n)` in Sekunden; andere FPS skalieren): Blick 2-4 f · schnelle Mimik 2-5 · Kopfreaktion 3-7
+  · Vorbereitung 3-8 · schnelle Hauptaktion 4-10 · Nachfedern 3-6 · Reaktionspause 4-12. Schweres Heben 25-30 f mit `heavy`.
+- **Persönlichkeit** `PERSONALITY` (curious skeptical confident nervous deadpan relaxed): Tempo, Überschwingen, Blickhaltezeit,
+  Kopf-Mitnahme, Idle-Sakkaden, Zappeln, Blinzelabstand, Reaktionsverzögerung, Grundpose. Unabhängig von Kleidung/Beruf/Epoche.
+- **Körpersprache** `POSES` (34, kombinierbar, an Proportionen angepasst): rest, idle_relaxed/curious/nervous, look_up/down/around,
+  lean_fwd/back, arms_crossed, hands_hips, hands_back, point, present, shrug, scratch_head, facepalm, thinking, inspect, realization,
+  shock_recoil, hide, exhausted, pull, push, carry_heavy, celebrate, walk, run, sneak, jump, stumble, lose_balance. Aufheben = `phases`
+  + `grab` (Beispiel Würfel). Füße bleiben bei Standaktionen
+  verankert, Gewicht über Knie/Hüfte/Wirbelsäule.
+- **Greifen** `grab(prop, {half, at})`: Hände `OBJ` greifen Kontaktpunkte seitlich am Objekt; `at` = Frame, an dem die Hände ankommen
+  (Ende des Greif-Schritts); danach folgt das Objekt dem `obj`-Kanal (`{w}` Weltpunkt, `{tf:[x,yFrac,z]}` vor dem Rumpf).
+- Bewährte Abläufe aus dem Test: Würfel heben (A, 10,25-13,3 s), skeptische Spätreaktion (B, 12,15-15 s), Schreck mit Ducken 3 f →
+  Streckung + Hop 4 f → Überschwingen → Nachfedern 6 f (E, 15,75-16,5 s).
+
 ## Physik-Effekte
 | Effekt | Wo | Status | Kern / Regel |
 |---|---|---|---|

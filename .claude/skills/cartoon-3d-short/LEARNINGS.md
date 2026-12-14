@@ -570,3 +570,15 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - 8 Vorschau-Iterationen à 3 Bilder in 360×640 (je ~1 min). Gekippt sind sie bei: zu nah (fov 40, 2,5 m), Dreiviertel von rechts (Hose verdeckt Gesicht), Hose neben dem Kopf (rechts angeschnitten). Gewonnen hat: Hose diagonal unter dem Kinn, Kamera vorn-links.
 - `thumb_build.py --reuse` setzt Text/Vergleich neu aus `raw_<id>.png` ohne Render (der Text in C stieß zuerst an den Hut).
 - Variante D (Creator-Wahl, final): `THUMBS.D` mit `grip` (Hand am Bund sichtbar), `focusBoth`, `fillUp: 3`, Kamera aus `[tn]`-Messung gerechnet. Fehler unterwegs: Griffversatz vor den Details ließ Säume, Flicken und Nieten neben der Hose schweben (erst bei 1080 sichtbar, in 360×640 übersehen). Deshalb das Finale immer in voller Auflösung ansehen.
+
+## Charakter V2 (2026-12-14) – Figurensystem, technische Details
+- `charv2.js` ist eigenständig (stick3d unverändert, alte Folgen unberührt). Gesicht: 512-px-Canvas auf einer Vorderschale aus der
+  Kopfgeometrie (planare UV, nur Dreiecke mit z > 0,05·d); neu gezeichnet nur bei geändertem quantisiertem Schlüssel (schnell).
+- Seitenkonvention: Gesicht `eL/eR`, `bL/bR` = Bildschirm links/rechts; Hand `hL` = linke Hand der Figur (+x). Hand-Specs "außen = +x".
+- Kanal-Übergänge werten den Startwert rekursiv aus (Ease + Überschwingen + Nachfedern), Hand-/Objekt-Specs werden pro Frame im
+  Rumpfraum aufgelöst → Hände bleiben beim Vorbeugen am Objekt. Nachlauf (Hut, Krawatte) aus `poseAt(t-0,09)`.
+- Hutkrempe tiefer als höchste Braue verdeckte Ausdrücke (Mimik-Bogen v1) → Krempe an Gesichts-Layout gekoppelt (`rim`).
+- Schweres Heben: `ease:"in"` mit Überschwingen wirkte wie Hochschnellen (Würfel in 4 f auf Brust) → `heavy` + 30 f, Rumpf-Rücklage
+  als eigener Schritt. `grab.at` muss dem Ende des Greif-Schritts entsprechen, sonst springt das Objekt.
+- Kameraschnitt + `mbAt` > 0 erzeugte verschmierten Schnittframe (10,00 s) → `mbAt` am Schnittframe 0.
+- 720×1280, 570 Frames: ~2 min Render auf RTX 3060; Sheet-Modus `?mode=sheet` (Frames 0-4 Körper, 10-35 Mimik).

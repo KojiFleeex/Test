@@ -28,6 +28,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | Komponente | Zweck | API | Status |
 |---|---|---|---|
 | `stick3d.js` v10 | unsere Bohnenkopf-Spielfiguren | `StickPuppet` (Puppet-API), `faces`, `beats`, `faceCam`, `lookCam`, 22 Emotionen, ~50 Aktionen | stabil, Standard |
+| `charv2.js` | Figurensystem V2 (opt-in): 5 Körpertypen, organische Bohnenköpfe, 2D-Gesicht als Canvas-Textur, Kleidung (Lathe + Kragen/Knöpfe/Taschen/Gürtel), IK-Gliedmaßen, Hut-/Krawatten-Nachlauf | `new CharV2({type, personality, outfit, hat, tie})`, `.key/.face/.look/.grab/.update(t,cam)`, `phases()`, `BODY_TYPES`, `EXPRESSIONS`, `POSES`, `PERSONALITY`, `TIMING` | neu, Abnahme offen; Test `stories/chartest_v2.js`, Bogen `scripts/charsheet.py` |
 | `charprops.js` | Handrequisiten + Fäden + Tropfen | `makeProps(scene).get(name)`, `strands`, `blobs`, `atHand` | stabil |
 | `cast3d/char3d/facet3d/rig2d` | ältere Figurenstile | Puppet-API | nur auf Wunsch |
 | `icecast/icefx/iceworld.js` | Themen-Module der Ice-Folge | `makeIceCast`, `iceBlock`, `buildIceWorld` | Muster für Themen-Module |

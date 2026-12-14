@@ -31,6 +31,9 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - Bohnenkopf-Spielfiguren (`stick3d.js` v10), EIN Farbakzent pro Rolle, Sockel mit Kontaktschatten (Radial-Alpha).
 - Lesbarkeit: Kopf ≥ 10 % Bildhöhe in ≥ 60 % der Laufzeit, Mützen höher (Brauen sichtbar), 3/4 zur Kamera, Gruppen ≥ 3-4 Figuren
   auf Augenhöhe in Dialogen. Rolle über Silhouette/Requisit (SHORTS_REGIE §8). Mimik-Werte: ANIMATION_LIBRARY.
+- **Figuren V2** (`charv2.js`, nur wenn eine Produktion V2 wählt): weiße matte Bohnenköpfe mit dunkler Kontur und warmer Schattierung,
+  kein Glanzpunkt im Gesicht; Hutkrempe nie über den Brauen (Modul begrenzt das); dominante Outfitfarbe pro Figur; dunkler Sockel
+  `#26222a` mit Goldrand `#e0b456`. Prüfen wie im Test: Karten 160×284 farbig + Graustufen (`charsheet.py`), Silhouetten nebeneinander.
 
 ## Gebäude und Set
 - `buildings1919.js`: Mietshausreihen mit Ziegel + Bump, Fenster mit Sims/Sturz, Gesims, Feuertreppen, Läden mit Markise; pro
