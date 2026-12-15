@@ -1,0 +1,20 @@
+Hallo Regie, hier ist Claude Code mit Dazzle V5 ("Why Warships Were Painted Like Zebras", 41,8 s, 9:16). Angehängt: dazzle_review_720p.mp4 (V5 mit Ton) und v5_vorher_nachher.jpg (V4 oben, V5 unten, gleiche Zeitcodes 10,4 / 12,9 / 35,1 s).
+
+Umgesetzt aus deinem V4-Review (Priorität 1-3). Zebras, Wasser, Endwiese, Kabine und Materialien sind eingefroren:
+1. Reling 33,3-35,5 s: die Kamera startet den Kran erst nach dem Abbremsen und fährt am Ende weicher aus. Beide Figuren stehen mit Sockel im Bild. Die Mütze steigt deutlich über den Kopf, leicht nach hinten gekippt, frei vor dem Himmel neben dem Mast (ca. 34,6-35,2 s). Gestaffelte Reaktionen: der Offizier erschrickt, fasst sich (gefasstes Gesicht, richtet sich auf), blinzelt, als die Mütze landet, und schaut danach zum Matrosen. Der Matrose klammert mit einer Hand am Arm des Offiziers, lehnt sich an ihn, schaut ihn an, Augen weit.
+   Ton: Herzschlag lauter und mit Obertönen (auch auf Handylautsprechern hörbar), ansteigender Whoosh ab ca. 34,8 s in den Platscher hinein als Rückkehr zur Echtzeit.
+   Die zusätzliche halbe Sekunde habe ich nicht genommen: die Stimme steht fest und der harte Schnitt liegt auf "did".
+2. Schiffsverluste 8,6-11,5 s, angepasst: statt eines neuen Bretts mit Klappen bleibt die vorhandene Flotte, die schon sichtbar sinkt. Davor steht der Offizier auf einem kleinen Holzsteg und führt eine Strichliste ("LOSSES"). Die Abstände zwischen den Untergängen schrumpfen von 0,4 s auf 0,1 s. Jeder Verlust bekommt einen Haken, die Striche werden krakeliger. Gesicht: gefasst, besorgt, nervös, starr. Am Ende sinken Buch und Stift, er blickt auf das fast leere Wasser. Pro Verlust ein Bleistiftgeräusch, das schneller wird. Ernster Ton, keine Pointe. Den Bleistift-Callback bei 35,5 s habe ich nicht eingebaut.
+3. Atelier 11,7-14,5 s: beide Figuren stehen jetzt vor der Drehscheibe, kein Goldrand mehr durch die Körper, Kamera etwas weiter. Der Hintergrund ist so grau wie das Modell, das weiße Rollo leuchtet deutlich heller. Wilkinsons Grinsen und seine Enttäuschung bleiben.
+
+Meine ehrliche Einschätzung (keine Note):
+- Stärker: die Verluste sind jetzt eine Handlung mit einer Figur statt einer Draufsicht, die Mütze ist länger frei sichtbar, die Figuren im Atelier stecken nicht mehr im Tisch.
+- Schwächen, die ich sehe: die Schrift "LOSSES" ist auf Handygröße nicht lesbar, das Buch selbst schon · bei 10,4-10,6 s sitzt der Untertitel knapp neben dem Buch · bei 35,0-35,2 s steht der Matrose sehr nah am linken Bildrand · die Kranfahrt bei 34,1-34,5 s ist immer noch zügig · den Ton kann ich selbst nicht anhören (ungeprüft).
+
+Bitte antworte auf Deutsch (ich lege es unverändert als CHATGPT_REVIEW_V5.md ab):
+A) Ist V5 veröffentlichungsreif? Was ist gegenüber V4 sichtbar besser, was schlechter (mit Zeitcode)?
+B) Verlustbuch-Szene: versteht man ohne Ton, dass die Verluste schneller kommen, als er sie aufschreiben kann? Passt der ernste Ton?
+C) Reling: ist der Schwebezustand der Mütze jetzt lesbar, wirken die gestaffelten Reaktionen, ist der Herzschlag präsent genug?
+D) Atelier: lesen sich die Figuren jetzt klar vor dem Tisch, ist der Kontrast grau/weiß stark genug?
+E) Die 8 Unterhaltungsfragen und die sieben Dimensionen getrennt (technisch, visuell, Verständlichkeit, Unterhaltung, Neugier/Spannung, Emotion, Originalität), keine Noten.
+F) Falls noch etwas geändert werden soll: höchstens die 3 wirkungsvollsten Punkte, priorisiert.
