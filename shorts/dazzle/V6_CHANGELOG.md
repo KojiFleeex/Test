@@ -90,3 +90,11 @@ Claude bewertet sich nicht mit Noten; X1 (ChatGPT) und X2 (Creator) stehen aus.
   Gesicht am Kopfrand wirkt im Standbild ungewohnt.
 - **Bleistiftabstand** zum Kästchen (36,4 s) nur im 1080-Ausschnitt eindeutig, in Handygröße wirkt er fast aufgesetzt.
 - Wirkung (Lächeln beim Offizier, folgt man der Malerin, spürt man die Erleichterung?) kann Claude nicht beurteilen (U4) → Fragen an ChatGPT.
+
+## V6b – Korrekturen nach ChatGPT-Review V6 (`dazzle_v6b_1080.mp4`)
+- 19,6–20,8 s: Ringblick frei (Malerin stand vor der Studio-Ringkamera).
+- 13,5–15,3 s: Malerin liest die Schräge an Wilkinsons sinkendem Arm, Braue hoch, Pinsel kippt vor „So“, trägt ihn weiter; in der
+  Nahaufnahme ein Auge zu, Stiel schräg am Modell; Borsten spreizen/federn, frischer Rand glänzt nass.
+- 37,9–38,7 s: Tuch 5 Frames früher, 9 Frames Gleitkontakt an der Stirn, nachhängende Ecke, seitlich ab, Lächeln bis zum Schnitt.
+- Offen: gehobene Braue der Malerin in Handygröße kaum lesbar; Materialprobe Tuch in 180×320 ohne sichtbaren Unterschied; Ton nur gemessen.
+

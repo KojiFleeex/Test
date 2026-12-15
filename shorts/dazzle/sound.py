@@ -180,7 +180,7 @@ sm("cloth", 1048, -21, .25, k=1, dur=6, fo=.05)   # V5b: cap lands on the head (
 # --- note: pencil hover, no tick, pencil laid down
 sm("paper", K["nobody"] + 4, -22, .1, dur=2, fo=.012, **PAPER_TICK)   # V6: the ledger scratch, broken off (tip never touches) sm("tok", K["prove"] + 16, -18, .1, k=0)
 # --- safer: relieved exhale, rag dab
-sm("cloth", K["crews"] + 2, -23, .2, k=1, dur=6, fo=.04); sm("cloth", K["crews"] + 22, -20, .2, k=3); sm("gasp", K["safer"] + 2, -19, .1, k=1)   # V6: rag toward the paint, stop; wipe; relieved exhale
+sm("cloth", K["crews"] - 3, -23, .2, k=1, dur=6, fo=.04); sm("cloth", K["crews"] + 14, -20, .2, k=3); sm("gasp", K["crews"] + 16, -19, .1, k=1)   # V6 Review Nr. 3: grip 5 f earlier, forehead contact at crews+14   # V6: rag toward the paint, stop; wipe; relieved exhale
 # --- end: whoosh out, two pointing swishes, the finger fold
 sm("wh", 1158, -17, wide=True, k=3); sm("cloth", K["they"] - 3, -20, .3); sm("cloth", K["they"] + 1, -20, -.3); sm("pop", K["they"] + 6, -21, -.3, k=2)
 # --- loop: the brush wipe across the lens = the opening brush rasp (wrapped)

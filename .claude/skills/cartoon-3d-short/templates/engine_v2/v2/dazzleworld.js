@@ -643,7 +643,7 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     mask.draw(FIELDS.map((F) => fieldK(F, f)), FIELDS.map((F) => fieldK(F, f) > 0 ? 1 - ramp(f, F.win[1] + 40, F.win[1] + 160) : 0),
       { prev: FIELDS.map((F) => fieldK(F, f - 9)), drips: DRIPS.map(([u, v, len, f0, f1, col]) => [u, v, len, f < f0 ? 0 : 1 - Math.pow(1 - cl((f - f0) / (f1 - f0)), 2.2), col]),
         clean: f >= RAG.rub0 && f < RAG.rub0 + 400 ? [0.575, 0.37, 0.011, 0.08, ramp(f, RAG.rub0 + 3, RAG.rub1), ramp(f, RAG.stroke - 1, RAG.stroke + 5), ramp(f - 9, RAG.stroke - 1, RAG.stroke + 5)] : null });
-    mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)));
+    mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)), null, { prev: MODEL_WIN.map(([a, b]) => ramp(f - 9, a, b)) });   /* V6 Review: the fresh diagonal rim is wet-glossy (catches the sun), dry once she checks */
     disc.rotation.y = -spinAngle(f);
     { const g = disc.userData.glint, w = spinAngle(f + 1) - spinAngle(f - 1); g.material.opacity = cl(0.35 + 2.2 * Math.abs(w), 0, 1); g.scale.setScalar(0.16 + 0.5 * Math.min(0.12, Math.abs(w))); }   // brighter + bigger while it runs
     scope.visible = f >= K.then + 1 && f < K.imagine + 10;   // V6: hidden in the spin shot (it stood in the foreground at 18 s)

@@ -48,6 +48,7 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
   zu lang“ nach einer Störung; Aufgeben = Schultern sacken (`nod`+, `bodyY`−) genau auf dem zweiten Fehlschlag; Hand wischt nach
   dem Wegreißen noch kurz ins Leere (abklingender Sinus ohne Kontakt).
 - **Entdeckung vor dem Sprecher** (Dazzle V6 Malerin): misst die Schräge mit dem Stiel vor dem Gesicht (ein Auge zu), ein flüssiger
+- **Gedanke wird Handlung** (Dazzle V6b, ChatGPT V6): die Idee entsteht sichtbar aus etwas im Bild (Wilkinsons sinkender Arm = die Schräge): Pupillen auf den Auslöser, Kopf +2 Frames, Braue hoch, Blick springt zum Ziel, die Hand stellt die Requisite in genau diesen Winkel, alles VOR dem Stichwort des Sprechers. Beim Aufsetzen spreizen die Borsten 2–3 Frames (`brushProp.set(..., {press})`), beim Abheben federn sie nach; frischer Rand glänzt nass (`paintMask.draw(k, null, {prev})`), bis die Figur prüft. Requisite bleibt durchgehend in der Hand; Handwechsel nur im Schnitt.
   Strich, Prüfen mit geneigtem Kopf; die zweite Figur liegt eine Reaktion hinter ihr.
 
 ## Charakter V2 (`charv2.js`, opt-in seit 2026-12-14, Test `stories/chartest_v2.js`, Bogen `shorts/_charakter_v2/`)

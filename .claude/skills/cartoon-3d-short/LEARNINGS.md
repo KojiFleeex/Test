@@ -671,3 +671,8 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   `reach` (Ziel außerhalb der Armreichweite → Lappen schwebte, 37,9 s) [CM-06]. (3) Engine trägt Bewegungszustand über Frames:
   `patch` mitten im Shot springt an den Rändern → `patch` schnappt jetzt auf die `cuts` [CM-33]. Prüfung: konsekutive
   Frame-Differenzen neu/alt in den ersten 8 Frames des Shots vergleichen (gleich = kein Anlaufsprung).
+- V6b (ChatGPT V6, 2026-12-15): (1) POV-/Ringkamera: nach Figurenumstellung im POV-Shot verdeckende Figur ausblenden
+  (`Ma.object.visible=false` + gehaltene Requisite) [CM-34]. (2) Requisite ohne `set()` in einem Zweig bleibt am letzten Ort
+  stehen bzw. verschwindet → in jedem Zeitzweig setzen; gemeinsame Pose-Funktion (`measure()`) für Shot-Ende und Folgezweig,
+  sonst Sprung (V6: Pinsel sprang bei 14,9 s). (3) Kontakt an einer Kugel-Stirn: Punkt auf Kugel r 0,32 um `head()`,
+  Elevation 0,9 rad hält Augen frei; Absenken seitlich (−0,5·side), nicht durchs Gesicht. (4) `rag.fold(k)`: Plane um x² wölben.

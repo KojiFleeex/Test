@@ -172,3 +172,15 @@ Status: belegt
 - S16 41,10–41,70 s F1233–F1251: Pinsel wischt diagonal durchs Bild, voll verdeckt nur um 41,37 s, danach Hafen und Steg aus Frame 0 hinter der Borstenkante.
 - Loop 41,73 s → 0,00 s F1252 → F0: gleiche Einstellung, Bildsprung 4,5 (normale Frame-Schritte 2,1–3,1) – leichter Ruck möglich, in Echtzeit ungeprüft (U3).
 - 01,6–40,0 s Untertitel bei 180×320 mit nachgestellter Feed-UI (`review_v6/untertitel_180x320_feedui.jpg`, 13 Zeitpunkte): Wörter lesbar, liegen über der Kanalzeile und links der Buttons, kein Gesicht verdeckt.
+
+## V6b (2026-12-15, `dazzle_v6b_1080.mp4`, 4 Shots neu nach CHATGPT_REVIEW_V6; Bögen S04, S05, S07, S15 neu angesehen)
+- S04 13,57–13,73 s F407–F412: Malerin dreht Kopf und Blick nach links zu Wilkinsons sinkendem Arm, Wilkinson senkt den Zeigearm schräg nach unten.
+- S04 13,90–14,03 s F417–F421: Malerin schaut zum Modell zurück, hebt den türkisen Pinsel und kippt ihn schräg wie die Zacke, vor dem Schnitt auf "So".
+- S04 14,17–14,53 s F425–F436: sie geht nach rechts zum Malplatz und trägt den schrägen Pinsel sichtbar weiter, linke Hand am Modell.
+- S05 14,67–14,93 s F440–F448: Nahaufnahme, ein Arm hält den Stiel schräg vor das Modell, ein Auge zugekniffen, keine gekreuzten Arme mehr.
+- S05 15,23–16,23 s F457–F487: Pinsel setzt auf, Navy-Zacken wachsen in einem Zug, frischer Rand dunkel glänzend, am Ende Prüfblick.
+- S07 19,73–20,73 s F592–F622: Ringblick zeigt die ganze bemalte Flanke des Modells, keine türkis-schwarze Form mehr vor der Linse.
+- S15 37,80–38,07 s F1134–F1142: Offizier bringt das Tuch zuerst an die Bordwand, kurzer Blick zum Matrosen.
+- S15 38,23–38,57 s F1147–F1157: Tuch gleitet unter der Mützenkante über die Stirn, Augen frei, dann seitlich nach unten; offenes Lächeln bis zum Schnitt.
+- 13,57–38,50 s Handygröße 180×320 stumm (9 Bilder): Ring frei, Pinselkippen und Tuch an der Stirn erkennbar; die gehobene Braue der Malerin ist in dieser Größe nicht sicher erkennbar.
+
