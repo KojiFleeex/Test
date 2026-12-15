@@ -42,14 +42,19 @@ const HOOK = S([-5.0, 1.3, 2.6], [0.61, 0.75, -0.26], 54);   // V6: bow end: zig
 const HOOKE = S([-3.6, 1.3, 3.4], [0.85, 0.78, 0.17], 58);   // V6: arc to the camera side -> officer's eyes + grip together, Malerin passes left
 const BROAD = S([4, 3.2, 24], [0.5, 2.1, -3.5], 48);                 // pull back: the whole zebra ship
 const BROAD2 = S([3.6, 3.0, 22.5], [0.5, 2.1, -3.5], 48);
-const RAG = S([2.4, 1.45, 9.6], [1.0, 1.55, -1.4], 36);              // officer + rag at the zig edge; periscope wake passes in front
-const RAG2 = S([2.3, 1.45, 9.0], [1.0, 1.55, -1.4], 36);
+const RAG = S([3.05, 0.3, 3.5], [1.45, 1.22, -0.2], 48);   // V7: at rag height, slightly sideways along the wall (was [2.4,1.45,9.6] 36 deg)              // officer + rag at the zig edge; periscope wake passes in front
+const RAG2 = S([2.95, 0.3, 3.4], [1.45, 1.22, -0.2], 47);
 const SINK = S([5.4, 3.1, 26.4], [1.0, -1.9, 13.6], 50);   // looking down: water + fleet fill the frame, no finished zebra ship in the background   // V5: low beside the officer on the jetty, the fleet behind him                      // V2: oblique top-down -> ship silhouettes readable                        // top-down: the grey fleet sinks
 const SINK2 = S([5.35, 3.0, 26.0], [1.05, -1.88, 13.65], 48.5);
+// V7 (Regie V7 8,6-11,5 s): obliquely from above over the pencil tip to the emptying water; ledger in front, his face 3/4 beside it
+const SINKV7 = S([5.0, 2.55, 24.95], [3.0, -0.45, 18.0], 46), SINKV7B = S([4.97, 2.5, 24.75], [3.0, -0.45, 18.0], 45);
 const STU = S([30.1, 2.25, 37.4], [30.1, 1.4, 29.6], 47);   // V5: figures in front of the table   // V4: blinds + model + both figures (heads lower third)              // V2: tighter (no empty table, Wilkinson inside the frame)            // studio: grey model in front of light/dark card
 const STU2 = S([30.1, 2.25, 37.4], [30.25, 1.4, 29.6], 49.5);   // V5: gentle push only, both figures stay whole
 const PAINT = S([26.4, 1.75, 31.6], [30.77, 1.3, 29.6], 46);   // V6: free side = the model's stern end, along the painted side -> Malerin at the bow end faces the lens in 3/4
 const SPINC = S([29.0, 2.8, 38.4], [29.85, 1.2, 30.2], 50);           // flick, spin, finger follows the bow (V6: Wilkinson fully inside)
+// V7 (Regie V7 16,6 s): almost straight down, the disc fills ~84 % of the width; a hand flicks it and leaves; the grain turns, the
+// shadows stay with the sun; the gold circle prepares the periscope ring that follows
+const TOPC = S([TT.x + 0.02, TT.y + 10.0, TT.z + 3.7], [TT.x, TT.y, TT.z + 0.12], 36), TOPC2 = S([TT.x + 0.02, TT.y + 9.75, TT.z + 3.6], [TT.x, TT.y, TT.z + 0.12], 36);
 const SCP = S([35.6, 2.4, 36.6], [30.2, 1.7, 34.6], 40);             // Wilkinson at the periscope
 const PNT = S([30, 2.0, 41.5], [30, 1.45, 35.4], 54);                // both point opposite ways
 const OUT1 = S([0, -1.6, 52], [0, -3.6, 38], 50);                    // plinth front: the flap drops open
@@ -67,10 +72,10 @@ const cam = camTrack([
   [-12, HOOK], [96, HOOKE, "linear", 0, 1],
   [99, BROAD, "cut"], [140, BROAD2, "linear"],   // QA 3,33 s: 3-frame burst left one smeared in-between frame (F100) -> clean cut
   [141, RAG, "cut"], [254, RAG2, "linear", 0, 1],
-  [255, SINK, "cut"], [344, SINK2, "linear", 0, 1],   // V5: no auto-creep (it pushed the officer out of frame)
+  [255, SINKV7, "cut"], [344, SINKV7B, "linear", 0, 1],   // V5: no auto-creep (it pushed the officer out of frame)
   [345, STU, "cut"], [435, STU2, "linear", 0, 1],
   [436, PAINT, "cut"], [491, PAINT, "hold", 0, 1],
-  [492, SPINC, "cut"], [551, SPINC, "hold", 0, 1],
+  [492, TOPC, "cut"], [551, TOPC2, "linear", 0, 1],   // V7: near-vertical top view of the turntable (was SPINC, ~ the studio wide again)
   [552, SCP, "cut"], [584, SCP, "hold", 0, 1],
   [624, PNT, "cut"], [656, PNT, "hold", 0, 1],
   [681, (f) => S(RS.pos, [RS.look[0] + 0.48, RS.look[1], RS.look[2]], RFOV), "cut"], [686, S([0, 3.0, 44.5], [0, -2, 36], 56), "inOutSine"], [695, OUT1, "inOutSine"], [708, CAB, "inOutSine"], [737, CAB2, "linear", 0, 1],
@@ -85,7 +90,10 @@ const toShip = (p) => [(p[0] - TT.x) / MODEL_K, (p[1] - TT.y) / MODEL_K + SEA.y,
 const RS = { pos: toShip(RM.pos), look: toShip(RM.look) };
 const RFOV = 64;
 const RING = [[585, 624], [657, 693], [738, 828]];
-const inRing = (f) => RING.some(([a, b]) => f >= a && f < b);
+// V7 (Regie V7, 26 s): 14-frame side profile of the captain's eye behind the brass eyepiece rim; light and dark stripes run
+// through the eye, the pupil stops, the light runs on (ship keeps moving, he is out of guesses)
+const EYE0 = 772, EYE1 = 786, EYEC = S([0.26, -5.22, 35.35], [0.2, -5.3, 36.8], 28), EYEC2 = S([0.26, -5.22, 35.42], [0.2, -5.3, 36.8], 26.5);
+const inRing = (f) => RING.some(([a, b]) => f >= a && f < b) && !(f >= EYE0 && f < EYE1);
 const aimX = (f) => { const sx = shipPose(f).x, wob = 0.9 * Math.sin(f * 0.21) + 0.5 * Math.sin(f * 0.53), j = sm(L.K.aim - 1, L.K.aim + 5, f);
   return lerp(sx + wob * (1 - sm(K.guess - 6, K.aim, f) * 0.6), sx + SHIP.L / 2 + 5.5, j); };
 const ringCam = (f) => {
@@ -100,7 +108,7 @@ const herdCam = (f) => { const b = L.zebAt(L.ZBENT, f), k = sm(K.run, K.many, f)
   return S([b.x + 1.2 + 0.9 * k, 1.05 + 0.1 * k, 38.8 - 1.0 * k], [b.x + 0.3 + 2.4 * k, 1.12, 33.2 + 2.6 * k], 52 - 8 * k, -38 * sm(K.run + 2, K.many, f)); };
 // V3 match cut: the zebra flank -> the painted hull ("So many stripes"); the camera glides along the hull against the ship's motion
 const HULL0 = K.many, HULL1 = K.heading - 5;   // V4: glide 0,5 s shorter (ChatGPT V3)
-const hullCam = (f) => { const sx = shipPose(f).x, k = sm(HULL0, HULL1, f), x = sx + lerp(7.2, -2.6, k);
+const hullCam = (f) => { const sx = shipPose(f).x, k = sm(HULL0, HULL1, f), x = sx + lerp(8.2, -2.6, k);   // V7: start 1.0 right -> the hull edge sits on the last bright zebra stripe edge (match cut)
   return S([x, lerp(0.75, 1.25, k), 5.4], [x - 1.4, lerp(1.45, 1.6, k), -1.2], 50); };
 // V3 climax: captain extreme close-up (eyes dart, then narrow; slow motion lets the sweat drop go, slow orbit), hard cut to the
 // button on "fires", then the slow-motion stern shot from aft at water level (torpedo crosses the frame, spray hangs, cap lifts)
@@ -123,9 +131,25 @@ const slowCam = (f) => { const tp = torpAt(f), cr = crewAt(f), st = cr[0] - 2.35
   const pos = [lerp(chP[0], enP[0], k) - arc * 0.4, lerp(chP[1], enP[1], k), lerp(chP[2], enP[2], k) + arc];
   const fast = 1 - sm(SLOW.dec0, SLOW.dec1, f);   // a little life in the real-speed part, steady in the slowest moment
   return S(pos, [lerp(chL[0], enL[0], k), lerp(chL[1], enL[1], k), lerp(chL[2], enL[2], k)], lerp(lerp(58, 62, hold), 45, k), (-5 + 1.5 * Math.sin(f * 0.9)) * fast); };
+// V7 hook (Regie V7): camera right behind the bristles at grip height, wide (80 deg); bristles bottom left, the pole runs diagonally
+// up to the two faces in the middle third; at the jerk (~1 s) the camera gives a little against the pull; still at the release
+const hookCam = (f) => { const jk = sm(25, 28, f) * (1 - sm(29, 38, f)), dr = sm(-12, L.HOOKREL, f);
+  return S([-2.8 - 0.08 * jk + 0.1 * dr, 0.78 + 0.02 * jk, -0.32 + 0.04 * jk], [0.5 + 0.08 * dr, 1.02, -0.5], 80); };
+// V7 idea shot (Regie V7, 13,8 s): from beside the model, Wilkinson's sinking arm crosses the lens soft in the foreground,
+// the Malerin behind in 3/4 follows it down, her eyes jump to the model, a brow goes up, her brush tilts into the first slant
+const IDEA0 = 411, IDEAC = S([TT.x + 0.5, 1.55, TT.z - 0.7], [TT.x + 0.95, 1.45, TT.z + 2.05], 40);
+// V7 (Regie V7 38,8-41,77 s): starts just beside the Malerin's shoulder (she is soft in the right foreground), trucks out sideways
+// until both arms and the ship stand free before "going", then a slow drift; less meadow in the frame
+const END0 = { pos: [-16.4, 1.75, 29.3], look: [-16.7, 1.5, 27.01] }, END1 = { pos: [-20.5, 1.32, 29.3], look: [-16.75, 1.64, 27.0] };
+const endCam = (f) => { const k = sm(1160, 1212, f), d = 0.15 * sm(1212, 1237, f);
+  return S(END0.pos.map((v, i) => lerp(v, END1.pos[i], k) + (i === 0 ? -d : 0)), END0.look.map((v, i) => lerp(v, END1.look[i], k)), 56); };
 const camR = (f) => {
+  if (f < 99) return hookCam(f);
+  if (f >= 1158 && f < LOOPCUT) return endCam(f);
+  if (f >= IDEA0 && f < 436) return IDEAC;
   if (inRing(f) && f < 681) return ringCam(f);
   if (f >= 681 && f < 693) return cam(f);
+  if (f >= EYE0 && f < EYE1) { const k = (f - EYE0) / (EYE1 - EYE0); return S(EYEC.pos.map((v, i) => lerp(v, EYEC2.pos[i], k)), EYEC.look.map((v, i) => lerp(v, EYEC2.look[i], k)), lerp(EYEC.fov, EYEC2.fov, k)); }
   if (inRing(f)) return ringCam(f);
   if (f >= 828 && f < K.many) return herdCam(f);
   if (f >= HULL0 && f < HULL1) return hullCam(f);
@@ -135,7 +159,7 @@ const camR = (f) => {
   if (f >= 1116 && f < 1158) return sternCam(f, true);
   return cam(f);
 };
-const CUTS = [99, 141, 255, 345, 436, 492, 552, 585, 624, 657, RINGCUT, 681, 738, 828, 897, HULL1, SLOW.btn, SLOW.ship, 1062, 1116, 1158, LOOPCUT];
+const CUTS = [99, 141, 255, 345, IDEA0, 436, 492, 552, 585, 624, 657, RINGCUT, 681, 738, EYE0, EYE1, 828, 897, HULL1, SLOW.btn, SLOW.ship, 1062, 1116, 1158, LOOPCUT];
 
 export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const LAY = overlay || scene;
@@ -169,8 +193,8 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     const head = (u, dir) => { const N = 24, pts = []; for (let i = 0; i <= N; i++) { const y = 50 + (i / N) * (H0 - 100); pts.push([E(u, y), y]); }
       x.fillStyle = "#f1ead8"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px - 4 * dir, py) : x.moveTo(px - 4 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 30 * dir, pts[i][1]); x.closePath(); x.fill();   // bristles
       x.fillStyle = "#b8bcc2"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px + 30 * dir, py + 0) : x.moveTo(px + 30 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 62 * dir, pts[i][1]); x.closePath(); x.fill();   // ferrule
-      const cx = E(u, H0 / 2) + 62 * dir, cy = H0 / 2; x.strokeStyle = "#2bb3b0"; x.lineWidth = 46; x.lineCap = "round"; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 420, cy - 90); x.stroke();   // handle: right + slightly up (frame-0 pole)
-      x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 10, cy - 14); x.lineTo(cx + 420, cy - 104); x.stroke(); };
+      const cy = H0 * 0.61, cx = E(u, cy) + 62 * dir; x.strokeStyle = "#2bb3b0"; x.lineWidth = 46; x.lineCap = "round"; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 420, cy - 136); x.stroke();   // V7: 18 deg up from 61 % height = the frame-0 pole   // handle: right + slightly up (frame-0 pole)
+      x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 10, cy - 16); x.lineTo(cx + 420, cy - 150); x.stroke(); };
     const draw = (lead, tail) => { const key = Math.round(lead * 400) * 1000 + Math.round(tail * 400); if (key === last) return; last = key; x.clearRect(0, 0, W0, H0);
       const band = (a, b) => { x.fillStyle = "#1b2233"; x.beginPath(); const N = 40;
         for (let i = 0; i <= N; i++) { const y = (i / N) * H0, jj = 10 * Math.sin(i * 1.7) + 6 * Math.sin(i * 4.1); x.lineTo(a(y) + jj, y); }
@@ -187,8 +211,9 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const lookAt = () => outdoorLook({ preset: "day", over: LOOKO });
   // focus windows [a, b, point(f), bokeh, rangeK]
   const FOC = [
-    [-12, 96, () => [-0.2, 1.7, 0.3], 1.6, 0.18],
-    [141, 255, () => [1.1, 1.6, 0.2], 1.6, 0.18],
+    [-12, 96, () => [1.55, 1.1, 0.3], 1.4, 0.45],   // V7: both faces sharp, bristles soft in front of the lens
+    [141, 255, () => [1.52, 1.25, 0.4], 1.6, 0.3],   // V7: focus on the officer (rag height shot)
+    [IDEA0, 436, () => [TT.x + 0.97, 1.55, TT.z + 2.02], 2.4, 0.12],   // V7: her face sharp, his arm soft
     [436, 492, () => [TT.x, TT.y + 0.3, TT.z], 2.2, 0.12],
     [700, 828, () => [UBOAT.x, CABIN.y0 + 1.6, UBOAT.z - 0.9], 1.8, 0.14],
     [HULL1, SLOW.btn, () => [UBOAT.x + 0.9, CABIN.y0 + 1.66, UBOAT.z], 2.4, 0.1],
@@ -243,7 +268,48 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.0, elev: -6 });
   let FL = null;
   if (TN) thumbLight(scene, TN, { fillUp: TN.fillUp ?? 18 });
-  API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 948 && sf < 997) ? [] : [RF], c);
+  // V7 (Regie V7 Shader 1+5): one grade per PLACE instead of a filter over everything; exposure unchanged vs V6b.
+  // harbour petrol shadows + honey wood, studio warm (sage wall is material), cabin slate blue, meadow/finale grass held back.
+  const WILD = new THREE.Mesh(new THREE.BoxGeometry(7, 4.2, 0.12), new THREE.MeshStandardMaterial({ color: "#8f9f86", roughness: 0.92 }));   // V7: sage studio wall (Regie V7: Atelier Salbeigruen)
+  WILD.position.set(TT.x + 1.0, 2.0, TT.z + 4.6); WILD.receiveShadow = true; WILD.visible = false; scene.add(WILD);
+  const EYERIM = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.022, 10, 32), new THREE.MeshStandardMaterial({ color: "#c99a3c", metalness: 0.9, roughness: 0.3 }));
+  EYERIM.position.set(0.0, -5.31, 36.66); EYERIM.rotation.y = Math.PI / 2 - 0.55; EYERIM.visible = false; scene.add(EYERIM);   // V7: brass rim on the U-boat eyepiece
+  const stripeT = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"); x.fillStyle = "#1a1a1a"; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = "#fff6e0"; for (let i = -4; i < 8; i++) { x.beginPath(); x.moveTo(i * 48, 256); x.lineTo(i * 48 + 24, 256); x.lineTo(i * 48 + 24 + 90, 0); x.lineTo(i * 48 + 90, 0); x.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  const EYESP = new THREE.SpotLight("#ffe2b0", 0, 2.2, 0.5, 0.35, 1.5); EYESP.map = stripeT; EYESP.castShadow = true; EYESP.shadow.mapSize.set(256, 256); EYESP.shadow.camera.near = 0.05;
+  scene.add(EYESP); scene.add(EYESP.target);   // the dazzle ship's stripes through the eyepiece, as light running over the eye
+  const causT = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"), r = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+    x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#fff"; x.lineCap = "round"; x.filter = "blur(2.5px)";
+    for (let i = 0; i < 34; i++) { x.lineWidth = 1.2 + r() * 2; x.globalAlpha = 0.35 + r() * 0.45; x.beginPath(); let px = r() * 256, py = r() * 256; x.moveTo(px, py);
+      for (let k = 0; k < 6; k++) { px += 20 + r() * 40; py += (r() - 0.5) * 10; x.quadraticCurveTo(px - 15, py - 8 - r() * 10, px, py); } x.stroke(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  const CAUS = new THREE.SpotLight("#e8fbff", 0, 9, 0.3, 0.75, 1.2); CAUS.map = causT; CAUS.castShadow = true; CAUS.shadow.mapSize.set(512, 512); CAUS.visible = false;
+  scene.add(CAUS); scene.add(CAUS.target);   // V7 (27.7-31.7 s): broken water reflection, only on the lower third of the hull
+  EYESP.visible = false;
+  // V7: soft oblique window light in the studio - on the side wall and the table edge, ends before the blinds
+  const winT = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256);
+    x.filter = "blur(7px)"; x.fillStyle = "#fff"; x.setTransform(1, 0, -0.35, 1, 45, 0); for (const [px, py] of [[50, 40], [132, 40], [50, 132], [132, 132]]) x.fillRect(px, py, 74, 84);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const WINL = [[[35.5, 7.4, 33.5], [25.6, 3.0, 24.9], 0.17], [[35.5, 6.2, 36.5], [26.4, 0.78, 31.1], 0.1]].map(([p, q, ang]) => { const l = new THREE.SpotLight("#ffe7bf", 0, 30, ang, 0.55, 1.0);
+    l.map = winT; l.castShadow = true; l.shadow.mapSize.set(512, 512); l.position.set(...p); l.target.position.set(...q); l.visible = false; scene.add(l); scene.add(l.target); l.target.updateMatrixWorld(); return l; });
+  const GR0 = { ...look.p.grade };
+  let POSTH = null, AO0 = null;
+  const WFILL = new THREE.DirectionalLight("#9fc6ff", 0); WFILL.position.set(0.5, -0.35, 1).multiplyScalar(30); scene.add(WFILL); scene.add(WFILL.target);   // V7 harbour: cool bounce from the water side
+
+  const PLACE = { harbour: { sat: 1.2, contrast: 1.1, warmHi: 0.34, coolLo: 0.2, coolCol: [-0.075, 0.025, 0.06] },
+    studio: { sat: 1.16, contrast: 1.09, warmHi: 0.38, coolLo: 0.1 }, cabin: { sat: 1.14, contrast: 1.12, warmHi: 0.3, coolLo: 0.24, coolCol: [-0.06, 0.0, 0.09] },
+    meadow: { sat: 1.1, contrast: 1.1, warmHi: 0.32, coolLo: 0.12 } };
+  const placeAt0 = (sf) => { if (sf < 345) return "harbour"; if (sf < 585) return "studio"; if (sf < RINGCUT) return "studio"; if (sf < 828) return (sf >= 708 && sf < 738) || (sf >= EYE0 && sf < EYE1) ? "cabin" : "harbour";
+    if (sf < 897) return "meadow"; if (sf >= HULL1 && sf < SLOW.ship) return "cabin"; if (sf >= 1062 && sf < 1116) return "studio"; if (sf >= 1158) return "meadow"; return "harbour"; };
+  const placeAt = (sf) => { const p = placeAt0(sf); return p === "meadow" && sf >= 1158 ? "finale" : p; };
+  PLACE.finale = { sat: 1.04, contrast: 1.08, warmHi: 0.3, coolLo: 0.1 };   // V7: clear daylight, grass held back
+  const gradeAt = (f) => QS.get("v6grade") ? GR0 : { ...GR0, ...PLACE[placeAt(sfOf(wrap(f)))] };
+  API.afterLook = (f, c) => { look.p.grade = gradeAt(f); { const pl = placeAt(sfOf(wrap(f))); WFILL.intensity = pl === "harbour" ? 0.55 : 0; if (POSTH) { if (AO0 === null) AO0 = POSTH.ao.configuration.intensity; POSTH.ao.configuration.intensity = pl === "harbour" ? AO0 * 1.3 : AO0; } } { const sf = sfOf(wrap(f)); WILD.visible = sf >= IDEA0 && sf < 436; const ew = sf >= EYE0 - 1 && sf < EYE1 + 1;
+    EYESP.intensity = ew ? 9 : 0; EYESP.visible = ew; EYERIM.visible = false;
+    const stw = (sf >= 345 && sf < 585) || (sf >= 1062 && sf < 1116); WINL.forEach((l, i) => { l.visible = stw && !QS.get("nowin"); l.intensity = stw ? [1300, 900][i] : 0; });
+    const hw = sf >= HULL0 - 1 && sf < HULL1 + 1; CAUS.visible = hw; if (hw) { const sx = shipPose(sf).x, cx = c.position.x; CAUS.intensity = 70;
+      CAUS.position.set(cx - 0.6, SEA.y + 0.02, 3.4); CAUS.target.position.set(cx - 1.1, SEA.y + 0.36, -1.2); CAUS.target.updateMatrixWorld(); causT.offset.set(0.012 * sf + 0.004 * Math.sin(sf * 0.7), 0.006 * Math.sin(sf * 0.43)); causT.rotation = 0.05 * Math.sin(sf * 0.21); } if (ew) { const hp = C.P.captain.object.position; EYERIM.visible = true; EYESP.position.set(-0.35, -5.22, 36.5); EYESP.target.position.set(0.3, -5.33, 36.72); EYESP.target.updateMatrixWorld(); stripeT.offset.x = -0.045 * (sf - EYE0); } } W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 948 && sf < 997) ? [] : [RF], c);
     if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
 
   const PICK = QS.get("pick") ? QS.get("pick").split(",").map(Number) : null;
@@ -251,7 +317,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const out = {}; for (const [k, v] of Object.entries(API)) out[k] = typeof v === "function" ? (F, ...a) => v.call(API, mapF(F), ...a) : v;
   if (TN) out.dofAt = () => thumbDof(TN, TN.cam.pos, TN.frame < 100 ? [-0.2, 1.7, 0.3] : TN.cam.look, 1);
   const mbRaw = out.mbAt; out.mbAt = (F) => (PICK ? 0 : mbRaw(F));
-  out.post = (post) => {
+  out.post = (post) => { POSTH = post;
     { const m = post.dof.cocMaterial; const a0 = "smoothstep(0.0,focusRange,abs(signedDistance))";
       if (m.fragmentShader.includes(a0)) { m.fragmentShader = m.fragmentShader.replace(a0, "smoothstep(0.4*focusRange,focusRange,abs(signedDistance))"); m.needsUpdate = true; } }
     if (!QS.get("nofl") && !TN) FL = addSunFlare(post, camera, { intensity: 0.7, rays: 0.6, ghosts: 0.5, veil: 0.05 });

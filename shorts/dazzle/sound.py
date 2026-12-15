@@ -183,6 +183,19 @@ sm("paper", K["nobody"] + 4, -22, .1, dur=2, fo=.012, **PAPER_TICK)   # V6: the 
 sm("cloth", K["crews"] - 3, -23, .2, k=1, dur=6, fo=.04); sm("cloth", K["crews"] + 14, -20, .2, k=3); sm("gasp", K["crews"] + 16, -19, .1, k=1)   # V6 Review Nr. 3: grip 5 f earlier, forehead contact at crews+14   # V6: rag toward the paint, stop; wipe; relieved exhale
 # --- end: whoosh out, two pointing swishes, the finger fold
 sm("wh", 1158, -17, wide=True, k=3); sm("cloth", K["they"] - 3, -20, .3); sm("cloth", K["they"] + 1, -20, -.3); sm("pop", K["they"] + 6, -21, -.3, k=2)
+# --- V7 (Regie V7 Ton): only two new sounds, no whooshes. Bristle spring-back = short dry flutter (bristles slapping back
+#     into shape, ~5 frames, AM ~38 Hz); the turntable run-out = quiet friction whirr whose pitch and level sink into the stop
+def bristle(f, g, dur=.17, am=38.0, cut=5200):
+    t = np.arange(ns(dur)) / SR; n = rng(int(f) * 7 + 1).standard_normal(len(t))
+    x = hp(lp(n, cut), 900) * (.55 + .45 * np.sign(np.sin(2 * np.pi * am * t * (1 - .35 * t / dur)))) * np.exp(-t / (dur * .32)) * np.minimum(1, t / .002)
+    EVLOG.append(("bristle", f)); ev(x, f, g, .1, False)
+def runout(f_end, g, dur=.9):
+    t = np.arange(ns(dur)) / SR; u = t / dur; n = rng(int(f_end) * 7 + 3).standard_normal(len(t))
+    ph = 2 * np.pi * np.cumsum(70 * (1 - .55 * u)) / SR
+    x = lp(n, 1400) * (.6 + .4 * np.sin(ph)) * (1 - u) ** 1.6 * np.minimum(1, t / .05)
+    EVLOG.append(("runout", f_end)); ev(hp(x, 120), f_end - int(round(dur * 30)), g, 0, False)
+bristle(HOOKREL_ := 82, -24); bristle(485, -31, dur=.12, am=52, cut=7000)   # hook release (2,7 s) + the miniature at 15 s
+runout(K["would"] - 6, -29)                                                  # disc runs out into the existing stop tok
 # --- loop: the brush wipe across the lens = the opening brush rasp (wrapped)
 bed("rasp", 1229, 1246, -19, k=1); sm("scrape", 1233, -18, .2, k=1); sm("scrape", 1240, -18, -.2, k=2)   # V6: two-pass diagonal brush
 

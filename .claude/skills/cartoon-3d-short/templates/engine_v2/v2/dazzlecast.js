@@ -20,7 +20,15 @@ const WEAVE = (() => { const c = document.createElement("canvas"); c.width = c.h
   for (let i = 0; i < 128; i += 4) { x.fillStyle = "rgba(170,170,170,0.7)"; x.fillRect(0, i, 128, 1.5); x.fillStyle = "rgba(90,90,90,0.6)"; x.fillRect(i + 2, 0, 1.2, 128); }
   const r = PR.rng(707); for (let i = 0; i < 300; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "70,70,70" : "190,190,190"},0.25)`; x.fillRect(r() * 128, r() * 128, 3, 1); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 8); t.anisotropy = 8; return t; })();
-const CLOTH = (c, r = 0.8, o = {}) => M(c, r, 0, { bumpMap: WEAVE, bumpScale: 0.9, ...o });
+const CLOTH = (c, r = 0.86, o = {}) => M(c, r, 0, { bumpMap: WEAVE, bumpScale: 0.9, ...o });   // V7: cloth 0.82-0.95 (Regie V7 Shader 3)
+/** V7 (Regie V7 Shader 3): narrow COOL grazing light on dark cloth, only on the side facing U.dir (world) and only at the silhouette
+ *  (fresnel) - separates a navy uniform from a dark background without lighting the whole figure. U = { dir: {value: Vector3}, k: {value} } */
+export function coolRim(m, U, col = "#9fc4ff") {
+  const c = new THREE.Color(col); m.onBeforeCompile = (sh) => { sh.uniforms.uRimDir = U.dir; sh.uniforms.uRimK = U.k; sh.uniforms.uRimCol = { value: c };
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRimN;").replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\nvRimN = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uRimDir, uRimCol; uniform float uRimK; varying vec3 vRimN;")
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n{ float fr = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.8); totalEmissiveRadiance += uRimCol * uRimK * fr * smoothstep(0.05, 0.6, dot(normalize(vRimN), uRimDir)); }"); };
+  m.customProgramCacheKey = () => "coolRim"; m.needsUpdate = true; return m; }
 /** keyed track: keys [[f, v], ...] (v number | array) -> smoothstep between neighbours, clamped at the ends */
 export function kf(f, keys) {
   if (f <= keys[0][0]) return keys[0][1];
@@ -243,7 +251,19 @@ export function makeDazzleCast(scene, W) {
   const QS = new URLSearchParams(globalThis.location?.search || ""), PAINT = QS.get("paint") !== "0", LIDB = QS.get("lidblink") !== "0";
   for (const n of Object.keys(LOOKS)) { const L = LOOKS[n]; const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height || 1.8, paint: PAINT ? { rough: 0.7 } : null, lidBlink: LIDB }); p.name = n; p.object.rotation.order = "YXZ";
     dress(p, L); P[n] = p; p.object.visible = false; scene.add(p.object); }
+  const cheekL = new THREE.PointLight("#ffb36a", 0, 0.9, 2); scene.add(cheekL);   // V7 (24 s): warm reflex on the captain's cheek toward the lens
+  for (const p of Object.values(P)) p.object.traverse((o) => { const m = o.material; if (o.isMesh && m && m.color && !Array.isArray(m)) {   // V7 Regie Shader 3: heads matte 0.65-0.8 (were 0.55)
+    if (m.color.getHexString() === "f6f2ea" || m.color.getHexString() === "f3c9b4") m.roughness = 0.72; } });
+  const RIMU = { dir: { value: new THREE.Vector3(1, 0.2, 0.3).normalize() }, k: { value: 0 } };   // V7 cool grazing light on the navy uniforms
+  for (const n of ["officer", "captain"]) { const seen = new Set(); P[n].object.traverse((o) => { if (o.isMesh && o.material && o.material.color && !seen.has(o.material) && o.material.color.getHex() === new THREE.Color(LOOKS[n].coat).getHex()) { seen.add(o.material); coolRim(o.material, RIMU); } }); }
   const brushP = brushProp(scene, { w: 0.55, col: NAVY, handle: "#d2a66a" }), brushM = brushProp(scene, { w: 1.05, col: "#f6f1e4", handle: "#2bb3b0" }), brushS = brushProp(scene, { w: 0.1, col: NAVY, handle: "#2bb3b0" });
+  // V7: a paint thread between bristles and paint that stretches on lift-off and snaps (two halves pull back to their ends)
+  const mkThread = () => { const g = new THREE.CylinderGeometry(1, 1, 1, 6); g.translate(0, 0.5, 0); const m = M("#2a3552", 0.12), a = new THREE.Mesh(g, m), b = new THREE.Mesh(g, m); a.visible = b.visible = false; scene.add(a); scene.add(b);
+    const seg = (o, p, q, r) => { const d = V(q[0] - p[0], q[1] - p[1], q[2] - p[2]), L = d.length(); o.visible = L > 1e-3 && r > 1e-4; if (!o.visible) return; o.position.set(...p); o.quaternion.setFromUnitVectors(Y, d.normalize()); o.scale.set(r, L, r); };
+    return { off() { a.visible = b.visible = false; }, set(paint, bri, k, r) {   // k 0..1 stretch (one strand), 1..2 snapped (halves shrink to their ends)
+      if (k <= 0 || k >= 2) { a.visible = b.visible = false; return; }
+      if (k < 1) { seg(a, paint, bri, r * (1 - 0.55 * k)); b.visible = false; return; }
+      const u = k - 1, mid = l3(paint, bri, 0.5); seg(a, paint, l3(mid, paint, u), r * 0.45 * (1 - u)); seg(b, bri, l3(mid, bri, u), r * 0.45 * (1 - u)); } }; }, thread = mkThread(), threadM = mkThread();
   const rag = ragProp(scene);
   // V3: the captain's sweat drop that lets go in slow motion
   const sdrop = new THREE.Group(); sdrop.visible = false; scene.add(sdrop);
@@ -257,7 +277,7 @@ export function makeDazzleCast(scene, W) {
     const gt = new THREE.CanvasTexture(gc); gt.colorSpace = THREE.SRGBColorSpace;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.setScalar(r * 2.6); sp.position.set(r * 0.35, r * 0.35, r * 0.4); g.add(sp);
     return { g, sp, r }; });
-  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), M("#e0a92a", 0.5)); pencil.visible = false; scene.add(pencil);
+  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), M("#e0a92a", 0.5)); pencil.visible = false; pencil.castShadow = true; scene.add(pencil);   // V7: its shadow meets the tip over the empty box
   // V5: loss ledger (clipboard) - one tick per sunk ship, redrawn only when the count changes
   const ledger = new THREE.Group(); ledger.visible = false; scene.add(ledger);
   const lgC = document.createElement("canvas"); lgC.width = 256; lgC.height = 320; const lgT = new THREE.CanvasTexture(lgC); lgT.colorSpace = THREE.SRGBColorSpace; let lgN = -1;
@@ -285,7 +305,7 @@ export function makeDazzleCast(scene, W) {
   };
   /** V6: the cap follows the head ~2 frames late (dLean = body lean now - 2 frames ago), lifts a little on a hop */
   const capLag = (p, dLean, hop = 0) => { const h = p.costume.hat?.g; if (!h) return; h.rotation.x = cl(-1.6 * dLean, -0.35, 0.35); h.position.z = cl(-0.25 * dLean, -0.06, 0.06); h.position.y = 0.05 * hop; };
-  const hideAll = () => { rag.fold(0); for (const p of Object.values(P)) { p.object.visible = false; const h = p.costume?.hat?.g; if (h) { h.position.set(0, 0, 0); h.rotation.set(0, 0, 0); h.scale.set(1, 1, 1); } } for (const b of [brushP, brushM, brushS]) b.g.visible = false; rag.g.visible = false; for (const h of hdrops) h.g.visible = false; pencil.visible = false; ledger.visible = false; sdrop.visible = false; };
+  const hideAll = () => { rag.fold(0); thread.off(); threadM.off(); for (const p of Object.values(P)) { p.object.visible = false; for (const ix of [0, 1]) { const l0 = p.inner.userData.hands?.[ix] && linksOf(p, ix)[0]; if (l0) l0.scale.y = 1; }   /* V7: a stretched arm never carries into the next shot */ const h = p.costume?.hat?.g; if (h) { h.position.set(0, 0, 0); h.rotation.set(0, 0, 0); h.scale.set(1, 1, 1); } } for (const b of [brushP, brushM, brushS]) b.g.visible = false; rag.g.visible = false; for (const h of hdrops) h.g.visible = false; pencil.visible = false; ledger.visible = false; sdrop.visible = false; };
 
   // ---------------------------------------------------------------- brush tip paths over the hull (painter / Malerin)
   const front = (i, f) => FIELDS[i].k ? W.mask.front(i, FIELDS[i].k(f)) : W.mask.front(i, ramp(f, FIELDS[i].win[0], FIELDS[i].win[1]));
@@ -304,6 +324,7 @@ export function makeDazzleCast(scene, W) {
   // ---------------------------------------------------------------- per frame
   const act = (f, t, { cam }) => {
     hideAll();
+    RIMU.k.value = f >= 141 && f < 255 ? 0.8 : 0; RIMU.dir.value.set(1, 0.25, -0.1).normalize();   // V7: rag shot - the navy sleeve against the dark stripe gets a cool edge on the water side
     // ================= V5 SINKING (ChatGPT V4): the officer keeps the loss ledger on a jetty; calm ticks first, then the ships go
     // faster than he can write (hectic ticks, glances), at the eighth he stops, pencil down, stares at the empty water
     if (f >= K.german - 6 && f < K.norman + 2) {
@@ -319,7 +340,7 @@ export function makeDazzleCast(scene, W) {
       if (n !== lgN) { lgN = n; lgDraw(n, 1); }
       const ti = TK.reduce((a, s0, i) => (f >= s0 ? i : a), -1), ph = ti < 0 ? 1 : cl((f - TK[ti]) / TL[ti]), row = f >= T5 ? 5 : Math.max(0, ti);
       const rowP = add3(lg0, [0, 0.13 - 0.045 * row, 0], 1);
-      const tip = f >= T5 ? add3(add3(rowP, rt, -0.05), [0, 0.07, 0]) : add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph * Math.PI)), [0, 0.03 + 0.04 * (1 - Math.sin(ph * Math.PI)), 0]);
+      const ph5 = 0.5 * ramp(f, T5 - 1, T5 + 4) ** 0.7, tip = f >= T5 - 1 ? add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph5 * Math.PI)), [0, 0.03, 0]) :   /* V7: at the last loss the hand runs half a stroke on and stops on the page */ add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph * Math.PI)), [0, 0.03 + 0.04 * (1 - Math.sin(ph * Math.PI)), 0]);
       pencil.visible = true; pencil.position.set(...add3(tip, [0, 0.16, 0.05]));   // pencil hovers where it stopped
       pencil.rotation.set(0.5, hd, 0.25, "YXZ");
       const hectic = ramp(f, SINK[3], SINK[5]), glance = SINK.slice(0, 4).reduce((a, s0) => Math.max(a, bump(f, s0 - 4, s0 - 2, s0 + 1, s0 + 2)), 0);
@@ -345,7 +366,10 @@ export function makeDazzleCast(scene, W) {
         : -0.2 * Math.exp(-uR * 7) * Math.cos(uR * 21);
       const smearP = f >= HOOKREL ? -1.1 * bump(f, HOOKREL, HOOKREL + 1, HOOKREL + 3, HOOKREL + 7) : 0;
       const endP = add3(chestP, dP, -0.25), LP = Math.hypot(endP[0] - tipP[0], endP[1] - tipP[1], endP[2] - tipP[2]);
-      brushP.set(tipP, endP, { bend: bendP, press: f < HOOKREL ? press : 0, smear: smearP });
+      const uS = f - HOOKREL, springB = f >= HOOKREL ? -0.55 * Math.exp(-uS / 1.9) * Math.cos(uS * 1.35) * (uS < 9 ? 1 : 0) : 0;   // V7: bristles spring back over ~5 frames
+      brushP.set(tipP, endP, { bend: bendP, press: f < HOOKREL ? press + 0.45 * jerk : springB, smear: smearP });   // V7: wider while he pulls
+      { if (f < HOOKREL) thread.off(); else { const bw = A3(brushP.bri.getWorldPosition(V())), p0 = tipPath(PWIN, HOOKREL - 1, rest(-1.4)); p0[2] -= 0.03;   // the paint spot it left
+        thread.set(p0, bw, uS < 3 ? 0.2 + 0.8 * (uS / 3) : 1 + (uS - 3) / 4, 0.02); } }
       const onPole = (dEnd) => A3(brushP.at(cl(1 - dEnd / LP, 0, 1), tipP, endP, bendP));   // hands stay ON the bent pole (dEnd = distance from the pole end)
       put(P.painter, t, { pos: pPos, heading: toward(pPos, tipP), pull: f < 99 ? 0.62 : 0.35, arms: ARMX.raise(), body: { leanF: f < HOOKREL ? 0.4 * ramp(f, -12, 6) + jit + 0.1 * jerk : 0.12 + 0.3 * rel, twist: f < HOOKREL ? -0.22 * (1 - ramp(f, 10, 22)) : 0 },   // V4: painter pushes INTO the hull; V6: shoulder first
         faces: emoF([[-60, "strain", { mouth: "teeth", lid: 0.15 }], [5, "strain"], [HOOKREL + 1, "surprised", { noFaceBlink: 1 }], [HOOKREL + 8, "nervous", { blinks: [(HOOKREL + 10) / 30], mouthTilt: 0.2 }], [HOOKREL + 22, "determined"], [135, "proud"]]), look: l3(tipP, [pPos[0] + 0.6, RY + 1.25, pPos[2] + 0.6], bump(f, HOOKREL + 3, HOOKREL + 6, HOOKREL + 16, HOOKREL + 22)),   // V6: after the give he glances at the officer
@@ -356,7 +380,7 @@ export function makeDazzleCast(scene, W) {
       let oPos, oHeadLook = null, oReach = [], oFaces = emoF([[-60, "angry"], [8, "strain"], [29, "shocked"], [40, "angry", { look: "sideR" }], [HOOKREL, "shocked"], [HOOKREL + 9, "deadpan"], [118, "deadpan"], [RAG.rub0, "determined", { mouth: "teeth" }], [RAG.stroke - 2, "surprised", { noFaceBlink: 1 }], [RAG.stroke + 11, "dazed"],
         [RAG.lift - 22, "deadpan", { noFaceBlink: 1 }], [RAG.hold + 6, "content"], [RAG.pocket + 4, "smug"]]), oLook = null, oArms = ARMX.down(), oHead = null;
       if (grab) { // V2: officer beside the painter (camera side, screen right), pulls the pole end back -> both faces turned to the camera
-        const B = add3(chestP, dP, -0.15); oPos = [cl(pPos[0] + 0.42, RAFT.x0 + 0.5, RAFT.x1 - 0.5), RY, cl(pPos[2] + 0.42, RAFT.z0 + 0.45, RAFT.z1 - 0.4)]; oHead = toward(oPos, B);
+        const B = add3(chestP, dP, -0.15); oPos = [cl(pPos[0] + 0.18, RAFT.x0 + 0.5, RAFT.x1 - 0.5), RY, cl(pPos[2] + 0.72, RAFT.z0 + 0.45, RAFT.z1 - 0.3)];   // V7: further to the lens side -> his face clear of the painter's in the hull-side hook oHead = toward(oPos, B);
         // V6: from the fresh black to the painter - eyes first (f1-3), head follows (f4-9); later glances back at the stripe
         const ph = head(P.painter), back = bump(f, 44, 46, 56, 60), eW = ramp(f, 1, 3) * (1 - back), hW = 0.4 * ramp(f, 4, 9) * (1 - 0.7 * bump(f, 46, 50, 56, 62));   // head only half way: face stays to the camera
         oLook = l3(tipP, ph, eW); oHeadLook = l3(tipP, ph, hW);
@@ -409,7 +433,7 @@ export function makeDazzleCast(scene, W) {
       // down (model pops), he shoves it around in a panic, she pulls the dark blind (pops again), his arms drop, she already holds the brush
       const front = [TT.x + 0.2, TT.y + 0.3, TT.z - 1.08], home = [TT.x, TT.y, TT.z], wig = bump(f, 382, 385, 396, 400) * (0.32 * Math.sin((f - 382) * 0.75));
       const BL1 = [371, 379], BL2 = [397, 405];
-      const mW = f < 350 ? home : f < 360 ? l3(home, front, ramp(f, 350, 360)) : f < 430 ? add3(front, [wig, 0.05 * Math.abs(wig), 0]) : f < 446 ? l3(front, home, ramp(f, 430, 446)) : home;
+      const mW = f < 350 ? home : f < 360 ? l3(home, front, ramp(f, 350, 360)) : f < 436 ? add3(front, [wig, 0.05 * Math.abs(wig), 0]) : f < 446 ? l3(l3(front, home, 0.4), home, ramp(f, 436, 446)) : home;   // V7: stays in front of the blinds through the idea shot (lens beside it), back on the disc in the cut
       const lifted = f >= 350 && f < 446; W.model.group.position.copy(W.disc.worldToLocal(V(mW[0], mW[1] + (lifted ? 0.06 : 0), mW[2]))); W.model.group.rotation.set(0, 0, 0);
       const grip = [mW[0] - 0.05, mW[1] + 0.55, mW[2] + 0.05];
       { const bl = W.blinds.userData, kL = f < 436 ? ramp(f, BL1[0], BL1[1]) ** 1.6 : 0, kD = f < 436 ? ramp(f, BL2[0], BL2[1]) ** 1.6 : 0;   // V6: accelerates, stops hard ...
@@ -418,8 +442,13 @@ export function makeDazzleCast(scene, W) {
       // Wilkinson
       let wHeadLook = null, wPos = [TT.x - 1.7, 0, TT.z + 1.85], wHd = toward(wPos, T0), wReach = [], wArms = ARMX.down(), wLook = T0, wBody = {}, wAct = "idle";
       if (f < 436) { wPos = [TT.x - 0.85, 0, TT.z + 2.05]; wHd = toward(wPos, [TT.x + 0.7, 0, TT.z + 4.2]);   // V5: in FRONT of the table (was inside the disc radius -> 'stuck in the table')   // 3/4 to camera: faces readable
-        const drop = ramp(f, BL2[1] + 1, BL2[1] + 8), smugK = ramp(f, 360, 366) * (1 - ramp(f, BL1[1] + 2, BL1[1] + 5));   // V6: gives up right at the second blind; holds the smug pose
+        const drop = ramp(f, 414, 424) ** 1.4,   /* V7: the arm sinks inside the idea shot (foreground diagonal) */ smugK = ramp(f, 360, 366) * (1 - ramp(f, BL1[1] + 2, BL1[1] + 5));   // V6: gives up right at the second blind; holds the smug pose
         if (f >= 346) wReach = [{ hand: "handA", target: grip, k: ramp(f, 346, 354) * (1 - drop), stretch: 1.6 }, { hand: "handB", target: add3(grip, [-0.25, -0.05, 0.1]), k: bump(f, 380, 383, 397, 402), stretch: 1.6 }];
+        if (f >= 411) wPos = [TT.x - 0.15, 0, TT.z + 1.35];   // V7: off-screen left of the idea shot, close enough for the arm to cross the lens
+        if (f >= 411) {   // V7 idea shot: his giving-up arm sinks diagonally through the soft foreground of the lens (camera space path)
+          const cp = cam.position, cf = V(0, 0, -1).applyQuaternion(cam.quaternion), cr = V(1, 0, 0).applyQuaternion(cam.quaternion), cu = V(0, 1, 0).applyQuaternion(cam.quaternion);
+          const k = Math.pow(ramp(f, 412, 427), 1.25), d = 0.9, hx = l3([0.18], [0.06], k)[0], hy = l3([0.36], [-0.4], k)[0];
+          wReach = [{ hand: "handA", target: [cp.x + cf.x * d + cr.x * hx + cu.x * hy, cp.y + cf.y * d + cr.y * hx + cu.y * hy, cp.z + cf.z * d + cr.z * hx + cu.z * hy], k: 1, stretch: 2.4 }]; }
         wLook = f > 364 && f < 371 ? [cam.position.x, cam.position.y, cam.position.z] : mW; wBody = { leanF: 0.15 * bump(f, 382, 386, 398, 404) - 0.1 * smugK + 0.1 * drop, nod: -0.1 * smugK + 0.16 * drop, bodyY: -0.03 * drop, tilt: 0.06 * smugK }; }
       else if (f < K.spun) { if (f < 492) wPos = [TT.x - 2.7, 0, TT.z + 3.3]; wArms = ARMX.behind(); wLook = sideP0(W.model); }   // V6: out of the PAINT frame (camera on the free side)
       else if (f < K.then) { // V6: his finger follows the bow round the turn (2 frames late) and stops when the other side faces him
@@ -441,17 +470,18 @@ export function makeDazzleCast(scene, W) {
       const measure = (mp) => { const dv = nrm3([TT.x - mp[0], 0, TT.z - mp[2]]), pv = [-dv[2], 0, dv[0]], ax = nrm3(add3([0, 0.82, 0], pv, 0.57)), hm = [mp[0] + dv[0] * 0.78, 1.3, mp[2] + dv[2] * 0.78]; return [add3(hm, ax, -0.22), add3(hm, ax, 0.3)]; };
       const wkH = A3(Wk.anchor("handA", V()));
       let mHeadLook = null, mPos = [TT.x + 2.0, 0, TT.z + 1.85], mHd = toward(mPos, T0), mReach = [], mArms = ARMX.crossed(), mLook = T0, mBody = {};
-      if (f < 420) { mPos = [TT.x + 0.95, 0, TT.z + 2.05]; mHd = toward(mPos, [TT.x - 0.6, 0, TT.z + 4.2]); mArms = ARMX.down(); const lieT = [TT.x + 1.62, TT.y + 0.04, TT.z + 1.3], lieE = [TT.x + 1.12, TT.y + 0.04, TT.z + 1.52], lieM = l3(lieT, lieE, 0.5);   // V6: her brush lies ready on the table
-        mLook = f >= 412 ? mW : f >= 405 ? wkH : f >= BL2[0] - 1 ? lieM : f > 365 && f < 371 ? head(Wk) : mW;   // her eyes are on the brush while she still pulls the second blind
-        if (f >= 405 && f < 415) mHeadLook = f < 407 ? lieM : wkH;   // V6 Review 2: pupils lead, head 2 frames later
+      if (f >= 436) { const bl = W.blinds.userData, tp = bl.top; bl.cord.position.set(tp[0], tp[1] - 0.6, tp[2]); bl.cord.scale.set(1, 0.6, 1); bl.cord.quaternion.identity(); bl.knob.position.set(tp[0], tp[1] - 0.62, tp[2]); }   // V7: cord + knob back to rest after the idea shot (no stretched cord)
+      if (f < 436) { mPos = [TT.x + 0.95, 0, TT.z + 2.05]; mHd = f >= 409 ? toward(mPos, [TT.x + 1.5, 0, TT.z - 0.5]) : toward(mPos, [TT.x - 0.6, 0, TT.z + 4.2]) /* V7: turns to the model/his hand for the idea shot */; mArms = ARMX.down(); const lieT = [TT.x + 1.62, TT.y + 0.04, TT.z + 1.3], lieE = [TT.x + 1.12, TT.y + 0.04, TT.z + 1.52], lieM = l3(lieT, lieE, 0.5);   // V6: her brush lies ready on the table
+        mLook = f >= 421 ? mW : f >= 411 ? wkH : f >= BL2[0] - 1 ? lieM :   /* V7: eyes follow his sinking hand 411-420, jump to the model at 421 */ f > 365 && f < 371 ? head(Wk) : mW;   // her eyes are on the brush while she still pulls the second blind
+        if (f >= 409 && f < 436) mHeadLook = f < 413 ? lieM : f < 423 ? wkH : l3(wkH, mW, ramp(f, 423, 427));   // V7: pupils lead, head 2-3 frames later
         const pull = Math.max(bump(f, BL1[0] - 3, BL1[0], BL1[1] - 3, BL1[1] + 2), bump(f, BL2[0] - 3, BL2[0], BL2[1] - 3, BL2[1] + 2)), knob = [TT.x + 1.45, 1.62 - 0.38 * pull, TT.z + 1.55];
         const bl = W.blinds.userData; bl.knob.position.set(...knob); const top = bl.top, d = [knob[0] - top[0], knob[1] - top[1], knob[2] - top[2]], L = Math.hypot(...d);
         bl.cord.position.set(...top); bl.cord.scale.set(1, L, 1); bl.cord.quaternion.setFromUnitVectors(V(0, 1, 0), V(d[0] / L, d[1] / L, d[2] / L));
         const hb = [mPos[0] + 0.32, 1.72, mPos[2] - 0.05], pk = ramp(f, BL2[1] + 2, BL2[1] + 10), gr = ramp(f, BL2[1] - 1, BL2[1] + 2);
-        const tl = ramp(f, 413, 419); brushS.set(l3(lieT, add3(hb, diagT(tl)), pk), l3(lieE, add3(hb, diagE(tl)), pk)); brushS.g.visible = true;
+        const tl = ramp(f, 424, 431); brushS.set(l3(lieT, add3(hb, diagT(tl)), pk), l3(lieE, add3(hb, diagE(tl)), pk)); brushS.g.visible = true;
         mReach = [{ hand: "handB", target: knob, k: ramp(f, 362, 368) * (1 - gr), stretch: 1.3 }];
         if (gr > 0) mReach = [{ hand: "handB", target: l3(knob, l3(lieM, hb, pk), gr), k: 1, stretch: 1.3 }]; }
-      else if (f < 446) { mPos = l3([TT.x + 0.95, 0, TT.z + 2.05], MPA, ramp(f, 418, 430)); mArms = ARMX.down(); mLook = mW;
+      else if (f < 446) { mPos = MPA; mArms = ARMX.down(); mLook = mW;   // V7: she is at the painting spot after the cut on "So"
         let bt, be; if (f < 436) { const hb = [mPos[0] + 0.32, 1.72, mPos[2] - 0.05]; bt = add3(hb, diagT(1)); be = add3(hb, diagE(1)); }   // carries the tilted brush (no longer vanishes on the walk)
         else { [bt, be] = measure(mPos); mLook = mW; }   // close-up from "So": one eye shut, the handle held against the model's slant
         brushS.set(bt, be); brushS.g.visible = true;
@@ -473,6 +503,7 @@ export function makeDazzleCast(scene, W) {
         if (ck > 0) { bt = l3(bt, lTip, ck); be = l3(be, lEnd, ck); }   // brush sinks below the eye line for the check
         const press = bump(f, MW0 - 1, MW0 + 0.5, MW0 + 1.5, MW0 + 4) - (f > MW1 + 1 ? 0.55 * Math.exp(-(f - MW1 - 1) / 2.5) * Math.sin((f - MW1 - 1) * 1.3) : 0);   // V6 Review: bristles splay 2-3 frames on touch, spring back on lift
         brushS.set(bt, be, { press }); const hand = l3(be, bt, 0.25);
+        { const uM = f - MW1 - 1; if (uM < 0 || uM >= 8) threadM.off(); else threadM.set(tipAt(MW1), A3(brushS.bri.getWorldPosition(V())), uM < 3 ? 0.2 + 0.8 * uM / 3 : 1 + (uM - 3) / 4, 0.006); }   // V7: the same thread in miniature (15 s)
         mReach = [{ hand: "handA", target: hand, k: 1, stretch: 1.5 }]; mLook = sw > 0.5 && ck < 0.5 ? st : [TT.x, TT.y + 0.25, TT.z];
         mBody = { leanF: 0.18 * sw * (1 - ck), tilt: 0.28 * bump(f, MW1 + 2, MW1 + 8, MW1 + 22, MW1 + 30) - 0.06 * ms }; }
       else if (f < K.then) { mPos = [TT.x + 1.4, 0, TT.z + 1.85]; mArms = ARMX.down();
@@ -487,7 +518,7 @@ export function makeDazzleCast(scene, W) {
         mLook = gl > 0.5 ? [TT.x - 0.72, 1.62, 36.6] : [TT.x + 6, 1.4, 36]; mHeadLook = [TT.x + 6, 1.4, 36]; mArms = ARMX.down();
         mReach = [{ hand: "handB", target: [mPos[0] + 0.5, 1.5, mPos[2] + 0.55], k: ramp(f, K.what + 5, K.what + 10), stretch: 0.6 }]; }   // V6: 3 frames after his point
       put(Ma, t, { pos: mPos, heading: mHd, pull: f >= 492 && f < K.then ? 0.75 : 0.35,   /* V6: faces to the lens in the spin shot (brow raise readable) */ arms: mArms, look: mLook, headLook: mHeadLook, body: mBody, reach: mReach,
-        faces: emoF([[300, "curious"], [364, "smug"], [379, "smug"], [384, "deadpan"], [404, "smug"], [409, "curious", { browY: [1.0, -0.3], noFaceBlink: 1 }], [415, "determined", { browY: [0.8, -0.2], mouthTilt: 0.25, noFaceBlink: 1 }], [420, "determined"], [436, "neutral", { lidLR: [0.1, 0.95], browY: [0.6, -0.5], mouthTilt: 0.12, noFaceBlink: 1 }], [MODEL_WIN[0][0] - 1, "neutral", { lidLR: [0.15, 0.9], browY: [0.5, -0.3], mouthTilt: 0.2, noFaceBlink: 1 }], [MODEL_WIN[MODEL_WIN.length - 1][1] + 3, "curious", { browY: [0.6, 0.1] }], [K.models, "proud"], [SPIN.flick - 4, "cocky"], [SPIN.half + 3, "curious", { browY: [0.9, -0.35], lidLR: [0.0, 0.25], mouthTilt: 0.35 }], [SPIN.half + 30, "smug"], [K.then, "deadpan"],
+        faces: emoF([[300, "curious"], [364, "smug"], [379, "smug"], [384, "deadpan"], [404, "smug"], [411, "curious", { noFaceBlink: 1 }], [422, "curious", { browY: [1.05, -0.3], noFaceBlink: 1 }], [427, "determined", { browY: [0.8, -0.2], noFaceBlink: 1 }], [432, "happy", { browY: [0.7, -0.1], mouthTilt: 0.25, noFaceBlink: 1 }], [436, "neutral", { lidLR: [0.1, 0.95], browY: [0.6, -0.5], mouthTilt: 0.12, noFaceBlink: 1 }], [MODEL_WIN[0][0] - 1, "neutral", { lidLR: [0.15, 0.9], browY: [0.5, -0.3], mouthTilt: 0.2, noFaceBlink: 1 }], [MODEL_WIN[MODEL_WIN.length - 1][1] + 3, "curious", { browY: [0.6, 0.1] }], [K.models, "proud"], [SPIN.flick - 4, "cocky"], [SPIN.half + 3, "curious", { browY: [0.9, -0.35], lidLR: [0.0, 0.25], mouthTilt: 0.35 }], [SPIN.half + 30, "smug"], [K.then, "deadpan"],
           [K.looking + 2, "smug", { brow: [0.5, -0.3] }]]) }, cam);
       if (f >= 585 && f < 624) { Ma.object.visible = false; brushS.g.visible = false; }   /* V6 ChatGPT-Review Nr. 1: her bun + sleeve stood in the studio ring view (19,6-20,8 s) */
     } else W.model.group.position.set(0, 0, 0);
@@ -512,11 +543,13 @@ export function makeDazzleCast(scene, W) {
       const eyeK = ramp(f, K.scope + 3, K.scope + 9) * (1 - ramp(f, K.did - 8, K.did)) * (1 - off);
       const nod = bump(f, R(SLOW.btn - 1), R(SLOW.btn + 1), R(SLOW.btn + 3), R(SLOW.btn + 8)) * 0.35 + 0.28 * bump(f, K.imagine + 33, K.imagine + 37, K.imagine + 43, K.imagine + 52);   // V6: ducks as the flap above him opens
       const cw = cam.getWorldPosition(V()), eyeT = [cw.x + 1.8 * dart, cw.y + 0.05, cw.z - 1.8 * dart];   // darts left/right past the lens
+      cheekL.intensity = f >= 706 && f < 740 ? 0.13 : 0;
       put(P.captain, t, { pos: cPos, heading: -Math.PI / 2, pull: 0.35 + 0.45 * off, fc: 0.3 + 0.6 * off, arms: ARMX.raise(),
-        headLook: off > 0.5 ? [cw.x, cw.y + 0.05, cw.z] : null, look: off > 0.5 ? eyeT : l3([UBOAT.x + 3, y0 + 1.7, UBOAT.z + 4 + 2.5 * lookSide], [UBOAT.x + 0.5, y0 + 1.68, UBOAT.z], eyeK), body: { nod, leanF: 0.12 + 0.12 * eyeK - 0.1 * off },
+        headLook: f >= 770 && f < 788 ? [UBOAT.x - 3, y0 + 1.62, UBOAT.z - 1.4] : off > 0.5 ? [cw.x, cw.y + 0.05, cw.z] : null, look: f >= 770 && f < 788 ? [UBOAT.x - 3, y0 + 1.62, UBOAT.z - 2.2 + 2.2 * ramp(f, 771, 779)] /* V7 eye insert: pupil follows the ship, then stops */ : off > 0.5 ? eyeT : l3([UBOAT.x + 3, y0 + 1.7, UBOAT.z + 4 + 2.5 * lookSide], [UBOAT.x + 0.5, y0 + 1.68, UBOAT.z], eyeK), body: { nod, leanF: 0.12 + 0.12 * eyeK - 0.1 * off },
         reach: [{ hand: "handB", target: [UBOAT.x + 0.28, y0 + 1.38, UBOAT.z - 0.6], k: 1, stretch: 1.2 }, { hand: "handA", target: l3([UBOAT.x + 0.28, y0 + 1.38, UBOAT.z + 0.6], [UBOAT.x + 1.25, y0 + 1.12, UBOAT.z + 0.85], fireK), k: 1, stretch: 1.4 }],
-        faces: emoF([[K.imagine, "determined"], [K.captain + 6, "dazed"], [K.eye, "determined"], [K.course - 8, "worried"], [K.aim, "determined"], [K.heading - 6, "worried", { noFaceBlink: 1, pupS: 0.9 }], [K.heading + 14, "worried", { brow: [0.25, 0.3], noFaceBlink: 1 }],
+        faces: emoF([[K.imagine, "determined"], [K.captain + 6, "dazed"], [K.eye, "determined"], [770, "determined", { noFaceBlink: 1 }], [K.course - 6, "worried"],   /* V7: no blink in the eye insert */ [K.aim, "determined"], [K.heading - 6, "worried", { noFaceBlink: 1, pupS: 0.9 }], [K.heading + 14, "worried", { brow: [0.25, 0.3], noFaceBlink: 1 }],
           [K.guesses + 1, "determined", { eyes: "half", brow: [0.6, 0.15] }], [R(SLOW.cap0 + 3), "determined", { eyes: "half", brow: [0.75, -0.1] }], [R(SLOW.btn - 1), "wince"], [R(SLOW.btn + 10), "shocked"], [R(K.did), "deadpan"]]) }, cam);
+      if (cheekL.intensity > 0) { const hp = head(P.captain); cheekL.position.set(hp[0] - 0.05, hp[1] - 0.15, hp[2] + 0.55); }
       // cap slides over the eyes on "captain", pushed back up on "eye"
       const hat = P.captain.costume.hat?.g; if (hat) { const k = ramp(f, 711, 715) * (1 - ramp(f, K.scope - 2, K.scope + 4)); hat.position.y = -0.17 * k; hat.rotation.x = 0.35 * k; }
       // sweat drop: forms on "guesses", lets go in slow motion, falls past the collar
@@ -558,17 +591,20 @@ export function makeDazzleCast(scene, W) {
       const tug = slowOn ? bump(f, 1006.3, 1007.6, 1009.4, 1010.8) : 0, proud = slowOn ? ramp(f, 1010.8, 1012.6) * (1 - ramp(f, R(SLOW.end - 8), R(SLOW.end))) : 0;   // V6: sailor tugs his sleeve, the shoulder gives, then he straightens demonstratively   // they stare down at the water just behind the stern (faces toward the aft camera)
       put(P.officer, t, { pos: oPos, heading: toward(oPos, safer ? [oPos[0] + 1, oPos[1], oPos[2] + 4] : [oPos[0] - 3, oPos[1], oPos[2] + 1.5]), pull: 0.45, fc: safer ? 0.35 : 0.5, arms: flinch > 0.5 ? ARMX.raise() : ARMX.down(), look: safer ? (f >= K.crews + 4 && f < K.crews + 9 ? [sPos0[0], sPos0[1] + 1.55, sPos0[2]] : f >= K.crews - 3 && f < K.crews + 9 ? A3(W.ship.toWorld(e1.x + 0.12, e1.h + 0.5, e1.hb + 0.02)) : null) : (f >= GLA ? head(P.sailor) : f >= CAPD ? [cam.position.x, cam.position.y + 0.3, cam.position.z] : water), headLook: slowOn && f >= GLA && f < GLA + 4 ? [cam.position.x, cam.position.y + 0.3, cam.position.z] : null, reach,   /* V6: pupils first, head 4 frames later */
         life: slowOn ? 0.5 * (1 - freeze) : 0.5, body: { bodyY: safer ? -0.04 * ramp(f, K.crews + 16, K.crews + 24) : 0, leanF: safer ? -0.05 + 0.14 * ramp(f, K.crews + 14, K.crews + 24) : 0.15 - 0.45 * flinch * (1 - 0.8 * ramp(f, CAPD, CAPD + 4)) - 0.16 * proud, lean: 0.13 * tug, nod: -0.1 * proud },
-        faces: safer ? emoF([[K.but2 - 4, "worried"], [K.crews - 2, "determined"], [K.crews + 4, "worried", { browY: [0.5, 0.5] }], [K.crews + 12, "content"], [K.crews + 18, "happy"]]) : [[(T0 - 6) / 30, "worried", {}], [(T0 + 1.2) / 30, "scared", {}], [CAPD / 30, "determined", { brow: [0.2, 0.4] }], [(CAPL + 1) / 30, "stare", { blinks: [(CAPL + 2) / 30], noFaceBlink: 1 }], [(GLA) / 30, "deadpan", { brow: [0.6, -0.2], noFaceBlink: 1 }]] }, cam);
+        faces: safer ? emoF([[K.but2 - 4, "worried"], [K.crews - 2, "determined"], [K.crews + 4, "worried", { browY: [0.5, 0.5] }], [K.crews + 12, "content"], [K.crews + 18, "happy"]]) : [[(T0 - 6) / 30, "worried", {}], [(T0 + 1.2) / 30, "scared", {}], [CAPD / 30, "determined", { brow: [0.2, 0.4] }], [(CAPL + 1) / 30, "stare", { blinks: [(CAPL + 0.3) / 30], noFaceBlink: 1 }]   /* V7: blink as the cap lands */, [(GLA) / 30, "deadpan", { brow: [0.6, -0.2], noFaceBlink: 1 }]] }, cam);
       if (ragHand) rag.g.position.copy(P.officer.anchor("handA", V()).add(V(0, 0.06, 0)));
       // officer's cap floats up in the slow motion, drops back when real time returns (small bounce)
       const oh = P.officer.costume.hat?.g; if (oh) { const up = slowOn ? ramp(f, T0 + 1.5, T0 + 7) * (1 - Math.pow(ramp(f, CAPF, CAPL), 2)) : 0, bounce = slowOn ? bump(f, CAPL, CAPL + 1, CAPL + 2, CAPL + 5) : 0;
         const land = slowOn ? ramp(f, CAPL, CAPL + 0.5) : 0, sq = slowOn ? bump(f, CAPL, CAPL + 0.4, CAPL + 1.6, CAPL + 2.4) : 0;   // V6: lands, squashes 2 frames, sits crooked
-        oh.position.y = 0.62 * up + 0.06 * bounce - 0.02 * sq; oh.position.x = 0.24 * up; oh.rotation.set(-0.45 * up - 0.05 * land, 0, 0.5 * up + 0.12 * Math.sin(f * 0.35) * up + 0.15 * land); oh.scale.set(1 + 0.16 * sq, 1 - 0.24 * sq, 1 + 0.16 * sq); }
+        oh.position.y = 0.62 * up + 0.06 * bounce - 0.02 * sq; oh.position.x = 0.24 * up; oh.rotation.set(-0.45 * up - 0.05 * land, 0, 0.5 * up + 0.12 * Math.sin(f * 0.35) * up + 0.15 * land); oh.scale.set(1 + 0.16 * sq, 1 - 0.24 * sq, 1 + 0.16 * sq);
+        if (up > 0.01) { const pr = oh.parent; pr.updateWorldMatrix(true, false); const cr = V(1, 0, 0).applyQuaternion(cam.quaternion), wp = pr.localToWorld(oh.position.clone()).addScaledVector(cr, -0.24 * up);
+          oh.position.copy(pr.worldToLocal(wp)); } }   // V7: half a cap width out of the mast line (screen left)
+      const letGo = slowOn ? ramp(f, GLA + 4, GLA + 9) : 0;   // V7: the sailor lets go 4 frames after the officer's glance (late)
       const sPos = l3(sPos0, [oPos[0] - 0.5, oPos[1], oPos[2] - 0.58], cling);   // V4: beside him (left in the crane shot), grabbing his arm - no overlap
       const oc = head(P.officer);
       put(P.sailor, t, { pos: sPos, heading: toward(sPos, water), pull: 0.6, fc: 0.5, action: "idle", look: f >= CAPF ? head(P.officer) : water, life: slowOn ? 0.5 : 0.5,
         arms: cling > 0.3 ? ARMX.raise() : ARMX.down(), body: { leanF: 0.1 + 0.2 * cling - 0.12 * tug, lean: 0.18 * cling + 0.06 * tug },
-        reach: cling > 0.01 ? [{ hand: "handA", target: add3(A3(P.officer.anchor("handB", V())), [-0.06 * tug, 0.05 - 0.07 * tug, 0.02]), k: cling, stretch: 1.4 }, { hand: "handB", target: [oc[0] - 0.22, oc[1] - 0.62, oc[2] - 0.05], k: cling, stretch: 1.4 }] : [],
+        reach: cling > 0.01 ? [{ hand: "handA", target: add3(A3(P.officer.anchor("handB", V())), [-0.06 * tug, 0.05 - 0.07 * tug, 0.02]), k: cling * (1 - letGo), stretch: 1.4 }, { hand: "handB", target: [oc[0] - 0.22, oc[1] - 0.62, oc[2] - 0.05], k: cling * (1 - letGo * 0.85), stretch: 1.4 }] : [],
         faces: safer ? emoF([[K.but2, "content"]]) : [[(T0 - 6) / 30, "curious", {}], [(T0 + 3) / 30, "scared", {}], [(CAPL + 2) / 30, "scared", { eyes: "wide" }]] }, cam);
     }
     // ================= END (V2, ChatGPT review): both LARGE left/right facing the lens, the zebra ship sails between them;
@@ -580,9 +616,12 @@ export function makeDazzleCast(scene, W) {
       put(Wk, t, { pos: wPos, heading: toward(wPos, [C[0] + 2, 0, C[2]]), pull: 0.2, arms: ARMX.down(), look: glance > 0.5 ? head(Ma) : pt > 0.3 && f < K.going + 13 ? side(wPos, -2, 0) : ship,
         reach: [{ hand: "handA", target: l3(add3(side(wPos, -1, 1), [-0.572, 0, -0.82], 0.18), [wPos[0] - 0.2, 0.95, wPos[2] + 0.1], fold), k: pt, stretch: 0.6 }],
         faces: emoF([[K.stripes3 - 4, "curious"], [K.hid, "cocky"], [K.they, "determined"], [K.going + 2, "surprised"], [K.going + 8, "deadpan"]]) }, cam);
-      put(Ma, t, { pos: mPos, heading: toward(mPos, [C[0] - 2, 0, C[2]]), pull: 0.2, arms: ARMX.down(), look: glance > 0.5 ? head(Wk) : ptM > 0.3 && f < K.going + 13 ? side(mPos, 2, 0) : ship,
-        reach: [{ hand: "handB", target: side(mPos, 1, 1), k: ptM, stretch: 0.6 }],
-        faces: emoF([[K.stripes3 - 4, "smug"], [K.they, "determined"], [K.going + 2, "smug"], [K.going + 7, "happy"]]) }, cam);
+      // V7: she looks at Wilkinson, checks her own hand (is that really the way?), then points on defiantly - same angle as at the start
+      const G = K.going, mGl = f >= G - 1 && f < G + 4, chk = f >= G + 4 && f < G + 8, push = bump(f, G + 8, G + 10, G + 14, G + 19);
+      const mHand = A3(Ma.anchor("handB", V()));
+      put(Ma, t, { pos: mPos, heading: toward(mPos, [C[0] - 2, 0, C[2]]), pull: 0.2, arms: ARMX.down(), look: mGl ? head(Wk) : chk ? mHand : ptM > 0.3 ? side(mPos, 2, 0) : ship, headLook: chk ? mHand : null,
+        reach: [{ hand: "handB", target: add3(side(mPos, 1, 1), [0.82 * 0.12, 0.04, -0.572 * 0.12], push), k: ptM, stretch: 0.6 }], body: { leanF: 0.08 * push, lean: -0.05 * push },
+        faces: emoF([[K.stripes3 - 4, "smug"], [K.they, "determined"], [G - 1, "smug"], [G + 4, "curious", { browY: [0.9, -0.2], noFaceBlink: 1 }], [G + 8, "determined", { browY: [0.75, -0.25], mouthTilt: 0.2, noFaceBlink: 1 }]]) }, cam);
     }
   };
   function sideP0(model) { return A3(model.sidePoint(0.5, 0.5, V(), 0.02)); }

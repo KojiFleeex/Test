@@ -128,3 +128,11 @@ vereinfachen oder Perspektive wechseln. Keine Komplettdurchläufe für eine höh
 **V6 (2026-12-15):** `dazzle_v6_1080.mp4` (22,9 MB) + `dazzle_v6_review_720p.mp4` (9,6 MB) nach Regiebriefing `BLOKY_DAZZLE_V6_START.md`. Änderungen: `V6_CHANGELOG.md`; Beobachtungen: `BEOBACHTUNGEN.md` V6; Liefermaterial: `review_v6/` (3 Proben V5b|V6, 2 Kontaktbögen, Untertitel 180×320). Zwei Mängel nach Sichtprüfung per Shot-Nachrender behoben (V6-1, V6-2). X1/X2 für V6 ausstehend.
 
 **V6b (2026-12-15):** `dazzle_v6b_1080.mp4` + 720p-Review: Korrekturrunde aus `CHATGPT_REVIEW_V6.md` (Nr. 1–3 umgesetzt, Materialprobe teilweise), Details `VERBESSERUNG.md` V6b. X2: vom Creator als finale Version freigegeben (2026-12-15).
+
+**V7 (2026-12-15):** `dazzle_v7_1080.mp4` (25,8 MB, 1253 Frames, 41,77 s) + `qa/dazzle_review_720p.mp4` (11,6 MB) nach Briefing
+`v7/BLOKY_DAZZLE_V7.md`. Änderungen `V7_CHANGELOG.md`, Beobachtungen `BEOBACHTUNGEN.md` V7, Vergleich `v7/vergleich/dazzle_v6b_vs_v7_szenen.mp4`
+(10 Szenen, V6b links, V7 rechts, mit V7-Ton) und `v7/vergleich/dazzle_v7_loop_3x.mp4`. V7-Korrekturen: weiße Diagonale 14,5–15 s
+(Rollo-Schnur gestreckt aus dem Ideen-Shot) → Schnur ab Frame 436 in Ruhelage, Vorher/Nachher-Prüfbild belegt. Ungeprüft: Ton (U1),
+Echtzeitfluss und Loop in Echtzeit (U3), Handy-Display (U5), stummes Verständnis auf Handygröße (nur in 135×240-Bögen geprüft).
+X1 (ChatGPT) und X2 (Creator) für V7 ausstehend; V6b bleibt bis dahin die freigegebene Version.
+

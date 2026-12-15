@@ -184,3 +184,27 @@ Status: belegt
 - S15 38,23–38,57 s F1147–F1157: Tuch gleitet unter der Mützenkante über die Stirn, Augen frei, dann seitlich nach unten; offenes Lächeln bis zum Schnitt.
 - 13,57–38,50 s Handygröße 180×320 stumm (9 Bilder): Ring frei, Pinselkippen und Tuch an der Stirn erkennbar; die gehobene Braue der Malerin ist in dieser Größe nicht sicher erkennbar.
 
+
+## V7 (2026-12-15, `dazzle_v7_1080.mp4`, Vollrender; alle Bögen `qa/dense/*` + `qa/final_transitions.jpg` neu angesehen)
+- S01 00,23–01,23 s F7–F37: Kamera tief am Steg, Borsten links unten, Stiel diagonal zu Maler und Offizier, beide Köpfe vor Himmel/Baum getrennt; Zacke ab F7 links sichtbar.
+- S01 01,00–01,10 s F30–F33: heller Sonnenglanz auf dem Wasser zwischen Stiel und Maler blitzt 4 Frames auf, sobald der Stiel ihn freigibt (neu durch die tiefe Kamera).
+- S01 03,07–03,23 s F92–F97: nach dem Loslassen stehen beide Figuren ruhig, Kamera hält still; Köpfe berühren sich in der Projektion leicht.
+- S02 04,90–06,30 s F147–F189: Offizier nah von der Wand-Seite, gelber Lappen auf Hüfthöhe rechts, Ärmel hebt sich mit kühler Kante vom dunklen Streifen ab.
+- S02 07,23–08,57 s F217–F257: Offizier hält das Tuch vors Gesicht, senkt es, trockener Blick zur Kamera steht über mehrere Frames.
+- S03 08,73–11,53 s F262–F346: Schreiber von schräg oben, Stift auf dem Buch, dahinter Hafen mit immer weniger Schiffen; Gesicht und Buch gleichzeitig lesbar; halber Strich beim letzten Verlust in 135×240 nicht erkennbar.
+- S04 11,67–13,67 s F350–F410: Atelier-Totale mit Salbei-Wand, heller Fensterlichtfleck oben links an der Wand, Rollo-Vergleich unverändert.
+- S04 13,80–14,53 s F414–F436: Schnitt auf Malerin Dreiviertel vor Salbei-Fläche; dunkle Hand von Wilkinson sinkt unscharf durchs Bild (F421–F425), ihre Augen folgen, Braue hoch, Grinsen bei F436. Ihr eigener türkiser Arm läuft nach links oben aus dem Bild, der Pinsel selbst ist kaum zu sehen.
+- S05 14,67–16,23 s F440–F487: keine weiße Rollo-Schnur mehr nach dem Schnitt (Ursache behoben); Zacken wachsen am Modell, Miniatur-Farbfaden in 135×240 nicht erkennbar.
+- S06 16,40–18,43 s F492–F553: fast senkrechte Draufsicht, Scheibe ~80 % Bildbreite, Hand gibt bei F513–F516 den Impuls, Schatten bleiben fest; weißer Lampenschirm oben links überstrahlt (~10 % Bildfläche).
+- S07/S08 18,53–21,73 s F556–F652: Periskop-Übergabe und Ringblick wie V6b, Wand jetzt Salbei, Fensterlicht als Streifen auf dem Boden.
+- S09 22,40–24,63 s F672–F739: Klappe und Größenwechsel unverändert; Kabinendecke schieferblau statt weiß, Restaufhellung über dem Kopf; warmer Wangenreflex in 135×240 nicht erkennbar.
+- S10 25,73–26,23 s F772–F787: Augen-Einschub, Augenprofil groß, helle Streifen laufen über Wange und Auge, Pupille stoppt; Messingrand nicht sichtbar, Zusammenhang „Auge am Periskop“ nur aus dem Kontext.
+- S11/S11b 29,77–30,03 s F893–F901: letzte Zebrastreifen-Kante und erste Rumpfkante gleiche Bildhöhe und Neigung; Wasserkaustik am unteren Rumpf nur schwach zu erkennen.
+- S12 31,73–33,03 s F952–F991: Kapitän-Nahaufnahme wie V6b; bei zusammengekniffenen Augen bleiben die Augenscheiben als helle Kreise sichtbar (unverändert seit V6b).
+- S13 34,77–35,17 s F1043–F1055: Mütze fliegt links neben dem Mast, landet F1051 mit geschlossenen Augen (Blinzeln), Matrose lässt bei F1052–F1053 los.
+- S14 35,53–37,17 s F1066–F1115: Stiftspitze und ihr Schatten nähern sich, trennen sich, Kästchen bleibt leer.
+- S15 37,30–38,67 s F1119–F1160: wie V6b (Tuch an der Stirn, Lächeln), Hafen etwas kühler.
+- S16 38,80–39,30 s F1164–F1179: Start über der Schulter der Malerin (ihr Kopf groß angeschnitten rechts), Wilkinson in der Mitte.
+- S16 39,80–39,93 s F1194–F1198: heller Sonnenglanz auf dem Wasser zwischen beiden Figuren (2–3 Frames).
+- S16 40,23–40,90 s F1207–F1227: Zweierbild mit Schiff, Wilkinson und Malerin zeigen in entgegengesetzte Richtungen, Arme frei, Gras ~unteres Drittel.
+- S16 41,20–41,70 s F1236–F1251 + F0: Wisch-Pinsel diagonal, Stiel auf gleicher Höhe/Neigung wie in F0; F1250–F1252 und F0 gleiche Hook-Einstellung.

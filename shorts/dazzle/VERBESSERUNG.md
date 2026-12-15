@@ -99,3 +99,17 @@ mit V6. Vorher/Nachher: `review_v6b/korrektur_*_v6_vs_v6b.mp4` (V6 links, V6b re
 | 3 | 37,9–38,7 s | Tuch erreicht die Stirn zu spät | **umgesetzt:** Griff 5 Frames früher, 9 Frames Kontakt gleitend von der Schläfe zur Stirnmitte über den Augen, nachhängende Ecke (Drehung folgt der Gleitgeschwindigkeit), danach seitlich am Kopf vorbei nach unten; Lächeln frei bis zum Schnitt. Ton (Stoff, Seufzer) mitverschoben | `qa/dense/S15_erleichtert_1.jpg` 38,23–38,57 s; Clip 3 | – |
 | M | 38,4 s | Materialprobe: Kontaktschatten Mützenkante + Falte am Tuch | **teilweise:** Tuch wölbt sich beim Kontakt um die Stirn (Probe `foldAB`); der Mützenschatten lag schon in V6 auf dem Tuch. In 180×320 kein sichtbarer Unterschied, in 1080 runder; behalten, weil ohne Nebenwirkung | Probe im Scratchpad, Kontaktbogen V6b | nein |
 | – | 25–27 s | Rundblick vorhersehbar (Swipe-Risiko) | **nicht umgesetzt:** nicht in der Prioritätenliste, Wasser/Kabine eingefroren | – | – |
+
+## V7 – Briefing `v7/BLOKY_DAZZLE_V7.md` (Creator: „lets go“, nach drei Proben „Ja, weiter“)
+Vollrender `dazzle_v7_1080.mp4`; Details `V7_CHANGELOG.md`, Vergleich `v7/vergleich/dazzle_v6b_vs_v7_szenen.mp4`.
+
+| Punkt | Entscheidung | Allgemein? → Ziel |
+|---|---|---|
+| Hook direkt hinter den Borsten | **angepasst:** seitlich hinter dem Stiel (hinter den Borsten nur Rumpf/Steg, Gesichter winzig) | einmalig |
+| Ideen-Moment mit Vordergrund-Pinsel | **angepasst:** Wilkinsons sinkender Arm statt Pinsel als Vordergrund-Diagonale | einmalig |
+| Augen-Einschub 26 s | **umgesetzt, offen:** Streifenlicht über dem Augenprofil lesbar, Messingrand nicht; behalten/verwerfen entscheidet X1/X2 | allgemein: Licht-durch-Maske (SpotLight.map) → ANIMATION_LIBRARY |
+| Farbe pro Ort | **umgesetzt** als Grade-Tabelle pro Ort (`PLACE`/`placeAt` in der Story) | allgemein → OFFEN: verallgemeinern (Grade pro Ort als Story-Helfer) |
+| Malglanz mit Trocknungszeit | **umgesetzt** in `paintMask` (`ex.ages`): Rauheit 0,25→0,55 über ~0,9 s je Fragment | allgemein → Komponente (`dazzleworld.paintMask`), COMPONENT_LIBRARY |
+| Borsten federn + Farbfaden | **umgesetzt** (Hook 2,7 s, Miniatur 16,1 s) | allgemein → OFFEN: Faden-Helfer (`mkThread`) in ein Modul |
+| Ton | **umgesetzt:** nur Borsten-Rückfedern + Scheibenauslauf, keine Whooshes | – |
+| Gras im Finale | **teilweise:** Sättigung im Finale gesenkt, Fläche ~unteres Drittel | einmalig |

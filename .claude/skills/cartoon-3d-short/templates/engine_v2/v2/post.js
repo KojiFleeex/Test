@@ -11,7 +11,7 @@ import { N8AOPostPass } from "n8ao";
 // ---------------------------------------------------------------- grade (display-referred, after tone mapping)
 const GRADE_FS = /* glsl */ `
 uniform float uSat, uContrast, uWarmHi, uCoolLo;
-uniform vec3 uLift, uGain;
+uniform vec3 uLift, uGain, uCoolCol;
 void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
   vec3 c = inputColor.rgb;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -21,7 +21,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
   c = c * uGain + uLift * (1.0 - c);                             // lift (shadows) / gain (highlights)
   float hi = smoothstep(0.45, 0.95, l), lo = 1.0 - smoothstep(0.05, 0.5, l);
   c += uWarmHi * hi * vec3(0.10, 0.03, -0.08);                   // warm highlights
-  c += uCoolLo * lo * vec3(-0.05, 0.0, 0.10);                    // cool / lavender shadows (never brown)
+  c += uCoolLo * lo * uCoolCol;                                  // cool shadows (default lavender (-0.05,0,0.10), never brown; V7: per-place tint)
   outputColor = vec4(clamp(c, 0.0, 1.0), inputColor.a);
 }`;
 export class GradeEffect extends Effect {
@@ -29,7 +29,7 @@ export class GradeEffect extends Effect {
     super("GradeEffect", GRADE_FS, {
       uniforms: new Map([
         ["uSat", new THREE.Uniform(1)], ["uContrast", new THREE.Uniform(1)], ["uWarmHi", new THREE.Uniform(0)], ["uCoolLo", new THREE.Uniform(0)],
-        ["uLift", new THREE.Uniform(new THREE.Vector3())], ["uGain", new THREE.Uniform(new THREE.Vector3(1, 1, 1))],
+        ["uLift", new THREE.Uniform(new THREE.Vector3())], ["uGain", new THREE.Uniform(new THREE.Vector3(1, 1, 1))], ["uCoolCol", new THREE.Uniform(new THREE.Vector3(-0.05, 0, 0.1))],
       ]),
     });
     this.set(g);
@@ -37,7 +37,7 @@ export class GradeEffect extends Effect {
   set(g) {
     const u = this.uniforms;
     u.get("uSat").value = g.sat; u.get("uContrast").value = g.contrast; u.get("uWarmHi").value = g.warmHi; u.get("uCoolLo").value = g.coolLo;
-    u.get("uLift").value.set(...g.lift); u.get("uGain").value.set(...g.gain);
+    u.get("uLift").value.set(...g.lift); u.get("uGain").value.set(...g.gain); u.get("uCoolCol").value.set(...(g.coolCol || [-0.05, 0, 0.1]));
   }
 }
 

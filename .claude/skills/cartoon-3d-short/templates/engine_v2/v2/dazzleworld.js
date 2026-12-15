@@ -182,7 +182,13 @@ export function paintMask({ W = 1024, H = 256, base = GREY, ks }) {
       const { ux, uy } = R[i], ang = Math.atan2(-uy * H, ux * W), r = P.rng(300 + i); x.translate(W / 2, H / 2); x.rotate(ang);
       for (let j = 0; j < 46; j++) { x.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)"; x.fillRect(-W, -W + r() * 2 * W, 2 * W, 0.8 + r() * 2.2); }
       x.restore();
-      if (ex && ex.prev) {   // V6: only the fresh rim (painted in the last ~0.3 s) is wet-glossy, the rest is satin
+      if (ex && ex.ages) {   // V7: paint dries per fragment - roughness 0.25 -> 0.55 over ~0.8 s since it was laid, then the satin plate value
+        const A = ex.ages, rv = (a) => Math.round(255 * (0.25 + 0.3 * Math.min(1, a / 24) ** 1.2));
+        rx.save(); fieldPath(rx, F, R[i], k, i); rx.fillStyle = `rgb(${rv(0)},${rv(0)},${rv(0)})`; rx.fill(); rx.restore();
+        A.forEach(({ a, k: kb }, j) => { const kj = Math.min(k, kb[i]); if (kj <= 0.001) return; rx.save(); fieldPath(rx, F, R[i], kj, i);
+          if (j === A.length - 1) rx.drawImage(rBase, 0, 0); else { const v = rv(a); rx.fillStyle = `rgb(${v},${v},${v})`; rx.fill(); } rx.restore(); });
+        if (wet && wet[i] > 0.01) { rx.save(); fieldPath(rx, F, R[i], Math.min(k, A[0].k[i]) > 0.001 ? Math.min(k, A[0].k[i]) : k, i); rx.globalAlpha = 0.35 * wet[i]; rx.fillStyle = "rgb(60,60,60)"; rx.fill(); rx.restore(); } }
+      else if (ex && ex.prev) {   // V6: only the fresh rim (painted in the last ~0.3 s) is wet-glossy, the rest is satin
         const kp = Math.min(k, ex.prev[i]); if (k - kp > 0.002) { rx.save(); fieldPath(rx, F, R[i], k, i); rx.fillStyle = "rgb(12,12,12)"; rx.fill(); rx.restore();
           if (kp > 0.001) { rx.save(); fieldPath(rx, F, R[i], kp, i); rx.drawImage(rBase, 0, 0); rx.restore(); } }
         if (wet && wet[i] > 0.01) { rx.save(); fieldPath(rx, F, R[i], kp > 0.001 ? kp : k, i); rx.globalAlpha = 0.35 * wet[i]; rx.fillStyle = "rgb(60,60,60)"; rx.fill(); rx.restore(); } }
@@ -434,7 +440,7 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
   const studio = new THREE.Group(); studio.name = "studio"; world.add(studio);
   const Bs = new Bag(bagMats());
   { const { x0, x1, z0, z1, wallH } = STUDIO;
-    const plaster = (x, W, H) => { x.fillStyle = "#e7dcc6"; x.fillRect(0, 0, W, H); const r = P.rng(4);   // V3: mottled lime plaster, hairline cracks, wear above the skirting
+    const plaster = (x, W, H) => { x.fillStyle = "#c9d1b9";   /* V7: sage studio wall (was #e7dcc6) */ x.fillRect(0, 0, W, H); const r = P.rng(4);   // V3: mottled lime plaster, hairline cracks, wear above the skirting
       for (let i = 0; i < 260; i++) { const cx = r() * W, cy = r() * H, rr = 8 + r() * 40, g = x.createRadialGradient(cx, cy, 0, cx, cy, rr); g.addColorStop(0, `rgba(${r() < 0.5 ? "150,125,90" : "250,244,230"},${0.05 + r() * 0.07})`); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
       for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(120,100,70,${0.03 + r() * 0.05})`; x.fillRect(r() * W, r() * H, 1 + r() * 6, 1 + r() * 3); }
       x.strokeStyle = "rgba(110,90,60,0.35)"; x.lineWidth = 0.8; for (let i = 0; i < 6; i++) { let px = r() * W, py = r() * H; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 7; j++) { px += (r() - 0.5) * 30; py += 6 + r() * 14; x.lineTo(px, py); } x.stroke(); }
@@ -576,6 +582,10 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     Bk.box("metal", 0.36, 0.3, 0.4, UBOAT.x, UBOAT.headY + 0.1, UBOAT.z, "#3a3f45"); Bk.box("glass", 0.24, 0.16, 0.02, UBOAT.x, UBOAT.headY + 0.12, UBOAT.z - 0.21, "#9cc3d8");
     Bk.cyl("metal", 0.12, 0.16, 1.0, 10, UBOAT.x + 1.25, y0 + 0.5, UBOAT.z + 0.85, "#3a3f45"); Bk.cyl("paint", 0.11, 0.11, 0.1, 14, UBOAT.x + 1.25, y0 + 1.05, UBOAT.z + 0.85, "#c8282e");   // fire button
     Bk.build(cab);
+    { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"), g = x.createRadialGradient(128, 150, 10, 128, 140, 150);   // V7: ceiling darkened locally (slate blue cabin, amber light only low)
+      x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256); g.addColorStop(0, "rgb(225,225,225)"); g.addColorStop(0.6, "rgb(185,185,185)"); g.addColorStop(1, "rgb(70,70,70)"); x.fillStyle = g; x.fillRect(0, 0, 256, 256);   /* alphaMap reads the grey value */
+      const t = new THREE.CanvasTexture(cv), sh = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - 0.1, z1 - z0 - 0.1), new THREE.MeshBasicMaterial({ color: "#0a0e14", alphaMap: t, transparent: true, depthWrite: false, fog: false }));
+      sh.rotation.x = Math.PI / 2; sh.position.set((x0 + x1) / 2, y1 - 0.03, (z0 + z1) / 2); sh.renderOrder = 1; cab.add(sh); }
     const lampL = new THREE.PointLight("#ffc46a", 6, 12, 2); lampL.position.set(3.5, y1 - 0.8, 34); cab.add(lampL); cab.userData.lamp = lampL;
     const sideL = new THREE.PointLight("#ffb060", 3.2, 4.5, 2); sideL.position.set(UBOAT.x - 0.9, y0 + 2.1, UBOAT.z + 1.6); cab.add(sideL);   // V3: warm side light on the captain's face
     // cross-section edge: dark wood frame around the opening + resin water slab above the cabin ceiling
@@ -641,9 +651,9 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     water.userData.U.uShip.value.set(sp.x - SHIP.L * 0.5, sp.z, sp.sail, 0); water.userData.U.uHull.value.set(sp.x, sp.z, SHIP.L * 0.5 - 0.4, SHIP.B * 0.5 - 0.15); water.userData.U.uTorp.value.z = 0;
     ship.update(t, 1);
     mask.draw(FIELDS.map((F) => fieldK(F, f)), FIELDS.map((F) => fieldK(F, f) > 0 ? 1 - ramp(f, F.win[1] + 40, F.win[1] + 160) : 0),
-      { prev: FIELDS.map((F) => fieldK(F, f - 9)), drips: DRIPS.map(([u, v, len, f0, f1, col]) => [u, v, len, f < f0 ? 0 : 1 - Math.pow(1 - cl((f - f0) / (f1 - f0)), 2.2), col]),
+      { ages: [5, 10, 15, 20, 26].map((a) => ({ a, k: FIELDS.map((F) => fieldK(F, f - a)) })), drips: DRIPS.map(([u, v, len, f0, f1, col]) => [u, v, len, f < f0 ? 0 : 1 - Math.pow(1 - cl((f - f0) / (f1 - f0)), 2.2), col]),
         clean: f >= RAG.rub0 && f < RAG.rub0 + 400 ? [0.575, 0.37, 0.011, 0.08, ramp(f, RAG.rub0 + 3, RAG.rub1), ramp(f, RAG.stroke - 1, RAG.stroke + 5), ramp(f - 9, RAG.stroke - 1, RAG.stroke + 5)] : null });
-    mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)), null, { prev: MODEL_WIN.map(([a, b]) => ramp(f - 9, a, b)) });   /* V6 Review: the fresh diagonal rim is wet-glossy (catches the sun), dry once she checks */
+    mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)), null, { ages: [5, 10, 15, 20, 26].map((a) => ({ a, k: MODEL_WIN.map(([a0, b0]) => ramp(f - a, a0, b0)) })) });   /* V7: same drying bands in miniature (15 s) */   /* V6 Review: the fresh diagonal rim is wet-glossy (catches the sun), dry once she checks */
     disc.rotation.y = -spinAngle(f);
     { const g = disc.userData.glint, w = spinAngle(f + 1) - spinAngle(f - 1); g.material.opacity = cl(0.35 + 2.2 * Math.abs(w), 0, 1); g.scale.setScalar(0.16 + 0.5 * Math.min(0.12, Math.abs(w))); }   // brighter + bigger while it runs
     scope.visible = f >= K.then + 1 && f < K.imagine + 10;   // V6: hidden in the spin shot (it stood in the foreground at 18 s)
