@@ -42,6 +42,7 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - Detail entlang der Kamerawege, drei Detailstufen (SHORTS_REGIE §7); keine sichtbare Asset-Wiederholung.
 
 ## Perspektive und Komposition
+- **Erstes Bild = Thema als Form** (Dazzle V5b, ChatGPT V5): ein Muster/Phänomen, um das es geht, muss im Frame 0 als erkennbare Form (2–3 Zacken, Kontur) sichtbar sein, nicht als einzelne Fläche; eine noch leere Fläche für die laufende Handlung daneben lassen.
 - FOV-Tabelle SHORTS_REGIE §5. Bewährt: Figuren-CUs vFOV 45-55 nah statt Tele; Ultraweitwinkel ~100 in Kniehöhe.
 - 9:16: bei fov 30 nur ~17° horizontal → Figurengruppen eng (≤ 3,5 m bei 17 m Abstand); Platzierung per NDC prüfen.
 - **Zwei weit entfernte Motive in einem Bild** (Eiffel-Endbild: Turm + Glas 64 Einheiten auseinander): Kamera auf die Achse hinter/seitlich des nahen Objekts, fernes Motiv klein-ganz oben links, nahes groß vorn rechts; vorab mit `regie_qa.py ndc` rechnen (Ziel |x| ≤ 0,9), nicht per Probe-Render suchen [CM-05].

@@ -80,3 +80,10 @@ Drei Prioritäten aus dem Review, eingefroren: Zebras, Wasser, Endwiese, Kabine,
 | 3 | 11,7–14,5 s | Atelier: Figuren klar vor/neben der Drehscheibe, stärkerer Kontrast grauer Hintergrund ↔ weißes Rollo | **umgesetzt:** Wilkinson und Malerin stehen 2 Einheiten vor dem Scheibenrand (kein Goldrand mehr durch die Körper), Kamera etwas höher und weiter. Hintergrund dunkler grau (modellgrau), weißes Rollo leuchtet leicht selbst (Papierweiß auch im Schatten) | `pk_stu8` F352–F404 | allgemein → COMMON_MISTAKES-Prüfung „Figur steht in einer Requisite“ |
 
 Behoben nebenbei: beim Ändern der Hintergrundfarbe hatte ein Kommentar die Füllbefehle der Karte verschluckt (Hintergrund schwarz) → Kommentar ans Zeilenende.
+
+## V5b – optionaler Feinschliff aus `CHATGPT_REVIEW_V5.md` (V5 dort freigegeben; Creator: „Ja, Hook + Reling“)
+| Nr | Zeit | Vorschlag | Entscheidung + Umsetzung | Beleg | Allgemein? → Ziel |
+|---|---|---|---|---|---|
+| 1 | 0,0–1,5 s | Schon im ersten Frame 2–3 deutliche Zacken, graue Fläche für den aktiven Pinselstrich erhalten | **umgesetzt:** die Kante zwischen dunklem Keil und heller Gegenfläche ist jetzt eine Sägezahnkante (4 Zacken, gemeinsame Kante beider Felder), der Keil ist bei Frame 0 zu ~72 % gemalt → zwei Zacken im ersten Bild, rechts bleibt die graue Fläche für den Strich der Malerin. Weil dieselben Felder überall gelten (Schiff, Modell, Ringblick, Jagd), zeigt das ganze Video das neue Muster → Komplettrender | `pk_hk6` F0–F110 | allgemein → VISUAL_STANDARDS: das Muster des Themas muss im ersten Frame als Form erkennbar sein, nicht nur als Fläche |
+| 2 | 34,8–35,5 s | Mütze ~0,15 s früher landen, Blickwechsel länger, Kamera minimal nach links | **umgesetzt:** Landung 35,03 s statt 35,2 s (5 Frames früher), Seitenblick ab 35,10 s ≈ 12 Frames bis zum Schnitt, Endkamera 0,12 Einheiten nach links (Kopf des Matrosen nicht mehr angeschnitten), weiches Landegeräusch | `pk_r5b` F1040–F1061 | ANIMATION_LIBRARY „Reaktionen brauchen eigene Zeit“ |
+| 3 | 10,0–11,5 s | Buch 15 % größer | **nicht umgesetzt:** laut Review „gering“, Szene verständlich ohne lesbare Striche | – | – |

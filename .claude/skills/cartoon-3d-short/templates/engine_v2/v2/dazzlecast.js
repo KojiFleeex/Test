@@ -449,7 +449,7 @@ export function makeDazzleCast(scene, W) {
       const tp = A3(W.torp.position), T0 = R(SLOW.ship + 2), T1 = R(SLOW.back0 - 2), B0 = R(SLOW.back0), B1 = R(SLOW.end);
       // V5 (ChatGPT V4): the officer composes himself (dignity) while his cap still floats, the cap stays up until the camera has
       // arrived (~12 frames readable), drops, he blinks and glances down at the sailor who still clings to his arm; staggered reactions
-      const CAPD = R(SLOW.back0 - 6), CAPF = R(SLOW.back1 + 4), CAPL = CAPF + 3, GLA = CAPL + 3;
+      const CAPD = R(SLOW.back0 - 6), CAPF = R(SLOW.back1 - 1), CAPL = R(SLOW.back1 + 1), GLA = R(SLOW.back1 + 3);   // V5b (ChatGPT V5): cap lands ~5 frames earlier -> longer glance before the cut
       const flinch = slowOn ? ramp(f, T0 + 1.2, T0 + 3.5) : 0, cling = slowOn ? ramp(f, T0 + 2.5, T0 + 6) : 0, freeze = slowOn ? ramp(f, B0 + 4, B0 + 7) : 0;
       const relax = safer ? ramp(f, K.crews, K.crews + 8) : 0, mop = safer ? bump(f, (K.crews + 6), (K.crews + 6) + 6, K.safer + 10, K.safer + 18) : 0;
       let reach = [{ hand: "handB", target: rail(e1, -0.25), k: (1 - relax) * (1 - 0.7 * flinch), stretch: 1 }, { hand: "handA", target: rail(e1, 0.25), k: (1 - relax) * (1 - 0.7 * flinch), stretch: 1 }];

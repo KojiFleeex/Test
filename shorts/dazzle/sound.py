@@ -170,6 +170,7 @@ sm("whL", 1005, -17, 0, wide=True, k=1, rt=.45, lp_=900)          # the slow-dow
 bed("bub", 1008, 1040, -30, k=2, p=-.1); sm("gasp", 1020, -22, .2, k=0, rt=.6, lp_=1800); sm("drip", 1027, -25, .1, k=1, rt=.6, lp_=2000)
 sm("wh", 1041, -16, 0, wide=True, k=3, rt=1.7)   # V5: snap back to real speed (rising whoosh into the splash)
 sm("splash", 1046, -13, -.1, k=2); sm("pop", 1045, -17, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
+sm("cloth", 1048, -21, .25, k=1, dur=6, fo=.05)   # V5b: cap lands on the head (now 5 frames earlier)
 # --- note: pencil hover, no tick, pencil laid down
 sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)
 # --- safer: relieved exhale, rag dab

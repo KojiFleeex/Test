@@ -119,7 +119,7 @@ const slowCam = (f) => { const tp = torpAt(f), cr = crewAt(f), st = cr[0] - 2.35
   const hold = sm(SLOW.dec0 - 4, SLOW.dec1 + 2, f);   // chase -> the camera lets the torpedo slip away under the stern, crew above
   const chP = [lerp(tp[0] - 1.25, st - 3.9, hold), SEA.y + lerp(0.34, 0.95, hold), Math.max(tp[2] + 2.5, LANE_Z + 7.4 - 0.8 * hold)];
   const mid = [st + 0.6, lerp(SEA.y + 0.75, 1.95, hold), LANE_Z + 1.3], chL = [lerp(tp[0] + 1.0, mid[0], hold), mid[1], lerp(tp[2] - 4.0, mid[2], hold)];
-  const enP = [cr[0] - 3.9, cr[1] + 0.75, cr[2] + 3.4], enL = [cr[0] - 0.05, cr[1] - 0.05, cr[2] - 0.05];   // V5: both fully in frame, cap against the sky
+  const enP = [cr[0] - 3.98, cr[1] + 0.75, cr[2] + 3.31], enL = [cr[0] - 0.13, cr[1] - 0.05, cr[2] - 0.14];   // V5b: a touch to screen-left, sailor's head off the edge   // V5: both fully in frame, cap against the sky
   const pos = [lerp(chP[0], enP[0], k) - arc * 0.4, lerp(chP[1], enP[1], k), lerp(chP[2], enP[2], k) + arc];
   const fast = 1 - sm(SLOW.dec0, SLOW.dec1, f);   // a little life in the real-speed part, steady in the slowest moment
   return S(pos, [lerp(chL[0], enL[0], k), lerp(chL[1], enL[1], k), lerp(chL[2], enL[2], k)], lerp(lerp(58, 62, hold), 45, k), (-5 + 1.5 * Math.sin(f * 0.9)) * fast); };

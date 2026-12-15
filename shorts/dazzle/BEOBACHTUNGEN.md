@@ -135,3 +135,12 @@ Status: belegt
 - S13 34,97–35,17 s F1049–F1055: Mütze sinkt, beide Figuren mit Sockeln im Bild; Matrose dicht am linken Rand (Rücken berührt fast die Kante).
 - S13 35,30–35,43 s F1059–F1063: Mütze gelandet, Offizier mit Seitenblick zum Matrosen, Matrose noch am Arm.
 - Ungeprüft: Ton (Herzschlag-Pegel, Rückkehr-Whoosh, Bleistiftgeräusche) nur über Pegelmessung (−14,0 LUFS, TP −1,27), nicht gehört (U1).
+
+## V5b (2026-12-15, `dazzle_v5b_1080.mp4`, Feinschliff Hook + Reling; übrige Szenen bis auf das Muster unverändert)
+- S01 00,23 s F7: dunkler Keil mit zwei deutlichen Sägezähnen links oben am Rumpf, rechts davon graue Fläche, Maler mit Pinsel an der Zahnkante.
+- S01 02,23–02,57 s F67–F77: helle Gegenfläche der Malerin füllt die Zähne von rechts, Navy/Weiß-Zacken danach klar als Dazzle-Muster lesbar.
+- S11b 30,53–30,83 s F916–F925: Rumpf-Matchcut zeigt jetzt die Sägezahnkante, wirkt stärker wie Zebrastreifen als die gerade Kante in V5.
+- S13 34,97 s F1049: Mütze sinkt knapp über dem Kopf, Matrosenkopf mit Abstand zum linken Rand.
+- S13 35,03–35,07 s F1051–F1052: Mütze sitzt, Offizier mit weiten Augen (Blinzeln), dann Kopfdrehung zum Matrosen.
+- S13 35,10–35,43 s F1053–F1063: Seitenblick des Offiziers zum klammernden Matrosen ≈ 12 Frames bis zum Schnitt.
+- Ungeprüft: Landegeräusch der Mütze (−21 dB, Stoff) nicht gehört (U1).

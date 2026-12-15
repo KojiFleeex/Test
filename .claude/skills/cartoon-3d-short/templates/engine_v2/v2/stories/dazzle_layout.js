@@ -46,10 +46,10 @@ export function shipPose(f) {
 // Each field = polygon in (u, v) of the hull side, colour, stroke direction (unit in uv) and its window. Same fields on the model (MODEL_WIN).
 export const NAVY = "#1b2233", WHITE = "#ece6d6", PETROL = "#3f6b70", GREY = "#8e959b";
 export const FIELDS = [
-  // hook zigzag (painter, diagonal down-right) - half done at frame 0, finished on "Britain"
-  { id: "zig", col: NAVY, dir: [0.55, -0.83], win: [-40, K.stripes + 8], k: (f) => 0.55 * ramp(f, -40, 0) + 0.17 * ramp(f, 27, 33) + 0.28 * ramp(f, K.stripes - 4, K.stripes + 8), pts: [[0.30, 1.0], [0.42, 1.0], [0.52, 0.42], [0.62, 0.0], [0.47, 0.0], [0.40, 0.48]] },
+  // hook zigzag (painter, diagonal down-right) - V5 (ChatGPT V4/V5): saw-tooth edge, ~3/4 done at frame 0 -> teeth readable in frame 0, finished on "Britain"
+  { id: "zig", col: NAVY, dir: [0.55, -0.83], win: [-40, K.stripes + 8], k: (f) => 0.72 * ramp(f, -40, 0) + 0.1 * ramp(f, 27, 33) + 0.18 * ramp(f, K.stripes - 4, K.stripes + 8), pts: [[0.30, 1.0], [0.42, 1.0], [0.517, 0.875], [0.463, 0.75], [0.56, 0.625], [0.506, 0.5], [0.606, 0.375], [0.56, 0.25], [0.665, 0.125], [0.62, 0.0], [0.47, 0.0], [0.40, 0.48]] },
   // Malerin: wide light counter-field from the right (on "painted")
-  { id: "wide", col: WHITE, dir: [-1, 0.15], win: [38, 88], pts: [[0.62, 0.0], [0.52, 0.42], [0.42, 1.0], [0.6, 1.0], [0.74, 0.35], [0.8, 0.0]] },
+  { id: "wide", col: WHITE, dir: [-1, 0.15], win: [38, 88], pts: [[0.62, 0.0], [0.665, 0.125], [0.56, 0.25], [0.606, 0.375], [0.506, 0.5], [0.56, 0.625], [0.463, 0.75], [0.517, 0.875], [0.42, 1.0], [0.6, 1.0], [0.74, 0.35], [0.8, 0.0]] },
   // "stripes" + "zigzags": quick big strokes across bow and stern
   { id: "bow1", col: NAVY, dir: [1, -0.4], win: [97, 108], pts: [[0.8, 0.0], [0.74, 0.35], [0.6, 1.0], [0.76, 1.0], [0.9, 0.3], [0.94, 0.0]] },
   { id: "bow2", col: PETROL, dir: [1, 0.3], win: [106, 120], pts: [[0.94, 0.0], [0.9, 0.3], [0.76, 1.0], [0.9, 1.0], [1.0, 0.45], [1.0, 0.0]] },

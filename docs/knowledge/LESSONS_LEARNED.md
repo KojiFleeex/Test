@@ -100,6 +100,14 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
 - In Komponenten behoben: QA_TEMPLATE P18/P19 · OFFEN: `hide` + strikte Keys sind Story/Folgenskript, noch nicht in thumb.js / gemeinsamem Generator.
 - Für künftige Videos: Pointen-Bild (Gesicht + Auslöser + Reaktion) pro Gag schon in den Schlüsselbildern prüfen; Thumbnail-Kamera per Projektion.
 - Korrekturrunden: 1 · Teilrender statt Komplettrender: ja (≈ 75 % der Frames, kein Vollrender)
+- V2–V5b (Creator wollte weiterarbeiten): ChatGPT V5 „veröffentlichungsreif“. Größter Gewinn kam aus Handlung, nicht aus Technik:
+  Atelier-Fehlversuch (Rollos), Verlustbuch statt Draufsicht, mitfahrende Zeitlupe, gestaffelte Reaktion mit schwebender Mütze.
+- ChatGPT-Leitsatz V5 (Vermutung bis Analytics): Information wird unterhaltsam, wenn Figuren das Problem selbst erleben, scheitern
+  und eine Lösung probieren. Dazu: jede Figur braucht ein Ziel; Reaktionen brauchen eigene Zeit (≥ 10 Frames vor einem Schnitt);
+  Figuren reagieren unterschiedlich; das erste Bild verkauft die Besonderheit des Themas (Muster als Form, nicht als Fläche).
+- Fehler → Ursache → Lösung: Atelier-Figuren „im Tisch“ → Position im Scheibenradius → Figuren vor den Rand [CM-06];
+  schwarzer Hintergrund → Kommentar verschluckte Canvas-Befehle → Kommentar ans Zeilenende; Figur am Bildrand am Shotende →
+  Auto-Push von camTrack + Sprung der Figur → Push aus, Position halten.
 
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```
