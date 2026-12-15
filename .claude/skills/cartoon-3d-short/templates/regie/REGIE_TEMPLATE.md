@@ -35,6 +35,8 @@ Regeln: `docs/SHORTS_REGIE.md` (Teil I). Alle Zeiten = Zeit im fertigen Video. J
 ## Zuschauerprüfung (nach Skript und Storyboard, VOR jeder Animation; SHORTS_REGIE "Unterhaltungswert vor Technik", gate prüft)
 - **Themenprüfung:** <Ergebnis der 7 Fragen aus REGIE_BRIEFING Abschnitt 0 in einem Satz; schwächste Antwort und was dagegen getan wird>
 - **Figuren als Schauspieler:** <wer tut was mit welchem Gegenstand, welcher Fehler/Fehlversuch, wer reagiert auf wen – Zeitcodes>
+- **Figuren erleben das Problem** (Dazzle V5, ChatGPT): <pro Hauptfigur ihr Ziel in der Szene · wo sie das Problem selbst erlebt · wo sie scheitert · was sie als Lösung probiert>
+- **Reaktionszeit + erstes Bild:** <jede Pointe/Reaktion ≥ 10 Frames vor dem nächsten Schnitt (Zeitcodes) · Frame 0 zeigt das Thema als erkennbare Form, nicht nur als Fläche>
 - **Stärkster Moment:** <Zeit · was passiert · warum bleibt er im Gedächtnis>
 - **Drei langweiligste Stellen + Verbesserung:** <1) Zeit · warum langweilig · Änderung im Plan; 2) …; 3) …>
 - **Unterhaltungs-Dimensionen (Plan):** Unterhaltungswert <Beobachtung> · Neugier/Spannung <…> · Emotion <…> · Originalität <…>

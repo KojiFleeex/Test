@@ -1,0 +1,243 @@
+{
+ "id": "dazzle_beinahe_treffer",
+ "episode": "dazzle",
+ "page": "t_story.html",
+ "query": "story=dazzle",
+ "frame": 1023,
+ "t": 34.1,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "hoehepunkt",
+  "zeitlupe",
+  "kamera",
+  "wasser"
+ ],
+ "why": "ChatGPT V5: staerkste Sequenz, Torpedo unten + Crew oben in einem Bild, mitfahrende Kamera",
+ "date": "2026-12-15",
+ "story_hash": "2a5ba33fd7fb",
+ "engine_hash": "97e1f807620e",
+ "probe": {
+  "frame": 1023,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    1.089,
+    0.458,
+    3.097
+   ],
+   "look": [
+    5.588,
+    1.999,
+    -2.196
+   ],
+   "fov": 61.576,
+   "roll": 0,
+   "near": 0.107,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 5.812,
+   "range": 1.744,
+   "bokeh": 1.6
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 300,
+   "sunEl": 40,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.09,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     -15.183,
+     21.124,
+     9.794
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ffc46a",
+    "intensity": 6,
+    "pos": [
+     3.5,
+     -3.6,
+     34
+    ]
+   },
+   {
+    "type": "PointLight",
+    "color": "#ffb060",
+    "intensity": 3.2,
+    "pos": [
+     -0.9,
+     -4.7,
+     38.8
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 1.948,
+    "pos": [
+     70.002,
+     -9.454,
+     -77.97
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.371,
+  "cover": [
+   {
+    "name": "ship",
+    "share": 0.382,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 1,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "water",
+    "share": 0.125,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.08,
+     "metalness": 0.05,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "dazzleWorld",
+    "share": 0.074,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#ffffff",
+     "opacity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "ew_metal",
+    "share": 0.011,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.4,
+     "metalness": 0.7,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "SphereGeometry",
+    "share": 0.009,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "ew_paint",
+    "share": 0.009,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.5,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "LatheGeometry",
+    "share": 0.006,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "CylinderGeometry",
+    "share": 0.004,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   }
+  ]
+ }
+}

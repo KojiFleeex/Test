@@ -1,0 +1,250 @@
+{
+ "id": "dazzle_muetze_reaktion",
+ "episode": "dazzle",
+ "page": "t_story.html",
+ "query": "story=dazzle",
+ "frame": 1053,
+ "t": 35.1,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "figuren",
+  "reaktion",
+  "humor"
+ ],
+ "why": "ChatGPT V5: gestaffelte Reaktion, gefasster Offizier mit schwebender Muetze, klammernder Matrose",
+ "date": "2026-12-15",
+ "story_hash": "2a5ba33fd7fb",
+ "engine_hash": "97e1f807620e",
+ "probe": {
+  "frame": 1053,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    3.936,
+    4.7,
+    1.41
+   ],
+   "look": [
+    7.786,
+    3.9,
+    -2.04
+   ],
+   "fov": 45,
+   "roll": 0,
+   "near": 0.1,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 5.231,
+   "range": 1.308,
+   "bokeh": 1.8
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 300,
+   "sunEl": 40,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.09,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     -8.135,
+     18.328,
+     7.152
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ffc46a",
+    "intensity": 6,
+    "pos": [
+     3.5,
+     -3.6,
+     34
+    ]
+   },
+   {
+    "type": "PointLight",
+    "color": "#ffb060",
+    "intensity": 3.2,
+    "pos": [
+     -0.9,
+     -4.7,
+     38.8
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 1.981,
+    "pos": [
+     81.852,
+     -7.553,
+     -68.41
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.194,
+  "cover": [
+   {
+    "name": "ship",
+    "share": 0.38,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 1,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "ew_paint",
+    "share": 0.14,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.5,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "CylinderGeometry",
+    "share": 0.061,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#2f3a5a",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.3,
+     "metalness": 0.05,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "SphereGeometry",
+    "share": 0.061,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "LatheGeometry",
+    "share": 0.042,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   },
+   {
+    "name": "quay",
+    "share": 0.032,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#5e5a58",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.8,
+     "metalness": 0,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "ew_metal",
+    "share": 0.026,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.4,
+     "metalness": 0.7,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "outdoor",
+    "share": 0.025,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#6fa048",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.85,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   }
+  ]
+ }
+}

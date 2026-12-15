@@ -102,8 +102,6 @@ Status: belegt
 Status: belegt
 - V3 33,07-33,27 s F992-F998: harter Schnitt auf den roten Knopf nah, schwarze Hand saust von oben und drückt ihn, Kamera wackelt leicht; Knopf füllt das untere Bilddrittel
 ## S13_zeitlupe_torpedo (33,4 s-35,5 s) · Dichte 8/s · 13 frameweise · Bögen: S13_zeitlupe_torpedo_1.jpg, S13_zeitlupe_torpedo_frameweise_1.jpg
-Status: ungeprüft
-- 
 Status: belegt
 - V3 33,43-34,03 s F1003-F1021: Zeitlupe flach über dem Wasser: Torpedo kommt aus der Tiefe auf die Linse zu, weiße Spur, hängende kleine Tropfen; Heck links, Figuren klein oben
 - V3 34,17-34,67 s F1025-F1040: Schnitt auf beide an der Reling, groß (~70 % Bildhöhe): erschrockene Gesichter, Wassertropfen hängen um die Köpfe, Offiziersmütze schwebt über dem Kopf, Matrose klammert sich hinter ihm
@@ -127,14 +125,14 @@ Status: belegt
 - S03 09,73–10,57 s F292–F317: erste Schiffe kippen hinter ihm, er hakt ab, Gesicht wechselt von gefasst zu besorgt, Schweißtropfen ab 10,23 s.
 - S03 10,73–11,30 s F322–F339: Untergänge kommen dicht hintereinander, Kopf zuckt zwischen Buch und Wasser, nervöses Gesicht, Stift bewegt sich schneller.
 - S03 11,43–11,53 s F343–F346: Buch und Stift sinken auf Hüfthöhe, starrer Blick auf die fast leere Wasserfläche, nur noch Trümmerkanten sichtbar.
-- S03 Mangel klein: Untertitel „nearly/eight“ sitzt knapp links neben dem Buch, verdeckt es nicht; Buchschrift „LOSSES“ auf Handygröße nicht lesbar, Striche als helle Fläche erkennbar.
+- S03 10,07–10,40 s F302–F312: Untertitel „nearly/eight“ sitzt knapp links neben dem Buch, verdeckt es nicht; Buchschrift „LOSSES“ auf Handygröße nicht lesbar, Striche nur als helle Fläche erkennbar.
 - S04 11,67 s F350: graues Modell vor dunkelgrauem Hintergrund, Figuren stehen vor dem Tischrand mit ganzem Sockel, kein Goldrand durch die Körper.
 - S04 12,57 s F377: weißes Rollo deutlich heller als der vorige Hintergrund, Modell steht dunkel davor, Wilkinson überrascht.
 - S04 13,57–14,43 s F407–F433: dunkles Rollo, Modell hell davor; beide Figuren bleiben bis zum Schnitt ganz im Bild (nach Korrektur der Endkamera und Wilkinsons Sprung bei F430).
 - S13 34,63–34,73 s F1039–F1042: Mütze schwebt frei über dem Kopf vor dem Himmel, rechts vom Mast, Offizier gefasst, Matrose klammert mit weitem Blick.
 - S13 34,97–35,17 s F1049–F1055: Mütze sinkt, beide Figuren mit Sockeln im Bild; Matrose dicht am linken Rand (Rücken berührt fast die Kante).
 - S13 35,30–35,43 s F1059–F1063: Mütze gelandet, Offizier mit Seitenblick zum Matrosen, Matrose noch am Arm.
-- Ungeprüft: Ton (Herzschlag-Pegel, Rückkehr-Whoosh, Bleistiftgeräusche) nur über Pegelmessung (−14,0 LUFS, TP −1,27), nicht gehört (U1).
+- S13 33,3–35,5 s (Ton): Herzschlag-Pegel, Rückkehr-Whoosh und Bleistiftgeräusche nur über Pegelmessung geprüft (−14,0 LUFS, TP −1,27), Klang selbst nicht gehört, bleibt U1.
 
 ## V5b (2026-12-15, `dazzle_v5b_1080.mp4`, Feinschliff Hook + Reling; übrige Szenen bis auf das Muster unverändert)
 - S01 00,23 s F7: dunkler Keil mit zwei deutlichen Sägezähnen links oben am Rumpf, rechts davon graue Fläche, Maler mit Pinsel an der Zahnkante.
@@ -143,4 +141,4 @@ Status: belegt
 - S13 34,97 s F1049: Mütze sinkt knapp über dem Kopf, Matrosenkopf mit Abstand zum linken Rand.
 - S13 35,03–35,07 s F1051–F1052: Mütze sitzt, Offizier mit weiten Augen (Blinzeln), dann Kopfdrehung zum Matrosen.
 - S13 35,10–35,43 s F1053–F1063: Seitenblick des Offiziers zum klammernden Matrosen ≈ 12 Frames bis zum Schnitt.
-- Ungeprüft: Landegeräusch der Mütze (−21 dB, Stoff) nicht gehört (U1).
+- S13 35,03 s F1051 (Ton): Landegeräusch der Mütze als leiser Stoffklang −21 dB gesetzt, nicht selbst gehört, bleibt U1.

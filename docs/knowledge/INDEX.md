@@ -16,17 +16,17 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 | `PERFORMANCE_HISTORY.md` | YouTube-Analytics (falls geliefert), vorsichtig mit Entscheidungen verknüpft | Phase 1 kurz (bestätigte Muster), sonst bei neuen Daten |
 | `refs/` | Referenzszenen (Bild + Kamera/Licht/Material-JSON), Regressionsbasis | `refcompare`, `regress` |
 
-## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-15: Eiffel V3)
-- **Bild:** `refs/eiffel_v3_qualitaetsreferenz.jpg` (Kontaktbogen aller Szenen) in Phase 1 EINMAL ansehen; Einzelszenen
-  `refs/eiffel_hook_lupe`, `eiffel_kippen_lupe`, `eiffel_endbild`. Video: `Videos\bloky\eiffel_v3_1080.mp4` (nicht im Git).
-- **Was es ausmacht:** ein Messinstrument als roter Faden (Hook → Erklärung → Loop), Totale + Messdetail gleichzeitig im Hook,
-  kleine Bewegungen per Neutrallinie + Schnitt aufs Instrument, gerechnetes Endbild mit zwei Motiven, Export mit Sprachprüfung.
-  Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera weiter aus den Modulen.
-- **Status:** extern abgenommen (ChatGPT V2: Veröffentlichung empfohlen; Creator X2 2026-12-15). Löst Copper V2 ab (dort X1/X2 offen).
-- **Gilt nur für Technik und Bild.** Creator direkt: "eher langweilig" → für Unterhaltung KEINE Referenz; Maßstab dort ist die
-  Zuschauerprüfung (SHORTS_REGIE "Unterhaltungswert vor Technik") und das externe Urteil [CM-32].
-- **Neu vor dem Vollrender (ChatGPT V2):** drei stumme Miniaturen prüfen: Welches Objekt verändert sich? Wie wird die Veränderung
-  lesbar? Zeigt das Endbild beide Teile des Vergleichs? Bewegung über kurze Bildfolgen, Befunde mit Zeitcode.
+## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-15: Dazzle V5b)
+- **Bild:** `refs/dazzle_v5b_qualitaetsreferenz.jpg` (Kontaktbogen 0,2–40,4 s) in Phase 1 EINMAL ansehen; Einzelszenen
+  `refs/dazzle_beinahe_treffer` (Höhepunkt), `dazzle_muetze_reaktion` (Figurenreaktion). Video: `Videos\bloky\dazzle_v5b_1080.mp4` (nicht im Git).
+- **Was es ausmacht (Unterhaltung UND Technik):** Figuren erleben das Problem, scheitern und probieren (Tauziehen, Lappen-Gag,
+  Verlustbuch, Rollo-Fehlversuch, gestaffelte Reaktion mit schwebender Mütze); eine durchgehende Verfolgungs-Zeitlupe als Höhepunkt;
+  mechanisches Diorama (aufklappender Rumpf); Thema ab Frame 0 als Form sichtbar (Sägezahnkante). Details: `shorts/dazzle/VERBESSERUNG.md` V2–V5b.
+- **Status:** extern abgenommen (ChatGPT V5: „veröffentlichungsreif“; Creator X2 2026-12-15 „V5b final“). Löst Eiffel V3 ab
+  (Eiffel war technisch gut, aber „eher langweilig“) [CM-32].
+- **Kosten der Qualität:** 6 Versionen (V1–V5b) – nächstes Mal die Figurenhandlungen (REGIE_TEMPLATE „Figuren erleben das Problem“,
+  „Reaktionszeit + erstes Bild“) schon in Phase 2 planen, damit sie nicht erst in Korrekturrunden entstehen.
+- Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera aus den Modulen.
 - Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
 
 ## Allgemein oder videospezifisch (wohin gehört eine Erkenntnis)
