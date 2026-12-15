@@ -50,11 +50,16 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
   Normalen heraus, Halt über `set(f,{hand, up})` mit Griff am intakten Schaft. OFFEN: als generisches „Beweisstück intakt/beschädigt“-Modul.
 - Copper FX.galvanic: deckendes Schnittmodell, Kontakt-Ring, Labels (Canvas, depthWrite) mit Führungslinien, Abtrag in 2 Zeitraffer-Stufen.
 - ERLEDIGT (Copper-Thumbnail): `v2/thumb.js` (`thumbVariant`, `thumbLight`, `thumbDof`) + `templates/scripts/thumb_build.py` (Render, Text, Feed-Vergleich Farbe/Grau, `--reuse` für Textänderungen ohne Render). Story liefert `export const THUMBS = { _base, A, B, C }` + `?tn=`-Zweig (Kamera, Prop-Skalierung/-Details, Gesicht über `makeCopperCast({ tn })`). `?thumb=x,…` bleibt als Ad-hoc-Kamera.
-
+| Lupen-Einsatz (HUD) mit Linie zum Messpunkt, eigener großer Punkt, Übergabe an das echte Instrument | eiffel.js `HUD` | `fx.js`/neues `hud.js` `hudInset(tex, target)` | wiederverwendbar für jede Messgröße (Thermometer, Waage, Uhr) |
+| Gestrichelte Neutrallinie als Sprite am Objekt | eiffel.js `DSH` | `fx.js` `dashLine` | Vorher-Referenz für kleine Verformungen |
 ## Werkzeuge (`templates/scripts/`, `templates/engine_v2/`)
 | Werkzeug | Zweck |
 |---|---|
 | `regie_qa.py` | init, briefing, stills/sheet/cards/render/probe/compare, check (final+review+camcheck+dense), reviewpack, patch, gate; Lernsystem: kb, refshot, refcompare, regress, learn, analytics |
+| `dsp.read_wav_at` / `dsp.soften_cuts` (`templates/audio/dsp.py`) | jede Mix-Quelle auf SR resamplen [CM-30]; harte Wortenden eines Klons gezielt mit 35-ms-Fade glätten (`only=[(t0,t1)]`) [CM-31] |
+| `regie_qa.py` Sprachprüfung (in `final`, `reviewpack` → `review/SPRACHPRUEFUNG.md`) | Stimme decodiert, Zeitmaßstab Export/Stimme per Hüllkurve, 5 Stichwörter + letztes Wort per faster-whisper (`asr_model`), Hinweiszeile harte Wortenden; `gate review/final` blockt bei ABWEICHUNG |
+| `regie_qa.py ndc` | NDC-Lage von Weltpunkten für eine Kamera (9:16), Endbild/Komposition ohne Render rechnen [CM-05] |
+| `seq.cjs` Fail-fast | Seitenfehler vor `__ready` (Syntax/Modul) bricht sofort ab statt 10 min Timeout [CM-18] |
 | `camcheck.cjs` | Kamera-Mathematik per GPU-Probe (Sprünge, Clipping, In-Objekt, Fokus), 15 s pro Short |
 | `stills.cjs` / `seq.cjs` | Einzelframes / Bereiche aus dem echten Renderer |
 | `blur_probe.cjs` + `blur_report.py` | Kopf-Schärfe pro Frame |

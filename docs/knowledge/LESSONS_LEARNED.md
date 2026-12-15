@@ -74,6 +74,20 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
 - camTrack war in 10 Stories kopiert [CM-07] → `camera.js camTrack`, pixelgleich umgestellt
 - Vollrender war gerechtfertigt (Material in fast jeder Einstellung); Teilrender bleibt Standard für lokale Fehler
 
+## 2026-12-15 – eiffel (Why The Eiffel Tower Grows In Summer)
+- 0-39,97 s Stimme doppelt so schnell/Oktave höher, Sprache endet 19,5 s → 24-kHz-TTS mit `read_wav` roh in den 48-kHz-Mix → `dsp.read_wav_at` + Sprachprüfung im Export (Zeitmaßstab, Stichwörter per faster-whisper, letztes Wort) blockt `gate` [CM-30]
+- 0-3,5 s Hook zeigte nur Turmspitze + Skala ("gehört zu irgendeinem Messgerät") → Totale fehlte → ganzer Turm + Lupen-Einsatz mit Linie zur Spitze; nur EIN Messkreis gleichzeitig [CM-01]
+- 28,7-30,2 s Kippen im Ganzturm-Shot unsichtbar (Weg 1-2 % der Bildhöhe) → kleine Bewegung im Totalen nie allein zeigen → gestrichelte Neutrallinie + Schnitt aufs Messinstrument (Punkt + Spur)
+- 36,6-39,5 s Endbild: Turm links raus, Glas klein → zwei 64 Einheiten entfernte Motive passen im 9:16 nur aus der Achse hinter dem nahen Objekt → Kamera vorab rechnen (NDC-Projektion), nicht probieren [CM-05]
+- 39,67 s HUD-Einsatz über der Iris → opakes Iris-Feld wird im Opaque-Pass VOR allen transparenten Overlays gezeichnet, renderOrder wirkt nur innerhalb eines Passes → Overlay-Flächen `transparent: true`
+- 14,4 s "still" abgehackt + Klick → Klon-Gate schneidet Wortende in 20 ms; Tick-SFX lag darauf → `dsp.soften_cuts(only=…)`, SFX nie aufs Wortende [CM-31]
+- 2x `//`-Kommentar mitten in Einzeiler (TIPJ weg; Syntaxfehler → 10 min Timeout) → `seq.cjs` bricht vor `__ready` sofort ab, `node --check` nach Story-Edits [CM-18]
+- ChatGPT/extern erkannt: Tonfehler (Claude hatte nur LUFS/Stille gemessen), Hook-Bezug, Kippen, Endbild, abgehacktes "still". Claude selbst: Iris-Reihenfolge, Grashalm (offen), Schnittkanten-Messung.
+- Wiederverwendbar: `dsp.read_wav_at`, `dsp.soften_cuts`, `regie_qa speech_check`, `seq.cjs` Fail-fast; HUD-Einsatz + gestrichelte Neutrallinie (Story-lokal in `stories/eiffel.js`)
+- In Komponenten behoben: dsp.py, regie_qa.py (final/reviewpack/gate), seq.cjs · OFFEN: Lupen-Einsatz als Modul (`hudInset`) verallgemeinern
+- Für künftige Videos: Totale + Messdetail gleichzeitig im Hook; jeder Export wird gegen die echte Sprachdauer geprüft; Endbild mit zwei Motiven rechnen
+- Korrekturrunden: 1 große + 1 Feinschliff · Teilrender statt Komplettrender: ja
+
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```
 ## <Datum> – <Folge> (<Titel>)

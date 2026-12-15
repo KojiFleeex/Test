@@ -332,6 +332,43 @@ def read_wav(path):
     return x.reshape(-1, ch).T, sr
 
 
+def read_wav_at(path, sr_out=None):
+    """read_wav, resampled to the mix rate (default SR). Use this for every source of a mix: a 24 kHz TTS take read with
+    read_wav and placed at 48 kHz plays twice as fast and an octave up (Eiffel 2026-12-15, ChatGPT review). [CM-30]"""
+    from math import gcd
+    from scipy.signal import resample_poly
+    sr_out = SR if sr_out is None else sr_out
+    x, sr = read_wav(path)
+    if sr != sr_out:
+        g = gcd(int(sr), int(sr_out)); x = resample_poly(x, sr_out // g, sr // g, axis=-1)
+    return x
+
+
+def soften_cuts(x, sr=None, drop_db=26.0, floor_db=-62.0, win=0.005, look=4, fade=0.035, report=None, only=None):
+    """Smooth hard word ends of a (cloned/edited) voice: where the 5 ms RMS envelope falls from speech level to digital
+    silence within look*win (20 ms), a cosine fade of `fade` s ending at the edge replaces the cut ("still" sounded chopped
+    + click, Eiffel V2 ChatGPT review). Natural decays (> ~30 ms) are untouched. Returns the faded copy; if `report` is a
+    list, the edge times (s) are appended to it. `only` = [(t0, t1), ...] limits the fades to edges heard as defects (TTS
+    clones gate MANY word ends; fade only what a listener reported, then check by ear). [CM-31]"""
+    sr = SR if sr is None else sr
+    y = np.array(x, dtype=float, copy=True); mono = y if y.ndim == 1 else y.mean(0)
+    n = int(win * sr); m = len(mono) // n
+    env = 20 * np.log10(np.sqrt((mono[: m * n].reshape(m, n) ** 2).mean(1)) + 1e-9)
+    nf = int(fade * sr); ramp = 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, nf)); last = -10**9
+    for j in range(look, m):
+        hi = env[j - look:j].max()
+        if env[j] < floor_db and hi > floor_db + drop_db and j - last > look * 4:
+            k = int(np.argmax(env[j - look:j] < floor_db + drop_db - 12)) if (env[j - look:j] < floor_db + drop_db - 12).any() else look
+            e = (j - look + k) * n if k < look else j * n          # edge = first window already well below speech level
+            if only is not None and not any(t0 <= e / sr <= t1 for t0, t1 in only): continue
+            a = max(0, e - nf)
+            if y.ndim == 1: y[a:e] *= ramp[-(e - a):]
+            else: y[:, a:e] *= ramp[-(e - a):]
+            last = j
+            if report is not None: report.append(round(e / sr, 3))
+    return y
+
+
 def write_wav(path, x, bits=24):
     x = st(x)
     ch, n = x.shape

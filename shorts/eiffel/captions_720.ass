@@ -1,0 +1,136 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Segoe UI Black,64,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,8,3,2,60,60,301,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.37,W,,0,0,0,,Every
+Dialogue: 0,0:00:00.37,0:00:00.77,W,,0,0,0,,{\c&H004A9AFF&}summer,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.77,0:00:00.87,W,,0,0,0,,the
+Dialogue: 0,0:00:00.87,0:00:01.10,W,,0,0,0,,Eiffel
+Dialogue: 0,0:00:01.10,0:00:01.27,W,,0,0,0,,Tower
+Dialogue: 0,0:00:01.27,0:00:01.53,W,,0,0,0,,gets
+Dialogue: 0,0:00:01.53,0:00:02.17,W,,0,0,0,,{\c&H004A9AFF&}taller.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.17,0:00:02.30,W,,0,0,0,,And
+Dialogue: 0,0:00:02.30,0:00:02.47,W,,0,0,0,,that's
+Dialogue: 0,0:00:02.47,0:00:02.57,W,,0,0,0,,not
+Dialogue: 0,0:00:02.57,0:00:02.73,W,,0,0,0,,the
+Dialogue: 0,0:00:02.73,0:00:02.83,W,,0,0,0,,weird
+Dialogue: 0,0:00:02.83,0:00:03.43,W,,0,0,0,,part.
+Dialogue: 0,0:00:03.43,0:00:03.87,W,,0,0,0,,On {\c&H004A9AFF&}sunny{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.87,0:00:04.37,W,,0,0,0,,days,
+Dialogue: 0,0:00:04.37,0:00:04.47,W,,0,0,0,,its
+Dialogue: 0,0:00:04.47,0:00:04.73,W,,0,0,0,,top
+Dialogue: 0,0:00:04.73,0:00:05.30,W,,0,0,0,,slowly
+Dialogue: 0,0:00:05.30,0:00:05.57,W,,0,0,0,,leans
+Dialogue: 0,0:00:05.57,0:00:05.83,W,,0,0,0,,away
+Dialogue: 0,0:00:05.83,0:00:06.03,W,,0,0,0,,from
+Dialogue: 0,0:00:06.03,0:00:06.23,W,,0,0,0,,the
+Dialogue: 0,0:00:06.23,0:00:06.63,W,,0,0,0,,{\c&H004A9AFF&}sun.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.63,0:00:06.90,W,,0,0,0,,Over
+Dialogue: 0,0:00:06.90,0:00:07.07,W,,0,0,0,,one
+Dialogue: 0,0:00:07.07,0:00:07.33,W,,0,0,0,,day,
+Dialogue: 0,0:00:07.33,0:00:07.67,W,,0,0,0,,it traces
+Dialogue: 0,0:00:07.67,0:00:08.13,W,,0,0,0,,a {\c&H0038C8FF&}circle{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.13,0:00:08.40,W,,0,0,0,,about
+Dialogue: 0,0:00:08.40,0:00:09.17,W,,0,0,0,,{\c&H0038C8FF&}15{\c&H00FFFFFF&} {\c&H0038C8FF&}centimeters{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.17,0:00:10.00,W,,0,0,0,,wide.
+Dialogue: 0,0:00:10.00,0:00:10.27,W,,0,0,0,,Is it
+Dialogue: 0,0:00:10.27,0:00:10.37,W,,0,0,0,,the
+Dialogue: 0,0:00:10.37,0:00:10.80,W,,0,0,0,,wind?
+Dialogue: 0,0:00:10.80,0:00:11.03,W,,0,0,0,,Wind
+Dialogue: 0,0:00:11.03,0:00:11.23,W,,0,0,0,,sways
+Dialogue: 0,0:00:11.23,0:00:11.50,W,,0,0,0,,it up
+Dialogue: 0,0:00:11.50,0:00:11.93,W,,0,0,0,,to {\c&H0038C8FF&}9{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.93,0:00:13.07,W,,0,0,0,,{\c&H0038C8FF&}centimeters.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.07,0:00:13.20,W,,0,0,0,,But
+Dialogue: 0,0:00:13.20,0:00:13.73,W,,0,0,0,,today,
+Dialogue: 0,0:00:13.73,0:00:13.83,W,,0,0,0,,the
+Dialogue: 0,0:00:13.83,0:00:14.03,W,,0,0,0,,air
+Dialogue: 0,0:00:14.03,0:00:14.77,W,,0,0,0,,is {\c&H00FFC060&}still.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.77,0:00:15.27,W,,0,0,0,,So what
+Dialogue: 0,0:00:15.27,0:00:15.67,W,,0,0,0,,is pushing
+Dialogue: 0,0:00:15.67,0:00:16.13,W,,0,0,0,,it?
+Dialogue: 0,0:00:16.13,0:00:16.20,W,,0,0,0,,You
+Dialogue: 0,0:00:16.20,0:00:16.53,W,,0,0,0,,see,
+Dialogue: 0,0:00:16.53,0:00:16.67,W,,0,0,0,,metal
+Dialogue: 0,0:00:16.67,0:00:17.03,W,,0,0,0,,{\c&H004A9AFF&}grows{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.03,0:00:17.23,W,,0,0,0,,when
+Dialogue: 0,0:00:17.23,0:00:17.50,W,,0,0,0,,it gets
+Dialogue: 0,0:00:17.50,0:00:18.17,W,,0,0,0,,{\c&H004A9AFF&}hot.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.17,0:00:18.40,W,,0,0,0,,Ever
+Dialogue: 0,0:00:18.40,0:00:18.60,W,,0,0,0,,run
+Dialogue: 0,0:00:18.60,0:00:19.03,W,,0,0,0,,a stuck
+Dialogue: 0,0:00:19.03,0:00:19.27,W,,0,0,0,,jar
+Dialogue: 0,0:00:19.27,0:00:19.43,W,,0,0,0,,lid
+Dialogue: 0,0:00:19.43,0:00:19.67,W,,0,0,0,,under
+Dialogue: 0,0:00:19.67,0:00:19.87,W,,0,0,0,,{\c&H004A9AFF&}hot{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.87,0:00:20.40,W,,0,0,0,,water?
+Dialogue: 0,0:00:20.40,0:00:20.63,W,,0,0,0,,The
+Dialogue: 0,0:00:20.63,0:00:20.83,W,,0,0,0,,metal
+Dialogue: 0,0:00:20.83,0:00:21.47,W,,0,0,0,,{\c&H004A9AFF&}stretches,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.47,0:00:21.60,W,,0,0,0,,and
+Dialogue: 0,0:00:21.60,0:00:21.73,W,,0,0,0,,the
+Dialogue: 0,0:00:21.73,0:00:21.87,W,,0,0,0,,lid
+Dialogue: 0,0:00:21.87,0:00:22.17,W,,0,0,0,,comes
+Dialogue: 0,0:00:22.17,0:00:22.63,W,,0,0,0,,loose.
+Dialogue: 0,0:00:22.63,0:00:22.87,W,,0,0,0,,The
+Dialogue: 0,0:00:22.87,0:00:23.10,W,,0,0,0,,{\c&H004A9AFF&}sunny{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.10,0:00:23.27,W,,0,0,0,,side
+Dialogue: 0,0:00:23.27,0:00:23.47,W,,0,0,0,,of the
+Dialogue: 0,0:00:23.47,0:00:23.67,W,,0,0,0,,tower
+Dialogue: 0,0:00:23.67,0:00:23.97,W,,0,0,0,,{\c&H004A9AFF&}heats{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.97,0:00:24.30,W,,0,0,0,,up and
+Dialogue: 0,0:00:24.30,0:00:24.90,W,,0,0,0,,{\c&H004A9AFF&}stretches.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.90,0:00:25.10,W,,0,0,0,,The
+Dialogue: 0,0:00:25.10,0:00:25.40,W,,0,0,0,,{\c&H00FFC060&}shady{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.40,0:00:25.73,W,,0,0,0,,side
+Dialogue: 0,0:00:25.73,0:00:26.07,W,,0,0,0,,stays
+Dialogue: 0,0:00:26.07,0:00:26.33,W,,0,0,0,,{\c&H00FFC060&}cool{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.33,0:00:26.53,W,,0,0,0,,and
+Dialogue: 0,0:00:26.53,0:00:26.83,W,,0,0,0,,doesn't.
+Dialogue: 0,0:00:26.83,0:00:27.23,W,,0,0,0,,One
+Dialogue: 0,0:00:27.23,0:00:27.43,W,,0,0,0,,side
+Dialogue: 0,0:00:27.43,0:00:27.67,W,,0,0,0,,{\c&H004A9AFF&}grows{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.67,0:00:28.37,W,,0,0,0,,{\c&H004A9AFF&}longer,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.37,0:00:28.63,W,,0,0,0,,so the
+Dialogue: 0,0:00:28.63,0:00:28.77,W,,0,0,0,,whole
+Dialogue: 0,0:00:28.77,0:00:28.97,W,,0,0,0,,top
+Dialogue: 0,0:00:28.97,0:00:29.23,W,,0,0,0,,tips
+Dialogue: 0,0:00:29.23,0:00:30.23,W,,0,0,0,,away.
+Dialogue: 0,0:00:30.23,0:00:30.40,W,,0,0,0,,Heat
+Dialogue: 0,0:00:30.40,0:00:30.60,W,,0,0,0,,all
+Dialogue: 0,0:00:30.60,0:00:30.97,W,,0,0,0,,of it,
+Dialogue: 0,0:00:30.97,0:00:31.07,W,,0,0,0,,and
+Dialogue: 0,0:00:31.07,0:00:31.40,W,,0,0,0,,it {\c&H004A9AFF&}stretches{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.40,0:00:31.87,W,,0,0,0,,{\c&H004A9AFF&}taller,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.87,0:00:32.03,W,,0,0,0,,too,
+Dialogue: 0,0:00:32.03,0:00:32.27,W,,0,0,0,,by a
+Dialogue: 0,0:00:32.27,0:00:32.37,W,,0,0,0,,few
+Dialogue: 0,0:00:32.37,0:00:33.43,W,,0,0,0,,{\c&H0038C8FF&}millimeters.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.43,0:00:33.57,W,,0,0,0,,Then
+Dialogue: 0,0:00:33.57,0:00:33.90,W,,0,0,0,,{\c&H00FFC060&}winter{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.90,0:00:34.33,W,,0,0,0,,{\c&H00FFC060&}shrinks{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.33,0:00:34.60,W,,0,0,0,,it right
+Dialogue: 0,0:00:34.60,0:00:35.27,W,,0,0,0,,back.
+Dialogue: 0,0:00:35.27,0:00:35.37,W,,0,0,0,,Turns
+Dialogue: 0,0:00:35.37,0:00:35.53,W,,0,0,0,,out
+Dialogue: 0,0:00:35.53,0:00:35.67,W,,0,0,0,,the
+Dialogue: 0,0:00:35.67,0:00:35.93,W,,0,0,0,,Eiffel
+Dialogue: 0,0:00:35.93,0:00:36.17,W,,0,0,0,,Tower
+Dialogue: 0,0:00:36.17,0:00:36.53,W,,0,0,0,,is just
+Dialogue: 0,0:00:36.53,0:00:37.03,W,,0,0,0,,a giant
+Dialogue: 0,0:00:37.03,0:00:37.37,W,,0,0,0,,jar
+Dialogue: 0,0:00:37.37,0:00:37.97,W,,0,0,0,,lid,
+Dialogue: 0,0:00:37.97,0:00:38.13,W,,0,0,0,,and
+Dialogue: 0,0:00:38.13,0:00:38.27,W,,0,0,0,,the
+Dialogue: 0,0:00:38.27,0:00:38.43,W,,0,0,0,,{\c&H004A9AFF&}sun{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.43,0:00:38.67,W,,0,0,0,,is the
+Dialogue: 0,0:00:38.67,0:00:38.83,W,,0,0,0,,{\c&H004A9AFF&}hot{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.83,0:00:39.20,W,,0,0,0,,water.

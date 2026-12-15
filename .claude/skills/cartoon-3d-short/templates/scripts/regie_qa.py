@@ -12,12 +12,14 @@
 #   python regie_qa.py cards   <qa_plan.json> [--src ...] [--title "TEXT"]          Empfehlungstest 160x284, Farbe + Graustufen
 #   python regie_qa.py probe   <qa_plan.json> [--id ID]             Proben-Clips stumm + mit Ton, Wendepunkt- und Kontakt-Streifen
 #   python regie_qa.py compare <vorher_dir> <nachher_dir> <out.jpg> --t 2.1,5.0 [--fps 30] [--plan qa_plan.json]
-#   python regie_qa.py final   <qa_plan.json> <video.mp4>           Länge/Format/FPS/Ton, Ende letztes Wort, Tonlücken, Übergänge
+#   python regie_qa.py final   <qa_plan.json> <video.mp4>           Länge/Format/FPS/Ton, Ende letztes Wort, Tonlücken, Übergänge,
+#                                                                   Sprachprüfung (qa_plan "voice": Dauer, Zeitmaßstab, Stichwörter per faster-whisper)
 #   python regie_qa.py check    <qa_plan.json> <video.mp4> [--fresh]  EIN Befehl nach dem Vollrender: final + review + camcheck + dense
 #   python regie_qa.py review   <qa_plan.json> <video.mp4>          externer Review-Export 720p mit Ton (< 30 MB)
 #   python regie_qa.py camcheck <qa_plan.json> [--fresh]            Kamera-Mathematik: Sprünge, Hänger, Clipping, in Objekt, Fokus
 #   python regie_qa.py dense    <qa_plan.json> <video.mp4>          adaptive Prüfbögen (ruhig 2/s, dynamisch 6-12/s, Verdacht frameweise)
 #   python regie_qa.py briefing <folgen_ordner>                     Phase 1: REGIE_BRIEFING.md mit Skript, VO-Zeitmarken, Assets, Technik
+#   python regie_qa.py ndc --pos x,y,z --look x,y,z --fov 56 --pts "x,y,z;..."   NDC-Lage von Punkten im 9:16-Bild (Endbild vorab rechnen, CM-05)
 #   python regie_qa.py reviewpack <qa_plan.json> <video.mp4>        Phase 4: review/ (720p, Kontaktbogen, 3 Thumbnails, REVIEW.md) + ZIP
 #   python regie_qa.py patch <qa_plan.json> <frames_dir> --t0 --t1 [--id] Phase 5: Teilrender eines Bereichs + Vorher/Nachher
 #   Lernsystem (docs/knowledge): kb <regex> · refshot <plan> --t --id [--tags --why] · regress [--only --accept] ·
@@ -320,6 +322,79 @@ def last_word_end(P):
     return (e / P["fps"] if unit == "frames" else e) + P.get("words_offset_s", 0.0)
 
 
+def speech_check(P, video):
+    """Sprachdauer-Prüfung (seit Eiffel 2026-12-15, ChatGPT-Review: 24-kHz-Stimme als 48 kHz gemischt = doppelt so schnell, LUFS/Stille
+    /words.json merkten nichts). Vergleicht die isolierte Stimme (qa_plan "voice") mit der Tonspur des Exports:
+    1) Dauer der Stimme nach Decodierung (Header-Samplerate) vs. letztes Wort laut words.json,
+    2) Zeitmaßstab: Hüllkurve der Stimme bei Faktor 0,5-2 gegen den Export korreliert, bester Faktor muss 1,00 sein,
+    3) wenn faster-whisper lokal vorhanden: Transkript des Exports, Stichwörter (Anfang/Mitte/Ende) zur Sollzeit ±0,6 s."""
+    import tempfile, wave
+    import numpy as np
+    vp = P.get("voice")
+    if not vp:
+        return ["| Sprachdauer | keine Stimme in qa_plan (\"voice\") | - | **UNGEPRÜFT** |"], True
+    vp = pabs(P, vp); R = []; bad = False; ok = lambda b: "ok" if b else "**ABWEICHUNG**"
+    with wave.open(vp) as w:
+        vsr, vdur = w.getframerate(), w.getnframes() / w.getframerate()
+    lw = last_word_end(P); off = P.get("words_offset_s", 0.0)
+    good = lw is None or (lw - off) <= vdur + 0.05
+    bad |= not good
+    R.append(f"| Stimme decodiert | {vsr} Hz, {vdur:.2f} s | ≥ letztes Wort {('%.2f' % (lw - off)) if lw is not None else '-'} s | {ok(good)} |")
+    tmp = tempfile.mkdtemp(); a16, v16 = os.path.join(tmp, "a.wav"), os.path.join(tmp, "v.wav")
+    run(["ffmpeg", "-y", "-v", "error", "-i", video, "-map", "0:a:0", "-ac", "1", "-ar", "16000", a16])
+    run(["ffmpeg", "-y", "-v", "error", "-i", vp, "-ac", "1", "-ar", "16000", v16])
+    def env(path):
+        with wave.open(path) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float64) / 32768.0
+        h = 160; n = len(x) // h; e = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
+        e = np.log10(e); e = np.clip(e - np.percentile(e, 20), 0, None); return e - e.mean()   # 100 Hz, Pegel über Grundrauschen
+    A, V = env(a16), env(v16); best = (None, -9, 0)
+    for k in (0.5, 0.67, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0):
+        Vk = np.interp(np.arange(0, len(V) * k) / k, np.arange(len(V)), V); Vk = Vk - Vk.mean()
+        if len(Vk) >= len(A) + 1:
+            Vk = Vk[:len(A) - 1]
+        c = np.correlate(A, Vk, "valid"); i = int(np.argmax(c)); r = c[i] / (np.linalg.norm(Vk) * np.linalg.norm(A[i:i + len(Vk)]) + 1e-9)
+        if r > best[1]:
+            best = (k, r, i / 100.0)
+    good = best[0] == 1.0
+    bad |= not good
+    R.append(f"| Zeitmaßstab Stimme im Export | Faktor {best[0]:.2f} (Korrelation {best[1]:.2f}, Versatz {best[2]:.2f} s) | 1,00 | {ok(good)} |")
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel(P.get("asr_model", "small.en"), device="cpu", compute_type="int8", local_files_only=True)
+        with wave.open(a16) as w:   # numpy statt Pfad: faster-whisper/av-Versionen decodieren Pfade nicht immer
+            pcm = (np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768.0)
+        segs, _ = m.transcribe(pcm, word_timestamps=True, vad_filter=False, language="en")
+        T = [(w.word.strip().lower().strip(".,!?\"'"), w.start, w.end) for sg in segs for w in (sg.words or [])]
+        W = json.load(open(pabs(P, P["words"]), encoding="utf-8")); W = W.get("words", W) if isinstance(W, dict) else W
+        unit = P.get("words_unit") or ("frames" if max(x.get("e", 0) for x in W) > 200 else "seconds")
+        sc = (1 / P["fps"]) if unit == "frames" else 1.0
+        ref = [(str(x.get("w", x.get("word", ""))).lower().strip(".,!?\"'"), x.get("s", x.get("start")) * sc + off) for x in W]
+        ref = [r for r in ref if len(r[0]) >= 4]
+        picks = [ref[int(q * (len(ref) - 1))] for q in (0.05, 0.25, 0.5, 0.75, 1.0)] if ref else []
+        hits = []
+        for wd, t in picks:
+            h = any(wd == tw and abs(ts - t) <= 0.6 for tw, ts, _ in T); hits.append(h)
+            R.append(f"| Stichwort im Export | '{wd}' Soll {t:.2f} s, gefunden: {', '.join(f'{ts:.2f}' for tw, ts, _ in T if tw == wd) or 'nein'} | ±0,6 s | {ok(h)} |")
+        last = T[-1] if T else None
+        if last and lw is not None:
+            good = abs(last[2] - lw) <= 0.6; bad |= not good
+            R.append(f"| Letztes erkanntes Wort | '{last[0]}' endet {last[2]:.2f} s | {lw:.2f} s ±0,6 | {ok(good)} |")
+        bad |= sum(hits) < max(1, len(hits) - 1)
+    except Exception as ex:
+        R.append(f"| Transkript | nicht verfügbar ({type(ex).__name__}) | - | ungeprüft |")
+    try:   # [CM-31] hard word ends of a cloned/gated voice (-> 'abgehackt', SFX on top = click). Hint only, never blocks.
+        with wave.open(v16) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float64) / 32768.0
+        n = 80; m = len(x) // n; e = 20 * np.log10(np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(1)) + 1e-9); hard = []
+        for j in range(4, m):
+            if e[j] < -62 and e[j - 4:j].max() > -36 and (not hard or j * n / 16000 - hard[-1] > 0.1): hard.append(j * n / 16000)
+        R.append(f"| Harte Wortenden Stimme (Hinweis) | {len(hard)}: {', '.join(f'{t + off:.2f}' for t in hard[:12])}{' …' if len(hard) > 12 else ''} s | gehörte Stellen mit `dsp.soften_cuts(only=…)` glätten, kein SFX genau darauf | Hinweis |")
+    except Exception:
+        pass
+    return R, bad
+
+
 def cmd_final(a):
     P = load_plan(a.plan); Q = qa_dir(P); R = ["# Exportprüfung (automatisch messbar)", f"Datei: `{a.video}`", ""]
     pr = json.loads(run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate,nb_frames,sample_rate,channels:format=duration", "-of", "json", a.video]).stdout)
@@ -344,6 +419,9 @@ def cmd_final(a):
         lim = lw if lw is not None else dur
         inside = [(x, y) for x, y in gaps if x < lim]
         R.append(f"| Tonlücken < -50 dB vor Sprechende | {', '.join(f'{tc(x)}-{tc(y)}' for x, y in inside) or 'keine'} | keine | {ok(not inside)} |")
+        SR_, sbad = speech_check(P, a.video); R += SR_
+        if sbad:
+            R.append("| **SPRACHE** | Stimme im Export weicht ab (Tempo/Dauer/Wörter) | - | **ABWEICHUNG: Export nicht weitergeben** |")
     R += ["", "Nicht automatisch prüfbar (Sichtprüfung in Echtzeit, mit Ton): Übergänge, Untertitel-Lage, Synchronität, Verständlichkeit.",
           "Schwarze/eingefrorene/springende Frames: `python short_qa.py <video> <out>` (technisch)."]
     tr = P.get("transitions", [])
@@ -727,6 +805,9 @@ def cmd_reviewpack(a):
     P = load_plan(a.plan); E = P["_dir"]; R = os.path.join(E, "review"); os.makedirs(R, exist_ok=True); fps = P["fps"]
     folge = P.get("episode", os.path.basename(E)); cache = os.path.join(qa_dir(P), "_vcache")
     vid, size, st = review_export(P, a.video, os.path.join(R, f"{re.sub(r'[^A-Za-z0-9_-]+', '_', folge).strip('_')}_review_720p.mp4"))
+    SR_, sbad = speech_check(P, vid)   # die AUSGELIEFERTE Datei prüfen, nicht nur den Master (Eiffel-Review 2026-12-15)
+    open(os.path.join(R, "SPRACHPRUEFUNG.md"), "w", encoding="utf-8").write("# Sprachprüfung der Review-Datei\n\n| Merkmal | Ist | Soll | |\n|---|---|---|---|\n" + "\n".join(SR_) + "\n")
+    print("  Sprachprüfung 720p:", "ABWEICHUNG - Paket nicht weitergeben" if sbad else "ok")
     dur = float(json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", a.video]).stdout)["format"]["duration"])
     ents = [(P["keyframes"][k], f"Schlüsselbild {k}") for k in ("A", "B", "C", "preview") if k in P.get("keyframes", {})]
     for s in P.get("scenes", []):
@@ -808,6 +889,18 @@ def cmd_patch(a):
     ts = sorted({f0 / fps, (f0 + f1) / 2 / fps, f1 / fps})
     cmd_compare(argparse.Namespace(before=vb, after=na, out=os.path.join(B, "vorher_nachher.jpg"), t=",".join(f"{t:.4f}" for t in ts), fps=fps, plan=None, tw=260, label_a="vorher", label_b="nachher"))
     print(f"Frames ersetzt in {fd}. Originale: {vb}. Jetzt nur neu muxen (Ton/Untertitel unverändert).")
+
+
+def cmd_ndc(a):
+    """[CM-05] Where do points land in a 9:16 frame? Camera pos/look/fov (vertical, deg) + points 'x,y,z;x,y,z;...'.
+    Prints NDC x/y per point (visible: |x|,|y| <= 1) - compose end frames with far-apart motifs BEFORE rendering."""
+    import numpy as np
+    P_ = np.array([float(v) for v in a.pos.split(",")]); f = np.array([float(v) for v in a.look.split(",")]) - P_; f /= np.linalg.norm(f)
+    r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(a.fov) / 2)
+    for q in a.pts.split(";"):
+        d = np.array([float(v) for v in q.split(",")]) - P_; z = d @ f
+        x, y = (d @ r) / z / (t * a.aspect), (d @ u) / z / t
+        print(f"{q:>22}  ndc x {x:+.2f}  y {y:+.2f}  dist {z:6.1f}  {'im Bild' if z > 0 and abs(x) <= 1 and abs(y) <= 1 else 'AUSSERHALB'}")
 
 
 # ---------------------------------------------------------------- knowledge system (docs/knowledge, Lernregeln)
@@ -1182,7 +1275,9 @@ def cmd_gate(a):
         v = m.group(1).strip() if m else ""
         if not v or re.search(r"<[^>]*>|…|\bTODO\b", v):
             bad.append(f"REGIE.md: '{fld}' nicht ausgefüllt")
-    shot_rows = [l for l in R.splitlines() if l.startswith("|") and re.match(r"^\|\s*\d", l)]
+    # nur die Shot-Tabelle (Abschnitt "## Sinneinheiten"), nicht die nummerierte Abgleichtabelle (Eiffel 2026-12-15)
+    RS = R.split("## Sinneinheiten", 1)[1].split("\n## ", 1)[0] if "## Sinneinheiten" in R else R
+    shot_rows = [l for l in RS.splitlines() if l.startswith("|") and re.match(r"^\|\s*\d", l)]
     if len(shot_rows) < 3:
         bad.append(f"REGIE.md: Shot-Tabelle hat {len(shot_rows)} Zeilen mit Zeitmarke (mind. 3, eine pro Sinneinheit)")
     if "## Erstdurchgang-Mindeststandard" in R:   # ab Copper V2 (REGIE_TEMPLATE): pro Satz Beleg-Frame + Mindeststandard abgehakt [CM-03]
@@ -1254,6 +1349,11 @@ def cmd_gate(a):
         for pat_, what in (("*_review_720p.mp4", "720p-Video mit Ton"), ("kontaktbogen.jpg", "Kontaktbogen"), ("thumb_3.png", "drei Thumbnail-Frames"), ("REVIEW.md", "REVIEW.md")):
             if not glob.glob(os.path.join(Rv, pat_)):
                 bad.append(f"Review-Paket: {what} fehlt (regie_qa.py reviewpack)")
+        sp = os.path.join(Rv, "SPRACHPRUEFUNG.md")
+        if not os.path.exists(sp):
+            bad.append("Review-Paket: SPRACHPRUEFUNG.md fehlt (reviewpack neu ausführen)")
+        elif "ABWEICHUNG" in open(sp, encoding="utf-8").read():
+            bad.append("Sprachprüfung der Review-Datei: Stimme weicht ab (Tempo/Dauer/Stichwörter) - siehe review/SPRACHPRUEFUNG.md")
         if os.path.exists(os.path.join(Rv, "REVIEW.md")):
             RT = open(os.path.join(Rv, "REVIEW.md"), encoding="utf-8").read()
             if re.search(r"<[^>!\s][^>\n]*>", RT):
@@ -1267,6 +1367,8 @@ def cmd_gate(a):
         check(["V1", "V2", "V3", "V4", "V5"] + [f"K{i}" for i in range(1, 10)] + ["F1"], False)
         if not os.path.exists(os.path.join(Q, "final_export.md")):
             bad.append("Exportprüfung fehlt (regie_qa.py final / check)")
+        elif "SPRACHE" in open(os.path.join(Q, "final_export.md"), encoding="utf-8").read():
+            bad.append("Exportprüfung: Stimme im Export weicht ab (qa/final_export.md, Zeile SPRACHE)")
         if not glob.glob(os.path.join(Q, "*_review_720p.mp4")):
             bad.append("Review-Export 720p fehlt (regie_qa.py review / check)")
         for fn, what in (("camcheck.md", "Kamera-Mathematik (regie_qa.py camcheck)"), (os.path.join("dense", "index.md"), "adaptive Prüfbögen (regie_qa.py dense)")):
@@ -1353,6 +1455,7 @@ if __name__ == "__main__":
     s = sp.add_parser("reviewpack"); s.add_argument("plan"); s.add_argument("video"); s.set_defaults(fn=cmd_reviewpack)
     s = sp.add_parser("patch"); s.add_argument("plan"); s.add_argument("frames"); s.add_argument("--t0", type=float, required=True); s.add_argument("--t1", type=float, required=True)
     s.add_argument("--id", default="1"); s.set_defaults(fn=cmd_patch)
+    s = sp.add_parser("ndc"); s.add_argument("--pos", required=True); s.add_argument("--look", required=True); s.add_argument("--fov", type=float, required=True); s.add_argument("--pts", required=True); s.add_argument("--aspect", type=float, default=0.5625); s.set_defaults(fn=cmd_ndc)
     s = sp.add_parser("kb"); s.add_argument("pattern"); s.add_argument("--files"); s.add_argument("--max", type=int, default=25); s.set_defaults(fn=cmd_kb)
     s = sp.add_parser("refshot"); s.add_argument("plan"); s.add_argument("--t", type=float, required=True); s.add_argument("--id", required=True); s.add_argument("--tags"); s.add_argument("--why")
     s.add_argument("--w", type=int, default=540); s.add_argument("--h", type=int, default=960); s.set_defaults(fn=cmd_refshot)

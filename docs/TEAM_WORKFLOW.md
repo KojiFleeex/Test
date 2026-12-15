@@ -13,7 +13,10 @@ Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py 
 | Claude Code | Technical Director und Animator | Technische Umsetzung, Programmierung, 3D-Modellierung, Animation, Physik, Materialien, Licht, Rendering, technische QA, Übergabedokumente. |
 
 Claude bewertet sich nie mit Noten. Die unabhängige Bewertung macht ChatGPT, die Freigabe der Creator.
-Claude kommuniziert nicht selbst mit ChatGPT (keine Browser-Sitzung), außer der Creator verlangt es ausdrücklich.
+Übergabe an ChatGPT (Creator 2026-12-15): **ab der Folge NACH Eiffel fragt Claude ChatGPT selbst** im Browser-Fenster der App
+(chatgpt.com, Creator angemeldet; Vorgehen: SKILL.md Abschnitt "WORKFLOW"): Briefing bzw. Review-Paket eintragen, Antwort unverändert
+als `CHATGPT_KONZEPT.md` / `CHATGPT_REVIEW.md` ablegen, dann weiterarbeiten. Dateien (Video, ZIP) kann das Fenster nicht hochladen: dafür
+den Creator bitten, sie anzuhängen. Eiffel selbst übergibt noch der Creator.
 
 ## Dateien pro Folge (`shorts/<folge>/`, angelegt mit `regie_qa.py init shorts/<folge>`)
 | Datei | Phase | Von | Inhalt |

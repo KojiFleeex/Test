@@ -30,6 +30,8 @@ gesagt oder entschieden hat (mit Datum/Quelle); eigene Vermutungen über seinen 
 | 2026-12-13 | Team | Arbeit auf parallele Agenten verteilen ("mach dir ein Team") – seit 2026-12-14 nur wenn nötig (Credit-Effizienz) | Molasses / TEAM_WORKFLOW |
 | 2026-12-14 | Prozess | keine Selbstnoten; Sichtprüfung mit Belegen; ChatGPT = Regie/Prüfer; höchstens 1 Korrekturrunde | SHORTS_REGIE, TEAM_WORKFLOW |
 | 2026-12-14 | Stimme | NEUER Erzähler "Bloky Spark" (VoiceStudio-Profil `25e9bd14`, Klon einer Gemini-Design-Stimme `voice_6jkgprl76tx8`); alte Algenib/VoiceStudio-Design-Stimmen "sehr langweilig"; gewünscht: lebendig, energisch, jung bis reif; VoiceStudio-Pausen störten (Ursache: Inline-Tags); Satz-für-Satz-Montage klingt "einzeln gesprochen", Rubberband dumpf → am Stück + atempo (Variante B). GILT AB DER FOLGE NACH COPPER, Copper behält die alte Stimme | Voice-Casting, `shorts/voice_casting/` |
+| 2026-12-15 | Stimme | "Bloky Spark" gefällt doch nicht → **zurück zu Algenib** (Copper-Erzähler). Gemini-Kontingent war leer → lokaler Klon "Bloky Algenib" `86afe9ab` aus Copper `voice_raw.wav` 0-19,75 s (Creator wählte "jetzt lokal klonen" statt bis 9 Uhr warten). Creator-Urteil zum Klon: "könnte besser sein" (Hintergrundgeräusch, einmal ein Wort abgehackt), vorerst weiter; Gemini-Original vorziehen | Eiffel |
+| 2026-12-15 | Prozess | Ab der Folge NACH Eiffel fragt Claude ChatGPT selbst (Browser-Fenster), statt dass der Creator Briefing/Review hin- und herträgt; Eiffel übergibt der Creator noch selbst | Eiffel |
 | 2026-12-14 | Thumbnail | Copper final = Variante D: Untersicht (aus B) + Aufbau/Schrift „COPPER PANTS?!“ (aus C); beide Hosenbeine, Kopf+Hut ganz, Hand hält sichtbar, Abstand Mund–Hose, kein Grünstich, Gesicht+Hose scharf, Hintergrund leicht unscharf, Schrift mit Luft zum Hut | Copper Thumbnail |
 | 2026-12-14 | Regie | Regie-Update V2 (Analyse Copper + vier Referenzvideos): Hook ab Frame 1 stumm verständlich, Ursache → Handlung → Folge → Reaktion, mehrere Spannungsbögen, motivierte Kamera mit Lesbarkeitshalten, Größenebenen L1-L6, **Diorama-Mechanik als Alleinstellungsmerkmal** (großer Reveal bei passenden Themen), Experimente mit gleichen Bedingungen, lebendige Welt, Lichtstimmungen, Ende mit Callback. Werkzeugkasten, nicht jede Technik pro Folge | SHORTS_REGIE (Update-V2-Abschnitte) |
 | 2026-12-14 | Figuren | Character Design & Animation Update V2 beauftragt (5 Körpertypen, 25+ Ausdrücke, Phasen-Animation); umgesetzt als `charv2.js`, Abnahme offen | `shorts/_charakter_v2/` |
@@ -43,8 +45,9 @@ gesagt oder entschieden hat (mit Datum/Quelle); eigene Vermutungen über seinen 
 | Echter Penny fällt am Ende neben London | Big Ben | stärkste Miniatur-Lesart (Bewerter + Creator) | Maßstabs-Payoff (`pennyDrop`) |
 | Rücklauf-Intro mit Tank-Wiederaufbau | Molasses v6 | Creator: "Anfang cool" | Übergang/Hook "Rewind" |
 | Eisblock als zweite Hauptfigur, Winter links → Tropen rechts auf einem Brett | Ice (Astra-Idee) | Regieplan von Astra, umgesetzt | Brett-Dramaturgie "Reise über das Brett" |
+| Messlupe als roter Faden + Loop über den Lupenring, warm/kalt gefärbte Turmseiten, jubelnder Helfer am Marmeladenglas | Eiffel V3 | ChatGPT V2: Veröffentlichung empfohlen; Creator: "Freigegeben" (2026-12-15) | Messinstrument-Dramaturgie (ANIMATION_LIBRARY) |
 | Touristen "stützen" den schiefen Turm | Pisa | messbar beste Runde der alten Bewertung | Humor durch Handlung |
 
 ## Offene kreative Fragen (Creator entscheiden lassen, nicht selbst festlegen)
 - Farbdramaturgie über die Folge (golden/sunset-Beats) – vorgeschlagen, nie umgesetzt.
-- Hook-Skripttechniken (Frage früher, 2. Person, ohne Jahreszahl) – aus Analyse; Stimme seit 2026-12-14 = Bloky Spark.
+- Hook-Skripttechniken (Frage früher, 2. Person, ohne Jahreszahl) – aus Analyse; Stimme seit 2026-12-15 wieder Algenib (Gemini oder Klon `86afe9ab`).

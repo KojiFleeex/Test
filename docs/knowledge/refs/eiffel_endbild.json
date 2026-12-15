@@ -1,0 +1,260 @@
+{
+ "id": "eiffel_endbild",
+ "episode": "eiffel",
+ "page": "t_story.html",
+ "query": "story=eiffel",
+ "frame": 1164,
+ "t": 38.8,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "endbild",
+  "zwei-motive",
+  "komposition"
+ ],
+ "why": "ChatGPT V2: Endbild belassen, Turm + Glas lesbar",
+ "date": "2026-12-15",
+ "story_hash": "04b2b45c48c3",
+ "engine_hash": "2fc93a87137d",
+ "probe": {
+  "frame": 1164,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    98.943,
+    9.94,
+    44.579
+   ],
+   "look": [
+    38,
+    -2.5,
+    1.5
+   ],
+   "fov": 57,
+   "roll": 0,
+   "near": 1.135,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 75.661,
+   "range": 22.698,
+   "bokeh": 0
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 295,
+   "sunEl": 38,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.13,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1,
+   "_g0": {
+    "sat": 1.13,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   }
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffdcaf",
+    "intensity": 4.4,
+    "pos": [
+     -199.757,
+     201.45,
+     112.384
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 0.653,
+    "pos": [
+     -43.211,
+     -13.953,
+     -55.906
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.245,
+  "cover": [
+   {
+    "name": "outdoor",
+    "share": 0.365,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#d9c8b8",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.6,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "plinth",
+    "share": 0.12,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#d9b98a",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.55,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "tableProps",
+    "share": 0.081,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#f2fbff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.03,
+     "metalness": 0,
+     "opacity": 0.07,
+     "envMapIntensity": 1.8
+    }
+   },
+   {
+    "name": "tabletop",
+    "share": 0.04,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.9,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "facades",
+    "share": 0.027,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.78,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true,
+     "map": true
+    }
+   },
+   {
+    "name": "eiffelWorld",
+    "share": 0.019,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.82,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "ground",
+    "share": 0.017,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.92,
+     "metalness": 0,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "goldRim",
+    "share": 0.016,
+    "material": {
+     "type": "MeshPhysicalMaterial",
+     "color": "#d6a84c",
+     "emissive": "#3a2406",
+     "emissiveIntensity": 0.35,
+     "roughness": 0.3,
+     "metalness": 0.85,
+     "clearcoat": 0.4,
+     "envMapIntensity": 1.2
+    }
+   }
+  ]
+ }
+}

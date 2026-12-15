@@ -72,6 +72,7 @@ verborgener Mechanismus). "entfällt: Grund" nur, wenn das Prinzip im Thema kein
 - [ ] **Schilder** nebeneinander auf 40-55 % Höhe, über ihre ganze Wortzeit per Pick-Render geprüft. [CM-27]
 - [ ] **Kamera**: `camera.js camTrack` (nicht kopieren); gerahmte Halte mit `noCreep`; Funktions-Keys nur aus `where/head`. [CM-28] [CM-29]
 - [ ] **Übergänge über das Material** (Glanz auf A → Glanz auf B) statt Reißschwenk, wo der Satz zwei Objekte verbindet.
+- [ ] **Drei stumme Miniaturen vor dem Vollrender** (160x284, ohne Ton): Welches Objekt verändert sich? Wie wird die Veränderung lesbar? Zeigt das Endbild beide Teile des Vergleichs? Kleine Bewegungen (< 3 % Bildhöhe) nie allein im Totalen: Neutrallinie + Schnitt aufs Messdetail. (ChatGPT Eiffel V2, `refs/eiffel_kippen_lupe`)
 - [ ] **Thumbnail-Szene**: Story-`THUMBS` + `?tn=` (`v2/thumb.js`), 2-3 Varianten mit `thumb_build.py`, Feed-Vergleich 180 px angesehen. (VISUAL_STANDARDS Thumbnail)
 
 ## Abgleich mit dem ChatGPT-Regiekonzept (CHATGPT_KONZEPT.md)

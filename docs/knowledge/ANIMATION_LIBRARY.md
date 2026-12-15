@@ -93,6 +93,8 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
 | Glanz-Übergabe: Glanzlicht auf Objekt A (neuer Bolzen) → nach dem Schnitt dasselbe Glanzlicht auf Objekt B (Hose) | copper.js `glintAt` 1799-1835 (`depthTest` aus) | bewährt (`qa/v2/11`) | verbindet zwei Szenen über das Material |
 | Requisiten-Loop: Ende hält dasselbe Requisit wie der Hook, Match-Cut auf das Material, Schnitt zurück ins Eröffnungsbild | copper.js 1810-1930, coppercast `pantsHold` | bewährt (`qa/v2/01`), Echtzeit extern | Loop ohne Fahrt; letztes Bild = Bild 0 |
 | Gag-Schnitt durchs Loch: Schnitt aufs Loch, Brett wird zum Auge gehoben, Auge erscheint im Loch | coppercast `plankPose` kT/kP, copper.js 404-440 | bewährt (`qa/v2/03`) | Loch braucht echte Durchbohrung + helle Auskleidung |
+| Schnitt aufs Messinstrument: kleine Bewegung im Totalen (gestrichelte Neutrallinie am Objekt) → harter Schnitt auf die Messanzeige, Punkt verlässt die Mittellinie mit Spur | eiffel.js `DASH`, `TIPCUT`, `camR` | bewährt (ChatGPT V2: "Stumm sind die Richtungen klar") | Bewegungen < 3 % Bildhöhe nie allein im Totalen zeigen [Eiffel 28,4-31,4 s] |
+| Lupen-Einsatz (HUD): Totale + großes Messdetail gleichzeitig, dünne Linie endet direkt am Messpunkt; Einsatz schrumpft in das echte Instrument und übergibt | eiffel.js `HUD` (Story, OFFEN: Modul `hudInset`) | bewährt (ChatGPT V2) | nur EIN Messkreis gleichzeitig (echtes Instrument solange ausblenden); Punkt ≥ 11 % des Einsatzradius; Overlays `transparent: true`, sonst liegt eine opake Iris darunter |
 
 ## Diorama-Mechaniken (Markenzeichen seit Regie-Update V2, SHORTS_REGIE §4)
 Grundregel: dasselbe Objekt öffnet sich vor der Kamera, der Zusammenhang außen → innen bleibt sichtbar. Status wie oben.
@@ -110,6 +112,7 @@ Grundregel: dasselbe Objekt öffnet sich vor der Kamera, der Zusammenhang außen
 Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nachtragen.
 - Sockelphysik (Kippen beim Beschleunigen, Nachrutschen, Einsinken in Flüssigkeit) – Wiedererkennung + Gewicht.
 - Mechanische Brett-Elemente: Hebel dreht Zeit zurück, Zahnräder bewegen Landschaft, Straße fährt aus dem Brett, Haus klappt wie Pop-up-Buch.
+- Wärmebild-Schicht (transparente Schicht für unsichtbare Kraft Wärme) als Shader-Overlay auf dem Turm, warme Sonnenseite/kühle Schattenseite – EINGESETZT Eiffel 22,5-30,1 s (eiffel.js); brettweite Schneeschicht nach Normalen `snow.js` – EINGESETZT Eiffel 33,3-35,2 s (Modul).
 - Schnittmodell/transparente Schicht für unsichtbare Kräfte (Druck, Wärme, Strömung). EINGESETZT Copper 44-49 s (FX.galvanic: deckend offen im Schnitt, Kontakt-Ring, Labels, Zeitraffer-Abtrag in 2 Stufen).
 - Figur nutzt UI als Requisit (schiebt Erklärpfeil, Untertitel als Regenschutz, klettert auf Skala).
 - Gegenlicht durch dünne Ränder (Flüssigkeit, Eis, Papier) als Hero-Moment.
@@ -118,6 +121,7 @@ Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nacht
 - Hand führt Requisiten nacheinander auf dieselbe Stelle (Wort-synchron, je ein Schub) – ChatGPT Copper Nr. 4, offen.
 - Schlacht als EIN Muster lesen: eine Linie, eine Lücke, ein Schiff fährt hindurch (1-1,5 s) – ChatGPT Copper Nr. 5, offen.
 - Wandernder Glanzreflex über ein Material auf dem Schlüsselwort (Sprite additiv, Spitze auf dem Wort) – EINGESETZT Copper 1,3-2,1 s.
+- Messinstrument als roter Faden (Hook → Erklärung → Callback → Loop über denselben Lupenring) – EINGESETZT Eiffel (Lupe + Iris).
 - Kamera (Update V2): Objekt-POV, Top-Down, Reveal-Shot, Parallaxe, extremer Größenübergang L1↔L6, Fahrt durch ein geöffnetes Schnittmodell.
 - Übergänge (Update V2): Match on Action, Zoom-Through, gleiche Form/Farbe, fortlaufende Bewegung über den Schnitt (Fall setzt sich fort).
 - Sound: wiedererkennbarer Diorama-Reveal-Klang (Holz + Mechanik), in jeder Folge gleich.

@@ -1,0 +1,250 @@
+{
+ "id": "eiffel_kippen_lupe",
+ "episode": "eiffel",
+ "page": "t_story.html",
+ "query": "story=eiffel",
+ "frame": 900,
+ "t": 30.0,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "messinstrument",
+  "kleine-bewegung",
+  "schnitt"
+ ],
+ "why": "ChatGPT V2: Kippen stumm lesbar (Neutrallinie + Lupe)",
+ "date": "2026-12-15",
+ "story_hash": "04b2b45c48c3",
+ "engine_hash": "2fc93a87137d",
+ "probe": {
+  "frame": 900,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    3.5,
+    37.225,
+    12.55
+   ],
+   "look": [
+    3.55,
+    37.775,
+    0.7
+   ],
+   "fov": 40,
+   "roll": 0,
+   "near": 0.178,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 11.909,
+   "range": 1.429,
+   "bokeh": 2.4
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 295,
+   "sunEl": 38,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.13,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1,
+   "_g0": {
+    "sat": 1.13,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   }
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     -33.726,
+     62.138,
+     18.082
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 1.484,
+    "pos": [
+     3.97,
+     19.547,
+     -98.751
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0.402,
+  "cover": [
+   {
+    "name": "lupe",
+    "share": 0.188,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.5,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "lupeDial",
+    "share": 0.169,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#ffffff",
+     "emissive": "#ffffff",
+     "emissiveIntensity": 0.42,
+     "roughness": 0.62,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "map": true
+    }
+   },
+   {
+    "name": "eiffelTower",
+    "share": 0.154,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#5e412d",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.62,
+     "metalness": 0.3,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "outdoor",
+    "share": 0.056,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#6a9a5a",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.85,
+     "metalness": 0,
+     "envMapIntensity": 1,
+     "vertexColors": true
+    }
+   },
+   {
+    "name": "tw_chord",
+    "share": 0.005,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#7c583d",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.62,
+     "metalness": 0.2,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "tw_lace",
+    "share": 0.004,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#7c583d",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.62,
+     "metalness": 0.2,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "CylinderGeometry",
+    "share": 0.004,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#6b4a33",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.3,
+     "metalness": 0.05,
+     "envMapIntensity": 1
+    }
+   },
+   {
+    "name": "SphereGeometry",
+    "share": 0.003,
+    "material": {
+     "type": "MeshBasicMaterial",
+     "color": "#121010"
+    }
+   }
+  ]
+ }
+}

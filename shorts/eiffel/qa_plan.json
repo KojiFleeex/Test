@@ -1,0 +1,191 @@
+{
+  "_hinweis": "Alle Zeiten in Sekunden im fertigen Video (Engine-Frame = Zeit * fps). Pfade relativ zu diesem Ordner. Schlüssel mit _ werden ignoriert.",
+  "episode": "eiffel",
+  "fps": 30,
+  "page": "t_story.html",
+  "query": "story=eiffel",
+  "audio": "mix.wav",
+  "audio_offset_s": 0.0,
+  "words": "words.json",
+  "words_offset_s": 0.1,
+  "export": {
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 39.87,
+    "tolerance_s": 0.5
+  },
+  "keyframes": {
+    "A": 2.8,
+    "B": 26.4,
+    "C": 29.3,
+    "preview": 2.8
+  },
+  "thumb_candidates": [
+    2.8,
+    9.2,
+    38.8
+  ],
+  "critical_shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "peak": 2.7,
+      "end": 3.3
+    },
+    {
+      "id": "sand",
+      "start": 6.5,
+      "peak": 9.2,
+      "end": 9.9
+    },
+    {
+      "id": "deckel",
+      "start": 18.1,
+      "peak": 22.07,
+      "end": 22.5
+    },
+    {
+      "id": "kippen",
+      "start": 26.7,
+      "peak": 29.3,
+      "end": 30.1
+    },
+    {
+      "id": "winter",
+      "start": 33.3,
+      "peak": 34.7,
+      "end": 35.2
+    }
+  ],
+  "probes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.3,
+      "turn": 2.7,
+      "contacts": [
+        2.7
+      ]
+    },
+    {
+      "id": "sand",
+      "start": 6.3,
+      "end": 9.9,
+      "turn": 7.2,
+      "contacts": [
+        6.6
+      ]
+    },
+    {
+      "id": "kippen",
+      "start": 26.5,
+      "end": 30.1,
+      "turn": 29.0
+    }
+  ],
+  "transitions": [
+    3.3,
+    16.0,
+    22.5,
+    35.2
+  ],
+  "scenes": [
+    {
+      "id": "S01_hook_lupe",
+      "start": 0.0,
+      "end": 3.3
+    },
+    {
+      "id": "S02_totale_sonne",
+      "start": 3.3,
+      "end": 6.5
+    },
+    {
+      "id": "S03_sandschublade",
+      "start": 6.5,
+      "end": 9.9
+    },
+    {
+      "id": "S04_wind",
+      "start": 9.9,
+      "end": 13.0
+    },
+    {
+      "id": "S05_still",
+      "start": 13.0,
+      "end": 14.7
+    },
+    {
+      "id": "S06_schieben",
+      "start": 14.7,
+      "end": 16.0
+    },
+    {
+      "id": "S07_niet_makro",
+      "start": 16.0,
+      "end": 18.1
+    },
+    {
+      "id": "S08_glas_helfer",
+      "start": 18.1,
+      "end": 20.3
+    },
+    {
+      "id": "S09_deckel_plopp",
+      "start": 20.3,
+      "end": 22.5
+    },
+    {
+      "id": "S10_sonnenseite",
+      "start": 22.5,
+      "end": 24.8
+    },
+    {
+      "id": "S11_schattenseite",
+      "start": 24.8,
+      "end": 26.7
+    },
+    {
+      "id": "S12_kippen",
+      "start": 26.7,
+      "end": 30.1
+    },
+    {
+      "id": "S13_millimeter",
+      "start": 30.1,
+      "end": 33.3
+    },
+    {
+      "id": "S14_winter",
+      "start": 33.3,
+      "end": 35.2
+    },
+    {
+      "id": "S15_reveal_glas",
+      "start": 35.2,
+      "end": 39.87
+    }
+  ],
+  "impacts": [
+    13.5,
+    15.0,
+    22.07,
+    29.0
+  ],
+  "cuts": [
+    10.0,
+    14.8,
+    18.2,
+    29.17
+  ],
+  "planned_jumps": [
+    [
+      39.5,
+      39.75
+    ]
+  ],
+  "dense_budget": 480,
+  "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+  "qa_dir": "qa",
+  "voice": "voice.wav"
+}

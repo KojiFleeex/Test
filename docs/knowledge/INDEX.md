@@ -16,12 +16,15 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 | `PERFORMANCE_HISTORY.md` | YouTube-Analytics (falls geliefert), vorsichtig mit Entscheidungen verknüpft | Phase 1 kurz (bestätigte Muster), sonst bei neuen Daten |
 | `refs/` | Referenzszenen (Bild + Kamera/Licht/Material-JSON), Regressionsbasis | `refcompare`, `regress` |
 
-## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-14: Copper V2)
-- **Bild:** `refs/copper_v2_qualitaetsreferenz.jpg` (15 Szenen, ein Bogen) in Phase 1 EINMAL ansehen. Der neue First Take muss
-  mindestens dieses Niveau erreichen. Video: `shorts/copper/copper_v2_1080.mp4` (Kopie `Videos\bloky\copper_v2_final_1080.mp4`, nicht im Git).
-- **Was es ausmacht:** `REGIE_TEMPLATE.md` Abschnitt *Erstdurchgang-Mindeststandard* (10 Punkte, `gate` erzwingt) + Spalte Beleg-Frame.
-  Begründung mit Vorher/Nachher: `shorts/copper/V1_V2_ANALYSE.md`. Vergleich: `regie_qa.py refcompare` gegen `refs/copper_v2_*`.
-- **Status:** extern noch nicht abgenommen (ChatGPT X1 / Creator X2 ausstehend). Kommt Kritik, gilt sie, und die Referenz wird angepasst.
+## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-15: Eiffel V3)
+- **Bild:** `refs/eiffel_v3_qualitaetsreferenz.jpg` (Kontaktbogen aller Szenen) in Phase 1 EINMAL ansehen; Einzelszenen
+  `refs/eiffel_hook_lupe`, `eiffel_kippen_lupe`, `eiffel_endbild`. Video: `Videos\bloky\eiffel_v3_1080.mp4` (nicht im Git).
+- **Was es ausmacht:** ein Messinstrument als roter Faden (Hook → Erklärung → Loop), Totale + Messdetail gleichzeitig im Hook,
+  kleine Bewegungen per Neutrallinie + Schnitt aufs Instrument, gerechnetes Endbild mit zwei Motiven, Export mit Sprachprüfung.
+  Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera weiter aus den Modulen.
+- **Status:** extern abgenommen (ChatGPT V2: Veröffentlichung empfohlen; Creator X2 2026-12-15). Löst Copper V2 ab (dort X1/X2 offen).
+- **Neu vor dem Vollrender (ChatGPT V2):** drei stumme Miniaturen prüfen: Welches Objekt verändert sich? Wie wird die Veränderung
+  lesbar? Zeigt das Endbild beide Teile des Vergleichs? Bewegung über kurze Bildfolgen, Befunde mit Zeitcode.
 - Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
 
 ## Allgemein oder videospezifisch (wohin gehört eine Erkenntnis)

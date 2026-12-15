@@ -25,12 +25,14 @@ Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py`
 ## Phase 1 · Pre-Production → REGIE_BRIEFING.md (dann ANHALTEN)
 - Fakten mit Quellen und Skript (Hook, Setting, Eskalation, "You see,", Payoff, 55-70 s ≈ 200-260 Wörter bei ~3,7 W/s) nach STYLE_BIBLE (`.claude/skills/cartoon-3d-short/references/`); Behauptungen und
   Größenverhältnisse prüfen, keine erfundene Kausalität. Skript als `shorts/<folge>/SCRIPT.md`, Stimme (`voice.wav`, `words.json`).
-- Stimme ab der Folge NACH Copper (Creator 2026-12-14): VoiceStudio "Bloky Spark" `25e9bd14`, ganzes Skript am Stück,
-  `voicestudio_takes.mjs <voice.txt> <out> 25e9bd14 3 1.1`, dann nur `atempo` auf ~3.7 W/s (Rezept + Verbote: `.claude/skills/cartoon-3d-short/LEARNINGS.md`
-  "STIMME SEIT 2026-12-14"). VoiceStudio-App muss laufen. Copper selbst behält die alte Algenib-Stimme.
+- Stimme (Creator 2026-12-15, ersetzt "Bloky Spark"): **Algenib** wie bei Copper. Erste Wahl Gemini (`free-voice` speak
+  `--voice Algenib`, Stil "brisk, upbeat, curious storyteller, quick pace"); ist das Gratis-Kontingent leer, lokaler VoiceStudio-Klon
+  "Bloky Algenib" `86afe9ab`: `voicestudio_takes.mjs <voice.txt> <out> 86afe9ab 3 1.1`, dann nur `atempo` auf ~3.7 W/s (Rezept +
+  Verbote: `.claude/skills/cartoon-3d-short/LEARNINGS.md` "STIMME SEIT 2026-12-14" und "STIMME 2026-12-15"). VoiceStudio-App muss laufen.
 - `regie_qa.py init shorts/<folge>` (alle Vorlagen), dann `regie_qa.py briefing shorts/<folge>` (Skript, VO-Zeitmarken, Länge,
   Assets, Technik automatisch). Von Hand ergänzen: Szenen, Kamerafahrten, Herausforderungen, eigene Ideen, offene Entscheidungen.
-- Mir kurz Skript + Briefing-Pfad zeigen. Ich gebe es ChatGPT und lege die Antwort als `CHATGPT_KONZEPT.md` ab.
+- Ab der Folge nach Eiffel (Creator 2026-12-15): Briefing selbst an ChatGPT geben (Browser-Fenster, TEAM_WORKFLOW "Übergabe an
+  ChatGPT"), Antwort als `CHATGPT_KONZEPT.md` ablegen, mir kurz Skript + Konzept zeigen. Bis dahin: Pfad zeigen, ich übergebe.
 
 ## Phase 2 · Konzept abgleichen → finaler Produktionsplan REGIE.md
 - `CHATGPT_KONZEPT.md` vollständig lesen; Abgleichtabelle in REGIE.md: übernommen / angepasst (gleichwertige Alternative) /
@@ -74,7 +76,8 @@ P-Fälle, T1-T3. U1-U6 bleiben ungeprüft. Technische Hilfen (`short_qa.py`, `mo
   ansehen → `--final`, Varianten A authentisch / B dynamisch / C mit kurzem Text), `feed_vergleich.png` ins Review-Paket.
 - Kontaktbogen und Thumbnail-Karten selbst ansehen. REVIEW.md ergänzen: ehrliche Selbsteinschätzung (Stärken/Schwächen mit
   Zeitcode, KEINE Note), bekannte technische Schwächen, mind. 3 konkrete Fragen an ChatGPT.
-- `regie_qa.py gate shorts/<folge> --stage review`, dann mir den ZIP-Pfad geben. Ich lege die Antwort als `CHATGPT_REVIEW.md` ab.
+- `regie_qa.py gate shorts/<folge> --stage review`, dann (ab der Folge nach Eiffel) selbst an ChatGPT geben (Video/ZIP hängt der Creator an), Antwort als
+  `CHATGPT_REVIEW.md` ablegen.
 
 ## Phase 5 · Gezielte Verbesserung (höchstens EINE größere Korrekturrunde)
 - Jeden Vorschlag in `VERBESSERUNG.md` bewerten (visuell, Verständnis, Umsetzbarkeit, Renderaufwand, Credits, Auswirkungen auf

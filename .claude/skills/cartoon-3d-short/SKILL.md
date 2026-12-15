@@ -212,8 +212,9 @@ All animation is a pure function of the frame (Remotion renders out of order). S
    Pennies". Line 1 of the script states the odd fact from the title; the payoff answers the title's question.
 2. **Script** ~3.7 words/s, 55-70 s: hook paradox → setting → 3-6 escalation beats → "You see," mechanism with an
    everyday analogy → ironic payoff (see `references/STYLE_BIBLE.md`).
-3. **Voice** (from the short AFTER copper on: VoiceStudio profile "Bloky Spark" `25e9bd14`, whole script in one pass via
-   `templates/scripts/voicestudio_takes.mjs`, then `atempo` only - recipe in LEARNINGS "STIMME SEIT 2026-12-14")
+3. **Voice** (creator 2026-12-15: back to **Algenib** as on Copper; Gemini `free-voice --voice Algenib` first, else the local
+   VoiceStudio clone "Bloky Algenib" `86afe9ab` in one pass via `templates/scripts/voicestudio_takes.mjs`, then `atempo` only -
+   recipe in LEARNINGS "STIMME SEIT 2026-12-14" + "STIMME 2026-12-15"; "Bloky Spark" `25e9bd14` is dropped)
    `voice.wav` + word timings `words.json` (hand-fixed) + per-frame loudness for mouth flaps
    (`python3 scripts/voice_env.py voice.wav talk.json`).
 4. **Shot plan = camera plan.** Write `src/stories/<name>.js` (copy `templates/v2/stories/demo.js`):

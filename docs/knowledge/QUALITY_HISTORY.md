@@ -47,6 +47,15 @@ VERBESSERUNG.md und camcheck.
 - Besser mit Beleg: Hook-Requisit + Loop (0,9 s / 63 s), Kupfermaterial (5-7 s), Bohrmakro (12-15 s), Mittel-Werkbank (16-21 s), Zeitraffer + Rennen (21-24 s), Krümel-Vorbote (31,8 s), Schilder nebeneinander (52 s), Glanz-Übergabe (60 s) · Gleich/schwach: Kerbe 48,5 s, weiße Wimpel 56 s, Arbeiter 5,8 s, Teerrumpf
 - Neue Referenzszenen: copper_v2_hook_hose, copper_v2_bohrmakro, copper_v2_werkbank · Extern V2: X1/X2 ausstehend
 
+## eiffel – "Why The Eiffel Tower Grows In Summer" (2026-12-15)
+- Versionen: First Take `eiffel_v1_1080.mp4` → Korrekturrunde V2 (ChatGPT-Review 1: Ton + 6 Bildpunkte, 746 Frames Teilrender) → Feinschliff V3 (ChatGPT-Abnahme V2, 227 Frames); nie komplett neu gerendert. Master `Videos\bloky\eiffel_v3_1080.mp4`.
+- Belege: review/kontaktbogen.jpg, qa/dense/index.md, qa/patch_r_*/vorher_nachher.jpg, qa/patch_v3_*/vorher_nachher.jpg, loop_seam.jpg
+- Extern ChatGPT (X1): V1 HOCH: Stimme 2x schnell (0-39,97 s), "tips" unsichtbar (28,7-30,2 s), Hook-Skala ohne Bezug (0-3,5 s), Endbild Turm raus/Glas klein (36,6-39,5 s); V2: "Empfehlung zur Veröffentlichung nach kurzem Mastercheck", Ton verständlich · übernommen 9, angepasst 2 (Endbild über Kamera statt Glas versetzen; Grashalm offen), abgelehnt 2 (Dreiviertelprofil Helfer, Deckelreferenz ohne Neurender)
+- Extern Creator (X2): "Freigegeben, abschließen" (V3). Stimme (lokaler Klon) vorher: "könnte besser sein".
+- Besser als bisher (mit Beleg): erstes Mal ein Messinstrument als roter Faden (Lupe Hook → Kippen → Winter → Loop); Endbild mit zwei weit entfernten Motiven rechnerisch komponiert (38,2-39,3 s); Ton-Export erstmals automatisch gegen Sprachdauer/Stichwörter geprüft. Schlechter/gleich: Stimme (Klon mit harten Wortenden) unter Copper-Niveau; erster Hook zeigte nur die Spitze (CM-01-nah, erst ChatGPT erkannte es).
+- Neue Technik: Lupen-Einsatz (HUD) mit Verbindungslinie zur Totale; gestrichelte Neutrallinie + Schnitt aufs Messinstrument · Neue Referenzszene: eiffel_hook_lupe, eiffel_endbild
+- Offen: 15,87 s F476 Grashalm der Wiese 1 Frame im Reißschwenk; Echtzeit-Mastercheck (U3/U6) beim Creator; Neuaufnahme Stimme mit Gemini-Algenib wäre besser.
+
 ## Eintrag pro Produktion (Vorlage)
 ```
 ## <Folge> – "<Titel>" (<Datum>)

@@ -485,6 +485,12 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   (4 Takes je 66.8 s) und verschluckt dann 7-22 Wörter. Satzenden nie hart trimmen ("abgehakt").
   KEINE Inline-Tags ([emphasis], [laughter]): sie zerlegen den Text und erzeugen 0.4-0.6 s Pausen. transcribe nimmt
   nur base64 (< ~2 MB -> 16 kHz mono); bei Last kann es 504 (>300 s) geben -> einfach erneut.
+- STIMME 2026-12-15 (Eiffel): Creator "die Stimme gefällt mir doch nicht" -> zurück zu ALGENIB. Gemini-Kontingent leer (alle TTS-Modelle
+  bis 09:00 MEZ gesperrt, free tier 10/Tag/Modell) -> lokaler VoiceStudio-Klon "Bloky Algenib" `86afe9ab`: Referenz = Copper
+  `voice_raw.wav` 0-19,75 s (reines Gemini-Algenib, 4 Sätze, ref_text aus words_raw.json), geklont per MCP-RPC-Skript
+  (clone_voice mit base64; der Pfad-Weg braucht OMNIVOICE_MCP_BASE_PATH). Dann gleiches Rezept wie Spark (takes 3, speed 1.1, atempo).
+  Ergebnis: 3 Takes je 39,2 s / 3,73 W/s ohne atempo. Creator: "könnte besser sein" - Hintergrundgeräusch + einmal ein Wort
+  abgehackt. Klon = Notlösung; vor dem finalen Mix echtes Gemini-Algenib nehmen (Kontingent ab 09:00 MEZ frei).
 - (alt) Stimme gratis: Gemini TTS Algenib, Stil "brisk, upbeat ... quick pace" (ruhiger Stil = 90 s für 230 Wörter!), dann
   `cut_gaps.py` 0.16 + atempo 1.05 -> 63.2 s. faster-whisper auf der GPU scheitert (cublas64_12.dll fehlt) -> CPU int8, medium.en.
 - KAMERA-BUG im camTrack (molasses): Kriech-Bewegung (arc + push) pro Segment, die am nächsten Key zurückspringt = Sprung an
@@ -582,3 +588,18 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   als eigener Schritt. `grab.at` muss dem Ende des Greif-Schritts entsprechen, sonst springt das Objekt.
 - Kameraschnitt + `mbAt` > 0 erzeugte verschmierten Schnittframe (10,00 s) → `mbAt` am Schnittframe 0.
 - 720×1280, 570 Frames: ~2 min Render auf RTX 3060; Sheet-Modus `?mode=sheet` (Frames 0-4 Körper, 10-35 Mimik).
+
+## Eiffel (2026-12-15) – "Why The Eiffel Tower Grows In Summer", technische Details
+- Story `v2/stories/eiffel.js` + Vertrag `eiffel_layout.js` (CUTS 297/543/872, TIPCUT 872, EXR) + Welt `v2/eiffelworld.js`
+  (Lupe mit `tipTrail`, Marmeladenglas `jar.set({lidAngle,hop,glint,heat,grow})`, Kessel mit `steam`). Engine-Frame = Stimmframe + 3.
+- Ton [CM-30]: 24-kHz-TTS roh als 48 kHz gemischt -> doppelte Geschwindigkeit. Fix `dsp.read_wav_at`; `regie_qa` Sprachprüfung
+  (Hüllkurven-Korrelation Stimme↔Export, 5 Stichwörter + letztes Wort per faster-whisper) blockt `gate review/final`.
+- Klon-Schnittkanten [CM-31]: `dsp.soften_cuts(v, report=[], only=[(t0,t1)])`; Erkennung 5-ms-RMS > -36 dB → < -62 dB in 20 ms.
+  Die Sprachprüfung listet alle Kanten als Hinweiszeile. Im Eiffel-Klon 24 Kanten; nur "still" (14,345 s) geglättet.
+- HUD-Einsatz: Meshes im Kameraraum (Abstand 2, `cm.updateMatrixWorld()` vor dem Setzen), Ziel beim Schrumpfen = projiziertes
+  `W.lupe.center()`. Overlays über einer opaken Fläche (Iris) brauchen `transparent:true`: Opaque-Pass zeichnet vor allen
+  transparenten Objekten, renderOrder gilt nur innerhalb eines Passes.
+- 9:16-Endbild mit zwei 64 Einheiten entfernten Motiven: Kamera geometrisch gerechnet (`regie_qa.py ndc`), Brute-Force-Suche zu
+  langsam. half-hfov = atan(tan(vfov/2)·0,5625).
+- `seq.cjs`: Seitenfehler vor `__ready` -> sofortiger Abbruch (Exit 2) statt 10-min-Timeout [CM-18]; Story-Edits mit `node --check`.
+- Offen: Grashalm der gemeinsamen Wiese (`outdoor.js`) 1 Frame im Reißschwenk F476; Lupen-Einsatz als Modul `hudInset`.

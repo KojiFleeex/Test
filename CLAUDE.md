@@ -67,7 +67,7 @@ Sagt der Nutzer z. B. "erstelle mir ein bloky short" (auch: blocky short, 3D-Car
 - Zuerst `docs/SHORTS_REGIE.md` vollständig lesen, dann `docs/knowledge/COMMON_MISTAKES.md` + `CREATIVE_MEMORY.md`, dann Skill
   `.claude/skills/cartoon-3d-short` (v2); frühere Folgen nur gezielt per `regie_qa.py kb` (konkrete Befunde, KEINE Notenmesslatte).
 - Referenzen: `.claude/skills/cartoon-3d-short/refs/` (Frames + Screenshots) und `references/targets.json` (technische Messwerte).
-- **Qualitätsmaßstab = letzte Folge** (`docs/knowledge/INDEX.md` Abschnitt "Aktuelle Qualitätsreferenz", zurzeit Copper V2):
+- **Qualitätsmaßstab = letzte Folge** (`docs/knowledge/INDEX.md` Abschnitt "Aktuelle Qualitätsreferenz", zurzeit Eiffel V3):
   Bogen einmal ansehen, `REGIE_TEMPLATE` *Erstdurchgang-Mindeststandard* in REGIE.md abhaken (gate erzwingt), Kamera/Metall aus
   den Modulen (`camera.js camTrack`, `reflect.js studioEnv/glossBand`), nie aus alten Stories kopieren.
 - Kein Thema genannt → selbst ein starkes Thema aus `content_calendar.md` wählen.

@@ -44,6 +44,7 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 ## Perspektive und Komposition
 - FOV-Tabelle SHORTS_REGIE §5. Bewährt: Figuren-CUs vFOV 45-55 nah statt Tele; Ultraweitwinkel ~100 in Kniehöhe.
 - 9:16: bei fov 30 nur ~17° horizontal → Figurengruppen eng (≤ 3,5 m bei 17 m Abstand); Platzierung per NDC prüfen.
+- **Zwei weit entfernte Motive in einem Bild** (Eiffel-Endbild: Turm + Glas 64 Einheiten auseinander): Kamera auf die Achse hinter/seitlich des nahen Objekts, fernes Motiv klein-ganz oben links, nahes groß vorn rechts; vorab mit `regie_qa.py ndc` rechnen (Ziel |x| ≤ 0,9), nicht per Probe-Render suchen [CM-05].
 - 5 Ebenen (Vordergrund unscharf → Motiv → Interaktion → Umgebung → Ferne); Vordergrund nicht als angeschnittener Klumpen.
 - Totale des Bretts: Blickrichtung fast frontal (az 12-25°), Abstand = halbe Breite / 0,205 bei fov 40.
 - Untertitel: Segoe UI Black, H × .05, Kontur fs × .12, auf ~71 % Höhe, bleiben bis zum nächsten Wort; Gesicht/Ursache frei halten.
@@ -62,6 +63,7 @@ Sie zeigt einen echten Moment des Clips, darf aber Objektgrößen, Pose, Mimik, 
 2D-Gesichter, Diorama, Grade). Bau + Vergleich: `templates/scripts/thumb_build.py` (Vorschau 360×640 → ansehen → `--final`).
 - **Figur + Hauptobjekt füllen gemeinsam ~70 % der Karte.** Videoframe (Figur ganz, Sockel, viel Boden) war bei 180 px nur „Matrose neben kleinem orangem Ding“.
 - **Bohnenkopf = großer Kopf:** „ab der Hüfte“ geht im 9:16 nur, wenn das Objekt **diagonal unter/vor dem Kinn** liegt (Gesicht oben links, Objekt unten rechts), nicht neben dem Kopf (sonst angeschnitten oder Totale). Kamera leicht von vorn-links, ~2,3 Einheiten, vFOV 42-50, Rollen ±1-4°.
+- **Bauwerk als Hauptmotiv** (Eiffel, ChatGPT V2 gewählt): tiefe Kamera, obere Silhouette vor ruhigem blauem Himmel, Baum/Unruhe nur unten; Frage-Text oben in den freien Himmel.
 - Objekt 35-55 % größer als im Video; **Blick (Pupillen per `look: [x, y]`) zeigt sichtbar aufs Objekt**, Mund „oh“, Brauen asymmetrisch; kein Schock-Grinsen.
 - Material fürs Thumbnail: etwas tieferer Grundton, roughness ~.24, weiches `glossBand` diagonal, Nieten im **Objektton statt Messing** (kein Goldlook), Flicken, dunkler Saum, 2-3 feine Kratzer.
 - Licht: schwache warme Fülle von der Kameraseite (entfernt den Grünstich auf weißen Köpfen) + warme Kante von hinten, **kein Flare, kein Glow**; Hintergrund mit leichtem DOF, Schiff/Ort an Silhouette erkennbar.
@@ -85,4 +87,7 @@ Eine Szene kommt hierher, wenn Creator oder ChatGPT sie ausdrücklich gelobt hab
 | copper_v2_bohrmakro | `refs/copper_v2_bohrmakro.jpg` | copper 13,3 s F399 | makro, schnitt, mechanismus, holz, tier | Copper V2 Vorher/Nachher qa/v2/03: Tunnel waechst sichtbar im Schnittholz | fov 30, Fokus 0.784 | day sunEl 32 exp 1 | drill 100 %: MeshStandardMaterial #fff0dc r0.82 m0 |
 | copper_v2_hook_hose | `refs/copper_v2_hook_hose.jpg` | copper 00,9 s F27 | hook, figur, requisit, metall, loop | Copper V2 Vorher/Nachher qa/v2/01: Requisit neben dem Gesicht, Kupfer mit Glanzband statt Ziegel-Look | fov 50, Fokus 10.818 | day sunEl 32 exp 1 | alarm 22 %: MeshStandardMaterial #ffffff r0.55 m0 |
 | copper_v2_werkbank | `refs/copper_v2_werkbank.jpg` | copper 18,3 s F549 | figur, requisit, aufzaehlung, holz, closeup | Copper V2 Vorher/Nachher qa/v2/04: ein Brett, jedes Mittel mit eigener Bewegung | fov 39.514, Fokus 3.887 | day sunEl 32 exp 1 | remedy 30 %: MeshStandardMaterial #5e3e24 r0.85 m0 |
+| eiffel_endbild | `refs/eiffel_endbild.jpg` | eiffel 38,8 s F1164 | endbild, zwei-motive, komposition | ChatGPT V2: Endbild belassen, Turm + Glas lesbar | fov 57, Fokus 75.661 | day sunEl 38 exp 1 | outdoor 36 %: MeshStandardMaterial #d9c8b8 r0.6 m0 |
+| eiffel_hook_lupe | `refs/eiffel_hook_lupe.jpg` | eiffel 01,5 s F45 | hook, messinstrument, totale, hud | ChatGPT V2 + Creator-Freigabe: Totale + Lupen-Einsatz, Linie zur Spitze | fov 46, Fokus 67.515 | day sunEl 38 exp 1 | ground 10 %: MeshStandardMaterial #ffffff r0.92 m0 |
+| eiffel_kippen_lupe | `refs/eiffel_kippen_lupe.jpg` | eiffel 30,0 s F900 | messinstrument, kleine-bewegung, schnitt | ChatGPT V2: Kippen stumm lesbar (Neutrallinie + Lupe) | fov 40, Fokus 11.909 | day sunEl 38 exp 1 | lupe 18 %: MeshStandardMaterial #ffffff r0.5 m0 |
 <!-- /AUTO -->
