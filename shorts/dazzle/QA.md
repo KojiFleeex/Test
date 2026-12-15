@@ -71,7 +71,7 @@ Technik gleicht keinen schwachen Unterhaltungswert aus. D4-D6 sind Wirkung: Clau
 ## Externe Prüfung und Freigabe (bleiben immer externe Schritte, Claude setzt sie nie selbst)
 | Schritt | Status | Datum | Datei | Rückmeldung | Konsequenz |
 |---|---|---|---|---|---|
-| X1 Unabhängiger Review durch ChatGPT (review_paket.zip → CHATGPT_REVIEW.md) | extern ausstehend | | review/REVIEW.md, CHATGPT_REVIEW.md | Review des First Take erhalten (13 Punkte, umgesetzt in VERBESSERUNG.md); V2 von ChatGPT noch nicht gesehen | VERBESSERUNG.md |
+| X1 Unabhängiger Review durch ChatGPT (review_paket.zip → CHATGPT_REVIEW.md) | extern ausstehend | | review/REVIEW.md, CHATGPT_REVIEW.md | Review des First Take erhalten (13 Punkte, umgesetzt in VERBESSERUNG.md). V2-Review erhalten (CHATGPT_REVIEW_V2.md, 2026-12-15): "Ja, technisch" veröffentlichungsreif, empfiehlt aber V3 (Zebras neu modellieren + auf ~2 s kürzen mit Match-Cut, Höhepunkt 32,3-35,4 s als animierte Zeitlupe, Materialien/Texturen); gelöst: Versenken, Zeigegeste, Klappe, Bleistift, Lappen-Callback, Schlussbild; teilweise: Hook, Lappen-Gag, Höhepunkt; offen: Atelier, Zebras. Neuer Mangel: linke Zeigehand bei 40,5 s am Bildrand | VERBESSERUNG.md, CHATGPT_REVIEW_V2.md |
 | X2 Finale Freigabe durch den Creator | extern ausstehend | | qa/*_review_720p.mp4 | | |
 
 Pro Szene konkrete Beobachtungen: `BEOBACHTUNGEN.md` (entsteht mit `regie_qa.py dense`; Gate lehnt 'sieht gut aus' ab).
