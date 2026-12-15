@@ -95,7 +95,7 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
     pup.add(new THREE.Mesh(new THREE.CircleGeometry(PUP, 18), blk));
     const gl = new THREE.Mesh(new THREE.CircleGeometry(0.009, 10), wht); gl.position.set(0.01, 0.011, 0.002); pup.add(gl);
     const lid = new THREE.Group(); lid.position.z = 0.024; inner.add(lid);
-    const lidSkin = new THREE.Mesh(LIDG[10], skinM); lid.add(lidSkin);
+    const lidSkin = new THREE.Mesh(LIDG[10], skinM); lidSkin.name = "lidSkin"; lid.add(lidSkin);
     const lidLine = new THREE.Mesh(P.rbox(0.2, 0.024, 0.01, 0.01), blk); lidLine.position.z = 0.004; lid.add(lidLine);
     const xg = new THREE.Group(); inner.add(xg);   // ">" (left eye) / "<" (right eye)
     for (const sg of [-1, 1]) { const b = new THREE.Mesh(barGeo, blk); b.position.set(-s * 0.012, sg * 0.024, 0.006); b.rotation.z = sg * s * -0.55; xg.add(b); }
@@ -191,7 +191,8 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
       let lk = ringV ? (s.lidLR ? s.lidLR[i < 0 ? 0 : 1] : lidK) : 0; if (lb && ringV) lk = Math.max(lk, cl((1 - blinkY) / 0.92, 0, 1));
       E.lid.visible = lk > 0.02 && (lb || blinkY > 0.3);
       if (E.lid.visible) { const kq = Math.round(cl(lk, 0, 1) * 20), y0 = EW * (1 - 2 * kq / 20); E.lidSkin.geometry = LIDG[kq];
-        E.lidLine.position.set(0, y0, 0.004); E.lidLine.scale.x = Math.max(0.2, 2 * Math.sqrt(Math.max(0, LR * LR - y0 * y0)) / 0.2); E.lid.rotation.z = i * (s.lidTilt || 0); }
+        E.lidLine.position.set(0, y0, 0.004); E.lidLine.scale.x = Math.max(0.2, 2 * Math.sqrt(Math.max(0, LR * LR - y0 * y0)) / 0.2); E.lid.rotation.z = i * (s.lidTilt || 0);
+        const full = kq >= 19; E.lidSkin.visible = !full; if (full) { E.ring.visible = false; E.lidLine.position.y = -EW * 0.3; } }   // 2026-12-15 (Dazzle V7b): a fully closed eye is just the lid line - the flat skin disc read as a pale circle on the curved head (AO/shading)
       E.e.position.y = 0.02 + (s.eyeShiftY || 0) * 0.02;
     }
     // ---- brows (per side)

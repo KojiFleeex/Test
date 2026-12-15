@@ -208,3 +208,13 @@ Status: belegt
 - S16 39,80–39,93 s F1194–F1198: heller Sonnenglanz auf dem Wasser zwischen beiden Figuren (2–3 Frames).
 - S16 40,23–40,90 s F1207–F1227: Zweierbild mit Schiff, Wilkinson und Malerin zeigen in entgegengesetzte Richtungen, Arme frei, Gras ~unteres Drittel.
 - S16 41,20–41,70 s F1236–F1251 + F0: Wisch-Pinsel diagonal, Stiel auf gleicher Höhe/Neigung wie in F0; F1250–F1252 und F0 gleiche Hook-Einstellung.
+
+## V7b (2026-12-15, `dazzle_v7b_1080.mp4`, Vollrender; Bögen S01, S01 frameweise, S04, S05, S06, S10 frameweise, S12 frameweise, S16 + `qa/final_transitions.jpg` angesehen)
+- 00,0–03,3 s S01: Malerin und Offizier größer im Bild, Stiel schräg von links unten, Zickzack am Rumpf links ab Frame 0; 0,80–1,20 s frameweise ohne Sonnenglanz; Positionssprung F29–30 ist der Ruck beim Ziehen, Bilder gleiten ohne Sprung.
+- 03,07 s S01: Offizier lehnt sich nah an die Malerin, Köpfe getrennt, Gesichter beide lesbar.
+- 13,80–14,53 s S04: Malerin vor heller Salbeiwand, Pinsel mit dunklen Borsten und weißer Zwinge oben links im Bild, kippt bei 14,30 s in die Schräge, Freude bei 14,53 s.
+- 16,40–18,43 s S06: Draufsicht ohne Lampenschirm oben links, Scheibe mit Modell und Goldrand mittig, Hände/Figuren unten.
+- 25,87–26,23 s S10: Auge mit Streifenlicht, Messingring rechts sichtbar, Lid schwarz; „Fokus daneben“-Verdacht verworfen (Bild scharf).
+- 32,63–33,03 s S12: geschlossene Augen als Striche ohne Kreise; F981 halbe Lider als dunklere Scheiben (Einzelbild); F991 „><“ beim Knopf.
+- 38,80–41,70 s S16: Wiese nur im unteren Viertel, Hafen und Zebraschiff im Hintergrund, kein Glanzpunkt zwischen den Figuren; Wischer 41,20–41,43 s türkiser Stiel deckt den Hook-Stiel, ab 41,53 s Hook-Bild.
+- Loop: Engine-Frame 1250 = Frame 0 (mittlere Differenz 0,05).

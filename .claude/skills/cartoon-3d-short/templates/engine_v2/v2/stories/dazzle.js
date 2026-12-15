@@ -134,13 +134,14 @@ const slowCam = (f) => { const tp = torpAt(f), cr = crewAt(f), st = cr[0] - 2.35
 // V7 hook (Regie V7): camera right behind the bristles at grip height, wide (80 deg); bristles bottom left, the pole runs diagonally
 // up to the two faces in the middle third; at the jerk (~1 s) the camera gives a little against the pull; still at the release
 const hookCam = (f) => { const jk = sm(25, 28, f) * (1 - sm(29, 38, f)), dr = sm(-12, L.HOOKREL, f);
-  return S([-2.8 - 0.08 * jk + 0.1 * dr, 0.78 + 0.02 * jk, -0.32 + 0.04 * jk], [0.5 + 0.08 * dr, 1.02, -0.5], 80); };
+  const HK = (new URLSearchParams(globalThis.location?.search || "").get("hk") || "-2.65,0.8,-0.3,0.5,1.04,-0.42,76").split(",").map(Number);
+  return S([HK[0] - 0.08 * jk + 0.1 * dr, HK[1] + 0.02 * jk, HK[2] + 0.04 * jk], [HK[3] + 0.08 * dr, HK[4], HK[5]], HK[6]); };
 // V7 idea shot (Regie V7, 13,8 s): from beside the model, Wilkinson's sinking arm crosses the lens soft in the foreground,
 // the Malerin behind in 3/4 follows it down, her eyes jump to the model, a brow goes up, her brush tilts into the first slant
 const IDEA0 = 411, IDEAC = S([TT.x + 0.5, 1.55, TT.z - 0.7], [TT.x + 0.95, 1.45, TT.z + 2.05], 40);
 // V7 (Regie V7 38,8-41,77 s): starts just beside the Malerin's shoulder (she is soft in the right foreground), trucks out sideways
 // until both arms and the ship stand free before "going", then a slow drift; less meadow in the frame
-const END0 = { pos: [-16.4, 1.75, 29.3], look: [-16.7, 1.5, 27.01] }, END1 = { pos: [-20.5, 1.32, 29.3], look: [-16.75, 1.64, 27.0] };
+const END0 = { pos: [-16.4, 1.75, 29.3], look: [-16.7, 1.5, 27.01] }, END1 = { pos: [-20.5, 1.36, 29.3], look: [-16.75, 1.8, 27.0] };   // V7b: look raised -> less meadow
 const endCam = (f) => { const k = sm(1160, 1212, f), d = 0.15 * sm(1212, 1237, f);
   return S(END0.pos.map((v, i) => lerp(v, END1.pos[i], k) + (i === 0 ? -d : 0)), END0.look.map((v, i) => lerp(v, END1.look[i], k)), 56); };
 const camR = (f) => {
@@ -193,7 +194,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     const head = (u, dir) => { const N = 24, pts = []; for (let i = 0; i <= N; i++) { const y = 50 + (i / N) * (H0 - 100); pts.push([E(u, y), y]); }
       x.fillStyle = "#f1ead8"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px - 4 * dir, py) : x.moveTo(px - 4 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 30 * dir, pts[i][1]); x.closePath(); x.fill();   // bristles
       x.fillStyle = "#b8bcc2"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px + 30 * dir, py + 0) : x.moveTo(px + 30 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 62 * dir, pts[i][1]); x.closePath(); x.fill();   // ferrule
-      const cy = H0 * 0.61, cx = E(u, cy) + 62 * dir; x.strokeStyle = "#2bb3b0"; x.lineWidth = 46; x.lineCap = "round"; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 420, cy - 136); x.stroke();   // V7: 18 deg up from 61 % height = the frame-0 pole   // handle: right + slightly up (frame-0 pole)
+      const cy = H0 * 0.645, cx = E(u, cy) + 62 * dir; x.strokeStyle = "#2bb3b0"; x.lineWidth = 46; x.lineCap = "round"; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 420, cy - 136); x.stroke();   // V7: 18 deg up from 61 % height = the frame-0 pole   // handle: right + slightly up (frame-0 pole)
       x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 10, cy - 16); x.lineTo(cx + 420, cy - 150); x.stroke(); };
     const draw = (lead, tail) => { const key = Math.round(lead * 400) * 1000 + Math.round(tail * 400); if (key === last) return; last = key; x.clearRect(0, 0, W0, H0);
       const band = (a, b) => { x.fillStyle = "#1b2233"; x.beginPath(); const N = 40;
@@ -270,14 +271,20 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   if (TN) thumbLight(scene, TN, { fillUp: TN.fillUp ?? 18 });
   // V7 (Regie V7 Shader 1+5): one grade per PLACE instead of a filter over everything; exposure unchanged vs V6b.
   // harbour petrol shadows + honey wood, studio warm (sage wall is material), cabin slate blue, meadow/finale grass held back.
-  const WILD = new THREE.Mesh(new THREE.BoxGeometry(7, 4.2, 0.12), new THREE.MeshStandardMaterial({ color: "#8f9f86", roughness: 0.92 }));   // V7: sage studio wall (Regie V7: Atelier Salbeigruen)
+  const WILD = new THREE.Mesh(new THREE.BoxGeometry(7, 4.2, 0.12), new THREE.MeshStandardMaterial({ color: "#b9bfa6", roughness: 0.92 }));   // V7: sage studio wall (Regie V7: Atelier Salbeigruen)
   WILD.position.set(TT.x + 1.0, 2.0, TT.z + 4.6); WILD.receiveShadow = true; WILD.visible = false; scene.add(WILD);
-  const EYERIM = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.022, 10, 32), new THREE.MeshStandardMaterial({ color: "#c99a3c", metalness: 0.9, roughness: 0.3 }));
-  EYERIM.position.set(0.0, -5.31, 36.66); EYERIM.rotation.y = Math.PI / 2 - 0.55; EYERIM.visible = false; scene.add(EYERIM);   // V7: brass rim on the U-boat eyepiece
+  // V7b eye insert: the eye sits AT the eyepiece - black rubber cup (open tube, axis along the captain's gaze -x) with a brass rim
+  //   right in front of the eye (eye centre ~ (0.28,-5.325,36.75) at f 778); the ship's stripes come through the tube onto the eye
+  const EYEP = { x: 0.205, y: -5.322, z: 36.75, r: 0.072 }, EYERIM = new THREE.Group(); EYERIM.visible = false; scene.add(EYERIM);
+  { const cup = new THREE.Mesh(new THREE.CylinderGeometry(EYEP.r, EYEP.r * 1.12, 0.42, 28, 1, true), new THREE.MeshStandardMaterial({ color: "#14161b", roughness: 0.75, side: THREE.DoubleSide }));
+    cup.rotation.z = Math.PI / 2; cup.position.set(EYEP.x - 0.215, EYEP.y, EYEP.z); cup.castShadow = true; EYERIM.add(cup);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(EYEP.r + 0.004, 0.013, 12, 40), new THREE.MeshStandardMaterial({ color: "#d4a548", metalness: 1, roughness: 0.28 }));
+    ring.rotation.y = Math.PI / 2; ring.position.set(EYEP.x, EYEP.y, EYEP.z); EYERIM.add(ring);
+    const ring2 = ring.clone(); ring2.scale.setScalar(1.12); ring2.position.x = EYEP.x - 0.4; EYERIM.add(ring2); }
   const stripeT = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"); x.fillStyle = "#1a1a1a"; x.fillRect(0, 0, 256, 256);
     x.fillStyle = "#fff6e0"; for (let i = -4; i < 8; i++) { x.beginPath(); x.moveTo(i * 48, 256); x.lineTo(i * 48 + 24, 256); x.lineTo(i * 48 + 24 + 90, 0); x.lineTo(i * 48 + 90, 0); x.fill(); }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
-  const EYESP = new THREE.SpotLight("#ffe2b0", 0, 2.2, 0.5, 0.35, 1.5); EYESP.map = stripeT; EYESP.castShadow = true; EYESP.shadow.mapSize.set(256, 256); EYESP.shadow.camera.near = 0.05;
+  const EYESP = new THREE.SpotLight("#ffe2b0", 0, 2.2, 0.17, 0.45, 1.5); EYESP.map = stripeT; EYESP.castShadow = true; EYESP.shadow.mapSize.set(256, 256); EYESP.shadow.camera.near = 0.05;
   scene.add(EYESP); scene.add(EYESP.target);   // the dazzle ship's stripes through the eyepiece, as light running over the eye
   const causT = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"), r = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
     x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#fff"; x.lineCap = "round"; x.filter = "blur(2.5px)";
@@ -293,6 +300,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const WINL = [[[35.5, 7.4, 33.5], [25.6, 3.0, 24.9], 0.17], [[35.5, 6.2, 36.5], [26.4, 0.78, 31.1], 0.1]].map(([p, q, ang]) => { const l = new THREE.SpotLight("#ffe7bf", 0, 30, ang, 0.55, 1.0);
     l.map = winT; l.castShadow = true; l.shadow.mapSize.set(512, 512); l.position.set(...p); l.target.position.set(...q); l.visible = false; scene.add(l); scene.add(l.target); l.target.updateMatrixWorld(); return l; });
+  const LAMPM = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o.name !== "ew_lit") return; const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); if (Math.abs(c.x - (TT.x - 1)) < 1.2 && Math.abs(c.y - 5.4) < 1.2) LAMPM.push(o); });   // V7b: studio lamp shade (blown out in the top view)
   const GR0 = { ...look.p.grade };
   let POSTH = null, AO0 = null;
   const WFILL = new THREE.DirectionalLight("#9fc6ff", 0); WFILL.position.set(0.5, -0.35, 1).multiplyScalar(30); scene.add(WFILL); scene.add(WFILL.target);   // V7 harbour: cool bounce from the water side
@@ -305,11 +313,12 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const placeAt = (sf) => { const p = placeAt0(sf); return p === "meadow" && sf >= 1158 ? "finale" : p; };
   PLACE.finale = { sat: 1.04, contrast: 1.08, warmHi: 0.3, coolLo: 0.1 };   // V7: clear daylight, grass held back
   const gradeAt = (f) => QS.get("v6grade") ? GR0 : { ...GR0, ...PLACE[placeAt(sfOf(wrap(f)))] };
-  API.afterLook = (f, c) => { look.p.grade = gradeAt(f); { const pl = placeAt(sfOf(wrap(f))); WFILL.intensity = pl === "harbour" ? 0.55 : 0; if (POSTH) { if (AO0 === null) AO0 = POSTH.ao.configuration.intensity; POSTH.ao.configuration.intensity = pl === "harbour" ? AO0 * 1.3 : AO0; } } { const sf = sfOf(wrap(f)); WILD.visible = sf >= IDEA0 && sf < 436; const ew = sf >= EYE0 - 1 && sf < EYE1 + 1;
-    EYESP.intensity = ew ? 9 : 0; EYESP.visible = ew; EYERIM.visible = false;
+  API.afterLook = (f, c) => { { const s0 = sfOf(wrap(f)); LAMPM.forEach((o) => { o.visible = !(s0 >= 492 && s0 < 552); }); W.water.material.roughness = s0 < 99 || s0 >= 1158 ? 0.2 : 0.08; }   /* V7b: hook + finale: the direct sun glint on the water spreads instead of a blown dot */ look.p.grade = gradeAt(f); { const pl = placeAt(sfOf(wrap(f))); WFILL.intensity = pl === "harbour" ? 0.55 : 0; if (POSTH) { if (AO0 === null) AO0 = POSTH.ao.configuration.intensity; POSTH.ao.configuration.intensity = pl === "harbour" ? AO0 * 1.3 : AO0; } } { const sf = sfOf(wrap(f)); WILD.visible = sf >= IDEA0 && sf < 436; const ew = sf >= EYE0 - 1 && sf < EYE1 + 1;
+    EYESP.intensity = ew ? 16 : 0; EYESP.visible = ew; EYERIM.visible = ew;
     const stw = (sf >= 345 && sf < 585) || (sf >= 1062 && sf < 1116); WINL.forEach((l, i) => { l.visible = stw && !QS.get("nowin"); l.intensity = stw ? [1300, 900][i] : 0; });
-    const hw = sf >= HULL0 - 1 && sf < HULL1 + 1; CAUS.visible = hw; if (hw) { const sx = shipPose(sf).x, cx = c.position.x; CAUS.intensity = 70;
-      CAUS.position.set(cx - 0.6, SEA.y + 0.02, 3.4); CAUS.target.position.set(cx - 1.1, SEA.y + 0.36, -1.2); CAUS.target.updateMatrixWorld(); causT.offset.set(0.012 * sf + 0.004 * Math.sin(sf * 0.7), 0.006 * Math.sin(sf * 0.43)); causT.rotation = 0.05 * Math.sin(sf * 0.21); } if (ew) { const hp = C.P.captain.object.position; EYERIM.visible = true; EYESP.position.set(-0.35, -5.22, 36.5); EYESP.target.position.set(0.3, -5.33, 36.72); EYESP.target.updateMatrixWorld(); stripeT.offset.x = -0.045 * (sf - EYE0); } } W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 948 && sf < 997) ? [] : [RF], c);
+    const hw = sf >= HULL0 - 1 && sf < HULL1 + 1; CAUS.visible = hw; if (hw) { const sx = shipPose(sf).x, cx = c.position.x; CAUS.intensity = 160;
+      CAUS.position.set(cx - 0.6, SEA.y + 0.02, 3.4); CAUS.target.position.set(cx - 1.1, SEA.y + 0.36, -1.2); CAUS.target.updateMatrixWorld(); causT.offset.set(0.012 * sf + 0.004 * Math.sin(sf * 0.7), 0.006 * Math.sin(sf * 0.43)); causT.rotation = 0.05 * Math.sin(sf * 0.21); } if (ew) { const hp = C.P.captain.object.position; EYERIM.visible = true; EYESP.position.set(EYEP.x - 0.75, EYEP.y - 0.005, EYEP.z - 0.02); EYESP.target.position.set(0.3, -5.37, 36.74);   /* V7b: from inside the eyepiece tube */ EYESP.target.updateMatrixWorld(); stripeT.offset.x = -0.045 * (sf - EYE0); } } W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); { const noSun = POSTH && (sf < 99 || sf >= 1158); if (noSun) POSTH.sunMesh.visible = false;   /* V7b: no blown sun disc mirrored in the water (hook 1,0 s, finale 39,8 s) */
+    reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 948 && sf < 997) ? [] : [RF], c); if (noSun) POSTH.sunMesh.visible = true; }
     if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
 
   const PICK = QS.get("pick") ? QS.get("pick").split(",").map(Number) : null;

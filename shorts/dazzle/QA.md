@@ -136,3 +136,8 @@ vereinfachen oder Perspektive wechseln. Keine Komplettdurchläufe für eine höh
 Echtzeitfluss und Loop in Echtzeit (U3), Handy-Display (U5), stummes Verständnis auf Handygröße (nur in 135×240-Bögen geprüft).
 X1 (ChatGPT) und X2 (Creator) für V7 ausstehend; V6b bleibt bis dahin die freigegebene Version.
 
+**V7b (2026-12-15):** `dazzle_v7b_1080.mp4` (25,9 MB, 1253 Frames, 41,77 s) + `qa/dazzle_review_720p.mp4`. Nacharbeit aller offenen
+V7-Stellen (Liste `V7_CHANGELOG.md` V7b), Augen-Einschub behalten und ausgearbeitet (Creator). Vergleich `v7/vergleich/dazzle_v7_vs_v7b.mp4`,
+Loop `v7/vergleich/dazzle_v7b_loop_3x.mp4`. Restmängel: 16,1 s Miniatur-Faden kaum sichtbar; 32,70 s halbe Lider für ein Bild als dunklere
+Scheiben. Ungeprüft: Ton (U1), Echtzeitfluss und Loop (U3), Handy-Display (U5). X1 (ChatGPT) und X2 (Creator) für V7b ausstehend.
+

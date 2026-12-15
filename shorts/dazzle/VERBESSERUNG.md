@@ -113,3 +113,12 @@ Vollrender `dazzle_v7_1080.mp4`; Details `V7_CHANGELOG.md`, Vergleich `v7/vergle
 | Borsten federn + Farbfaden | **umgesetzt** (Hook 2,7 s, Miniatur 16,1 s) | allgemein → OFFEN: Faden-Helfer (`mkThread`) in ein Modul |
 | Ton | **umgesetzt:** nur Borsten-Rückfedern + Scheibenauslauf, keine Whooshes | – |
 | Gras im Finale | **teilweise:** Sättigung im Finale gesenkt, Fläche ~unteres Drittel | einmalig |
+
+## V7b – Nacharbeit (Creator: „behalten und noch ausarbeiten / alles was noch fehlt oder nicht gut ist ausbessern“)
+| Punkt | Entscheidung | allgemein? |
+|---|---|---|
+| Augen-Einschub | **ausgearbeitet:** Okular mit Messingringen, engeres Streifenlicht | einmalig |
+| Sonnenglanz auf glattem Wasser bei tiefer Kamera | **umgesetzt:** Sonnen-Spiegelscheibe aus + Wasser rauer nur in diesen Shots | allgemein → VISUAL_STANDARDS (tiefe Kamera gegen die Sonne: Wasser-Rauheit ≥ 0,2) |
+| Geschlossene Augen als Kreise | **umgesetzt in `stick3d`:** volles Lid = nur Lidstrich; halbe Lider in Dazzle dunkler | allgemein → Komponente (`stick3d`); OFFEN: halbe Lider generell an bemalte Köpfe anpassen |
+| Hook-Kamera, Ideen-Pinsel, Draufsicht-Lampe, Finale-Gras, Verlustbuch | **umgesetzt** (Story) | einmalig |
+| Kleine Effekte (Kaustik, Wangenreflex, Faden) | **verstärkt**; Faden bleibt zu klein | allgemein → Regel: Mikrodetails im 180×320-Bild prüfen, bevor sie eingeplant werden |

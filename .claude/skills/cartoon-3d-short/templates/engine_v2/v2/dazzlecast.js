@@ -254,6 +254,8 @@ export function makeDazzleCast(scene, W) {
   const cheekL = new THREE.PointLight("#ffb36a", 0, 0.9, 2); scene.add(cheekL);   // V7 (24 s): warm reflex on the captain's cheek toward the lens
   for (const p of Object.values(P)) p.object.traverse((o) => { const m = o.material; if (o.isMesh && m && m.color && !Array.isArray(m)) {   // V7 Regie Shader 3: heads matte 0.65-0.8 (were 0.55)
     if (m.color.getHexString() === "f6f2ea" || m.color.getHexString() === "f3c9b4") m.roughness = 0.72; } });
+  { const LM = new Map(); for (const p of Object.values(P)) p.object.traverse((o) => { if (o.name !== "lidSkin") return; const h = o.material.color.getHexString();   // V7b: half lids read as pale discs on the painted head -> plain lid a shade darker (a drawn eyelid)
+    if (!LM.has(h)) LM.set(h, new THREE.MeshStandardMaterial({ color: o.material.color.clone().multiplyScalar(0.88), roughness: 0.72 })); o.material = LM.get(h); }); }
   const RIMU = { dir: { value: new THREE.Vector3(1, 0.2, 0.3).normalize() }, k: { value: 0 } };   // V7 cool grazing light on the navy uniforms
   for (const n of ["officer", "captain"]) { const seen = new Set(); P[n].object.traverse((o) => { if (o.isMesh && o.material && o.material.color && !seen.has(o.material) && o.material.color.getHex() === new THREE.Color(LOOKS[n].coat).getHex()) { seen.add(o.material); coolRim(o.material, RIMU); } }); }
   const brushP = brushProp(scene, { w: 0.55, col: NAVY, handle: "#d2a66a" }), brushM = brushProp(scene, { w: 1.05, col: "#f6f1e4", handle: "#2bb3b0" }), brushS = brushProp(scene, { w: 0.1, col: NAVY, handle: "#2bb3b0" });
@@ -280,10 +282,11 @@ export function makeDazzleCast(scene, W) {
   const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), M("#e0a92a", 0.5)); pencil.visible = false; pencil.castShadow = true; scene.add(pencil);   // V7: its shadow meets the tip over the empty box
   // V5: loss ledger (clipboard) - one tick per sunk ship, redrawn only when the count changes
   const ledger = new THREE.Group(); ledger.visible = false; scene.add(ledger);
-  const lgC = document.createElement("canvas"); lgC.width = 256; lgC.height = 320; const lgT = new THREE.CanvasTexture(lgC); lgT.colorSpace = THREE.SRGBColorSpace; let lgN = -1;
-  const lgDraw = (n, wob) => { const x = lgC.getContext("2d"); x.fillStyle = "#f3ecd9"; x.fillRect(0, 0, 256, 320); x.fillStyle = "#1b2233"; x.font = "bold 34px Georgia"; x.fillText("LOSSES", 58, 48);
+  const lgC = document.createElement("canvas"); lgC.width = 256; lgC.height = 320; const lgT = new THREE.CanvasTexture(lgC); lgT.colorSpace = THREE.SRGBColorSpace; let lgN = -1, lgH = -1;
+  const lgDraw = (n, wob, h = 0) => { const x = lgC.getContext("2d"); x.fillStyle = "#f3ecd9"; x.fillRect(0, 0, 256, 320); x.fillStyle = "#1b2233"; x.font = "bold 34px Georgia"; x.fillText("LOSSES", 58, 48);
     x.strokeStyle = "rgba(27,34,51,0.35)"; x.lineWidth = 2; for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(24, 84 + i * 28); x.lineTo(232, 84 + i * 28); x.stroke(); }
-    x.strokeStyle = "#1b2233"; x.lineWidth = 5; x.lineCap = "round"; for (let i = 0; i < n; i++) { const y = 74 + i * 28, j = Math.min(1, i / 6) * wob; x.beginPath(); x.moveTo(40 + 3 * j, y - 2); x.lineTo(52, y + 8 - 4 * j); x.lineTo(76 + 12 * j, y - 12 + 6 * j); x.stroke(); x.beginPath(); x.moveTo(96, y); x.lineTo(150 + 40 * Math.sin(i * 1.7) * j + 30, y - 2 + 4 * j); x.stroke(); }
+    x.strokeStyle = "#1b2233"; x.lineWidth = 7; x.lineCap = "round"; for (let i = 0; i < n; i++) { const y = 74 + i * 28, j = Math.min(1, i / 6) * wob; x.beginPath(); x.moveTo(40 + 3 * j, y - 2); x.lineTo(52, y + 8 - 4 * j); x.lineTo(76 + 12 * j, y - 12 + 6 * j); x.stroke(); x.beginPath(); x.moveTo(96, y); x.lineTo(150 + 40 * Math.sin(i * 1.7) * j + 30, y - 2 + 4 * j); x.stroke(); }
+    if (h > 0) { const y = 74 + n * 28; x.beginPath(); x.moveTo(40 + 3 * wob, y - 2); x.lineTo(40 + 3 * wob + (12 - 3 * wob) * h, y - 2 + (10 - 4 * wob) * h); x.stroke(); }   // V7b: the broken-off half stroke of the last loss stays on the page
     lgT.needsUpdate = true; };
   { const b = new THREE.Mesh(PR.rbox(0.36, 0.46, 0.03, 0.01), M("#8a5a33", 0.6)); ledger.add(b); const pp = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshStandardMaterial({ map: lgT, roughness: 0.9 })); pp.position.z = 0.017; ledger.add(pp);
     const cl = new THREE.Mesh(PR.rbox(0.14, 0.04, 0.03, 0.01), M("#c9ccd2", 0.3, 0.8)); cl.position.set(0, 0.22, 0.025); ledger.add(cl); }
@@ -337,10 +340,10 @@ export function makeDazzleCast(scene, W) {
         _u = 0, fw = [Math.sin(hd), 0, Math.cos(hd)], rt = [Math.cos(hd), 0, -Math.sin(hd)];
       const lg0 = add3(add3(oPos, fw, 0.42), [rt[0] * 0.1, 1.02, rt[2] * 0.1]), lg = add3(lg0, [0, -0.26 * sinkH, 0]);
       ledger.visible = true; ledger.position.set(...lg); ledger.rotation.set(-0.95 - 0.5 * sinkH, hd, 0, "YXZ");
-      if (n !== lgN) { lgN = n; lgDraw(n, 1); }
+      const hk = f >= T5 ? Math.round(10 * ramp(f, T5 - 1, T5 + 4) ** 0.7) / 10 : 0; if (n !== lgN || hk !== lgH) { lgN = n; lgH = hk; lgDraw(n, 1, hk); }
       const ti = TK.reduce((a, s0, i) => (f >= s0 ? i : a), -1), ph = ti < 0 ? 1 : cl((f - TK[ti]) / TL[ti]), row = f >= T5 ? 5 : Math.max(0, ti);
       const rowP = add3(lg0, [0, 0.13 - 0.045 * row, 0], 1);
-      const ph5 = 0.5 * ramp(f, T5 - 1, T5 + 4) ** 0.7, tip = f >= T5 - 1 ? add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph5 * Math.PI)), [0, 0.03, 0]) :   /* V7: at the last loss the hand runs half a stroke on and stops on the page */ add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph * Math.PI)), [0, 0.03 + 0.04 * (1 - Math.sin(ph * Math.PI)), 0]);
+      const ph5 = 0.5 * ramp(f, T5 - 1, T5 + 4) ** 0.7, tip = f >= T5 - 1 ? add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph5 * Math.PI) + 0.1 * ramp(f, T5 + 6, T5 + 12)), [0, 0.03 + 0.09 * ramp(f, T5 + 6, T5 + 12), 0]) :   /* V7b: then the hand lifts off and the broken half stroke is readable */   /* V7: at the last loss the hand runs half a stroke on and stops on the page */ add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph * Math.PI)), [0, 0.03 + 0.04 * (1 - Math.sin(ph * Math.PI)), 0]);
       pencil.visible = true; pencil.position.set(...add3(tip, [0, 0.16, 0.05]));   // pencil hovers where it stopped
       pencil.rotation.set(0.5, hd, 0.25, "YXZ");
       const hectic = ramp(f, SINK[3], SINK[5]), glance = SINK.slice(0, 4).reduce((a, s0) => Math.max(a, bump(f, s0 - 4, s0 - 2, s0 + 1, s0 + 2)), 0);
@@ -380,7 +383,7 @@ export function makeDazzleCast(scene, W) {
       let oPos, oHeadLook = null, oReach = [], oFaces = emoF([[-60, "angry"], [8, "strain"], [29, "shocked"], [40, "angry", { look: "sideR" }], [HOOKREL, "shocked"], [HOOKREL + 9, "deadpan"], [118, "deadpan"], [RAG.rub0, "determined", { mouth: "teeth" }], [RAG.stroke - 2, "surprised", { noFaceBlink: 1 }], [RAG.stroke + 11, "dazed"],
         [RAG.lift - 22, "deadpan", { noFaceBlink: 1 }], [RAG.hold + 6, "content"], [RAG.pocket + 4, "smug"]]), oLook = null, oArms = ARMX.down(), oHead = null;
       if (grab) { // V2: officer beside the painter (camera side, screen right), pulls the pole end back -> both faces turned to the camera
-        const B = add3(chestP, dP, -0.15); oPos = [cl(pPos[0] + 0.18, RAFT.x0 + 0.5, RAFT.x1 - 0.5), RY, cl(pPos[2] + 0.72, RAFT.z0 + 0.45, RAFT.z1 - 0.3)];   // V7: further to the lens side -> his face clear of the painter's in the hull-side hook oHead = toward(oPos, B);
+        const B = add3(chestP, dP, -0.15); oPos = [cl(pPos[0] + 0.12, RAFT.x0 + 0.5, RAFT.x1 - 0.5), RY, cl(pPos[2] + 1.02, RAFT.z0 + 0.45, RAFT.z1 - 0.28)];   // V7: further to the lens side -> his face clear of the painter's in the hull-side hook oHead = toward(oPos, B);
         // V6: from the fresh black to the painter - eyes first (f1-3), head follows (f4-9); later glances back at the stripe
         const ph = head(P.painter), back = bump(f, 44, 46, 56, 60), eW = ramp(f, 1, 3) * (1 - back), hW = 0.4 * ramp(f, 4, 9) * (1 - 0.7 * bump(f, 46, 50, 56, 62));   // head only half way: face stays to the camera
         oLook = l3(tipP, ph, eW); oHeadLook = l3(tipP, ph, hW);
@@ -477,7 +480,7 @@ export function makeDazzleCast(scene, W) {
         const pull = Math.max(bump(f, BL1[0] - 3, BL1[0], BL1[1] - 3, BL1[1] + 2), bump(f, BL2[0] - 3, BL2[0], BL2[1] - 3, BL2[1] + 2)), knob = [TT.x + 1.45, 1.62 - 0.38 * pull, TT.z + 1.55];
         const bl = W.blinds.userData; bl.knob.position.set(...knob); const top = bl.top, d = [knob[0] - top[0], knob[1] - top[1], knob[2] - top[2]], L = Math.hypot(...d);
         bl.cord.position.set(...top); bl.cord.scale.set(1, L, 1); bl.cord.quaternion.setFromUnitVectors(V(0, 1, 0), V(d[0] / L, d[1] / L, d[2] / L));
-        const hb = [mPos[0] + 0.32, 1.72, mPos[2] - 0.05], pk = ramp(f, BL2[1] + 2, BL2[1] + 10), gr = ramp(f, BL2[1] - 1, BL2[1] + 2);
+        const hb = f >= 411 ? [mPos[0] + 0.3, 1.36, mPos[2] - 0.12] : [mPos[0] + 0.32, 1.72, mPos[2] - 0.05], pk = ramp(f, BL2[1] + 2, BL2[1] + 10), gr = ramp(f, BL2[1] - 1, BL2[1] + 2);   // V7b: in the idea shot the brush is held at face height (in frame), not above her head
         const tl = ramp(f, 424, 431); brushS.set(l3(lieT, add3(hb, diagT(tl)), pk), l3(lieE, add3(hb, diagE(tl)), pk)); brushS.g.visible = true;
         mReach = [{ hand: "handB", target: knob, k: ramp(f, 362, 368) * (1 - gr), stretch: 1.3 }];
         if (gr > 0) mReach = [{ hand: "handB", target: l3(knob, l3(lieM, hb, pk), gr), k: 1, stretch: 1.3 }]; }
@@ -503,7 +506,7 @@ export function makeDazzleCast(scene, W) {
         if (ck > 0) { bt = l3(bt, lTip, ck); be = l3(be, lEnd, ck); }   // brush sinks below the eye line for the check
         const press = bump(f, MW0 - 1, MW0 + 0.5, MW0 + 1.5, MW0 + 4) - (f > MW1 + 1 ? 0.55 * Math.exp(-(f - MW1 - 1) / 2.5) * Math.sin((f - MW1 - 1) * 1.3) : 0);   // V6 Review: bristles splay 2-3 frames on touch, spring back on lift
         brushS.set(bt, be, { press }); const hand = l3(be, bt, 0.25);
-        { const uM = f - MW1 - 1; if (uM < 0 || uM >= 8) threadM.off(); else threadM.set(tipAt(MW1), A3(brushS.bri.getWorldPosition(V())), uM < 3 ? 0.2 + 0.8 * uM / 3 : 1 + (uM - 3) / 4, 0.006); }   // V7: the same thread in miniature (15 s)
+        { const uM = f - MW1 - 1; if (uM < 0 || uM >= 8) threadM.off(); else threadM.set(tipAt(MW1), A3(brushS.bri.getWorldPosition(V())), uM < 3 ? 0.2 + 0.8 * uM / 3 : 1 + (uM - 3) / 4, 0.012); }   // V7: the same thread in miniature (15 s)
         mReach = [{ hand: "handA", target: hand, k: 1, stretch: 1.5 }]; mLook = sw > 0.5 && ck < 0.5 ? st : [TT.x, TT.y + 0.25, TT.z];
         mBody = { leanF: 0.18 * sw * (1 - ck), tilt: 0.28 * bump(f, MW1 + 2, MW1 + 8, MW1 + 22, MW1 + 30) - 0.06 * ms }; }
       else if (f < K.then) { mPos = [TT.x + 1.4, 0, TT.z + 1.85]; mArms = ARMX.down();
@@ -543,7 +546,7 @@ export function makeDazzleCast(scene, W) {
       const eyeK = ramp(f, K.scope + 3, K.scope + 9) * (1 - ramp(f, K.did - 8, K.did)) * (1 - off);
       const nod = bump(f, R(SLOW.btn - 1), R(SLOW.btn + 1), R(SLOW.btn + 3), R(SLOW.btn + 8)) * 0.35 + 0.28 * bump(f, K.imagine + 33, K.imagine + 37, K.imagine + 43, K.imagine + 52);   // V6: ducks as the flap above him opens
       const cw = cam.getWorldPosition(V()), eyeT = [cw.x + 1.8 * dart, cw.y + 0.05, cw.z - 1.8 * dart];   // darts left/right past the lens
-      cheekL.intensity = f >= 706 && f < 740 ? 0.13 : 0;
+      cheekL.intensity = f >= 706 && f < 740 ? 0.45 : 0;
       put(P.captain, t, { pos: cPos, heading: -Math.PI / 2, pull: 0.35 + 0.45 * off, fc: 0.3 + 0.6 * off, arms: ARMX.raise(),
         headLook: f >= 770 && f < 788 ? [UBOAT.x - 3, y0 + 1.62, UBOAT.z - 1.4] : off > 0.5 ? [cw.x, cw.y + 0.05, cw.z] : null, look: f >= 770 && f < 788 ? [UBOAT.x - 3, y0 + 1.62, UBOAT.z - 2.2 + 2.2 * ramp(f, 771, 779)] /* V7 eye insert: pupil follows the ship, then stops */ : off > 0.5 ? eyeT : l3([UBOAT.x + 3, y0 + 1.7, UBOAT.z + 4 + 2.5 * lookSide], [UBOAT.x + 0.5, y0 + 1.68, UBOAT.z], eyeK), body: { nod, leanF: 0.12 + 0.12 * eyeK - 0.1 * off },
         reach: [{ hand: "handB", target: [UBOAT.x + 0.28, y0 + 1.38, UBOAT.z - 0.6], k: 1, stretch: 1.2 }, { hand: "handA", target: l3([UBOAT.x + 0.28, y0 + 1.38, UBOAT.z + 0.6], [UBOAT.x + 1.25, y0 + 1.12, UBOAT.z + 0.85], fireK), k: 1, stretch: 1.4 }],

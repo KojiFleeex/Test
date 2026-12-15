@@ -18,6 +18,7 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 |---|---|---|
 | Melasse/dunkle zähe Flüssigkeit | color #3a2412 / #423a14, emissive #3a220e ×1,0 bzw. #322c0c, roughness .26, KEIN clearcoat, receiveShadow false | Molasses v2/v4 |
 | Eis | MeshPhysical transmission, ior 1,31, Kanten-Rauheitskarte, Blasen opak | Ice |
+| Wasser bei tiefer Kamera gegen die Sonne | roughness ≥ 0,2 im Shot und gespiegelte Sonnenscheibe aus, sonst blitzt ein ausgefressener Glanzpunkt zwischen den Figuren | Dazzle V7b (1,0 s / 39,8 s) |
 | Glas | opacity ≤ .12, envMapIntensity ≤ .25, kein clearcoat; Inhalt kräftig + emissive | Molasses [CM-16] |
 | Gold (Rahmen) | metalness .55 + clearcoat (nicht 1 → spiegelt dunkel) | Big Ben v6 |
 | Metall im Gegenlicht | metalness 0 + leichtes Emissive (sonst schwarz) | Molasses |

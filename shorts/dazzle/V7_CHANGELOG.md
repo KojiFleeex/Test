@@ -52,3 +52,25 @@ die drei Dazzle-Referenzbilder weichen gewollt ab (Ortsfarben, Kabine) und bleib
 - 8,6–11,5 s halber Strich, 16,1 s Miniatur-Faden, 24 s Wangenreflex, 30–31,7 s Kaustik: in Handygröße kaum oder nicht sichtbar.
 - 32,6–33,0 s: Augenscheiben des Kapitäns bei zusammengekniffenen Augen als helle Kreise sichtbar (seit V6b).
 - Ton (U1), Echtzeitfluss inkl. Loop (U3), Handy-Display (U5): ungeprüft.
+
+## V7b · Nacharbeit (Creator: „behalten und noch ausarbeiten / alles was noch fehlt oder nicht gut ist ausbessern“)
+Export `dazzle_v7b_1080.mp4` (25,9 MB, 1253 Frames, 41,77 s), Vergleich `v7/vergleich/dazzle_v7_vs_v7b.mp4` (8 Szenen, V7 links),
+Loop `v7/vergleich/dazzle_v7b_loop_3x.mp4`. Frames V7 gesichert in `out_v7a_full`.
+| Stelle | Änderung | Sichtprüfung |
+|---|---|---|
+| 25,7–26,2 s Augen-Einschub (behalten) | Okular als Gruppe: schwarzer Augenmuschel-Zylinder + zwei Messingringe; Streifenlicht enger (0,17 rad) und stärker (16) | Messingring und Muschel rechts am Auge, Streifen laufen über Lid und Auge, Pupille wandert und stoppt (180×320 lesbar) |
+| 0–3,3 s Hook | Kamera parametrisiert, FOV 80 → 76, näher (−2,65/0,8/−0,3 → 0,5/1,04/−0,42); Offizier +0,12/+1,02 versetzt; Loop-Wischer auf 64,5 % Höhe | Gesichter größer, Zacke ab Frame 0; Köpfe überlappen nur noch beim Ruck um 2,7 s kurz; Wischer deckt den Stiel bei 41,4–41,6 s |
+| 1,0 s + 39,8 s Sonnenglanz | gespiegelte Sonnenscheibe im Hook/Finale aus; Wasser-Rauheit dort 0,08 → 0,2 | Hook: kein Glanzpunkt mehr; Finale: nur noch kleiner weicher Lichtfleck |
+| 13,8–14,5 s Ideen-Shot | Pinsel auf Gesichtshöhe statt über dem Kopf; Atelierwand heller salbeigrün (#b9bfa6) | Pinsel (Borsten + Zwinge) oben links im Bild, kippt in die Schräge |
+| 16,4–18,4 s Draufsicht | Lampenschirm in der Draufsicht ausgeblendet | kein überstrahlter Fleck oben links mehr |
+| 38,7–41,1 s Finale | Blick der Endkamera angehoben (look y 1,64 → 1,8) | weniger Wiese, mehr Hafen/Himmel |
+| 11,1–11,5 s Verlustbuch | Haken dicker (5 → 7 px), abgebrochener halber Strich bleibt auf der Seite, Hand hebt danach ab | halber Strich in Zeile 6 bei 11,4 s als kurzer Strich sichtbar (klein) |
+| 24 s Wangenreflex / 30–31,7 s Kaustik / 16,1 s Faden | Reflex 0,13 → 0,45, Kaustik 70 → 160, Miniatur-Faden-Radius 0,006 → 0,012 | Wange sichtbar wärmer; Kaustik als helle Wellenlinien am Rumpf; Faden weiterhin kaum sichtbar (Pinsel liegt fast am Modell) |
+| 32,6–33,0 s Kapitänsaugen | `stick3d`: ganz geschlossenes Auge = nur Lidstrich (keine Lidscheibe); halbe Lider in Dazzle als eigenes Material 12 % dunkler | geschlossene Augen ohne Kreise; Einzelbild 32,70 s zeigt halbe Lider jetzt als dunklere Lider statt heller Scheiben |
+Regress: andere Folgen unverändert; die drei Dazzle-Referenzen weichen gewollt ab (nicht übernommen, bleiben auf V6b bis zur Freigabe).
+
+### Offen nach V7b (ehrlich)
+- 16,1 s Miniatur-Faden: in Handygröße weiterhin kaum sichtbar.
+- 32,70 s: halbe Lider des Kapitäns bleiben für ein Einzelbild als dunklere Scheiben erkennbar.
+- 11,4 s halber Strich: sichtbar, aber klein.
+- Ton (U1), Echtzeitfluss inkl. Loop (U3), Handy-Display (U5): ungeprüft.
