@@ -14,6 +14,7 @@ const wrapA = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI
 const INKM = new THREE.MeshBasicMaterial({ color: "#121010", side: THREE.BackSide });
 const M = (c, r = 0.6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
 const TY = BOARD.tableY;
+const sm01 = (t) => t * t * (3 - 2 * t);
 // V3 (ChatGPT V2 review: "Kleidung einfarbig"): fine woven-cloth bump shared by coats, sleeves and hats (reads in close-ups only)
 const WEAVE = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.fillStyle = "rgb(128,128,128)"; x.fillRect(0, 0, 128, 128);
   for (let i = 0; i < 128; i += 4) { x.fillStyle = "rgba(170,170,170,0.7)"; x.fillRect(0, i, 128, 1.5); x.fillStyle = "rgba(90,90,90,0.6)"; x.fillRect(i + 2, 0, 1.2, 128); }
@@ -276,7 +277,7 @@ export function makeDazzleCast(scene, W) {
       const jit = f < HOOKREL ? 0.02 * Math.sin(t * 31) : 0;   // tug of war tremble
       const jerk = bump(f, 26, 29, 32, 40), rel = bump(f, HOOKREL, HOOKREL + 3, HOOKREL + 7, HOOKREL + 16);   // V2: brush jerks on at 1,0 s; release + spring apart
       brushP.set(tipP, add3(chestP, dP, -0.25));
-      put(P.painter, t, { pos: pPos, heading: toward(pPos, tipP), pull: f < 99 ? 0.62 : 0.35, arms: ARMX.raise(), body: { leanF: f < HOOKREL ? -0.26 * ramp(f, -12, 12) + jit + 0.3 * jerk : 0.12 + 0.3 * rel },
+      put(P.painter, t, { pos: pPos, heading: toward(pPos, tipP), pull: f < 99 ? 0.62 : 0.35, arms: ARMX.raise(), body: { leanF: f < HOOKREL ? 0.4 * ramp(f, -12, 6) + jit + 0.25 * jerk : 0.12 + 0.3 * rel },   // V4: painter pushes INTO the hull
         faces: emoF([[-60, "determined"], [5, "strain"], [95, "determined"], [135, "proud"]]), look: tipP,
         reach: [{ hand: "handA", target: add3(chestP, dP, 0.25 + jit), k: 1 }, { hand: "handB", target: add3(chestP, dP, 0.6 + jit), k: 1 }] }, cam);
       P.painter.object.position.y += 0.06 * rel;
@@ -301,7 +302,7 @@ export function makeDazzleCast(scene, W) {
         oReach = [{ hand: "handA", target: add3(rp, [0.18, -0.12, 0.05]), k: 1, stretch: 1.4 }]; oArms = ARMX.down(); oLook = rp; }
       const dp = bump(f, RAG.lift - 13, RAG.lift - 10, RAG.lift - 2, RAG.lift + 2);   // V3 (ChatGPT V2): slow head turn to the lens, deadpan pause
       if (dp > 0.01) { const cw = cam.getWorldPosition(V()); oLook = l3(oLook || [oPos[0], 1.5, -2], [cw.x, cw.y, cw.z], dp); }
-      put(P.officer, t, { pos: oPos, heading: oHead, pull: (f < 99 ? 0.62 : 0.3) + 0.4 * dp, fc: 0.35 + 0.5 * dp, arms: oArms, faces: oFaces, look: oLook, reach: oReach, body: grab ? { leanF: -0.3 - 0.2 * jerk } : { leanF: -0.45 * rel } }, cam);
+      put(P.officer, t, { pos: oPos, heading: oHead, pull: (f < 99 ? 0.62 : 0.3) + 0.4 * dp, fc: 0.35 + 0.5 * dp, arms: oArms, faces: oFaces, look: oLook, reach: oReach, body: grab ? { leanF: -0.8 - 0.2 * jerk } : { leanF: -0.45 * rel } }, cam);   // V4: officer hauls back -> two opposite silhouettes
       if (rel > 0) P.officer.object.position.y += 0.07 * rel;
       // Malerin: second, double-wide brush from the right; quick bow strokes; the stroke over the rag
       let tipM; if (f >= RAG.stroke - 6 && f < RAG.stroke + 14) tipM = l3(sideP([0.6, 0.62], 0.18), sideP([0.49, 0.24], 0.18), ramp(f, RAG.stroke - 2, RAG.stroke + 8));
@@ -321,13 +322,21 @@ export function makeDazzleCast(scene, W) {
     const Wk = P.wilkinson, Ma = P.malerin, T0 = [TT.x, TT.y, TT.z];
     if (studioOn && f < K.imagine + 4) {
       // model: lifted by Wilkinson, slid in front of the light then the dark half of the card, taken by the Malerin back to the disc
-      const cardZ = TT.z - 1.15, light = [TT.x - 0.85, TT.y + 0.32, cardZ], dark = [TT.x + 1.25, TT.y + 0.32, cardZ], home = [TT.x, TT.y, TT.z];
-      const mW = f < 352 ? home : f < 362 ? l3(home, light, ramp(f, 352, 362)) : f < 396 ? light : f < 412 ? l3(light, dark, ramp(f, 396, 412)) : f < 430 ? dark : f < 446 ? l3(dark, l3(home, [0, 0, 0], 0), ramp(f, 430, 446)) : home;
-      const lifted = f >= 352 && f < 446; W.model.group.position.copy(W.disc.worldToLocal(V(mW[0], mW[1] + (lifted ? 0.06 : 0), mW[2]))); W.model.group.rotation.set(0, 0, 0);
+      // V4 (ChatGPT V3): Wilkinson sets the grey model in front of the grey backdrop (it "hides"), the Malerin pulls the light blind
+      // down (model pops), he shoves it around in a panic, she pulls the dark blind (pops again), his arms drop, she already holds the brush
+      const front = [TT.x + 0.2, TT.y + 0.3, TT.z - 1.08], home = [TT.x, TT.y, TT.z], wig = bump(f, 382, 385, 396, 400) * (0.32 * Math.sin((f - 382) * 0.75));
+      const BL1 = [371, 379], BL2 = [397, 405];
+      const mW = f < 350 ? home : f < 360 ? l3(home, front, ramp(f, 350, 360)) : f < 430 ? add3(front, [wig, 0.05 * Math.abs(wig), 0]) : f < 446 ? l3(front, home, ramp(f, 430, 446)) : home;
+      const lifted = f >= 350 && f < 446; W.model.group.position.copy(W.disc.worldToLocal(V(mW[0], mW[1] + (lifted ? 0.06 : 0), mW[2]))); W.model.group.rotation.set(0, 0, 0);
       const grip = [mW[0] - 0.05, mW[1] + 0.55, mW[2] + 0.05];
+      { const bl = W.blinds.userData, kL = f < 436 ? sm01(ramp(f, BL1[0], BL1[1])) : 0, kD = f < 436 ? sm01(ramp(f, BL2[0], BL2[1])) : 0;
+        bl.light.scale.y = Math.max(1e-3, kL); bl.light.visible = kL > 0.002; bl.dark.scale.y = Math.max(1e-3, kD); bl.dark.visible = kD > 0.002; }
       // Wilkinson
       let wPos = [TT.x - 1.7, 0, TT.z + 1.85], wHd = toward(wPos, T0), wReach = [], wArms = ARMX.down(), wLook = T0, wBody = {}, wAct = "idle";
-      if (f < 430) { if (f >= 346) wReach = [{ hand: "handA", target: grip, k: ramp(f, 346, 354) * (1 - ramp(f, 428, 436)), stretch: 1.4 }]; wLook = mW; }
+      if (f < 430) { wPos = [TT.x - 0.8, 0, TT.z + 1.05]; wHd = toward(wPos, [TT.x + 0.5, 0, TT.z + 3.2]);   // 3/4 to camera: faces readable
+        const drop = ramp(f, 408, 416);   // arms drop after the second blind
+        if (f >= 346) wReach = [{ hand: "handA", target: grip, k: ramp(f, 346, 354) * (1 - drop), stretch: 1.6 }, { hand: "handB", target: add3(grip, [-0.25, -0.05, 0.1]), k: bump(f, 380, 383, 397, 402), stretch: 1.6 }];
+        wLook = f > 364 && f < 371 ? [cam.position.x, cam.position.y, cam.position.z] : mW; wBody = { leanF: 0.15 * bump(f, 380, 384, 398, 404) - 0.22 * drop }; }
       else if (f < K.spun) { wArms = ARMX.behind(); wLook = sideP0(W.model); }
       else if (f < K.then) { // reaches for the spinning disc, gets his hand pushed away
         const rim = [TT.x - 1.0, TT.y + 0.12, TT.z + 1.1], k = bump(f, SPIN.flick + 8, SPIN.flick + 14, SPIN.flick + 24, SPIN.flick + 30);
@@ -337,12 +346,18 @@ export function makeDazzleCast(scene, W) {
       else { wPos = [TT.x - 0.72, 0, 36.6]; wHd = toward(wPos, [TT.x - 3, 1, 40]); const gl = bump(f, K.looking + 4, K.looking + 7, K.looking + 14, K.looking + 17);   // V2: closer, hand in frame, glance at her
         wLook = gl > 0.5 ? head(Ma) : [TT.x - 6, 1.4, 36]; wReach = [{ hand: "handA", target: [wPos[0] - 0.5, 1.5, wPos[2] + 0.55], k: ramp(f, K.what + 2, K.what + 7), stretch: 0.6 }]; }
       put(Wk, t, { pos: wPos, heading: wHd, pull: 0.3, arms: wArms, look: wLook, body: wBody, action: wAct, reach: wReach,
-        faces: emoF([[300, "determined"], [K.artist + 6, "curious"], [K.hide2 - 6, "worried"], [K.sea + 2, "surprised"], [K.team, "curious"], [SPIN.flick + 6, "nervous"], [SPIN.flick + 26, "surprised"],
+        faces: emoF([[300, "determined"], [361, "smug"], [377, "surprised"], [383, "nervous"], [402, "surprised"], [409, "deadpan"], [K.team, "curious"], [SPIN.flick + 6, "nervous"], [SPIN.flick + 26, "surprised"],
           [K.then + 6, "curious", { eyes: "half" }], [K.submarine, "smug"], [K.what + 2, "cocky"], [K.looking + 4, "worried"]]) }, cam);
       // Malerin
       let mPos = [TT.x + 2.0, 0, TT.z + 1.85], mHd = toward(mPos, T0), mReach = [], mArms = ARMX.crossed(), mLook = T0, mBody = {};
-      if (f < 420) { mLook = mW; }
-      else if (f < 446) { mPos = l3(mPos, [TT.x + 1.5, 0, TT.z + 1.85], ramp(f, 418, 426)); mReach = [{ hand: "handA", target: grip, k: ramp(f, 422, 430), stretch: 1.4 }]; mArms = ARMX.down(); mLook = mW; }
+      if (f < 420) { mPos = [TT.x + 1.0, 0, TT.z + 1.1]; mHd = toward(mPos, [TT.x - 0.4, 0, TT.z + 3.2]); mArms = ARMX.down(); mLook = f > 365 && f < 371 ? head(Wk) : mW;
+        const pull = Math.max(bump(f, BL1[0] - 3, BL1[0], BL1[1] - 3, BL1[1] + 2), bump(f, BL2[0] - 3, BL2[0], BL2[1] - 3, BL2[1] + 2)), knob = [TT.x + 1.5, 1.62 - 0.38 * pull, TT.z + 0.5];
+        const bl = W.blinds.userData; bl.knob.position.set(...knob); const top = bl.top, d = [knob[0] - top[0], knob[1] - top[1], knob[2] - top[2]], L = Math.hypot(...d);
+        bl.cord.position.set(...top); bl.cord.scale.set(1, L, 1); bl.cord.quaternion.setFromUnitVectors(V(0, 1, 0), V(d[0] / L, d[1] / L, d[2] / L));
+        mReach = [{ hand: "handB", target: knob, k: ramp(f, 362, 368) * (1 - ramp(f, 406, 410)), stretch: 1.3 }];
+        if (f >= 408) { const hb = [mPos[0] + 0.32, 1.72, mPos[2] - 0.05], up = ramp(f, 408, 414); brushS.set(add3(hb, [0.06, 0.45, 0.02]), add3(hb, [-0.02, -0.18, 0])); brushS.g.visible = up > 0.05;
+          mReach = [{ hand: "handB", target: hb, k: up, stretch: 1 }]; } }
+      else if (f < 446) { mPos = l3([TT.x + 1.0, 0, TT.z + 1.1], [TT.x + 1.5, 0, TT.z + 1.85], ramp(f, 418, 426)); mReach = [{ hand: "handA", target: grip, k: ramp(f, 422, 430), stretch: 1.4 }]; mArms = ARMX.down(); mLook = mW; }
       else if (f < K.spun) { mPos = [TT.x + 1.4, 0, TT.z + 1.85]; mHd = toward(mPos, T0); mArms = ARMX.down();   // paints the model: small brush on the current field front
         const wi = MODEL_WIN.findIndex(([a, b]) => f < b + 2), i = wi < 0 ? FIELDS.length - 1 : wi, [a, b] = MODEL_WIN[i], uv = W.mmask.front(i, ramp(f, a, b));
         const tip = A3(W.model.sidePoint(uv[0], uv[1], V(), 0.02)); brushS.set(tip, add3(tip, nrm3([0.6, 0.55, 0.6]), 0.5)); mReach = [{ hand: "handA", target: add3(tip, nrm3([0.6, 0.55, 0.6]), 0.42), k: 1, stretch: 1.5 }]; mLook = tip; mBody = { leanF: 0.2 }; }
@@ -357,7 +372,7 @@ export function makeDazzleCast(scene, W) {
         mLook = gl > 0.5 ? head(Wk) : [TT.x + 6, 1.4, 36]; mArms = ARMX.down();
         mReach = [{ hand: "handB", target: [mPos[0] + 0.5, 1.5, mPos[2] + 0.55], k: ramp(f, K.looking + 1, K.looking + 6), stretch: 0.6 }]; }
       put(Ma, t, { pos: mPos, heading: mHd, pull: 0.35, arms: mArms, look: mLook, body: mBody, reach: mReach,
-        faces: emoF([[300, "smug"], [420, "determined"], [446, "curious"], [K.models, "proud"], [SPIN.flick - 4, "cocky"], [SPIN.flick + 22, "determined"], [SPIN.flick + 38, "smug"], [K.then, "deadpan"],
+        faces: emoF([[300, "curious"], [364, "smug"], [379, "smug"], [384, "deadpan"], [404, "smug"], [412, "happy"], [420, "determined"], [446, "curious"], [K.models, "proud"], [SPIN.flick - 4, "cocky"], [SPIN.flick + 22, "determined"], [SPIN.flick + 38, "smug"], [K.then, "deadpan"],
           [K.looking + 2, "smug", { brow: [0.5, -0.3] }]]) }, cam);
     } else W.model.group.position.set(0, 0, 0);
     // notebook beat: pencil over the empty box, no tick, pencil down
@@ -376,7 +391,7 @@ export function makeDazzleCast(scene, W) {
       const cPos = [UBOAT.x + 0.98, CABIN.y0, UBOAT.z], y0 = CABIN.y0;
       const lookSide = f >= K.course - 10 && f < K.aim ? Math.sin((f - K.course + 10) / 9) : 0;
       // V3 close-up: he leans back from the eyepiece, eyes dart left/right (thinking), narrow on "guesses", slams the button on "fires"
-      const off = ramp(f, K.heading + 2, K.heading + 7) * (1 - ramp(f, R(SLOW.btn + 12), R(SLOW.btn + 20))), dart = f >= K.heading + 4 && f < K.guesses ? Math.sign(Math.sin((f - K.heading) / 2.4)) * (1 - ramp(f, K.guesses - 3, K.guesses)) : 0;
+      const off = ramp(f, K.heading - 8, K.heading - 3) * (1 - ramp(f, R(SLOW.btn + 12), R(SLOW.btn + 20))), dart = f >= K.heading - 4 && f < K.guesses ? Math.sign(Math.sin((f - K.heading) / 2.4)) * (1 - ramp(f, K.guesses - 3, K.guesses)) : 0;
       const fireK = bump(f, R(SLOW.btn - 3), R(SLOW.btn + 1), R(SLOW.btn + 7), R(SLOW.btn + 14));
       const eyeK = ramp(f, K.scope + 3, K.scope + 9) * (1 - ramp(f, K.did - 8, K.did)) * (1 - off);
       const nod = bump(f, R(SLOW.btn - 1), R(SLOW.btn + 1), R(SLOW.btn + 3), R(SLOW.btn + 8)) * 0.35;
@@ -384,7 +399,7 @@ export function makeDazzleCast(scene, W) {
       put(P.captain, t, { pos: cPos, heading: -Math.PI / 2, pull: 0.35 + 0.45 * off, fc: 0.3 + 0.6 * off, arms: ARMX.raise(),
         look: off > 0.5 ? eyeT : l3([UBOAT.x + 3, y0 + 1.7, UBOAT.z + 4 + 2.5 * lookSide], [UBOAT.x + 0.5, y0 + 1.68, UBOAT.z], eyeK), body: { nod, leanF: 0.12 + 0.12 * eyeK - 0.1 * off },
         reach: [{ hand: "handB", target: [UBOAT.x + 0.28, y0 + 1.38, UBOAT.z - 0.6], k: 1, stretch: 1.2 }, { hand: "handA", target: l3([UBOAT.x + 0.28, y0 + 1.38, UBOAT.z + 0.6], [UBOAT.x + 1.25, y0 + 1.12, UBOAT.z + 0.85], fireK), k: 1, stretch: 1.4 }],
-        faces: emoF([[K.imagine, "determined"], [K.captain + 6, "dazed"], [K.eye, "determined"], [K.course - 8, "worried"], [K.aim, "determined"], [K.heading + 3, "nervous"],
+        faces: emoF([[K.imagine, "determined"], [K.captain + 6, "dazed"], [K.eye, "determined"], [K.course - 8, "worried"], [K.aim, "determined"], [K.heading - 6, "nervous"],
           [K.guesses + 1, "determined", { eyes: "half", brow: [0.6, 0.15] }], [R(SLOW.cap0 + 3), "determined", { eyes: "half", brow: [0.75, -0.1] }], [R(SLOW.btn - 1), "wince"], [R(SLOW.btn + 10), "shocked"], [R(K.did), "deadpan"]]) }, cam);
       // cap slides over the eyes on "captain", pushed back up on "eye"
       const hat = P.captain.costume.hat?.g; if (hat) { const k = ramp(f, 711, 715) * (1 - ramp(f, K.scope - 2, K.scope + 4)); hat.position.y = -0.17 * k; hat.rotation.x = 0.35 * k; }
@@ -414,7 +429,7 @@ export function makeDazzleCast(scene, W) {
       // officer's cap floats up in the slow motion, drops back when real time returns (small bounce)
       const oh = P.officer.costume.hat?.g; if (oh) { const up = slowOn ? ramp(f, T0 + 1.5, T0 + 7) * (1 - ramp(f, B0, B0 + 4)) : 0, bounce = slowOn ? bump(f, B0 + 4, B0 + 5, B0 + 6, B0 + 8) : 0;
         oh.position.y = 0.34 * up + 0.04 * bounce; oh.rotation.set(-0.5 * up, 0, 0.35 * up); }
-      const sPos = l3(sPos0, [oPos[0] + 0.55, oPos[1], oPos[2] - 0.5], cling);   // behind his shoulder, peeking out
+      const sPos = l3(sPos0, [oPos[0] - 0.5, oPos[1], oPos[2] - 0.58], cling);   // V4: beside him (left in the crane shot), grabbing his arm - no overlap
       const oc = head(P.officer);
       put(P.sailor, t, { pos: sPos, heading: toward(sPos, water), pull: 0.6, fc: 0.5, action: "idle", look: cling > 0.6 ? water : water, life: slowOn ? 0.5 * (1 - freeze) : 0.5,
         arms: cling > 0.3 ? ARMX.raise() : ARMX.down(), body: { leanF: 0.1 + 0.2 * cling },

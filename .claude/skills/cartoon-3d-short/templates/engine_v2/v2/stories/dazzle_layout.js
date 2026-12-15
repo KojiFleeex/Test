@@ -82,11 +82,18 @@ export const FIRE = K.fires + 3, WAKE = [K.torpedo - 4, K.stern + 14];
 // V3 SLOW MOTION (ChatGPT V2 review + Creator idea): animated in the scene, not a slowed video. sceneF(f) = scene time in frames:
 // rate 1 -> 0.22 on the captain's close-up (sweat drop lets go), real time on the button hit ("fires"), 0.2 while the torpedo
 // passes the stern (spray hangs in the sun), back to 1 before the cut to the desk. Hard cut at SLOW.end resets to real time.
-export const SLOW = { cap0: K.guesses + 3, cap1: K.guesses + 11, btn: K.fires, ship: K.fires + 10, back0: K.stern - 9, back1: K.stern - 1, end: K.did + 1 };
-const rateAt = (f) => f < SLOW.cap0 ? 1 : f < SLOW.cap1 ? 1 - 0.78 * sm((f - SLOW.cap0) / (SLOW.cap1 - SLOW.cap0)) : f < SLOW.btn ? 0.22 : f < SLOW.ship ? 1
-  : f < SLOW.back0 ? 0.2 : f < SLOW.back1 ? 0.2 + 0.8 * sm((f - SLOW.back0) / (SLOW.back1 - SLOW.back0)) : 1;
+// V4 (ChatGPT V3 review + Creator: "camera follows the torpedo, it almost hits the crew"): one continuous chase shot after the
+// button: real speed first (torpedo races, camera skims the water), strong slow-down (dec0..dec1) while it slips under the stern
+// right below the two at the rail, rate 0.2 hold, back to real speed (back0..back1) as the cap drops, hard cut at end.
+export const SLOW = { cap0: K.guesses + 3, cap1: K.guesses + 11, btn: K.fires, ship: K.fires + 8, dec0: K.fires + 14, dec1: K.fires + 26, back0: K.stern - 12, back1: K.stern - 3, end: K.did + 1 };
+const rateAt = (f) => f < SLOW.cap0 ? 1 : f < SLOW.cap1 ? 1 - 0.78 * sm((f - SLOW.cap0) / (SLOW.cap1 - SLOW.cap0)) : f < SLOW.btn ? 0.22 : f < SLOW.dec0 ? 1
+  : f < SLOW.dec1 ? 1 - 0.82 * sm((f - SLOW.dec0) / (SLOW.dec1 - SLOW.dec0)) : f < SLOW.back0 ? 0.18 : f < SLOW.back1 ? 0.18 + 0.82 * sm((f - SLOW.back0) / (SLOW.back1 - SLOW.back0)) : 1;
 const SFT = (() => { const a = [SLOW.cap0]; for (let f = SLOW.cap0; f < SLOW.end; f++) a.push(a[a.length - 1] + rateAt(f + 0.5)); return a; })();
 export function sceneF(f) { if (f < SLOW.cap0 || f >= SLOW.end) return f; const i = Math.floor(f - SLOW.cap0), u = f - SLOW.cap0 - i; return SFT[i] + (SFT[i + 1] - SFT[i]) * u; }
+// torpedo track (scene frames): runs -z just aft of the stern; it passes under the crew's rail (z = LANE_Z + 1.5) at TORP.tc
+export const TORP = { v: 0.62, tc: 0, zc: LANE_Z + 1.5, dx: -0.7 };
+TORP.tc = sceneF(K.fires + 34);
+export const torpZ = (sf) => TORP.zc - TORP.v * (sf - TORP.tc);
 export const FLAPK = (f) => ramp(f, K.imagine + 31, K.captain + 24) * (1 - ramp(f, END - 40, END - 10));   // plinth flap 0 closed .. 1 open
 export function spinAngle(f) {   // turntable angle (rad): flick, decaying spin, settles exactly at 0 (bow +x) before "would"
   if (f < SPIN.flick) return 0;

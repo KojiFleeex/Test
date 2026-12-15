@@ -621,3 +621,17 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - Kamera-Orbit um ein Gesicht: Kopf dreht mit `heading` weg → statt Orbit die Blickrichtung (`look`) auf die Kamera ziehen + `fc`/`pull` hoch.
 - Rumpf-Material: Rauheit als eigene Canvas pro Malframe neu (frische Felder dunkler = glänzend, klingt über 120 Frames ab), Bump statisch.
 - `sound.py` K-Regex muss `strict({...}, "K")` der generierten Keys-Datei verstehen ([CM-17]-Wrapper).
+
+## Dazzle V4 (2026-12-15) – technische Details
+- `dazzle_layout.js`: `SLOW` neu (cap0/cap1 Kapitän, btn, ship, dec0/dec1 Abbremsen, back0/back1 Rückkehr, end), `rateAt` mit zwei
+  Senken (0,22 Kapitän, 0,18 Torpedo). `TORP.tc = sceneF(K.fires + 34)`, `torpZ(sf)` linear in Szenenzeit; Welt, Kamera und Tropfen
+  (`fb` = Geburtsframe aus der Bahn) lesen dieselbe Funktion. Kein Keyframe-Torpedo mehr.
+- `stories/dazzle.js slowCam`: drei Phasen über `hold = sm(dec0-4, dec1+2)` und `k = sm(CR0, CR1)`; Kran mit Sinus-Bogen gegen
+  Durchfahren der Bordwand. CUTS: 958/999/1022 raus, HULL1 = K.heading-5 (948), SLOW.btn, SLOW.ship. FOC-Einträge mit Funktion `(f) => torpAt(f)`.
+- `captions.py`: MarginV pro Ereignis (`0,0,{mv}`) statt nur über den Stil; im Fenster 997–1045 `H*0.55`.
+- Atelier: `W.blinds` (Gruppe mit `light`/`dark`-Pivot, Skalierung y 0→1 = Rollo fährt herunter, Zugschnur als skalierter Zylinder zum Knauf).
+  Figuren mit `heading` auf einen Punkt zwischen Modell und Kamera (3/4) – vorher Rücken zur Kamera.
+- Wasser: Fragment-Einschub nach `normal_fragment_maps` (läuft vor `planarMaterial`, das `normal` für die Spiegelung nutzt).
+  `diffuseColor`/`roughnessFactor` dort noch änderbar (vor den Lichtern). `vWp = position.xz` reicht, die Ebene liegt in Weltkoordinaten.
+- Gras: Ablehnungs-Sampling mit Büschel-Rauschen und Abstand zur Endkamera, `tufts.count = placed`.
+- Vorschau-Mux mit verschobenen Untertiteln: Skript `prev.py` (Scratchpad) verschiebt die ASS-Zeiten um t0.

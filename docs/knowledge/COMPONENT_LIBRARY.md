@@ -46,6 +46,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind); 2. Vorkommen Dazzle V3 `sceneF`/`SLOW` (Tabelle aus Raten, Welt+Figuren in Szenenzeit, Kamera echt) | molasses.js, dazzle_layout.js | eigener Helfer `timewarp.js` (rates → table, inverse) | wiederverwendbar, jetzt zweimal gebaut |
 | Zebra-Streifen-Shader (`zebraMat`, `zStripe`, Vertex-Attribute `zs`/`zw`) + Galopp `gallop(t, ph, k, hz)` | dazzleworld.js | `fx.js`/Tier-Modul | jedes gestreifte/gemusterte Tier ohne UV-Naht |
 | Rumpf-Material V3: Plattenstöße versetzt, Nietreihen, Dellen (bumpMap), Rauheitskarte mit nassem Glanz frischer Felder, Pinselspuren in Strichrichtung | dazzleworld.js `paintMask` | `materials.js` `hullPlates` | ChatGPT V2: „flach, ohne Textur“ – allgemein für Metallrümpfe |
+| Wasser V4: Dünung (Vertex) + Pixel-Riffel in 2 Größen biegen die Normale (Spiegelung bricht über `planarMaterial` distort), tief/flach-Flecken, Schaum an der Rumpf-Wasserlinie (Rechteck-SDF) und um ein Objekt (`uTorp`), Schalter `uWQ` für Vorher/Nachher | dazzleworld.js `buildWater` | `fx.js`/`water.js` | jedes Wasser im Diorama (ChatGPT V3: „getönte Glasplatte“) |
 | gemalte Himmelskulisse (Zylinder BackSide) | molasses.js | `tabletop.js` Option | Tiefe in Straßen-Shots |
 
 - Copper `copperfx.js` FX.bolt: Bolzen-Beweis mit intaktem Nachbarn (`userData.intact`, `intactLocal`), ganzer Bolzen gleitet entlang der

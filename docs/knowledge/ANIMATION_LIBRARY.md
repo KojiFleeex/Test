@@ -95,6 +95,12 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
   (InstancedMesh, klein, halbtransparent; große opake Kugeln lasen sich als weiße Bälle). Ton dazu: Musik raus, Herzschlag,
   Effekte mit Rate 0,5 + Tiefpass, nach der Zeitlupe der Platscher ungefiltert. Zweite Zeit-Remap nach Molasses `SF/WF` →
   COMPONENT_LIBRARY OFFEN. Status: gebaut, extern ungeprüft.
+- **Verfolgungs-Zeitlupe** (Dazzle V4, 33,3–35,5 s, Creator: „die Kamera soll dem Torpedo folgen“): EINE durchgehende Fahrt statt
+  zwei Schnitte. Objektbahn als Funktion der Szenenzeit (`torpZ(sceneF(f))`), Kamera liest dieselbe Funktion → bleibt beim Objekt,
+  egal wie die Rate wechselt. Ablauf: Echtzeit dicht über dem Wasser hinter dem Objekt (Kamerawackeln) → Rate 0,18 genau beim
+  Beinahe-Treffer, Kamera hält an und lässt das Objekt vorbeiziehen (Ziel + Gefahr in einem Bild) → Kran zu den Gesichtern →
+  Echtzeit + Reaktion → harter Schnitt. Fokus wandert per FOC-Eintrag Objekt → Gesichter, Untertitel in dieser Zeit nach oben.
+  Status: gebaut, extern ungeprüft.
 - **Gestreiftes Tier ohne Textur-Naht** (Dazzle V3 Zebras): Streifen per Shader aus Vertex-Attributen `zs` (Streifenkoordinate) und
   `zw` (Breite), im Ruhezustand gesetzt (`zStripe`), fract/smoothstep mit fwidth-Antialiasing; Galopp über Fußfolge
   `OFF=[0.38,0.5,0,0.12]` + Körper-Bob/Nick. Status: gebaut, extern ungeprüft.

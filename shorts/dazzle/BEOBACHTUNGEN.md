@@ -108,3 +108,16 @@ Status: belegt
 - V3 33,43-34,03 s F1003-F1021: Zeitlupe flach über dem Wasser: Torpedo kommt aus der Tiefe auf die Linse zu, weiße Spur, hängende kleine Tropfen; Heck links, Figuren klein oben
 - V3 34,17-34,67 s F1025-F1040: Schnitt auf beide an der Reling, groß (~70 % Bildhöhe): erschrockene Gesichter, Wassertropfen hängen um die Köpfe, Offiziersmütze schwebt über dem Kopf, Matrose klammert sich hinter ihm
 - V3 35,30-35,43 s F1059-F1063: Mütze wieder auf dem Kopf, beide erstarrt (starrer Blick); Matrose halb hinter dem Offizier verdeckt
+
+## V4 (2026-12-15, `dazzle_v4_1080.mp4`, Bögen `qa/dense/*` neu)
+- S01_hook 00,1 s / 01,1 s (pk_hk2): Maler lehnt deutlich in den Rumpf, der Offizier hängt mit gestrecktem Körper nach hinten am Stiel; zwei gegensätzliche Silhouetten statt zweier steifer Figuren mit waagrechten Armen.
+- S04_atelier 11,73 s: graues Modell vor grauem Hintergrund, Wilkinson links, Malerin rechts, beide 3/4 zur Kamera mit lesbaren Gesichtern; 12,40 s Wilkinson grinst (smug).
+- S04_atelier 12,57–13,23 s: weißes Rollo unten, Modell steht als dunklere graue Silhouette davor (Kontrast mäßig, aber lesbar); Wilkinson schiebt mit beiden Händen.
+- S04_atelier 13,57–14,07 s: dunkles Rollo unten, Modell hell davor (deutlich), Wilkinsons Arme fallen, Malerin hält rechts oben den türkisen Pinsel; 14,23–14,57 s beide gehen aus dem Bild (leere Übergangsbilder vor dem Schnitt).
+- S12_kapitaen_nah 31,73 s: Schnitt auf den Kapitän 0,3 s früher, erstes Bild zufällig mit geschlossenen Augen (Blinzeln am Schnitt, klein); 31,83–32,43 s Augen springen, Schweißtropfen rechts, 32,63 s Gesicht friert ein.
+- S13 33,33–33,63 s: Kamera dicht über dem Wasser hinter dem Torpedo, Heck rechts, Crew oben klein; Riffel und Schaumkante an der Wasserlinie sichtbar; Untertitel wechselt ab 33,33 s auf den Rumpf (vorher unten in der Torpedobahn, behoben durch Aufteilen am Schnitt).
+- S13 33,83–34,43 s: Zeitlupe, Kamera steht, der Torpedo zieht unten links unter dem Heck durch, Crew oben auf der Reling im selben Bild, Untertitel „torpedo/slides“ mittig auf dem Rumpf, unten frei.
+- S13 34,47–34,77 s: Kranfahrt die Bordwand hoch, F1037→F1043 schnelle Annäherung an die Reling (Kamera-Verdacht Geschwindigkeit 34,80 s = Ende der Kranfahrt, kein Sprung im Bild).
+- S13 34,77–35,40 s: beide Figuren nebeneinander ohne Überlappung (Matrose links, Offizier rechts), Offiziersmütze schwebt über dem Kopf (34,77 s) und sitzt bei 35,03 s wieder; Blinzeln 34,97–35,07 s, dann starrer Blick bis zum Schnitt.
+- S16_ende 40,4 s: Wiese vorn gemäht, Grasbüschel weich unscharf, Figuren scharf; im V3-Bild füllten große Büschel das untere Drittel.
+- Wasser (qa/v4_wasser_vorher_nachher.jpg, 24,8–34,1 s): Spiegelung gebrochen, wandernde Glanzlinien, Schaum am Rumpf; im Periskop kaum Unterschied (kleine Fläche).

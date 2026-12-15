@@ -147,22 +147,23 @@ for j, f in enumerate(range(830, 896, 5)): sm("base", f, -27 + 3 * np.sin(j * .3
 for j, f in enumerate(range(868, 896, 3)): sm("base", f, -23 + 2 * np.sin(j), -.8 + 1.6 * (j / 9), k=(j + 3) % 6, rt=1.15)
 sm("wh", 880, -24, wide=True, k=2)
 # --- V3 match cut zebra stripes -> hull stripes (897): one brush swish, then the sea under the hull glide
-sm("wh", 896, -19, wide=True, k=4); sm("scrape", 898, -23, .2, k=1); bed("waves", 897, 958, -31, k=1)
+sm("wh", 896, -19, wide=True, k=4); sm("scrape", 898, -23, .2, k=1); bed("waves", 897, 948, -31, k=1)
 # --- V3 captain close-up: tick on "guesses", heartbeat (synth, lub-dub), the sweat drop lands, BUTTON (clack + boom)
 sm("tick", K["guesses"] + 3, -18, 0, k=2)
 def heart(f, g):
     t = np.arange(ns(.45)) / SR
     x = np.sin(2 * np.pi * 52 * t) * np.exp(-t / .05) * (t < .14) + .6 * np.sin(2 * np.pi * 61 * np.maximum(t - .17, 0)) * np.exp(-np.maximum(t - .17, 0) / .05) * (t >= .17)
     x = lp(x * np.minimum(1, t / .004), 180); EVLOG.append(("heart", f)); ev(x, f, g, 0, False)
-HB = [960, 978, 993, 1013, 1035]   # speeds up toward the button, slows in the slow-motion (scene time)
-for j, f in enumerate(HB): heart(f, -9 + (j in (1, 2)) * 1.5)
+HB = [950, 966, 979, 1016, 1034]   # V4: speeds up toward the button; in the frozen slow motion two big slow beats
+for j, f in enumerate(HB): heart(f, -9 + (j in (1, 2)) * 1.5 + (j >= 3) * 4)
 sm("drip", 986, -24, .2, k=0)
 sm("clank", SLOW_BTN := K["fires"], -11, .1, k=2); sm("tok", K["fires"], -14, 0, k=5); sm("boom", K["fires"] + 1, -15, 0, k=0, lows=True)
-# --- V3 slow motion at the stern (999..1046): everything muffled and slowed: torpedo whoosh, bubbles, spray, a stretched gasp
-sm("whL", 1000, -16, -.4, wide=True, k=0, rt=.55, lp_=1400); bed("bub", 1001, 1044, -25, k=2, p=-.3)
-sm("splash", 1008, -20, -.2, k=1, rt=.5, lp_=1600); sm("gasp", 1004, -21, .2, k=0, rt=.7, lp_=2500)
-# --- back to normal speed (1046..1048): the splash comes back, cap lands on the head, rail creak, then nothing
-sm("splash", 1046, -15, -.1, k=2); sm("pop", 1047, -18, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
+# --- V4 chase + slow motion (997..1046): real-speed rush behind the torpedo, then the world "freezes" (everything muffled,
+#     near silence, heartbeat), back to real speed with a clean splash; cap lands; nothing on the hard cut to the desk
+sm("whL", 997, -14, -.2, wide=True, k=0, rt=1.0); bed("bub", 997, 1006, -22, k=1, p=-.2); sm("splash", 999, -21, -.3, k=0)
+sm("whL", 1005, -17, 0, wide=True, k=1, rt=.45, lp_=900)          # the slow-down: a whoosh dropping into a muffled rumble
+bed("bub", 1008, 1040, -30, k=2, p=-.1); sm("gasp", 1020, -22, .2, k=0, rt=.6, lp_=1800); sm("drip", 1027, -25, .1, k=1, rt=.6, lp_=2000)
+sm("splash", 1046, -13, -.1, k=2); sm("pop", 1045, -17, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
 # --- note: pencil hover, no tick, pencil laid down
 sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)
 # --- safer: relieved exhale, rag dab
@@ -191,7 +192,7 @@ autom = np.zeros(N); tv = np.arange(N) / SR
 def ramp_db(a, b, db, fi=0.08, fo=0.25):
     A, B = vt(a), vt(b); e = np.clip((tv - A) / fi + 1, 0, 1) * np.clip((B - tv) / fo + 1, 0, 1)
     return e * db
-autom += ramp_db(958, 1046, -12.0, fi=.6, fo=.3)        # V3: music thins under the captain close-up
+autom += ramp_db(948, 1046, -12.0, fi=.6, fo=.3)        # V3/V4: music thins under the captain close-up
 autom += ramp_db(986, 1046, -30.0, fi=.1, fo=.4)        # out for the button and the slow motion (heartbeat carries it)
 autom += ramp_db(1062, 1082, -40.0, fi=.03, fo=.5)      # silence on the hard cut to the desk, back on "nobody"
 autom += ramp_db(K["german"], K["norman"], -3.0, fi=.3, fo=.6)          # U-boat threat: thinner

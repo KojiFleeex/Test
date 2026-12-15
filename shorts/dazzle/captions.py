@@ -47,6 +47,10 @@ for W, H, name in ((1080, 1920, "captions_1080.ass"), (720, 1280, "captions_720.
     for i, g in enumerate(groups):
         s, e = (g["f"] + PRE) / FPS, (g["e"] + PRE) / FPS
         nxt = (groups[i + 1]["f"] + PRE) / FPS if i + 1 < len(groups) else e + 0.1
-        out.append(f"Dialogue: 0,{ts(s)},{ts(min(nxt, e + 1.2))},W,,0,0,0,,{colour(g['w'])}")
+        # V4 (ChatGPT V3): during the chase shot (voice frames 997-1046) the words sit on the hull, out of the torpedo's path;
+        # a caption that runs across the cut into the chase is split at the cut
+        e2 = min(nxt, e + 1.2); c0, c1 = (997 + PRE) / FPS, (1046 + PRE) / FPS
+        for a, b in ((s, min(e2, c0)), (max(s, c0), min(e2, c1)), (max(s, c1), e2)):
+            if b - a > 0.005: out.append(f"Dialogue: 0,{ts(a)},{ts(b)},W,,0,0,{round(H * 0.55) if c0 <= a < c1 else 0},,{colour(g['w'])}")
     open(os.path.join(HERE, name), "w", encoding="utf-8").write("\n".join(out) + "\n")
 print(len(groups), "caption events;", sum(1 for g in groups if any(re.sub(r'[^A-Za-z0-9]', '', p).upper() in COL for p in g["w"].split())), "coloured")

@@ -12,7 +12,7 @@ import { buildTabletop } from "./tabletop.js";
 import { buildOutdoor } from "./outdoor.js";
 import { studioEnv } from "./reflect.js";
 import { BOARD, SEA, MEADOW, STUDIO, CABIN, FLAP, SHIP, RAFT, LANE_Z, MODEL_K, TT, SCOPE, UBOAT, K, END, FIELDS, MODEL_WIN, NAVY, WHITE, PETROL, GREY,
-  fieldK, shipPose, RINGCUT, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF } from "./stories/dazzle_layout.js";
+  fieldK, shipPose, RINGCUT, ENDCAM, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF, TORP, torpZ } from "./stories/dazzle_layout.js";
 const PI = Math.PI, TAU = PI * 2;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -102,18 +102,37 @@ function buildWater() {
   const p = g.attributes.position, col = [], cM = new THREE.Color("#3d7678"), cE = new THREE.Color("#2a5458"), t = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const z = p.getZ(i), e = 1 - cl((z - SEA.z0) / 2.2); t.copy(cM).lerp(cE, e * 0.8); t.multiplyScalar(0.94 + 0.1 * hash(Math.floor(p.getX(i) * 0.3), Math.floor(z))); col.push(t.r, t.g, t.b); }
   g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  const U = { uT: { value: 0 }, uShip: { value: new THREE.Vector4(0, -4, 0, 0) } };
+  const U = { uT: { value: 0 }, uShip: { value: new THREE.Vector4(0, -4, 0, 0) }, uHull: { value: new THREE.Vector4(0, -4, 12, 2.3) }, uTorp: { value: new THREE.Vector4(0, 0, 0, 0) }, uWQ: { value: 1 } };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.08, metalness: 0.05, envMapIntensity: 1.0 });
   mat.onBeforeCompile = (s) => { Object.assign(s.uniforms, U);
-    const W = `uniform float uT; uniform vec4 uShip; float wv(vec2 p){ float h = 0.022*sin(p.x*1.1 + uT*1.3) + 0.016*sin(p.y*1.7 - uT*1.6 + p.x*0.5) + 0.01*sin((p.x + p.y)*2.9 + uT*2.4) + 0.006*sin(p.x*5.1 - p.y*3.7 - uT*3.1);
+    const W = `uniform float uT; uniform vec4 uShip; uniform float uWQ; varying vec2 vWp; float wv(vec2 p){ float h = uWQ*0.03*sin(p.x*0.42 + p.y*0.27 + uT*0.75) + 0.022*sin(p.x*1.1 + uT*1.3) + 0.016*sin(p.y*1.7 - uT*1.6 + p.x*0.5) + 0.01*sin((p.x + p.y)*2.9 + uT*2.4) + 0.006*sin(p.x*5.1 - p.y*3.7 - uT*3.1);
       vec2 d = p - uShip.xy; float r = length(vec2(d.x * 0.35, d.y)); h += uShip.z * 0.05 * sin(r * 3.2 - uT * 5.0) * exp(-r * 0.35) * step(d.x, 0.0); return h; }`;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + W)
       .replace("#include <beginnormal_vertex>", `vec2 wp0 = position.xz; float h0 = wv(wp0); vec3 objectNormal = normalize(vec3(-(wv(wp0 + vec2(0.1, 0.0)) - h0) / 0.1, 1.0, -(wv(wp0 + vec2(0.0, 0.1)) - h0) / 0.1));
       #ifdef USE_TANGENT
       vec3 objectTangent = vec3(1.0, 0.0, 0.0);
       #endif`)
-      .replace("#include <begin_vertex>", "vec3 transformed = vec3(position.x, position.y + wv(position.xz), position.z);");
-    s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * 0.1;"); };
+      .replace("#include <begin_vertex>", "vec3 transformed = vec3(position.x, position.y + wv(position.xz), position.z); vWp = position.xz;");
+    // V4 (ChatGPT V3 "water like a tinted glass plate"): per-pixel ripples in two scales (slow swell + small fast chop) bend the
+    // normal -> broken reflections + moving sun glints; shallow/deep colour patches; foam that breaks up along the hull waterline
+    // and around the torpedo; uWQ = 0 gives the old water (before/after preview)
+    const F = `uniform float uT; uniform vec4 uHull; uniform vec4 uTorp; uniform float uWQ; varying vec2 vWp;
+      float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
+      vec2 rip(vec2 p){ vec2 g = vec2(0.0); float a = 0.5, fq = 2.3; for (int i = 0; i < 4; i++) { float ph = uT * (1.2 + 0.55*float(i)); vec2 dir = vec2(cos(1.7*float(i)+0.4), sin(1.7*float(i)+0.4));
+        float w = dot(p, dir) * fq + ph + 2.0*vn(p*0.6 + float(i)); g += dir * cos(w) * a; a *= 0.62; fq *= 1.9; } return g; }`;
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + F)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { vec2 p = vWp; vec2 g = rip(p) * 0.13 + rip(p * 3.1 + 7.0) * 0.05;
+        vec2 hd = abs(p - uHull.xy) - uHull.zw; float dh = length(max(hd, 0.0)) + min(max(hd.x, hd.y), 0.0);
+        vec2 td = p - uTorp.xy; float dt = length(vec2(td.x * 1.6, td.y)) * uTorp.z + (1.0 - uTorp.z) * 99.0;
+        float fN = vn(p * 7.0 + vec2(uT * 0.6, -uT * 0.4)) * 0.6 + vn(p * 17.0 - uT) * 0.4;
+        float foam = smoothstep(0.75, 0.05, dh) * smoothstep(0.3 + 0.25 * smoothstep(0.0, 0.7, dh), 0.6, fN) + smoothstep(0.55, 0.12, dt) * smoothstep(0.3, 0.55, fN);
+        foam *= uWQ; vec3 gv = (viewMatrix * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * uWQ; normal = normalize(normal + gv * (1.0 - foam));
+        float deep = vn(p * 0.16 + vec2(uT * 0.02, 0.0)); diffuseColor.rgb *= mix(1.0, mix(0.68, 1.2, deep) * 0.9, uWQ);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.97, 0.98), clamp(foam, 0.0, 1.0) * 0.85);
+        roughnessFactor = mix(roughnessFactor, 0.55, clamp(foam, 0.0, 1.0)); }`)
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * 0.1;"); };
   mat.customProgramCacheKey = () => "dzWater";
   const m = new THREE.Mesh(g, mat); m.position.y = SEA.y; m.receiveShadow = true; m.castShadow = false; m.name = "water";
   m.userData.U = U; return m;
@@ -429,10 +448,24 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     Bs.geo("lit", new THREE.ConeGeometry(0.5, 0.5, 14, 1, true), TT.x - 1, 5.4, TT.z - 0.6, "#f4d89a");
   }
   // horizon card: light sky/sea left, dark storm right (Wilkinson's failed hiding test)
+  // V4 (ChatGPT V3): backdrop = grey sea under a grey sky (the grey model "hides" in front of it) + two ROLLER BLINDS on a brass bar
+  // (light sky, dark storm) that the Malerin pulls down by a cord: the model pops out against both (Wilkinson's failed hiding test)
   const card = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.9, 0.08), new THREE.MeshStandardMaterial({ roughness: 0.85, map: canvasTex(512, 256, (x, W, H) => {
-    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#dfe9ee"); g.addColorStop(0.55, "#c8d8de"); g.addColorStop(0.56, "#9fb6bd"); g.addColorStop(1, "#8aa4ab"); x.fillStyle = g; x.fillRect(0, 0, W / 2, H);
-    g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3f4a58"); g.addColorStop(0.55, "#56606c"); g.addColorStop(0.56, "#2c3a44"); g.addColorStop(1, "#1f2a32"); x.fillStyle = g; x.fillRect(W / 2, 0, W / 2, H);
-    x.fillStyle = "#6b4a33"; x.fillRect(W / 2 - 3, 0, 6, H); }) }));
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#bfc5c9"); g.addColorStop(0.55, "#b6bcc0"); g.addColorStop(0.56, "#abb2b6"); g.addColorStop(1, "#a3aaae"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const r = P.rng(14); for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "70,76,80" : "170,176,180"},0.12)`; x.fillRect(r() * W, H * 0.56 + r() * H * 0.44, 10 + r() * 40, 1.5); } }) }));
+  const blinds = new THREE.Group(); blinds.position.set(TT.x + 0.2, TT.y + 1.66, TT.z - 1.5); studio.add(blinds);
+  { const Bb = new Bag(bagMats()); Bb.cyl("brass", 0.06, 0.06, 3.7, 12, 0, 0.04, 0, "#d9a948", 0, 0, Math.PI / 2); Bb.cyl("brass", 0.06, 0.06, 3.7, 12, 0, 0.04, -0.14, "#d9a948", 0, 0, Math.PI / 2);
+    for (const sx of [-1.9, 1.9]) Bb.box("matte", 0.08, 1.95, 0.08, sx, -0.9, -0.07, "#6b4a33"); Bb.build(blinds);
+    const mk = (cols, z) => { const pv = new THREE.Group(); pv.position.z = z; blinds.add(pv);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.75), new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide, map: canvasTex(256, 128, (x, W, H) => {
+        const g = x.createLinearGradient(0, 0, 0, H); cols.forEach(([o, c]) => g.addColorStop(o, c)); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(0,0,0,0.25)"; x.fillRect(0, H - 6, W, 6); }) }));
+      m.position.y = -0.875; m.castShadow = true; pv.add(m); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.5, 8), new THREE.MeshStandardMaterial({ color: "#6b4a33", roughness: 0.6 })); rod.rotation.z = Math.PI / 2; rod.position.y = -1.75; pv.add(rod);
+      pv.scale.y = 1e-3; pv.visible = false; return pv; };
+    blinds.userData.light = mk([[0, "#ffffff"], [0.55, "#f7fbfc"], [0.56, "#eef5f7"], [1, "#e6eff2"]], -0.14);
+    blinds.userData.dark = mk([[0, "#1d2530"], [0.55, "#28313c"], [0.56, "#151d25"], [1, "#0e151b"]], 0);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 6), new THREE.MeshStandardMaterial({ color: "#efe6cf", roughness: 0.8 })); cord.geometry.translate(0, 0.5, 0); studio.add(cord); blinds.userData.cord = cord;
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshStandardMaterial({ color: "#d9a948", roughness: 0.3, metalness: 0.8 })); studio.add(knob); blinds.userData.knob = knob;
+    blinds.userData.top = [TT.x + 0.2 + 1.85, TT.y + 1.7, TT.z - 1.5]; }
   card.position.set(TT.x + 0.2, TT.y + 0.75, TT.z - 1.7); card.castShadow = true; studio.add(card);
   // turntable (brass ring, wood disc) + the model ship on it
   const tt = new THREE.Group(); tt.position.set(TT.x, TT.y, TT.z); studio.add(tt);
@@ -474,9 +507,14 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
         for (let j = 0; j < L; j++) { const k = idx ? idx[j] : j; pos.push(p.getX(k), p.getY(k), p.getZ(k)); nor.push(n.getX(k), n.getY(k), n.getZ(k)); const c = c0.clone().lerp(c1, cl(p.getY(k) / 0.14)); col.push(c.r, c.g, c.b); } }
       m.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); m.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); m.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); return m; })();
     const N = 9000, tufts = new THREE.InstancedMesh(tg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }), N), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-    for (let i = 0; i < N; i++) { const x = MEADOW.x0 + 0.6 + R() * (MEADOW.x1 - MEADOW.x0 - 1.2), z = MEADOW.z0 + 0.4 + R() * (MEADOW.z1 - MEADOW.z0 - 0.8), sc = 0.7 + R() * 0.9;
-      q.setFromEuler(_e.set((R() - 0.5) * 0.2, R() * TAU, (R() - 0.5) * 0.2)); m4.compose(_p.set(x, 0, z), q, _s.set(sc, sc * (0.7 + R() * 0.6), sc)); tufts.setMatrixAt(i, m4); tufts.setColorAt(i, c.setHSL(0.24 + R() * 0.05, 0.45, 0.42 + R() * 0.18)); }
-    tufts.receiveShadow = true; tufts.castShadow = false; world.add(tufts);
+    // V4 (ChatGPT V3: end meadow too busy, tufts large vs. zebras): clumpy distribution (noise), smaller tufts, and a mown
+    // patch in front of the end camera so the figures stand on a calm ground
+    let placed = 0;
+    for (let i = 0; i < N * 3 && placed < N; i++) { const x = MEADOW.x0 + 0.6 + R() * (MEADOW.x1 - MEADOW.x0 - 1.2), z = MEADOW.z0 + 0.4 + R() * (MEADOW.z1 - MEADOW.z0 - 0.8);
+      const clump = 0.5 * (Math.sin(x * 0.9 + 1.3) * Math.sin(z * 1.1 - 0.4)) + 0.5 * hash(Math.floor(x * 1.6), Math.floor(z * 1.6)), dc = Math.hypot(x - ENDCAM[0], z - ENDCAM[2]), near = cl((dc - 1.0) / 4.0);
+      if (R() > (0.25 + 0.75 * clump) * (0.15 + 0.85 * near)) continue; const sc = (0.55 + R() * 0.7) * (0.6 + 0.4 * near); const i0 = placed++;
+      q.setFromEuler(_e.set((R() - 0.5) * 0.2, R() * TAU, (R() - 0.5) * 0.2)); m4.compose(_p.set(x, 0, z), q, _s.set(sc, sc * (0.7 + R() * 0.6), sc)); tufts.setMatrixAt(i0, m4); tufts.setColorAt(i0, c.setHSL(0.24 + R() * 0.05, 0.45, 0.42 + R() * 0.18)); }
+    tufts.count = placed; tufts.receiveShadow = true; tufts.castShadow = false; world.add(tufts);
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), new THREE.MeshStandardMaterial({ roughness: 0.7 }), 420), FC = ["#f4f1e6", "#f2d14a", "#e88aa0", "#b9a6e8"];
     for (let i = 0; i < 420; i++) { const x = MEADOW.x0 + 0.6 + R() * (MEADOW.x1 - MEADOW.x0 - 1.2), z = MEADOW.z0 + 0.4 + R() * (MEADOW.z1 - MEADOW.z0 - 0.8);
       m4.compose(_p.set(x, 0.09 + R() * 0.06, z), q.identity(), _s.set(1, 0.6, 1)); fl.setMatrixAt(i, m4); fl.setColorAt(i, c.set(FC[i % 4])); }
@@ -522,9 +560,12 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     Bf.box("brass", 0.8, 0.16, 0.12, 0, h - 0.35, 0.26, "#d9a948"); Bf.build(flap); P.shadowAll(flap); }
 
   // ------------------------------------------------ torpedo wake (white foam streak) + gulls
-  const wakeM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(512, 64, (x, W, H) => { const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.7, "rgba(255,255,255,0.75)"); g.addColorStop(1, "rgba(255,255,255,0.95)"); x.fillStyle = g;
-    const r = P.rng(3); for (let i = 0; i < 60; i++) { const px = r() * W; x.beginPath(); x.ellipse(px, H / 2 + (r() - 0.5) * H * 0.35, 6 + r() * 20, 3 + r() * 6, 0, 0, TAU); x.fill(); } }) });
-  const tWake = new THREE.Mesh(new THREE.PlaneGeometry(16, 0.7), wakeM); tWake.rotation.x = -PI / 2; tWake.visible = false; world.add(tWake);
+  // V4: broken foam trail (two bubble lines that spread behind the nose, see-through middle) instead of a solid white band
+  const wakeM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(1024, 128, (x, W, H) => { const r = P.rng(3);
+    for (let i = 0; i < 1400; i++) { const u = Math.pow(r(), 0.6), px = u * W, sp = (0.12 + 0.36 * (1 - u)) * H, side = r() < 0.5 ? -1 : 1, edge = r() < 0.75;
+      const py = H / 2 + side * (edge ? sp * (0.75 + 0.35 * r()) : sp * r() * 0.8); const a = (0.1 + 0.5 * u) * (edge ? 1 : 0.45) * (0.4 + 0.6 * r());
+      x.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; x.beginPath(); x.ellipse(px, py, 2 + r() * (4 + 10 * u), 1 + r() * (2 + 3 * u), 0, 0, TAU); x.fill(); } }) });
+  const tWake = new THREE.Mesh(new THREE.PlaneGeometry(16, 1.1), wakeM); tWake.rotation.x = -PI / 2; tWake.visible = false; world.add(tWake);
   // V3 slow motion: a visible torpedo (half surfaced, readable at phone size) + spray drops that hang in the sun (scene time)
   const torp = new THREE.Group(); torp.visible = false; world.add(torp);
   { const tm = new THREE.MeshStandardMaterial({ color: "#3b4148", roughness: 0.35, metalness: 0.6 }); if (env) { tm.envMap = env; tm.envMapIntensity = 0.9; }
@@ -536,11 +577,10 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     const bow = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.4), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(128, 160, (x, W, H) => { const r = P.rng(8); x.fillStyle = "rgba(255,255,255,0.9)";
       for (let i = 0; i < 140; i++) { const v = r(), sx = (r() - 0.5) * W * v * 0.95; x.globalAlpha = 0.35 + 0.6 * (1 - v); x.beginPath(); x.ellipse(W / 2 + sx, v * H, 3 + r() * 6, 2 + r() * 4, 0, 0, TAU); x.fill(); } }) }));
     bow.rotation.x = -PI / 2; bow.position.set(0, 0.16, -0.55); torp.add(bow); P.shadowAll(torp); bow.castShadow = false; }
-  const NDROP = 70, dropM = new THREE.MeshStandardMaterial({ color: "#d6eef7", roughness: 0.03, metalness: 0.2, emissive: "#6fb6d6", emissiveIntensity: 0.18, transparent: true, opacity: 0.62, depthWrite: false });
+  const NDROP = 110, dropM = new THREE.MeshPhysicalMaterial({ color: "#cfe9f3", roughness: 0.02, metalness: 0.0, transmission: 0.0, clearcoat: 1, emissive: "#5aa6c8", emissiveIntensity: 0.12, transparent: true, opacity: 0.45, depthWrite: false });   // V4: glassy, catch the sun
   if (env) { dropM.envMap = env; dropM.envMapIntensity = 1.6; }
   const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), dropM, NDROP); drops.visible = false; drops.frustumCulled = false; world.add(drops);
-  const DR = (() => { const r = P.rng(1001); return Array.from({ length: NDROP }, () => ({ u: r(), side: r() < 0.5 ? -1 : 1, vy: 0.8 + r() * r() * 5.5, vs: 0.3 + r() * 2.6, vz: (r() - 0.6) * 3.2, y0: r() * 0.25, sz: 0.012 + r() * r() * 0.05 })); })();
-  const TORP = { z0: LANE_Z + 13, z1: LANE_Z - 16, f0: sceneF(SLOW.ship - 1), f1: sceneF(K.slides + 8) };
+  const DR = (() => { const r = P.rng(1001); return Array.from({ length: NDROP }, () => ({ u: r(), side: r() < 0.5 ? -1 : 1, vy: 0.6 + r() * r() * 4.8, vs: 0.2 + r() * 2.2, vz: (r() - 0.6) * 2.4, y0: r() * 0.2, sz: 0.006 + r() * r() * r() * 0.034 })); })();
   const gulls = []; for (let i = 0; i < 4; i++) { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#f4f2ee", roughness: 0.7, side: THREE.DoubleSide });
     const wg = new THREE.PlaneGeometry(0.7, 0.18); wg.translate(0.35, 0, 0); for (const s of [-1, 1]) { const w = new THREE.Mesh(wg, m); w.scale.x = s; g.add(w); g.userData[s] = w; } world.add(g); gulls.push(g); }
 
@@ -561,7 +601,7 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
   const update = (f, t = f / 30) => {
     water.userData.U.uT.value = t;
     const sp = shipPose(f); ship.group.position.set(sp.x, SEA.y + 0.02 * Math.sin(t * 1.1), sp.z); ship.group.rotation.set(0.006 * Math.sin(t * 0.9), sp.yaw, 0.008 * Math.sin(t * 0.7));
-    water.userData.U.uShip.value.set(sp.x - SHIP.L * 0.5, sp.z, sp.sail, 0);
+    water.userData.U.uShip.value.set(sp.x - SHIP.L * 0.5, sp.z, sp.sail, 0); water.userData.U.uHull.value.set(sp.x, sp.z, SHIP.L * 0.5 - 0.4, SHIP.B * 0.5 - 0.15); water.userData.U.uTorp.value.z = 0;
     ship.update(t, 1);
     mask.draw(FIELDS.map((F) => fieldK(F, f)), FIELDS.map((F) => fieldK(F, f) > 0 ? 1 - ramp(f, F.win[1] + 40, F.win[1] + 160) : 0));
     mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)));
@@ -582,20 +622,21 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
       zebras.forEach((z, i) => { const q = zebAt(i, f); z.g.visible = on; if (!on) return; z.g.position.set(q.x, 0, q.z); z.g.rotation.y = q.dir > 0 ? 0.05 * Math.sin(t * 0.9 + i) : PI; z.gallop(t, i * 1.7, q.k, q.hz); }); }
     // cabin + flap
     flap.rotation.x = 1.62 * FLAPK(f); cab.visible = FLAPK(f) > 0.001 || (f >= K.imagine && f < END);
-    // V3 torpedo + wake + spray (f = scene frame, slow motion via sceneF): runs half surfaced just behind the stern, front -> back
-    { const on = f >= TORP.f0 - 2 && f < sceneF(SLOW.end - 1) + 0.01, k = ramp(f, TORP.f0, TORP.f1), sp = shipPose(f), tx = sp.x - SHIP.L / 2 - 1.15, hz = lerp(TORP.z0, TORP.z1, (f - TORP.f0) / (TORP.f1 - TORP.f0));
-      torp.visible = on && hz > TORP.z1 - 3; tWake.visible = on; drops.visible = on && f > TORP.f0;
-      if (on) { torp.position.set(tx, SEA.y - 0.05, hz); torp.userData.prop.rotation.z = f * 1.7;
-        tWake.position.set(tx, SEA.y + 0.05, hz + 8); tWake.rotation.z = PI / 2; tWake.material.opacity = 1 - ramp(f, TORP.f1, TORP.f1 + 12);
+    // V4 torpedo + wake + spray (f = scene frame): track from the layout (torpZ), just aft of the stern, passes under the crew
+    { const f0 = sceneF(SLOW.ship - 1), on = f >= f0 && f < sceneF(SLOW.end - 1) + 0.01, sp = shipPose(f), tx = sp.x - SHIP.L / 2 + TORP.dx, hz = torpZ(f);
+      torp.visible = on && hz > LANE_Z - 18; tWake.visible = on; drops.visible = on; if (torp.visible) water.userData.U.uTorp.value.set(tx, hz - 0.15, 1, 0);
+      if (on) { torp.position.set(tx, SEA.y - 0.05 + 0.03 * Math.sin(f * 0.9), hz); torp.userData.prop.rotation.z = f * 1.7;
+        tWake.position.set(tx, SEA.y + 0.05, hz + 8); tWake.rotation.z = PI / 2; tWake.material.opacity = 1;
         const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
-        DR.forEach((d, i) => { const zb = lerp(TORP.z0, TORP.z1, d.u * 0.55 + 0.18), fb = TORP.f0 + (zb - TORP.z0) / (TORP.z1 - TORP.z0) * (TORP.f1 - TORP.f0), a = (f - fb) / 30;
-          let y = SEA.y + 0.06 + d.y0 + d.vy * a - 4.9 * a * a; const sc = a > 0 && y > SEA.y ? d.sz * (1 - cl((a - 0.6) / 0.4)) : 0;
-          if (sc <= 0) y = -50; m4.compose(_v.set(tx + d.side * (0.18 + d.vs * a), y, zb + d.vz * a), q, new THREE.Vector3(sc, sc * 1.25, sc)); drops.setMatrixAt(i, m4); });
+        DR.forEach((d, i) => { const zb = TORP.zc + 7 - d.u * 13, fb = TORP.tc + (TORP.zc - zb) / TORP.v, a = (f - fb) / 30;   // born where the nose cuts the water
+          let y = SEA.y + 0.06 + d.y0 + d.vy * a - 4.9 * a * a; const sc = a > 0 && y > SEA.y ? d.sz * (1 - cl((a - 0.7) / 0.4)) : 0;
+          if (sc <= 0) y = -50; const vy = d.vy - 9.8 * a, st = 1 + 0.6 * cl(Math.abs(vy) / 4);   // stretched along the flight
+          m4.compose(_v.set(tx + d.side * (0.16 + d.vs * a), y, zb + d.vz * a), q, new THREE.Vector3(sc / Math.sqrt(st), sc * st, sc / Math.sqrt(st))); drops.setMatrixAt(i, m4); });
         drops.instanceMatrix.needsUpdate = true; } }
     gulls.forEach((g, i) => { const a = t * (0.35 + i * 0.05) + i * 1.7, r = 9 + i * 3; g.position.set(-6 + i * 5 + Math.cos(a) * r, 11 + i * 1.2 + Math.sin(t * 0.8 + i), -14 + Math.sin(a) * r * 0.5); g.rotation.y = -a;
       const fl = 0.5 * Math.sin(t * 7 + i * 2); g.userData[1].rotation.z = fl; g.userData[-1].rotation.z = -fl; });
   };
   update(0, 0);
   console.log("[dazzleworld] build ms", Math.round(performance.now() - t0));
-  return { world, water, heightAt, od: OD, tt: TTop, ship, model, mask, mmask, raft, studio, disc, scope, note, card, zebras, cab, flap, tWake, torp, drops, peri, fleet, update };
+  return { world, water, heightAt, od: OD, tt: TTop, ship, model, mask, mmask, raft, studio, disc, scope, note, card, blinds, zebras, cab, flap, tWake, torp, drops, peri, fleet, update };
 }

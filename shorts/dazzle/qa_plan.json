@@ -18,7 +18,7 @@
  "keyframes": {
   "A": 1.0,
   "B": 27.0,
-  "C": 34.63,
+  "C": 34.5,
   "preview": 1.0
  },
  "thumb_candidates": [
@@ -66,8 +66,8 @@
   },
   {
    "id": "torpedo",
-   "start": 33.4,
-   "peak": 34.63,
+   "start": 33.33,
+   "peak": 34.5,
    "end": 35.5
   },
   {
@@ -78,15 +78,21 @@
   },
   {
    "id": "zeitlupe_kapitaen",
-   "start": 32.03,
+   "start": 31.7,
    "peak": 33.07,
-   "end": 33.4
+   "end": 33.33
   },
   {
    "id": "zebra_matchcut",
    "start": 29.1,
    "peak": 30.0,
    "end": 30.77
+  },
+  {
+   "id": "atelier_rollos",
+   "start": 11.6,
+   "peak": 12.6,
+   "end": 14.63
   }
  ],
  "probes": [
@@ -188,22 +194,23 @@
   {
    "id": "S11b_rumpf_matchcut",
    "start": 30.0,
-   "end": 32.03
+   "end": 31.7
   },
   {
    "id": "S12_kapitaen_nah",
-   "start": 32.03,
+   "start": 31.7,
    "end": 33.07
   },
   {
    "id": "S12b_knopf",
    "start": 33.07,
-   "end": 33.4
+   "end": 33.33
   },
   {
    "id": "S13_zeitlupe_torpedo",
-   "start": 33.4,
-   "end": 35.5
+   "start": 33.33,
+   "end": 35.5,
+   "_v4": "eine durchgehende Verfolgungsfahrt hinter dem Torpedo, Zeitlupe 33,6-35,0 s, Kranfahrt zur Crew"
   },
   {
    "id": "S14_kein_haken",
@@ -226,6 +233,7 @@
   17.0,
   22.6,
   33.07,
+  34.37,
   34.97
  ],
  "cuts": [
@@ -244,10 +252,9 @@
   24.7,
   27.7,
   30.0,
-  32.03,
+  31.7,
   33.07,
-  33.4,
-  34.17,
+  33.33,
   35.5,
   37.3,
   38.7,
