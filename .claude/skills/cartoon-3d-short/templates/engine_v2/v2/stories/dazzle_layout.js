@@ -67,7 +67,9 @@ export const fieldK = (F, f) => (F.k ? F.k(f) : ramp(f, F.win[0], F.win[1]));
 export const HOOKREL = 82;
 export const ENDCAM = [-21, 1.05, 30];             // V2 end shot camera (figures 5.5 in front of it, ship lane behind)                        // V2: the officer lets go of the pole (both spring apart)
 export const RAG = { rub0: K.worst - 4, rub1: K.ever + 6, stroke: K.but + 6, lift: K.never + 4, hold: K.hide - 2, pocket: K.them + 6, mop: K.safer - 8 };
-export const SINK = Array.from({ length: 8 }, (_, i) => K.sinking + 8 + i * 7);   // ship i starts sinking (eighth only tilts)
+// V5 (ChatGPT V4): the losses ACCELERATE (gaps 12..3 frames) - faster than the officer on the jetty can tick them off
+export const SINK = [0, 12, 22, 30, 36, 41, 45, 48].map((d) => K.sinking + 8 + d);
+export const JETTY = { x: 4.2, z: 21.4, w: 2.0, d: 1.5 };   // little jetty in front of the fleet (sinking shot)   // ship i starts sinking (eighth only tilts)
 export const SPIN = { flick: K.spun + 4, stop: K.would - 6 };                     // turntable spin
 // V3 (ChatGPT V2 review + Creator: zebras too long, too crude): 2.3 s instead of 4.5 s. The bent-ear zebra (i = 2) gallops past the
 // low tracking camera, the herd overtakes it between zebra and lens, a flank fills the frame -> match cut onto the hull stripes ("So many").

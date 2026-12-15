@@ -101,6 +101,11 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
   Beinahe-Treffer, Kamera hält an und lässt das Objekt vorbeiziehen (Ziel + Gefahr in einem Bild) → Kran zu den Gesichtern →
   Echtzeit + Reaktion → harter Schnitt. Fokus wandert per FOC-Eintrag Objekt → Gesichter, Untertitel in dieser Zeit nach oben.
   Status: gebaut, extern ungeprüft.
+- **Gestaffelte Schreckreaktion mit Würde** (Dazzle V5, 34,4–35,5 s, ChatGPT V4): Figur A erschrickt, fasst sich sichtbar (gefasstes
+  Gesicht, Körper richtet sich auf) BEVOR die Folge landet (Mütze), blinzelt bei der Landung, dann Seitenblick zu Figur B, die noch
+  klammert (Hand am Arm, an A gelehnt, Augen weit). Fallendes Requisit 10–14 Frames frei vor ruhigem Hintergrund (Himmel), nie vor dunklem Mast.
+- **Verluste schneller als das Protokoll** (Dazzle V5, 8,6–11,5 s): Figur führt Strichliste, Ereignisabstände schrumpfen (12→3 Frames),
+  Striche werden krakeliger, am Ende sinken Buch und Stift, Blick auf die leere Fläche. Macht „sehr viele pro Tag“ ohne Zahl lesbar.
 - **Gestreiftes Tier ohne Textur-Naht** (Dazzle V3 Zebras): Streifen per Shader aus Vertex-Attributen `zs` (Streifenkoordinate) und
   `zw` (Breite), im Ruhezustand gesetzt (`zStripe`), fract/smoothstep mit fwidth-Antialiasing; Galopp über Fußfolge
   `OFF=[0.38,0.5,0,0.12]` + Körper-Bob/Nick. Status: gebaut, extern ungeprüft.

@@ -635,3 +635,14 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   `diffuseColor`/`roughnessFactor` dort noch änderbar (vor den Lichtern). `vWp = position.xz` reicht, die Ebene liegt in Weltkoordinaten.
 - Gras: Ablehnungs-Sampling mit Büschel-Rauschen und Abstand zur Endkamera, `tufts.count = placed`.
 - Vorschau-Mux mit verschobenen Untertiteln: Skript `prev.py` (Scratchpad) verschiebt die ASS-Zeiten um t0.
+
+## Dazzle V5 (2026-12-15) – technische Details
+- **Canvas-Kommentar-Falle**: ein `// Kommentar` mitten in einer einzeiligen Canvas-Funktion verschluckt die folgenden Befehle
+  (`fillStyle/fillRect`) → schwarze Textur ohne Fehler. Kommentare in einzeiligen Zeichenfunktionen nur ans Zeilenende.
+- **Papierweiß im Schatten**: `emissiveMap = map`, `emissive #fff`, `emissiveIntensity 0.55` hält eine weiße Fläche hell, auch wenn
+  das Sonnenlicht sie nur streift; Kontrast zu grauem Hintergrund ohne Belichtungsänderung.
+- **Strichlisten-Prop**: CanvasTexture wird nur neu gezeichnet, wenn sich die Zahl ändert (`lgN`), Krakeligkeit wächst mit dem Index.
+  Stiftspitze per Sinus-Strich über die aktuelle Zeile, Hände per `reach` an Buch und Stift.
+- **Kamera-Creep abschalten**: `camTrack` backt in Hold/Linear-Segmenten ≥12 Frames automatisch Push + Bogen; 5. Element `1` im
+  Key schaltet das ab (nötig, wenn eine Figur nah am Bildrand steht).
+- **Weicher Kran-Ausklang**: `k = 1 - (1 - sm(t))^1.6` statt `sm` allein, Start erst nach dem Abbremsen.

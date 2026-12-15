@@ -121,3 +121,17 @@ Status: belegt
 - S13 34,77–35,40 s: beide Figuren nebeneinander ohne Überlappung (Matrose links, Offizier rechts), Offiziersmütze schwebt über dem Kopf (34,77 s) und sitzt bei 35,03 s wieder; Blinzeln 34,97–35,07 s, dann starrer Blick bis zum Schnitt.
 - S16_ende 40,4 s: Wiese vorn gemäht, Grasbüschel weich unscharf, Figuren scharf; im V3-Bild füllten große Büschel das untere Drittel.
 - Wasser (qa/v4_wasser_vorher_nachher.jpg, 24,8–34,1 s): Spiegelung gebrochen, wandernde Glanzlinien, Schaum am Rumpf; im Periskop kaum Unterschied (kleine Fläche).
+
+## V5 (2026-12-15, `dazzle_v5_1080.mp4`, nur geänderte Szenen neu beobachtet; übrige Szenen unverändert gegenüber V4)
+- S03 08,73 s F262: Offizier auf kleinem Holzsteg vorn links-mittig, Verlustbuch in der linken Hand, Flotte grau dahinter, Zebraschiff oben als Ortsbezug.
+- S03 09,73–10,57 s F292–F317: erste Schiffe kippen hinter ihm, er hakt ab, Gesicht wechselt von gefasst zu besorgt, Schweißtropfen ab 10,23 s.
+- S03 10,73–11,30 s F322–F339: Untergänge kommen dicht hintereinander, Kopf zuckt zwischen Buch und Wasser, nervöses Gesicht, Stift bewegt sich schneller.
+- S03 11,43–11,53 s F343–F346: Buch und Stift sinken auf Hüfthöhe, starrer Blick auf die fast leere Wasserfläche, nur noch Trümmerkanten sichtbar.
+- S03 Mangel klein: Untertitel „nearly/eight“ sitzt knapp links neben dem Buch, verdeckt es nicht; Buchschrift „LOSSES“ auf Handygröße nicht lesbar, Striche als helle Fläche erkennbar.
+- S04 11,67 s F350: graues Modell vor dunkelgrauem Hintergrund, Figuren stehen vor dem Tischrand mit ganzem Sockel, kein Goldrand durch die Körper.
+- S04 12,57 s F377: weißes Rollo deutlich heller als der vorige Hintergrund, Modell steht dunkel davor, Wilkinson überrascht.
+- S04 13,57–14,43 s F407–F433: dunkles Rollo, Modell hell davor; beide Figuren bleiben bis zum Schnitt ganz im Bild (nach Korrektur der Endkamera und Wilkinsons Sprung bei F430).
+- S13 34,63–34,73 s F1039–F1042: Mütze schwebt frei über dem Kopf vor dem Himmel, rechts vom Mast, Offizier gefasst, Matrose klammert mit weitem Blick.
+- S13 34,97–35,17 s F1049–F1055: Mütze sinkt, beide Figuren mit Sockeln im Bild; Matrose dicht am linken Rand (Rücken berührt fast die Kante).
+- S13 35,30–35,43 s F1059–F1063: Mütze gelandet, Offizier mit Seitenblick zum Matrosen, Matrose noch am Arm.
+- Ungeprüft: Ton (Herzschlag-Pegel, Rückkehr-Whoosh, Bleistiftgeräusche) nur über Pegelmessung (−14,0 LUFS, TP −1,27), nicht gehört (U1).

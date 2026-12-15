@@ -123,7 +123,10 @@ sm("cloth", 141, -19, 0); bed("rasp", 149, 181, -27, k=0); sm("scrape", 191, -19
 sm("cloth", 246, -19, .1); sm("bub", 225, -26, -.4, k=0)        # periscope wake passes (Vorbote)
 # --- U-boats: periscope rises (splash), ships sink one after another (thud + bubbles), cloud shadow
 sm("splash", 255, -19, .3, k=0); sm("whL", 256, -22, wide=True, k=0)
-for i, f in enumerate([287 + 7 * j for j in range(8)]):
+SINKF = [287 + d for d in (0, 12, 22, 30, 36, 41, 45, 48)]   # V5: matches dazzle_layout SINK (losses accelerate)
+for i, f in enumerate(SINKF[:7]): sm("paper", f + 6, -25 + min(i, 4) * .5, .35, k=i % 3, rt=1.0 + .08 * i, dur=7, fo=.05)   # pencil tick per loss, ever quicker
+sm("tok", SINKF[7] + 7, -22, .35, k=2, rt=.9)                    # pencil laid down on the ledger
+for i, f in enumerate(SINKF):
     if i < 7: sm("boom", f + 4, -27 - (i % 2), (-.4 + .12 * i), rt=.8); sm("bub", f + 8, -29, (-.4 + .12 * i), k=i, rt=.7)   # V2: deeper, subtler water instead of playful plops
 # --- studio: room tone change, model slides on the table, "can't hide" tick, she takes it
 sm("tok", 345, -17, 0, k=0); bed("scrape", 352, 362, -24, k=3); bed("scrape", 396, 412, -24, k=0); sm("tick", K["hide2"], -19, .2, k=1)
@@ -153,9 +156,11 @@ sm("tick", K["guesses"] + 3, -18, 0, k=2)
 def heart(f, g):
     t = np.arange(ns(.45)) / SR
     x = np.sin(2 * np.pi * 52 * t) * np.exp(-t / .05) * (t < .14) + .6 * np.sin(2 * np.pi * 61 * np.maximum(t - .17, 0)) * np.exp(-np.maximum(t - .17, 0) / .05) * (t >= .17)
-    x = lp(x * np.minimum(1, t / .004), 180); EVLOG.append(("heart", f)); ev(x, f, g, 0, False)
+    x = lp(x * np.minimum(1, t / .004), 180)
+    x = x + .35 * lp(np.tanh(3 * x), 420)                          # V5: soft upper harmonics -> audible on phone speakers too
+    EVLOG.append(("heart", f)); ev(x, f, g, 0, False)
 HB = [950, 966, 979, 1016, 1034]   # V4: speeds up toward the button; in the frozen slow motion two big slow beats
-for j, f in enumerate(HB): heart(f, -9 + (j in (1, 2)) * 1.5 + (j >= 3) * 4)
+for j, f in enumerate(HB): heart(f, -8 + (j in (1, 2)) * 1.5 + (j >= 3) * 5)   # V5 (ChatGPT V4): heartbeat more present
 sm("drip", 986, -24, .2, k=0)
 sm("clank", SLOW_BTN := K["fires"], -11, .1, k=2); sm("tok", K["fires"], -14, 0, k=5); sm("boom", K["fires"] + 1, -15, 0, k=0, lows=True)
 # --- V4 chase + slow motion (997..1046): real-speed rush behind the torpedo, then the world "freezes" (everything muffled,
@@ -163,6 +168,7 @@ sm("clank", SLOW_BTN := K["fires"], -11, .1, k=2); sm("tok", K["fires"], -14, 0,
 sm("whL", 997, -14, -.2, wide=True, k=0, rt=1.0); bed("bub", 997, 1006, -22, k=1, p=-.2); sm("splash", 999, -21, -.3, k=0)
 sm("whL", 1005, -17, 0, wide=True, k=1, rt=.45, lp_=900)          # the slow-down: a whoosh dropping into a muffled rumble
 bed("bub", 1008, 1040, -30, k=2, p=-.1); sm("gasp", 1020, -22, .2, k=0, rt=.6, lp_=1800); sm("drip", 1027, -25, .1, k=1, rt=.6, lp_=2000)
+sm("wh", 1041, -16, 0, wide=True, k=3, rt=1.7)   # V5: snap back to real speed (rising whoosh into the splash)
 sm("splash", 1046, -13, -.1, k=2); sm("pop", 1045, -17, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
 # --- note: pencil hover, no tick, pencil laid down
 sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)

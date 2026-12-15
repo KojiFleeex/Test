@@ -113,3 +113,6 @@ vereinfachen oder Perspektive wechseln. Keine Komplettdurchläufe für eine höh
 - Belegte Änderungen:
 - Ungeprüft / offen:
 - Dateien: Kontaktbogen, Karten, Proben, finaler Export
+
+
+**V5 (2026-12-15):** `dazzle_v5_1080.mp4` + `qa/dazzle_review_720p.mp4` (10,1 MB). Umgesetzt laut `VERBESSERUNG.md` V5, Beobachtungen in `BEOBACHTUNGEN.md` V5, Vergleich `qa/v5_vorher_nachher.jpg`. X1 (ChatGPT-Review V5) und X2 (Creator) offen.

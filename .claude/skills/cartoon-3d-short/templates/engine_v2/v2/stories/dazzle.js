@@ -44,10 +44,10 @@ const BROAD = S([4, 3.2, 24], [0.5, 2.1, -3.5], 48);                 // pull bac
 const BROAD2 = S([3.6, 3.0, 22.5], [0.5, 2.1, -3.5], 48);
 const RAG = S([2.4, 1.45, 9.6], [1.0, 1.55, -1.4], 36);              // officer + rag at the zig edge; periscope wake passes in front
 const RAG2 = S([2.3, 1.45, 9.0], [1.0, 1.55, -1.4], 36);
-const SINK = S([-7, 17, 31], [0, -1.2, 12.5], 40);                      // V2: oblique top-down -> ship silhouettes readable                        // top-down: the grey fleet sinks
-const SINK2 = S([-6.4, 16, 29.8], [0, -1.2, 12.5], 40);
-const STU = S([30.15, 2.05, 36.1], [30.15, 1.45, 29.4], 50);   // V4: blinds + model + both figures (heads lower third)              // V2: tighter (no empty table, Wilkinson inside the frame)            // studio: grey model in front of light/dark card
-const STU2 = S([30.15, 2.0, 35.5], [30.15, 1.45, 29.4], 49);
+const SINK = S([5.4, 3.1, 26.4], [1.0, -1.9, 13.6], 50);   // looking down: water + fleet fill the frame, no finished zebra ship in the background   // V5: low beside the officer on the jetty, the fleet behind him                      // V2: oblique top-down -> ship silhouettes readable                        // top-down: the grey fleet sinks
+const SINK2 = S([5.35, 3.0, 26.0], [1.05, -1.88, 13.65], 48.5);
+const STU = S([30.1, 2.25, 37.4], [30.1, 1.4, 29.6], 47);   // V5: figures in front of the table   // V4: blinds + model + both figures (heads lower third)              // V2: tighter (no empty table, Wilkinson inside the frame)            // studio: grey model in front of light/dark card
+const STU2 = S([30.1, 2.25, 37.4], [30.25, 1.4, 29.6], 49.5);   // V5: gentle push only, both figures stay whole
 const PAINT = S([28.3, 2.1, 35.0], [30.75, 1.3, 30.2], 46);           // Malerin paints the model
 const SPINC = S([29.2, 3.0, 38.4], [30.1, 1.2, 30.2], 50);           // flick, spin, hand pushed away
 const SCP = S([35.6, 2.4, 36.6], [30.2, 1.7, 34.6], 40);             // Wilkinson at the periscope
@@ -67,7 +67,7 @@ const cam = camTrack([
   [-12, HOOK], [96, HOOKE, "linear", 0, 1],
   [99, BROAD, "cut"], [140, BROAD2, "linear"],   // QA 3,33 s: 3-frame burst left one smeared in-between frame (F100) -> clean cut
   [141, RAG, "cut"], [254, RAG2, "linear", 0, 1],
-  [255, SINK, "cut"], [344, SINK2, "linear"],
+  [255, SINK, "cut"], [344, SINK2, "linear", 0, 1],   // V5: no auto-creep (it pushed the officer out of frame)
   [345, STU, "cut"], [435, STU2, "linear", 0, 1],
   [436, PAINT, "cut"], [491, PAINT, "hold", 0, 1],
   [492, SPINC, "cut"], [551, SPINC, "hold", 0, 1],
@@ -114,15 +114,15 @@ const btnCam = (f) => { const j = Math.max(0, 1 - (f - SLOW.btn - 2) / 6) * (f >
 // the camera cranes up the hull to the two at the rail (side by side), real speed returns, cap drops, freeze, hard cut.
 const torpAt = (f) => { const sf = sceneF(f); return [shipPose(sf).x - SHIP.L / 2 + TORP.dx, SEA.y, torpZ(sf)]; };
 const crewAt = (f) => { const st = shipPose(sceneF(f)).x - SHIP.L / 2; return [st + 2.35, 3.95, LANE_Z + 1.6]; };
-const CR0 = SLOW.dec1 + 6, CR1 = SLOW.back0 + 5;   // crane up the hull
-const slowCam = (f) => { const tp = torpAt(f), cr = crewAt(f), st = cr[0] - 2.35, k = sm(CR0, CR1, f), arc = Math.sin(Math.PI * k) * 0.5;
+const CR0 = SLOW.dec1 + 3, CR1 = SLOW.back0 + 8;   // crane up the hull (V5: longer, eases out - ChatGPT V4 'last part like a fast zoom')
+const slowCam = (f) => { const tp = torpAt(f), cr = crewAt(f), st = cr[0] - 2.35, k = 1 - Math.pow(1 - sm(CR0, CR1, f), 1.6), arc = Math.sin(Math.PI * k) * 0.5;
   const hold = sm(SLOW.dec0 - 4, SLOW.dec1 + 2, f);   // chase -> the camera lets the torpedo slip away under the stern, crew above
   const chP = [lerp(tp[0] - 1.25, st - 3.9, hold), SEA.y + lerp(0.34, 0.95, hold), Math.max(tp[2] + 2.5, LANE_Z + 7.4 - 0.8 * hold)];
   const mid = [st + 0.6, lerp(SEA.y + 0.75, 1.95, hold), LANE_Z + 1.3], chL = [lerp(tp[0] + 1.0, mid[0], hold), mid[1], lerp(tp[2] - 4.0, mid[2], hold)];
-  const enP = [cr[0] - 3.35, cr[1] + 0.55, cr[2] + 2.9], enL = [cr[0] + 0.05, cr[1] - 0.12, cr[2] - 0.05];
+  const enP = [cr[0] - 3.9, cr[1] + 0.75, cr[2] + 3.4], enL = [cr[0] - 0.05, cr[1] - 0.05, cr[2] - 0.05];   // V5: both fully in frame, cap against the sky
   const pos = [lerp(chP[0], enP[0], k) - arc * 0.4, lerp(chP[1], enP[1], k), lerp(chP[2], enP[2], k) + arc];
   const fast = 1 - sm(SLOW.dec0, SLOW.dec1, f);   // a little life in the real-speed part, steady in the slowest moment
-  return S(pos, [lerp(chL[0], enL[0], k), lerp(chL[1], enL[1], k), lerp(chL[2], enL[2], k)], lerp(lerp(58, 62, hold), 42, k), (-5 + 1.5 * Math.sin(f * 0.9)) * fast); };
+  return S(pos, [lerp(chL[0], enL[0], k), lerp(chL[1], enL[1], k), lerp(chL[2], enL[2], k)], lerp(lerp(58, 62, hold), 45, k), (-5 + 1.5 * Math.sin(f * 0.9)) * fast); };
 const camR = (f) => {
   if (inRing(f) && f < 681) return ringCam(f);
   if (f >= 681 && f < 693) return cam(f);

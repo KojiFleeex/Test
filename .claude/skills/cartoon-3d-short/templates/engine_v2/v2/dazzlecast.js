@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { StickPuppet, hash, spr } from "./stick3d.js";
 import * as PR from "./props.js";
-import { HOOKREL, ENDCAM, K, BOARD, END, RAFT, TT, SCOPE, UBOAT, CABIN, FIELDS, MODEL_WIN, NAVY, RAG, SPIN, ramp, SLOW, sceneF } from "./stories/dazzle_layout.js";
+import { HOOKREL, ENDCAM, K, BOARD, JETTY, SINK, END, RAFT, TT, SCOPE, UBOAT, CABIN, FIELDS, MODEL_WIN, NAVY, RAG, SPIN, ramp, SLOW, sceneF } from "./stories/dazzle_layout.js";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (x) => { const k = cl(x); return k * k * (3 - 2 * k); };
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -233,6 +233,15 @@ export function makeDazzleCast(scene, W) {
   { const g = new THREE.SphereGeometry(0.045, 12, 8), d = new THREE.Mesh(g, M("#7fc8ff", 0.1, 0, { emissive: "#3a7ab0", emissiveIntensity: 0.45 })); d.scale.set(0.8, 1.3, 0.6); sdrop.add(d);
     const di = new THREE.Mesh(g, INKM); di.scale.set(1.0, 1.53, 0.72); sdrop.add(di); }
   const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), M("#e0a92a", 0.5)); pencil.visible = false; scene.add(pencil);
+  // V5: loss ledger (clipboard) - one tick per sunk ship, redrawn only when the count changes
+  const ledger = new THREE.Group(); ledger.visible = false; scene.add(ledger);
+  const lgC = document.createElement("canvas"); lgC.width = 256; lgC.height = 320; const lgT = new THREE.CanvasTexture(lgC); lgT.colorSpace = THREE.SRGBColorSpace; let lgN = -1;
+  const lgDraw = (n, wob) => { const x = lgC.getContext("2d"); x.fillStyle = "#f3ecd9"; x.fillRect(0, 0, 256, 320); x.fillStyle = "#1b2233"; x.font = "bold 34px Georgia"; x.fillText("LOSSES", 58, 48);
+    x.strokeStyle = "rgba(27,34,51,0.35)"; x.lineWidth = 2; for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(24, 84 + i * 28); x.lineTo(232, 84 + i * 28); x.stroke(); }
+    x.strokeStyle = "#1b2233"; x.lineWidth = 5; x.lineCap = "round"; for (let i = 0; i < n; i++) { const y = 74 + i * 28, j = Math.min(1, i / 6) * wob; x.beginPath(); x.moveTo(40 + 3 * j, y - 2); x.lineTo(52, y + 8 - 4 * j); x.lineTo(76 + 12 * j, y - 12 + 6 * j); x.stroke(); x.beginPath(); x.moveTo(96, y); x.lineTo(150 + 40 * Math.sin(i * 1.7) * j + 30, y - 2 + 4 * j); x.stroke(); }
+    lgT.needsUpdate = true; };
+  { const b = new THREE.Mesh(PR.rbox(0.36, 0.46, 0.03, 0.01), M("#8a5a33", 0.6)); ledger.add(b); const pp = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshStandardMaterial({ map: lgT, roughness: 0.9 })); pp.position.z = 0.017; ledger.add(pp);
+    const cl = new THREE.Mesh(PR.rbox(0.14, 0.04, 0.03, 0.01), M("#c9ccd2", 0.3, 0.8)); cl.position.set(0, 0.22, 0.025); ledger.add(cl); }
   const RY = RAFT.y + 0.08;                 // raft deck top
   const A3 = (v) => [v.x, v.y, v.z];
   const head = (p) => A3(p.anchor("head", V()));
@@ -248,7 +257,7 @@ export function makeDazzleCast(scene, W) {
     p.pose(t, s);
     if (o.reach) { p.object.updateMatrixWorld(true); for (const r of o.reach) if (r.k > 0.001) reachArm(p, r.hand === "handA" ? 1 : 0, r.target, r.k, r.pole, r.stretch ?? 0.8); }
   };
-  const hideAll = () => { for (const p of Object.values(P)) p.object.visible = false; for (const b of [brushP, brushM, brushS]) b.g.visible = false; rag.g.visible = false; pencil.visible = false; sdrop.visible = false; };
+  const hideAll = () => { for (const p of Object.values(P)) p.object.visible = false; for (const b of [brushP, brushM, brushS]) b.g.visible = false; rag.g.visible = false; pencil.visible = false; ledger.visible = false; sdrop.visible = false; };
 
   // ---------------------------------------------------------------- brush tip paths over the hull (painter / Malerin)
   const front = (i, f) => FIELDS[i].k ? W.mask.front(i, FIELDS[i].k(f)) : W.mask.front(i, ramp(f, FIELDS[i].win[0], FIELDS[i].win[1]));
@@ -267,6 +276,28 @@ export function makeDazzleCast(scene, W) {
   // ---------------------------------------------------------------- per frame
   const act = (f, t, { cam }) => {
     hideAll();
+    // ================= V5 SINKING (ChatGPT V4): the officer keeps the loss ledger on a jetty; calm ticks first, then the ships go
+    // faster than he can write (hectic ticks, glances), at the eighth he stops, pencil down, stares at the empty water
+    if (f >= K.german - 6 && f < K.norman + 2) {
+      const oPos = [JETTY.x + 0.3, RY, JETTY.z + 0.1], fleetC = [0.3, -0.4, 13.0], Ob = P.officer;
+      const n = SINK.filter((s0, i) => i < 7 && f >= s0 + 5).length, last = SINK[7], stop = ramp(f, last + 2, last + 8);
+      const hd = toward(oPos, [cam.position.x, 0, cam.position.z]) - 0.75,   // faces us 3/4 (ledger readable), glances back over his shoulder at the fleet
+        _u = 0, fw = [Math.sin(hd), 0, Math.cos(hd)], rt = [Math.cos(hd), 0, -Math.sin(hd)];
+      const lg = add3(add3(oPos, fw, 0.42), [rt[0] * 0.1, 1.02 - 0.22 * stop, rt[2] * 0.1]);
+      ledger.visible = true; ledger.position.set(...lg); ledger.rotation.set(-0.95 - 0.5 * stop, hd, 0, "YXZ");
+      if (n !== lgN) { lgN = n; lgDraw(n, 1); }
+      // pencil: a tick stroke after each sinking (stroke gets shorter/faster as the gaps shrink)
+      const prev = [...SINK.slice(0, 7)].reverse().find((s0) => f >= s0 + 1), ph = prev ? cl((f - prev - 1) / 4) : 1, row = Math.min(n, 7);
+      const rowP = add3(lg, [0, 0.13 - 0.045 * row, 0], 1), tip = add3(add3(rowP, rt, -0.05 + 0.08 * Math.sin(ph * Math.PI)), [0, 0.03 + 0.04 * (1 - Math.sin(ph * Math.PI)), 0]);
+      const tipD = l3(tip, add3(lg, [0, -0.35, 0]), stop); pencil.visible = true; pencil.position.set(...add3(tipD, [0, 0.16, 0.05]));
+      pencil.rotation.set(0.5 + 0.9 * stop, hd, 0.25, "YXZ");
+      const hectic = ramp(f, SINK[3], SINK[5]), glance = prev && f < last ? bump(f, prev + 4, prev + 5, prev + 7, prev + 9) : 0;
+      const lookAt = f >= last - 1 ? [fleetC[0], fleetC[1] + 0.2, fleetC[2] - 1] : glance > 0.4 || f < SINK[0] + 2 ? fleetC : lg;
+      put(Ob, t, { pos: oPos, heading: hd, pull: 0.55, fc: 0.55, arms: ARMX.down(), look: lookAt, life: 0.5,
+        body: { leanF: 0.12 + 0.12 * hectic - 0.2 * stop + 0.03 * Math.sin(f * 1.3) * hectic },
+        reach: [{ hand: "handB", target: add3(lg, [rt[0] * -0.12, -0.12, rt[2] * -0.12]), k: 1, stretch: 1.2 }, { hand: "handA", target: add3(pencil.position.toArray(), [0, -0.12, 0]), k: 1 - 0.5 * stop, stretch: 1.2 }],
+        faces: emoF([[K.german - 6, "determined"], [SINK[2], "worried"], [SINK[4], "nervous"], [last + 2, "stare"], [last + 12, "worried", { brow: [0.5, 0.6] }]]) }, cam);
+    }
     const raftOn = f < K.german, studioOn = (f >= K.norman - 2 && f < K.imagine + 4) || (f >= K.did - 4 && f < K.but2 - 2);
     const shipZ = W.ship.group.position.z;
     // ================= RAFT (hook + rag gag)
@@ -333,7 +364,7 @@ export function makeDazzleCast(scene, W) {
         bl.light.scale.y = Math.max(1e-3, kL); bl.light.visible = kL > 0.002; bl.dark.scale.y = Math.max(1e-3, kD); bl.dark.visible = kD > 0.002; }
       // Wilkinson
       let wPos = [TT.x - 1.7, 0, TT.z + 1.85], wHd = toward(wPos, T0), wReach = [], wArms = ARMX.down(), wLook = T0, wBody = {}, wAct = "idle";
-      if (f < 430) { wPos = [TT.x - 0.8, 0, TT.z + 1.05]; wHd = toward(wPos, [TT.x + 0.5, 0, TT.z + 3.2]);   // 3/4 to camera: faces readable
+      if (f < 436) { wPos = [TT.x - 0.85, 0, TT.z + 2.05]; wHd = toward(wPos, [TT.x + 0.7, 0, TT.z + 4.2]);   // V5: in FRONT of the table (was inside the disc radius -> 'stuck in the table')   // 3/4 to camera: faces readable
         const drop = ramp(f, 408, 416);   // arms drop after the second blind
         if (f >= 346) wReach = [{ hand: "handA", target: grip, k: ramp(f, 346, 354) * (1 - drop), stretch: 1.6 }, { hand: "handB", target: add3(grip, [-0.25, -0.05, 0.1]), k: bump(f, 380, 383, 397, 402), stretch: 1.6 }];
         wLook = f > 364 && f < 371 ? [cam.position.x, cam.position.y, cam.position.z] : mW; wBody = { leanF: 0.15 * bump(f, 380, 384, 398, 404) - 0.22 * drop }; }
@@ -350,14 +381,14 @@ export function makeDazzleCast(scene, W) {
           [K.then + 6, "curious", { eyes: "half" }], [K.submarine, "smug"], [K.what + 2, "cocky"], [K.looking + 4, "worried"]]) }, cam);
       // Malerin
       let mPos = [TT.x + 2.0, 0, TT.z + 1.85], mHd = toward(mPos, T0), mReach = [], mArms = ARMX.crossed(), mLook = T0, mBody = {};
-      if (f < 420) { mPos = [TT.x + 1.0, 0, TT.z + 1.1]; mHd = toward(mPos, [TT.x - 0.4, 0, TT.z + 3.2]); mArms = ARMX.down(); mLook = f > 365 && f < 371 ? head(Wk) : mW;
-        const pull = Math.max(bump(f, BL1[0] - 3, BL1[0], BL1[1] - 3, BL1[1] + 2), bump(f, BL2[0] - 3, BL2[0], BL2[1] - 3, BL2[1] + 2)), knob = [TT.x + 1.5, 1.62 - 0.38 * pull, TT.z + 0.5];
+      if (f < 420) { mPos = [TT.x + 0.95, 0, TT.z + 2.05]; mHd = toward(mPos, [TT.x - 0.6, 0, TT.z + 4.2]); mArms = ARMX.down(); mLook = f > 365 && f < 371 ? head(Wk) : mW;
+        const pull = Math.max(bump(f, BL1[0] - 3, BL1[0], BL1[1] - 3, BL1[1] + 2), bump(f, BL2[0] - 3, BL2[0], BL2[1] - 3, BL2[1] + 2)), knob = [TT.x + 1.45, 1.62 - 0.38 * pull, TT.z + 1.55];
         const bl = W.blinds.userData; bl.knob.position.set(...knob); const top = bl.top, d = [knob[0] - top[0], knob[1] - top[1], knob[2] - top[2]], L = Math.hypot(...d);
         bl.cord.position.set(...top); bl.cord.scale.set(1, L, 1); bl.cord.quaternion.setFromUnitVectors(V(0, 1, 0), V(d[0] / L, d[1] / L, d[2] / L));
         mReach = [{ hand: "handB", target: knob, k: ramp(f, 362, 368) * (1 - ramp(f, 406, 410)), stretch: 1.3 }];
         if (f >= 408) { const hb = [mPos[0] + 0.32, 1.72, mPos[2] - 0.05], up = ramp(f, 408, 414); brushS.set(add3(hb, [0.06, 0.45, 0.02]), add3(hb, [-0.02, -0.18, 0])); brushS.g.visible = up > 0.05;
           mReach = [{ hand: "handB", target: hb, k: up, stretch: 1 }]; } }
-      else if (f < 446) { mPos = l3([TT.x + 1.0, 0, TT.z + 1.1], [TT.x + 1.5, 0, TT.z + 1.85], ramp(f, 418, 426)); mReach = [{ hand: "handA", target: grip, k: ramp(f, 422, 430), stretch: 1.4 }]; mArms = ARMX.down(); mLook = mW; }
+      else if (f < 446) { mPos = l3([TT.x + 0.95, 0, TT.z + 2.05], [TT.x + 1.5, 0, TT.z + 1.85], ramp(f, 418, 426)); mReach = [{ hand: "handA", target: grip, k: ramp(f, 422, 430), stretch: 1.4 }]; mArms = ARMX.down(); mLook = mW; }
       else if (f < K.spun) { mPos = [TT.x + 1.4, 0, TT.z + 1.85]; mHd = toward(mPos, T0); mArms = ARMX.down();   // paints the model: small brush on the current field front
         const wi = MODEL_WIN.findIndex(([a, b]) => f < b + 2), i = wi < 0 ? FIELDS.length - 1 : wi, [a, b] = MODEL_WIN[i], uv = W.mmask.front(i, ramp(f, a, b));
         const tip = A3(W.model.sidePoint(uv[0], uv[1], V(), 0.02)); brushS.set(tip, add3(tip, nrm3([0.6, 0.55, 0.6]), 0.5)); mReach = [{ hand: "handA", target: add3(tip, nrm3([0.6, 0.55, 0.6]), 0.42), k: 1, stretch: 1.5 }]; mLook = tip; mBody = { leanF: 0.2 }; }
@@ -416,6 +447,9 @@ export function makeDazzleCast(scene, W) {
       const oPos = A3(W.ship.toWorld(e1.x, e1.h, e1.hb - 0.55)), sPos0 = A3(W.ship.toWorld(e2.x, e2.h, e2.hb - 0.55));
       const rail = (e, dx) => A3(W.ship.toWorld(e.x + dx, e.h + 0.42, e.hb - 0.05));
       const tp = A3(W.torp.position), T0 = R(SLOW.ship + 2), T1 = R(SLOW.back0 - 2), B0 = R(SLOW.back0), B1 = R(SLOW.end);
+      // V5 (ChatGPT V4): the officer composes himself (dignity) while his cap still floats, the cap stays up until the camera has
+      // arrived (~12 frames readable), drops, he blinks and glances down at the sailor who still clings to his arm; staggered reactions
+      const CAPD = R(SLOW.back0 - 6), CAPF = R(SLOW.back1 + 4), CAPL = CAPF + 3, GLA = CAPL + 3;
       const flinch = slowOn ? ramp(f, T0 + 1.2, T0 + 3.5) : 0, cling = slowOn ? ramp(f, T0 + 2.5, T0 + 6) : 0, freeze = slowOn ? ramp(f, B0 + 4, B0 + 7) : 0;
       const relax = safer ? ramp(f, K.crews, K.crews + 8) : 0, mop = safer ? bump(f, (K.crews + 6), (K.crews + 6) + 6, K.safer + 10, K.safer + 18) : 0;
       let reach = [{ hand: "handB", target: rail(e1, -0.25), k: (1 - relax) * (1 - 0.7 * flinch), stretch: 1 }, { hand: "handA", target: rail(e1, 0.25), k: (1 - relax) * (1 - 0.7 * flinch), stretch: 1 }];
@@ -423,18 +457,18 @@ export function makeDazzleCast(scene, W) {
         rag.g.visible = mop > 0.02; rag.g.position.set(...rp); rag.g.rotation.set(0.4, 0.6, 0.3); rag.g.scale.setScalar(Math.max(1e-4, 0.75 * ramp(f, K.crews + 2, K.crews + 8))); rag.draw(1);
         reach = [{ hand: "handA", target: add3(rp, [0, -0.1, 0]), k: ramp(f, K.crews + 2, K.crews + 6), stretch: 1.2 }]; }
       const water = slowOn ? A3(W.ship.toWorld(-W.ship.L / 2 - 1.6, 0.6, 3.2)) : [tp[0], tp[1], tp[2]];   // they stare down at the water just behind the stern (faces toward the aft camera)
-      put(P.officer, t, { pos: oPos, heading: toward(oPos, safer ? [oPos[0] + 1, oPos[1], oPos[2] + 4] : [oPos[0] - 3, oPos[1], oPos[2] + 1.5]), pull: 0.45, fc: safer ? 0.35 : 0.5, arms: flinch > 0.5 ? ARMX.raise() : ARMX.down(), look: safer ? null : water, reach,
-        life: slowOn ? 0.5 * (1 - freeze) : 0.5, body: { leanF: safer ? -0.05 : 0.15 - 0.45 * flinch + 0.25 * freeze },
-        faces: safer ? emoF([[K.but2 - 4, "worried"], [K.crews, "content"], [K.safer, "happy"]]) : [[(T0 - 6) / 30, "worried", {}], [(T0 + 1.2) / 30, "scared", {}], [(B0 + 4) / 30, "stare", {}]] }, cam);
+      put(P.officer, t, { pos: oPos, heading: toward(oPos, safer ? [oPos[0] + 1, oPos[1], oPos[2] + 4] : [oPos[0] - 3, oPos[1], oPos[2] + 1.5]), pull: 0.45, fc: safer ? 0.35 : 0.5, arms: flinch > 0.5 ? ARMX.raise() : ARMX.down(), look: safer ? null : (f >= GLA ? head(P.sailor) : f >= CAPD ? [cam.position.x, cam.position.y + 0.3, cam.position.z] : water), reach,
+        life: slowOn ? 0.5 * (1 - freeze) : 0.5, body: { leanF: safer ? -0.05 : 0.15 - 0.45 * flinch * (1 - 0.8 * ramp(f, CAPD, CAPD + 4)) },
+        faces: safer ? emoF([[K.but2 - 4, "worried"], [K.crews, "content"], [K.safer, "happy"]]) : [[(T0 - 6) / 30, "worried", {}], [(T0 + 1.2) / 30, "scared", {}], [CAPD / 30, "determined", { brow: [0.2, 0.4] }], [(CAPL + 1) / 30, "stare", {}], [(GLA) / 30, "deadpan", { brow: [0.6, -0.2] }]] }, cam);
       // officer's cap floats up in the slow motion, drops back when real time returns (small bounce)
-      const oh = P.officer.costume.hat?.g; if (oh) { const up = slowOn ? ramp(f, T0 + 1.5, T0 + 7) * (1 - ramp(f, B0, B0 + 4)) : 0, bounce = slowOn ? bump(f, B0 + 4, B0 + 5, B0 + 6, B0 + 8) : 0;
-        oh.position.y = 0.34 * up + 0.04 * bounce; oh.rotation.set(-0.5 * up, 0, 0.35 * up); }
+      const oh = P.officer.costume.hat?.g; if (oh) { const up = slowOn ? ramp(f, T0 + 1.5, T0 + 7) * (1 - Math.pow(ramp(f, CAPF, CAPL), 2)) : 0, bounce = slowOn ? bump(f, CAPL, CAPL + 1, CAPL + 2, CAPL + 5) : 0;
+        oh.position.y = 0.62 * up + 0.06 * bounce; oh.position.x = -0.08 * up; oh.rotation.set(-0.45 * up, 0, 0.5 * up + 0.12 * Math.sin(f * 0.35) * up); }
       const sPos = l3(sPos0, [oPos[0] - 0.5, oPos[1], oPos[2] - 0.58], cling);   // V4: beside him (left in the crane shot), grabbing his arm - no overlap
       const oc = head(P.officer);
-      put(P.sailor, t, { pos: sPos, heading: toward(sPos, water), pull: 0.6, fc: 0.5, action: "idle", look: cling > 0.6 ? water : water, life: slowOn ? 0.5 * (1 - freeze) : 0.5,
-        arms: cling > 0.3 ? ARMX.raise() : ARMX.down(), body: { leanF: 0.1 + 0.2 * cling },
-        reach: cling > 0.01 ? [{ hand: "handA", target: [oc[0] - 0.05, oc[1] - 0.45, oc[2] + 0.05], k: cling, stretch: 1.2 }, { hand: "handB", target: [oc[0] - 0.1, oc[1] - 0.7, oc[2] - 0.12], k: cling, stretch: 1.2 }] : [],
-        faces: safer ? emoF([[K.but2, "content"]]) : [[(T0 - 6) / 30, "curious", {}], [(T0 + 1.5) / 30, "scared", {}], [(B0 + 4) / 30, "stare", {}]] }, cam);
+      put(P.sailor, t, { pos: sPos, heading: toward(sPos, water), pull: 0.6, fc: 0.5, action: "idle", look: f >= CAPF ? head(P.officer) : water, life: slowOn ? 0.5 : 0.5,
+        arms: cling > 0.3 ? ARMX.raise() : ARMX.down(), body: { leanF: 0.1 + 0.2 * cling, lean: 0.18 * cling },
+        reach: cling > 0.01 ? [{ hand: "handA", target: add3(A3(P.officer.anchor("handB", V())), [0.0, 0.05, 0.02]), k: cling, stretch: 1.4 }, { hand: "handB", target: [oc[0] - 0.22, oc[1] - 0.62, oc[2] - 0.05], k: cling, stretch: 1.4 }] : [],
+        faces: safer ? emoF([[K.but2, "content"]]) : [[(T0 - 6) / 30, "curious", {}], [(T0 + 3) / 30, "scared", {}], [(CAPL + 2) / 30, "scared", { eyes: "wide" }]] }, cam);
     }
     // ================= END (V2, ChatGPT review): both LARGE left/right facing the lens, the zebra ship sails between them;
     // on "they hid where it was going" they point opposite ways (he: back, she: ahead = right), then glance at each other

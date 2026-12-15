@@ -12,7 +12,7 @@ import { buildTabletop } from "./tabletop.js";
 import { buildOutdoor } from "./outdoor.js";
 import { studioEnv } from "./reflect.js";
 import { BOARD, SEA, MEADOW, STUDIO, CABIN, FLAP, SHIP, RAFT, LANE_Z, MODEL_K, TT, SCOPE, UBOAT, K, END, FIELDS, MODEL_WIN, NAVY, WHITE, PETROL, GREY,
-  fieldK, shipPose, RINGCUT, ENDCAM, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF, TORP, torpZ } from "./stories/dazzle_layout.js";
+  fieldK, shipPose, RINGCUT, ENDCAM, JETTY, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF, TORP, torpZ } from "./stories/dazzle_layout.js";
 const PI = Math.PI, TAU = PI * 2;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -399,6 +399,10 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
 
   // ------------------------------------------------ eight grey merchant models (sinking shot) + enemy periscope
   const fleet = []; const fleetG = new THREE.Group(); fleetG.name = "fleet"; world.add(fleetG);
+  // V5: small jetty for the officer who keeps the loss ledger (part of fleetG -> only in the sinking shot)
+  { const Bj = new Bag(bagMats()), top = RAFT.y; for (let i = 0; i < 6; i++) Bj.box("matte", JETTY.w, 0.07, JETTY.d / 6 - 0.02, JETTY.x, top, JETTY.z - JETTY.d / 2 + (i + 0.5) * JETTY.d / 6, i % 2 ? "#a0703f" : "#b07c48");
+    for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) Bj.cyl("matte", 0.07, 0.07, 1.4, 8, JETTY.x + dx * (JETTY.w / 2 - 0.1), top - 0.7, JETTY.z + dz * (JETTY.d / 2 - 0.1), "#5e4128");
+    const jg = new THREE.Group(); Bj.build(jg); P.shadowAll(jg); fleetG.add(jg); }
   for (let i = 0; i < 8; i++) { const g = new THREE.Group(), Bf = new Bag(bagMats());
     Bf.box("paint", 3.6, 0.9, 1.0, 0, 0.2, 0, "#8a9096", 0, 0, 0, 0.2); Bf.box("paint", 1.0, 0.6, 0.7, -0.3, 0.9, 0, "#a3a8ad"); Bf.cyl("paint", 0.16, 0.18, 0.8, 8, 0.4, 1.1, 0, "#3a3f45");
     Bf.geo("paint", triPrism(1.0, 0.7, 0.9), 1.95, 0.2, 0, "#8a9096", 0, 0, -PI / 2); Bf.build(g); P.shadowAll(g);
@@ -451,7 +455,7 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
   // V4 (ChatGPT V3): backdrop = grey sea under a grey sky (the grey model "hides" in front of it) + two ROLLER BLINDS on a brass bar
   // (light sky, dark storm) that the Malerin pulls down by a cord: the model pops out against both (Wilkinson's failed hiding test)
   const card = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.9, 0.08), new THREE.MeshStandardMaterial({ roughness: 0.85, map: canvasTex(512, 256, (x, W, H) => {
-    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#bfc5c9"); g.addColorStop(0.55, "#b6bcc0"); g.addColorStop(0.56, "#abb2b6"); g.addColorStop(1, "#a3aaae"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#b3b9bd"); g.addColorStop(0.55, "#abb1b5"); g.addColorStop(0.56, "#a1a8ac"); g.addColorStop(1, "#9aa1a5"); x.fillStyle = g; x.fillRect(0, 0, W, H);   // V5: model-grey; the white blind glows (emissive) for contrast
     const r = P.rng(14); for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "70,76,80" : "170,176,180"},0.12)`; x.fillRect(r() * W, H * 0.56 + r() * H * 0.44, 10 + r() * 40, 1.5); } }) }));
   const blinds = new THREE.Group(); blinds.position.set(TT.x + 0.2, TT.y + 1.66, TT.z - 1.5); studio.add(blinds);
   { const Bb = new Bag(bagMats()); Bb.cyl("brass", 0.06, 0.06, 3.7, 12, 0, 0.04, 0, "#d9a948", 0, 0, Math.PI / 2); Bb.cyl("brass", 0.06, 0.06, 3.7, 12, 0, 0.04, -0.14, "#d9a948", 0, 0, Math.PI / 2);
@@ -462,6 +466,7 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
       m.position.y = -0.875; m.castShadow = true; pv.add(m); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.5, 8), new THREE.MeshStandardMaterial({ color: "#6b4a33", roughness: 0.6 })); rod.rotation.z = Math.PI / 2; rod.position.y = -1.75; pv.add(rod);
       pv.scale.y = 1e-3; pv.visible = false; return pv; };
     blinds.userData.light = mk([[0, "#ffffff"], [0.55, "#f7fbfc"], [0.56, "#eef5f7"], [1, "#e6eff2"]], -0.14);
+    { const lm = blinds.userData.light.children[0].material; lm.emissive = new THREE.Color("#ffffff"); lm.emissiveMap = lm.map; lm.emissiveIntensity = 0.55; }   // V5: paper-white even in the studio shade
     blinds.userData.dark = mk([[0, "#1d2530"], [0.55, "#28313c"], [0.56, "#151d25"], [1, "#0e151b"]], 0);
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 6), new THREE.MeshStandardMaterial({ color: "#efe6cf", roughness: 0.8 })); cord.geometry.translate(0, 0.5, 0); studio.add(cord); blinds.userData.cord = cord;
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshStandardMaterial({ color: "#d9a948", roughness: 0.3, metalness: 0.8 })); studio.add(knob); blinds.userData.knob = knob;
