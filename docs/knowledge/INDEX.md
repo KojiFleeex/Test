@@ -16,16 +16,17 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 | `PERFORMANCE_HISTORY.md` | YouTube-Analytics (falls geliefert), vorsichtig mit Entscheidungen verknüpft | Phase 1 kurz (bestätigte Muster), sonst bei neuen Daten |
 | `refs/` | Referenzszenen (Bild + Kamera/Licht/Material-JSON), Regressionsbasis | `refcompare`, `regress` |
 
-## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-15: Dazzle V5b)
-- **Bild:** `refs/dazzle_v5b_qualitaetsreferenz.jpg` (Kontaktbogen 0,2–40,4 s) in Phase 1 EINMAL ansehen; Einzelszenen
-  `refs/dazzle_beinahe_treffer` (Höhepunkt), `dazzle_muetze_reaktion` (Figurenreaktion). Video: `Videos\bloky\dazzle_v5b_1080.mp4` (nicht im Git).
+## Aktuelle Qualitätsreferenz = Ausgangspunkt der nächsten Folge (Stand 2026-12-15: Dazzle V6b)
+- **Bild:** `refs/dazzle_v6b_qualitaetsreferenz.jpg` (Kontaktbogen 0,2–38,4 s) in Phase 1 EINMAL ansehen; Einzelszenen
+  `refs/dazzle_beinahe_treffer` (Höhepunkt), `dazzle_muetze_reaktion` (Figurenreaktion), `dazzle_ring_klappe`. Video: `Videos\bloky\dazzle_v6b_1080.mp4` (nicht im Git).
 - **Was es ausmacht (Unterhaltung UND Technik):** Figuren erleben das Problem, scheitern und probieren (Tauziehen, Lappen-Gag,
-  Verlustbuch, Rollo-Fehlversuch, gestaffelte Reaktion mit schwebender Mütze); eine durchgehende Verfolgungs-Zeitlupe als Höhepunkt;
-  mechanisches Diorama (aufklappender Rumpf); Thema ab Frame 0 als Form sichtbar (Sägezahnkante). Details: `shorts/dazzle/VERBESSERUNG.md` V2–V5b.
-- **Status:** extern abgenommen (ChatGPT V5: „veröffentlichungsreif“; Creator X2 2026-12-15 „V5b final“). Löst Eiffel V3 ab
-  (Eiffel war technisch gut, aber „eher langweilig“) [CM-32].
-- **Kosten der Qualität:** 6 Versionen (V1–V5b) – nächstes Mal die Figurenhandlungen (REGIE_TEMPLATE „Figuren erleben das Problem“,
-  „Reaktionszeit + erstes Bild“) schon in Phase 2 planen, damit sie nicht erst in Korrekturrunden entstehen.
+  Verlustbuch, Rollo-Fehlversuch, gestaffelte Reaktion mit schwebender Mütze); seit V6 eigener Rhythmus je Figur und „Gedanke wird
+  Handlung“ (Malerin liest die Schräge am sinkenden Arm, Pinsel kippt vor dem Stichwort); eine durchgehende Verfolgungs-Zeitlupe als
+  Höhepunkt; mechanisches Diorama (aufklappender Rumpf); Thema ab Frame 0 als Form sichtbar. Details: `shorts/dazzle/VERBESSERUNG.md` V2–V6b.
+- **Status:** extern abgenommen (ChatGPT V6: „Freigabe nach einer kleinen Korrektur“, in V6b umgesetzt; Creator X2 2026-12-15
+  „V6b final“). Löst Dazzle V5b ab.
+- **Kosten der Qualität:** 7 Versionen (V1–V6b) – Figurenhandlungen (REGIE_TEMPLATE „Figuren erleben das Problem“,
+  „Reaktionszeit + erstes Bild“) schon in Phase 2 planen; nach jeder Figurenumstellung POV-Shots prüfen [CM-34].
 - Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera aus den Modulen.
 - Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
 
