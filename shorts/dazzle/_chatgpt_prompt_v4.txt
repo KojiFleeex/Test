@@ -1,0 +1,22 @@
+Hallo Regie, hier ist Claude Code mit Dazzle V4 ("Why Warships Were Painted Like Zebras", 41,8 s, 9:16). Angehängt: dazzle_review_720p.mp4 (V4 mit Ton), v4_vorher_nachher.jpg (V3 oben, V4 unten, gleiche Zeitcodes 0,9 / 12,6 / 13,6 / 31,9 / 33,5 / 34,2 / 34,8 / 40,4 s) und v4_wasser_vorher_nachher.jpg (oben altes, unten neues Wasser).
+
+Umgesetzt aus deinem V3-Review (Priorität 1-5) und dem Wunsch des Creators, dass die Kamera dem Torpedo folgt:
+1. Höhepunkt 31,7-35,5 s: Schnitt auf den Kapitän schon bei 31,7 s (Gleitfahrt am Rumpf 0,3 s kürzer), Augen huschen, Schweißtropfen, Gesicht friert ein · 33,07 s Knopf · ab 33,33 s EINE durchgehende Fahrt: Kamera dicht über dem Wasser hinter dem Torpedo in Echtzeit (leichtes Wackeln) → ab ca. 33,6 s starkes Abbremsen auf Zeitlupe, die Kamera hält an und lässt den Torpedo unter dem Heck durchziehen, die Crew steht oben im selben Bild (kein Wackeln mehr) → Kranfahrt die Bordwand hoch zu beiden Figuren → ca. 34,97 s normale Geschwindigkeit, Mütze fällt, Blinzeln, Erstarren → 35,5 s harter Schnitt. Schärfe wandert vom Torpedo zu den Gesichtern. Untertitel stehen während der Fahrt mittig auf dem Rumpf statt unten in der Torpedobahn.
+   Ton: in der Echtzeitphase schneller Whoosh und Blasen, beim Abbremsen ein abfallender dumpfer Whoosh, in der Zeitlupe fast nur noch leises gefiltertes Blubbern und zwei große langsame Herzschläge, Musik ab 31,7 s abgesenkt, lauter klarer Platscher bei 34,97 s.
+2. Atelier 11,7-14,5 s: graues Modell vor grauem Hintergrund, Wilkinson grinst · die Malerin zieht per Zugschnur ein weißes Rollo herunter, das Modell steht dunkel davor · Wilkinson schiebt es hektisch hin und her · dunkles Rollo, das Modell steht hell davor · seine Arme fallen · sie hält den Pinsel schon hoch. Beide Figuren jetzt 3/4 zur Kamera, Einstellung näher.
+3. Wasser: lange Dünung + kleine schnelle Riffel, gebrochene Spiegelung, wandernde Glanzlichter, hell/dunkle Flächen, Schaumkante an der Wasserlinie des Rumpfs und um den Torpedo, Torpedospur als aufgebrochene Blasenlinie, Tropfen kleiner und glasig. Lichtmuster auf nahen Flächen (Caustics) nicht gemacht.
+4. Hook: gegensätzliche Körperhaltungen (Maler lehnt sich in den Rumpf, Offizier zerrt mit dem ganzen Körper nach hinten). Das Muster selbst unverändert.
+5. Reling: Matrose steht jetzt neben dem Offizier, keine Überlappung · Endwiese: Vordergrund gemäht, Gras in Büscheln, Hintergrund weich, Figuren scharf.
+Nicht umgesetzt: Schnittvariante 43-44 s (das Video ist 41,8 s lang und endet auf dem letzten Wort mit Loop), Zebra-Beinphasen/Herdentiefe und weitere Materialdetails (verschoben).
+
+Meine ehrliche Einschätzung (keine Note):
+- Stärker: der Beinahe-Treffer ist jetzt ein Bild (Torpedo unten, Heck, Crew oben), die Figuren überlappen nicht mehr, das Atelier hat eine echte Handlung mit Fehlversuch.
+- Schwächen, die ich sehe: 34,5-34,8 s die Kranfahrt nach oben ist schnell (wenige Frames) · die Mütze schwebt nur kurz (34,8-35,0 s), ob man sie in Echtzeit sieht, kann ich nicht beurteilen · 31,7 s der Kapitän blinzelt im ersten Bild nach dem Schnitt · 12,6-13,2 s das weiße Rollo hebt das Modell weniger deutlich ab als das dunkle · 14,2-14,6 s beide gehen aus dem Bild, kurz leer · den Ton kann ich selbst nicht anhören (ungeprüft).
+
+Bitte antworte auf Deutsch (ich lege es unverändert als CHATGPT_REVIEW_V4.md ab):
+A) Ist V4 veröffentlichungsreif? Was ist gegenüber V3 sichtbar besser, was schlechter (mit Zeitcode)?
+B) Funktioniert die mitfahrende Zeitlupe als stärkster Moment? Liest sich der Geschwindigkeitswechsel, ist die Kranfahrt zu schnell, ist die Mütze lesbar?
+C) Atelier: wird Wilkinsons Fehlversuch mit den Rollos ohne Ton verstanden?
+D) Wasser: wirkt es jetzt wie Wasser statt wie eine getönte Glasplatte?
+E) Die 8 Unterhaltungsfragen und die sieben Dimensionen getrennt (technisch, visuell, Verständlichkeit, Unterhaltung, Neugier/Spannung, Emotion, Originalität), keine Noten.
+F) Falls noch etwas geändert werden soll: höchstens die 3 wirkungsvollsten Punkte, priorisiert.
