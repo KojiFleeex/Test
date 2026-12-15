@@ -25,7 +25,7 @@ DUR = FR / FPS; N = ns(DUR); PAD = ns(4.0)
 vt = lambda f: (f + PRE) / FPS
 import re as _re
 _kj = open(os.path.join(HERE, "..", "..", ".claude", "skills", "cartoon-3d-short", "templates", "engine_v2", "v2", "stories", "dazzle_keys.js"), encoding="utf-8").read()
-K = json.loads(_re.search(r"export const K = (\{.*?\});", _kj).group(1))
+K = json.loads(_re.search(r"export const K = (?:strict\()?(\{.*?\})", _kj).group(1))
 
 # ============================================================ samples
 RAWS = [os.path.join(HERE, "..", "ice", "sfx_dl", "raw"), L.RAW]
@@ -142,15 +142,27 @@ sm("cloth", 712, -21, .2); sm("pop", K["scope"] - 1, -19, .2, k=1)          # ca
 # --- aim: periscope ticks while the crosshair hunts, a firm tick on "aim"
 for j, f in enumerate([744, 760, 778, 794]): sm("tick", f, -22, 0, k=j)
 sm("tok", K["aim"] - 1, -14, 0, k=5)
-# --- zebras: hoof patter across the meadow
-for j, f in enumerate(range(830, 942, 5)): sm("base", f, -27 + 3 * np.sin(j * .3), -.3 + .2 * np.sin(j), k=j % 6, rt=1.3)   # V2: the bent-ear zebra
-for j, f in enumerate(range(900, 944, 3)): sm("base", f, -24 + 2 * np.sin(j), -.8 + 1.6 * (j / 14), k=(j + 3) % 6, rt=1.15)   # herd overtakes close to the lens
-sm("wh", 912, -23, wide=True, k=2); sm("tok", 942, -24, 0, k=1)
-# --- captain: nod tick, music out, FIRE (clank + low thump + bubbles), torpedo run (long whoosh + bubbles)
-sm("tick", K["guesses"] + 3, -18, 0, k=2); sm("clank", K["fires"] + 1, -13, .1, k=2); sm("boom", K["fires"] + 2, -18, 0, k=0, lows=True)
-bed("bub", K["fires"] + 4, K["fires"] + 26, -22, k=1)
-sm("whL", K["torpedo"] - 2, -15, -.5, wide=True, k=0); bed("bub", K["slides"], K["stern"] + 8, -23, k=2, p=-.4)
-sm("creak", K["slides"] + 4, -18, .3, k=1, rt=1.4)       # officer squeezes the rail
+# --- V3 zebras (now 828..896, ChatGPT V2 review): hoof patter, the herd overtakes close to the lens
+for j, f in enumerate(range(830, 896, 5)): sm("base", f, -27 + 3 * np.sin(j * .3), -.3 + .2 * np.sin(j), k=j % 6, rt=1.3)
+for j, f in enumerate(range(868, 896, 3)): sm("base", f, -23 + 2 * np.sin(j), -.8 + 1.6 * (j / 9), k=(j + 3) % 6, rt=1.15)
+sm("wh", 880, -24, wide=True, k=2)
+# --- V3 match cut zebra stripes -> hull stripes (897): one brush swish, then the sea under the hull glide
+sm("wh", 896, -19, wide=True, k=4); sm("scrape", 898, -23, .2, k=1); bed("waves", 897, 958, -31, k=1)
+# --- V3 captain close-up: tick on "guesses", heartbeat (synth, lub-dub), the sweat drop lands, BUTTON (clack + boom)
+sm("tick", K["guesses"] + 3, -18, 0, k=2)
+def heart(f, g):
+    t = np.arange(ns(.45)) / SR
+    x = np.sin(2 * np.pi * 52 * t) * np.exp(-t / .05) * (t < .14) + .6 * np.sin(2 * np.pi * 61 * np.maximum(t - .17, 0)) * np.exp(-np.maximum(t - .17, 0) / .05) * (t >= .17)
+    x = lp(x * np.minimum(1, t / .004), 180); EVLOG.append(("heart", f)); ev(x, f, g, 0, False)
+HB = [960, 978, 993, 1013, 1035]   # speeds up toward the button, slows in the slow-motion (scene time)
+for j, f in enumerate(HB): heart(f, -9 + (j in (1, 2)) * 1.5)
+sm("drip", 986, -24, .2, k=0)
+sm("clank", SLOW_BTN := K["fires"], -11, .1, k=2); sm("tok", K["fires"], -14, 0, k=5); sm("boom", K["fires"] + 1, -15, 0, k=0, lows=True)
+# --- V3 slow motion at the stern (999..1046): everything muffled and slowed: torpedo whoosh, bubbles, spray, a stretched gasp
+sm("whL", 1000, -16, -.4, wide=True, k=0, rt=.55, lp_=1400); bed("bub", 1001, 1044, -25, k=2, p=-.3)
+sm("splash", 1008, -20, -.2, k=1, rt=.5, lp_=1600); sm("gasp", 1004, -21, .2, k=0, rt=.7, lp_=2500)
+# --- back to normal speed (1046..1048): the splash comes back, cap lands on the head, rail creak, then nothing
+sm("splash", 1046, -15, -.1, k=2); sm("pop", 1047, -18, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
 # --- note: pencil hover, no tick, pencil laid down
 sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)
 # --- safer: relieved exhale, rag dab
@@ -179,7 +191,9 @@ autom = np.zeros(N); tv = np.arange(N) / SR
 def ramp_db(a, b, db, fi=0.08, fo=0.25):
     A, B = vt(a), vt(b); e = np.clip((tv - A) / fi + 1, 0, 1) * np.clip((B - tv) / fo + 1, 0, 1)
     return e * db
-autom += ramp_db(K["fires"] - 12, K["fires"] + 2, -40.0, fi=.08, fo=.12)   # ~0.45 s silence before "fires"
+autom += ramp_db(958, 1046, -12.0, fi=.6, fo=.3)        # V3: music thins under the captain close-up
+autom += ramp_db(986, 1046, -30.0, fi=.1, fo=.4)        # out for the button and the slow motion (heartbeat carries it)
+autom += ramp_db(1062, 1082, -40.0, fi=.03, fo=.5)      # silence on the hard cut to the desk, back on "nobody"
 autom += ramp_db(K["german"], K["norman"], -3.0, fi=.3, fo=.6)          # U-boat threat: thinner
 music *= dbg(autom)[None, :]
 duck = np.ones(N)

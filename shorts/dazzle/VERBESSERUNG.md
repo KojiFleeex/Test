@@ -31,3 +31,21 @@ Zeile auskommentiert (Syntaxfehler, `node --check`) [CM-18]. Fehlende Wortmarke 
 - Abgelehnt/verschoben mit Grund: Match-Cut Zebra → Rumpf/Ring (Ring kam schon vorher, Schnitt auf den Kapitän trägt den Satz); Seitenkamera Lappen (zeigt Rücken);
   Versteck-Aktion im Atelier (neue Choreografie, Aufwand > Nutzen in dieser Runde); Thumbnail A V2 (siehe T).
 - Neuer Review-Export für die Creator-Freigabe: `qa/dazzle_review_720p.mp4` (V2) · Export `dazzle_v2_1080.mp4`.
+
+# V3 – zweite Runde auf ausdrücklichen Wunsch des Creators (ChatGPT V2-Review + Creator-Punkte)
+Quelle: `CHATGPT_REVIEW_V2.md` (inkl. Creator: Zebras zu lang/hässlich, Zeitlupe beim Abschuss, zu flach, mehr Ideen). Über die
+übliche eine Korrekturrunde hinaus, vom Creator entschieden („V3 umsetzen“). Komplettrender nötig, weil die Materialien global
+wirken (Rumpf, Gras, Wände, Kleidung): F0–1252 lokal, ~7 min, 0 Credits. Vorher/Nachher: `qa/v3_vorher_nachher.jpg` (gleiche Zeitcodes).
+
+| Nr | Zeit | Vorschlag | Entscheidung + Umsetzung | Beleg | Allgemein? → Ziel |
+|---|---|---|---|---|---|
+| 1 | 27,7–32 s | Zebras neu (Anatomie, Gelenke, Mähne, organische Streifen, Galopp), Szene ~2 s, Match-Cut Streifen → Rumpf, Gleitfahrt mit Sonnenlicht | **umgesetzt.** Neues Modell (Brust/Kruppe, Knie/Sprunggelenk, Mähne, Ohren, Schweif, Streifen-Shader), Galoppfolge + Bob; Zebras 27,7–30,0 s (vorher 27,8–32,3 s); Schnitt auf gleiche Diagonale, Gleitfahrt 30,0–32,0 s mit wandernder Sonne | BEOBACHTUNGEN S11/S11b, `qa/v3_vorher_nachher.jpg` 29,0/30,5 s | allgemein → ANIMATION_LIBRARY (Streifen-Shader, Muster-Match-Cut) |
+| 2 | 32,0–35,5 s | Höhepunkt als animierte Zeitlupe: Kapitän extrem nah, Schweiß, harter Schnitt auf „fires“, Zeitlupe am Schiff (Tropfen, Schreck, Klammern, Mütze hebt), normale Geschwindigkeit, Mütze fällt, Erstarren, abrupter Schnitt; Ton | **umgesetzt.** Szenenzeit-Warp `sceneF` (Rate 0,2), Kapitän frontal mit Augen-Huschen + Schweißtropfen, Knopf-Schnitt 33,07 s, zwei Zeitlupen-Einstellungen (Torpedo auf die Linse, dann beide an der Reling), Mütze schwebt und fällt 34,9 s; Ton: Musik raus, Herzschlag, gedämpfte verlangsamte Effekte, Platscher zurück, Stille auf dem Schnitt zum Tisch | BEOBACHTUNGEN S12/S12b/S13_zeitlupe; Ton ungeprüft (U1) | allgemein → ANIMATION_LIBRARY (Zeitlupe über Szenenzeit), COMPONENT_LIBRARY OFFEN `timewarp.js` (2. Vorkommen nach Molasses) |
+| 3 | global | Materialien: Rumpf (Platten, Nieten, Rauheit, Pinselspuren, nasser Glanz), Gras, Wandputz + Skizzen, Holztisch, Kleidungsstoff, Kabine + warmes Seitenlicht, Kontaktschatten | **umgesetzt** außer Wasser (optional) und Sockelschatten (bestanden schon). Rumpf: versetzte Plattenstöße, Nietreihen, Dellen als bumpMap, Rauheitskarte, frisch gestrichene Felder glänzen; 9000 Grasbüschel + 420 Blüten (InstancedMesh); Putz mit Rissen + 4 Skizzen; Tisch mit Maserung/Kratzern/Farbklecksen; Stoff-Bump für Mäntel, Ärmel, Mützen; Kabinenplatten mit Nieten + warmes Seitenlicht | `qa/v3_vorher_nachher.jpg` 29,0/30,5/40,4 s | allgemein → COMPONENT_LIBRARY OFFEN `materials.js hullPlates` |
+| 4 | 6,9–7,3 s | Rag-Gag: Offizier dreht langsam den Kopf zur Kamera, Lappen-Hand erstarrt, Pause | **umgesetzt** (F204–219, ~10 Frames Deadpan) | BEOBACHTUNGEN S02 V3 | einmalig |
+| 5 | 40,5 s | Endbild 5–8 % weiter, linke Zeigehand im Bild | **umgesetzt** (FOV 58→62 / 56→60) | BEOBACHTUNGEN S16 V3 | einmalig |
+| 6 | Hook | Farbklecks im Gesicht + Deadpan-Blinzeln | **gebaut, wieder entfernt:** Offiziersgesicht im Hook ~20 px hoch (360er Probe), Klecks auf Handygröße nicht lesbar; Deadpan-Gesicht nach dem Loslassen bleibt | Probe `pk_fix1` F88–F96 | – |
+| 7 | 11,7–14,5 s | Atelier: Wilkinson probiert mehrere Hintergrundkarten | **nicht umgesetzt:** neue Choreografie mit Requisitenwechsel, die Zeit ging in Punkt 1–3 (höhere Priorität laut Review) | – | – |
+
+Behoben nebenbei: `sound.py` las die Wortmarken nicht mehr (Keys-Datei seit [CM-17] mit `strict(...)` umhüllt) → Regex angepasst.
+Export: `dazzle_v3_1080.mp4` · Review: `qa/dazzle_review_720p.mp4` (9,5 MB, auch in `Videos\bloky`). X1/X2 bleiben extern.

@@ -13,7 +13,7 @@ import { addSunFlare, sunPath, RimLight } from "../sunfx.js";
 import { PlanarReflection, planarMaterial, reflectFrame, noReflect, NOREFL } from "../reflect.js";
 import { thumbVariant, thumbLight, thumbDof } from "../thumb.js";
 import * as L from "./dazzle_layout.js";
-const { PRE, END, K, SEA, TT, SCOPE, UBOAT, CABIN, MODEL_K, LANE_Z, SHIP, RINGCUT, shipPose, BOARD } = L;
+const { PRE, END, K, SEA, TT, SCOPE, UBOAT, CABIN, MODEL_K, LANE_Z, SHIP, RINGCUT, shipPose, BOARD, SLOW, sceneF } = L;
 
 export { PRE, END };
 export const frames = END + PRE, fps = 30, preset = "day";
@@ -60,8 +60,8 @@ const ZEBC2 = S([-27.5, 1.8, 43.5], [-29.5, 1.0, 31.5], 48);
 const FIREC = S([-0.6, -4.9, 40.6], [0.9, -5.3, 37.4], 44);             // captain nods + fires
 const NOTE = S([TT.x - 0.9, 2.3, TT.z + 2.8], [TT.x - 2.0, 0.85, TT.z + 0.95], 36);   // pencil over the empty box
 const NOTE2 = S([TT.x - 0.95, 2.2, TT.z + 2.55], [TT.x - 2.0, 0.85, TT.z + 0.95], 36);
-const ENDC = S(L.ENDCAM, [27, -0.6, -3.5], 58);                       // V2 end: figures large left/right, ship sails between them                  // end: both figures pointing, ship sails right
-const ENDC2 = S([L.ENDCAM[0] + 0.35, L.ENDCAM[1], L.ENDCAM[2] - 0.3], [27, -0.6, -3.5], 56);
+const ENDC = S(L.ENDCAM, [27, -0.6, -3.5], 62);   // V3: ~6 % wider (ChatGPT V2: left pointing hand left the frame at 40,5 s)                       // V2 end: figures large left/right, ship sails between them                  // end: both figures pointing, ship sails right
+const ENDC2 = S([L.ENDCAM[0] + 0.35, L.ENDCAM[1], L.ENDCAM[2] - 0.3], [27, -0.6, -3.5], 60);
 const camTrack = (keys) => camTrackM(keys, { end: END });
 const cam = camTrack([
   [-12, HOOK], [96, HOOKE, "linear", 0, 1],
@@ -96,18 +96,36 @@ const ringCam = (f) => {
 // --- stern follow shots (torpedo + safer): relative to the moving ship
 const sternCam = (f, near) => { const sx = shipPose(f).x - SHIP.L / 2;
   return near ? S([sx + 4.2, 5.6, LANE_Z + 6.8], [sx + 2.0, 4.4, LANE_Z + 1.4], 42) : S([sx - 4.4, 7.2, LANE_Z + 12.5], [sx + 0.6, 2.2, LANE_Z + 0.5], 56); };
-const herdCam = (f) => { const b = L.zebAt(L.ZBENT, f), k = sm(L.ZSTOP - 6, L.ZSTOP + 6, f);   // V2: low, beside the bent-ear zebra; herd passes between it and the lens
-  return S([b.x + 2.6 - 1.4 * k, 1.15 + 0.2 * k, 38.2 - 1.2 * k], [b.x - 0.6 + 1.1 * k, 0.95 + 0.45 * k, 33.2], 58 - 8 * k); };
+const herdCam = (f) => { const b = L.zebAt(L.ZBENT, f), k = sm(K.run, K.many, f);   // V3: low dolly beside the bent-ear zebra, pushes into the passing flank, rolls to the hull diagonal
+  return S([b.x + 1.2 + 0.9 * k, 1.05 + 0.1 * k, 38.8 - 1.0 * k], [b.x + 0.3 + 2.4 * k, 1.12, 33.2 + 2.6 * k], 52 - 8 * k, -38 * sm(K.run + 2, K.many, f)); };
+// V3 match cut: the zebra flank -> the painted hull ("So many stripes"); the camera glides along the hull against the ship's motion
+const HULL0 = K.many, HULL1 = K.heading + 5;
+const hullCam = (f) => { const sx = shipPose(f).x, k = sm(HULL0, HULL1, f), x = sx + lerp(7.2, -2.6, k);
+  return S([x, lerp(0.75, 1.25, k), 5.4], [x - 1.4, lerp(1.45, 1.6, k), -1.2], 50); };
+// V3 climax: captain extreme close-up (eyes dart, then narrow; slow motion lets the sweat drop go, slow orbit), hard cut to the
+// button on "fires", then the slow-motion stern shot from aft at water level (torpedo crosses the frame, spray hangs, cap lifts)
+const CAP0 = K.heading + 5;
+const capCam = (f) => { const a = 0.95 + 0.18 * sm(CAP0, SLOW.btn, f) + 0.12 * sm(SLOW.cap0, SLOW.btn, f), r = 1.9 - 0.3 * sm(CAP0, SLOW.btn, f), hx = UBOAT.x + 0.98, hy = CABIN.y0 + 1.55, hz = UBOAT.z;
+  return S([hx - r * Math.cos(a), hy + 0.1, hz + r * Math.sin(a)], [hx, hy - 0.05, hz], 40); };
+const btnCam = (f) => { const j = Math.max(0, 1 - (f - SLOW.btn - 2) / 6) * (f >= SLOW.btn + 2 ? 1 : 0), sh = 0.02 * j * Math.sin(f * 5.3);
+  return S([UBOAT.x + 1.95 + sh, CABIN.y0 + 1.5 + sh, UBOAT.z + 1.55], [UBOAT.x + 1.25, CABIN.y0 + 1.06, UBOAT.z + 0.85], 40, 3 * j * Math.sin(f * 3.1)); };
+const SLOWB = K.slides + 4;   // second slow-motion shot: the two at the rail (cap in the air, sailor clings), freeze in real time
+const slowCam = (f) => { const st = shipPose(sceneF(f)).x - SHIP.L / 2;
+  if (f < SLOWB) { const k = sm(SLOW.ship, SLOWB, f); return S([st - 2.05, SEA.y + 0.55 + 0.1 * k, LANE_Z - 7.6 + 0.3 * k], [st - 0.35, 1.0, LANE_Z + 2.5], 50); }   // looking along the torpedo track: it runs at the lens, the stern on the left
+  const k = sm(SLOWB, SLOW.end, f); return S([st - 0.7 + 0.25 * k, 4.6, LANE_Z + 4.3 - 0.3 * k], [st + 2.25, 4.05, LANE_Z + 1.45], 40); };
 const camR = (f) => {
   if (inRing(f) && f < 681) return ringCam(f);
   if (f >= 681 && f < 693) return cam(f);
   if (inRing(f)) return ringCam(f);
-  if (f >= 828 && f < 966) return herdCam(f);
-  if (f >= 1008 && f < 1062) return sternCam(f, false);
+  if (f >= 828 && f < K.many) return herdCam(f);
+  if (f >= HULL0 && f < HULL1) return hullCam(f);
+  if (f >= CAP0 && f < SLOW.btn) return capCam(f);
+  if (f >= SLOW.btn && f < SLOW.ship) return btnCam(f);
+  if (f >= SLOW.ship && f < SLOW.end) return slowCam(f);
   if (f >= 1116 && f < 1158) return sternCam(f, true);
   return cam(f);
 };
-const CUTS = [99, 141, 255, 345, 436, 492, 552, 585, 624, 657, RINGCUT, 681, 738, 828, 966, 1008, 1062, 1116, 1158, LOOPCUT];
+const CUTS = [99, 141, 255, 345, 436, 492, 552, 585, 624, 657, RINGCUT, 681, 738, 828, 897, 958, 989, 999, 1022, 1062, 1116, 1158, LOOPCUT];
 
 export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const LAY = overlay || scene;
@@ -158,7 +176,8 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
     [141, 255, () => [1.1, 1.6, 0.2], 1.6, 0.18],
     [436, 492, () => [TT.x, TT.y + 0.3, TT.z], 2.2, 0.12],
     [700, 828, () => [UBOAT.x, CABIN.y0 + 1.6, UBOAT.z - 0.9], 1.8, 0.14],
-    [966, 1008, () => [UBOAT.x, CABIN.y0 + 1.6, UBOAT.z - 0.9], 2.0, 0.12],
+    [958, 989, () => [UBOAT.x + 0.9, CABIN.y0 + 1.66, UBOAT.z], 2.4, 0.1],
+    [989, 999, () => [UBOAT.x + 1.25, CABIN.y0 + 1.1, UBOAT.z + 0.85], 2.4, 0.1],
     [1062, 1116, () => { const n = W.note.position; return [n.x + 0.28, n.y + 0.1, n.z + 0.18]; }, 2.6, 0.1],
   ];
   const focK = (f) => { let k = 0, P = null, bo = 0, rk = 0.1; for (const [a, b, fn, o, r] of FOC) { const wv = (f >= a && f < b ? 1 : 0) * (1 - sm(b - 6, b, f)); if (wv > k) { k = wv; P = fn(f); bo = o; rk = r; } } return { k, P, bo, rk }; };
@@ -181,11 +200,13 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
       const fw = TN ? TN.frame ?? 27 : wrap(fv), f = TN ? fw : sfOf(fw), t = f / 30;
       // sinking shot: a cloud shadow dims the sun (danger), back to full sun in the studio
       sunPath(look, f, [[-12, LOOKO.sunAz, LOOKO.sunEl, 1, 0], [K.german - 4, LOOKO.sunAz, LOOKO.sunEl, 1, 0], [K.german + 6, LOOKO.sunAz, LOOKO.sunEl - 4, 0.72, 0],
-        [K.norman - 4, LOOKO.sunAz, LOOKO.sunEl - 4, 0.72, 0], [K.norman, LOOKO.sunAz, LOOKO.sunEl, 1, 0]]);
+        [K.norman - 4, LOOKO.sunAz, LOOKO.sunEl - 4, 0.72, 0], [K.norman, LOOKO.sunAz, LOOKO.sunEl, 1, 0],
+        [HULL0, LOOKO.sunAz - 14, LOOKO.sunEl + 4, 1, 0], [HULL1 - 1, LOOKO.sunAz + 30, LOOKO.sunEl - 12, 1.08, 0.3], [HULL1, LOOKO.sunAz, LOOKO.sunEl, 1, 0]]);   // V3: light wanders over the fresh paint
       const r = rigV(fv), dLook = hyp3(r.pos, r.look);
       W.od.update(f, cm, dLook, r.fov > 80 ? 0.04 : 25);
-      W.update(f, t);
-      C.act(f, t, { cam: cm });
+      const fs = sceneF(f), ts = fs / 30;   // V3: slow motion = scene time (camera stays real time)
+      W.update(fs, ts);
+      C.act(fs, ts, { cam: cm });
       if (TN && TN.hide) for (const n of TN.hide) { if (C.P[n]) C.P[n].object.visible = false; else if (C.props[n]) C.props[n].g.visible = false; }
       // ring overlay
       RINGO.g.visible = false;
@@ -204,7 +225,7 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   const RIM = new RimLight(scene, { color: "#cfe0ff", intensity: 2.0, elev: -6 });
   let FL = null;
   if (TN) thumbLight(scene, TN, { fillUp: TN.fillUp ?? 18 });
-  API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 966 && sf < 1008) ? [] : [RF], c);
+  API.afterLook = (f, c) => { W.od.fitShadow(look, API.shadowRadius(f)); const sf = sfOf(wrap(f)); reflectFrame(renderer, QS.get("norf") || (sf >= 700 && sf < 738) || (sf >= 958 && sf < 999) ? [] : [RF], c);
     if (FL) FL.track(c, look); RIM.update(c, look, V(...API.shadowFocus(f))); };
 
   const PICK = QS.get("pick") ? QS.get("pick").split(",").map(Number) : null;

@@ -89,6 +89,15 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
   UV-Polygone (`FIELDS` in `dazzle_layout.js`), je Frame Canvas-Maske mit Pinselfront `front(i, k)`, Pinselspitze der Figur folgt der Front
   (`tipPath`). Gleiche Felder auf dem Modell. **bewährt (ChatGPT: Palette/Muster gelobt)**, Story – OFFEN: als Modul `paintmask.js` verallgemeinern.
 - **Verdeckter Maßstabswechsel im Periskopring** (Dazzle 22,1 s): Ring-Overlay deckt den Schnitt Modell → echtes Schiff bei gleichem Winkel. bewährt, Story.
+- **Animierte Zeitlupe über Szenenzeit** (Dazzle V3, 33,1–35,5 s): `sceneF(f)` (Tabelle aus Raten, `dazzle_layout.js SLOW`)
+  bildet echte Frames auf Szenenframes ab; Welt und Figuren laufen mit `fs = sceneF(f)`, die Kamera in Echtzeit. Rate 0,2 in der
+  Zeitlupe, Rampe zurück auf 1, harter Schnitt setzt wieder auf echte Zeit. Hängende Tropfen = ballistische Bahnen in Szenenzeit
+  (InstancedMesh, klein, halbtransparent; große opake Kugeln lasen sich als weiße Bälle). Ton dazu: Musik raus, Herzschlag,
+  Effekte mit Rate 0,5 + Tiefpass, nach der Zeitlupe der Platscher ungefiltert. Zweite Zeit-Remap nach Molasses `SF/WF` →
+  COMPONENT_LIBRARY OFFEN. Status: gebaut, extern ungeprüft.
+- **Gestreiftes Tier ohne Textur-Naht** (Dazzle V3 Zebras): Streifen per Shader aus Vertex-Attributen `zs` (Streifenkoordinate) und
+  `zw` (Breite), im Ruhezustand gesetzt (`zStripe`), fract/smoothstep mit fwidth-Antialiasing; Galopp über Fußfolge
+  `OFF=[0.38,0.5,0,0.12]` + Körper-Bob/Nick. Status: gebaut, extern ungeprüft.
 
 ## Übergänge
 | Übergang | Wo | Status | Regel |
@@ -105,6 +114,7 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
 | Gag-Schnitt durchs Loch: Schnitt aufs Loch, Brett wird zum Auge gehoben, Auge erscheint im Loch | coppercast `plankPose` kT/kP, copper.js 404-440 | bewährt (`qa/v2/03`) | Loch braucht echte Durchbohrung + helle Auskleidung |
 | Schnitt aufs Messinstrument: kleine Bewegung im Totalen (gestrichelte Neutrallinie am Objekt) → harter Schnitt auf die Messanzeige, Punkt verlässt die Mittellinie mit Spur | eiffel.js `DASH`, `TIPCUT`, `camR` | bewährt (ChatGPT V2: "Stumm sind die Richtungen klar") | Bewegungen < 3 % Bildhöhe nie allein im Totalen zeigen [Eiffel 28,4-31,4 s] |
 | Lupen-Einsatz (HUD): Totale + großes Messdetail gleichzeitig, dünne Linie endet direkt am Messpunkt; Einsatz schrumpft in das echte Instrument und übergibt | eiffel.js `HUD` (Story, OFFEN: Modul `hudInset`) | bewährt (ChatGPT V2) | nur EIN Messkreis gleichzeitig (echtes Instrument solange ausblenden); Punkt ≥ 11 % des Einsatzradius; Overlays `transparent: true`, sonst liegt eine opake Iris darunter |
+| Muster-Match-Cut: Zebrastreifen (Kamera-Roll −38°, Streifen schräg wie die Rumpf-Diagonale) → harter Schnitt auf den Rumpf mit gleicher Diagonale → Gleitfahrt mit wanderndem Sonnenlicht | dazzle.js `herdCam`/`hullCam` | V3, extern ungeprüft | Roll in GRAD (camera.js), nicht Radiant |
 
 ## Diorama-Mechaniken (Markenzeichen seit Regie-Update V2, SHORTS_REGIE §4)
 Grundregel: dasselbe Objekt öffnet sich vor der Kamera, der Zusammenhang außen → innen bleibt sichtbar. Status wie oben.

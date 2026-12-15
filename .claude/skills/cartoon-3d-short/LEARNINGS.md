@@ -613,3 +613,11 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - Teilrender bis Videoende: `patch --t1 41.77` schreibt einen Frame zu viel (f_01253) → vor dem Muxen löschen (sonst +1 Frame).
 - Strikte Wortmarken: `gen_keys.py` exportiert `K`/`KE` als Proxy, der bei unbekanntem Namen wirft ([CM-17]); Vorlage für künftige Folgen.
 - Thumbnail-Szenen: `THUMBS.<id>.hide: ["sailor"]` blendet Figuren/Requisiten aus (`C.P[n]` oder `C.props[n].g`).
+
+## Dazzle V3 (2026-12-15) – technische Details
+- Zeitlupe über Szenenzeit: `sceneF` als vorberechnete Tabelle (Raten pro Frame aufsummiert); Welt/Figuren mit `fs`, Kamera in Echtzeit; Keys innerhalb der Zeitlupe in der Cast-Logik über `R = sceneF` umrechnen, sonst passieren Aktionen zu früh.
+- `camera.js` Roll ist in GRAD (`rotateZ(roll*PI/180)`); -0.62 als Radiant gedacht hatte keine sichtbare Wirkung.
+- Hängende Tropfen: groß + opak lesen sich als weiße Bälle; klein (r 0,012–0,06), opacity ~0,6, depthWrite false.
+- Kamera-Orbit um ein Gesicht: Kopf dreht mit `heading` weg → statt Orbit die Blickrichtung (`look`) auf die Kamera ziehen + `fc`/`pull` hoch.
+- Rumpf-Material: Rauheit als eigene Canvas pro Malframe neu (frische Felder dunkler = glänzend, klingt über 120 Frames ab), Bump statisch.
+- `sound.py` K-Regex muss `strict({...}, "K")` der generierten Keys-Datei verstehen ([CM-17]-Wrapper).

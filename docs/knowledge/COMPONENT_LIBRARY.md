@@ -43,7 +43,9 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | ~~`noCreep`-Flag~~ ERLEDIGT: 5. Key-Element in `camera.js camTrack` | – | `camera.js` | [CM-28] |
 | Label-`fit`-Pass (≤ 82 % Breite, Ränder) | molasses.js | `fx.js` `label` | [CM-05] |
 | `dofAt`-Wrapper (Kopf der größten Figur, Rack-Einrasten) | molasses.js | `post.js`/Story-Helfer | [CM-12] |
-| Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind) | molasses.js | eigener Helfer | wiederverwendbar |
+| Zeit-Remap `SF/WF` (Zeitlupe, Freeze, Rewind); 2. Vorkommen Dazzle V3 `sceneF`/`SLOW` (Tabelle aus Raten, Welt+Figuren in Szenenzeit, Kamera echt) | molasses.js, dazzle_layout.js | eigener Helfer `timewarp.js` (rates → table, inverse) | wiederverwendbar, jetzt zweimal gebaut |
+| Zebra-Streifen-Shader (`zebraMat`, `zStripe`, Vertex-Attribute `zs`/`zw`) + Galopp `gallop(t, ph, k, hz)` | dazzleworld.js | `fx.js`/Tier-Modul | jedes gestreifte/gemusterte Tier ohne UV-Naht |
+| Rumpf-Material V3: Plattenstöße versetzt, Nietreihen, Dellen (bumpMap), Rauheitskarte mit nassem Glanz frischer Felder, Pinselspuren in Strichrichtung | dazzleworld.js `paintMask` | `materials.js` `hullPlates` | ChatGPT V2: „flach, ohne Textur“ – allgemein für Metallrümpfe |
 | gemalte Himmelskulisse (Zylinder BackSide) | molasses.js | `tabletop.js` Option | Tiefe in Straßen-Shots |
 
 - Copper `copperfx.js` FX.bolt: Bolzen-Beweis mit intaktem Nachbarn (`userData.intact`, `intactLocal`), ganzer Bolzen gleitet entlang der

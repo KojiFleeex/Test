@@ -69,16 +69,24 @@ export const ENDCAM = [-21, 1.05, 30];             // V2 end shot camera (figure
 export const RAG = { rub0: K.worst - 4, rub1: K.ever + 6, stroke: K.but + 6, lift: K.never + 4, hold: K.hide - 2, pocket: K.them + 6, mop: K.safer - 8 };
 export const SINK = Array.from({ length: 8 }, (_, i) => K.sinking + 8 + i * 7);   // ship i starts sinking (eighth only tilts)
 export const SPIN = { flick: K.spun + 4, stop: K.would - 6 };                     // turntable spin
-export const ZEB = { a: K.you - 6, b: K.captain2 - 2 };
-// V2 (ChatGPT review): ONE bent-ear zebra (i = 2) gallops slowly in the foreground, the herd overtakes it between it and the lens
-// (stripes fill the frame on "so many stripes"), two run the other way behind it; it stops and looks both ways on "which way".
-export const ZBENT = 2, ZSTOP = K.way;
-const ZL = [[34.7, 0.17, -46.5], [36.1, 0.17, -44.6], null, [35.4, 0.165, -48.0], [31.4, -0.1, -25.5], [32.2, -0.09, -23.0]];   // [z, speed/frame, x at ZEB.a]
+// V3 (ChatGPT V2 review + Creator: zebras too long, too crude): 2.3 s instead of 4.5 s. The bent-ear zebra (i = 2) gallops past the
+// low tracking camera, the herd overtakes it between zebra and lens, a flank fills the frame -> match cut onto the hull stripes ("So many").
+export const ZEB = { a: K.you - 2, b: K.many };
+export const ZBENT = 2, ZSTOP = K.many;          // (kept for compatibility; the bent zebra no longer stops)
+const ZL = [[35.0, 0.19, -37.96, 2.5], [35.7, 0.2, -39.26, 2.6], null, [31.2, 0.16, -39.58, 2.3], [36.9, 0.25, -44.08, 2.8], [30.0, 0.15, -38.4, 2.2]];   // [z, speed/frame, x at ZEB.a, strides/s]
 export function zebAt(i, f) { const d = f - ZEB.a;
-  if (i === ZBENT) { const run = Math.min(d, ZSTOP - ZEB.a) + Math.max(0, Math.min(10, f - ZSTOP)) * 0.4; return { x: -35 + 0.045 * run, z: 33.0, dir: 1, k: 1 - ramp(f, ZSTOP - 2, ZSTOP + 8) }; }
-  const [z, v, x0] = ZL[i]; return { x: x0 + v * d, z, dir: Math.sign(v), k: 1 }; }
+  if (i === ZBENT) return { x: -36.3 + 0.105 * d, z: 33.2, dir: 1, k: 0.85, hz: 1.9 };
+  const [z, v, x0, hz] = ZL[i]; return { x: x0 + v * d, z, dir: 1, k: 1, hz }; }
 export const herdAt = (f) => [-36 + 0.075 * (f - (K.you - 6)), 31.5];                 // herd centre (x, z): gallops right at 2.25 u/s                           // zebra herd window
 export const FIRE = K.fires + 3, WAKE = [K.torpedo - 4, K.stern + 14];
+// V3 SLOW MOTION (ChatGPT V2 review + Creator idea): animated in the scene, not a slowed video. sceneF(f) = scene time in frames:
+// rate 1 -> 0.22 on the captain's close-up (sweat drop lets go), real time on the button hit ("fires"), 0.2 while the torpedo
+// passes the stern (spray hangs in the sun), back to 1 before the cut to the desk. Hard cut at SLOW.end resets to real time.
+export const SLOW = { cap0: K.guesses + 3, cap1: K.guesses + 11, btn: K.fires, ship: K.fires + 10, back0: K.stern - 9, back1: K.stern - 1, end: K.did + 1 };
+const rateAt = (f) => f < SLOW.cap0 ? 1 : f < SLOW.cap1 ? 1 - 0.78 * sm((f - SLOW.cap0) / (SLOW.cap1 - SLOW.cap0)) : f < SLOW.btn ? 0.22 : f < SLOW.ship ? 1
+  : f < SLOW.back0 ? 0.2 : f < SLOW.back1 ? 0.2 + 0.8 * sm((f - SLOW.back0) / (SLOW.back1 - SLOW.back0)) : 1;
+const SFT = (() => { const a = [SLOW.cap0]; for (let f = SLOW.cap0; f < SLOW.end; f++) a.push(a[a.length - 1] + rateAt(f + 0.5)); return a; })();
+export function sceneF(f) { if (f < SLOW.cap0 || f >= SLOW.end) return f; const i = Math.floor(f - SLOW.cap0), u = f - SLOW.cap0 - i; return SFT[i] + (SFT[i + 1] - SFT[i]) * u; }
 export const FLAPK = (f) => ramp(f, K.imagine + 31, K.captain + 24) * (1 - ramp(f, END - 40, END - 10));   // plinth flap 0 closed .. 1 open
 export function spinAngle(f) {   // turntable angle (rad): flick, decaying spin, settles exactly at 0 (bow +x) before "would"
   if (f < SPIN.flick) return 0;

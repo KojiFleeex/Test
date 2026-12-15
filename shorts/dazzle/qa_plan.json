@@ -18,13 +18,13 @@
  "keyframes": {
   "A": 1.0,
   "B": 27.0,
-  "C": 34.5,
+  "C": 34.63,
   "preview": 1.0
  },
  "thumb_candidates": [
   1.0,
   21.4,
-  34.5
+  34.63
  ],
  "thumb_video": "<optional: Export OHNE Untertitel für saubere Thumbnail-Frames, sonst weglassen>",
  "critical_shots": [
@@ -66,8 +66,8 @@
   },
   {
    "id": "torpedo",
-   "start": 33.7,
-   "peak": 34.5,
+   "start": 33.4,
+   "peak": 34.63,
    "end": 35.5
   },
   {
@@ -75,6 +75,18 @@
    "start": 38.7,
    "peak": 39.8,
    "end": 41.77
+  },
+  {
+   "id": "zeitlupe_kapitaen",
+   "start": 32.03,
+   "peak": 33.07,
+   "end": 33.4
+  },
+  {
+   "id": "zebra_matchcut",
+   "start": 29.1,
+   "peak": 30.0,
+   "end": 30.77
   }
  ],
  "probes": [
@@ -96,9 +108,9 @@
   },
   {
    "id": "torpedo",
-   "start": 33.4,
-   "end": 35.6,
-   "turn": 34.3
+   "start": 33.07,
+   "end": 35.5,
+   "turn": 34.97
   }
  ],
  "transitions": [
@@ -108,8 +120,11 @@
   18.5,
   22.1,
   27.8,
-  32.3,
-  33.7,
+  30.0,
+  32.03,
+  33.07,
+  33.4,
+  34.17,
   35.5,
   37.3,
   40.9
@@ -167,17 +182,27 @@
   },
   {
    "id": "S11_zebras",
-   "start": 27.8,
-   "end": 32.3
+   "start": 27.7,
+   "end": 30.0
   },
   {
-   "id": "S12_feuer",
-   "start": 32.3,
-   "end": 33.7
+   "id": "S11b_rumpf_matchcut",
+   "start": 30.0,
+   "end": 32.03
   },
   {
-   "id": "S13_torpedo",
-   "start": 33.7,
+   "id": "S12_kapitaen_nah",
+   "start": 32.03,
+   "end": 33.07
+  },
+  {
+   "id": "S12b_knopf",
+   "start": 33.07,
+   "end": 33.4
+  },
+  {
+   "id": "S13_zeitlupe_torpedo",
+   "start": 33.4,
    "end": 35.5
   },
   {
@@ -200,8 +225,8 @@
   1.0,
   17.0,
   22.6,
-  33.0,
-  34.4
+  33.07,
+  34.97
  ],
  "cuts": [
   3.4,
@@ -218,8 +243,11 @@
   22.8,
   24.7,
   27.7,
-  32.3,
-  33.7,
+  30.0,
+  32.03,
+  33.07,
+  33.4,
+  34.17,
   35.5,
   37.3,
   38.7,
