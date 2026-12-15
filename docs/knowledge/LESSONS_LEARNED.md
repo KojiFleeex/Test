@@ -87,6 +87,7 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
 - In Komponenten behoben: dsp.py, regie_qa.py (final/reviewpack/gate), seq.cjs · OFFEN: Lupen-Einsatz als Modul (`hudInset`) verallgemeinern
 - Für künftige Videos: Totale + Messdetail gleichzeitig im Hook; jeder Export wird gegen die echte Sprachdauer geprüft; Endbild mit zwei Motiven rechnen
 - Korrekturrunden: 1 große + 1 Feinschliff · Teilrender statt Komplettrender: ja
+- Creator (direkt, nach Freigabe): "eher langweilig" → Ursache (eigene Einschätzung, Vermutung): Thema ohne Konflikt/Gefahr, Erklärung als Faktenreihe, Helfer-Figur reagierte nur (Mimik, Jubel) statt zu handeln; alle Prüfungen waren technisch → Themenprüfung, Zuschauerprüfung, Dimensionen D1-D7, feste Unterhaltungsfragen an ChatGPT [CM-32]
 
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```

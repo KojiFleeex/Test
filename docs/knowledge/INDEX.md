@@ -23,6 +23,8 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
   kleine Bewegungen per Neutrallinie + Schnitt aufs Instrument, gerechnetes Endbild mit zwei Motiven, Export mit Sprachprüfung.
   Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera weiter aus den Modulen.
 - **Status:** extern abgenommen (ChatGPT V2: Veröffentlichung empfohlen; Creator X2 2026-12-15). Löst Copper V2 ab (dort X1/X2 offen).
+- **Gilt nur für Technik und Bild.** Creator direkt: "eher langweilig" → für Unterhaltung KEINE Referenz; Maßstab dort ist die
+  Zuschauerprüfung (SHORTS_REGIE "Unterhaltungswert vor Technik") und das externe Urteil [CM-32].
 - **Neu vor dem Vollrender (ChatGPT V2):** drei stumme Miniaturen prüfen: Welches Objekt verändert sich? Wie wird die Veränderung
   lesbar? Zeigt das Endbild beide Teile des Vergleichs? Bewegung über kurze Bildfolgen, Befunde mit Zeitcode.
 - Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
@@ -50,5 +52,7 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 9. **Nach jeder Produktion automatisch** (Phase 6): `regie_qa.py learn shorts/<folge>` (Entwürfe für QUALITY_HISTORY und
    LESSONS_LEARNED, Fehlerzähler) → Entwürfe prüfen und ausformulieren → betroffene Bibliotheken aktualisieren →
    `regie_qa.py gate shorts/<folge> --stage abschluss`.
-10. **Kompakt halten**: je Eintrag wenige Zeilen, Details per Verweis (LEARNINGS.md-Abschnitt, Datei, Zeitcode); veraltete Regeln
+10. **Einschätzung gegen echte Daten**: sobald Analytics/Zuschauerreaktionen einer Folge vorliegen, die eigene Zuschauerprüfung
+    (Swipe-Risiko, langweiligste Stellen, stärkster Moment) damit abgleichen und Abweichungen in PERFORMANCE_HISTORY notieren.
+11. **Kompakt halten**: je Eintrag wenige Zeilen, Details per Verweis (LEARNINGS.md-Abschnitt, Datei, Zeitcode); veraltete Regeln
     streichen statt anhäufen. Vermutungen immer als *Vermutung* kennzeichnen, nie als bewiesenen Zusammenhang.

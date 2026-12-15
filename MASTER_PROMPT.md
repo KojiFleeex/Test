@@ -23,6 +23,8 @@ Boston (Molasses) ist abgeschlossene Fallstudie: keine Boston-Datei ändern, neu
 Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py` (kurz: `regie_qa.py`).
 
 ## Phase 1 · Pre-Production → REGIE_BRIEFING.md (dann ANHALTEN)
+- ZUERST Themenprüfung (Creator-Feedback Eiffel: technisch gut, aber eher langweilig; SHORTS_REGIE "Unterhaltungswert vor Technik"):
+  7 Fragen beantworten (REGIE_BRIEFING Abschnitt 0). Schwaches Potenzial → mir 2-3 stärkere Alternativen vorschlagen, nicht produzieren.
 - Fakten mit Quellen und Skript (Hook, Setting, Eskalation, "You see,", Payoff, 55-70 s ≈ 200-260 Wörter bei ~3,7 W/s) nach STYLE_BIBLE (`.claude/skills/cartoon-3d-short/references/`); Behauptungen und
   Größenverhältnisse prüfen, keine erfundene Kausalität. Skript als `shorts/<folge>/SCRIPT.md`, Stimme (`voice.wav`, `words.json`).
 - Stimme (Creator 2026-12-15, ersetzt "Bloky Spark"): **Algenib** wie bei Copper. Erste Wahl Gemini (`free-voice` speak
@@ -42,6 +44,8 @@ Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py`
   mit Wahl (keine Brettübersicht/Titelsequenz als Automatik), Schlüsselbilder A/B/C + Vorschau, Palette, Licht, Maßstab,
   Beweis-Detail, riskanteste Bewegung, Brett-Szene, eine Zeile pro Sinneinheit mit Bildbeweis; jede Kamerafahrt: "Was weiß
   ich am Ende zusätzlich?"
+- REGIE.md-Abschnitt **Zuschauerprüfung** VOR jeder Animation: pro Beat Weiterschau-Grund, sichtbare Handlung, Emotion, Kürzbar?,
+  Swipe-Risiko; stärkster Moment; drei langweiligste Stellen im Plan verbessern; Figuren handeln (Gegenstände, Fehler, Reaktionen).
 - REGIE.md-Felder **Neue Technik** (aus dem Backlog der ANIMATION_LIBRARY) und **Vorwissen genutzt** (CM-IDs, Referenzszenen).
 - REGIE.md-Abschnitt **Erstdurchgang-Mindeststandard** (aus Copper V2) abhaken; pro Satz: Änderung · Blick · Beleg-Frame.
 - `qa_plan.json` füllen: keyframes, thumb_candidates (3), critical_shots, probes (0-3 s + schwierigster Moment), scenes,

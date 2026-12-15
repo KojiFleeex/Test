@@ -36,6 +36,7 @@ gesagt oder entschieden hat (mit Datum/Quelle); eigene Vermutungen über seinen 
 | 2026-12-14 | Regie | Regie-Update V2 (Analyse Copper + vier Referenzvideos): Hook ab Frame 1 stumm verständlich, Ursache → Handlung → Folge → Reaktion, mehrere Spannungsbögen, motivierte Kamera mit Lesbarkeitshalten, Größenebenen L1-L6, **Diorama-Mechanik als Alleinstellungsmerkmal** (großer Reveal bei passenden Themen), Experimente mit gleichen Bedingungen, lebendige Welt, Lichtstimmungen, Ende mit Callback. Werkzeugkasten, nicht jede Technik pro Folge | SHORTS_REGIE (Update-V2-Abschnitte) |
 | 2026-12-14 | Figuren | Character Design & Animation Update V2 beauftragt (5 Körpertypen, 25+ Ausdrücke, Phasen-Animation); umgesetzt als `charv2.js`, Abnahme offen | `shorts/_charakter_v2/` |
 | allgemein | Arbeit | Deutsch, kurz; Vorschau 720p (intern 1080 gerendert), Handykopie < 30 MB; Gratis-Werkzeuge vor Credits (Gemini TTS) | Memory |
+| 2026-12-15 | Unterhaltung | **Direktes Creator-Feedback zu Eiffel V3:** technisch deutlich besser, aber **eher langweilig**. Folge: Unterhaltungswert vor Technik (SHORTS_REGIE), Themen- und Zuschauerprüfung vor jeder Animation, Figuren als aktive Schauspieler, Technik gleicht nichts aus | Eiffel |
 
 ## Besonders erfolgreiche Ideen (vom Creator gelobt oder extern bestätigt)
 | Idee | Folge | Beleg | Wiederverwendbar als |
@@ -45,7 +46,7 @@ gesagt oder entschieden hat (mit Datum/Quelle); eigene Vermutungen über seinen 
 | Echter Penny fällt am Ende neben London | Big Ben | stärkste Miniatur-Lesart (Bewerter + Creator) | Maßstabs-Payoff (`pennyDrop`) |
 | Rücklauf-Intro mit Tank-Wiederaufbau | Molasses v6 | Creator: "Anfang cool" | Übergang/Hook "Rewind" |
 | Eisblock als zweite Hauptfigur, Winter links → Tropen rechts auf einem Brett | Ice (Astra-Idee) | Regieplan von Astra, umgesetzt | Brett-Dramaturgie "Reise über das Brett" |
-| Messlupe als roter Faden + Loop über den Lupenring, warm/kalt gefärbte Turmseiten, jubelnder Helfer am Marmeladenglas | Eiffel V3 | ChatGPT V2: Veröffentlichung empfohlen; Creator: "Freigegeben" (2026-12-15) | Messinstrument-Dramaturgie (ANIMATION_LIBRARY) |
+| Messlupe als roter Faden + Loop über den Lupenring, warm/kalt gefärbte Turmseiten, jubelnder Helfer am Marmeladenglas | Eiffel V3 | ChatGPT V2: Veröffentlichung empfohlen; Creator: "Freigegeben", aber insgesamt "eher langweilig" (2026-12-15) | technisch/visuell wiederverwendbar; reicht allein NICHT für Unterhaltung (Figuren handelten zu wenig) |
 | Touristen "stützen" den schiefen Turm | Pisa | messbar beste Runde der alten Bewertung | Humor durch Handlung |
 
 ## Offene kreative Fragen (Creator entscheiden lassen, nicht selbst festlegen)

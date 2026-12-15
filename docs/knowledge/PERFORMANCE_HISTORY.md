@@ -20,5 +20,10 @@ Werte oder ausdrücklich erlaubter Abruf). Claude ruft keine Kanal-Daten auf eig
 | Folge | Zeitcode | Einbruch | Szene / Inhalt dort | Kreative Entscheidung | Stufe | Störfaktoren |
 |---|---|---|---|---|---|---|
 
+## Offene Hypothesen zum Abgleich (Stufe: Vermutung, bis Daten kommen)
+| Folge | Einschätzung vor Veröffentlichung | Quelle | Abgleich mit Analytics |
+|---|---|---|---|
+| Eiffel | Creator: "eher langweilig" trotz guter Technik; Vermutung: schwächerer Verlauf als Folgen mit Konflikt/Gefahr | Creator direkt 2026-12-15 | offen (Retention-Kurve, weggewischt-Anteil) |
+
 ## Muster über mehrere Folgen
 (noch keine Daten)

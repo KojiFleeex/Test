@@ -70,7 +70,12 @@ Sagt der Nutzer z. B. "erstelle mir ein bloky short" (auch: blocky short, 3D-Car
 - **Qualitätsmaßstab = letzte Folge** (`docs/knowledge/INDEX.md` Abschnitt "Aktuelle Qualitätsreferenz", zurzeit Eiffel V3):
   Bogen einmal ansehen, `REGIE_TEMPLATE` *Erstdurchgang-Mindeststandard* in REGIE.md abhaken (gate erzwingt), Kamera/Metall aus
   den Modulen (`camera.js camTrack`, `reflect.js studioEnv/glossBand`), nie aus alten Stories kopieren.
-- Kein Thema genannt → selbst ein starkes Thema aus `content_calendar.md` wählen.
+- Kein Thema genannt → selbst ein starkes Thema aus `content_calendar.md` wählen. Jedes Thema (auch ein genanntes) zuerst der
+  Themenprüfung unterziehen; bei schwachem Potenzial dem Creator stärkere Alternativen vorschlagen.
+- **Unterhaltungswert vor Technik** (Creator-Feedback Eiffel 2026-12-15: technisch gut, aber eher langweilig): sieben Dimensionen
+  getrennt (technisch, visuell, Verständlichkeit, Unterhaltung, Neugier/Spannung, Emotion, Originalität), Technik gleicht nichts
+  aus; Figuren handeln aktiv; Zuschauerprüfung mit drei langweiligsten Stellen vor jeder Animation. Regeln: SHORTS_REGIE Abschnitt
+  "Unterhaltungswert vor Technik"; Vorlagen und `gate` erzwingen es.
 - Abnahme = dokumentierte Sichtprüfung (`<folge>/QA.md`), keine Notenschleife, keine Komplettdurchläufe für eine höhere Zahl.
 - Am Ende Wissen aktualisieren (`regie_qa.py learn`, `docs/knowledge/`, technische Details zusätzlich in `LEARNINGS.md`),
   wiederkehrende Fehler in den Komponenten beheben, `gate --stage abschluss`, committen, pushen.

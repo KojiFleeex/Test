@@ -30,7 +30,14 @@ den Creator bitten, sie anzuhängen. Eiffel selbst übergibt noch der Creator.
 | `VERBESSERUNG.md` | 5 | Claude | Bewertung jedes Vorschlags, Entscheidung, Vorher/Nachher |
 | `docs/knowledge/*` | 1 + 6 | Claude | Lernsystem: COMMON_MISTAKES, CREATIVE_MEMORY, LESSONS_LEARNED, ANIMATION_LIBRARY, VISUAL_STANDARDS, COMPONENT_LIBRARY, QUALITY_HISTORY, PERFORMANCE_HISTORY, refs/ (Index: `docs/knowledge/INDEX.md`) |
 
+## Grundsatz seit Eiffel (Creator-Feedback 2026-12-15): Unterhaltungswert vor Technik
+Eiffel V3 war technisch sauber, wirkte auf den Creator aber eher langweilig. Darum: Themenprüfung vor Phase 1, Zuschauerprüfung in
+Phase 2, sieben getrennte Qualitätsdimensionen, feste Unterhaltungsfragen an ChatGPT; Technik gleicht keinen schwachen
+Unterhaltungswert aus. Regeln: `docs/SHORTS_REGIE.md` Abschnitt "Unterhaltungswert vor Technik".
+
 ## Phase 1 · Pre-Production → `REGIE_BRIEFING.md`
+0. **Themenprüfung** (7 Fragen, REGIE_BRIEFING Abschnitt 0) vor Skript und Stimme. Bei schwachem Potenzial dem Creator 2-3 stärkere
+   Alternativen vorschlagen und seine Wahl abwarten, statt ein schwaches Thema aufwendig zu produzieren.
 1. Skript, Voiceover, Referenzen lesen; Vorwissen: `docs/knowledge/COMMON_MISTAKES.md` + `CREATIVE_MEMORY.md` komplett, ähnliche
    Folgen/Techniken per `regie_qa.py kb "<thema>"`, bestätigte Muster aus PERFORMANCE_HISTORY. Relevante CM-IDs ins Briefing.
 2. `regie_qa.py briefing shorts/<folge>` füllt die Fakten automatisch: Skript, VO mit Satz-Zeitmarken, Länge, wiederverwendbare
@@ -45,6 +52,8 @@ den Creator bitten, sie anzuhängen. Eiffel selbst übergibt noch der Creator.
 - Widersprechen ist ausdrücklich erwünscht, wenn Claude eine bessere oder technisch tragfähigere Lösung hat. Keine blinde Zustimmung,
   keine Diskussion um Kleinigkeiten: Kleinigkeiten still übernehmen oder still anpassen.
 - Echte kreative Konflikte (Richtung, Ton, Story) entscheidet der Creator: als kurze Frage mit 2-3 Optionen vorlegen.
+- **Zuschauerprüfung** vor jeder Animation (REGIE.md Abschnitt *Zuschauerprüfung*, gate prüft): pro Beat Weiterschau-Grund, sichtbare
+  Handlung, Emotion, Kürzbarkeit, Swipe-Risiko; stärkster Moment; drei langweiligste Stellen schon im Plan verbessern.
 - Danach REGIE.md nach SHORTS_REGIE Abschnitt 1-2 vollständig (inkl. **Neue Technik** und **Vorwissen genutzt**), `qa_plan.json` füllen.
 - Bausteine zuerst aus ANIMATION_LIBRARY / VISUAL_STANDARDS / COMPONENT_LIBRARY (per `kb`), erst dann Neues bauen.
 
@@ -64,12 +73,13 @@ den Creator bitten, sie anzuhängen. Eiffel selbst übergibt noch der Creator.
 2. Kontaktbogen der wichtigsten Szenen (Anfang/Mitte/Ende jeder Szene + Schlüsselbilder)
 3. drei mögliche Thumbnail-Frames (volle Auflösung + 160x284-Karten in Farbe/Graustufen)
 4. `REVIEW.md` mit automatisch eingetragenen Fakten: Specs, Zeitstempel problematischer Szenen (Mängel + Kamera-Verdacht),
-   ungeprüfte Qualitätsbereiche. Claude ergänzt von Hand: ehrliche Selbsteinschätzung (Stärken/Schwächen mit Zeitcode, KEINE
+   ungeprüfte Qualitätsbereiche, die 8 festen Unterhaltungsfragen + 7 Dimensionen (Vorlage). Claude ergänzt von Hand: ehrliche Selbsteinschätzung (Stärken/Schwächen mit Zeitcode, KEINE
    Note), bekannte technische Schwächen, mindestens 3 konkrete Fragen an ChatGPT (mit Zeitcode, wo es um ein Bild geht).
 `regie_qa.py gate shorts/<folge> --stage review` prüft das Paket. Creator übergibt `review_paket.zip` an ChatGPT und legt die
 Antwort als `CHATGPT_REVIEW.md` ab.
 
 ## Phase 5 · Gezielte Verbesserung → `VERBESSERUNG.md`
+- Kritik am Unterhaltungswert (Spannung, Figuren, Schul-Erklärvideo-Szenen) zuerst; technischer Feinschliff danach.
 - Jeden Vorschlag bewerten: visuelle Verbesserung, Zuschauerverständnis, Umsetzbarkeit, Renderaufwand (Frames), Creditverbrauch,
   Auswirkungen auf bestehende Szenen → Entscheidung (umsetzen / später / ablehnen mit Grund) + **allgemein?** (→ CM / Standard /
   Bibliothek / Komponente). Erfolgreiche allgemeine Verbesserungen direkt in die Komponente, nicht nur in die Story.

@@ -38,6 +38,19 @@ Ein Blick in den Quellcode belegt keine Bildwirkung. Keine Noten, keine erfunden
 | R6 Originalität: Moment, der nur mit unserem Diorama geht, eigener Höhepunkt, BLOKY ohne Logo erkennbar (welche Merkmale)? | ungeprüft | | | | |
 | R7 Ende: Hook-Versprechen eingelöst, gestaltetes letztes Bild, keine Verlängerung? | ungeprüft | | | | |
 
+## Qualitätsdimensionen getrennt (Creator-Feedback Eiffel 2026-12-15; keine Note, kein Durchschnitt)
+Technik gleicht keinen schwachen Unterhaltungswert aus. D4-D6 sind Wirkung: Claude trägt konkrete Beobachtungen ein, Status bleibt
+**ungeprüft** bis ChatGPT/Creator urteilen (wie U4); ein bekannter Mangel dort wird vor technischem Feinschliff behoben.
+| Dimension | Status | Zeitcode | Datei/Clip | Beobachtung | Konsequenz |
+|---|---|---|---|---|---|
+| D1 Technische Qualität (T1-T3, K, F) | ungeprüft | | | | |
+| D2 Visuelle Qualität (Komposition, Licht, Material) | ungeprüft | | | | |
+| D3 Verständlichkeit (stumm verständlich, Bildbeweis je Satz) | ungeprüft | | | | |
+| D4 Unterhaltungswert (Handlung statt Faktenreihe, Figuren aktiv [CM-32]) | ungeprüft | | | | ChatGPT / Creator |
+| D5 Neugier und Spannung (offene Fragen, Swipe-Stellen) | ungeprüft | | | | ChatGPT / Creator |
+| D6 Emotionale Beteiligung | ungeprüft | | | | ChatGPT / Creator |
+| D7 Originalität (nur mit unserem Diorama, eigener Höhepunkt) | ungeprüft | | | | |
+
 ## Automatische Messungen (`regie_qa.py check <plan> <video>`)
 | Prüfung | Status | Zeitcode | Datei | Ergebnis | Konsequenz |
 |---|---|---|---|---|---|

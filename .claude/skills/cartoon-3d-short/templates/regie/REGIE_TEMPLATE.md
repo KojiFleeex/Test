@@ -32,6 +32,16 @@ Regeln: `docs/SHORTS_REGIE.md` (Teil I). Alle Zeiten = Zeit im fertigen Video. J
 - **Ende:** <Antwort auf die Hook-Frage + zusätzliche Erkenntnis, Mittel (Callback, Loop, Größen-Reveal), letztes Bild>
 - **Reveal-Klang:** <Diorama-Signaturklang an welcher Stelle – oder entfällt>
 
+## Zuschauerprüfung (nach Skript und Storyboard, VOR jeder Animation; SHORTS_REGIE "Unterhaltungswert vor Technik", gate prüft)
+- **Themenprüfung:** <Ergebnis der 7 Fragen aus REGIE_BRIEFING Abschnitt 0 in einem Satz; schwächste Antwort und was dagegen getan wird>
+- **Figuren als Schauspieler:** <wer tut was mit welchem Gegenstand, welcher Fehler/Fehlversuch, wer reagiert auf wen – Zeitcodes>
+- **Stärkster Moment:** <Zeit · was passiert · warum bleibt er im Gedächtnis>
+- **Drei langweiligste Stellen + Verbesserung:** <1) Zeit · warum langweilig · Änderung im Plan; 2) …; 3) …>
+- **Unterhaltungs-Dimensionen (Plan):** Unterhaltungswert <Beobachtung> · Neugier/Spannung <…> · Emotion <…> · Originalität <…>
+| Beat (Zeit) | Warum jetzt weiterschauen? | Was will er als Nächstes wissen? | Was passiert sichtbar (Handlung, nicht nur Kamera)? | Emotion | Kürzbar? | Swipe-Risiko |
+|---|---|---|---|---|---|---|
+| 0–3 s | | | | | | |
+
 ## Schlüsselbilder (vor dem Szenencode festlegen, Zeiten auch in qa_plan.json)
 - **Schlüsselbild A (Rätsel):** <Zeit · Motiv · Bildposition · Kamera>
 - **Schlüsselbild B (Mechanismus):** <Zeit · …>

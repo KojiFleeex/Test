@@ -49,6 +49,35 @@ Sekunde sehen?** Der Bild-Hook stützt den Skript-Hook (STYLE_BIBLE: Paradox als
   keine Verlängerung; das Video endet auf dem letzten Wort (STYLE_BIBLE), das letzte Bild ist bewusst komponiert.
 - Alle Techniken dieses Updates sind ein Werkzeugkasten. Keine Folge muss alle nutzen; Auswahl nach Thema, Verständlichkeit, Wirkung.
 
+### Unterhaltungswert vor Technik (Creator-Feedback Eiffel, 2026-12-15, gilt dauerhaft)
+Anlass: Eiffel V3 war technisch sauber und extern abgenommen, der Creator fand es trotzdem **eher langweilig**. Eine Folge
+kann alle technischen Prüfungen bestehen und trotzdem scheitern. Ergänzt die Abschnitte oben, ersetzt nichts.
+- **Sieben Qualitätsdimensionen, getrennt**: technische Qualität · visuelle Qualität · Verständlichkeit · Unterhaltungswert ·
+  Neugier und Spannung · emotionale Beteiligung · Originalität. Jede mit Status + konkreter Beobachtung (keine Note, kein
+  Durchschnitt). **Technik gleicht nie einen schwachen Unterhaltungswert aus**: ist eine der Dimensionen 4-6 im Plan oder
+  extern schwach, wird zuerst die Geschichte verbessert, nicht der Render. Die Wirkung selbst beurteilen ChatGPT und Creator (U4).
+- **Themenprüfung vor Schritt 1** (vor Skript, Stimme und jeder Animation): Würde ein Fremder freiwillig weiterschauen? Gibt es eine
+  überraschende oder ungewöhnliche Situation? Entsteht eine Frage, deren Antwort man unbedingt wissen will? Gibt es Konflikt,
+  Problem oder Rätsel? Genug visuelles Potenzial? Kann daraus eine unterhaltsame Geschichte (mit Figuren) werden? Ist die Auflösung
+  befriedigend? Bei mehreren schwachen Antworten dem Creator zuerst 2-3 stärkere Alternativen vorschlagen; er entscheidet.
+- **Dramaturgie statt Faktenreihe**: zusätzlich zum Raster oben passend zum Thema einsetzen: Einstieg mitten in einer ungewöhnlichen
+  Situation, Fehlversuche und falsche Vermutungen (eine Figur liegt erst daneben), unerwartete Konsequenzen, Situationskomik,
+  überraschende Perspektivwechsel, befriedigende Auflösung, natürlicher Loop. Nie erfundene Ereignisse oder irreführende Behauptungen.
+- **Figuren als Schauspieler**: Figuren benutzen Gegenstände, verursachen oder lösen Probleme, machen Fehler, reagieren aufeinander,
+  zeigen Überraschung, Angst, Verwirrung, Erleichterung, erzeugen kleine Nebenhandlungen. Körpersprache, Blick, Gewichtsverlagerung,
+  Anticipation, Follow-through, komödiantisches Timing (Abschnitt 8). Eine Figur, die nur neben dem erklärten Objekt steht und die
+  Mimik wechselt, gilt als **Mangel** [CM-32].
+- **Abwechslung über Inhalt, nicht über Kamera**: pro Beat benennen, was sich für den Zuschauer inhaltlich ändert; eine neue
+  Perspektive allein ist keine neue Handlung. Mischung aus Figurenaktion, Ursache/Wirkung, Demonstration, Makro, Größenkontrast,
+  Reaktion, Figurenperspektive, Enthüllung und ruhiger Vorbereitung vor dem Höhepunkt; keine künstliche Dauerbewegung, beliebige
+  Effekte oder unnötige Schnitte.
+- **Zuschauerprüfung nach Skript und Storyboard** (vor jeder Animation, in REGIE.md Abschnitt *Zuschauerprüfung*, `gate` prüft):
+  pro Beat: Warum jetzt weiterschauen? Was will der Zuschauer als Nächstes wissen? Was passiert sichtbar? Welche Emotion? Kürzbar?
+  Wo könnte er weiterswipen? Dazu: stärkster Moment des Videos und die **drei langweiligsten Stellen mit Verbesserung schon im Plan**.
+  Antworten mit konkreter Beobachtung, keine Punktzahlen, keine erfundenen Retention-Prognosen.
+- **Credit-Regel**: die großen kreativen Probleme werden in Themenprüfung und Zuschauerprüfung gelöst, nicht nach dem Vollrender.
+  Keine Selbstbewertungsrunden, keine Komplettrender für Details, keine zusätzlichen Prüfdokumente (alles steht in REGIE.md/QA.md).
+
 ## 2. Vorlage für den internen Regieplan
 
 Speichere den Plan im jeweiligen Folgenordner als REGIE.md. Fülle alle relevanten Felder mit konkreten Entscheidungen. Verwende die tatsächlichen Zeitmarken der Folge.

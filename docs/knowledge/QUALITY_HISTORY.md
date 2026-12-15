@@ -54,6 +54,7 @@ VERBESSERUNG.md und camcheck.
 - Extern Creator (X2): "Freigegeben, abschließen" (V3). Stimme (lokaler Klon) vorher: "könnte besser sein".
 - Besser als bisher (mit Beleg): erstes Mal ein Messinstrument als roter Faden (Lupe Hook → Kippen → Winter → Loop); Endbild mit zwei weit entfernten Motiven rechnerisch komponiert (38,2-39,3 s); Ton-Export erstmals automatisch gegen Sprachdauer/Stichwörter geprüft. Schlechter/gleich: Stimme (Klon mit harten Wortenden) unter Copper-Niveau; erster Hook zeigte nur die Spitze (CM-01-nah, erst ChatGPT erkannte es).
 - Neue Technik: Lupen-Einsatz (HUD) mit Verbindungslinie zur Totale; gestrichelte Neutrallinie + Schnitt aufs Messinstrument · Neue Referenzszene: eiffel_hook_lupe, eiffel_endbild
+- **Direktes Creator-Feedback (nach X2):** "technisch deutlich besser, aber eher langweilig" → Unterhaltungswert ist eine eigene Dimension; diese Folge ist Referenz für Technik/Bild, NICHT für Unterhaltung [CM-32].
 - Offen: 15,87 s F476 Grashalm der Wiese 1 Frame im Reißschwenk; Echtzeit-Mastercheck (U3/U6) beim Creator; Neuaufnahme Stimme mit Gemini-Algenib wäre besser.
 
 ## Eintrag pro Produktion (Vorlage)

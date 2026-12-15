@@ -31,6 +31,8 @@ Rules that still apply (user):
 ## REGIE + SICHTPRÜFUNG (since 2026-12-13, binding for every new short; replaces the score loop)
 The production standard is `docs/SHORTS_REGIE.md` (repo root, imported by CLAUDE.md). It wins over every older rule in this
 file. Boston/Molasses is a closed case study: never edit, re-render or overwrite its files.
+- Entertainment first (creator feedback Eiffel 2026-12-15: "technically better, but rather boring"): topic check before the script,
+  `REGIE.md` section *Zuschauerprüfung* before any animation, QA D1-D7 kept separate; see SHORTS_REGIE "Unterhaltungswert vor Technik".
 - Order: facts/script -> `REGIE.md` (two openings, key frames A/B/C + preview, palette, scale object, riskiest move, one row per
   meaning unit) -> build only what key frames + probes need -> contact sheet, recommendation cards, motion probes from the REAL
   renderer -> fix the setup -> `gate` -> remaining shots -> full render -> technical checks -> acceptance in `QA.md`.

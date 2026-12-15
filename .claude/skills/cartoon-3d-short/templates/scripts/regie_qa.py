@@ -1298,6 +1298,18 @@ def cmd_gate(a):
             m = re.match(r"^- \*\*([^*]+)\*\*:?\s*(.*)", l.strip())
             if m and (not m.group(2).strip() or re.search(r"<[^>]*>|…|\bTODO\b", m.group(2))):
                 bad.append(f"REGIE.md: Erzählbogen '{m.group(1).rstrip(':')}' nicht ausgefüllt (oder 'entfällt: Grund')")
+    if "## Zuschauerprüfung" in R:   # seit Creator-Feedback Eiffel (Unterhaltungswert vor Technik), REGIE_TEMPLATE
+        zp = R.split("## Zuschauerprüfung")[1].split("\n## ")[0]
+        for l in zp.splitlines():
+            m = re.match(r"^- \*\*([^*]+)\*\*:?\s*(.*)", l.strip())
+            if m and (not m.group(2).strip() or re.search(r"<[^>]*>|…|\bTODO\b", m.group(2))):
+                bad.append(f"REGIE.md: Zuschauerprüfung '{m.group(1).rstrip(':')}' nicht ausgefüllt")
+        lw = re.search(r"\*\*Drei langweiligste Stellen[^*]*\*\*:?\s*(.*)", zp)
+        if lw and len(re.findall(r"\d+[,.]?\d*\s*(?:-|–)?\s*\d*[,.]?\d*\s*s\b", lw.group(1))) < 3:
+            bad.append("REGIE.md: drei langweiligste Stellen je mit Zeitcode (… s) und Verbesserung nennen")
+        beats = [l for l in zp.splitlines() if re.match(r"^\|\s*\d", l)]
+        if len(beats) < 3 or any(len([x for x in l.strip().strip("|").split("|")[1:] if x.strip()]) < 6 for l in beats):
+            bad.append(f"REGIE.md: Zuschauerprüfung-Tabelle: mind. 3 Beats, jede Spalte beantwortet ({len(beats)} Zeilen)")
     kp = os.path.join(E, "CHATGPT_KONZEPT.md")
     if os.path.exists(kp) and len([l for l in open(kp, encoding="utf-8").read().splitlines()[2:] if l.strip()]) >= 3:
         ab = R.split("## Abgleich mit dem ChatGPT-Regiekonzept")[-1] if "## Abgleich mit dem ChatGPT-Regiekonzept" in R else ""
@@ -1361,6 +1373,8 @@ def cmd_gate(a):
             qs = [l for l in RT.split("## Fragen an ChatGPT")[-1].splitlines() if re.match(r"^\d+\.\s.*\?\s*$", l)]
             if len(qs) < 3:
                 bad.append(f"REVIEW.md: {len(qs)} konkrete Fragen an ChatGPT (mind. 3, mit '?')")
+            if "## Zuschauerprüfung" in (open(os.path.join(E, "REGIE.md"), encoding="utf-8").read() if os.path.exists(os.path.join(E, "REGIE.md")) else "") and "## Unterhaltungswert" not in RT:
+                bad.append("REVIEW.md: Abschnitt 'Unterhaltungswert' (7 Dimensionen + 8 feste Fragen aus REVIEW_TEMPLATE) fehlt")
             if re.search(r"\b\d{1,2}([.,]\d)?\s*/\s*10\b", RT):
                 bad.append("REVIEW.md: Selbsteinschätzung mit Note - nur konkrete Stärken/Schwächen mit Zeitcode")
     else:
@@ -1381,6 +1395,16 @@ def cmd_gate(a):
         for i, c in rows.items():
             if i.startswith("U") and not c[1].lower().startswith(("ungeprüft", "extern")):
                 bad.append(f"QA.md {i}: technisch nicht zuverlässig beurteilbar - Status muss 'ungeprüft' oder 'extern …' sein, nicht '{c[1]}'")
+        if any(re.match(r"^D\d$", k) for k in rows):   # Qualitätsdimensionen getrennt (Creator-Feedback Eiffel 2026-12-15)
+            check(["D1", "D2", "D3", "D7"], False)
+            for i in ("D4", "D5", "D6"):
+                c = rows.get(i)
+                if not c:
+                    bad.append(f"QA.md: Zeile {i} fehlt")
+                elif c[1].lower().startswith("belegt"):
+                    bad.append(f"QA.md {i}: Wirkung beurteilen ChatGPT/Creator - Status 'ungeprüft', 'extern …' oder 'Mangel', nicht 'belegt'")
+                elif c[1].lower().startswith("mangel"):
+                    bad.append(f"QA.md {i}: Mangel im Unterhaltungswert - Technik gleicht das nicht aus, zuerst die Geschichte verbessern [CM-32]")
         for xi, what in (("X1", "ChatGPT-Review"), ("X2", "Creator-Freigabe")):
             if xi not in rows:
                 bad.append(f"QA.md: Zeile {xi} ({what}) fehlt")
