@@ -49,7 +49,7 @@ export const FIELDS = [
   // hook zigzag (painter, diagonal down-right) - V5 (ChatGPT V4/V5): saw-tooth edge, ~3/4 done at frame 0 -> teeth readable in frame 0, finished on "Britain"
   { id: "zig", col: NAVY, dir: [0.55, -0.83], win: [-40, K.stripes + 8], k: (f) => 0.72 * ramp(f, -40, 0) + 0.1 * ramp(f, 27, 33) + 0.18 * ramp(f, K.stripes - 4, K.stripes + 8), pts: [[0.30, 1.0], [0.42, 1.0], [0.517, 0.875], [0.463, 0.75], [0.56, 0.625], [0.506, 0.5], [0.606, 0.375], [0.56, 0.25], [0.665, 0.125], [0.62, 0.0], [0.47, 0.0], [0.40, 0.48]] },
   // Malerin: wide light counter-field from the right (on "painted")
-  { id: "wide", col: WHITE, dir: [-1, 0.15], win: [38, 88], pts: [[0.62, 0.0], [0.665, 0.125], [0.56, 0.25], [0.606, 0.375], [0.506, 0.5], [0.56, 0.625], [0.463, 0.75], [0.517, 0.875], [0.42, 1.0], [0.6, 1.0], [0.74, 0.35], [0.8, 0.0]] },
+  { id: "wide", col: WHITE, dir: [-1, 0.15], win: [-40, -14],   /* V6: already painted at frame 0 (black teeth against white) - the hook is painter vs officer only */ pts: [[0.62, 0.0], [0.665, 0.125], [0.56, 0.25], [0.606, 0.375], [0.506, 0.5], [0.56, 0.625], [0.463, 0.75], [0.517, 0.875], [0.42, 1.0], [0.6, 1.0], [0.74, 0.35], [0.8, 0.0]] },
   // "stripes" + "zigzags": quick big strokes across bow and stern
   { id: "bow1", col: NAVY, dir: [1, -0.4], win: [97, 108], pts: [[0.8, 0.0], [0.74, 0.35], [0.6, 1.0], [0.76, 1.0], [0.9, 0.3], [0.94, 0.0]] },
   { id: "bow2", col: PETROL, dir: [1, 0.3], win: [106, 120], pts: [[0.94, 0.0], [0.9, 0.3], [0.76, 1.0], [0.9, 1.0], [1.0, 0.45], [1.0, 0.0]] },
@@ -60,17 +60,17 @@ export const FIELDS = [
   // the rag gag: the Malerin's stroke over the officer's rag continues the zig edge (painted on the RAG, not the hull)
 ];
 // model ship: the Malerin paints the same fields in order (14.6-16.4 s), finished on "models"
-export const MODEL_WIN = (() => { const a = K.so + 4, b = K.models + 2, n = FIELDS.length; return FIELDS.map((F, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1.4) / n]); })();
+export const MODEL_WIN = (() => { const a = K.so + 20, b = K.models - 11,   /* V6: measure first (K.so+10..+16), then one fluid run of strokes, then the check */ n = FIELDS.length; return FIELDS.map((F, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1.4) / n]); })();
 export const fieldK = (F, f) => (F.k ? F.k(f) : ramp(f, F.win[0], F.win[1]));
 
 // ------------------------------------------------------------------ timelines
 export const HOOKREL = 82;
 export const ENDCAM = [-21, 1.05, 30];             // V2 end shot camera (figures 5.5 in front of it, ship lane behind)                        // V2: the officer lets go of the pole (both spring apart)
-export const RAG = { rub0: K.worst - 4, rub1: K.ever + 6, stroke: K.but + 6, lift: K.never + 4, hold: K.hide - 2, pocket: K.them + 6, mop: K.safer - 8 };
+export const RAG = { rub0: K.worst - 4, rub1: K.ever + 6, stroke: K.but + 6, lift: K.never + 17,   /* V6: wipe into air, look at the rag, slow turn, 12-frame hold */ hold: K.hide - 2, pocket: K.them + 6, mop: K.safer - 8 };
 // V5 (ChatGPT V4): the losses ACCELERATE (gaps 12..3 frames) - faster than the officer on the jetty can tick them off
 export const SINK = [0, 12, 22, 30, 36, 41, 45, 48].map((d) => K.sinking + 8 + d);
 export const JETTY = { x: 4.2, z: 21.4, w: 2.0, d: 1.5 };   // little jetty in front of the fleet (sinking shot)   // ship i starts sinking (eighth only tilts)
-export const SPIN = { flick: K.spun + 4, stop: K.would - 6 };                     // turntable spin
+export const SPIN = { flick: K.spun + 4, stop: K.would - 6, half: 0 };                     // turntable spin
 // V3 (ChatGPT V2 review + Creator: zebras too long, too crude): 2.3 s instead of 4.5 s. The bent-ear zebra (i = 2) gallops past the
 // low tracking camera, the herd overtakes it between zebra and lens, a flank fills the frame -> match cut onto the hull stripes ("So many").
 export const ZEB = { a: K.you - 2, b: K.many };
@@ -99,11 +99,15 @@ export const torpZ = (sf) => TORP.zc - TORP.v * (sf - TORP.tc);
 export const FLAPK = (f) => ramp(f, K.imagine + 31, K.captain + 24) * (1 - ramp(f, END - 40, END - 10));   // plinth flap 0 closed .. 1 open
 export function spinAngle(f) {   // turntable angle (rad): flick, decaying spin, settles exactly at 0 (bow +x) before "would"
   if (f < SPIN.flick) return 0;
-  const u = Math.min(f, SPIN.stop) - SPIN.flick, T = SPIN.stop - SPIN.flick, turns = 3;
-  const k = 1 - Math.pow(1 - cl(u / T), 2.6);    // ease-out
+  if (f > SPIN.stop) { const u = f - SPIN.stop; return 2 * Math.PI - 0.035 * Math.exp(-u / 3.5) * Math.sin(u * 0.9); }   // V6: settles with a small back-rock (the audible stop)
+  const u = Math.min(f, SPIN.stop) - SPIN.flick, T = SPIN.stop - SPIN.flick, turns = 1;   // V6: one slow turn - Wilkinson's finger can follow the bow for half of it
+  const k = 1 - Math.pow(1 - cl(u / T), 3.0);    // ease-out
   return turns * 2 * Math.PI * k;
 }
 
 // ------------------------------------------------------------------ shots (voice frames) - REGIE.md Sinneinheiten
 export const SHOTS = [["hook", 0], ["broad", 99], ["rag", 141], ["ragHold", 189], ["sink", 255], ["hideTry", 345], ["paint", 436], ["spin", 492],
   ["scope", 552], ["point", 627], ["ring", 660], ["aim", 738], ["zebra", 828], ["fire", 966], ["torpedo", 1008], ["note", 1062], ["safer", 1116], ["end", 1158], ["loop", 1226]];
+
+// V6: frame where the turntable passes half a turn (the model's other side faces the front) - Wilkinson's finger stops there
+SPIN.half = (() => { for (let f = SPIN.flick; f < SPIN.stop; f++) if (spinAngle(f) >= Math.PI) return f; return SPIN.stop; })();

@@ -43,6 +43,13 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
 - **Überhol-Choreografie** (Dazzle V2 27,8-32,3 s, `dazzle_layout.js zebAt`): ein Held langsam groß vorn, die Masse überholt ZWISCHEN
   Held und Linse (füllt das Bild = "so viele"), danach bleibt der Held stehen und schaut links/rechts (Pointe). Bewährt im Vorher/Nachher.
 
+- **Gag-Timing nach V6-Briefing** (Dazzle V6, extern ungeprüft): Pupillen 2–5 Frames vor dem Kopf (`headLook` hält das alte Ziel);
+  starke Pose 7–12 Frames halten; Deadpan = langsame Drehung zur Linse (~9 Frames) + 12 Frames Stillstand; „Lächeln bleibt 2 Frames
+  zu lang“ nach einer Störung; Aufgeben = Schultern sacken (`nod`+, `bodyY`−) genau auf dem zweiten Fehlschlag; Hand wischt nach
+  dem Wegreißen noch kurz ins Leere (abklingender Sinus ohne Kontakt).
+- **Entdeckung vor dem Sprecher** (Dazzle V6 Malerin): misst die Schräge mit dem Stiel vor dem Gesicht (ein Auge zu), ein flüssiger
+  Strich, Prüfen mit geneigtem Kopf; die zweite Figur liegt eine Reaktion hinter ihr.
+
 ## Charakter V2 (`charv2.js`, opt-in seit 2026-12-14, Test `stories/chartest_v2.js`, Bogen `shorts/_charakter_v2/`)
 Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Standard für alte Folgen. Status: **Creator-Abnahme offen**.
 - **Körpertypen** `BODY_TYPES` A Tall&Slim (neugierig) · B Short&Wide (skeptisch) · C Balanced&Round (gelassen) · D Tall&Broad
@@ -126,6 +133,10 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
 | Schnitt aufs Messinstrument: kleine Bewegung im Totalen (gestrichelte Neutrallinie am Objekt) → harter Schnitt auf die Messanzeige, Punkt verlässt die Mittellinie mit Spur | eiffel.js `DASH`, `TIPCUT`, `camR` | bewährt (ChatGPT V2: "Stumm sind die Richtungen klar") | Bewegungen < 3 % Bildhöhe nie allein im Totalen zeigen [Eiffel 28,4-31,4 s] |
 | Lupen-Einsatz (HUD): Totale + großes Messdetail gleichzeitig, dünne Linie endet direkt am Messpunkt; Einsatz schrumpft in das echte Instrument und übergibt | eiffel.js `HUD` (Story, OFFEN: Modul `hudInset`) | bewährt (ChatGPT V2) | nur EIN Messkreis gleichzeitig (echtes Instrument solange ausblenden); Punkt ≥ 11 % des Einsatzradius; Overlays `transparent: true`, sonst liegt eine opake Iris darunter |
 | Muster-Match-Cut: Zebrastreifen (Kamera-Roll −38°, Streifen schräg wie die Rumpf-Diagonale) → harter Schnitt auf den Rumpf mit gleicher Diagonale → Gleitfahrt mit wanderndem Sonnenlicht | dazzle.js `herdCam`/`hullCam` | V3, extern ungeprüft | Roll in GRAD (camera.js), nicht Radiant |
+
+- **Loop-Pinsel-Wipe in 2 Durchgängen** (Dazzle V6 41,0–41,77 s): diagonaler Pinsel, Stiel im Winkel des Requisits aus Frame 0,
+  zumalen (ease-in) → versteckter Schnitt → freiwischen (ease-out), nur 2 Frames ganz verdeckt; nächste Szene direkt hinter der Borstenkante.
+- **Spiegelung bricht vor dem Schnitt** (Dazzle V6 27,4 s): nur die Normalen-Störung des Wassers hochfahren (`uBrk`), dann Schnitt.
 
 ## Diorama-Mechaniken (Markenzeichen seit Regie-Update V2, SHORTS_REGIE §4)
 Grundregel: dasselbe Objekt öffnet sich vor der Kamera, der Zusammenhang außen → innen bleibt sichtbar. Status wie oben.

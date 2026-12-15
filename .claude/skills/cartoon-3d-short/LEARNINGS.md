@@ -646,3 +646,28 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
 - **Kamera-Creep abschalten**: `camTrack` backt in Hold/Linear-Segmenten ≥12 Frames automatisch Push + Bogen; 5. Element `1` im
   Key schaltet das ab (nötig, wenn eine Figur nah am Bildrand steht).
 - **Weicher Kran-Ausklang**: `k = 1 - (1 - sm(t))^1.6` statt `sm` allein, Start erst nach dem Abbremsen.
+
+## Dazzle V6 (2026-12-15) – technische Details
+- **Stielbogen sichtbar machen**: Biegung eines Stiels in der senkrechten Ebene durch den Stiel (`up - d*(d.y)`), nicht seitlich –
+  seitliche Biegung liest sich in der 3/4-Kamera als gerader Stab.
+- **Nur der frische Rand glänzt**: Rauheitsmaske mit `prev = k(f-9)`: Fläche zwischen altem und neuem Fortschritt dunkel (glänzend),
+  Rest zurück auf Basis; gilt für Feld-Masken und Übermal-Streifen (`ex.clean`).
+- **Tropfen auf der Malmaske**: dunkle Tropfen über dunklem Feld sind unsichtbar → an die Unterkante über Weiß legen.
+- **UV-Raster für Treffer auf der Bordwand**: einmalig `u/v`-Gitter (rote Punkte + Beschriftung) in die Malmaske zeichnen und einen
+  Frame rendern; 0,01 u = 0,24 m bei `SHIP.L 24`. Spart Rätselraten, wo eine Handlung auf dem Rumpf liegt.
+- **Handlung nicht hinter die Figur legen**: die Wisch-Stelle lag hinter der Schulter des Offiziers → unsichtbar, und der Pinsel
+  der Malerin musste vor ihm vorbei. Stelle neben die Figur auf die Seite, von der die zweite Figur kommt.
+- **Blick vor Kopf**: `headLook` für 3–5 Frames auf dem alten Ziel halten, `look` schon auf dem neuen (Pupillen zuerst).
+- **Hartes Stoppen**: `ramp^1.6` (beschleunigt, kein Ausrollen) + gedämpfte Sinus-Nachschwingung des unteren Teils.
+- **Spiegelung aufbrechen**: eigener Uniform-Faktor nur auf die Normalen-Störung (`gv * (1 + uBrk)`), nicht auf Schaum/Farbe.
+- **Loop-Wipe mit 2 Durchgängen**: Durchgang 1 malt zu (ease-in `lin^1.6`), versteckter Schnitt, Durchgang 2 wischt frei
+  (ease-out) → nur 2 Frames ganz verdeckt; Stiel im Winkel des Requisits aus Frame 0.
+- **Tropfen-Helden für Zeitlupe**: 3 transparente Kugeln (clearcoat, opacity 0.55) + additive Glanz-Sprite mit drehendem
+  `material.rotation`; Pfad in Welt-Koordinaten entlang der Kranfahrt der Kamera (Kamerapfad vorher per Debug-Log auslesen).
+- **CM-18 erneut**: `// …` in einer einzeiligen Funktion verschluckte `m.visible = …` → Loop-Wipe unsichtbar, kein Fehler.
+  Neu: `regie_qa.py lint <dateien>`.
+- V6 QA nach Vollrender (2026-12-15): (1) `look` dreht bei stick3d den ganzen Kopf; für "nur Augen wandern" `headLook` auf die
+  Kamera setzen (Kapitän 32,0 s). (2) Gehaltene Requisite nach `put()` an `fig.anchor("handA")` hängen, nie an den Zielpunkt der
+  `reach` (Ziel außerhalb der Armreichweite → Lappen schwebte, 37,9 s) [CM-06]. (3) Engine trägt Bewegungszustand über Frames:
+  `patch` mitten im Shot springt an den Rändern → `patch` schnappt jetzt auf die `cuts` [CM-33]. Prüfung: konsekutive
+  Frame-Differenzen neu/alt in den ersten 8 Frames des Shots vergleichen (gleich = kein Anlaufsprung).

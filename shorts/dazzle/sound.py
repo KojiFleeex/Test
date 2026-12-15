@@ -115,32 +115,37 @@ bed("waves", -3, 254, -30, k=0); bed("waves", 1116, 1250, -30, k=1)
 sm("gull", 20, -28, -.5, k=1); sm("gullC", 140, -26, .5, k=0); sm("gull", 1170, -27, .4, k=0)
 # --- hook: brush bristles drag on the hull (rasp), tug of war creak, the second wide brush swishes in
 bed("rasp", -3, 40, -30, k=0, p=-.2); sm("creak", 12, -25, -.1, k=0, rt=1.0); sm("creak", 28, -24, -.1, k=1, rt=.9); sm("cloth", 30, -21, .1)   # V2: rasp/squeak quieter; jerk at 1,0 s
+def boing(f, g, f0=196.0):   # V6: elastic note of the bent pole snapping back (pitch wobble, short)
+    t = np.arange(ns(.42)) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + .18 * np.exp(-t / .06) * np.sin(2 * np.pi * 11 * t)) * (1 - .12 * t)) / SR
+    x = (np.sin(ph) + .25 * np.sin(2 * ph)) * np.exp(-t / .11) * np.minimum(1, t / .003); EVLOG.append(("boing", f)); ev(lp(x, 2400), f, g, -.1, False)
+boing(31, -21); sm("squelch", 32, -18, -.15, k=2, rt=1.1)   # V6 brief: dry scrape (rasp bed) -> elastic tone -> wet splat at the jerk (drips start)
 sm("wh", 70, -20, .4, k=0); bed("rasp", 76, 98, -27, k=1, p=.3); sm("cloth", 83, -19, -.1, k=1); sm("pop", 84, -22, -.1, k=1)   # release
 # --- pull back on "stripes": quick strokes on "stripes" / "zigzags"
 sm("wh", 99, -17, wide=True, k=1); sm("scrape", K["stripes"], -22, .3, k=0); sm("scrape", K["zigzags"], -22, -.3, k=1)
 # --- rag gag: rub, swish over the rag, deadpan pocket
-sm("cloth", 141, -19, 0); bed("rasp", 149, 181, -27, k=0); sm("scrape", 191, -19, .2, k=2); sm("tick", 196, -19, .2, k=0)
+sm("cloth", 141, -19, 0); bed("rasp", 149, 181, -27, k=0); sm("scrape", 191, -19, .2, k=2); sm("cloth", 193, -24, .25, k=3, dur=5, fo=.04); sm("cloth", 198, -27, .25, k=4, dur=5, fo=.04)   # V6: hand wipes into the void
 sm("cloth", 246, -19, .1); sm("bub", 225, -26, -.4, k=0)        # periscope wake passes (Vorbote)
 # --- U-boats: periscope rises (splash), ships sink one after another (thud + bubbles), cloud shadow
 sm("splash", 255, -19, .3, k=0); sm("whL", 256, -22, wide=True, k=0)
 SINKF = [287 + d for d in (0, 12, 22, 30, 36, 41, 45, 48)]   # V5: matches dazzle_layout SINK (losses accelerate)
-for i, f in enumerate(SINKF[:7]): sm("paper", f + 6, -25 + min(i, 4) * .5, .35, k=i % 3, rt=1.0 + .08 * i, dur=7, fo=.05)   # pencil tick per loss, ever quicker
-sm("tok", SINKF[7] + 7, -22, .35, k=2, rt=.9)                    # pencil laid down on the ledger
+TKF = [SINKF[0] + 2, SINKF[1] + 2, SINKF[2] + 2, SINKF[3] + 2, SINKF[4] + 3]   # V6: matches dazzlecast ledger TK (glance, then tick); no tick for 6-8
+for i, f in enumerate(TKF): sm("paper", f + 1, -25 + min(i, 4) * .5, .35, k=0 if i < 4 else 1, rt=1.0 + .06 * i, dur=4 if i < 4 else 7, fo=.04)
+PAPER_TICK = dict(k=0, rt=1.0)   # the same scratch comes back, broken off, at the notebook (35,5 s)
 for i, f in enumerate(SINKF):
-    if i < 7: sm("boom", f + 4, -27 - (i % 2), (-.4 + .12 * i), rt=.8); sm("bub", f + 8, -29, (-.4 + .12 * i), k=i, rt=.7)   # V2: deeper, subtler water instead of playful plops
+    sm("boom", f + 4, -27 - (i % 2) + (i == 7) * 2, (-.4 + .12 * i), rt=.8); sm("bub", f + 8, -29, (-.4 + .12 * i), k=i, rt=.7)   # V6: the eighth too (the pencil stops on it)   # V2: deeper, subtler water instead of playful plops
 # --- studio: room tone change, model slides on the table, "can't hide" tick, she takes it
-sm("tok", 345, -17, 0, k=0); bed("scrape", 352, 362, -24, k=3); bed("scrape", 396, 412, -24, k=0); sm("tick", K["hide2"], -19, .2, k=1)
+sm("tok", 345, -17, 0, k=0); bed("scrape", 352, 362, -24, k=3); sm("cloth", 371, -24, .3, k=2, dur=8, fo=.03); sm("tok", 379, -20, .3, k=3, rt=1.35); sm("cloth", 397, -24, .3, k=5, dur=8, fo=.03); sm("tok", 405, -20, .3, k=1, rt=1.2); sm("tok", 414, -22, .35, k=2, rt=1.5)   # V6: blinds snap shut + bottom rod; brush picked up sm("tick", K["hide2"], -19, .2, k=1)
 sm("tok", 446, -16, .2, k=1)
 # --- painting: small brush dabs; the turntable flick + spinning rasp; hand pushed away
 for j, f in enumerate(range(452, 496, 9)): sm("tick", f, -24, .2, k=j % 4, rt=.8)
 sm("tok", K["spun"] + 4, -14, .1, k=2); bed("rasp", K["spun"] + 5, K["would"] - 6, -25, k=1); sm("cloth", K["spun"] + 25, -18, -.2); sm("pop", K["spun"] + 27, -18, -.1, k=0)
 # --- periscope: brass clank when he grabs it, soft tok on the ring view
-sm("clank", K["then"] + 6, -21, 0, k=0, rt=1.3); sm("tok", 585, -18, 0, k=3)
+sm("clank", K["then"] + 6, -21, 0, k=0, rt=1.3); sm("scrape", K["then"] + 14, -27, .15, k=2, dur=8, fo=.05); sm("tok", K["would"] - 6, -18, 0, k=3, rt=1.25)   # V6: eyepiece pushed over; the drifting model stops audibly sm("tok", 585, -18, 0, k=3)
 # --- point both ways: two quick cloth swishes
 sm("cloth", K["what"] + 2, -19, -.3); sm("cloth", K["looking"] + 2, -19, .3)
 # --- hidden cut model -> ship, ring opens, DIORAMA SIGNATURE: the plinth flap drops (wood creak + brass clack)
 sm("whL", 666, -20, wide=True, k=1); sm("wh", 682, -18, wide=True, k=2)
-sm("woodcreak", 688, -15, 0, k=0, rt=1.15); sm("tok", 705, -13, 0, k=4); sm("clank", 706, -21, 0, k=1, rt=1.45)   # V2: flap 6 frames shorter
+sm("woodcreak", 688, -17, 0, k=0, rt=1.15); sm("tok", 705, -16, 0, k=4, rt=.85, lp_=2500)   # V6: soft wood, no brass   # V2: flap 6 frames shorter
 sm("cloth", 712, -21, .2); sm("pop", K["scope"] - 1, -19, .2, k=1)          # cap slides down, pushed up
 # --- aim: periscope ticks while the crosshair hunts, a firm tick on "aim"
 for j, f in enumerate([744, 760, 778, 794]): sm("tick", f, -22, 0, k=j)
@@ -150,7 +155,8 @@ for j, f in enumerate(range(830, 896, 5)): sm("base", f, -27 + 3 * np.sin(j * .3
 for j, f in enumerate(range(868, 896, 3)): sm("base", f, -23 + 2 * np.sin(j), -.8 + 1.6 * (j / 9), k=(j + 3) % 6, rt=1.15)
 sm("wh", 880, -24, wide=True, k=2)
 # --- V3 match cut zebra stripes -> hull stripes (897): one brush swish, then the sea under the hull glide
-sm("wh", 896, -19, wide=True, k=4); sm("scrape", 898, -23, .2, k=1); bed("waves", 897, 948, -31, k=1)
+for j, (d, gg, lpf) in enumerate([(0, -17, 6000), (4, -25, 2200), (9, -30, 1400), (15, -35, 1000)]): sm("base", 894 + d, gg, -.1 + .1 * j, k=4, rt=.85, lp_=lpf)   # V6: the last hoof, hollow echo
+sm("wh", 896, -22, wide=True, k=4); sm("scrape", 898, -23, .2, k=1); bed("waves", 897, 948, -31, k=1)
 # --- V3 captain close-up: tick on "guesses", heartbeat (synth, lub-dub), the sweat drop lands, BUTTON (clack + boom)
 sm("tick", K["guesses"] + 3, -18, 0, k=2)
 def heart(f, g):
@@ -169,16 +175,16 @@ sm("whL", 997, -14, -.2, wide=True, k=0, rt=1.0); bed("bub", 997, 1006, -22, k=1
 sm("whL", 1005, -17, 0, wide=True, k=1, rt=.45, lp_=900)          # the slow-down: a whoosh dropping into a muffled rumble
 bed("bub", 1008, 1040, -30, k=2, p=-.1); sm("gasp", 1020, -22, .2, k=0, rt=.6, lp_=1800); sm("drip", 1027, -25, .1, k=1, rt=.6, lp_=2000)
 sm("wh", 1041, -16, 0, wide=True, k=3, rt=1.7)   # V5: snap back to real speed (rising whoosh into the splash)
-sm("splash", 1046, -13, -.1, k=2); sm("pop", 1045, -17, .2, k=1); sm("creak", 1049, -21, .3, k=1, rt=1.4)
+sm("plop", 1042, -12, -.1, k=0, rt=.55, lows=True); sm("plop", 1044, -14, .05, k=0, rt=.62, lows=True); sm("splash", 1046, -19, -.1, k=2, rt=1.15)   # V6: deep double plop with mids, then the back-splash, separately
 sm("cloth", 1048, -21, .25, k=1, dur=6, fo=.05)   # V5b: cap lands on the head (now 5 frames earlier)
 # --- note: pencil hover, no tick, pencil laid down
-sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)
+sm("paper", K["nobody"] + 4, -22, .1, dur=2, fo=.012, **PAPER_TICK)   # V6: the ledger scratch, broken off (tip never touches) sm("tok", K["prove"] + 16, -18, .1, k=0)
 # --- safer: relieved exhale, rag dab
-sm("gasp", K["crews"] + 4, -19, .1, k=1); sm("cloth", K["safer"] - 2, -20, .2)
+sm("cloth", K["crews"] + 2, -23, .2, k=1, dur=6, fo=.04); sm("cloth", K["crews"] + 22, -20, .2, k=3); sm("gasp", K["safer"] + 2, -19, .1, k=1)   # V6: rag toward the paint, stop; wipe; relieved exhale
 # --- end: whoosh out, two pointing swishes, the finger fold
-sm("wh", 1158, -17, wide=True, k=3); sm("cloth", K["stripes3"], -20, -.3); sm("cloth", K["stripes3"] + 4, -20, .3); sm("pop", K["they"] + 6, -21, -.3, k=2)
+sm("wh", 1158, -17, wide=True, k=3); sm("cloth", K["they"] - 3, -20, .3); sm("cloth", K["they"] + 1, -20, -.3); sm("pop", K["they"] + 6, -21, -.3, k=2)
 # --- loop: the brush wipe across the lens = the opening brush rasp (wrapped)
-bed("rasp", 1226, 1247, -19, k=1); sm("scrape", 1236, -17, 0, k=1)
+bed("rasp", 1229, 1246, -19, k=1); sm("scrape", 1233, -18, .2, k=1); sm("scrape", 1240, -18, -.2, k=2)   # V6: two-pass diagonal brush
 
 # ============================================================ wrap the overflow (loop)
 def wrap(x):

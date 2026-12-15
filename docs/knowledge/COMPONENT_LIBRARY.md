@@ -36,6 +36,9 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 ## Story-lokale Lösungen (OFFEN: verallgemeinern)
 | Lösung | Wo | Ziel-Modul | Warum |
 |---|---|---|---|
+| Malmaske-Extras `ex.prev` (nur frischer Rand glänzt), `ex.drips`, `ex.clean` (Stelle sauberwischen + übermalen) | dazzleworld.js `paintMask.draw` | `paint.js` (neu) | jede Folge mit Farbe/Anstrich |
+| Loop-Wipe 2 Durchgänge (HUD-Canvas, Stiel im Frame-0-Winkel) | stories/dazzle.js `WIPE` | `fx.js` `loopWipe(opts)` | jede Folge mit Requisit im Hook |
+| Helden-Tropfen (clearcoat + drehender Glanz-Sprite) | dazzlecast.js `hdrops` | `fx.js` `heroDrops` | Zeitlupen-Momente |
 | ~~`camTrack`~~ ERLEDIGT Copper-Abschluss: `camera.js` `camTrack` (pixelgleich, copper.js nutzt es) | – | `camera.js` | [CM-07]; ältere Stories behalten ihre Kopie (abgeschlossen, nicht anfassen) |
 | ~~`burst`-Ease~~ ERLEDIGT: `camera.js` `burstEase` (Key-Ease `"burst"`) | – | `camera.js` | [CM-07] |
 | Pop mit Untergrenze 1e-4 | ice.js | gemeinsamer Helfer (`fx.js` `popScale`) | [CM-17] |
@@ -62,6 +65,7 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `dsp.read_wav_at` / `dsp.soften_cuts` (`templates/audio/dsp.py`) | jede Mix-Quelle auf SR resamplen [CM-30]; harte Wortenden eines Klons gezielt mit 35-ms-Fade glätten (`only=[(t0,t1)]`) [CM-31] |
 | `regie_qa.py` Sprachprüfung (in `final`, `reviewpack` → `review/SPRACHPRUEFUNG.md`) | Stimme decodiert, Zeitmaßstab Export/Stimme per Hüllkurve, 5 Stichwörter + letztes Wort per faster-whisper (`asr_model`), Hinweiszeile harte Wortenden; `gate review/final` blockt bei ABWEICHUNG |
 | `regie_qa.py ndc` | NDC-Lage von Weltpunkten für eine Kamera (9:16), Endbild/Komposition ohne Render rechnen [CM-05] |
+| `regie_qa.py lint` | meldet Code hinter `//` auf derselben Zeile (still auskommentiert, `node --check` blind) [CM-18] |
 | `seq.cjs` Fail-fast | Seitenfehler vor `__ready` (Syntax/Modul) bricht sofort ab statt 10 min Timeout [CM-18] |
 | `camcheck.cjs` | Kamera-Mathematik per GPU-Probe (Sprünge, Clipping, In-Objekt, Fokus), 15 s pro Short |
 | `stills.cjs` / `seq.cjs` | Einzelframes / Bereiche aus dem echten Renderer |

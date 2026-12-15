@@ -18,6 +18,7 @@
 #   python regie_qa.py review   <qa_plan.json> <video.mp4>          externer Review-Export 720p mit Ton (< 30 MB)
 #   python regie_qa.py camcheck <qa_plan.json> [--fresh]            Kamera-Mathematik: Sprünge, Hänger, Clipping, in Objekt, Fokus
 #   python regie_qa.py dense    <qa_plan.json> <video.mp4>          adaptive Prüfbögen (ruhig 2/s, dynamisch 6-12/s, Verdacht frameweise)
+#   python regie_qa.py lint     <dateien|ordner ...>                 CM-18: Code hinter einem // auf derselben Zeile (node --check sieht das nicht)
 #   python regie_qa.py briefing <folgen_ordner>                     Phase 1: REGIE_BRIEFING.md mit Skript, VO-Zeitmarken, Assets, Technik
 #   python regie_qa.py ndc --pos x,y,z --look x,y,z --fov 56 --pts "x,y,z;..."   NDC-Lage von Punkten im 9:16-Bild (Endbild vorab rechnen, CM-05)
 #   python regie_qa.py reviewpack <qa_plan.json> <video.mp4>        Phase 4: review/ (720p, Kontaktbogen, 3 Thumbnails, REVIEW.md) + ZIP
@@ -868,6 +869,14 @@ def cmd_reviewpack(a):
 def cmd_patch(a):
     P = load_plan(a.plan); fps = P["fps"]; fd = os.path.abspath(a.frames)
     f0, f1 = F(P, a.t0), F(P, a.t1)
+    # [CM-33] the engine carries motion state (springs, idle) from earlier frames: a cold partial render that starts or ends
+    # mid-shot jumps at its borders (Dazzle V6: sailor/arms at 37,6 + 39,0 s). Snap to the surrounding cuts (qa_plan "cuts").
+    cf = sorted(F(P, c) for c in P.get("cuts", []))
+    if cf and not a.no_snap:
+        s0 = max([c for c in cf if c <= f0] or [0]); nx = [c - 1 for c in cf if c > f1]; s1 = min(nx) if nx else f1
+        if (s0, s1) != (f0, f1):
+            print(f"[CM-33] Bereich auf Schnittgrenzen erweitert: F{f0}-{f1} -> F{s0}-{s1} (ohne: --no-snap)")
+        f0, f1 = s0, max(f1, s1)
     pat = "f_" if glob.glob(os.path.join(fd, "f_*.png")) else "s_"
     first = find_frame(fd, f0)
     if not first:
@@ -926,6 +935,29 @@ def story_of(query):
 def engine_hash():   # every shared module (not the stories)
     return sha_files(glob.glob(os.path.join(ENGINE, "v2", "*.js")) + [os.path.join(ENGINE, "t_story.html")])
 
+
+def cmd_lint(a):
+    """CM-18: a `// comment` in the middle of a one-line function silently comments out the code after it (valid syntax,
+    node --check passes). Flags lines whose // comment text still looks like code (statements after ; or { )."""
+    code_after = re.compile(r";\s*(?:if\s*\(|return\b|const\b|let\b|for\s*\(|[A-Za-z_$][\w$]*(?:\.[\w$\[\]]+)*\s*(?:[-+*/]?=(?!=)|\())")
+    files = []
+    for g in a.paths: files += sorted(glob.glob(os.path.join(g, "**", "*.js"), recursive=True)) if os.path.isdir(g) else glob.glob(g)
+    hits = 0
+    for fp in files:
+        for n, line in enumerate(open(fp, encoding="utf-8", errors="replace"), 1):
+            st, q = None, None   # find the first // outside strings / template literals / regex-ish
+            i = 0
+            while i < len(line) - 1:
+                c = line[i]
+                if q: q = None if c == q and line[i - 1] != "\\" else q
+                elif c in "\"'`": q = c
+                elif c == "/" and line[i + 1] == "/" and (i == 0 or line[i - 1] != ":"): st = i; break
+                i += 1
+            if st is None: continue
+            com = line[st + 2:]
+            if code_after.search(com) and com.count(";") >= 2:
+                hits += 1; print(f"{fp}:{n}: Code hinter // ? -> {com.strip()[:110]}")
+    print(f"lint: {len(files)} Dateien, {hits} Verdacht(e) [CM-18]"); return 1 if hits else 0
 
 def cmd_kb(a):
     pat = a.pattern
@@ -1477,9 +1509,10 @@ if __name__ == "__main__":
     s = sp.add_parser("check"); s.add_argument("plan"); s.add_argument("video"); s.add_argument("--fresh", action="store_true"); s.set_defaults(fn=cmd_check)
     s = sp.add_parser("briefing"); s.add_argument("episode"); s.set_defaults(fn=cmd_briefing)
     s = sp.add_parser("reviewpack"); s.add_argument("plan"); s.add_argument("video"); s.set_defaults(fn=cmd_reviewpack)
-    s = sp.add_parser("patch"); s.add_argument("plan"); s.add_argument("frames"); s.add_argument("--t0", type=float, required=True); s.add_argument("--t1", type=float, required=True)
+    s = sp.add_parser("patch"); s.add_argument("plan"); s.add_argument("frames"); s.add_argument("--t0", type=float, required=True); s.add_argument("--t1", type=float, required=True); s.add_argument("--no-snap", action="store_true")
     s.add_argument("--id", default="1"); s.set_defaults(fn=cmd_patch)
     s = sp.add_parser("ndc"); s.add_argument("--pos", required=True); s.add_argument("--look", required=True); s.add_argument("--fov", type=float, required=True); s.add_argument("--pts", required=True); s.add_argument("--aspect", type=float, default=0.5625); s.set_defaults(fn=cmd_ndc)
+    s = sp.add_parser("lint"); s.add_argument("paths", nargs="+"); s.set_defaults(fn=cmd_lint)
     s = sp.add_parser("kb"); s.add_argument("pattern"); s.add_argument("--files"); s.add_argument("--max", type=int, default=25); s.set_defaults(fn=cmd_kb)
     s = sp.add_parser("refshot"); s.add_argument("plan"); s.add_argument("--t", type=float, required=True); s.add_argument("--id", required=True); s.add_argument("--tags"); s.add_argument("--why")
     s.add_argument("--w", type=int, default=540); s.add_argument("--h", type=int, default=960); s.set_defaults(fn=cmd_refshot)

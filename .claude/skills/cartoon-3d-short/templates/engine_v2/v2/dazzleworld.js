@@ -12,7 +12,7 @@ import { buildTabletop } from "./tabletop.js";
 import { buildOutdoor } from "./outdoor.js";
 import { studioEnv } from "./reflect.js";
 import { BOARD, SEA, MEADOW, STUDIO, CABIN, FLAP, SHIP, RAFT, LANE_Z, MODEL_K, TT, SCOPE, UBOAT, K, END, FIELDS, MODEL_WIN, NAVY, WHITE, PETROL, GREY,
-  fieldK, shipPose, RINGCUT, ENDCAM, JETTY, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF, TORP, torpZ } from "./stories/dazzle_layout.js";
+  fieldK, shipPose, RINGCUT, ENDCAM, JETTY, herdAt, zebAt, ZBENT, ZSTOP, SINK, ZEB, WAKE, FLAPK, spinAngle, ramp, SLOW, sceneF, TORP, torpZ, RAG } from "./stories/dazzle_layout.js";
 const PI = Math.PI, TAU = PI * 2;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -102,7 +102,7 @@ function buildWater() {
   const p = g.attributes.position, col = [], cM = new THREE.Color("#3d7678"), cE = new THREE.Color("#2a5458"), t = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const z = p.getZ(i), e = 1 - cl((z - SEA.z0) / 2.2); t.copy(cM).lerp(cE, e * 0.8); t.multiplyScalar(0.94 + 0.1 * hash(Math.floor(p.getX(i) * 0.3), Math.floor(z))); col.push(t.r, t.g, t.b); }
   g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  const U = { uT: { value: 0 }, uShip: { value: new THREE.Vector4(0, -4, 0, 0) }, uHull: { value: new THREE.Vector4(0, -4, 12, 2.3) }, uTorp: { value: new THREE.Vector4(0, 0, 0, 0) }, uWQ: { value: 1 } };
+  const U = { uT: { value: 0 }, uShip: { value: new THREE.Vector4(0, -4, 0, 0) }, uHull: { value: new THREE.Vector4(0, -4, 12, 2.3) }, uTorp: { value: new THREE.Vector4(0, 0, 0, 0) }, uWQ: { value: 1 }, uBrk: { value: 0 } };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.08, metalness: 0.05, envMapIntensity: 1.0 });
   mat.onBeforeCompile = (s) => { Object.assign(s.uniforms, U);
     const W = `uniform float uT; uniform vec4 uShip; uniform float uWQ; varying vec2 vWp; float wv(vec2 p){ float h = uWQ*0.03*sin(p.x*0.42 + p.y*0.27 + uT*0.75) + 0.022*sin(p.x*1.1 + uT*1.3) + 0.016*sin(p.y*1.7 - uT*1.6 + p.x*0.5) + 0.01*sin((p.x + p.y)*2.9 + uT*2.4) + 0.006*sin(p.x*5.1 - p.y*3.7 - uT*3.1);
@@ -116,7 +116,7 @@ function buildWater() {
     // V4 (ChatGPT V3 "water like a tinted glass plate"): per-pixel ripples in two scales (slow swell + small fast chop) bend the
     // normal -> broken reflections + moving sun glints; shallow/deep colour patches; foam that breaks up along the hull waterline
     // and around the torpedo; uWQ = 0 gives the old water (before/after preview)
-    const F = `uniform float uT; uniform vec4 uHull; uniform vec4 uTorp; uniform float uWQ; varying vec2 vWp;
+    const F = `uniform float uT; uniform vec4 uHull; uniform vec4 uTorp; uniform float uWQ; uniform float uBrk; varying vec2 vWp;
       float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
       vec2 rip(vec2 p){ vec2 g = vec2(0.0); float a = 0.5, fq = 2.3; for (int i = 0; i < 4; i++) { float ph = uT * (1.2 + 0.55*float(i)); vec2 dir = vec2(cos(1.7*float(i)+0.4), sin(1.7*float(i)+0.4));
@@ -128,7 +128,7 @@ function buildWater() {
         vec2 td = p - uTorp.xy; float dt = length(vec2(td.x * 1.6, td.y)) * uTorp.z + (1.0 - uTorp.z) * 99.0;
         float fN = vn(p * 7.0 + vec2(uT * 0.6, -uT * 0.4)) * 0.6 + vn(p * 17.0 - uT) * 0.4;
         float foam = smoothstep(0.75, 0.05, dh) * smoothstep(0.3 + 0.25 * smoothstep(0.0, 0.7, dh), 0.6, fN) + smoothstep(0.55, 0.12, dt) * smoothstep(0.3, 0.55, fN);
-        foam *= uWQ; vec3 gv = (viewMatrix * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * uWQ; normal = normalize(normal + gv * (1.0 - foam));
+        foam *= uWQ; vec3 gv = (viewMatrix * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * uWQ * (1.0 + uBrk); normal = normalize(normal + gv * (1.0 - foam));
         float deep = vn(p * 0.16 + vec2(uT * 0.02, 0.0)); diffuseColor.rgb *= mix(1.0, mix(0.68, 1.2, deep) * 0.9, uWQ);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.97, 0.98), clamp(foam, 0.0, 1.0) * 0.85);
         roughnessFactor = mix(roughnessFactor, 0.55, clamp(foam, 0.0, 1.0)); }`)
@@ -171,8 +171,9 @@ export function paintMask({ W = 1024, H = 256, base = GREY, ks }) {
     for (let j = 0; j <= 24; j++) { const s = -S + (2 * S * j) / 24, jit = k < 0.999 ? 0.012 * Math.sin(j * 7.3 + i) : 0; pts.push([ux * (lim + jit) + nx * s, uy * (lim + jit) + ny * s]); }
     pts.push([ux * (lim - 9) + nx * S, uy * (lim - 9) + ny * S], [ux * (lim - 9) - nx * S, uy * (lim - 9) - ny * S]);
     pts.forEach((p, j) => { const [px, py] = uvPx(W, H, p); j ? cx.lineTo(px, py) : cx.moveTo(px, py); }); cx.closePath(); };
-  const draw = (kk, wet = null) => {
-    const key = kk.map((k) => k.toFixed(3)).join(",") + (wet ? "|" + wet.map((w) => w.toFixed(2)).join(",") : ""); if (key === last) return false; last = key;
+  /** V6: ex = { prev: k per field ~0.3 s ago (only the fresh rim between prev and now is glossy), drips: [[u, v, len(v units), k 0-1]] } */
+  const draw = (kk, wet = null, ex = null) => {
+    const key = kk.map((k) => k.toFixed(3)).join(",") + (wet ? "|" + wet.map((w) => w.toFixed(2)).join(",") : "") + (ex ? "|" + JSON.stringify(ex).replace(/(\.\d{3})\d+/g, "$1") : ""); if (key === last) return false; last = key;
     x.fillStyle = base; x.fillRect(0, 0, W, H);
     rx.drawImage(rBase, 0, 0);
     FIELDS.forEach((F, i) => { const k = kk[i]; if (k <= 0.001) return;
@@ -181,7 +182,25 @@ export function paintMask({ W = 1024, H = 256, base = GREY, ks }) {
       const { ux, uy } = R[i], ang = Math.atan2(-uy * H, ux * W), r = P.rng(300 + i); x.translate(W / 2, H / 2); x.rotate(ang);
       for (let j = 0; j < 46; j++) { x.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)"; x.fillRect(-W, -W + r() * 2 * W, 2 * W, 0.8 + r() * 2.2); }
       x.restore();
-      if (wet && wet[i] > 0.01) { rx.save(); fieldPath(rx, F, R[i], k, i); rx.globalAlpha = wet[i]; rx.fillStyle = "rgb(40,40,40)"; rx.fill(); rx.restore(); } });
+      if (ex && ex.prev) {   // V6: only the fresh rim (painted in the last ~0.3 s) is wet-glossy, the rest is satin
+        const kp = Math.min(k, ex.prev[i]); if (k - kp > 0.002) { rx.save(); fieldPath(rx, F, R[i], k, i); rx.fillStyle = "rgb(12,12,12)"; rx.fill(); rx.restore();
+          if (kp > 0.001) { rx.save(); fieldPath(rx, F, R[i], kp, i); rx.drawImage(rBase, 0, 0); rx.restore(); } }
+        if (wet && wet[i] > 0.01) { rx.save(); fieldPath(rx, F, R[i], kp > 0.001 ? kp : k, i); rx.globalAlpha = 0.35 * wet[i]; rx.fillStyle = "rgb(60,60,60)"; rx.fill(); rx.restore(); } }
+      else if (wet && wet[i] > 0.01) { rx.save(); fieldPath(rx, F, R[i], k, i); rx.globalAlpha = wet[i]; rx.fillStyle = "rgb(40,40,40)"; rx.fill(); rx.restore(); } });
+    if (ex && ex.drips) for (const [u, v, len, dk, col] of ex.drips) { if (dk <= 0.001) continue;   // V6: two thick drips run down from the fresh paint and stay
+      const [px, py] = uvPx(W, H, [u, v]), py2 = py + len * dk * H, wd = 9;
+      x.fillStyle = col || "#1b2233"; x.beginPath(); x.moveTo(px - wd * 0.7, py); x.lineTo(px + wd * 0.7, py); x.lineTo(px + wd * 0.45, py2); x.arc(px, py2, wd * 0.62, 0, TAU); x.lineTo(px - wd * 0.45, py2); x.closePath(); x.fill();
+      x.fillStyle = "rgba(255,255,255,0.18)"; x.fillRect(px - wd * 0.25, py + 2, 1.5, Math.max(0, py2 - py - 4));
+      rx.fillStyle = dk < 1 ? "rgb(15,15,15)" : "rgb(70,70,70)"; rx.beginPath(); rx.arc(px, py2, wd * 0.7, 0, TAU); rx.rect(px - wd * 0.5, py, wd, py2 - py); rx.fill(); }
+    if (ex && ex.clean && ex.clean[4] > 0.001) {   // V6 rag gag: the officer scrubs a spot clean (smeared, streaky), the Malerin repaints it with one stroke
+      const [u, v, rw, rh, kc, kr, krp] = ex.clean, [px, py] = uvPx(W, H, [u, v]), d = x.getImageData(px | 0, py | 0, 1, 1).data, col = `rgb(${d[0]},${d[1]},${d[2]})`, ew = rw * W, eh = rh * H;
+      x.save(); x.beginPath(); x.ellipse(px, py, ew, eh, -0.35, 0, TAU); x.clip();
+      x.globalAlpha = 0.9 * kc; x.fillStyle = base; x.fillRect(px - ew, py - eh, 2 * ew, 2 * eh);
+      x.globalAlpha = 0.35 * kc; x.fillStyle = col; const r = P.rng(77); for (let j = 0; j < 9; j++) x.fillRect(px - ew, py - eh + r() * 2 * eh, 2 * ew, 1 + r() * 3);   // leftover smears
+      x.restore();
+      if (kr > 0.001) { const band = (k) => { const c = new Path2D(); const y0 = py - eh * 1.4, y1 = y0 + 2.8 * eh * k; c.moveTo(px - ew * 1.3 - 0.35 * (y0 - py), y0); c.lineTo(px + ew * 1.3 - 0.35 * (y0 - py), y0); c.lineTo(px + ew * 1.3 - 0.35 * (y1 - py), y1); c.lineTo(px - ew * 1.3 - 0.35 * (y1 - py), y1); c.closePath(); return c; };
+        x.save(); x.beginPath(); x.ellipse(px, py, ew * 1.08, eh * 1.08, -0.35, 0, TAU); x.clip(); x.fillStyle = col; x.fill(band(kr)); x.restore();
+        if (kr - krp > 0.002) { rx.save(); rx.beginPath(); rx.ellipse(px, py, ew * 1.08, eh * 1.08, -0.35, 0, TAU); rx.clip(); rx.fillStyle = "rgb(12,12,12)"; rx.fill(band(kr)); rx.restore(); } } }
     rtex.needsUpdate = true;
     x.globalAlpha = 1; x.drawImage(grain, 0, 0); tex.needsUpdate = true; return true; };
   /** brush tip (u, v) of field i at progress k: centre of the field on the current front line */
@@ -470,7 +489,9 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     blinds.userData.dark = mk([[0, "#1d2530"], [0.55, "#28313c"], [0.56, "#151d25"], [1, "#0e151b"]], 0);
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 6), new THREE.MeshStandardMaterial({ color: "#efe6cf", roughness: 0.8 })); cord.geometry.translate(0, 0.5, 0); studio.add(cord); blinds.userData.cord = cord;
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshStandardMaterial({ color: "#d9a948", roughness: 0.3, metalness: 0.8 })); studio.add(knob); blinds.userData.knob = knob;
-    blinds.userData.top = [TT.x + 0.2 + 1.85, TT.y + 1.7, TT.z - 1.5]; }
+    blinds.userData.top = [TT.x + 0.2 + 1.85, TT.y + 1.7, TT.z - 1.5];
+    // V6 fix (brief 0 s "thin bright vertical from the pole toward the raft"): cord + knob hung at the WORLD ORIGIN (= paint raft) outside the studio
+    { const tp = blinds.userData.top; cord.position.set(tp[0], tp[1] - 0.6, tp[2]); cord.scale.set(1, 0.6, 1); knob.position.set(tp[0], tp[1] - 0.62, tp[2]); } }
   card.position.set(TT.x + 0.2, TT.y + 0.75, TT.z - 1.7); card.castShadow = true; studio.add(card);
   // turntable (brass ring, wood disc) + the model ship on it
   const tt = new THREE.Group(); tt.position.set(TT.x, TT.y, TT.z); studio.add(tt);
@@ -478,6 +499,14 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
   const disc = new THREE.Group(); tt.add(disc);
   { const d = new THREE.Mesh(new THREE.CylinderGeometry(TT.r, TT.r, 0.1, 64), new THREE.MeshStandardMaterial({ map: woodTile(12, "#b9875a", "60,34,14", 256, 256, [1, 1], 60), roughness: 0.55 })); d.position.y = -0.05; disc.add(d);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(TT.r, 0.06, 10, 72), brassM); ring.rotation.x = PI / 2; ring.position.y = -0.02; disc.add(ring);
+    { // V6 brief 16.5-18.5 s: a polished stud on the gold rim -> a bright point that runs round with the spin (sprite = small glint, bloom does the rest)
+      const stud = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), new THREE.MeshPhysicalMaterial({ color: "#ffe2a0", metalness: 1, roughness: 0.08, emissive: "#6a4a10", emissiveIntensity: 0.6 }));
+      stud.position.set(TT.r + 0.03, 0.03, 0); disc.add(stud);
+      const gc = document.createElement("canvas"); gc.width = gc.height = 64; const gx = gc.getContext("2d"), gr = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, "rgba(255,250,230,1)"); gr.addColorStop(0.18, "rgba(255,226,160,0.85)"); gr.addColorStop(1, "rgba(255,200,120,0)"); gx.fillStyle = gr; gx.fillRect(0, 0, 64, 64);
+      gx.fillStyle = "rgba(255,250,235,0.9)"; gx.fillRect(4, 31, 56, 2); gx.fillRect(31, 4, 2, 56);
+      const gt = new THREE.CanvasTexture(gc); gt.colorSpace = THREE.SRGBColorSpace;
+      const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 })); glint.scale.setScalar(0.22); glint.position.copy(stud.position).y += 0.02; disc.add(glint); disc.userData.glint = glint; }
     for (let i = 0; i < 24; i++) { const tk = new THREE.Mesh(P.rbox(0.03, 0.02, 0.14, 0.005), brassM); const a = i / 24 * TAU; tk.position.set(Math.cos(a) * (TT.r - 0.12), 0.005, Math.sin(a) * (TT.r - 0.12)); tk.rotation.y = -a; disc.add(tk); } }
   const mmask = paintMask({ W: 512, H: 128 });
   const model = makeShip({ mask: mmask, env, draft: 0.02, detail: 0 }); model.group.scale.setScalar(MODEL_K); disc.add(model.group);
@@ -600,18 +629,25 @@ export function buildDazzleWorld(scene, look, { renderer } = {}) {
     for (const [w, d, x, z] of [[BOARD.x1 - BOARD.x0 + t, t, 0, BOARD.z1], [BOARD.x1 - BOARD.x0 + t, t, 0, BOARD.z0], [t, BOARD.z1 - BOARD.z0, BOARD.x0, (BOARD.z0 + BOARD.z1) / 2], [t, BOARD.z1 - BOARD.z0, BOARD.x1, (BOARD.z0 + BOARD.z1) / 2]]) {
       const m = new THREE.Mesh(P.rbox(w, h, d, 0.12), goldM); m.position.set(x, y, z); m.castShadow = true; rimG.add(m); } }
 
+  // V6 hook: two thick drips leave the fresh zig paint where the brush is at the tug (f 26) and at the jerk (f 31); they run and stay
+  const ZI = FIELDS.findIndex((F) => F.id === "zig");
+  const DRIPS = [[0.545, 0.6, 0.13, 26, 50], [0.59, 0.355, 0.17, 31, 60]].map((d) => [...d, FIELDS[ZI].col]);   // V6: under two tooth tips -> dark runs over the white field (shaken loose by the tug at 0.9 / 1.0 s), they stay
   // =====================================================================================================================
   // UPDATE (pure function of the story frame f)
   const _v = V();
   const update = (f, t = f / 30) => {
-    water.userData.U.uT.value = t;
+    water.userData.U.uT.value = t; water.userData.U.uBrk.value = 1.8 * ramp(f, 816, 826) * (1 - ramp(f, 828, 829));   // V6: the reflection breaks up just before the cut to the zebras
     const sp = shipPose(f); ship.group.position.set(sp.x, SEA.y + 0.02 * Math.sin(t * 1.1), sp.z); ship.group.rotation.set(0.006 * Math.sin(t * 0.9), sp.yaw, 0.008 * Math.sin(t * 0.7));
     water.userData.U.uShip.value.set(sp.x - SHIP.L * 0.5, sp.z, sp.sail, 0); water.userData.U.uHull.value.set(sp.x, sp.z, SHIP.L * 0.5 - 0.4, SHIP.B * 0.5 - 0.15); water.userData.U.uTorp.value.z = 0;
     ship.update(t, 1);
-    mask.draw(FIELDS.map((F) => fieldK(F, f)), FIELDS.map((F) => fieldK(F, f) > 0 ? 1 - ramp(f, F.win[1] + 40, F.win[1] + 160) : 0));
+    mask.draw(FIELDS.map((F) => fieldK(F, f)), FIELDS.map((F) => fieldK(F, f) > 0 ? 1 - ramp(f, F.win[1] + 40, F.win[1] + 160) : 0),
+      { prev: FIELDS.map((F) => fieldK(F, f - 9)), drips: DRIPS.map(([u, v, len, f0, f1, col]) => [u, v, len, f < f0 ? 0 : 1 - Math.pow(1 - cl((f - f0) / (f1 - f0)), 2.2), col]),
+        clean: f >= RAG.rub0 && f < RAG.rub0 + 400 ? [0.575, 0.37, 0.011, 0.08, ramp(f, RAG.rub0 + 3, RAG.rub1), ramp(f, RAG.stroke - 1, RAG.stroke + 5), ramp(f - 9, RAG.stroke - 1, RAG.stroke + 5)] : null });
     mmask.draw(MODEL_WIN.map(([a, b]) => ramp(f, a, b)));
     disc.rotation.y = -spinAngle(f);
-    scope.visible = f >= K.then - 12 && f < K.imagine + 10;
+    { const g = disc.userData.glint, w = spinAngle(f + 1) - spinAngle(f - 1); g.material.opacity = cl(0.35 + 2.2 * Math.abs(w), 0, 1); g.scale.setScalar(0.16 + 0.5 * Math.min(0.12, Math.abs(w))); }   // brighter + bigger while it runs
+    scope.visible = f >= K.then + 1 && f < K.imagine + 10;   // V6: hidden in the spin shot (it stood in the foreground at 18 s)
+    { const pu = ramp(f, K.then + 14, K.then + 22); scope.position.z = SCOPE.z + 0.06 * pu; scope.rotation.y = 0.05 * pu; }   // V6: the Malerin pushes the eyepiece the last bit toward Wilkinson
     crane.rotation.y = 0.5 * Math.sin(t * 0.15);
     raft.visible = f < RINGCUT;
     // fleet: visible only in the sinking shot; ship i tips + sinks, the eighth only tilts

@@ -38,8 +38,8 @@ const sfOf = (fw) => (fw >= LOOPCUT ? fw - END : fw);   // story frame (-12..123
 const S = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
 
 // ================================================================ camera plan (voice frames; REGIE.md scene plan)
-const HOOK = S([-6.3, 1.45, 3.1], [1.0, 1.85, -1.0], 60);           // V2: a bit wider -> the zigzag reads as ~1/3 of the hull; faces turned 3/4 (pull 0.62)            // V2: from the bow end of the raft -> faces 3/4, painted hull between camera and figures          // V2: along the hull from the bow side -> faces 3/4, zigzags big on the left           // raft level: tug of war at the brush, second wide brush right
-const HOOKE = S([-5.7, 1.45, 2.9], [1.0, 1.9, -1.0], 60);
+const HOOK = S([-5.0, 1.3, 2.6], [0.61, 0.75, -0.26], 54);   // V6: bow end: zigzag + bristles left, painter 3/4 + officer right, both faces inside (head y ~0.95)
+const HOOKE = S([-3.6, 1.3, 3.4], [0.85, 0.78, 0.17], 58);   // V6: arc to the camera side -> officer's eyes + grip together, Malerin passes left
 const BROAD = S([4, 3.2, 24], [0.5, 2.1, -3.5], 48);                 // pull back: the whole zebra ship
 const BROAD2 = S([3.6, 3.0, 22.5], [0.5, 2.1, -3.5], 48);
 const RAG = S([2.4, 1.45, 9.6], [1.0, 1.55, -1.4], 36);              // officer + rag at the zig edge; periscope wake passes in front
@@ -48,8 +48,8 @@ const SINK = S([5.4, 3.1, 26.4], [1.0, -1.9, 13.6], 50);   // looking down: wate
 const SINK2 = S([5.35, 3.0, 26.0], [1.05, -1.88, 13.65], 48.5);
 const STU = S([30.1, 2.25, 37.4], [30.1, 1.4, 29.6], 47);   // V5: figures in front of the table   // V4: blinds + model + both figures (heads lower third)              // V2: tighter (no empty table, Wilkinson inside the frame)            // studio: grey model in front of light/dark card
 const STU2 = S([30.1, 2.25, 37.4], [30.25, 1.4, 29.6], 49.5);   // V5: gentle push only, both figures stay whole
-const PAINT = S([28.3, 2.1, 35.0], [30.75, 1.3, 30.2], 46);           // Malerin paints the model
-const SPINC = S([29.2, 3.0, 38.4], [30.1, 1.2, 30.2], 50);           // flick, spin, hand pushed away
+const PAINT = S([26.4, 1.75, 31.6], [30.77, 1.3, 29.6], 46);   // V6: free side = the model's stern end, along the painted side -> Malerin at the bow end faces the lens in 3/4
+const SPINC = S([29.0, 2.8, 38.4], [29.85, 1.2, 30.2], 50);           // flick, spin, finger follows the bow (V6: Wilkinson fully inside)
 const SCP = S([35.6, 2.4, 36.6], [30.2, 1.7, 34.6], 40);             // Wilkinson at the periscope
 const PNT = S([30, 2.0, 41.5], [30, 1.45, 35.4], 54);                // both point opposite ways
 const OUT1 = S([0, -1.6, 52], [0, -3.6, 38], 50);                    // plinth front: the flap drops open
@@ -163,19 +163,24 @@ export async function build({ scene, look, camera, renderer, w, h, overlay }) {
   // ---------------- loop brush wipe: a navy stroke sweeps right -> left across the lens, the turquoise brush leads
   const WIPE = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 912; const x = c.getContext("2d"), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), hudMat({ map: t })); m.renderOrder = 75; m.frustumCulled = false; m.visible = false; LAY.add(m); let last = -1;
-    const draw = (lead, tail) => { const key = Math.round(lead * 400) * 1000 + Math.round(tail * 400); if (key === last) return; last = key; x.clearRect(0, 0, 512, 912);
-      const W0 = 512, H0 = 912, X = (u) => W0 * (1 - u);   // u 0 = right edge .. 1 = left edge
-      x.fillStyle = "#1b2233"; x.beginPath(); const N = 40;
-      for (let i = 0; i <= N; i++) { const y = (i / N) * H0, j = 14 * Math.sin(i * 1.7) + 9 * Math.sin(i * 4.1); x.lineTo(X(lead) + j - 10, y); }
-      for (let i = N; i >= 0; i--) { const y = (i / N) * H0, j = 12 * Math.sin(i * 2.3 + 1) + 8 * Math.sin(i * 5.3); x.lineTo(Math.min(W0 + 20, X(tail) + j + 10), y); }
-      x.closePath(); x.fill();
-      x.fillStyle = "rgba(236,230,214,0.18)"; for (let i = 0; i < 16; i++) { const y = 40 + i * 54; x.fillRect(Math.max(X(lead), 0), y, Math.max(0, X(tail) - X(lead)), 3); }   // bristle streaks
-      if (lead > 0.01 && lead < 1.08) { const bx = X(lead) - 8;   // brush head at the leading edge (bristles + ferrule + turquoise handle)
-        x.fillStyle = "#f1ead8"; x.fillRect(bx - 30, 60, 38, H0 - 120); x.fillStyle = "#b8bcc2"; x.fillRect(bx - 62, 80, 34, H0 - 160);
-        x.fillStyle = "#2bb3b0"; x.fillRect(bx - 230, H0 / 2 - 26, 170, 52); }
+    // V6 brief 41.0-41.77 s: diagonal brush, handle trailing to the RIGHT like the painter's pole in frame 0; pass 1 paints the lens shut,
+    // only ~2 fully covered frames around the hidden cut, pass 2 wipes the paint off and the harbour appears right behind the bristles
+    const SL = 0.25, W0 = 512, H0 = 912, E = (u, y) => W0 * (1 - u) + SL * (H0 / 2 - y);
+    const head = (u, dir) => { const N = 24, pts = []; for (let i = 0; i <= N; i++) { const y = 50 + (i / N) * (H0 - 100); pts.push([E(u, y), y]); }
+      x.fillStyle = "#f1ead8"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px - 4 * dir, py) : x.moveTo(px - 4 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 30 * dir, pts[i][1]); x.closePath(); x.fill();   // bristles
+      x.fillStyle = "#b8bcc2"; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px + 30 * dir, py + 0) : x.moveTo(px + 30 * dir, py))); for (let i = N; i >= 0; i--) x.lineTo(pts[i][0] + 62 * dir, pts[i][1]); x.closePath(); x.fill();   // ferrule
+      const cx = E(u, H0 / 2) + 62 * dir, cy = H0 / 2; x.strokeStyle = "#2bb3b0"; x.lineWidth = 46; x.lineCap = "round"; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 420, cy - 90); x.stroke();   // handle: right + slightly up (frame-0 pole)
+      x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 10, cy - 14); x.lineTo(cx + 420, cy - 104); x.stroke(); };
+    const draw = (lead, tail) => { const key = Math.round(lead * 400) * 1000 + Math.round(tail * 400); if (key === last) return; last = key; x.clearRect(0, 0, W0, H0);
+      const band = (a, b) => { x.fillStyle = "#1b2233"; x.beginPath(); const N = 40;
+        for (let i = 0; i <= N; i++) { const y = (i / N) * H0, jj = 10 * Math.sin(i * 1.7) + 6 * Math.sin(i * 4.1); x.lineTo(a(y) + jj, y); }
+        for (let i = N; i >= 0; i--) { const y = (i / N) * H0; x.lineTo(b(y), y); } x.closePath(); x.fill();
+        x.fillStyle = "rgba(236,230,214,0.16)"; for (let i = 0; i < 16; i++) { const y = 40 + i * 54; const xa = Math.max(0, a(y)), xb = Math.min(W0, b(y)); if (xb > xa) x.fillRect(xa, y, xb - xa, 3); } };
+      if (tail <= 0.001) { band((y) => E(lead, y) - 8, () => W0 + 30); if (lead < 1.33) head(lead, 1); }   // pass 1: paint behind the brush (right)
+      else { band(() => -30, (y) => E(tail, y) + 8); if (tail < 1.33) head(tail, 1); }                     // pass 2: paint ahead (left), harbour behind
       t.needsUpdate = true; };
-    return { m, set(cm2, f) { const lead = sm(1226, 1236, f), tail = sm(1240, 1247, f); m.visible = lead > 0.001 && tail < 0.999; if (!m.visible) return;
-      draw(lead * 1.12, tail * 1.12); const dist = 1, hh = Math.tan((cm2.fov * D2R) / 2) * dist; placeHud(m, cm2, dist); m.scale.set(hh * 2 * cm2.aspect * 1.02, hh * 2 * 1.02, 1); } }; })();
+    return { m, set(cm2, f) { const lin = (a, b) => Math.min(1, Math.max(0, (f - a) / (b - a))), lead = lin(1229, 1236.6) ** 1.6, tail = f >= LOOPCUT ? 1 - (1 - lin(1238, 1245)) ** 1.8 : 0;; /* ease-in cover, ease-out reveal: ~2 fully covered frames */ m.visible = lead > 0.001 && tail < 0.999; if (!m.visible) return;
+      draw(lead * 1.35, tail * 1.35); const dist = 1, hh = Math.tan((cm2.fov * D2R) / 2) * dist; placeHud(m, cm2, dist); m.scale.set(hh * 2 * cm2.aspect * 1.02, hh * 2 * 1.02, 1); } }; })();
 
   // ================================================================ light: sun LEFT-front (az 300, el 40)
   const LOOKO = { sunAz: 300, sunEl: 40, sunI: 4.4, exposure: 1.0, shadowSoft: 4, ao: { radius: 1.2, intensity: 2.4 } };

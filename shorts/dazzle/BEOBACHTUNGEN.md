@@ -142,3 +142,33 @@ Status: belegt
 - S13 35,03–35,07 s F1051–F1052: Mütze sitzt, Offizier mit weiten Augen (Blinzeln), dann Kopfdrehung zum Matrosen.
 - S13 35,10–35,43 s F1053–F1063: Seitenblick des Offiziers zum klammernden Matrosen ≈ 12 Frames bis zum Schnitt.
 - S13 35,03 s F1051 (Ton): Landegeräusch der Mütze als leiser Stoffklang −21 dB gesetzt, nicht selbst gehört, bleibt U1.
+
+## V6 (2026-12-15, `dazzle_v6_1080.mp4`, Vollrender + 2 Shot-Nachrender; alle Bögen `qa/dense/*` neu angesehen)
+- S01 00,80–01,20 s F24–F36 (frameweise): Maler und Matrose kollidieren am Pinselstiel, Matrose kippt nach rechts und federt zurück, beide Sockel bleiben auf dem Steg, kein Durchdringen.
+- S01 03,07 s F92: Maler mit Monokel-Augen und offenem Mund, Matrose dreht den Kopf zu ihm; Hook endet auf einer Reaktion statt auf einer Pose.
+- S02 06,40–07,23 s F192–F217: Offizier schrubbt den Zacken mit dem gelben Lappen, Malerin streicht von rechts dazwischen, Lappen hängt rechts in Brusthöhe gut lesbar vor Navy.
+- S02 08,07–08,57 s F242–F257: Offizier hält den Lappen still vor die Brust, Deadpan-Gesicht, Zacken ist wieder dunkel.
+- S03 09,73–10,57 s F292–F317: Offizier hebt bei jedem sinkenden Schiff den Blick, Bleistift auf dem Klemmbrett, im Hintergrund kippen die grauen Schiffe gestaffelt.
+- S03 11,30 s F339: Klemmbrett gesenkt, Kopf nach vorn geneigt, Mütze verdeckt kurz das Gesicht (gewollte Resignation, Gesicht erst ab F343 wieder frei).
+- S04 13,57–14,03 s F407–F421: Rollo fällt zweimal, Wilkinson weicht zurück, Malerin rechts mit Pinsel, Gesicht der Malerin bei 13,90 s überrascht lesbar.
+- S04 14,17–14,53 s F425–F436: Malerin hebt den Pinsel und dreht nach rechts aus dem Bild, Wilkinson bleibt links am Rand angeschnitten (wie V5b).
+- S05 15,23–16,23 s F457–F487: Pinsel trägt Navy-Zacken auf das Modell, Malerin mit entschlossener Mimik rechts hinter dem Rumpf, Goldrand der Drehscheibe im Vordergrund.
+- S06 16,80–17,20 s F504–F516 (frameweise): Wilkinson zeigt, Malerin streckt den Arm zur Scheibe, die Scheibe dreht sich ohne Sprung; keine Durchdringung der Arme mit dem Glas.
+- S06 17,40–18,43 s F522–F553: Modell dreht sich auf der Scheibe von Breitseite zu Bug, die Zacken lesen sich in jeder Stellung anders.
+- S07 18,80–19,40 s F564–F582: Wilkinson beugt sich ans Okular, Malerin dreht das Rohr, dann Periskop-Sicht mit Fadenkreuz und Malerinnen-Schulter rechts unten im Kreis.
+- S08 21,23–21,73 s F637–F652: Malerin zeigt mit dem Pinsel nach rechts, Wilkinson schaut ihr nach; die Lösung kommt von ihr.
+- S09 23,03–23,37 s F691–F701: Kranfahrt durch den aufklappenden Rumpf, Streifen und Holzlagen ziehen vorbei, Kapitän klein in der Kabine sichtbar.
+- S09 23,53–24,67 s F706–F740: Kapitän am Okular, Kabinenlicht warm von oben, Bullaugen leuchten; Kabinenhelligkeit gegenüber V5b gemessen gleich (F713: 93,0 / 93,1).
+- S10 24,80–27,63 s F744–F829: Periskopblick auf das Zebraschiff, Fadenkreuz wandert nach vorn; ab 27,43 s bricht der Sonnenglanz auf dem Wasser auf (Spiegelungsbruch), nicht überstrahlt.
+- S11 28,03–29,93 s F841–F898: Zebraherde galoppiert durchs Bild, Flanke füllt am Ende das Bild als Übergang zur Rumpfkante.
+- S11b 30,03–31,63 s F901–F949: Rumpfkante mit Sägezahn und schräger Navy-Fläche, kein Sprung zur Zebraflanke, Wasser unten mit Gischt.
+- S12 31,73–32,80 s F952–F984 (Mangel behoben): in der ersten Fassung drehte der Kapitän beim Seitenblick 32,03–32,17 s den ganzen Kopf ins Profil; nach Nachrender bleibt der Kopf zur Kamera, nur die Pupillen wandern (Vergleich `qa/patch_v6qa_kapitaen/vorher_nachher.jpg`, fix1.jpg).
+- S13 33,37–34,03 s F1001–F1021: drei Tropfen steigen vor dem dunklen Rumpf, Torpedo zieht mit Kielspur vorbei, Offizier und Matrose an der Reling klein, aber Silhouetten klar.
+- S13 34,97–35,17 s F1049–F1055 (frameweise): Mütze landet schief und gestaucht links vom Mast, Offizier blinzelt, richtet sich auf; Matrose klammert sich mit der Hand am Ärmel.
+- S14 35,53–37,17 s F1066–F1115: Bleistift senkt sich auf "Nobody", schwebt über dem leeren Kästchen (1080-Ausschnitt F1095: Spitze knapp über der Kästchenkante), geht auf "prove" zurück.
+- S15 37,93–38,23 s F1138–F1147 (Mangel behoben): in der ersten Fassung schwebte der Lappen neben dem Sockel ohne Handkontakt; jetzt liegt er in der Hand, erst auf dem Schanzkleid, dann an der Schläfe (Vergleich fix1.jpg).
+- S15 38,40–38,57 s F1152–F1157: Offizier wischt die Schläfe, Gesicht frei, rote Wangen und offenes Lachen, Matrose links schaut zu ihm.
+- S16 40,07–40,73 s F1202–F1222: Malerin hebt zuerst den Pinsel, Wilkinson folgt mit erhobenem Arm, beide in der Bildmitte vor dem Zebraschiff.
+- S16 41,10–41,70 s F1233–F1251: Pinsel wischt diagonal durchs Bild, voll verdeckt nur um 41,37 s, danach Hafen und Steg aus Frame 0 hinter der Borstenkante.
+- Loop 41,73 s → 0,00 s F1252 → F0: gleiche Einstellung, Bildsprung 4,5 (normale Frame-Schritte 2,1–3,1) – leichter Ruck möglich, in Echtzeit ungeprüft (U3).
+- 01,6–40,0 s Untertitel bei 180×320 mit nachgestellter Feed-UI (`review_v6/untertitel_180x320_feedui.jpg`, 13 Zeitpunkte): Wörter lesbar, liegen über der Kanalzeile und links der Buttons, kein Gesicht verdeckt.

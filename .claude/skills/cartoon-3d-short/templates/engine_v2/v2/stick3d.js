@@ -29,7 +29,26 @@ function limb(g, a, b, r, m) {
 const NL = 6, LL = 0.105, BW = [0, 0.1, 0.25, 0.3, 0.25, 0.1];   // rubber-hose arm: 6 links, elbow bend spread over the joints
 const EW = 0.085, ERING = 0.016, PUP = 0.03;                       // eye white radius, ink ring tube, pupil radius
 const BLINKS = [1, 0.45, 0.08, 0.08, 0.45, 1];
-export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, seed = 1, eyeStyle = "ring", base: hasBase = true } = {}) {
+/** v11 PAINTED COLLECTIBLE head (opt-in, Dazzle V6 shader test): warm off-white matte lacquer; the DIRECT diffuse term runs through a
+ *  soft ramp (clear graphic shadow shape, round mid-tones), specular + shadows + ambient stay physical; warm bounce from the table under
+ *  the chin. opts = { rough, ramp: [lo, hi], bounce: "#hex", bounceK } */
+export function paintedHead(m, o = {}) {
+  m.roughness = o.rough ?? 0.7; m.metalness = 0; m.color.set(o.color || "#f5f0e5");
+  const lo = (o.ramp || [-0.08, 0.62])[0].toFixed(3), hi = (o.ramp || [-0.08, 0.62])[1].toFixed(3), bc = new THREE.Color(o.bounce || "#ffc98a"), bk = (o.bounceK ?? 0.22).toFixed(3);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uBounce = { value: bc };
+    const a = "vec3 irradiance = dotNL * directLight.color;", d0 = "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );";
+    const chunk = THREE.ShaderChunk.lights_physical_pars_fragment;   // includes resolve AFTER onBeforeCompile -> inline the patched chunk
+    if (!chunk.includes(a) || !chunk.includes(d0)) { console.warn("paintedHead: three chunk changed, ramp off"); return; }
+    const patched = chunk.replace(a, `${a}\n\tfloat nlR = dot( geometryNormal, directLight.direction ); vec3 irrD = ( smoothstep(${lo}, ${hi}, nlR) * 0.82 + 0.18 * dotNL ) * directLight.color;`)
+      .replace(d0, "reflectedLight.directDiffuse += irrD * BRDF_Lambert( material.diffuseColor );");
+    sh.fragmentShader = "uniform vec3 uBounce;\n" + sh.fragmentShader.replace("#include <lights_physical_pars_fragment>", patched)
+      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
+        { vec3 wN = normalize((vec4(normal, 0.0) * viewMatrix).xyz); reflectedLight.indirectDiffuse += material.diffuseColor * uBounce * ${bk} * smoothstep(0.05, 0.85, -wN.y); }`);
+  };
+  m.customProgramCacheKey = () => `paintedHead${lo}${hi}${bk}`; m.needsUpdate = true; return m;
+}
+export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, seed = 1, eyeStyle = "ring", base: hasBase = true, paint = null } = {}) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const line = new THREE.MeshStandardMaterial({ color: "#151517", roughness: 0.45 }), acc = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.55 });
   const baseG = new THREE.Group(); g.add(baseG);
@@ -55,6 +74,7 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
   const head = new THREE.Group(); head.position.set(0, 1.95, 0); body.add(head);
   const sk = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 20), new THREE.MeshStandardMaterial({ color: "#f6f2ea", roughness: 0.55 })); sk.scale.set(1, 1.1, 0.95); head.add(sk);
   const ink = new THREE.Mesh(sk.geometry, INK); ink.scale.set(1.07, 1.17, 1.02); head.add(ink);
+  if (paint) paintedHead(sk.material, paint === true ? {} : paint);
   const blk = new THREE.MeshBasicMaterial({ color: "#121010" }), wht = new THREE.MeshBasicMaterial({ color: "#ffffff" }), skinM = sk.material;
   const bean = eyeStyle === "bean";
   // ---- eyes. ring style: white disc + ink ring + pupil with glint, lid, variants (x, spiral, dot, happy arcs)
@@ -162,13 +182,14 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
       E.old.visible = false;
       const ringV = eye === "open" || eye === "wide" || eye === "half";
       E.ring.visible = ringV; E.xg.visible = eye === "x"; E.sp.visible = eye === "spiral"; E.dot.visible = eye === "dot"; E.arc.visible = eye === "happy";
-      const ss = eS * wideK, sy = blinkY * (1 - 0.6 * sq);
+      const lb = !!s.lidBlink, ss = eS * wideK, sy = (lb ? 1 : blinkY) * (1 - 0.6 * sq);   // v11 lidBlink: the upper lid closes, pupils stay round
       E.inner.scale.set(ss * (1 + 0.08 * sq), ss * sy, 1);
       const pm = 0.052 / (wideK * (s.eyeS || 1));   // keep pupil travel inside the white
       const px = cl(pu[0] + (s.pupilCross ? -i * 1.1 : 0), -1, 1), py = cl(pu[1], -1, 1);
-      E.pup.position.set(px * pm, py * pm, 0.008); E.pup.scale.setScalar(eye === "wide" ? 0.78 : 1);
+      E.pup.position.set(px * pm, py * pm, 0.008); E.pup.scale.setScalar((eye === "wide" ? 0.78 : 1) * (s.pupS || 1));
       if (eye === "spiral") E.sp.rotation.z = -t * 9 * i;
-      const lk = ringV ? lidK : 0; E.lid.visible = lk > 0.02 && blinkY > 0.3;
+      let lk = ringV ? (s.lidLR ? s.lidLR[i < 0 ? 0 : 1] : lidK) : 0; if (lb && ringV) lk = Math.max(lk, cl((1 - blinkY) / 0.92, 0, 1));
+      E.lid.visible = lk > 0.02 && (lb || blinkY > 0.3);
       if (E.lid.visible) { const kq = Math.round(cl(lk, 0, 1) * 20), y0 = EW * (1 - 2 * kq / 20); E.lidSkin.geometry = LIDG[kq];
         E.lidLine.position.set(0, y0, 0.004); E.lidLine.scale.x = Math.max(0.2, 2 * Math.sqrt(Math.max(0, LR * LR - y0 * y0)) / 0.2); E.lid.rotation.z = i * (s.lidTilt || 0); }
       E.e.position.y = 0.02 + (s.eyeShiftY || 0) * 0.02;
@@ -177,7 +198,7 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
     const bLR = s.browLR || [(s.brow || 0) * 0.55, (s.brow || 0) * 0.55];
     for (const { br, s: sd } of brows) { const a = cl(bLR[sd < 0 ? 0 : 1] + 0.3 * sq, -0.6, 0.6);
       br.rotation.set(0, sd * 0.33, sd * a - sd * 0.04);
-      br.position.y = Math.min(browMax, (bean ? 0.18 : 0.15) + (eye === "wide" ? 0.04 : 0) - a * 0.035 - 0.02 * sq + (s.browPop || 0) * 0.025); }
+      br.position.y = Math.min(browMax, (bean ? 0.18 : 0.15) + (eye === "wide" ? 0.04 : 0) - a * 0.035 - 0.02 * sq + (s.browPop || 0) * 0.025 + (s.browY ? s.browY[sd < 0 ? 0 : 1] * 0.03 : 0)); }
     // ---- mouth
     const m = s.mouth;
     let talk = 0; const stepped = m === "talk" && s.talkShape != null;
@@ -190,6 +211,9 @@ export function stick({ accent = "#d8432f", baseCol = "#8a5a30", hat = null, see
     else { open.scale.y = ring.scale.y = 0.35 + talk; open.scale.x = ring.scale.x = 0.9 + 0.25 * talk; openTop.scale.x = open.scale.x; flat.scale.x = 1; }
     const ms = s.mouthS || 1; for (const o of [smile, frown, smirk, grin, grinR, grinTop, tongue, wavy, teeth, teethWide]) o.scale.x = ms; if (!stepped) flat.scale.x = ms;
     for (const o of [oh, ohR]) o.scale.set(0.8 * ms, 1.25 * ms, 1); for (const o of [grin, grinR]) o.scale.y = ms; teeth.scale.y = teethWide.scale.y = ms;
+    // v11 face layer: crooked mouth (mouthTilt, rad), trembling corner (mouthWob, stepped on 2s so it reads as a twitch), jaw (open-mouth height)
+    { const st = Math.floor(fr / 2), wob = (s.mouthWob || 0) * (hash(st * 3.7 + seed) - 0.5) * 2; mg.rotation.z = (s.mouthTilt || 0) + 0.18 * wob; mg.position.x = 0.012 * wob;
+      if (s.jaw != null) { for (const o of [oh, ohR]) o.scale.y *= s.jaw; open.scale.y *= s.jaw; ring.scale.y *= s.jaw; teeth.scale.y *= s.jaw; teethWide.scale.y *= s.jaw; } }
     // ---- extras: sweat pops in (1.3 -> 1 in 2 frames) and holds; ring of drops jitters on 2s; vein pulses every 8 frames
     sweat.visible = !!s.sweat; if (s.sweat) { const fa = s.sweatAge != null ? Math.floor(s.sweatAge * FPS) : 9; sweat.scale.setScalar(fa <= 0 ? 1.3 : fa === 1 ? 1.15 : 1); }
     ringDrops.forEach((d, i) => { d.visible = !!s.sweatRing; if (!d.visible) return; const st = Math.floor(fr / 2), j = hash(st * 7 + i * 3.1 + seed) - 0.5, j2 = hash(st * 5 + i * 1.7) - 0.5;
@@ -339,13 +363,25 @@ const STAGED = new Set(["walk", "run", "flee", "wade", "push", "pull", "grab", "
 const POPFACE = new Set(["shocked", "surprised", "scared"]);
 const wrapA = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 const BL = (fr) => (fr >= 0 && fr < BLINKS.length ? BLINKS[fr] : 1);
+// v11 lid blink: closes in 1 frame, holds 2, opens over 3 (faster closing than opening), 6 frames
+const BLINKS2 = [0.35, 0.05, 0.05, 0.3, 0.62, 0.86];
+const BL2 = (fr) => (fr >= 0 && fr < BLINKS2.length ? BLINKS2[fr] : 1);
+/** v11 FACE LAYER: per-face extras (faces[i][2]) and a per-shot override object s.face, both optional and pure:
+ *  lidLR [L,R] 0-1 · browY [L,R] (+ up) · browAdd [L,R] (added to the brow angle) · pupS (pupil size) · pupil [x,y] (fixed gaze) ·
+ *  pupilAdd [x,y] · mouthTilt (rad, crooked) · mouthWob 0-1 (trembling corner) · jaw (open-mouth height) · mouthS · eyeS · lid */
+function faceLayer(fx = {}, ov = null, base) {
+  const o = {}; for (const src of [fx, ov || {}]) {
+    for (const k of ["lidLR", "browY", "pupS", "mouthTilt", "mouthWob", "jaw", "mouthS", "eyeS", "lid"]) if (src[k] != null) o[k] = src[k];
+    if (src.pupil) o.pupil = src.pupil; if (src.pupilAdd) o.pupil = [(o.pupil || base.pupil)[0] + src.pupilAdd[0], (o.pupil || base.pupil)[1] + src.pupilAdd[1]];
+    if (src.browAdd) { const b = o.browLR || base.browLR; o.browLR = [b[0] + src.browAdd[0], b[1] + src.browAdd[1]]; } }
+  return o; }
 const mixEmo = (A, B, k) => { const o = {}; for (const key of ["leanF", "lean", "nod", "tilt"]) o[key] = (A[key] || 0) + ((B[key] || 0) - (A[key] || 0)) * k; return o; };
 
 export class StickPuppet {
   constructor(spec = {}) {
     this.spec = spec; this.seed = spec.seed || 1;
     const accent = spec.outfit?.color || spec.accent || "#d8432f";
-    this.inner = stick({ accent, hat: HAT[spec.hat?.kind] || null, seed: this.seed, baseCol: BASES[this.seed % BASES.length], eyeStyle: spec.eyeStyle || "ring", base: spec.base !== false });
+    this.inner = stick({ accent, hat: HAT[spec.hat?.kind] || null, seed: this.seed, baseCol: BASES[this.seed % BASES.length], eyeStyle: spec.eyeStyle || "ring", base: spec.base !== false, paint: spec.paint || null });
     this.object = new THREE.Group(); this.object.add(this.inner);
     this.k0 = (spec.height || 1.7) / 2.15; this.inner.scale.setScalar(this.k0);
     this.camYaw = 0; this.camPitch = 0;
@@ -402,8 +438,10 @@ export class StickPuppet {
     const drift = 0.04 * holdS(t, 2.9, sd * 0.71);
     this.object.rotation.y = yaw + (s.yawAdd || 0) + drift;
     let headYaw = 0, worldGaze = null;
-    if (s.lookAtWorld) { const w = this.object.getWorldPosition(V()); headYaw = cl(wrapA(Math.atan2(s.lookAtWorld.x - w.x, s.lookAtWorld.z - w.z) - yaw), -0.9, 0.9);
-      worldGaze = Math.atan2(s.lookAtWorld.y - (w.y + 1.95 * this.k0), Math.hypot(s.lookAtWorld.x - w.x, s.lookAtWorld.z - w.z)); }
+    if (s.lookAtWorld) { const w = this.object.getWorldPosition(V()), hl = s.headLookWorld || s.lookAtWorld;   // v11: head may follow its own (lagging) target, the eyes lead
+      headYaw = cl(wrapA(Math.atan2(hl.x - w.x, hl.z - w.z) - yaw), -0.9, 0.9);
+      worldGaze = Math.atan2(s.lookAtWorld.y - (w.y + 1.95 * this.k0), Math.hypot(s.lookAtWorld.x - w.x, s.lookAtWorld.z - w.z));
+      if (s.headLookWorld) { const hg = Math.atan2(hl.y - (w.y + 1.95 * this.k0), Math.hypot(hl.x - w.x, hl.z - w.z)); this._hgNod = -0.6 * cl(hg, -0.6, 0.6); } else this._hgNod = 0; }
     else if (s.lookAt) headYaw = -0.5 * (s.lookAt.x || 0);
     else headYaw = cl(wrapA(this.camYaw - yaw), -0.6, 0.6) * fc;
     // ---------------- gaze: targets held >= 0.6 s, eyes move in 2 frames; forced blink on face change + big head turns
@@ -427,6 +465,7 @@ export class StickPuppet {
     let nod = emoB.nod + (s.lookAt ? -0.2 * (s.lookAt.y || 0) : 0) + (act === "think" ? -0.18 : act === "facepalm" ? 0.12 : act === "shock" ? (popOn ? -0.2 : 0.12) : 0)
       + (popOn ? -0.25 * pop * Math.sin(popU * 18) : 0) + (g0[3] + (g1[3] - g0[3]) * spr(gu)) + 0.12 * beatAcc(t);
     if (squint) nod += 0.08;
+    if (s.headLookWorld) nod += this._hgNod || 0;
     let tilt = emoB.tilt + (act === "think" || act === "scratch" ? 0.3 : act === "shrug" ? 0.3 : 0);
     let twist = 0.05 * lifeRaw * holdS(t, 3.3, sd * 1.9), headTwist = headTurn, bodyY = 0;
     if (B.shake) { nod += B.shake * Math.sin(t * 19 + sd); lean += B.shake * 0.5 * Math.sin(t * 23 + sd); bodyY += B.shake * 0.25 * Math.abs(Math.sin(t * 14 + sd)); }
@@ -443,15 +482,17 @@ export class StickPuppet {
       return [g[0], g[1]]; };
     const p1 = resolve(g1), p0 = resolve(g0), pupil = [p0[0] + (p1[0] - p0[0]) * gk, p0[1] + (p1[1] - p0[1]) * gk + (B.eyeY || 0) * 0.5];
     // ---------------- blinks: every 2.0 + 2.5*hash s, 20 % double; forced on face change and on big head turns
-    let blinkY = 1; { const cell = 3.25, x = (t + sd * 1.37) / cell, n = Math.floor(x), off = n * cell + 0.2 + hash(n * 7.1 + sd) * 1.05 - sd * 1.37, fr = Math.floor((t - off) * FPS + 1e-4);
+    const BLx = this.spec.lidBlink ? BL2 : BL;
+    let blinkY = 1; if (!(s.noBlink || fx.noBlink)) { const BL = BLx, cell = 3.25, x = (t + sd * 1.37) / cell, n = Math.floor(x), off = n * cell + 0.2 + hash(n * 7.1 + sd) * 1.05 - sd * 1.37, fr = Math.floor((t - off) * FPS + 1e-4);
       blinkY = BL(fr); if (hash(n * 3.3 + sd * 5) < 0.2) blinkY = Math.min(blinkY, BL(fr - 7));
       if ((fu >= 0 && fu < 0.7) || (popEmo && popU >= -0.1 && popU < 1.0)) blinkY = 1; }   // no random blink right after a face change / pop
-    if (!popEmo && (faced || s.prev)) blinkY = Math.min(blinkY, BL(Math.floor(fu * FPS + 1e-4)));
-    if (!lookFix && Math.abs(g1[2] - g0[2]) > 0.3) blinkY = Math.min(blinkY, BL(Math.floor(gu * FPS + 1e-4)));
+    if (!(s.noBlink || fx.noBlink)) { if (!popEmo && (faced || s.prev) && !fx.noFaceBlink) blinkY = Math.min(blinkY, BLx(Math.floor(fu * FPS + 1e-4)));
+      if (!lookFix && Math.abs(g1[2] - g0[2]) > 0.3) blinkY = Math.min(blinkY, BLx(Math.floor(gu * FPS + 1e-4))); }
+    for (const bt of [...(s.blinks || []), ...(fx.blinks || [])]) blinkY = Math.min(blinkY, BLx(Math.floor((t - bt) * FPS + 1e-4)));   // v11 explicit, staged blinks
     // ---------------- brows (asymmetric per side)
     const bK = B.browK || 1, bA = B.browA || [0, 0];
     const browLR = fx.brow || [brow * bK * 0.55 + bA[0], brow * bK * 0.55 + bA[1]];
-    const lid = fx.lid ?? (eyes === "half" ? B.lid ?? 0.5 : B.lid && eyes === "open" ? 0 : 0), lidTilt = cl(brow * 0.3, -0.3, 0.3);
+    const lid = fx.lid ?? (eyes === "half" ? B.lid ?? 0.5 : B.lid && eyes === "open" ? 0 : 0), lidTilt = fx.lidTilt ?? cl(brow * 0.3, -0.3, 0.3);
     const headSq = 0.12 * pop * Math.sin(Math.max(0, popU) * 22) + (B.headSq || 0) + (squint ? 0.04 : 0);
     const legs = s.legs ? s.legs : LEGS2[act] && !sit ? LEGS2[act](t, sd, since) : sit ? [[1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1], [1.5 + 0.25 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 1.5 + 0.45 * Math.sin(t * 2 * Math.PI / (s.swingPeriod || 3) + 0.6), 0.1]]
       : act === "shock" ? [[0, 0, 0.32], [0, 0, 0.32]] : act === "cheer" || act === "tada" ? [[0, 0, 0.26], [0, 0, 0.26]] : act === "think" || act === "scratch" ? [[0.1, -0.05, 0.08], [-0.05, 0.12, 0.2]]
@@ -460,7 +501,8 @@ export class StickPuppet {
     this.inner.userData.set(t, { arms, armsK, mouth, browLR, eyes, ...ex, legs, headYaw, pupil, lid: eyes === "half" ? lid || 0.5 : lid, lidTilt, squint,
       nod, tilt, browPop: popOn && popU < 0.5 ? 1 : 0, lean, leanF, twist, headTwist, bodyY, blinkY: squint ? 1 : blinkY,
       eyeS: (B.eyeS || 1) * (1 + 0.15 * pop), mouthS: (B.mouthS || 1) * (mouth === "oh" && popOn ? 1 + 0.25 * pop : 1),
-      headSq, nose: s.nose, noseK: s.noseK, talkShape, sweat: sweatOn, sweatAge: fu });
+      headSq, nose: s.nose, noseK: s.noseK, talkShape, sweat: sweatOn, sweatAge: fu, lidBlink: !!this.spec.lidBlink,
+      ...faceLayer(fx, s.face, { pupil, browLR, nod }) });
     // ---------------- game-piece locomotion + squash/stretch (all closed form)
     const hasBase = this.inner.userData.hasBase;
     this.inner.userData.base.visible = hasBase && !sit; this.inner.userData.shadow.visible = !hasBase && !sit;
