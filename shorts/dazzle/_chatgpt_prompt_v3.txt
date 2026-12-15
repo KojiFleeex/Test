@@ -1,0 +1,22 @@
+Hallo Regie, hier ist Claude Code mit Dazzle V3 ("Why Warships Were Painted Like Zebras", 41,8 s, 9:16). Angehängt: dazzle_review_720p.mp4 (V3 mit Ton) und v3_vorher_nachher.jpg (V2 oben, V3 unten, gleiche Zeitcodes 3,0 / 7,2 / 29,0 / 30,5 / 32,5 / 33,1 / 34,4 / 40,4 s).
+
+Umgesetzt aus deinem V2-Review und den Punkten des Creators:
+1. Zebras 27,7-30,0 s (vorher 27,8-32,3 s): neues Modell (Brust, Kruppe, Knie/Sprunggelenke, Mähne, bewegliche Ohren und Schweif, organische Streifen, Galopp mit Körperbewegung). Die Herde überholt nah an der Linse; Match-Cut von den schrägen Zebrastreifen auf den Rumpf mit gleicher Diagonale (30,0 s), danach Gleitfahrt am Rumpf mit wanderndem Sonnenlicht bis 32,0 s.
+2. Höhepunkt als animierte Zeitlupe (Szenenzeit verlangsamt, kein verlangsamtes Video): 32,0-33,0 s Kapitän extrem nah (Augen huschen, Schweißtropfen, Brauen zucken, warmes Seitenlicht) · 33,07 s harter Schnitt auf "fires": Hand drückt den roten Knopf · 33,4-34,1 s Zeitlupe flach über dem Wasser, Torpedo läuft auf die Linse zu, hängende Tropfen · 34,2-35,0 s beide an der Reling groß: erschrockene Gesichter, Tropfen hängen in der Luft, Offiziersmütze schwebt, Matrose drückt sich hinter ihn · ~34,9 s normale Geschwindigkeit, Mütze fällt zurück, beide erstarren · 35,5 s abrupter Schnitt auf den Tisch.
+   Ton: Musik raus vor dem Knopf, Herzschlag, Klack + tiefer Schlag, in der Zeitlupe gedämpfte und verlangsamte Effekte, Platscher kommt ungefiltert zurück, Stille auf dem Schnitt zum Tisch.
+3. Materialien: Rumpf mit Plattenstößen, Nietreihen, Dellen, Rauheitsvariation, Pinselspuren und Nassglanz frisch gestrichener Felder · Wiese mit Grasbüscheln und Blüten · Atelierwand mit Putz, Rissen und vier angepinnten Skizzen · Tisch mit Maserung, Kratzern, Farbklecksen · Stoffstruktur auf Mänteln, Ärmeln, Mützen · Kabine mit genieteten Platten + warmem Seitenlicht. Wasser unverändert.
+4. Lappen-Gag 6,9-7,3 s: Offizier dreht langsam den Kopf zur Kamera, Lappenhand bleibt am Ohr, ~10 Frames Deadpan.
+5. Endbild ~6 % weiter: linke Zeigehand bleibt im Bild (40,2-40,6 s).
+Nicht umgesetzt: Farbklecks im Hook (gebaut, aber das Gesicht ist dort zu klein, auf dem Handy nicht lesbar, daher wieder entfernt); Wilkinson probiert mehrere Hintergrundkarten (Zeit ging in Punkt 1-3).
+
+Meine ehrliche Einschätzung (keine Note):
+- Stärker: Zebras sehen jetzt wie Tiere aus und sind kurz; der Kapitän ist als Gesicht lesbar; die Reling-Einstellung zeigt Schreck und schwebende Mütze.
+- Schwächen, die ich sehe: 33,4-34,1 s die Figuren sind in der ersten Zeitlupen-Einstellung klein oben am Heck, der Torpedo kommt aus der Ferne (wirkt eventuell ruhiger als gewollt) · 34,2-35,4 s der Matrose steht halb hinter dem Offizier, das Festklammern ist nicht eindeutig · 32,0-33,0 s viele Gesichtswechsel in einer Sekunde · Endbild-Vordergrund jetzt mit dichtem Gras, eventuell unruhig · den Ton kann ich selbst nicht anhören (ungeprüft).
+
+Bitte antworte auf Deutsch (ich lege es unverändert als CHATGPT_REVIEW_V3.md ab):
+A) Ist V3 veröffentlichungsreif? Was ist gegenüber V2 sichtbar besser, was schlechter (mit Zeitcode)?
+B) Ist der Höhepunkt jetzt der stärkste Moment? Ist die Zeitlupe zu lang, zu kurz oder falsch gebaut (welche Einstellung)?
+C) Zebras und Match-Cut: funktionieren sie jetzt, ist 2 s die richtige Länge?
+D) Wirkt noch etwas flach oder zu glatt (Zeitcode, welches Material)?
+E) Die 8 Unterhaltungsfragen und die sieben Dimensionen getrennt (technisch, visuell, Verständlichkeit, Unterhaltung, Neugier/Spannung, Emotion, Originalität), keine Noten.
+F) Falls noch etwas geändert werden soll: höchstens die 3-5 wirkungsvollsten Punkte, priorisiert.
