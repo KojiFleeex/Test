@@ -89,6 +89,18 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
 - Korrekturrunden: 1 große + 1 Feinschliff · Teilrender statt Komplettrender: ja
 - Creator (direkt, nach Freigabe): "eher langweilig" → Ursache (eigene Einschätzung, Vermutung): Thema ohne Konflikt/Gefahr, Erklärung als Faktenreihe, Helfer-Figur reagierte nur (Mimik, Jubel) statt zu handeln; alle Prüfungen waren technisch → Themenprüfung, Zuschauerprüfung, Dimensionen D1-D7, feste Unterhaltungsfragen an ChatGPT [CM-32]
 
+## 2026-12-15 – dazzle (Why Warships Were Painted Like Zebras)
+- Hook 0-3 s Profile/Rücken im Tauziehen → zweite Figur stand zwischen Linse und erster → kameraseitig daneben, `pull` .6, Ruck + Loslassen [CM-32]
+- Endbild 40 s Figuren < 10 % Höhe → Totale aus der Story-Kamera übernommen → eigene Endkamera 5,5 vor den Figuren [CM-05]
+- 3,33 s verschmiertes Zwischenbild → 3-Frame-"burst" zwischen zwei Einstellungen → harter Schnitt ("cut") [CM-07]
+- Pick-Render weiß → Wortmarke `K.which` gab es nicht (undefined → NaN-Kamera) → `gen_keys.py` erzeugt strikten Proxy [CM-17]
+- Lappen 8,0 s ohne Hand → Haltepunkt außer Armreichweite → Haltepunkt in Reichweite (Figur mitführen zeigte nur den Rücken) [CM-06]
+- ChatGPT/extern erkannt: Pointen mit abgewandtem Gesicht, Zebra-Strecke ohne Handlung, verspielte Plopps beim Versenken (zu leicht für Todesthema).
+- Wiederverwendbar: Überhol-Choreografie `zebAt`, Endkamera-Muster `ENDCAM`, `THUMBS.id.hide`, strikte Wortmarken (gen_keys.py).
+- In Komponenten behoben: QA_TEMPLATE P18/P19 · OFFEN: `hide` + strikte Keys sind Story/Folgenskript, noch nicht in thumb.js / gemeinsamem Generator.
+- Für künftige Videos: Pointen-Bild (Gesicht + Auslöser + Reaktion) pro Gag schon in den Schlüsselbildern prüfen; Thumbnail-Kamera per Projektion.
+- Korrekturrunden: 1 · Teilrender statt Komplettrender: ja (≈ 75 % der Frames, kein Vollrender)
+
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```
 ## <Datum> – <Folge> (<Titel>)

@@ -38,6 +38,11 @@ gemeinsamen Code) · **Story** (nur in einer Story, zum Kopieren) · **vermeiden
   Holz-"tok" phasengenau auf jeder Landung.
 - Fallen: "push" gegenüber einer zweiten Figur liest sich als Abklatschen; Facepalm-Nicken klein halten; jede Pose max. 2x pro Folge.
 
+- **Konflikt zweier Figuren** (Dazzle V2 Hook, ChatGPT): beide Gesichter zur Kamera stellen (zweite Figur kameraseitig NEBEN der ersten,
+  `pull` ≈ .6), Konflikt als Ruck → Schreck → Loslassen mit Hüpfer + Zurückfedern beider; nie Rücken zur Linse. Prüffall P18.
+- **Überhol-Choreografie** (Dazzle V2 27,8-32,3 s, `dazzle_layout.js zebAt`): ein Held langsam groß vorn, die Masse überholt ZWISCHEN
+  Held und Linse (füllt das Bild = "so viele"), danach bleibt der Held stehen und schaut links/rechts (Pointe). Bewährt im Vorher/Nachher.
+
 ## Charakter V2 (`charv2.js`, opt-in seit 2026-12-14, Test `stories/chartest_v2.js`, Bogen `shorts/_charakter_v2/`)
 Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Standard für alte Folgen. Status: **Creator-Abnahme offen**.
 - **Körpertypen** `BODY_TYPES` A Tall&Slim (neugierig) · B Short&Wide (skeptisch) · C Balanced&Round (gelassen) · D Tall&Broad
@@ -79,6 +84,11 @@ Gilt nur für Produktionen, die V2 ausdrücklich nutzen; `stick3d.js` bleibt Sta
 | Zwillingsrennen: zwei identische Objekte, nur eine Variable verschieden (bewachsen/sauber) | `copperworld.js` `raceX`, `cleanShip` | bewährt (`qa/v2/05`) | Wirkung als Vergleich statt Behauptung; Boje als Ziellinie |
 | Mittel-Werkbank: EIN Objekt, Mittel nacheinander, jedes mit eigener Bewegung (streichen, gießen, fallen+pressen, nageln), Hände folgen `gripAt(f)` | `copperfx.js` 2b `FX.remedy` | bewährt (`qa/v2/04`) | Aufzählungen nicht als Requisitenparade; feste Perspektive |
 | Erster Krümel als Blickführung: Teil fällt von der Ursache, Figur schaut nach, dann hoch zur Quelle | `copperfx.js` `firstCrumbAt`, Jack-`look` | bewährt (`qa/v2/06`) | Vorbote vor dem Satz, der die Ursache nennt; Krümel ≥ 0,06, langsam (g ≈ .012) |
+
+- **Malmaske: das Dazzle-Muster entsteht Strich für Strich** (Dazzle 0-4,7 s / 14,6-16,4 s, `dazzleworld.js` mask/mmask): Rumpfseite als
+  UV-Polygone (`FIELDS` in `dazzle_layout.js`), je Frame Canvas-Maske mit Pinselfront `front(i, k)`, Pinselspitze der Figur folgt der Front
+  (`tipPath`). Gleiche Felder auf dem Modell. **bewährt (ChatGPT: Palette/Muster gelobt)**, Story – OFFEN: als Modul `paintmask.js` verallgemeinern.
+- **Verdeckter Maßstabswechsel im Periskopring** (Dazzle 22,1 s): Ring-Overlay deckt den Schnitt Modell → echtes Schiff bei gleichem Winkel. bewährt, Story.
 
 ## Übergänge
 | Übergang | Wo | Status | Regel |

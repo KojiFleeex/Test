@@ -96,6 +96,8 @@ Pro Szene konkrete Beobachtungen: `BEOBACHTUNGEN.md` (entsteht mit `regie_qa.py 
 | P15 Schnittmodelle öffnen deckend im Schnitt, keine halbtransparente Platte; Labels in DOF-Fenstern mit depthWrite (Copper, CM-16/CM-12) | ungeprüft | | | | |
 | P16 Pro Satz: sichtbare Änderung, Blickziel und Beleg-Frame in der Tabelle; Schlüsselbilder in Handygröße (180×320) geprüft, bevor Hintergrund modelliert wird (Copper V2) | ungeprüft | | | | |
 | P17 Pick-Render einzelner Frames = Sequenzrender (Kamera/Fokus ohne Vorframe-Zustand, CM-29) | ungeprüft | | | | |
+| P18 Jede Figurenpointe: Gesicht, auslösende Handlung und Reaktion im selben Bild oder unmittelbar nacheinander lesbar (kein Rücken, kein Requisit vor dem Gesicht) (Dazzle, CM-32) | ungeprüft | | | | |
+| P19 Gehaltene Requisiten in Armreichweite; Wortmarken nur aus `K` (unbekannter Schlüssel → Fehler statt NaN-Kamera) (Dazzle, CM-06/CM-17) | ungeprüft | | | | |
 
 ## Korrekturprotokoll
 Ursache benennen → EINE gezielte Änderung → dieselben Frames, gleicher Zeitcode + Seed neu rendern → `regie_qa.py compare`.

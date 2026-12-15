@@ -51,6 +51,12 @@ Neue Werte nur aufnehmen, wenn sie in einer Folge sichtbar besser waren (Vorher/
 - **Pro Satz: Änderung · Blick · Beleg-Frame** → Pflichtspalte + Mindeststandard in `templates/regie/REGIE_TEMPLATE.md` (dort gepflegt).
 - Schilder einer Kranfahrt **nebeneinander** in derselben Tiefe, Kamera so weit zurück, dass sie auf 40-55 % Höhe stehen (Copper V2 52 s, [CM-27]).
 
+- **Figurenpointe lesbar** (ChatGPT-Review Dazzle, allgemein): Gesicht, auslösende Handlung und Reaktion im selben Bild oder direkt
+  nacheinander; kein Rücken, kein Requisit vor dem Gesicht (Lappen über die Stirn statt über den Mund). QA P18 [CM-32].
+- **Endbild mit Figuren**: Figuren ≥ 1/3 Bildhöhe links/rechts, Motiv (Schiff) zwischen ihnen in der Tiefe; Endkamera auf Figurenhöhe
+  5-6 Einheiten vor ihnen, vFOV ~56 (Dazzle V2 38,8-41 s, `ENDCAM`). Vorher: Totale mit Figuren < 10 % Höhe [CM-05].
+- **Draufsicht** macht Objekte zu Kästen: für Silhouetten (Schiffe, Fahrzeuge) schräg ≥ 30° von der Senkrechten (Dazzle V2 Versenken).
+
 - **Intakt → Veränderung → Reaktion** (ChatGPT-Review Copper, allgemein): erst das unbeschädigte Objekt (oder ein intaktes Gegenstück im
   selben Bild), dann dieselbe Veränderung am SELBEN Objekt, dann die Reaktion der Figur. Beweisstück neben dem Gesicht in 3/4, ≥ 0,7 s
   scharf (Fokusband Gesicht + Objekt gemeinsam), außerhalb der Untertitelzone. Beispiel: Copper 33-36 s Bolzen.
@@ -87,6 +93,7 @@ Eine Szene kommt hierher, wenn Creator oder ChatGPT sie ausdrücklich gelobt hab
 | copper_v2_bohrmakro | `refs/copper_v2_bohrmakro.jpg` | copper 13,3 s F399 | makro, schnitt, mechanismus, holz, tier | Copper V2 Vorher/Nachher qa/v2/03: Tunnel waechst sichtbar im Schnittholz | fov 30, Fokus 0.784 | day sunEl 32 exp 1 | drill 100 %: MeshStandardMaterial #fff0dc r0.82 m0 |
 | copper_v2_hook_hose | `refs/copper_v2_hook_hose.jpg` | copper 00,9 s F27 | hook, figur, requisit, metall, loop | Copper V2 Vorher/Nachher qa/v2/01: Requisit neben dem Gesicht, Kupfer mit Glanzband statt Ziegel-Look | fov 50, Fokus 10.818 | day sunEl 32 exp 1 | alarm 22 %: MeshStandardMaterial #ffffff r0.55 m0 |
 | copper_v2_werkbank | `refs/copper_v2_werkbank.jpg` | copper 18,3 s F549 | figur, requisit, aufzaehlung, holz, closeup | Copper V2 Vorher/Nachher qa/v2/04: ein Brett, jedes Mittel mit eigener Bewegung | fov 39.514, Fokus 3.887 | day sunEl 32 exp 1 | remedy 30 %: MeshStandardMaterial #5e3e24 r0.85 m0 |
+| dazzle_ring_klappe | `refs/dazzle_ring_klappe.jpg` | dazzle 23,8 s F713 | diorama, reveal, klappe, figur, innenraum | ChatGPT-Review dazzle: Diorama-Öffnung (Sockelklappe, Kapitän in der Kabine) ausdrücklich gelobt | fov 47.862, Fokus 5.598 | day sunEl 40 exp 1 | cabin 100 %: MeshStandardMaterial #5d6a66 r0.6 m0.4 |
 | eiffel_endbild | `refs/eiffel_endbild.jpg` | eiffel 38,8 s F1164 | endbild, zwei-motive, komposition | ChatGPT V2: Endbild belassen, Turm + Glas lesbar | fov 57, Fokus 75.661 | day sunEl 38 exp 1 | outdoor 36 %: MeshStandardMaterial #d9c8b8 r0.6 m0 |
 | eiffel_hook_lupe | `refs/eiffel_hook_lupe.jpg` | eiffel 01,5 s F45 | hook, messinstrument, totale, hud | ChatGPT V2 + Creator-Freigabe: Totale + Lupen-Einsatz, Linie zur Spitze | fov 46, Fokus 67.515 | day sunEl 38 exp 1 | ground 10 %: MeshStandardMaterial #ffffff r0.92 m0 |
 | eiffel_kippen_lupe | `refs/eiffel_kippen_lupe.jpg` | eiffel 30,0 s F900 | messinstrument, kleine-bewegung, schnitt | ChatGPT V2: Kippen stumm lesbar (Neutrallinie + Lupe) | fov 40, Fokus 11.909 | day sunEl 38 exp 1 | lupe 18 %: MeshStandardMaterial #ffffff r0.5 m0 |

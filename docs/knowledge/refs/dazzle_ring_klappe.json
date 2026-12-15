@@ -1,0 +1,157 @@
+{
+ "id": "dazzle_ring_klappe",
+ "episode": "dazzle",
+ "page": "t_story.html",
+ "query": "story=dazzle",
+ "frame": 713,
+ "t": 23.77,
+ "w": 540,
+ "h": 960,
+ "tags": [
+  "diorama",
+  "reveal",
+  "klappe",
+  "figur",
+  "innenraum"
+ ],
+ "why": "ChatGPT-Review dazzle: Diorama-Öffnung (Sockelklappe, Kapitän in der Kabine) ausdrücklich gelobt",
+ "date": "2026-12-15",
+ "story_hash": "3fe8ab9d75cc",
+ "engine_hash": "06175a2ac868",
+ "probe": {
+  "frame": 713,
+  "preset": "day",
+  "camera": {
+   "pos": [
+    -1.236,
+    -4.703,
+    41.738
+   ],
+   "look": [
+    0.7,
+    -5.2,
+    37.2
+   ],
+   "fov": 47.862,
+   "roll": 0,
+   "near": 0.1,
+   "far": 9000
+  },
+  "dof": {
+   "focus": 5.598,
+   "range": 0.784,
+   "bokeh": 1.8
+  },
+  "motionBlur": 0.22,
+  "look": {
+   "sunAz": 300,
+   "sunEl": 40,
+   "sunColor": "#ffe2b8",
+   "sunI": 4.4,
+   "skyTop": "#2a66cc",
+   "skyMid": "#4f8fe0",
+   "skyHor": "#94c3ef",
+   "ground": "#6f7f5a",
+   "clouds": 0.5,
+   "cloudScale": 0.9,
+   "cloudLit": "#ffffff",
+   "cloudShade": "#a8b4c8",
+   "envI": 0.85,
+   "hemiI": 0,
+   "fog": "#c3d8ee",
+   "fogDensity": 0,
+   "exposure": 1,
+   "shadowSoft": 4,
+   "ao": {
+    "radius": 1.2,
+    "intensity": 2.4
+   },
+   "grade": {
+    "sat": 1.09,
+    "contrast": 1.08,
+    "lift": [
+     0.016,
+     0.016,
+     0.021
+    ],
+    "gain": [
+     1,
+     0.95,
+     0.86
+    ],
+    "warmHi": 0.32,
+    "coolLo": 0.09
+   },
+   "bloom": {
+    "threshold": 1,
+    "intensity": 0.35
+   },
+   "godrays": 0,
+   "sunDisc": 1
+  },
+  "lights": [
+   {
+    "type": "DirectionalLight",
+    "color": "#ffe2b8",
+    "intensity": 4.4,
+    "pos": [
+     -15.222,
+     9.426,
+     46.393
+    ],
+    "castShadow": true
+   },
+   {
+    "type": "PointLight",
+    "color": "#ffc46a",
+    "intensity": 6,
+    "pos": [
+     3.5,
+     -3.6,
+     34
+    ]
+   },
+   {
+    "type": "HemisphereLight",
+    "color": "#fff4e4",
+    "ground": "#a4b070",
+    "intensity": 1.25,
+    "pos": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "color": "#cfe0ff",
+    "intensity": 1.82,
+    "pos": [
+     39.739,
+     -16.453,
+     -54.27
+    ]
+   }
+  ],
+  "render": {
+   "toneMapping": 0,
+   "exposure": 1
+  },
+  "skyShare": 0,
+  "cover": [
+   {
+    "name": "cabin",
+    "share": 1,
+    "material": {
+     "type": "MeshStandardMaterial",
+     "color": "#5d6a66",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "roughness": 0.6,
+     "metalness": 0.4,
+     "envMapIntensity": 1
+    }
+   }
+  ]
+ }
+}

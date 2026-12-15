@@ -1,0 +1,232 @@
+# Sound for "Why Warships Were Painted Like Zebras" (DIORAMA). Adapted from shorts/eiffel/sound.py (same chain, same rules).
+# Real samples (Openverse CC0 / CC BY, credits in shorts/molasses/sfx_dl/CREDITS.md + shorts/ice/sfx_dl/CREDITS.md), cleaned by
+# shorts/molasses/sfxlib.py. Music = approved Pixabay track Sonican "Curious Background Music" (05; eiffel used 04 -> alternate,
+# references/MUSIC.md), 16.5 LU under the voice, -3 dB duck on words, OUT for ~0.4 s before "fires". SFX bus voice-sidechained.
+# Master -14 LUFS, TP <= -1 dBTP. Output mix.wav 48 kHz stereo. Every time hangs on a WORD (dazzle_keys K) -> new take = re-run.
+# LOOP: everything ringing past the end is wrapped onto the start.
+# usage: python sound.py
+import os, sys, json, collections
+import numpy as np
+from scipy import signal as _sg
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+HERE = os.path.dirname(os.path.abspath(__file__))
+AUD = os.path.join(HERE, "..", "..", ".claude", "skills", "cartoon-3d-short", "templates", "audio")
+MOL = os.path.join(HERE, "..", "molasses")
+sys.path.insert(0, AUD); sys.path.insert(0, MOL)
+from dsp import biquad, SR, ns, dbg, rng, lp, hp, pan, st, place, widen, integrated, true_peak, read_wav, read_wav_at, soften_cuts, write_wav, fades, momentary_max
+import instruments as I
+import sfx_gen as G
+import sfxlib as L
+
+# ============================================================ contract (engine_v2/v2/stories/dazzle_layout.js + dazzle_keys.js)
+FPS, PRE, END = 30, 3, 1250
+FR = END + PRE
+DUR = FR / FPS; N = ns(DUR); PAD = ns(4.0)
+vt = lambda f: (f + PRE) / FPS
+import re as _re
+_kj = open(os.path.join(HERE, "..", "..", ".claude", "skills", "cartoon-3d-short", "templates", "engine_v2", "v2", "stories", "dazzle_keys.js"), encoding="utf-8").read()
+K = json.loads(_re.search(r"export const K = (\{.*?\});", _kj).group(1))
+
+# ============================================================ samples
+RAWS = [os.path.join(HERE, "..", "ice", "sfx_dl", "raw"), L.RAW]
+def _load(i):
+    if i not in L._cache:
+        import wave
+        p = next(os.path.join(d, i + ".wav") for d in RAWS if os.path.exists(os.path.join(d, i + ".wav")))
+        with wave.open(p, "rb") as w:
+            n, ch = w.getnframes(), w.getnchannels(); raw = w.readframes(n); sr = w.getframerate()
+        assert sr == SR, (i, sr)
+        L._cache[i] = (np.frombuffer(raw, "<i2").astype(np.float64) / 32768.0).reshape(-1, ch).mean(1)
+    return L._cache[i]
+L.load = _load
+_pr = L.prep
+POOL = {}
+def _mk(name, items): POOL[name] = [a for a in items if len(a) > 64]
+_mk("splash", [_pr("60466366", lpf=8000, gdepth=35, fb=.5), _pr("e1feeabe", t1=2.5, lpf=8000, gdepth=35, fb=.5), _pr("d84a648f", t1=2.5, lpf=8000, gdepth=35, fb=.5)])
+_mk("plop", [_pr("56bb430b", lpf=7000, gdepth=38)])
+_mk("anvil", [_pr(i, lpf=9000, gdepth=40, fb=.4) for i in ("89a73851", "e6ebaebe", "f1a82be4", "b57905f7")])
+_mk("clank", [_pr(i, lpf=9000, gdepth=40) for i in ("2e4847fe", "d4fef66d", "353b0f1a", "eda4ef4b", "ff318bd7")])
+_mk("rivet", [_pr("5d50f6a2", t1=1.2, lpf=8000, gdepth=38, fb=.2)])
+_mk("chain", [_pr("8b05e6f9", t1=2.5, lpf=8000, gdepth=35, fb=.3)])
+_mk("woodcrack", [_pr("90a9a5c2", lpf=8000), _pr("0f0df267", t1=1.2, lpf=8000)])
+_mk("scrape", [_pr(i, lpf=7000, hpf=200, gdepth=35) for i in ("2e0fe0da", "35fc2ab5", "5892387e", "71e089c4")])
+_mk("bub", [_pr(i, lpf=8000, gdepth=40, fb=.01) for i in ("54410e5a", "778a4c44", "8a497b13")])
+_mk("rasp", [_pr("86e36606", lpf=6000, hpf=300, gdepth=35), _pr("8914db77", t0=3.4, t1=5.6, lpf=6000, hpf=300, gdepth=35)])
+_mk("waves", [_pr("3dc7d50c", t0=20.0, t1=26.0, mode="rms", target=-24, hpf=150, lpf=3500, gdepth=0, fa=.8, fb=1.2),
+              _pr("88336cd5", t0=4.0, t1=10.0, mode="rms", target=-24, hpf=150, lpf=3500, gdepth=0, fa=.8, fb=1.2)])
+_mk("woodcreak", [_pr("5ed7b499", t1=2.4, lpf=6000, gdepth=38)])
+_mk("gullC", [_pr("a7dd4db1", t0=1.4, t1=3.4, lpf=8000, hpf=300, gdepth=30, fb=.4)])
+_mk("gasp", [_pr(i, lpf=7000, gdepth=35) for i in ("8e913f26", "5f6a964a", "dc075e45")])
+_mk("tok", [_pr(i, lpf=7000, gdepth=40) for i in ("c807c3a5", "2d74dfa6", "f59ad5bb", "8a3add3a", "0ce0533d", "bd1e7dfa")])
+_mk("base", L.hits("371af256", -25, .12, maxlen=.3)[:4] + [_pr(i, lpf=7000, gdepth=40) for i in ("170bd73c", "a05c0c67")])
+_mk("thud", [_pr("33fba93b", t1=.7, lpf=2500), _pr("92496458", t1=.7, lpf=2500), _pr("3e394aa2", t1=.7, lpf=2500), _pr("c73fcf52", lpf=2500)])
+_mk("wh", [_pr(i, lpf=8000, gdepth=50, fa=.01, fb=.08) for i in ("b7ae7822", "f1dc6045", "7843f159", "edf585a5", "7941e04f")])
+_mk("whL", [_pr("eab8a6e2", lpf=7000, gdepth=50, fa=.02, fb=.3), _pr("86d2b266", t1=3.0, lpf=7000, gdepth=50, fa=.02, fb=.3)])
+_mk("cloth", [_pr(i, lpf=8000, gdepth=32, fa=.01, fb=.05) for i in ("8f0efd72", "fa8a2096", "d56c8827", "423723a6", "696f0ea0", "48e166fd")])
+_mk("flag", [_pr("679a1675", lpf=6000, gdepth=30, fa=.05, fb=.2), _pr("48e166fd", lpf=6000, gdepth=30, fa=.02, fb=.1)])
+_mk("paper", [_pr("910aa4c0", lpf=8000), _pr("30d3f72b", gdepth=30, lpf=8000), _pr("2280cf97", lpf=8000), _pr("b111da7d", lpf=8000)])
+_mk("gull", [_pr("dc618b97", lpf=8000), _pr("257b31e3", t0=3.5, t1=7.0, lpf=8000, gdepth=0, fa=.05, fb=.8)])
+_mk("squelch", L.hits("84bba13f", -22, .25, maxlen=.5, lpf=5000)[:6] + [_pr(i, lpf=5000, gdepth=40) for i in ("a11fb938", "0ef058e3")])
+_mk("drip", [_pr("1d0f248e", lpf=7000), _pr("665da039", t1=.6, lpf=7000)] + L.hits("b5519886", -25, .2, maxlen=.5, lpf=7000)[:6])
+_mk("creak", [_pr("6b26ddfa", lpf=6000), _pr("a87db996", lpf=6000)] + L.hits("2eb447ed", -22, .3, maxlen=.8, lpf=6000)[:4])
+_mk("pop", [_pr(i, lpf=8000, gdepth=40, fb=.01) for i in ("7b1f829e", "6ff2d0e8", "54410e5a", "130a70f2", "86a83b0f")])
+_mk("tick", [_pr(i, lpf=9000, gdepth=40, fb=.01) for i in ("a1e70c65", "63f7ab1f", "aa763a9d", "af49dd2e")])
+_mk("chime", [_pr("957f2cc6", lpf=9000, gdepth=0, fb=.8), _pr("04542d8c", lpf=6500, gdepth=0, fb=.8), _pr("bdb80941", lpf=9000, gdepth=0, fb=.8)])
+_mk("rev", [_pr("99eb6767", lpf=7000, gdepth=40), _pr("16cb6afc", lpf=7000, hpf=200, gdepth=50, fa=.02, fb=.05)])
+_mk("boom", [_pr("2223e34e", t1=1.6, lpf=900, hpf=30, gdepth=0, fb=.5)])
+_mk("crackice", [_pr(i, lpf=9000, gdepth=42) for i in ("d0d5da51", "f0e06f5e")])
+for _k, _v in POOL.items(): assert _v, _k
+
+# ============================================================ event helpers
+_b_shelf = biquad("lowshelf", 120, 0.707, -4.0)
+_sos_hp45 = _sg.butter(2, 45, "highpass", fs=SR, output="sos")
+sfx = np.zeros((2, N + PAD)); r = rng(41); _rr = rng(777); _cnt = {}; EVLOG = []
+RN = lambda a, b: _rr.uniform(a, b)
+def ev(x, f, g=0.0, p=0.0, lows=False):
+    """place x at VOICE frame f (video time vt(f)); hp 45 Hz on everything, -4 dB low shelf for boom types"""
+    x = np.asarray(x)
+    x = pan(x, p) if x.ndim == 1 else x
+    x = _sg.sosfilt(_sos_hp45, x, axis=-1)
+    if lows: x = _sg.lfilter(*_b_shelf, x, axis=-1)
+    place(sfx, x * dbg(g), vt(f))
+def pick(name, k=None, rt=None):
+    pool = POOL[name]
+    if k is None: _cnt[name] = _cnt.get(name, -1) + 1; k = _cnt[name]
+    x = pool[k % len(pool)]
+    rt = _rr.uniform(0.95, 1.06) if rt is None else rt
+    return L.rate(x, rt) if abs(rt - 1) > 1e-3 else x
+def sm(name, f, g=-12, p=0.0, lows=False, k=None, rt=None, wide=False, lp_=None, dur=None, fo=0.15):
+    """one sample hit; dur (frames) crops a long texture with a fade-out `fo` s"""
+    EVLOG.append((name, f)); x = pick(name, k, rt)
+    if dur: x = fades(x[: ns(dur / FPS)].copy(), 0.01, fo)
+    if lp_: x = lp(x, lp_)
+    ev(widen(x, r) if wide else x, f, g, p, lows)
+def bed(name, a, b, g, k=None, p=0.0):
+    """long texture spanning voice frames a..b (looped if short), faded in/out"""
+    EVLOG.append((name, a)); x = pick(name, k, 1.0); n = ns((b - a) / FPS)
+    x = np.tile(x, n // len(x) + 1)[:n]; ev(widen(fades(x, 0.25, 0.4), r), a, g, p)
+def tone(f0, vel=0.6, dur=1.6, kind="pluck"):
+    return I.pluck(f0, vel, r, dur=dur) if kind == "pluck" else I.glock(f0, vel, r, dur=dur)
+
+# ============================================================ the hits (in story order, all on words / story frames)
+RIN = 1253 - 3   # last voice frame of the render
+# --- harbour bed: soft waves + far gulls under the raft scenes and the end
+bed("waves", -3, 254, -30, k=0); bed("waves", 1116, 1250, -30, k=1)
+sm("gull", 20, -28, -.5, k=1); sm("gullC", 140, -26, .5, k=0); sm("gull", 1170, -27, .4, k=0)
+# --- hook: brush bristles drag on the hull (rasp), tug of war creak, the second wide brush swishes in
+bed("rasp", -3, 40, -30, k=0, p=-.2); sm("creak", 12, -25, -.1, k=0, rt=1.0); sm("creak", 28, -24, -.1, k=1, rt=.9); sm("cloth", 30, -21, .1)   # V2: rasp/squeak quieter; jerk at 1,0 s
+sm("wh", 70, -20, .4, k=0); bed("rasp", 76, 98, -27, k=1, p=.3); sm("cloth", 83, -19, -.1, k=1); sm("pop", 84, -22, -.1, k=1)   # release
+# --- pull back on "stripes": quick strokes on "stripes" / "zigzags"
+sm("wh", 99, -17, wide=True, k=1); sm("scrape", K["stripes"], -22, .3, k=0); sm("scrape", K["zigzags"], -22, -.3, k=1)
+# --- rag gag: rub, swish over the rag, deadpan pocket
+sm("cloth", 141, -19, 0); bed("rasp", 149, 181, -27, k=0); sm("scrape", 191, -19, .2, k=2); sm("tick", 196, -19, .2, k=0)
+sm("cloth", 246, -19, .1); sm("bub", 225, -26, -.4, k=0)        # periscope wake passes (Vorbote)
+# --- U-boats: periscope rises (splash), ships sink one after another (thud + bubbles), cloud shadow
+sm("splash", 255, -19, .3, k=0); sm("whL", 256, -22, wide=True, k=0)
+for i, f in enumerate([287 + 7 * j for j in range(8)]):
+    if i < 7: sm("boom", f + 4, -27 - (i % 2), (-.4 + .12 * i), rt=.8); sm("bub", f + 8, -29, (-.4 + .12 * i), k=i, rt=.7)   # V2: deeper, subtler water instead of playful plops
+# --- studio: room tone change, model slides on the table, "can't hide" tick, she takes it
+sm("tok", 345, -17, 0, k=0); bed("scrape", 352, 362, -24, k=3); bed("scrape", 396, 412, -24, k=0); sm("tick", K["hide2"], -19, .2, k=1)
+sm("tok", 446, -16, .2, k=1)
+# --- painting: small brush dabs; the turntable flick + spinning rasp; hand pushed away
+for j, f in enumerate(range(452, 496, 9)): sm("tick", f, -24, .2, k=j % 4, rt=.8)
+sm("tok", K["spun"] + 4, -14, .1, k=2); bed("rasp", K["spun"] + 5, K["would"] - 6, -25, k=1); sm("cloth", K["spun"] + 25, -18, -.2); sm("pop", K["spun"] + 27, -18, -.1, k=0)
+# --- periscope: brass clank when he grabs it, soft tok on the ring view
+sm("clank", K["then"] + 6, -21, 0, k=0, rt=1.3); sm("tok", 585, -18, 0, k=3)
+# --- point both ways: two quick cloth swishes
+sm("cloth", K["what"] + 2, -19, -.3); sm("cloth", K["looking"] + 2, -19, .3)
+# --- hidden cut model -> ship, ring opens, DIORAMA SIGNATURE: the plinth flap drops (wood creak + brass clack)
+sm("whL", 666, -20, wide=True, k=1); sm("wh", 682, -18, wide=True, k=2)
+sm("woodcreak", 688, -15, 0, k=0, rt=1.15); sm("tok", 705, -13, 0, k=4); sm("clank", 706, -21, 0, k=1, rt=1.45)   # V2: flap 6 frames shorter
+sm("cloth", 712, -21, .2); sm("pop", K["scope"] - 1, -19, .2, k=1)          # cap slides down, pushed up
+# --- aim: periscope ticks while the crosshair hunts, a firm tick on "aim"
+for j, f in enumerate([744, 760, 778, 794]): sm("tick", f, -22, 0, k=j)
+sm("tok", K["aim"] - 1, -14, 0, k=5)
+# --- zebras: hoof patter across the meadow
+for j, f in enumerate(range(830, 942, 5)): sm("base", f, -27 + 3 * np.sin(j * .3), -.3 + .2 * np.sin(j), k=j % 6, rt=1.3)   # V2: the bent-ear zebra
+for j, f in enumerate(range(900, 944, 3)): sm("base", f, -24 + 2 * np.sin(j), -.8 + 1.6 * (j / 14), k=(j + 3) % 6, rt=1.15)   # herd overtakes close to the lens
+sm("wh", 912, -23, wide=True, k=2); sm("tok", 942, -24, 0, k=1)
+# --- captain: nod tick, music out, FIRE (clank + low thump + bubbles), torpedo run (long whoosh + bubbles)
+sm("tick", K["guesses"] + 3, -18, 0, k=2); sm("clank", K["fires"] + 1, -13, .1, k=2); sm("boom", K["fires"] + 2, -18, 0, k=0, lows=True)
+bed("bub", K["fires"] + 4, K["fires"] + 26, -22, k=1)
+sm("whL", K["torpedo"] - 2, -15, -.5, wide=True, k=0); bed("bub", K["slides"], K["stern"] + 8, -23, k=2, p=-.4)
+sm("creak", K["slides"] + 4, -18, .3, k=1, rt=1.4)       # officer squeezes the rail
+# --- note: pencil hover, no tick, pencil laid down
+sm("paper", K["nobody"], -21, .1, k=1); sm("tok", K["prove"] + 16, -18, .1, k=0)
+# --- safer: relieved exhale, rag dab
+sm("gasp", K["crews"] + 4, -19, .1, k=1); sm("cloth", K["safer"] - 2, -20, .2)
+# --- end: whoosh out, two pointing swishes, the finger fold
+sm("wh", 1158, -17, wide=True, k=3); sm("cloth", K["stripes3"], -20, -.3); sm("cloth", K["stripes3"] + 4, -20, .3); sm("pop", K["they"] + 6, -21, -.3, k=2)
+# --- loop: the brush wipe across the lens = the opening brush rasp (wrapped)
+bed("rasp", 1226, 1247, -19, k=1); sm("scrape", 1236, -17, 0, k=1)
+
+# ============================================================ wrap the overflow (loop)
+def wrap(x):
+    y = x[:, :N].copy(); y[:, :x.shape[1] - N] += x[:, N:]; return y
+sfx = wrap(sfx)
+
+# ============================================================ voice
+v = read_wav_at(os.path.join(HERE, "voice.wav"))      # voice.wav = 24 kHz TTS: resample, never place raw (2x speed bug)
+voice = np.zeros((2, N)); vv = st(v.mean(0) if v.ndim > 1 else v); i0 = ns(PRE / FPS); voice[:, i0:i0 + vv.shape[1]] = vv[:, :N - i0]
+words = [{"f": round(w["s"] * FPS), "e": round(w["e"] * FPS)} for w in json.load(open(os.path.join(HERE, "words.json")))]
+
+# ============================================================ music (Sonican "Curious Background Music", approved; eiffel used the other track)
+_m = read_wav_at(os.path.join(HERE, "music.wav")); _m = _m if _m.ndim == 2 else np.stack([_m, _m])
+lead = int(np.argmax(np.abs(_m).max(0) > 0.01))
+music = np.zeros((2, N + PAD)); seg = _m[:, lead:lead + N]; music[:, :seg.shape[1]] += fades(seg, 0.12, 0.6)
+music = music[:, :N]; music = fades(music, 0.15, 1.2)
+autom = np.zeros(N); tv = np.arange(N) / SR
+def ramp_db(a, b, db, fi=0.08, fo=0.25):
+    A, B = vt(a), vt(b); e = np.clip((tv - A) / fi + 1, 0, 1) * np.clip((B - tv) / fo + 1, 0, 1)
+    return e * db
+autom += ramp_db(K["fires"] - 12, K["fires"] + 2, -40.0, fi=.08, fo=.12)   # ~0.45 s silence before "fires"
+autom += ramp_db(K["german"], K["norman"], -3.0, fi=.3, fo=.6)          # U-boat threat: thinner
+music *= dbg(autom)[None, :]
+duck = np.ones(N)
+for w in words: a, b = ns(vt(w["f"]) - 0.05), ns(vt(w["e"]) + 0.12); duck[max(0, a):min(N, b)] = dbg(-3)
+duck = np.convolve(duck, np.ones(ns(.12)) / ns(.12), mode="same")
+
+# ============================================================ mix chain (as molasses v12)
+def compress(x, thr=-24.0, ratio=2.0, att=0.01, rel=0.12, hop=ns(0.005)):
+    nb = x.shape[1] // hop; e = np.sqrt(np.mean(x[:, :nb * hop].reshape(2, nb, hop) ** 2, axis=(0, 2))) + 1e-9
+    lvl = 20 * np.log10(e); gr = np.minimum(0, (thr - lvl) * (1 - 1 / ratio)); s_ = np.zeros(nb); c_ = 0.0
+    ka, kr = np.exp(-hop / SR / att), np.exp(-hop / SR / rel)
+    for i in range(nb): k_ = ka if gr[i] < c_ else kr; c_ = k_ * c_ + (1 - k_) * gr[i]; s_[i] = c_
+    return x * dbg(np.interp(np.arange(x.shape[1]), (np.arange(nb) + 0.5) * hop, s_))[None, :]
+voice = _sg.lfilter(*biquad("highshelf", 7000, 0.707, -5.0), _sg.sosfilt(_sg.butter(2, 100, "highpass", fs=SR, output="sos"), voice, axis=-1), axis=-1)
+voice = compress(voice)
+vL = integrated(voice); mL = integrated(music)
+VOICE_DB = 2.0
+MUSIC_LU = 16.5                                                  # music integrated this far under the voice (before the word duck)
+music *= dbg(vL - MUSIC_LU - mL) * duck[None, :]
+sfx = compress(sfx, thr=-34.0, ratio=2.5, att=0.02, rel=0.25)
+SFX_REL = -3.0
+sfx *= dbg(vL + VOICE_DB + SFX_REL - integrated(sfx))
+def sidechain(x, key, margin=6.0, maxred=9.0, hop=ns(0.01)):
+    nb = x.shape[1] // hop
+    rms = lambda a: 10 * np.log10(np.mean(a[:, :nb * hop].reshape(2, nb, hop) ** 2, axis=(0, 2)) + 1e-12)
+    xs = uniform_filter1d(rms(x), 8); ks = uniform_filter1d(rms(key), 25)
+    red = np.where(ks > -48, np.clip(ks - margin - xs, -maxred, 0), 0.0)
+    s_ = np.zeros(nb); c_ = 0.0; ka, kr = np.exp(-hop / SR / 0.015), np.exp(-hop / SR / 0.25)
+    for q in range(nb): k_ = ka if red[q] < c_ else kr; c_ = k_ * c_ + (1 - k_) * red[q]; s_[q] = c_
+    return x * dbg(np.interp(np.arange(x.shape[1]), (np.arange(nb) + .5) * hop, s_))[None, :]
+sfx = sidechain(sfx, voice * dbg(VOICE_DB))
+def narrow(x, db=-4.0):
+    m_, s_ = (x[0] + x[1]) / 2, (x[0] - x[1]) / 2; s_ = s_ * dbg(db); return np.stack([m_ + s_, m_ - s_])
+def limit(mix, ceil):
+    peak = np.max(np.abs(mix), 0); lim = np.minimum(1, dbg(ceil) / np.maximum(peak, 1e-9))
+    w_ = ns(0.004); lim = uniform_filter1d(minimum_filter1d(lim, w_ * 2), w_); return mix * lim[None, :]
+sfx = limit(sfx, 20 * np.log10(np.abs(voice).max() * dbg(VOICE_DB)) - 1.0)
+raw = narrow(voice * dbg(VOICE_DB) + music * dbg(VOICE_DB) + sfx)
+ceil = -1.6
+for _ in range(6):
+    g = dbg(-14.0 - integrated(raw)); mix = limit(raw * g, ceil)
+    for _ in range(4): g *= dbg(-14.0 - integrated(mix)); mix = limit(raw * g, ceil)
+    if true_peak(mix) <= -1.05: break
+    ceil -= 0.3
+assert mix.shape[1] == N
+write_wav(os.path.join(HERE, "mix.wav"), mix)
+V, M, S = voice * dbg(VOICE_DB) * g, music * dbg(VOICE_DB) * g, sfx * g
+print("mix", round(integrated(mix), 2), "LUFS  TP", round(true_peak(mix), 2), "dBTP  len", round(N / SR, 3), "s")
+print("voice", round(integrated(V), 1), "music", round(integrated(M), 1), "(", round(integrated(V) - integrated(M), 1), "LU under voice )  sfx", round(integrated(S), 1))
+print("sample events:", len(EVLOG), "| per 10 s:", [sum(1 for _, f in EVLOG if a <= f < a + 300) for a in range(0, END, 300)])

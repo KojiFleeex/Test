@@ -57,6 +57,19 @@ VERBESSERUNG.md und camcheck.
 - **Direktes Creator-Feedback (nach X2):** "technisch deutlich besser, aber eher langweilig" → Unterhaltungswert ist eine eigene Dimension; diese Folge ist Referenz für Technik/Bild, NICHT für Unterhaltung [CM-32].
 - Offen: 15,87 s F476 Grashalm der Wiese 1 Frame im Reißschwenk; Echtzeit-Mastercheck (U3/U6) beim Creator; Neuaufnahme Stimme mit Gemini-Algenib wäre besser.
 
+## dazzle – "Why Warships Were Painted Like Zebras" (2026-12-15)
+- Versionen: First Take `dazzle_v1_1080.mp4` (Vollrender + patch_1 Schmierframe 3,33 s) → Korrekturrunde `dazzle_v2_1080.mp4`
+  (Teilrender patch_2-5: F0-441, F627-743, F830-968, F1011-1252 ≈ 940/1253 Frames; Ton neu gemischt).
+- Belege: review/kontaktbogen.jpg, qa/dense/index.md, qa/patch_*/vorher_nachher.jpg, qa/v2_vorher_nachher.jpg (14 Stellen).
+- Extern ChatGPT (X1, First Take): 13 Punkte, Prioritäten Hook 0-3,3 s (Profile, schwaches Tauziehen), Zebras 27,8-32,3 s (4,5 s ohne
+  Handlung), Ende 38,8-41 s (Figuren winzig), Zeigegeste 21 s, Lappen 5-8,5 s · umgesetzt 10, teilweise 2, verschoben 1 (Thumbnail A).
+  Gelobt: Palette, Licht, Wasser, Drehteller 17 s, Maßstabswechsel 22 s, Diorama-Klappe, Stimme, Musik.
+- Extern Creator (X2): ausstehend.
+- Besser als bisher (mit Beleg): erste Folge mit Figurenkonflikt ab Frame 0 und Diorama-Klappe als Höhepunkt; Zebra-Überholung und
+  großes Endbild im Vorher/Nachher sichtbar besser. Schlechter/gleich: Lappen-Gag (Gesicht abgewandt), Thumbnail A nur V1.
+- Neue Technik: Periskop-Ring mit verstecktem Schnitt Modell → Schiff, Sockelklappe als Diorama-Reveal · Neue Referenzszene: dazzle_ring_klappe.
+- Offen: Thumbnail A V2, Versteck-Aktion im Atelier, Lappen-Gag mit lesbarem Gesicht.
+
 ## Eintrag pro Produktion (Vorlage)
 ```
 ## <Folge> – "<Titel>" (<Datum>)

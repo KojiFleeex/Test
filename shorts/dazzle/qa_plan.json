@@ -1,0 +1,237 @@
+{
+ "_hinweis": "Alle Zeiten in Sekunden im fertigen Video (Engine-Frame = Zeit * fps). Pfade relativ zu diesem Ordner. Schlüssel mit _ werden ignoriert.",
+ "episode": "dazzle",
+ "fps": 30,
+ "page": "t_story.html",
+ "query": "story=dazzle",
+ "audio": "mix.wav",
+ "audio_offset_s": 0.0,
+ "words": "words.json",
+ "voice": "voice.wav",
+ "words_offset_s": 0.1,
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 41.77,
+  "tolerance_s": 0.5
+ },
+ "keyframes": {
+  "A": 1.0,
+  "B": 27.0,
+  "C": 34.5,
+  "preview": 1.0
+ },
+ "thumb_candidates": [
+  1.0,
+  21.4,
+  34.5
+ ],
+ "thumb_video": "<optional: Export OHNE Untertitel für saubere Thumbnail-Frames, sonst weglassen>",
+ "critical_shots": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "peak": 1.0,
+   "end": 3.3
+  },
+  {
+   "id": "sinken",
+   "start": 8.6,
+   "peak": 10.5,
+   "end": 11.5
+  },
+  {
+   "id": "wettstreit",
+   "start": 16.4,
+   "peak": 17.0,
+   "end": 18.5
+  },
+  {
+   "id": "zeigen",
+   "start": 20.9,
+   "peak": 21.4,
+   "end": 22.0
+  },
+  {
+   "id": "klappe",
+   "start": 22.0,
+   "peak": 23.0,
+   "end": 24.7
+  },
+  {
+   "id": "vorhalt",
+   "start": 24.7,
+   "peak": 27.0,
+   "end": 27.8
+  },
+  {
+   "id": "torpedo",
+   "start": 33.7,
+   "peak": 34.5,
+   "end": 35.5
+  },
+  {
+   "id": "ende",
+   "start": 38.7,
+   "peak": 39.8,
+   "end": 41.77
+  }
+ ],
+ "probes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.3,
+   "turn": 1.0,
+   "contacts": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "klappe",
+   "start": 21.8,
+   "end": 24.8,
+   "turn": 22.6
+  },
+  {
+   "id": "torpedo",
+   "start": 33.4,
+   "end": 35.6,
+   "turn": 34.3
+  }
+ ],
+ "transitions": [
+  3.3,
+  8.6,
+  11.6,
+  18.5,
+  22.1,
+  27.8,
+  32.3,
+  33.7,
+  35.5,
+  37.3,
+  40.9
+ ],
+ "scenes": [
+  {
+   "id": "S01_hook",
+   "start": 0.0,
+   "end": 3.3
+  },
+  {
+   "id": "S02_lappen",
+   "start": 3.3,
+   "end": 8.6
+  },
+  {
+   "id": "S03_sinken",
+   "start": 8.6,
+   "end": 11.6
+  },
+  {
+   "id": "S04_atelier_verstecken",
+   "start": 11.6,
+   "end": 14.6
+  },
+  {
+   "id": "S05_bemalen",
+   "start": 14.6,
+   "end": 16.4
+  },
+  {
+   "id": "S06_drehscheibe",
+   "start": 16.4,
+   "end": 18.5
+  },
+  {
+   "id": "S07_periskop",
+   "start": 18.5,
+   "end": 20.9
+  },
+  {
+   "id": "S08_zeigen",
+   "start": 20.9,
+   "end": 22.1
+  },
+  {
+   "id": "S09_ring_klappe",
+   "start": 22.1,
+   "end": 24.7
+  },
+  {
+   "id": "S10_vorhalt",
+   "start": 24.7,
+   "end": 27.8
+  },
+  {
+   "id": "S11_zebras",
+   "start": 27.8,
+   "end": 32.3
+  },
+  {
+   "id": "S12_feuer",
+   "start": 32.3,
+   "end": 33.7
+  },
+  {
+   "id": "S13_torpedo",
+   "start": 33.7,
+   "end": 35.5
+  },
+  {
+   "id": "S14_kein_haken",
+   "start": 35.5,
+   "end": 37.3
+  },
+  {
+   "id": "S15_erleichtert",
+   "start": 37.3,
+   "end": 38.7
+  },
+  {
+   "id": "S16_ende_loop",
+   "start": 38.7,
+   "end": 41.77
+  }
+ ],
+ "impacts": [
+  1.0,
+  17.0,
+  22.6,
+  33.0,
+  34.4
+ ],
+ "cuts": [
+  3.4,
+  4.8,
+  8.6,
+  11.6,
+  14.63,
+  16.5,
+  18.5,
+  19.6,
+  20.9,
+  22.0,
+  22.27,
+  22.8,
+  24.7,
+  27.7,
+  32.3,
+  33.7,
+  35.5,
+  37.3,
+  38.7,
+  41.37
+ ],
+ "planned_jumps": [
+  [
+   41.6,
+   41.77
+  ]
+ ],
+ "dense_budget": 480,
+ "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+ "qa_dir": "qa"
+}

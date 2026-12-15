@@ -89,6 +89,13 @@ images with zooms only, Pixar look clashes with our low-poly board, rough Blende
 - Where: built-in browser pane, chatgpt.com (user logged in), switch to **Work** tab (Astra only exists there),
   turn OFF the "Bild erstellen" chip, raise the reasoning level (menu goes Mittel/Hoch/.../Ultra/Ausdauernd).
 - Browser pane cannot upload files: type the prompt, ask the user to attach the video, then send.
+- Learned 2026-12-15 (Dazzle, first self-run): the pane starts logged OUT -> ask the creator to sign in first. Model menu is ONE
+  slider (models + level); highest reachable = "GPT-6.3 Astra Mittel" (5 von 5); "Leistung" menu item jumps to another model.
+  Ctrl+V from a Set-Clipboard does NOT paste -> fill the prompt with `form_input` on the textbox (~15 k chars worked; send a
+  trimmed briefing without the module list). Answer (~4 min) comes as a document card: click it, then read the preview text via
+  javascript_tool (tables -> markdown) and save unchanged as CHATGPT_KONZEPT.md (no download needed).
+- Review (Phase 4, Dazzle): a ZIP attached by the creator did not reach ChatGPT ("ZIP kam nicht an") -> ask for the mp4, contact
+  sheet and thumbnail feed as SEPARATE files. Find the answer by a TreeWalker on its first heading text (no stable DOM roles).
   Downloads open a save dialog for the user: ask them to save into `C:\Users\ionli\Videos\bloky`.
 - Loop per video: (1) script/storyboard → Astra: hooks, shot plan, figure acting, SFX list with frames, loop ending,
   3 concept images (9:16); (2) Claude builds it in three.js/Remotion in OUR style, concept images only as light/

@@ -603,3 +603,13 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   langsam. half-hfov = atan(tan(vfov/2)·0,5625).
 - `seq.cjs`: Seitenfehler vor `__ready` -> sofortiger Abbruch (Exit 2) statt 10-min-Timeout [CM-18]; Story-Edits mit `node --check`.
 - Offen: Grashalm der gemeinsamen Wiese (`outdoor.js`) 1 Frame im Reißschwenk F476; Lupen-Einsatz als Modul `hudInset`.
+
+## Dazzle (2026-12-15) – "Why Warships Were Painted Like Zebras", technische Details
+- Dateien: `stories/dazzle.js` (Kamera, Ring, Wischer, THUMBS), `dazzle_layout.js` (Vertrag: K, Felder, Schiff, `zebAt`, `ENDCAM`, `HOOKREL`),
+  `dazzleworld.js` (Hafen, Schiff mit Maskenfeldern, Studio, Kabine + Sockelklappe, Zebras), `dazzlecast.js` (Figuren pro Akt), Ton `shorts/dazzle/sound.py`.
+- Bemalung: Rumpf-Seitenflächen als UV-Polygone (`FIELDS`) mit Pinselfront `mask.front(i, k)`; dieselben Felder auf dem Studio-Modell (`MODEL_WIN`).
+- Periskop-Ring: Studio-Periskop = U-Boot-Sicht × `MODEL_K` um den Drehteller → gleicher Winkel auf Modell und Schiff, versteckter Schnitt bei `RINGCUT`.
+- Sockelklappe: Kabine im Sockel, `FLAPK` 0..1 klappt die Front; Kamera-Keys 681 → 686 → 695 → 708 (V2 6 f kürzer).
+- Teilrender bis Videoende: `patch --t1 41.77` schreibt einen Frame zu viel (f_01253) → vor dem Muxen löschen (sonst +1 Frame).
+- Strikte Wortmarken: `gen_keys.py` exportiert `K`/`KE` als Proxy, der bei unbekanntem Namen wirft ([CM-17]); Vorlage für künftige Folgen.
+- Thumbnail-Szenen: `THUMBS.<id>.hide: ["sailor"]` blendet Figuren/Requisiten aus (`C.P[n]` oder `C.props[n].g`).
