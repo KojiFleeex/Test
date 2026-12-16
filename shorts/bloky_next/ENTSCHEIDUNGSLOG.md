@@ -15,6 +15,8 @@ Format laut `BLOKY_NEXT_START.md` Punkt 5: erfolgreiche Entscheidung und verworf
 | E-05 | **Probe vor Render**: Projektion (NDC), Greifabstand, Blickwinkel | `probe_torte.cjs`, `probe_reach.cjs`, `probe_gaze.cjs` | Rendern war billig (35 s / 240 f bei 540 p), aber Zahlen zeigten „Hand erreicht den Halm nicht" und „Kopf außerhalb" ohne Bildersuche |
 | E-06 | Gepflanzt: Becher mit Halm und Cremeklecks | A 0,00 / B 1,07 | Ende-Requisit für die 45-s-Fassung, schon im ersten Auftritt sichtbar |
 
+| E-07 | Figurenzeilen mit **Erzählerstimme** (Algenib), Unterschied nur durch Betonung | `audio/narr_voice/*`, Lippen neu aus dem Ton (3,0-4,25 / 4,78-5,67 s) | Creator-Regel 2026-12-16; Tobi 1,2 s, Mara 0,9 s, A neu gerendert |
+
 ## Verworfen
 | ID | Ansatz | Zeitcode / Beleg | Grund | Ersatz |
 |---|---|---|---|---|
@@ -26,3 +28,4 @@ Format laut `BLOKY_NEXT_START.md` Punkt 5: erfolgreiche Entscheidung und verworf
 | V-06 | Kamera A verlässt Tobi ab 5,0 s | erste A-Sheet 5,33-6,0 | sein Zuhalten der Augen kommt nie ins Bild | A hält die Zweiereinstellung bis 6,13 s |
 | V-07 | B2 von rechts vorn | `qa/verworfen/V03_beutel_vor_gesicht.jpg` | s. V-03 | B2 von links vorn |
 | V-08 | Tobi auf Tisch-Seite (x −1,25) mit Mara x +1,34 | `qa/verworfen/V02_figuren_nebeneinander.jpg` | Köpfe über 2 m auseinander, Arme erreichen den Halm nicht (Probe) | Positionen E-02, Arme 0,8 lang |
+| V-09 | Drei getrennte Sprecherprofile (Algenib/A jung/E weiblich) | erste Tonfassung | widerspricht der Regel „Charaktere = Erzählerstimme“ | E-07 |

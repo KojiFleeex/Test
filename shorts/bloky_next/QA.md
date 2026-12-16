@@ -53,7 +53,7 @@ Bögen (alle selbst geöffnet): `qa/A_180_sheet.jpg`, `qa/B_180_sheet.jpg` (8-Fr
 | Hintergrund-Rauschen/Flimmern | ungeprüft | im Standbild keins; Echtzeit nicht beurteilbar |
 
 ## Ton (nur Technik prüfbar)
-- belegt: Integriert −16,3 LUFS, True Peak −2,6 dBFS (ebur128); vier Zeilen, keine Überlappung; Stimmen verschieden (Erzähler, Tobi, Mara) per VoiceStudio-Profil.
+- belegt: Integriert −16,3 LUFS, True Peak −2,6 dBFS (ebur128); vier Zeilen, keine Überlappung; **alle vier Zeilen mit unserer Erzählerstimme** (Bloky Algenib, Creator-Regel 2026-12-16), Tobi und Mara nur über Tempo/Betonung unterschieden (`instruct`); ob das ohne Stimmwechsel als Sprecherwechsel lesbar ist, ist **ungeprüft (U1)**. Erste Fassung mit drei Profilen verworfen.
 - **ungeprüft (U1, U2):** Klang, Betonung, Lippensynchronität in Echtzeit, Geräusche auf kleinen Lautsprechern. `qa/audio_nur_mono16k.wav` liegt bereit.
 - Geräusche aus Ereignissen (0,45 / 0,78 / 1,05 / 1,62 / 5,12 / 6,46-7,72): synthetisch, provisorisch.
 

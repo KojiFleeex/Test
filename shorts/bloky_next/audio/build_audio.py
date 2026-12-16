@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Provisional English test audio for the wedding-cake quality test (BLOKY next generation).
-Voices (local VoiceStudio, provisional, NOT final): narrator = Bloky Algenib 86afe9ab, Tobi = Bloky A jung bdf98fd4, Mara = Bloky E weiblich b0f9133e.
+Voices (local VoiceStudio): ALL lines = our narrator voice Bloky Algenib 86afe9ab (creator rule 2026-12-16: characters speak with the narrator voice); Tobi/Mara differ by delivery only (instruct, speed). Still provisional/unheard.
 Lines: raw_<audio_id>.wav (decoded from VoiceStudio results). Outputs: voice.wav (mono 48 k, 8.2 s), lips.js (viseme lists for charv2.say(),
 derived from the REAL audio: envelope = mouth opening, spectral centroid = vowel shape), events.json.
 usage: python -I build_audio.py   (run inside this folder)"""
@@ -9,12 +9,12 @@ from scipy import signal
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 LINES = {  # name: (raw id, start s, max end s, gain)
     "narr1": ("63aff236", 0.10, 2.98, 1.0),   # She pushed a straw straight through a wedding cake.
-    "tobi":  ("a246a318", 3.02, 4.70, 1.0),   # That took me six hours.
-    "mara":  ("0a957e71", 4.78, 6.45, 0.95),  # Then look away.
+    "tobi":  ("narr_voice/tobi", 3.02, 4.70, 1.0),   # That took me six hours.  (narrator voice, delivery only)
+    "mara":  ("narr_voice/mara", 4.78, 6.45, 0.95),  # Then look away.  (narrator voice, delivery only)
     "narr2": ("d8eaf497", 6.42, 7.98, 1.0),   # She added five more.
 }
 def load(id_):
-    w = wave.open(os.path.join(HERE, f"raw_{id_}.wav")); n = w.getnframes(); sr = w.getframerate(); ch = w.getnchannels()
+    w = wave.open(os.path.join(HERE, (id_ + ".wav") if "/" in id_ else f"raw_{id_}.wav")); n = w.getnframes(); sr = w.getframerate(); ch = w.getnchannels()
     x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768; x = x.reshape(-1, ch).mean(1)
     return signal.resample_poly(x, SR, sr) if sr != SR else x, sr
 def trim(x, thr=0.015, pad=0.02):
