@@ -70,6 +70,15 @@ VERBESSERUNG.md und camcheck.
 - Neue Technik: Periskop-Ring mit verstecktem Schnitt Modell → Schiff, Sockelklappe als Diorama-Reveal · Neue Referenzszene: dazzle_ring_klappe.
 - Offen: Thumbnail A V2, Versteck-Aktion im Atelier, Lappen-Gag mit lesbarem Gesicht.
 
+## cats – "Why Ships Carried Cats" (2026-12-16)
+- Versionen: First Take V1 `cats_v1_1080.mp4` → V2 (ChatGPT-Review, Teilrender Hook/Why/Climax/Simon/Ende) → V3 (Bildregie: Randlicht, Deckhöhe, Zahnhöhe) → V4 (niedrige Kameras, Climax-Seitenansicht). Alle in `Videos\bloky`. Teilrender von Hand mit `seq.cjs`, nicht mit `regie_qa.py patch`.
+- Belege: review/kontaktbogen.jpg, qa/contact_sheet.jpg, qa/dense/S01_hook_1.jpg + S08_guard_1.jpg (nur zwei von zwölf Bögen geöffnet), qa/bildregie_referenzvergleich.jpg, `BEOBACHTUNGEN.md`.
+- Extern ChatGPT (X1): V1: "sympathische Figuren, gute Grundidee, durchgehend unterhaltsam noch nicht"; wichtigste Punkte: Ende 38-43 s (Auge + Ratte + Kerbe zusammen), Climax 25,2-28 s (Abkürzung nicht lesbar, Fass dominiert), Simon 32,4-34,4 s unsichtbar, Hook 0-1,4 s zu klein, "Why?" 8,5 s leere Planke; 6 Punkte, übernommen 3, angepasst 3. Spätere Bildregie-Datei zog "danach veröffentlichen" zurück.
+- Extern Creator (X2): nicht erteilt.
+- Besser als bisher: erstmals Welt, Cast und Ton von drei Agenten parallel gebaut und zu einem 43-s-Short integriert (Layout-Vertrag `cats_layout.js` + Wortmarken); aufklappbarer Hold + Katzen-Abkürzung als Diorama-Idee. Schlechter/gleich: Handlungen verschwinden hinter Vordergrund (Fass, Reling, Tau), Climax erst nach drei Kameravarianten lesbar; 0,5×-Perspektiven nur 3 von 4; Ton nie gehört.
+- Neue Technik: Match-on-Action Keks (Rampe → Ritze → Hold), Sonnenpfad Tag→Abend ohne Licht-Pop, Kamera relativ zu `head()` für Reaktionsshots. Neue Referenzszene: keine gesichert (kein `refshot`, Creator/ChatGPT lobten keinen Moment ausdrücklich).
+- Offen: Ton ungehört, Thumbnail mit Ratte, Simon-Jagd teilweise verdeckt, Gate abschluss, X2, Hold-Rattenlauf im Dunkeln.
+
 ## Eintrag pro Produktion (Vorlage)
 ```
 ## <Folge> – "<Titel>" (<Datum>)

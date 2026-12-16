@@ -1,0 +1,161 @@
+{
+ "_hinweis": "Zeiten in Sekunden im fertigen Video.",
+ "episode": "cats",
+ "fps": 30,
+ "page": "t_story.html",
+ "query": "story=cats",
+ "audio": "mix.wav",
+ "audio_offset_s": 0.0,
+ "words": "words.json",
+ "voice": "voice.wav",
+ "words_offset_s": 0.1,
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 43.4,
+  "tolerance_s": 0.5
+ },
+ "keyframes": {
+  "A": 0.8,
+  "B": 18.4,
+  "C": 27.6,
+  "preview": 39.6
+ },
+ "thumb_candidates": [
+  39.6,
+  27.6,
+  8.0
+ ],
+ "critical_shots": [
+  {
+   "id": "abkuerzung",
+   "start": 25.6,
+   "peak": 27.4,
+   "end": 28.0
+  },
+  {
+   "id": "tau_makro",
+   "start": 17.6,
+   "peak": 18.4,
+   "end": 19.2
+  },
+  {
+   "id": "auge",
+   "start": 38.0,
+   "peak": 39.8,
+   "end": 41.5
+  }
+ ],
+ "probes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.0,
+   "turn": 1.0,
+   "contacts": [
+    0.8
+   ]
+  },
+  {
+   "id": "abkuerzung",
+   "start": 25.0,
+   "end": 28.4,
+   "turn": 27.0,
+   "contacts": [
+    27.2
+   ]
+  },
+  {
+   "id": "keks",
+   "start": 10.0,
+   "end": 14.0,
+   "turn": 12.6
+  }
+ ],
+ "transitions": [],
+ "scenes": [
+  {
+   "id": "S01_hook",
+   "start": 0,
+   "end": 3.3
+  },
+  {
+   "id": "S02_gags",
+   "start": 3.3,
+   "end": 6.4
+  },
+  {
+   "id": "S03_refuse",
+   "start": 6.4,
+   "end": 8.9
+  },
+  {
+   "id": "S04_load",
+   "start": 8.9,
+   "end": 12.6
+  },
+  {
+   "id": "S05_hold",
+   "start": 12.6,
+   "end": 15.7
+  },
+  {
+   "id": "S06_rats",
+   "start": 15.7,
+   "end": 19.2
+  },
+  {
+   "id": "S07_cook",
+   "start": 19.2,
+   "end": 22.9
+  },
+  {
+   "id": "S08_guard",
+   "start": 22.9,
+   "end": 28.0
+  },
+  {
+   "id": "S09_river",
+   "start": 28.0,
+   "end": 32.4
+  },
+  {
+   "id": "S10_simon",
+   "start": 32.4,
+   "end": 34.4
+  },
+  {
+   "id": "S11_medal",
+   "start": 34.4,
+   "end": 38.0
+  },
+  {
+   "id": "S12_callback",
+   "start": 38.0,
+   "end": 43.4
+  }
+ ],
+ "impacts": [
+  0.8,
+  27.2,
+  40.8
+ ],
+ "cuts": [
+  3.3,
+  4.3,
+  5.3,
+  6.4,
+  8.9,
+  12.6,
+  19.2,
+  22.9,
+  28.0,
+  32.4,
+  34.4,
+  38.0
+ ],
+ "planned_jumps": [],
+ "dense_budget": 480,
+ "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+ "qa_dir": "qa"
+}

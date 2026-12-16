@@ -84,3 +84,9 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `stories/gazetest.js` | Blickrichtungstest (Ziel rechts/links/oben/Kamera) | `?eyes=white` | Prüfwerkzeug |
 | `audio/build_audio.py`, `audio/mix_sfx.py` (`shorts/bloky_next/audio`) | Sprecherspuren platzieren, Lippen aus der Tonspur, Ereignis-SFX, ducken | | Vorlage |
 | `probe_torte.cjs`, `probe_reach.cjs`, `probe_gaze.cjs`, `probe_head.cjs` | NDC-Projektion, Greifabstand, Blickwinkel, Augenlinie | `node probe_x.cjs "frames" "story=..."` | Werkzeug (Story-spezifisch via `story.debug`) |
+
+
+## Cats (2026-12-16, episodenspezifisch, OFFEN: verallgemeinern)
+- `engine_v2/v2/catsworld.js` (Quai, Segelschiff, aufklappbarer Hold mit Platte/Dach, Zugtau `W.tow.set/notch`, Hold-Tau mit Fasern, Keks-Pfad, Fluss + Amethyst, Splashes), `v2/catscast.js` (Katzen/Ratten/Matrosen auf Sockeln, Sänfte, `ropeHands`, `where/head`), `v2/stories/cats.js` + `cats_layout.js` + `cats_keys.js` (gen_keys.py). Fallen: Weltmaße als `W.anchors.barrelR/H` an den Cast, `holdRope`-Anker vorn am Coil, Hold-Platte/Dach für hohe Kameras ausblenden, Querbalken entfernt.
+- `engine_v2/where_dump.cjs <story> <namen> <frames>`: lebende Weltpositionen der Figuren (nicht die analytische `where`). Story-Override `?cam=px,py,pz,lx,ly,lz,fov` zum schnellen Probeblick (cats.js; für neue Stories übernehmen).
+- Zweites `RimLight` (warm, `#ffd2a0`) für Fellkontur: Hook/Ende, bei dunklem Fell verstärken.

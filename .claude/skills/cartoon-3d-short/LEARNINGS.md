@@ -676,3 +676,7 @@ motion_profile cuts 213 -> 65 -> 90 -> 51, hold 37.7 % -> 19.5 %.
   stehen bzw. verschwindet → in jedem Zeitzweig setzen; gemeinsame Pose-Funktion (`measure()`) für Shot-Ende und Folgezweig,
   sonst Sprung (V6: Pinsel sprang bei 14,9 s). (3) Kontakt an einer Kugel-Stirn: Punkt auf Kugel r 0,32 um `head()`,
   Elevation 0,9 rad hält Augen frei; Absenken seitlich (−0,5·side), nicht durchs Gesicht. (4) `rag.fold(k)`: Plane um x² wölben.
+
+
+## CATS "Why Ships Carried Cats" (2026-12-16) - V1 bis V4
+Dateien: `shorts/cats/` (SCRIPT, REGIE, CHATGPT_KONZEPT, CHATGPT_REVIEW, VERBESSERUNG, BEOBACHTUNGEN, sound.py, captions.py), Code `v2/catsworld.js`, `catscast.js`, `stories/cats*.js`. Voice Gemini Algenib 42,6 s (3,83 W/s, `cut_gaps.py` 0.16 + atempo 1.05). Bauweise: Layout-Vertrag zuerst, dann Welt/Cast/Ton als parallele Agenten, Integration in `cats.js`. Render: `node seq.cjs _run_t_story.html out 0 1304 1080 1920 "story=cats"` (~0,4 s/Frame, 1305 Frames ~9 min), Teilrender von Hand als Bereiche (`seq.cjs f0 f1`), mux `ffmpeg -vf ass=captions_1080.ass`. Lehren und Fehler: `docs/knowledge/LESSONS_LEARNED.md` (cats) und CM-40…43. Offen: Ton ungehört, Thumbnail mit Ratte, Simon-Jagd teilweise verdeckt, nicht erfüllte 0,5×-Quote, Creator-Freigabe X2.

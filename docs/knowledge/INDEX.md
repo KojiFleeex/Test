@@ -35,6 +35,9 @@ Isolierter Qualitätstest "Die Hochzeitstorte" (8 s, Kamera A/B), **kein Film**.
 (was die Engine jetzt kann, Backlog), `ENTSCHEIDUNGSLOG.md` (erfolgreich/verworfen mit Zeitcode), `REFERENZ_EIGENANALYSE.md`, QA.md. Neue Fehler CM-35…39, neue Komponenten
 in COMPONENT_LIBRARY "Nächste Generation". `charv2` + `bakery.js` sind opt-in, Creator-Abnahme steht aus; der Qualitätsmaßstab oben (Dazzle V6b) bleibt bis dahin gültig.
 
+## Bildregeln (2026-12-16)
+Wiederkehrende Perspektiv-, Schärfe-, Licht- und Schauspielregeln mit Vergleichsbild-Pflicht: `docs/BILDREGIE.md` (Abgleich mit dem Bestand am Anfang der Datei). Cats V1/V2 sind das erste Beispiel.
+
 ## Allgemein oder videospezifisch (wohin gehört eine Erkenntnis)
 - **Allgemein** (gilt für jede Folge): `docs/knowledge/*`, `templates/regie/*`, Module in `engine_v2/v2/*.js` (ohne `stories/`), `regie_qa.py`.
 - **Videospezifisch** (nur Beleg/Beispiel, NIE als Regel kopieren): `shorts/<folge>/*` (REGIE, VERBESSERUNG, Analysen),

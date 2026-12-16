@@ -177,3 +177,10 @@ Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nacht
 - **Figur reagiert erst auf den Blick der anderen** (Mara 4,72 s Blick → Tobi 5,3 s Hand): Reaktion beginnt nach der Ankunft des Blicks, nicht mit dem Wort.
 - **Ein Gegenstand pro Beat statt Dekor**: Becher mit Halm ab Frame 0 (Ende-Requisit), Fleck auf Schürze (Rückblende-Anker).
 - Backlog: Loslassen mit Gegenspannen, Tür-Lichtstreifen, Tablett vor der Linse, Becher-Schwappen, Schnittmodell auf Schiene, Profil-/3/4-Test der Gesichtsebene.
+
+
+## Cats (2026-12-16)
+- **Match-on-Action Keks:** Gegenstand rollt über das Objekt (Tau) in eine Ritze, nächster Schnitt im Schnittmodell am selben Gegenstand (Status: umgesetzt, Wirkung extern nur teilweise bestätigt).
+- **Reaktionsshot relativ zu `head(name,f)`** statt fester Koordinate (CM-29 sicher, Blaus "Why?" 8,5 s).
+- **Niedrige Kameras, die tragen:** Nickerchen seitlich auf Pfotenhöhe (FOV 72), Hold auf Rattenhöhe (FOV 82), Zahnhöhe am Tau (FOV 74) mit Fokus Kerbe → Auge. Wo ein dickes Objekt davor liegt (Tau), Pfotenhöhe vermeiden.
+- **Tag→Abend ohne Pop:** `sunPath` im Hold (Sonne tiefer, Intensität 1 → 0,7) zwischen 22,9 und 27,2 s.

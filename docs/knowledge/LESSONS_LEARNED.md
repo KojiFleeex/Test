@@ -109,6 +109,19 @@ Format je Produktion: **Fehler → Ursache → Lösung** · **ChatGPT/extern erk
   schwarzer Hintergrund → Kommentar verschluckte Canvas-Befehle → Kommentar ans Zeilenende; Figur am Bildrand am Shotende →
   Auto-Push von camTrack + Sprung der Figur → Push aus, Position halten.
 
+## 2026-12-16 – cats ("Why Ships Carried Cats")
+- Koch stand IM Fass, Rattenaugen hinter dem Fass unsichtbar, 14-19 s → Welt-Fass r 2,0/h 3,4, Cast rechnete 1,1/1,7 → gemeinsame Anker (`W.anchors.barrelR/H`, `holdRope`, `notch`) und Probebild je Beat [CM-40].
+- Ratte nagt "im" Tau, 18,3 s → Anker `holdRope` = Coil-Mittelpunkt, Schnittstelle liegt vorn (+z) → Anker an den sichtbaren Rand, Makro-Probe mit `?cam=` [CM-41].
+- Climax 25-28 s, Simon-Jagd 32-34 s, Rattenaugen 14 s nicht lesbar → Handlung hinter Fass/Reling/Querbalken/aufgeklappter Platte → hohe/seitliche Kamera, Platte/Dach/Balken in diesen Shots ausblenden, Bild prüfen [CM-42].
+- Ende ohne Pointe in einem Bild → Kerbe am 12 Einheiten entfernten Wickel → Kerbe aufs Zugtau neben der Katze [CM-43].
+- Hook nur ein Matrose im Bild → Figuren nebeneinander, 9:16-Breite [CM-35, 3. Vorkommen] → `regie_qa.py ndc` vor dem Cast und Staffelung in die Tiefe.
+- Kamera auf Pfotenhöhe (y 0,75, FOV 88) → Tau füllt den Vordergrund, Katze winzig; niedrige Kameras nur dort, wo nichts Dickes davor liegt (Nickerchen seitlich, Hold auf Rattenhöhe).
+- ChatGPT/extern erkannt (X1): Climax verdeckt, Simon unsichtbar, Hook-Stoß zu klein, "Why?" auf leerer Planke, Ende ohne gemeinsames Bild; Claude hatte Hook, Climax-Dichte und Ende selbst als Mangel notiert, Simon-Verdeckung und Planke nicht.
+- Wiederverwendbar: `engine_v2/where_dump.cjs` (lebende Figurenpositionen), Story-Override `?cam=px,py,pz,lx,ly,lz,fov`, `catsworld.js` (Quai, Segelschiff, aufklappbarer Hold, Fluss), `catscast.js` (Tierfiguren auf Sockel, Ratten, Sänfte), Reaktionsshot relativ zu `head()`.
+- In Komponenten behoben: nichts nach `docs`/Modulen verallgemeinert (Welt/Cast sind episodenspezifisch) · OFFEN: Maßvergleich Welt↔Cast automatisch, Verdeckungs-Check in `camcheck`, Pfotenhöhen-Preset.
+- Für künftige Videos: Layout-Vertrag + Wortmarken + parallele Agenten funktionieren; danach früh `where_dump`/`?cam=` nutzen; vor Teilrender mit `regie_qa.py patch` statt von Hand; ≥ 4 niedrige Kameras im Plan, nicht erst nachträglich.
+- Korrekturrunden: 3 (V2 ChatGPT, V3 + V4 Bildregie, vom Creator über die Ein-Runden-Regel hinaus gewünscht) · Teilrender statt Komplettrender: ja (von Hand, ca. 30 % der Frames je Runde)
+
 ## Eintrag pro Produktion (Vorlage; `regie_qa.py learn` erzeugt einen Entwurf)
 ```
 ## <Datum> – <Folge> (<Titel>)

@@ -38,6 +38,9 @@ Ergänzende QA-Regeln (Creator 2026-12-14, gelten immer mit): @docs/SHORTS_QA_RE
 Beobachtung pro Szene, Prüfdichte 6-12 Bilder/s bei Dynamik und frameweise bei Aufprall, Kamera-Mathematik, automatischer
 720p-Review-Export mit Ton, Nicht-Beurteilbares als „ungeprüft“, sparsamer Prüfprozess, kreative Endabnahme bleibt extern.
 
+## Bildregie (Creator/ChatGPT 2026-12-16, gilt dauerhaft)
+Wiederkehrende Bildregeln für Perspektive (≥ 4 bewusste 0,5×-Perspektiven pro Folge), Tiefenschärfe, Licht und Farbe, Schauspiel und Abnahme (Vergleichsbilder aus akzeptierten Szenen, Shotplan-Zeile pro wichtigem Shot, bewegte Vorschau vor dem teuren Render, geplantes neben tatsächlichem Bild im Review): @docs/BILDREGIE.md. Verlinke sie im nächsten Review.
+
 ## Team-Workflow für Shorts (Creator 2026-12-14, gilt dauerhaft)
 Drei Rollen: Creator = Creative Director + finale Freigabe · ChatGPT = Regie + unabhängige Qualitätsprüfung · Claude Code =
 Technical Director + Animator (Umsetzung, 3D, Animation, Physik, Material, Licht, Render, technische QA). Sechs Phasen:

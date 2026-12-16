@@ -1,0 +1,157 @@
+Hallo Regie! Hier das Review zur Bloky-Folge "Why Ships Carried Cats" (First Take V1, 43,5 s, 9:16). Angehängt sind: cats_review_720p.mp4 (mit Ton), kontaktbogen.jpg, thumbs_karten.jpg. Bitte antworte auf Deutsch mit einer PRIORISIERTEN Verbesserungsliste (Nr · Zeitcode · Problem · Vorschlag · Wichtigkeit hoch/mittel/gering), zuerst Unterhaltungswert (sieben Dimensionen getrennt, keine Noten), dann Technik. Ich (Claude Code) setze höchstens EINE Korrekturrunde um, deshalb bitte nur die wirkungsvollsten Punkte nennen. Unten REVIEW.md mit meiner ehrlichen Selbsteinschätzung und fünf konkreten Fragen.
+
+===== REVIEW.md =====
+# REVIEW – cats
+Review-Paket von Claude (Technical Director) für ChatGPT (unabhängige Prüfung). Bitte antworte mit einer PRIORISIERTEN
+Verbesserungsliste: Nr · Zeitcode · Problem · Vorschlag · Wichtigkeit (hoch/mittel/gering). Blöcke zwischen AUTO-Markern
+erzeugt `regie_qa.py reviewpack`.
+
+## Dateien im Paket
+<!-- AUTO:dateien -->
+- `REVIEW.md`
+- `SPRACHPRUEFUNG.md`
+- `cats_review_720p.mp4`
+- `kontaktbogen.jpg`
+- `thumb_1.png`
+- `thumb_2.png`
+- `thumb_3.png`
+- `thumbs_karten.jpg`
+<!-- /AUTO -->
+
+## Technische Daten
+<!-- AUTO:specs -->
+| Merkmal | Ist | Soll | |
+|---|---|---|---|
+| Format | 1080x1920 | 1080x1920 | ok |
+| Bildrate | 30.000 | 30 | ok |
+| Länge | 43.50 s | 43.4 | ok |
+| Tonspur | 48000 Hz 2ch | vorhanden | ok |
+| Ende letztes Wort | 42.58 s, danach 0.92 s | 0,3-3 s Nachlauf | ok |
+| Lautheit | -14.0 LUFS | ca. -14 | |
+| Tonlücken < -50 dB vor Sprechende | keine | keine | ok |
+| Stimme decodiert | 48000 Hz, 42.56 s | ≥ letztes Wort 42.48 s | ok |
+| Zeitmaßstab Stimme im Export | Faktor 1.00 (Korrelation 0.97, Versatz 0.10 s) | 1,00 | ok |
+| Stichwort im Export | 'member' Soll 1.76 s, gefunden: 1.74 | ±0,6 s | ok |
+| Stichwort im Export | 'barrels' Soll 9.72 s, gefunden: 9.68 | ±0,6 s | ok |
+| Stichwort im Export | 'barrel' Soll 19.86 s, gefunden: 19.80 | ±0,6 s | ok |
+| Stichwort im Export | 'simon' Soll 32.84 s, gefunden: 32.84 | ±0,6 s | ok |
+| Stichwort im Export | 'eaten' Soll 42.36 s, gefunden: 42.32 | ±0,6 s | ok |
+| Letztes erkanntes Wort | 'eaten' endet 42.54 s | 42.58 s ±0,6 | ok |
+| Harte Wortenden Stimme (Hinweis) | 22: 2.56, 2.81, 4.77, 7.40, 8.25, 9.79, 10.47, 11.38, 19.07, 19.57, 20.07, 25.70 … s | gehörte Stellen mit `dsp.soften_cuts(only=…)` glätten, kein SFX genau darauf | Hinweis |
+<!-- /AUTO -->
+
+## Ehrliche Selbsteinschätzung (keine Note)
+- **Stärkster Moment:** 27,2-28,0 s Katze sitzt schon am Ausgang, Knickohr kommt auf sie zu (nur in Proben nach der Korrektur gesehen, nicht im vollen Bogen); als sicher belegt gilt 02,5-03,3 s Katze kippt auf den Rücken, Pfoten oben, neben dem Tau mit Lücke.
+- **Stärken:** 01,6-03,3 s Hook-Stoß und Katzen-Flop lesbar · 07,7 s Sänfte die Planke hoch (Rangunterschied sichtbar) · 18,4-18,9 s Tau-Makro mit reißenden Fasern, Wicklung hält · 22,9-24,9 s Koch bietet an, Katze lässt Leckerli liegen · 35,1-37,5 s Simon mit Medaille im Nahbild · Welt: aufklappbarer Hold, Hafen, Fluss mit Amethyst und Schild 1949 lesen sich als Miniatur.
+- **Schwächen:** 00,0-01,3 s Figuren und Stoß im Weitwinkel zu klein · 08,5-08,9 s Blau mit Augenbraue nicht im Bild · 09,0-12,6 s Beladen ohne Figur (Koch-Rutscher fehlt) · 14,0-15,5 s Rattenaugen in Handygröße kaum sichtbar · 32,4-34,4 s Simon und Ratte teils hinter der Reling · 36-38 s Köpfe der Crew drehen sich nicht im Bild · 38-43,4 s Auge, Ratte und Kerbe nie in einem Bild, Blau bei 40,7 s angeschnitten · Thumbnails nur aus dem Export (kein Thumbnail-Szenenrender).
+
+## Bekannte technische Schwächen
+- 25,6-28,0 s Climax: erste Fassung zu weit (Katze ein Punkt), Kamera danach geteilt (Regal links / Ausgang rechts); Wirkung des Sprungs nicht frameweise geprüft.
+- camcheck: Geschwindigkeitssprünge an fast allen Schnitten (geplante Cuts in qa_plan eingetragen, aber trotzdem gemeldet), Fokussprünge 01,40 / 15,67 / 16,87 / 18,07 / 39,80 s, 'In/hinter Objekt' im Hold und Fluss: Verdacht, nicht frameweise bestätigt.
+- Ton (mix.wav) von Claude nie angehört; Samples/Synthese (Schnarchen, Quieken, Fassrollen) evtl. künstlich; Loop-Naht und Hold-Aufklappen 12,3-13,0 s unbewertet.
+- Cast: Gummiarme der Träger/des Kochs strecken bis ca. 2x (Reach-Check nicht vollständig sauber).
+- Pick-Render und Sequenzrender wurden nicht systematisch verglichen (P17).
+
+## Zeitstempel problematischer Szenen (automatisch aus QA, Beobachtungen und Kamera-Mathematik)
+<!-- AUTO:probleme -->
+Kamera-Mathematik (Verdacht, frameweise geprüft siehe BEOBACHTUNGEN):
+
+| Kategorie | Frames (Zeit) | Wert | Info |
+|---|---|---|---|
+| Geschwindigkeitssprung | F42-43 (01,40 s-01,43 s) | 329.91 | 330.2->0.3 %/f |
+| Geschwindigkeitssprung | F103-104 (03,43 s-03,47 s) | 128.41 | 0.1->128.5 %/f |
+| Geschwindigkeitssprung | F132-133 (04,40 s-04,43 s) | 478.15 | 478.4->0.2 %/f |
+| Geschwindigkeitssprung | F162-163 (05,40 s-05,43 s) | 306.66 | 0.5->307.2 %/f |
+| Geschwindigkeitssprung | F219-220 (07,30 s-07,33 s) | 84.48 | 84.8->0.3 %/f |
+| Geschwindigkeitssprung | F255-256 (08,50 s-08,53 s) | 384.31 | 0.7->385.0 %/f |
+| Geschwindigkeitssprung | F320-321 (10,67 s-10,70 s) | 76.52 | 76.9->0.4 %/f |
+| Geschwindigkeitssprung | F343-344 (11,43 s-11,47 s) | 132.84 | 0.1->132.9 %/f |
+| Geschwindigkeitssprung | F381-382 (12,70 s-12,73 s) | 258.97 | 0.6->259.6 %/f |
+| Geschwindigkeitssprung | F414-415 (13,80 s-13,83 s) | 181.66 | 1.2->182.8 %/f |
+| Geschwindigkeitssprung | F470-471 (15,67 s-15,70 s) | 237.23 | 237.8->0.5 %/f |
+| Geschwindigkeitssprung | F506-507 (16,87 s-16,90 s) | 161.59 | 162.4->0.8 %/f |
+| Geschwindigkeitssprung | ... 11 weitere Abschnitte | | |
+| Positionssprung | F42-42 (01,40 s-01,40 s) | 9.6414 | m/f |
+| Positionssprung | F103-103 (03,43 s-03,43 s) | 2.2602 | m/f |
+<!-- /AUTO -->
+
+## Ungeprüfte Qualitätsbereiche
+<!-- AUTO:ungeprueft -->
+- V1: V1 Kontaktbogen (Hook 0/0,5/1/2/3 s, A/B/C, kritische Shots) (ungeprüft)
+- V2: V2 Empfehlungstest 2 Karten 160x284, erst ohne Text (ungeprüft)
+- V3: V3 Bewegungsprobe 0-3 s (stumm, dann Ton) (ungeprüft)
+- V4: V4 Bewegungsprobe schwierigster Moment (Anfang/Wendepunkt/Ende, Kontakt-Nachbarframes) (ungeprüft)
+- V5: V5 Material, Fokus, Text an Einzelbildern in Zielauflösung (ungeprüft)
+- K1: K1 Ausgangslage erkennbar? (Motiv, Handlung, Maßstab im kleinen Bild) (ungeprüft)
+- K2: K2 Entsteht bis 3 s eine Frage? (Veränderung Anfang → Ende) (ungeprüft)
+- K3: K3 Erklärung stumm verständlich? (Ursache + Wirkung in zwei vergleichbaren Frames) (ungeprüft)
+- K4: K4 Wohin geht der Blick? (Hauptmotiv klein + Graustufen erkennbar) (ungeprüft)
+- K5: K5 Haben die Figuren Gewicht? (Fuß/Sockel/Kontakt vor + nach Bewegung) (ungeprüft)
+- K6: K6 Material glaubwürdig? (zwei sichtbare Eigenschaften in Bewegung) (ungeprüft)
+- K7: K7 Trägt jede Kamerafahrt etwas bei? (neue Rauminfo oder Reaktion) (ungeprüft)
+- K8: K8 Marke sichtbar? (Handlung, die vom Brett/Miniaturmaßstab abhängt) (ungeprüft)
+- K9: K9 Text und Ton? (im fertigen Clip: Verständlichkeit, Synchronität, Überdeckung) (ungeprüft)
+- F1: F1 Finaler Export: Übergänge (qa/final_transitions.jpg), Länge, Format, FPS, Tonspur (ungeprüft)
+- R1: R1 Hook: erstes Bild stumm neugierig, Handlung ab Frame 1 erkennbar? (Frame 0 + Karte 160x284) (ungeprüft)
+- R2: R2 Story: Situation ändert sich laufend, Ursache → Handlung → Folge → Reaktion sichtbar, wichtige Infos demonstriert? (längste Strecke ohne Veränderung nennen) (ungeprüft)
+- R3: R3 Kamera: jede Fahrt mit Funktion, verschiedene Perspektiven/Größenebenen, Orientierung erhalten, Lesbarkeitshalte? (ungeprüft)
+- R4: R4 Figuren: handeln aktiv, reagieren auf die Umgebung, Emotion in 160x284 erkennbar? (ungeprüft)
+- R5: R5 Welt: Hintergrund lebt, ohne die Handlung zu überlagern; Atmosphäre/Licht stützt die Geschichte? (ungeprüft)
+- R6: R6 Originalität: Moment, der nur mit unserem Diorama geht, eigener Höhepunkt, BLOKY ohne Logo erkennbar (welche Merkmale)? (ungeprüft)
+- R7: R7 Ende: Hook-Versprechen eingelöst, gestaltetes letztes Bild, keine Verlängerung? (ungeprüft)
+- D1: D1 Technische Qualität (T1-T3, K, F) (ungeprüft)
+- D2: D2 Visuelle Qualität (Komposition, Licht, Material) (ungeprüft)
+- D3: D3 Verständlichkeit (stumm verständlich, Bildbeweis je Satz) (ungeprüft)
+- D4: D4 Unterhaltungswert (Handlung statt Faktenreihe, Figuren aktiv [CM-32]) (ungeprüft)
+- D5: D5 Neugier und Spannung (offene Fragen, Swipe-Stellen) (ungeprüft)
+- D6: D6 Emotionale Beteiligung (ungeprüft)
+- D7: D7 Originalität (nur mit unserem Diorama, eigener Höhepunkt) (ungeprüft)
+- T1: T1 Kamera-Mathematik: Geschwindigkeits-/Positions-/Brennweitensprünge, Hänger, Clipping, in/hinter Objekt, Fokus (ungeprüft)
+- T2: T2 Adaptive Prüfbögen gesehen (ruhig 2/s, dynamisch 6-12/s, Aufprall/Verdacht frameweise), Beobachtungen in BEOBACHTUNGEN.md (ungeprüft)
+- T3: T3 Review-Export 720p mit Ton < 30 MB erstellt (ungeprüft)
+- U1: U1 Ton hören: Verständlichkeit, Mischung, Rauschen, Musikwirkung (ungeprüft)
+- U2: U2 Lippen-/Bild-Ton-Synchronität in Echtzeit (ungeprüft)
+- U3: U3 Bewegungsfluss in Echtzeit, Ruckeln zwischen den Abtastbildern (ungeprüft)
+- U4: U4 Wirkung: Humor, Spannung, Emotion beim Zuschauer (ungeprüft)
+- U5: U5 Farbe/Helligkeit auf dem Handy-Display (ungeprüft)
+- U6: U6 Flimmern/Aliasing, das nur in Bewegung auffällt (ungeprüft)
+- P1: P1 Gesichter lesbar: Kopf groß genug, kein Hinterkopf bei Zeilen über die Person, Hut verdeckt keine Brauen (Molasses v4) (ungeprüft)
+- P2: P2 Schilder/Zahlen/Untertitel nie geblurrt, nie bewegungsverwischt (Molasses v5) (ungeprüft)
+- P3: P3 Kein weißer/schwarzer Frame durch Pop mit scale 0 (Ice) (ungeprüft)
+- P4: P4 Kamera fliegt nicht durch Wände/Objekte, kein Near-Clipping (Ice, Pisa) (ungeprüft)
+- P5: P5 Höchstens 3 Objekt-Wipes, keiner deckend auf einem Schlüsselwort (Ice) (ungeprüft)
+- P6: P6 Requisiten auf dem Tisch, Sockel schweben nicht, Kontaktschatten da (Molasses v4, Boston-Vorschau) (ungeprüft)
+- P7: P7 Jede Sinneinheit hat ihr eigenes Bild, kein leeres Makro (Ice) (ungeprüft)
+- P8: P8 Mimik passt zur Zeile (Ice: Grinsen bei "melts away") (ungeprüft)
+- P9: P9 Kein Kamerasprung an Keys, kein Licht-/Schatten-Pop beim Preset-Wechsel (Ice camTrack, Pisa) (ungeprüft)
+- P10: P10 Unschärfe nur gezielt: Fokus auf dem echten Kopf, kein Ganzbild-Blur (Molasses v5, Pisa) (ungeprüft)
+- P11: P11 Musik leise unter der Stimme, kein Rauschen/Raumton (Big Ben, Norm Films) (ungeprüft)
+- P12: P12 Flut/Stoff liest sich nicht als Boden, Schlamm oder senkrechte Wand (Boston) (ungeprüft)
+- P13: P13 Beweis-Shot: erst intaktes Objekt/Gegenstück, dann Veränderung am SELBEN Objekt, dann Reaktion; Beweis ≥ 0,7 s scharf neben dem Gesicht (Copper, CM-26) (ungeprüft)
+- P14: P14 Schilder/Labels über ihre ganze Wortzeit (Anfang/Mitte/Ende per Pick-Render) über der Untertitelzone (≤ 60 % Höhe), nicht verdeckt, nicht angeschnitten (Copper, CM-27) (ungeprüft)
+- P15: P15 Schnittmodelle öffnen deckend im Schnitt, keine halbtransparente Platte; Labels in DOF-Fenstern mit depthWrite (Copper, CM-16/CM-12) (ungeprüft)
+- P16: P16 Pro Satz: sichtbare Änderung, Blickziel und Beleg-Frame in der Tabelle; Schlüsselbilder in Handygröße (180×320) geprüft, bevor Hintergrund modelliert wird (Copper V2) (ungeprüft)
+- P17: P17 Pick-Render einzelner Frames = Sequenzrender (Kamera/Fokus ohne Vorframe-Zustand, CM-29) (ungeprüft)
+- P18: P18 Jede Figurenpointe: Gesicht, auslösende Handlung und Reaktion im selben Bild oder unmittelbar nacheinander lesbar (kein Rücken, kein Requisit vor dem Gesicht) (Dazzle, CM-32) (ungeprüft)
+- P19: P19 Gehaltene Requisiten in Armreichweite; Wortmarken nur aus `K` (unbekannter Schlüssel → Fehler statt NaN-Kamera) (Dazzle, CM-06/CM-17) (ungeprüft)
+<!-- /AUTO -->
+
+## Unterhaltungswert (feste Fragen, bitte immer beantworten; seit Eiffel)
+Bitte zuerst die sieben Dimensionen getrennt einschätzen: technische Qualität · visuelle Qualität · Verständlichkeit ·
+Unterhaltungswert · Neugier und Spannung · emotionale Beteiligung · Originalität. Technik gleicht keinen schwachen
+Unterhaltungswert aus; die wichtigsten Punkte der Verbesserungsliste sollen den Unterhaltungswert betreffen, wenn er schwach ist.
+1. Ist das Video tatsächlich unterhaltsam?
+2. Wo verliert die Geschichte an Spannung (Zeitcode)?
+3. Welche Szenen wirken wie ein Schul-Erklärvideo?
+4. Sind die Figuren aktiv genug?
+5. Welche Handlung würde die Szene interessanter machen?
+6. Was würde einen fremden Zuschauer zum Weiterswipen bringen (Zeitcode)?
+7. Welcher Moment bleibt nach dem Video im Gedächtnis?
+8. Was können wir kreativ besser machen als unsere Referenzen?
+
+## Fragen an ChatGPT (unabhängige kreative Einschätzung)
+1. 00,0-03,3 s: Ist der Hook (Umweg, Stoß, Katzen-Flop) in Handygröße stark genug, oder soll die Kamera näher an die Sockel (Stoß größer) und die Katze früher groß ins Bild?
+2. 25,6-28,0 s: Versteht man den Trick der Katze (Abkürzung über das Regal, wartet am Ausgang) ohne Erklärung? Ist die Teilung in zwei Kameras (Regal links, Ausgang rechts) besser als eine ruhige Totale?
+3. 38,0-43,4 s: Soll das Ende Auge + Knickohr + Kerbe in EINEM Bild zeigen, und wie lange? Ist die Mütze/Loop-Idee nötig oder trägt das Auge allein?
+4. 14,0-19,2 s und 28-34 s: Welche der beiden Strecken (Hold-Ratten, Fluss/Simon) wirkt eher wie ein Schul-Erklärvideo, und welche Figurenhandlung würdest du dort ergänzen?
+5. Thumbnails: Welcher der drei Frames (39,6 s Katze am Kai, 27,6 s Ausgang, 8,0 s Planke) soll zur Thumbnail-Szene werden, oder soll es ein eigener Moment sein (Auge gegen Knickohr)?
