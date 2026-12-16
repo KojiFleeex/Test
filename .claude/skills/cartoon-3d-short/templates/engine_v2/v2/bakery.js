@@ -43,7 +43,7 @@ const combBump = () => canvasTex(256, 256, (c, w, h) => { c.fillStyle = "#808080
 export function woodMat({ color = "#d99945", rep = [2, 1] } = {}) {   // honey, roughness 0.38-0.56 with directional grain (rough map)
   const map = canvasTex(1024, 512, (c, w, h) => { const r = R(11); c.fillStyle = color; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 7; i++) { const y0 = (i * h) / 7; c.fillStyle = `rgba(${90 + r() * 30},${50 + r() * 20},20,${0.06 + r() * 0.08})`; c.fillRect(0, y0, w, h / 7); c.fillStyle = "rgba(60,30,10,0.55)"; c.fillRect(0, y0, w, 2); }
-    for (let k = 0; k < 220; k++) { c.strokeStyle = `rgba(70,36,12,${0.05 + r() * 0.16})`; c.lineWidth = 0.6 + r() * 1.7; c.beginPath(); const y = r() * h; c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + r() * 9 - 4.5, w * 0.6, y + r() * 9 - 4.5, w, y + r() * 7 - 3.5); c.stroke(); } }, { repeat: rep });
+    for (let k = 0; k < 220; k++) { c.strokeStyle = `rgba(70,36,12,${0.04 + r() * 0.09})`; c.lineWidth = 0.6 + r() * 1.7; c.beginPath(); const y = r() * h; c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + r() * 9 - 4.5, w * 0.6, y + r() * 9 - 4.5, w, y + r() * 7 - 3.5); c.stroke(); } }, { repeat: rep });
   const rough = canvasTex(512, 256, (c, w, h) => { const r = R(5); c.fillStyle = "#8c8c8c"; c.fillRect(0, 0, w, h); for (let k = 0; k < 90; k++) { const g = 120 + r() * 90; c.strokeStyle = `rgb(${g},${g},${g})`; c.lineWidth = 1 + r() * 2.5; c.beginPath(); const y = r() * h; c.moveTo(0, y); c.lineTo(w, y + r() * 4 - 2); c.stroke(); } }, { repeat: rep, srgb: false });
   return new THREE.MeshPhysicalMaterial({ map, roughnessMap: rough, roughness: 0.56, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.4 });
 }
@@ -154,7 +154,7 @@ export function buildCounter({ w = 6.2, d = 2.6, h = 0.62 } = {}) {
 export function buildTable({ r = 1.05, h = 0.75 } = {}) {
   const g = new THREE.Group(), wm = woodMat({ rep: [1.4, 1.4] });
   const top = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.08, 72), wm); top.position.y = h - 0.04; g.add(top);
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 72), woodMat({ color: "#c98a3c", rep: [6, 1] })); edge.rotation.x = Math.PI / 2; edge.position.y = h - 0.045; g.add(edge);
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 72), new THREE.MeshStandardMaterial({ color: "#c98a3c", roughness: 0.45 })); edge.rotation.x = Math.PI / 2; edge.position.y = h - 0.045; g.add(edge);
   const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, h - 0.1, 24), new THREE.MeshStandardMaterial({ color: "#164653", roughness: 0.5 })); col.position.y = (h - 0.1) / 2; g.add(col);
   const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.06, 32), new THREE.MeshStandardMaterial({ color: "#164653", roughness: 0.5 })); foot.position.y = 0.03; g.add(foot);
   P.shadowAll(g); g.userData.topY = h; return g;

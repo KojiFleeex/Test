@@ -387,11 +387,12 @@ export class CharV2 {
       const foot = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), lm); foot.scale.set(0.075 + r * 0.6, 0.05, 0.12 + r); foot.castShadow = true; fig.add(foot); return { s, h, foot }; });
     this.arms = [1, -1].map((s) => { const h = new Hose(lm, r, r * 0.9); fig.add(h.mesh); let sl = null;
       if (O.sleeve > 0) { sl = new Hose(gm, r + 0.03, r + 0.026, 8, 12); fig.add(sl.mesh); }
-      const hand = new THREE.Group(); const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), lm); palm.scale.set(r * 1.3, r * 1.1, r * 1.45); hand.add(palm);
-      const th = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 10, 8), lm); th.position.set(-s * r * 1.05, r * 0.5, r * 0.25); hand.add(th);
+      const hm = spec.handColor ? mat(spec.handColor, { roughness: 0.7 }) : lm;   // opt-in light hands (Torte test): off-white with a thin ink hull
+      const hand = new THREE.Group(); const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), hm); if (spec.handColor) inked(palm, 0.18 * r / 0.04 * 0.04); palm.scale.set(r * 1.3, r * 1.1, r * 1.45); hand.add(palm);
+      const th = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 10, 8), hm); th.position.set(-s * r * 1.05, r * 0.5, r * 0.25); hand.add(th);
       palm.castShadow = th.castShadow = true;
       // opt-in fingers (spec.hands = "fingers"): 4 capsules on the palm, spread / curl per frame via C.handPose(side, t) -> { spread 0-1, curl 0-1, face: Vector3 (world point the palm faces) }
-      const fingers = []; if (spec.hands === "fingers") for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.position.set((k - 1.5) * r * 0.62, -r * 0.8, r * 0.05); const seg = new THREE.Mesh(new THREE.CapsuleGeometry(r * 0.3, r * (1.9 + 0.35 * (k === 1 || k === 2 ? 1 : 0)), 4, 8), lm); seg.position.y = -r * 1.25; seg.castShadow = true; f.add(seg); hand.add(f); fingers.push(f); }
+      const fingers = []; if (spec.hands === "fingers") for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.position.set((k - 1.5) * r * 0.62, -r * 0.8, r * 0.05); const seg = new THREE.Mesh(new THREE.CapsuleGeometry(r * 0.3, r * (1.9 + 0.35 * (k === 1 || k === 2 ? 1 : 0)), 4, 8), hm); if (spec.handColor) inked(seg, 0.007); seg.position.y = -r * 1.25; seg.castShadow = true; f.add(seg); hand.add(f); fingers.push(f); }
       fig.add(hand); return { s, h, sl, hand, fingers, th, sh: V(s * this.rAt(H * 0.86) * 0.8, H * 0.88, 0) }; });
     this.handR = r * 1.4;
     this._p = Array.from({ length: 17 }, () => V());

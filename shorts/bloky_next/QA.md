@@ -28,7 +28,7 @@ Bögen (alle selbst geöffnet): `qa/A_180_sheet.jpg`, `qa/B_180_sheet.jpg` (8-Fr
 | Silben | belegt (Technik), ungeprüft (Wirkung) | Mundformen wechseln mit der Tonspur (3,0-4,4 / 4,8-6,3 s); ob es im Takt wirkt, braucht Echtzeit mit Ton |
 | Hand gebunden | belegt | Probe: Abstand Hand–Griffpunkt Mara 0,00-0,04 (0,25 nur beim 3. Nachgreifen 6,5 s); Tobi 0,00 |
 | Hand deckt Augen | belegt | B 5,6-6,1: Handfläche vor den Augen, Finger gespreizt, Pupillen schauen durch |
-| Finger sehen aus wie Finger | Mangel | schwarz wie Arm, im Makro groß; Daumen und Finger lesen sich eher als Krake (B 0,27 ff.) |
+| Finger sehen aus wie Finger | belegt nach Runde 2 | Hände jetzt off-white mit dünner Kontur (`handColor`), Griff am Halm 0,47 s und offene Hand vor den Augen 5,67 s lesen sich klar (`qa/runde2_haende_licht.jpg`); B-Videos noch mit schwarzen Händen |
 | Kleidung nachschwingen | ungeprüft | Schürzenbänder mit 0,11 s Verzögerung gebaut, in keinem Shot sichtbar (hinter dem Körper) |
 | Sockel am Boden | belegt | A 5,0-6,1: beide Sockel stehen auf dem Boden, Tobis Schritt 2,75 s rutscht (Gleiten, kein Schweben) |
 
@@ -47,9 +47,9 @@ Bögen (alle selbst geöffnet): `qa/A_180_sheet.jpg`, `qa/B_180_sheet.jpg` (8-Fr
 | Punkt | Status | Beobachtung |
 |---|---|---|
 | Creme glaubwürdig | belegt | zwei Eigenschaften: Dellenpit mit Rand am Halmfuß (A 0,47 1080 p) und Creme-Kragen am Halmfuß (Ringansicht A/B 6,4-7,7 s) |
-| Holz/Tisch | Mangel | Tischplatte wirkt dunkel gestreift, Kante gebändert (B 6,4 ff. unten) |
+| Holz/Tisch | gebessert (Runde 2), Restmangel gering | Tischplatte wirkt dunkel gestreift, Kante gebändert (B 6,4 ff. unten) |
 | Raum vollständig | belegt (Kulisse) | Wand, Fenster, Regal, Töpfe, Tür, Sack, Rückkonter, Tisch; nur von hinten/links gesehen, Tür und Sack nie im Bild |
-| Sonne durch Fenster | Mangel | Licht warm/kühl nur milde Trennung, Gesichter ohne Kantenlicht (A 0,00) |
+| Sonne durch Fenster | gebessert (Runde 2): Sonne 3,8 → 5,2, Env 0,9; Torte warm modelliert, Schatten klarer | Gesichter weiter ohne eigenes Kantenlicht; Fensterkühl gegen Raumwarm nur angedeutet (Backlog) |
 | Hintergrund-Rauschen/Flimmern | ungeprüft | im Standbild keins; Echtzeit nicht beurteilbar |
 
 ## Ton (nur Technik prüfbar)

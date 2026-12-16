@@ -24,7 +24,7 @@ const DEG = [30, 10, 50, -10, 65, 0];                       // straw slots (deg 
 const T_C = [0.45, 6.46, 6.76, 7.06, 7.36, 7.66];          // contact times (cream touched)
 const T_S = [0, 6.20, 6.50, 6.80, 7.10, 7.40];             // cycle start of straws 1..5 (leaving the bunch)
 
-export const lookAt = () => ({ preset: "golden", over: { relAz: undefined, sunAz: 246, sunEl: 21, sunI: 3.8, sunColor: "#ffc98a", skyTop: "#6f9ed8", skyMid: "#bcd6ee", skyHor: "#fdf0dc", envI: 1.05, hemiI: 0.35, fog: "#f6e6cc", fogDensity: 0.0, godrays: 0, sunDisc: 0, exposure: 1.0,
+export const lookAt = () => ({ preset: "golden", over: { relAz: undefined, sunAz: 246, sunEl: 21, sunI: 5.2, sunColor: "#ffc98a", skyTop: "#6f9ed8", skyMid: "#bcd6ee", skyHor: "#fdf0dc", envI: 0.9, hemiI: 0.3, fog: "#f6e6cc", fogDensity: 0.0, godrays: 0, sunDisc: 0, exposure: 1.0,
   ao: { radius: 0.55, intensity: 3.4 }, bloom: { threshold: 1.0, intensity: 0.25 }, shadowSoft: 8 } });
 
 export async function build({ scene, camera }) {
@@ -42,9 +42,9 @@ export async function build({ scene, camera }) {
   const bag = B.makePipingBag(); scene.add(bag);
   const cup = B.makeCup(); cup.position.set(-0.5, TY, 0.5); scene.add(cup);   // THE END PROP: stands from frame 0
   // ---------------------------------------------------------------- cast
-  const mara = new CharV2({ type: "C", personality: "deadpan", seed: 7, body: { armL: 0.8 }, face: { eyes: "white" }, hands: "fingers",
+  const mara = new CharV2({ type: "C", personality: "deadpan", seed: 7, body: { armL: 0.8 }, face: { eyes: "white" }, hands: "fingers", handColor: "#f6efe0", handColor: "#f6efe0",
     outfit: { style: "shirt", color: "#f3e6cc", sleeve: 0.5, apron: { color: "#164653", edge: "#e0b456" } }, hat: { kind: "beret", color: "#164653" } });
-  const tobi = new CharV2({ type: "A", personality: "nervous", seed: 3, body: { armL: 0.82 }, face: { eyes: "white" }, hands: "fingers",
+  const tobi = new CharV2({ type: "A", personality: "nervous", seed: 3, body: { armL: 0.82 }, face: { eyes: "white" }, hands: "fingers", handColor: "#f6efe0",
     outfit: { style: "shirt", color: "#c53a54", sleeve: 0.45, apron: { color: "#d99945", stain: { x: -0.1, y: 0.28, color: "#fff6e4" } } }, hat: { kind: "beanie", color: "#a82f47" } });
   mara.object.position.set(1.15, 0, 0.25); mara.object.rotation.y = -1.15;
   tobi.object.position.set(-0.95, 0, -0.85); tobi.object.rotation.y = 0.84;
