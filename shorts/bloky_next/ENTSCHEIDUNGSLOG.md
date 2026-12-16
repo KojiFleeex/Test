@@ -2,6 +2,9 @@
 
 Format laut `BLOKY_NEXT_START.md` Punkt 5: erfolgreiche Entscheidung und verworfener Ansatz mit Zeitcode, Grund, Vergleich. Keine Regel aus einem einzelnen Messwert.
 
+## Creator-Entscheidung 2026-12-16
+**Kamera A ist die Grundlage der Detailarbeit** (Creator: „A nehmen“), entgegen meiner technischen Empfehlung B (E-01). Korrektur an A danach: Kamera 0,3-2,3 s weiter zurück (fov 64-68, Tobi bleibt komplett im Bild, vorher Gesicht halb geschnitten, 1,07-2,40 s), Rest unverändert. B bleibt als Vergleich erhalten; B-Ideen zum Übernehmen: Nahe auf Tobi bei 3-5 s ist in A bereits drin, Maras Gegenschuss bei 5,0 s (B) fehlt in A.
+
 ## Erfolgreich
 | ID | Entscheidung | Zeitcode / Beleg | Grund |
 |---|---|---|---|

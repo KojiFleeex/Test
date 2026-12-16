@@ -36,7 +36,7 @@ Bögen (alle selbst geöffnet): `qa/A_180_sheet.jpg`, `qa/B_180_sheet.jpg` (8-Fr
 | Punkt | Status | Beobachtung |
 |---|---|---|
 | A: Wissen/Beziehung ändert sich | belegt | 0-0,8: Fehler und Reaktion im selben Bild (Beziehung); 5,0-6,1: beide Gesichter im Bild; 6,33: Wechsel zur Ringansicht |
-| A: Gesichtslesbarkeit | Mangel | 1,07-2,40: Tobis Gesicht halb vom Torten-/Bildrand geschnitten, Gesicht klein |
+| A: Gesichtslesbarkeit | belegt nach Korrektur (2026-12-16) | vorher 1,07-2,40 s Gesicht halb geschnitten; jetzt Tobi komplett im Bild 0-2,3 s (Schreck 0,8, Sorge 1,33, gekränkt 1,83), Gesicht bei 180 px klein aber lesbar (`qa/A_180_sheet.jpg`) |
 | B: Reihenfolge Fehler → Helfer → Absicht | belegt | Makro 0-0,8 (Fehler), Tobi mittel 0,8-3,0 (Helfer), Tobi Nah 3-5 (Einwand), Mara Nah 5,0-5,5 (Absicht, Blick + Braue), Tobi durch die Finger 5,6-6,3, Ringansicht 6,3-8 |
 | B: Makro-Störung | Mangel | 0,0-0,8: schwarzer Kopfbogen von Maras Mütze ragt oben rechts ins Bild, unruhig |
 | Draufsicht 6,3-8: Köpfe | Mangel (gering) | beide Köpfe am Bildrand als Vordergrund; nicht störend, aber sie verdecken die linke Torte |
@@ -64,4 +64,4 @@ Tür-Lichtstreifen, Tablett-Verdeckung, Becher-Schwappen, Schnittmodell, Rückbl
 X1 (ChatGPT) und X2 (Creator) stehen aus. Kameraentscheidung unten ist meine technische Empfehlung.
 
 ## Entscheidung Kamera
-Siehe `ENTSCHEIDUNGSLOG.md` (E-01).
+Creator hat A gewählt (siehe `ENTSCHEIDUNGSLOG.md`, E-01 bleibt meine technische Empfehlung B). A wurde einmal korrigiert und neu gerendert; Ton und übrige Shots unverändert.
