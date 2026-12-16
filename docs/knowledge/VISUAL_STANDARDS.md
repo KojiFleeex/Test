@@ -102,3 +102,10 @@ Eine Szene kommt hierher, wenn Creator oder ChatGPT sie ausdrücklich gelobt hab
 | eiffel_hook_lupe | `refs/eiffel_hook_lupe.jpg` | eiffel 01,5 s F45 | hook, messinstrument, totale, hud | ChatGPT V2 + Creator-Freigabe: Totale + Lupen-Einsatz, Linie zur Spitze | fov 46, Fokus 67.515 | day sunEl 38 exp 1 | ground 10 %: MeshStandardMaterial #ffffff r0.92 m0 |
 | eiffel_kippen_lupe | `refs/eiffel_kippen_lupe.jpg` | eiffel 30,0 s F900 | messinstrument, kleine-bewegung, schnitt | ChatGPT V2: Kippen stumm lesbar (Neutrallinie + Lupe) | fov 40, Fokus 11.909 | day sunEl 38 exp 1 | lupe 18 %: MeshStandardMaterial #ffffff r0.5 m0 |
 <!-- /AUTO -->
+
+## Nächste Generation (Torte-Test 2026-12-16)
+- **Hochformat-Geometrie [CM-35]:** horizontaler Bildwinkel = 2·atan(tan(fovV/2)·0,5625). Bei fovV 76° nur 47°, bei 40° nur 23°. Zwei Figuren, 2,6 Einheiten auseinander, brauchen Abstand ≥ 4,5. **Staffeln in die Tiefe**, nicht nebeneinander; Enge Einstellungen zeigen eine Figur, die zweite als unscharfen Vordergrund (Maras Kopf in A 0,0-1,3 s).
+- **Materialwerte, die im Torte-Test funktionierten** (`bakery.js`): Creme `MeshPhysical` roughness 0,45 + sheen 0,35 + clearcoat 0,12, Dellenfeld mit Rand und Creme-Kragen am Halmfuß; Holz honig mit Rauigkeitskarte (0,56 Mittel); Papierhalm roughness 0,82 diagonal gestreift; Stoff 0,86 mit Gewebe-Bump 0,35; Perlkranz als InstancedMesh. Vergleich neutral/Licht: `shorts/bloky_next/qa/neutral_vs_licht_B_f14_f26.jpg`.
+- **Gesicht in der Nahaufnahme:** Kopf 40-60 % der Bildhöhe trägt den Einwand (Tobi 3,2-4,5 s). Kamerahöhe auf Augenhöhe der gezeigten Figur, nicht über ihr (sonst sieht man Mütze statt Gesicht: Torte A 2,9 s).
+- **Beleuchtung innen:** `golden` mit `relAz: undefined` (absolute Sonnenrichtung) durch eine echte Fensteröffnung; mild. Gesichter ohne Kantenlicht, Backlog.
+- **Planung per Zahlen:** `probe_torte.cjs` (NDC der Schlüsselpunkte), `probe_reach.cjs`, `probe_gaze.cjs`, `probe_head.cjs` vor dem ersten Bildbogen. Rendern ist billig (240 f 540p = 35 s), Raten ist teurer als Messen.

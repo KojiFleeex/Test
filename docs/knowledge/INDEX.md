@@ -30,6 +30,11 @@ Wissensdateien aus, statt ganze Dateien zu lesen.
 - Mindeststandard bleibt `REGIE_TEMPLATE.md` *Erstdurchgang-Mindeststandard* (gate erzwingt). Material/Kamera aus den Modulen.
 - Eine neue Folge, die extern besser abgenommen wird, ersetzt diesen Abschnitt (alte Referenz streichen, nicht anhäufen).
 
+## Nächste Generation (Stand 2026-12-16): Engine-Entwicklung `shorts/bloky_next/`
+Isolierter Qualitätstest "Die Hochzeitstorte" (8 s, Kamera A/B), **kein Film**. Dazzle V7b ist abgeschlossen. Lesen bei neuer Folge: `shorts/bloky_next/ENGINE_AUDIT.md`
+(was die Engine jetzt kann, Backlog), `ENTSCHEIDUNGSLOG.md` (erfolgreich/verworfen mit Zeitcode), `REFERENZ_EIGENANALYSE.md`, QA.md. Neue Fehler CM-35…39, neue Komponenten
+in COMPONENT_LIBRARY "Nächste Generation". `charv2` + `bakery.js` sind opt-in, Creator-Abnahme steht aus; der Qualitätsmaßstab oben (Dazzle V6b) bleibt bis dahin gültig.
+
 ## Allgemein oder videospezifisch (wohin gehört eine Erkenntnis)
 - **Allgemein** (gilt für jede Folge): `docs/knowledge/*`, `templates/regie/*`, Module in `engine_v2/v2/*.js` (ohne `stories/`), `regie_qa.py`.
 - **Videospezifisch** (nur Beleg/Beispiel, NIE als Regel kopieren): `shorts/<folge>/*` (REGIE, VERBESSERUNG, Analysen),

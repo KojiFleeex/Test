@@ -61,6 +61,7 @@ function inflate(geo, d) { const g = geo.clone(), p = g.attributes.position, n =
 const INKC = "#141012", INK = new THREE.MeshBasicMaterial({ color: INKC, side: THREE.BackSide });
 function inked(mesh, d = 0.014) { const o = new THREE.Mesh(inflate(mesh.geometry, d), INK); o.userData.noShadow = true; mesh.add(o); return o; }
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0, ...o });
+const P_rbox = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 
 /** organic bean head: unit sphere -> superellipsoid (square) -> size -> taper/shear/cheek bulge */
 export function beanGeometry({ w = 0.62, h = 0.66, d = 0.58, square = 0, taper = 0, lean = 0, bulge = 0 } = {}, seg = 48) {
@@ -130,7 +131,7 @@ function ik2(S, T, a, b, pole, E, H) {
 // brow {y (-1..1 raise), rot (+ = inner end down), curve (arch)}; bL / bR per side (viewer left/right).
 // mouth {w (half width @ k=1), smile (-1..1), open (0..1), skew (-1..1, + = viewer-right corner up), teeth (1 upper, 2 clenched),
 //        round (0..1 O-shape), wavy (0..1), tongue (0..1), x (shift)}; head {nod (+ down), tilt}; extras blush, sweat, bags, headSq
-const DE = { eye: { open: 0.92, lid: 0, low: 0.1, curve: 0.3, squeeze: 0, size: 1 }, brow: { y: 0, rot: 0, curve: 0.3 },
+const DE = { eye: { open: 0.92, lid: 0, low: 0.1, curve: 0.3, squeeze: 0, size: 1 }, brow: { y: 0, rot: 0, curve: 0.3, inner: 0, outer: 0 },
   mouth: { w: 0.055, smile: 0.1, open: 0, skew: 0, teeth: 0, round: 0, wavy: 0, tongue: 0, x: 0 }, head: { nod: 0, tilt: 0 } };
 export const EXPRESSIONS = {
   neutral: {},
@@ -190,6 +191,7 @@ class FacePainter {
     this.tex.needsUpdate = true;
   }
   eye(s, E, gx, gy, blink) {
+    if (this.L.eyes === "white") return this.eyeWhite(s, E, gx, gy, blink);
     const c = this.x, L = this.L, k = L.k, cx = s * L.ex + gx * 0.03 * k, cy = L.ey + gy * 0.024 * k;
     const rx = 0.04 * k * E.size, ry = 0.056 * k * E.size * (0.86 + 0.14 * Math.min(E.open, 1.35)), open = E.open * blink;
     c.strokeStyle = c.fillStyle = INKC; c.lineWidth = 0.021 * k;
@@ -202,9 +204,26 @@ class FacePainter {
     if (open < 0.97 || Math.abs(E.lid) > 0.05) { c.lineWidth = 0.022 * k; c.beginPath(); const xa = cx - rx * 1.3, xb = cx + rx * 1.3; c.moveTo(xa, yU + sl * (xa - cx)); c.lineTo(xb, yU + sl * (xb - cx)); c.stroke(); }
     if (E.low > 0.28) { c.lineWidth = 0.012 * k; c.beginPath(); c.moveTo(cx - rx * 1.05, yL - 0.004 * k); c.quadraticCurveTo(cx, yL + E.low * ry * 1.25, cx + rx * 1.05, yL - 0.004 * k); c.stroke(); }
   }
+  /** eyes: "white" (opt-in via spec.face.eyes) - ink-outlined white eye with a moving pupil: the gaze direction stays readable at 180 px.
+   *  Same lid/low/squeeze/curve parameters as the dot eyes; the pupil (not the whole eye) follows the gaze. */
+  eyeWhite(s, E, gx, gy, blink) {
+    const c = this.x, L = this.L, k = L.k, cx = s * L.ex, cy = L.ey, rx = 0.054 * k * E.size, ry = 0.066 * k * E.size * (0.86 + 0.14 * Math.min(E.open, 1.35)), open = E.open * blink;
+    c.strokeStyle = c.fillStyle = INKC; c.lineWidth = 0.021 * k;
+    if (E.squeeze > 0.5) { const sx = -s; c.beginPath(); c.moveTo(cx - sx * rx * 1.25, cy + ry * 0.75); c.lineTo(cx + sx * rx * 0.95, cy); c.lineTo(cx - sx * rx * 1.25, cy - ry * 0.75); c.stroke(); return; }
+    if (open < 0.14) { const cv = blink < 0.6 ? 0.25 : E.curve; c.beginPath(); c.moveTo(cx - rx * 1.2, cy); c.quadraticCurveTo(cx, cy + cv * ry * 1.4, cx + rx * 1.2, cy); c.stroke(); return; }
+    const sl = s * E.lid, yU = cy - ry + 2 * ry * Math.min(open, 1.12), yL = cy - ry + 2 * ry * E.low * 0.5, X0 = cx - rx * 2, X1 = cx + rx * 2;
+    c.save(); c.beginPath(); c.moveTo(X0, yU - sl * rx * 2); c.lineTo(X1, yU + sl * rx * 2); c.lineTo(X1, yL); c.quadraticCurveTo(cx, yL + E.low * ry * 1.1, X0, yL); c.closePath(); c.clip();
+    c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    const pr = 0.026 * k * (E.size > 1.1 ? 0.85 : 1), px = cx + gx * (rx - pr * 0.9) * 0.92, py = cy + gy * (ry - pr * 0.9) * 0.8;   // pupil stays inside the white
+    c.fillStyle = INKC; c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(px - pr * 0.3, py + pr * 0.38, pr * 0.3, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.strokeStyle = INKC; c.lineWidth = 0.016 * k; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.stroke();   // outline (the lid line overdraws the top)
+    c.lineWidth = 0.024 * k; c.beginPath(); const xa = cx - rx * 1.12, xb = cx + rx * 1.12; c.moveTo(xa, yU + sl * (xa - cx)); c.lineTo(xb, yU + sl * (xb - cx)); c.stroke();
+    if (E.low > 0.28) { c.lineWidth = 0.012 * k; c.beginPath(); c.moveTo(cx - rx * 1.0, yL - 0.004 * k); c.quadraticCurveTo(cx, yL + E.low * ry * 1.25, cx + rx * 1.0, yL - 0.004 * k); c.stroke(); }
+  }
   brow(s, B) {   // tapered stroke: thick inner body, thin outer end; inner end = toward the nose
     const c = this.x, L = this.L, k = L.k, bx = s * L.ex * 1.04, by = L.ey + 0.105 * k + B.y * 0.045 * k, len = 0.07 * k, ca = Math.cos(B.rot), sa = Math.sin(B.rot);
-    const ix = bx - s * len * ca, iy = by - sa * len, ox = bx + s * len * ca, oy = by + sa * len, mx = (ix + ox) / 2, my = (iy + oy) / 2 + B.curve * 0.03 * k;
+    const ix = bx - s * len * ca, iy = by - sa * len + (B.inner || 0) * 0.045 * k, ox = bx + s * len * ca, oy = by + sa * len + (B.outer || 0) * 0.045 * k, mx = (ix + ox) / 2, my = (iy + oy) / 2 + B.curve * 0.03 * k;
     const q = (u) => [(1 - u) * (1 - u) * ix + 2 * u * (1 - u) * mx + u * u * ox, (1 - u) * (1 - u) * iy + 2 * u * (1 - u) * my + u * u * oy];
     c.strokeStyle = INKC; c.lineWidth = 0.017 * k; c.beginPath(); c.moveTo(ix, iy); c.quadraticCurveTo(mx, my, ox, oy); c.stroke();
     c.lineWidth = 0.028 * k; c.beginPath(); c.moveTo(ix, iy); for (let i = 1; i <= 6; i++) { const [x, y] = q(i * 0.09); c.lineTo(x, y); } c.stroke();
@@ -338,12 +357,21 @@ export class CharV2 {
     if (spec.tie) { const tie = (this.tie = new THREE.Group()); tie.position.set(0, H * 0.95, this.frontZ(H * 0.95) + 0.01); this.spine.add(tie);
       const tm = mat(spec.tie, { roughness: 0.55 }), knot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), tm); knot.scale.z = 0.6; tie.add(knot);
       const bl = new THREE.Mesh(new THREE.ConeGeometry(0.05, H * 0.45, 4, 1), tm); bl.rotation.set(Math.PI, Math.PI / 4, 0); bl.scale.z = 0.25; bl.position.y = -H * 0.24; bl.position.z = 0.006; tie.add(bl); inked(bl, 0.006); }
+    // ---- apron (opt-in, outfit.apron = { color, bib, tails, stain: {x, y, color} }): skirt panel wrapped over the front, bib, waist tails with their own lag
+    if (O.apron) { const A = O.apron, am = new THREE.MeshStandardMaterial({ color: A.color || "#164653", roughness: 0.86, side: THREE.DoubleSide });
+      const panel = (y0, y1, half, inf) => { const pts = []; for (let i = 0; i <= 8; i++) { const y = lerp(y0, y1, i / 8); pts.push(new THREE.Vector2(radiusAt(prof, y) * inf + 0.003, y)); }
+        const g = new THREE.LatheGeometry(pts, 28, -half, half * 2); const m = new THREE.Mesh(g, am); m.scale.z = zk; this.spine.add(m); return m; };
+      panel(0.02 * H, 0.64 * H, Math.PI * 0.46, 1.03); if (A.bib !== false) panel(0.62 * H, 0.9 * H, Math.PI * 0.2, 1.035);
+      const band2 = new THREE.Mesh(new THREE.TorusGeometry(radiusAt(prof, 0.6 * H) * 1.03, 0.012, 6, 28, Math.PI * 0.92), mat(A.edge || "#e0b456", { roughness: 0.5 })); band2.rotation.set(Math.PI / 2, 0, Math.PI * 0.04); band2.position.y = 0.64 * H; band2.scale.y = zk; this.spine.add(band2);
+      if (A.stain) { const st = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshStandardMaterial({ color: A.stain.color || "#fff0d5", roughness: 0.5 })); const sy = (A.stain.y ?? 0.3) * H; st.scale.set(1.2, 0.9, 0.18);
+        st.position.set((A.stain.x ?? -0.12), sy, this.frontZ(sy) * 1.03 + 0.012); st.rotation.z = 0.5; this.spine.add(st); }
+      if (A.tails !== false) { this.sashes = this.sashes || []; for (const s2 of [-1, 1]) { const g = new THREE.Group(); g.position.set(s2 * 0.1, 0.4 * H, -this.frontZ(0.4 * H) * 1.0); const t = new THREE.Mesh(P_rbox(0.07, 0.3, 0.012, 0.004), am); t.position.y = -0.15; g.add(t); this.spine.add(g); this.sashes.push({ g, s: s2 }); } } }
     // ---- head: neck pivot at the torso top; mesh centre half a head above; drawn face on a front shell; hat
     const HE = T.head, hg = beanGeometry(HE); this.neck = new THREE.Group(); this.neck.position.y = H + T.neck; this.neck.rotation.order = "YXZ"; this.spine.add(this.neck);
     hg.computeBoundingBox(); const bb = hg.boundingBox; this.headMesh = new THREE.Mesh(hg, mat("#f4efe6", { roughness: 0.92 })); this.headMesh.position.y = -bb.min.y - 0.035; this.neck.add(this.headMesh); inked(this.headMesh, 0.02);
     this.headC = this.headMesh.position.y;
     const FW = (bb.max.x - bb.min.x) * 1.06, FH = (bb.max.y - bb.min.y) * 1.06, cx = (bb.max.x + bb.min.x) / 2, cy = (bb.max.y + bb.min.y) / 2, kf = Math.min(HE.w, HE.h) / 0.62;
-    const L = { FW, FH, cx, cy, k: kf * (spec.face?.scale || 1), ex: HE.w * (spec.face?.ex ?? 0.17), ey: HE.h * (spec.face?.ey ?? 0.07), my: -HE.h * (spec.face?.my ?? 0.2) };
+    const L = { FW, FH, cx, cy, k: kf * (spec.face?.scale || 1), eyes: spec.face?.eyes, ex: HE.w * (spec.face?.ex ?? 0.17), ey: HE.h * (spec.face?.ey ?? 0.07), my: -HE.h * (spec.face?.my ?? 0.2) };
     this.painter = new FacePainter(L);
     { const sg = inflate(hg, 0.003), p = sg.attributes.position, uv = new Float32Array(p.count * 2);
       for (let i = 0; i < p.count; i++) { uv[2 * i] = (p.getX(i) - cx) / FW + 0.5; uv[2 * i + 1] = (p.getY(i) - cy) / FH + 0.5; }
@@ -361,7 +389,10 @@ export class CharV2 {
       if (O.sleeve > 0) { sl = new Hose(gm, r + 0.03, r + 0.026, 8, 12); fig.add(sl.mesh); }
       const hand = new THREE.Group(); const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), lm); palm.scale.set(r * 1.3, r * 1.1, r * 1.45); hand.add(palm);
       const th = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 10, 8), lm); th.position.set(-s * r * 1.05, r * 0.5, r * 0.25); hand.add(th);
-      palm.castShadow = th.castShadow = true; fig.add(hand); return { s, h, sl, hand, sh: V(s * this.rAt(H * 0.86) * 0.8, H * 0.88, 0) }; });
+      palm.castShadow = th.castShadow = true;
+      // opt-in fingers (spec.hands = "fingers"): 4 capsules on the palm, spread / curl per frame via C.handPose(side, t) -> { spread 0-1, curl 0-1, face: Vector3 (world point the palm faces) }
+      const fingers = []; if (spec.hands === "fingers") for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.position.set((k - 1.5) * r * 0.62, -r * 0.8, r * 0.05); const seg = new THREE.Mesh(new THREE.CapsuleGeometry(r * 0.3, r * (1.9 + 0.35 * (k === 1 || k === 2 ? 1 : 0)), 4, 8), lm); seg.position.y = -r * 1.25; seg.castShadow = true; f.add(seg); hand.add(f); fingers.push(f); }
+      fig.add(hand); return { s, h, sl, hand, fingers, th, sh: V(s * this.rAt(H * 0.86) * 0.8, H * 0.88, 0) }; });
     this.handR = r * 1.4;
     this._p = Array.from({ length: 17 }, () => V());
   }
@@ -387,6 +418,15 @@ export class CharV2 {
   key(t, pose, o = {}) { this.keys.push({ t: t + (o.react ? this.per.react : 0), pose, dur: 8, ease: "io", over: 0, settle: 5, idle: 1, ...o }); this.keys.sort((a, b) => a.t - b.t); return this; }
   face(t, ex, o = {}) { this.faces.push({ t, ex, dur: 3, over: 0, mods: {}, blink: true, ...o }); this.faces.sort((a, b) => a.t - b.t); return this; }
   /** at: "cam" | "fwd" | "idle" | [yaw, pitch] (rel. body) | Vector3 world | fn(t) -> Vector3;  o = { dur eyes (frames), hdur head (frames), follow } */
+  /** lip sync: list of [t, shape, dur(s)] with shape ah | oh | ee | mm | rest; overrides mouth open/round/width on top of the expression (blend 2 frames) */
+  say(list) { this.visemes = list.map(([t, shape, dur = 0.12]) => ({ t, shape, dur })).sort((a, b) => a.t - b.t); return this; }
+  visemeAt(tq, M) {
+    const L = this.visemes; if (!L || !L.length) return null; let i = -1; for (let j = L.length - 1; j >= 0; j--) if (L[j].t <= tq) { i = j; break; } if (i < 0) return null;
+    const K = L[i]; if (tq > K.t + K.dur + 0.02) return null; const SH = { ah: { open: 0.8, round: 0, w: M.w }, oh: { open: 0.55, round: 1, w: M.w * 0.75 }, ee: { open: 0.24, round: 0, w: M.w * 1.3, smile: 0.35 }, mm: { open: 0, round: 0, w: M.w * 0.85, smile: 0 }, rest: null };
+    const tgt = SH[K.shape]; if (!tgt) return null; const pv = i > 0 ? SH[L[i - 1].shape] : null, u = cl((tq - K.t) / fr(2)); const tail = cl((K.t + K.dur - tq) / 0.03);
+    const o = { ...M }; for (const key of ["open", "round", "w", "smile"]) { if (tgt[key] === undefined) continue; const from = pv && pv[key] !== undefined && tq - L[i - 1].t - L[i - 1].dur < 0.05 ? pv[key] : M[key]; o[key] = lerp(M[key], lerp(from, tgt[key], eOut(u)), tail); }
+    o.teeth = 0; return o;
+  }
   look(t, at, o = {}) { this.gazes.push({ t, at, dur: 2, hdur: 6, ...o }); this.gazes.sort((a, b) => a.t - b.t); return this; }
   /** grab a prop: prop Object3D, half size, attach time; while attached the prop follows the obj channel and hands sit on its sides */
   grab(prop, { half = 0.15, at = 0, release = Infinity } = {}) { this.carry = { prop, half, at, release, rest: prop.position.clone(), restRot: prop.rotation.clone() }; return this; }
@@ -518,10 +558,13 @@ export class CharV2 {
     this.neck.rotation.set(hd[0] + fh.nod - hp * 0.8 + shk * 0.5, hd[2] + hy, hd[1] + fh.tilt);
     this.headMesh.scale.set(1 + F.headSq * 0.5, 1 - F.headSq, 1 + F.headSq * 0.5);
     this.object.updateMatrixWorld(true);
-    const hc = V(0, 0, 0); const E0 = angIn(this.headMesh, hc, pa), E1 = angIn(this.headMesh, hc, pb);
+    const PL = this.painter.L, hc = V(0, PL.cy + PL.ey, 0.1);   // eye line (not the head's origin = its bottom): pitch of the pupils is measured from here
+    const E0 = angIn(this.headMesh, hc, pa), E1 = angIn(this.headMesh, hc, pb);
     let gx = cl(lerp(E0[0], E1[0], ke) / 0.55, -1, 1), gy = cl(lerp(E0[1], E1[1], ke) / 0.45, -1, 1);
     if (F.gaze) { gx = lerp(gx, F.gaze[0], 0.7); gy = lerp(gy, F.gaze[1], 0.7); }
-    this.painter.draw({ eL: F.eL, eR: F.eR, bL: F.bL, bR: F.bR, m: F.m, blush: F.blush, sweat: F.sweat, bags: F.bags }, gx, gy, this.blinkAt(t));
+    this.dbgGaze = [gx, gy, F.gaze ? F.gaze.slice() : null];
+    const vm = this.visemeAt(t, F.m);
+    this.painter.draw({ eL: F.eL, eR: F.eR, bL: F.bL, bR: F.bR, m: vm || F.m, blush: F.blush, sweat: F.sweat, bags: F.bags }, gx, gy, this.blinkAt(t));
     // held prop: follows the obj channel (torso space) while attached
     let objT = null;
     if (this.carry && P.obj.terms.length) { objT = this.resolveVal(P.obj, 1, null).p;
@@ -538,7 +581,13 @@ export class CharV2 {
       Cc.copy(E).multiplyScalar(2).addScaledVector(S, -0.5).addScaledVector(Hh, -0.5);
       for (let i = 0; i <= a.h.n; i++) bez(S, Cc, Hh, i / a.h.n, p[i]); a.h.set(p);
       if (a.sl) { const su = this.outfit.sleeve; for (let i = 0; i <= a.sl.n; i++) bez(S, Cc, Hh, (i / a.sl.n) * su, p[i]); a.sl.set(p); }
-      a.hand.position.copy(Hh); const dir = V().subVectors(Hh, E).normalize(); a.hand.quaternion.setFromUnitVectors(V(0, -1, 0), dir); }
+      a.hand.position.copy(Hh); const dir = V().subVectors(Hh, E).normalize(); a.hand.quaternion.setFromUnitVectors(V(0, -1, 0), dir);
+      const hp = this.handPose ? this.handPose(s > 0 ? "L" : "R", t) : null;
+      if (hp && hp.face) {   // roll the hand about the forearm so the palm (local +z) faces a world point
+        const wp = a.hand.getWorldPosition(V()); const dw = dir.clone().transformDirection(fig.matrixWorld), want = hp.face.clone().sub(wp); want.addScaledVector(dw, -want.dot(dw));
+        if (want.lengthSq() > 1e-8) { want.normalize(); const qW = new THREE.Quaternion(); a.hand.getWorldQuaternion(qW); const z0 = V(0, 0, 1).applyQuaternion(qW), ang = Math.atan2(dw.dot(V().crossVectors(z0, want)), z0.dot(want));
+          const par = new THREE.Quaternion(); fig.getWorldQuaternion(par); const qd = new THREE.Quaternion().setFromAxisAngle(dw.clone().applyQuaternion(par.clone().invert()), ang); a.hand.quaternion.premultiply(qd); } }
+      if (a.fingers.length) { const sp = hp?.spread ?? 0, cu = hp?.curl ?? 0.85; a.fingers.forEach((f, k) => { f.rotation.set(-cu * 1.45, 0, (k - 1.5) * 0.3 * sp * 1.6 * (s > 0 ? 1 : 1)); }); a.th.rotation.z = -s * (0.4 + 0.5 * (1 - cu)); } }
     // legs: hip joints -> knee (pole forward) -> planted ankle
     for (const [li, s] of [[0, 1], [1, -1]]) { const L = this.legs[li]; S.set(s * T.hipW, 0, 0); this.pelvis.localToWorld(S); Tg.copy(feet[li]); fig.localToWorld(Tg);
       const spl = st[5] || 0, pole = V(s * (0.12 + 0.9 * spl), 0.05, 1 - 0.5 * spl).applyQuaternion(this.object.getWorldQuaternion(new THREE.Quaternion()));
@@ -546,6 +595,8 @@ export class CharV2 {
       Cc.copy(E).multiplyScalar(2).addScaledVector(S, -0.5).addScaledVector(Hh, -0.5);
       for (let i = 0; i <= L.h.n; i++) bez(S, Cc, Hh, i / L.h.n, p[i]); L.h.set(p);
       L.foot.position.set(Hh.x, Math.max(FOOT_Y, Hh.y - (ANKLE_Y - FOOT_Y)), Hh.z + 0.035); L.foot.rotation.x = -cl((feet[li].y - ANKLE_Y) * 4, 0, 0.5); }
+    if (this.sashes) { const Pp = this.poseAt(t - 0.11), dn = P.spine[0] - Pp.spine[0], dt = P.spine[1] - Pp.spine[1], dz = P.hip[0] - Pp.hip[0];
+      for (const q2 of this.sashes) q2.g.rotation.set(0.25 + dn * 3 + 0.04 * Math.sin(t * 3 + q2.s + this.seed), 0, q2.s * (0.2 + 0.08 * Math.sin(t * 2.4 + this.seed)) - (dt + dz) * 3); }
     // secondary motion: hat tip / pompom / tie lag behind head + spine (overlapping action)
     if (this.hatTip || this.tie) { const Pp = this.poseAt(t - 0.09), dn = P.head[0] - Pp.head[0] + (P.spine[0] - Pp.spine[0]), dt = P.head[1] - Pp.head[1] + (P.spine[1] - Pp.spine[1]);
       if (this.hatTip) this.hatTip.rotation.set(-dn * 2.2, 0, -dt * 2.2 - 0.15);

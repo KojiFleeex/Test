@@ -74,3 +74,13 @@ Nach jeder Änderung an einem Modul dieser Liste: `regie_qa.py regress` (Referen
 | `short_qa.py`, `motion_profile.py`, `lookcheck.py` | Messhilfen (leere Frames, Bewegung, Belichtung) – keine Abnahme |
 | `shorts/molasses/sfxlib.py` + `sfx_dl/raw/` | Geräusch-Reinigung + Bibliothek (Fallstudie: nur lesen) |
 | `shorts/bigben/captions.py`, `cut_gaps.py` | wortweise Untertitel, Pausen kürzen |
+
+## Nächste Generation (2026-12-16)
+| Komponente | Zweck | API | Status |
+|---|---|---|---|
+| `bakery.js` | Creme/Holz/Papier/Stoff-Material, Torte mit Dellenfeld, Halm + Kragen, Beutel, Becher, Tisch, Raum, `neutralize()` | `creamMat`, `setDents`, `buildCake`, `makeStraw`, `makeCollar`, `makePipingBag`, `makeCup`, `buildTable`, `buildCounter`, `buildRoom`, `neutralize` | Story-Test, Materialien OFFEN: in `materials.js` trennen |
+| `charv2.js` Erweiterungen | `face.eyes:"white"`, Brauen `inner/outer`, `say()` Silben, `hands:"fingers"` + `handPose`, `outfit.apron`, Blick von der Augenlinie | siehe ENGINE_AUDIT | opt-in; Abnahme durch Creator offen |
+| `stories/torte.js` | Beispiel: reine Greifziele per `{w: fn}`, Reaktionsketten, Kameras A/B, Fokus `FOC`, `?cam=A|B`, `?mat=neutral` | | Fallstudie |
+| `stories/gazetest.js` | Blickrichtungstest (Ziel rechts/links/oben/Kamera) | `?eyes=white` | Prüfwerkzeug |
+| `audio/build_audio.py`, `audio/mix_sfx.py` (`shorts/bloky_next/audio`) | Sprecherspuren platzieren, Lippen aus der Tonspur, Ereignis-SFX, ducken | | Vorlage |
+| `probe_torte.cjs`, `probe_reach.cjs`, `probe_gaze.cjs`, `probe_head.cjs` | NDC-Projektion, Greifabstand, Blickwinkel, Augenlinie | `node probe_x.cjs "frames" "story=..."` | Werkzeug (Story-spezifisch via `story.debug`) |

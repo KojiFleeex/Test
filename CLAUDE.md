@@ -82,3 +82,8 @@ Sagt der Nutzer z. B. "erstelle mir ein bloky short" (auch: blocky short, 3D-Car
 
 ## Projekt
 - Inhalt: Kurzvideos (Geschichte/Wissen) als `.mp4`, dazu `content_calendar.md` und `rebrand_strategy.md`.
+
+## BLOKY nächste Generation (seit 2026-12-16)
+Engine-Weiterentwicklung und Qualitätstest: `shorts/bloky_next/` (ENGINE_AUDIT, ENTSCHEIDUNGSLOG, QA, REGIE_TEST_TORTE, REFERENZ_EIGENANALYSE). Figuren `charv2.js` (weiße Augen, Finger, Silben,
+Schürze), Material/Raum `bakery.js`, Prüfwerkzeuge `probe_*.cjs`. Vor einer neuen Folge ENGINE_AUDIT + ENTSCHEIDUNGSLOG lesen. Hochformat: Figuren in die Tiefe staffeln [CM-35].
+

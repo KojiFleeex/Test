@@ -1,0 +1,8 @@
+const { chromium } = require('playwright'); const http=require('http'),fs=require('fs'),path=require('path'); const [,, list, q=""] = process.argv; const types={'.js':'text/javascript','.html':'text/html'};
+const srv=http.createServer((rq,r)=>{const p=path.join(__dirname,decodeURIComponent(rq.url.split('?')[0]));fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
+  const b=await chromium.launch({args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']}); const pg=await b.newPage({viewport:{width:180,height:320}}); pg.on('pageerror',e=>console.log('[err]',e.message));
+  await pg.goto(`http://localhost:${srv.address().port}/_run_t_story.html?w=180&h=320&${q}`); await pg.waitForFunction('window.__ready===true',null,{timeout:300000});
+  for(const f of list.split(',').map(Number)){ const r=await pg.evaluate(async(f)=>{ await window.renderFrame(f); const d=window.__eng.story.debug, m=d.mara, t=d.tobi; const V=m.object.position.constructor;
+    const tgt=t.anchor('head'); const loc=m.headMesh.worldToLocal(tgt.clone()); const ga=m.gazeAt(f/30); const f2=(v)=>[v.x,v.y,v.z].map(x=>+x.toFixed(2));
+    return { tobiHead:f2(tgt), inMaraHeadLocal:f2(loc), gazeK:[typeof ga[0], typeof ga[1], +ga[2].toFixed(2), +ga[3].toFixed(2), +ga[4].toFixed(2)], gx: +(Math.atan2(loc.x,loc.z)).toFixed(2), gy:+(Math.atan2(loc.y,Math.hypot(loc.x,loc.z))).toFixed(2), maraYaw:+m.object.rotation.y.toFixed(2), dbg:JSON.stringify(m.dbgGaze), neck:[m.neck.rotation.x,m.neck.rotation.y,m.neck.rotation.z].map(x=>+x.toFixed(2)) }; }, f); console.log('f'+f, JSON.stringify(r)); }
+  await b.close(); srv.close(); });

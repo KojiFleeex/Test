@@ -81,3 +81,9 @@ VERBESSERUNG.md und camcheck.
 - Neue Technik: <…> (Status in ANIMATION_LIBRARY) · Neue Referenzszene: <id>
 - Offen: <…>
 ```
+
+## Qualitätstest "Die Hochzeitstorte" (2026-12-16, isoliert, **kein Film**)
+- Auftrag `BLOKY_NEXT_START.md`; Ergebnis in `shorts/bloky_next/` (REGIE_TEST_TORTE, ENGINE_AUDIT, QA, ENTSCHEIDUNGSLOG, REFERENZ_EIGENANALYSE). Videos A/B 1080 + Review 720p in `Videos\bloky`.
+- Stärkster Moment: B 0,27-1,33 s (Halm greift, Tobi stoppt, Augen, Mund, Tülle hoch). Technische Entscheidung: Kamera B (E-01).
+- Mängel: schwarze Finger, Tischholz, milde Sonne, Makro-Störung B 0-0,8 (`QA.md`). Ton ungeprüft.
+- Extern offen: X1/X2. Kein Zuschauerdatum.

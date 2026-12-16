@@ -168,3 +168,12 @@ Aus SHORTS_REGIE §4/§8/§9 und offenen Punkten; beim Einsatz Status hier nacht
 - Kamera (Update V2): Objekt-POV, Top-Down, Reveal-Shot, Parallaxe, extremer Größenübergang L1↔L6, Fahrt durch ein geöffnetes Schnittmodell.
 - Übergänge (Update V2): Match on Action, Zoom-Through, gleiche Form/Farbe, fortlaufende Bewegung über den Schnitt (Fall setzt sich fort).
 - Sound: wiedererkennbarer Diorama-Reveal-Klang (Holz + Mechanik), in jeder Folge gleich.
+
+## Nächste Generation (Torte-Test 2026-12-16; Details `shorts/bloky_next/ENGINE_AUDIT.md`)
+- **Blick vor Kopf vor Körper, mit weißen Augen** (`face.eyes:"white"`): Pupille folgt Raumziel (`C.look(t, Vector3|fn)`), Kopf folgt mit `follow`/`hdur`. Beleg: `shorts/bloky_next/qa/blicktest_augen_weiss.jpg`. Halblid (deadpan) verdeckt Pupille bei Blick nach oben, bei Blick-Schlüsselmomenten `open` ≥ 0,7.
+- **Reaktionskette 30 fps ab Kontakt** (Torte 0,47 s): 0-2 f Arbeitshand stoppt (sync-Key), 3 f Pupillen springen (`look` +3 f, `big`), 2 f Gesicht „shocked" mit `over` 0,1, 8 f Körper-Recoil, 11-16 f Tülle hoch (Tropfen bleibt, Nachpendeln), 25-30 f Blick zur zweiten Figur. Ein Test, kein Automatismus.
+- **Silben aus der Tonspur**: `audio/build_audio.py` → `LIPS` (Hüllkurve = Öffnung, Spektralschwerpunkt = Vokal) → `C.say(LIPS.x)`.
+- **Finger** `hands:"fingers"`, `C.handPose = (side,t) => ({spread, curl, face})`; Griff an beliebigem Punkt `hL/hR: { w: () => Vector3 }` (rein, per `NOW.t`), Probe `probe_reach.cjs`.
+- **Figur reagiert erst auf den Blick der anderen** (Mara 4,72 s Blick → Tobi 5,3 s Hand): Reaktion beginnt nach der Ankunft des Blicks, nicht mit dem Wort.
+- **Ein Gegenstand pro Beat statt Dekor**: Becher mit Halm ab Frame 0 (Ende-Requisit), Fleck auf Schürze (Rückblende-Anker).
+- Backlog: Loslassen mit Gegenspannen, Tür-Lichtstreifen, Tablett vor der Linse, Becher-Schwappen, Schnittmodell auf Schiene, Profil-/3/4-Test der Gesichtsebene.
