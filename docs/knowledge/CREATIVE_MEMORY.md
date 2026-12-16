@@ -38,6 +38,8 @@ gesagt oder entschieden hat (mit Datum/Quelle); eigene Vermutungen über seinen 
 | allgemein | Arbeit | Deutsch, kurz; Vorschau 720p (intern 1080 gerendert), Handykopie < 30 MB; Gratis-Werkzeuge vor Credits (Gemini TTS) | Memory |
 | 2026-12-15 | Unterhaltung | **Direktes Creator-Feedback zu Eiffel V3:** technisch deutlich besser, aber **eher langweilig**. Folge: Unterhaltungswert vor Technik (SHORTS_REGIE), Themen- und Zuschauerprüfung vor jeder Animation, Figuren als aktive Schauspieler, Technik gleicht nichts aus | Eiffel |
 
+- **Figurenstimme (2026-12-16):** Figuren sprechen mit **unserer Erzählerstimme** (Bloky Algenib), unterschieden nur durch Betonung. Deshalb braucht **jede Figurenzeile ein Sprecherwort** („…“, he said / she replied …); Lippen nur beim Zitat. Gilt für alle künftigen Skripte (SCRIPT/REGIE und Ton).
+
 ## Besonders erfolgreiche Ideen (vom Creator gelobt oder extern bestätigt)
 | Idee | Folge | Beleg | Wiederverwendbar als |
 |---|---|---|---|

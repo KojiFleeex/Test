@@ -25,13 +25,14 @@ zweiter Satz (Konflikt am Gesicht des Helfers), **Ende aus E2** (Becher mit Halm
 um (Halm = Zerstörung → Halm = Stütze, die er selbst weitergibt). **Becher mit Halm steht deshalb ab dem ersten Auftritt des
 Helfers sichtbar auf dem Tisch**, ein alter Cremeklecks sitzt auf seiner Schürze (Rückblende-Anker, Sek. 20-26).
 
-## 3 · Skript der ersten 8 s (provisorischer englischer Ton, 17 Wörter)
+## 3 · Skript der ersten 8 s (provisorischer englischer Ton)
+**Regel (Creator 2026-12-16):** Figuren sprechen mit der Erzählerstimme, deshalb trägt **jede Figurenzeile ein Sprecherwort** („…“, he said / she replied). Lippen bewegen sich nur beim Zitat, beim Sprecherwort ist der Mund zu.
 
 | Zeit | Sprecher · Absicht · Betonung | Blickziel | Beobachtbare Folge |
 |---|---|---|---|
 | 0.0-3.0 | Narrator · neugierig, kompakt · **straw**, **through** | Mara: auf den Halm. Tobi: auf die Berührungsstelle | Halm drückt Delle, Creme-Ring bleibt hängen; Tobi stoppt die Arbeitshand (3 f), Pupillen springen (3 f), Kiefer sinkt, Tülle hoch, Tropfen bleibt zurück |
-| 3.0-5.0 | Tobi · persönlich beleidigt · **six** | Tobi: Loch; Mara: Halm | Tobi rückt von links nah an die Linse, Tülle noch in der Luft, Tropfen wächst |
-| 5.0-6.3 | Mara · ruhig, beschäftigt · **look** | Mara: kurzer Blick zu Tobi (er reagiert erst auf ihren Blick) | Braue hoch; Tobi deckt die Augen und späht durch die Hand |
+| 3.0-4.6 | Tobi (Erzählerstimme) · „That took me six hours, **he said**.“ · persönlich beleidigt · **six** | Tobi: Loch; Mara: Halm | Tobi rückt von links nah an die Linse, Tülle noch in der Luft, Tropfen wächst |
+| 4.8-6.2 | Mara (Erzählerstimme) · „Then look away, **she replied**.“ · ruhig, beschäftigt · **look** | Mara: kurzer Blick zu Tobi (er reagiert erst auf ihren Blick) | Braue hoch; Tobi deckt die Augen und späht durch die Hand |
 | 6.3-8.0 | Narrator · neugierig · **five more** | Mara: Halm; Tobi: durch die Finger | fünf Setzbewegungen im gleichbleibenden Ausschnitt, letzter Kontakt länger gehalten |
 
 Wörter: 9 + 5 + 2 + 4 = 20 inkl. Füllwörter, ca. 2,5 Wörter/s im Erzähler, Dialog langsamer.
