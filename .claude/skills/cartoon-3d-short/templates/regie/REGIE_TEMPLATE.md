@@ -32,6 +32,19 @@ Regeln: `docs/SHORTS_REGIE.md` (Teil I). Alle Zeiten = Zeit im fertigen Video. J
 - **Ende:** <Antwort auf die Hook-Frage + zusätzliche Erkenntnis, Mittel (Callback, Loop, Größen-Reveal), letztes Bild>
 - **Reveal-Klang:** <Diorama-Signaturklang an welcher Stelle – oder entfällt>
 
+## Spannung (Skript-Regel, Creator 2026-12-17, VOR der Aufnahme; STYLE_BIBLE "Tension rule", gate prüft)
+- **Hook 1**: <absurd wirkende Handlung in einem Satz>
+- **Hook 2**: <Alternative>
+- **Hook 3**: <Alternative>
+- **Gewählter Hook und Grund**: <...>
+- **Handlung**: <was tut die Figur im ersten Bild?>
+- **Warum falsch**: <warum wirkt es absurd / ist das Naheliegende unmöglich?>
+- **Zuschauerfrage**: <welche Frage bleibt offen?>
+- **Hinweis wann**: <Zeitcode + Bild, das einen Hinweis gibt>
+- **Bedrohung vor dem Ziel**: <Zeitcode + was das Ziel erschwert>
+- **Letzte Handlung antwortet**: <letztes Bild, sichtbare Folge, keine Moral>
+- **Mechanismus dieser Folge**: <anders als die letzte Folge; keine erfundene Wendung; Unsicheres als "As the story goes">
+
 ## Zuschauerprüfung (nach Skript und Storyboard, VOR jeder Animation; SHORTS_REGIE "Unterhaltungswert vor Technik", gate prüft)
 - **Themenprüfung:** <Ergebnis der 7 Fragen aus REGIE_BRIEFING Abschnitt 0 in einem Satz; schwächste Antwort und was dagegen getan wird>
 - **Figuren als Schauspieler:** <wer tut was mit welchem Gegenstand, welcher Fehler/Fehlversuch, wer reagiert auf wen – Zeitcodes>

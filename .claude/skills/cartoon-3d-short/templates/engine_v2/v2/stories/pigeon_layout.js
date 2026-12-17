@@ -58,6 +58,7 @@ export const T = {
 };
 // slow motion around the hit: action time g(f) runs at 0.3x for 13 frames, then catches up (monotone, g = f outside)
 export function slowT(f) {
+  if (globalThis.__PIGEON_V3) return f;   // V3: slow motion lives in the shared timewarp (stories/pigeon3.js), one curve for the whole world
   const a = T.hit, b = a + 13, c = b + 18;   // slow motion starts ON the hit frame
   if (f <= a || f >= c) return f;
   if (f < b) return a + 0.3 * (f - a);

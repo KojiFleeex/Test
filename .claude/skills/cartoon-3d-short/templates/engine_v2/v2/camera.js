@@ -229,3 +229,32 @@ export function camTrack(keys, { end = Infinity, arcDeg = 0.12, push: PUSH = 0.0
 }
 /** camera state helper for camTrack keys */
 export const camS = (pos, look, fov = 44, roll = 0) => ({ pos, look, fov, roll });
+
+// ---------------------------------------------------------------- camShots (2026-12-17, Cher Ami V3 root cause [CM-46])
+// camTrack eases EVERY key (inOutSine default) -> multi-key moves stop at each key. camShots keeps shots separate (cuts are
+// exact) and inside a shot runs a Catmull-Rom spline through the keys, POSITION and TARGET each on their own curve
+// (continuous tangents, no stop at inner keys). Optional ease only at the shot ends: {ease: "in"|"out"|"inOut"} per shot.
+// shots: [{ f: firstFrame, keys: [[f, {pos, look, fov, roll}] | [f, (f)=>state], ...], ease? }, ...]  (keys may be functions of f)
+// returns rig(f) with rig.cuts = [first frames of shots 2..n]
+export function camShots(shots, { end = Infinity } = {}) {
+  const S = shots.slice().sort((a, b) => a.f - b.f);
+  const val = (k, f) => (typeof k[1] === "function" ? k[1](f) : k[1]);
+  const cr = (p0, p1, p2, p3, u) => { const u2 = u * u, u3 = u2 * u; return p1.map((_, i) => 0.5 * (2 * p1[i] + (-p0[i] + p2[i]) * u + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * u2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * u3)); };
+  const ez = { in: (t) => t * t, out: (t) => 1 - (1 - t) * (1 - t), inOut: (t) => t * t * (3 - 2 * t) };
+  const rig = (f) => {
+    let si = 0; for (let i = 0; i < S.length; i++) if (f >= S[i].f) si = i;
+    const sh = S[si], K = sh.keys, a = K[0][0], b = K[K.length - 1][0];
+    if (K.length === 1) return { roll: 0, ...val(K[0], f) };
+    let tf = Math.min(b, Math.max(a, f));
+    if (sh.ease && ez[sh.ease]) tf = a + (b - a) * ez[sh.ease]((tf - a) / Math.max(1e-6, b - a));
+    let i = 0; while (i + 2 < K.length && tf >= K[i + 1][0]) i++;
+    const k1 = K[i], k2 = K[i + 1], k0 = K[i - 1] || null, k3 = K[i + 2] || null, u = (tf - k1[0]) / Math.max(1e-6, k2[0] - k1[0]);
+    const A = val(k1, f), B = val(k2, f), P0 = k0 ? val(k0, f) : null, P3 = k3 ? val(k3, f) : null;
+    const ext = (p, q) => p.map((v, j) => 2 * v - q[j]);   // mirrored end point = natural end tangent
+    const pick = (key) => cr(P0 ? P0[key] : ext(A[key], B[key]), A[key], B[key], P3 ? P3[key] : ext(B[key], A[key]), u);
+    const fv = cr([P0 ? P0.fov ?? 40 : 2 * (A.fov ?? 40) - (B.fov ?? 40)], [A.fov ?? 40], [B.fov ?? 40], [P3 ? P3.fov ?? 40 : 2 * (B.fov ?? 40) - (A.fov ?? 40)], u)[0];
+    return { pos: pick("pos"), look: pick("look"), fov: fv, roll: (A.roll ?? 0) + ((B.roll ?? 0) - (A.roll ?? 0)) * u };
+  };
+  rig.cuts = S.slice(1).map((s) => s.f); rig.shots = S;
+  return rig;
+}

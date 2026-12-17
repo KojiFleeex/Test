@@ -25,7 +25,7 @@ Werkzeug: `python .claude/skills/cartoon-3d-short/templates/scripts/regie_qa.py`
 ## Phase 1 · Pre-Production → REGIE_BRIEFING.md (dann ANHALTEN)
 - ZUERST Themenprüfung (Creator-Feedback Eiffel: technisch gut, aber eher langweilig; SHORTS_REGIE "Unterhaltungswert vor Technik"):
   7 Fragen beantworten (REGIE_BRIEFING Abschnitt 0). Schwaches Potenzial → mir 2-3 stärkere Alternativen vorschlagen, nicht produzieren.
-- Fakten mit Quellen und Skript (Hook, Setting, Eskalation, "You see,", Payoff, 55-70 s ≈ 200-260 Wörter bei ~3,7 W/s) nach STYLE_BIBLE (`.claude/skills/cartoon-3d-short/references/`); Behauptungen und
+- Fakten mit Quellen und Skript nach der **Spannungsregel** (STYLE_BIBLE, Creator 2026-12-17: Satz 1 absurde Handlung, Satz 2 warum das Naheliegende unmöglich ist, jeder Beat Hinweis oder Erschwernis, Frage offen bis zur Ankunft, letztes Bild beantwortet die erste Frage; 3 Hooks + 6 Storyboard-Felder in REGIE.md Abschnitt "Spannung" vor der Aufnahme; kein "You see,"-Erklärsatz vor der Auflösung; 40-70 s ≈ 200-260 Wörter bei ~3,7 W/s) nach STYLE_BIBLE (`.claude/skills/cartoon-3d-short/references/`); Behauptungen und
   Größenverhältnisse prüfen, keine erfundene Kausalität. Skript als `shorts/<folge>/SCRIPT.md`, Stimme (`voice.wav`, `words.json`).
 - Stimme (Creator 2026-12-15, ersetzt "Bloky Spark"): **Algenib** wie bei Copper. Erste Wahl Gemini (`free-voice` speak
   `--voice Algenib`, Stil "brisk, upbeat, curious storyteller, quick pace"); ist das Gratis-Kontingent leer, lokaler VoiceStudio-Klon

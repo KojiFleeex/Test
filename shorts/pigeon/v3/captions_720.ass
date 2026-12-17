@@ -1,0 +1,126 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Segoe UI Black,64,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,8,3,2,60,60,301,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.97,W,,0,0,0,,He opened
+Dialogue: 0,0:00:00.97,0:00:01.47,W,,0,0,0,,a basket
+Dialogue: 0,0:00:01.47,0:00:02.07,W,,0,0,0,,of pigeons
+Dialogue: 0,0:00:02.07,0:00:02.33,W,,0,0,0,,because
+Dialogue: 0,0:00:02.33,0:00:02.57,W,,0,0,0,,his
+Dialogue: 0,0:00:02.57,0:00:02.73,W,,0,0,0,,{\c&H004040FF&}own{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.73,0:00:03.00,W,,0,0,0,,army
+Dialogue: 0,0:00:03.00,0:00:03.27,W,,0,0,0,,was
+Dialogue: 0,0:00:03.27,0:00:03.47,W,,0,0,0,,{\c&H004040FF&}shelling{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.47,0:00:04.67,W,,0,0,0,,him.
+Dialogue: 0,0:00:04.67,0:00:05.90,W,,0,0,0,,In 1918,
+Dialogue: 0,0:00:05.90,0:00:06.23,W,,0,0,0,,German
+Dialogue: 0,0:00:06.23,0:00:06.53,W,,0,0,0,,troops
+Dialogue: 0,0:00:06.53,0:00:06.93,W,,0,0,0,,surrounded
+Dialogue: 0,0:00:06.93,0:00:07.23,W,,0,0,0,,hundreds
+Dialogue: 0,0:00:07.23,0:00:07.83,W,,0,0,0,,of Americans
+Dialogue: 0,0:00:07.83,0:00:08.60,W,,0,0,0,,in a
+Dialogue: 0,0:00:08.60,0:00:08.77,W,,0,0,0,,French
+Dialogue: 0,0:00:08.77,0:00:09.87,W,,0,0,0,,forest.
+Dialogue: 0,0:00:09.87,0:00:10.13,W,,0,0,0,,Then
+Dialogue: 0,0:00:10.13,0:00:10.27,W,,0,0,0,,their
+Dialogue: 0,0:00:10.27,0:00:10.43,W,,0,0,0,,{\c&H004040FF&}own{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.43,0:00:10.93,W,,0,0,0,,{\c&H004040FF&}artillery{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.93,0:00:11.47,W,,0,0,0,,started
+Dialogue: 0,0:00:11.47,0:00:11.77,W,,0,0,0,,hitting
+Dialogue: 0,0:00:11.77,0:00:12.03,W,,0,0,0,,them
+Dialogue: 0,0:00:12.03,0:00:13.17,W,,0,0,0,,by mistake.
+Dialogue: 0,0:00:13.17,0:00:13.30,W,,0,0,0,,The
+Dialogue: 0,0:00:13.30,0:00:13.50,W,,0,0,0,,major
+Dialogue: 0,0:00:13.50,0:00:13.73,W,,0,0,0,,had
+Dialogue: 0,0:00:13.73,0:00:14.00,W,,0,0,0,,to tell
+Dialogue: 0,0:00:14.00,0:00:14.20,W,,0,0,0,,the
+Dialogue: 0,0:00:14.20,0:00:14.50,W,,0,0,0,,{\c&H00D8A04A&}gunners{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.50,0:00:14.67,W,,0,0,0,,where
+Dialogue: 0,0:00:14.67,0:00:15.60,W,,0,0,0,,he was.
+Dialogue: 0,0:00:15.60,0:00:15.97,W,,0,0,0,,As the
+Dialogue: 0,0:00:15.97,0:00:16.20,W,,0,0,0,,story
+Dialogue: 0,0:00:16.20,0:00:16.63,W,,0,0,0,,goes,
+Dialogue: 0,0:00:16.63,0:00:16.87,W,,0,0,0,,he had
+Dialogue: 0,0:00:16.87,0:00:17.07,W,,0,0,0,,one
+Dialogue: 0,0:00:17.07,0:00:17.37,W,,0,0,0,,pigeon
+Dialogue: 0,0:00:17.37,0:00:18.03,W,,0,0,0,,left,
+Dialogue: 0,0:00:18.03,0:00:19.23,W,,0,0,0,,{\c&H0040B8E8&}Cher{\c&H00FFFFFF&} {\c&H0040B8E8&}Ami.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.23,0:00:19.83,W,,0,0,0,,He scribbled
+Dialogue: 0,0:00:19.83,0:00:20.00,W,,0,0,0,,down
+Dialogue: 0,0:00:20.00,0:00:20.17,W,,0,0,0,,his
+Dialogue: 0,0:00:20.17,0:00:20.53,W,,0,0,0,,position
+Dialogue: 0,0:00:20.53,0:00:20.73,W,,0,0,0,,and
+Dialogue: 0,0:00:20.73,0:00:21.40,W,,0,0,0,,added,
+Dialogue: 0,0:00:21.40,0:00:21.47,W,,0,0,0,,For
+Dialogue: 0,0:00:21.47,0:00:21.93,W,,0,0,0,,heaven's
+Dialogue: 0,0:00:21.93,0:00:22.23,W,,0,0,0,,sake,
+Dialogue: 0,0:00:22.23,0:00:22.33,W,,0,0,0,,stop
+Dialogue: 0,0:00:22.33,0:00:22.87,W,,0,0,0,,it!
+Dialogue: 0,0:00:22.87,0:00:23.60,W,,0,0,0,,He fastened
+Dialogue: 0,0:00:23.60,0:00:23.77,W,,0,0,0,,the
+Dialogue: 0,0:00:23.77,0:00:23.87,W,,0,0,0,,note
+Dialogue: 0,0:00:23.87,0:00:24.27,W,,0,0,0,,to the
+Dialogue: 0,0:00:24.27,0:00:24.57,W,,0,0,0,,bird's
+Dialogue: 0,0:00:24.57,0:00:24.80,W,,0,0,0,,leg
+Dialogue: 0,0:00:24.80,0:00:25.07,W,,0,0,0,,and
+Dialogue: 0,0:00:25.07,0:00:25.23,W,,0,0,0,,let
+Dialogue: 0,0:00:25.23,0:00:26.67,W,,0,0,0,,go.
+Dialogue: 0,0:00:26.67,0:00:27.33,W,,0,0,0,,{\c&H0040B8E8&}Cher{\c&H00FFFFFF&} {\c&H0040B8E8&}Ami{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.33,0:00:27.53,W,,0,0,0,,was
+Dialogue: 0,0:00:27.53,0:00:27.67,W,,0,0,0,,{\c&H004040FF&}hit{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.67,0:00:28.03,W,,0,0,0,,one
+Dialogue: 0,0:00:28.03,0:00:28.30,W,,0,0,0,,leg
+Dialogue: 0,0:00:28.30,0:00:28.57,W,,0,0,0,,hung
+Dialogue: 0,0:00:28.57,0:00:29.03,W,,0,0,0,,by a
+Dialogue: 0,0:00:29.03,0:00:29.27,W,,0,0,0,,thread,
+Dialogue: 0,0:00:29.27,0:00:29.83,W,,0,0,0,,and
+Dialogue: 0,0:00:29.83,0:00:30.03,W,,0,0,0,,that
+Dialogue: 0,0:00:30.03,0:00:30.20,W,,0,0,0,,was
+Dialogue: 0,0:00:30.20,0:00:30.37,W,,0,0,0,,the
+Dialogue: 0,0:00:30.37,0:00:30.50,W,,0,0,0,,leg
+Dialogue: 0,0:00:30.50,0:00:30.87,W,,0,0,0,,carrying
+Dialogue: 0,0:00:30.87,0:00:31.13,W,,0,0,0,,the
+Dialogue: 0,0:00:31.13,0:00:32.17,W,,0,0,0,,message.
+Dialogue: 0,0:00:32.17,0:00:32.40,W,,0,0,0,,The
+Dialogue: 0,0:00:32.40,0:00:32.67,W,,0,0,0,,bird
+Dialogue: 0,0:00:32.67,0:00:32.93,W,,0,0,0,,kept
+Dialogue: 0,0:00:32.93,0:00:33.93,W,,0,0,0,,flying,
+Dialogue: 0,0:00:33.93,0:00:34.17,W,,0,0,0,,but
+Dialogue: 0,0:00:34.17,0:00:34.43,W,,0,0,0,,how
+Dialogue: 0,0:00:34.43,0:00:34.57,W,,0,0,0,,would
+Dialogue: 0,0:00:34.57,0:00:34.83,W,,0,0,0,,it know
+Dialogue: 0,0:00:34.83,0:00:34.97,W,,0,0,0,,where
+Dialogue: 0,0:00:34.97,0:00:35.90,W,,0,0,0,,to go?
+Dialogue: 0,0:00:35.90,0:00:36.23,W,,0,0,0,,It was
+Dialogue: 0,0:00:36.23,0:00:36.53,W,,0,0,0,,flying
+Dialogue: 0,0:00:36.53,0:00:37.33,W,,0,0,0,,{\c&H00D8A04A&}home,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.33,0:00:37.67,W,,0,0,0,,back
+Dialogue: 0,0:00:37.67,0:00:38.07,W,,0,0,0,,to the
+Dialogue: 0,0:00:38.07,0:00:38.33,W,,0,0,0,,soldiers
+Dialogue: 0,0:00:38.33,0:00:38.53,W,,0,0,0,,who
+Dialogue: 0,0:00:38.53,0:00:38.67,W,,0,0,0,,could
+Dialogue: 0,0:00:38.67,0:00:38.97,W,,0,0,0,,pass
+Dialogue: 0,0:00:38.97,0:00:39.20,W,,0,0,0,,the
+Dialogue: 0,0:00:39.20,0:00:39.57,W,,0,0,0,,major's
+Dialogue: 0,0:00:39.57,0:00:39.83,W,,0,0,0,,message
+Dialogue: 0,0:00:39.83,0:00:40.93,W,,0,0,0,,on.
+Dialogue: 0,0:00:40.93,0:00:41.30,W,,0,0,0,,The
+Dialogue: 0,0:00:41.30,0:00:41.73,W,,0,0,0,,message
+Dialogue: 0,0:00:41.73,0:00:42.17,W,,0,0,0,,reached
+Dialogue: 0,0:00:42.17,0:00:42.37,W,,0,0,0,,the
+Dialogue: 0,0:00:42.37,0:00:42.97,W,,0,0,0,,{\c&H00D8A04A&}gunners,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.97,0:00:43.30,W,,0,0,0,,and
+Dialogue: 0,0:00:43.30,0:00:43.47,W,,0,0,0,,soon
+Dialogue: 0,0:00:43.47,0:00:44.13,W,,0,0,0,,after,
+Dialogue: 0,0:00:44.13,0:00:44.23,W,,0,0,0,,the
+Dialogue: 0,0:00:44.23,0:00:44.47,W,,0,0,0,,guns
+Dialogue: 0,0:00:44.47,0:00:44.83,W,,0,0,0,,fell
+Dialogue: 0,0:00:44.83,0:00:45.57,W,,0,0,0,,silent.

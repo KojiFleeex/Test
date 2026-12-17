@@ -219,8 +219,9 @@ All animation is a pure function of the frame (Remotion renders out of order). S
 1. **Topic + facts** (`SCRIPT.md`, sources on top) - one surprising true story with a physical cause → effect.
    **Title first, How/Why format** (`shorts/TITLES.md`: formula, rules, idea backlog): e.g. "Why Big Ben Runs On
    Pennies". Line 1 of the script states the odd fact from the title; the payoff answers the title's question.
-2. **Script** ~3.7 words/s, 55-70 s: hook paradox → setting → 3-6 escalation beats → "You see," mechanism with an
-   everyday analogy → ironic payoff (see `references/STYLE_BIBLE.md`).
+2. **Script** ~3.7 words/s, 40-70 s: TENSION RULE first (STYLE_BIBLE, creator 2026-12-17): absurd action → why the obvious
+   fix is impossible → every beat a clue or a new obstacle → question open until arrival → last IMAGE answers. 3 hooks + the six
+   storyboard fields in REGIE.md "Spannung" before recording. The older "You see," analogy formula only where it does not break this.
 3. **Voice** (creator 2026-12-15: back to **Algenib** as on Copper; Gemini `free-voice --voice Algenib` first, else the local
    VoiceStudio clone "Bloky Algenib" `86afe9ab` in one pass via `templates/scripts/voicestudio_takes.mjs`, then `atempo` only -
    recipe in LEARNINGS "STIMME SEIT 2026-12-14" + "STIMME 2026-12-15"; "Bloky Spark" `25e9bd14` is dropped)

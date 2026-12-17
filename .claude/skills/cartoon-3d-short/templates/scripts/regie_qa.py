@@ -242,6 +242,19 @@ def cmd_cards(a):
 
 
 # ---------------------------------------------------------------- motion probes
+# [CM-48] colour contract for EVERY encode (probe, review, final mux): RGB frames -> BT.709 limited range, and the stream is TAGGED.
+# Cause of the "paler export" findings: untagged x264 streams were decoded by players with a guessed matrix (BT.601 vs 709 shift,
+# measured V3: mean abs diff 2.3-3.7 -> 1.4-1.8 against the source PNG with this path). -color_* flags alone leave trc/primaries unknown.
+RGB_TO_709 = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+TAG_709 = ["-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv"]
+def color_tags(video):
+    """returns (dict of the four tags, list of missing ones)"""
+    st = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_range,color_space,color_transfer,color_primaries", "-of", "json", video]).stdout)["streams"][0]
+    keys = ["color_range", "color_space", "color_transfer", "color_primaries"]
+    return st, [k for k in keys if st.get(k, "unknown") in ("unknown", "unspecified")]
+
+
 def encode(frames_dir, f0, n, fps, out, audio=None, a_off=0.0):
     pat = "f_%05d.png" if glob.glob(os.path.join(frames_dir, "f_*.png")) else "s_%05d.png"
     cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-start_number", str(f0), "-i", os.path.join(frames_dir, pat)]
@@ -252,7 +265,7 @@ def encode(frames_dir, f0, n, fps, out, audio=None, a_off=0.0):
             cmd += ["-ss", f"{t0:.3f}", "-t", f"{dur:.3f}", "-i", audio]
         else:
             cmd += ["-t", f"{dur + t0:.3f}", "-i", audio]; d = int(-t0 * 1000); af = ["-af", f"adelay={d}|{d},apad", "-t", f"{dur:.3f}"]
-    cmd += ["-frames:v", str(n), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18"]
+    cmd += ["-frames:v", str(n), "-vf", RGB_TO_709, "-c:v", "libx264", "-crf", "18"] + TAG_709
     cmd += (["-c:a", "aac", "-b:a", "160k"] + af + ["-shortest"] if audio else ["-an"]) + [out]
     r = run(cmd)
     if r.returncode or not os.path.exists(out):
@@ -408,6 +421,11 @@ def cmd_final(a):
     R.append(f"| Bildrate | {fps:.3f} | {P['fps']} | {ok(abs(fps - P['fps']) < .01)} |")
     R.append(f"| Länge | {dur:.2f} s | {exp.get('duration_s', '-')} | {ok(not exp.get('duration_s') or abs(dur - exp['duration_s']) <= exp.get('tolerance_s', .5))} |")
     R.append(f"| Tonspur | {', '.join(s['sample_rate'] + ' Hz ' + str(s['channels']) + 'ch' for s in au) or 'KEINE'} | vorhanden | {ok(bool(au))} |")
+    tags, miss = color_tags(a.video)
+    R.append(f"| Farbangaben [CM-48] | {', '.join(f'{k}={tags.get(k, '?')}' for k in ('color_range', 'color_space', 'color_transfer', 'color_primaries'))} | tv/bt709 | {ok(not miss)} |")
+    low = P.get("low_shots", [])
+    good = [x for x in low if all(str(x.get(k, "")).strip() for k in ("id", "t0", "t1", "hoehe", "fov", "vordergrund", "weg", "beleg"))]
+    R.append(f"| Tiefe 0,5x-Shots (BILDREGIE) | {len(good)} belegt von {len(low)} geplant | >= 4 mit Höhe, FOV, Vordergrund, Weg, Beleg | {ok(len(good) >= 4)} |")
     lw = last_word_end(P)
     if lw is not None:
         tail = dur - lw
@@ -450,9 +468,9 @@ def review_export(P, video, out=None, target_mb=25.0, limit_mb=30.0):
     dur = float(json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", video]).stdout)["format"]["duration"])
     for mb in (target_mb, target_mb * .75, target_mb * .55):
         vk = max(600, int(mb * 8 * 1024 / dur - 128))
-        r = run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-preset", "medium",
-                 "-crf", "22", "-maxrate", f"{vk}k", "-bufsize", f"{2 * vk}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-                 "-movflags", "+faststart", out])
+        r = run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", "scale=720:-2:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p",
+                 "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", f"{vk}k", "-bufsize", f"{2 * vk}k"] + TAG_709 +
+                ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out])
         if r.returncode:
             raise SystemExit(f"Review-Export fehlgeschlagen: {r.stderr[:300]}")
         size = os.path.getsize(out) / 2**20
@@ -461,6 +479,21 @@ def review_export(P, video, out=None, target_mb=25.0, limit_mb=30.0):
     for d in [P.get("review_copy_dir")] if P.get("review_copy_dir") else []:
         os.makedirs(d, exist_ok=True); shutil.copy(out, os.path.join(d, os.path.basename(out)))
     return out, size, "neu erstellt"
+
+
+def cmd_mux(a):
+    """SHARED final mux [CM-48]: PNG frames + mix.wav (+ .ass captions burned in) -> tagged BT.709 H.264/AAC. One path for every episode."""
+    pat = "f_%05d.png" if glob.glob(os.path.join(a.frames, "f_*.png")) else "s_%05d.png"
+    vf = RGB_TO_709 if not a.ass else "subtitles='" + a.ass.replace("\\", "/").replace(":", "\\:") + "'," + RGB_TO_709
+    cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(a.fps), "-start_number", str(a.start), "-i", os.path.join(a.frames, pat), "-i", a.audio,
+           "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", str(a.crf)] + TAG_709 + \
+          ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out]
+    r = run(cmd)
+    if r.returncode:
+        raise SystemExit(f"mux fehlgeschlagen: {r.stderr[:400]}")
+    tags, miss = color_tags(a.out)
+    print(a.out, "Farbangaben:", tags, "FEHLEN: " + str(miss) if miss else "vollständig")
+    sys.exit(1 if miss else 0)
 
 
 def cmd_review(a):
@@ -1330,6 +1363,14 @@ def cmd_gate(a):
             m = re.match(r"^- \*\*([^*]+)\*\*:?\s*(.*)", l.strip())
             if m and (not m.group(2).strip() or re.search(r"<[^>]*>|…|\bTODO\b", m.group(2))):
                 bad.append(f"REGIE.md: Erzählbogen '{m.group(1).rstrip(':')}' nicht ausgefüllt (oder 'entfällt: Grund')")
+    if "## Spannung" in R:   # Creator 2026-12-17 (Cher Ami V3): 3 Hooks + 6 Storyboard-Felder vor der Aufnahme
+        sp_ = R.split("## Spannung")[1].split("\n## ")[0]
+        for l in sp_.splitlines():
+            m = re.match(r"^- \*\*([^*]+)\*\*:?\s*(.*)", l.strip())
+            if m and (not m.group(2).strip() or re.search(r"<[^>]*>|…|\bTODO\b", m.group(2))):
+                bad.append(f"REGIE.md: Spannung '{m.group(1).rstrip(':')}' nicht ausgefüllt")
+    elif os.path.getmtime(os.path.join(E, "REGIE.md")) > 1797465600:   # REGIE.md neuer als 2026-12-17: Abschnitt Pflicht
+        bad.append("REGIE.md: Abschnitt '## Spannung' fehlt (3 Hooks + 6 Storyboard-Felder, REGIE_TEMPLATE)")
     if "## Zuschauerprüfung" in R:   # seit Creator-Feedback Eiffel (Unterhaltungswert vor Technik), REGIE_TEMPLATE
         zp = R.split("## Zuschauerprüfung")[1].split("\n## ")[0]
         for l in zp.splitlines():
@@ -1504,6 +1545,8 @@ if __name__ == "__main__":
     s.add_argument("--label-a", default="vorher"); s.add_argument("--label-b", default="nachher"); s.set_defaults(fn=cmd_compare)
     s = sp.add_parser("final"); s.add_argument("plan"); s.add_argument("video"); s.set_defaults(fn=cmd_final)
     s = sp.add_parser("review"); s.add_argument("plan"); s.add_argument("video"); s.add_argument("--out"); s.set_defaults(fn=cmd_review)
+    s = sp.add_parser("mux", help="frames + audio (+ ass) -> tagged BT.709 mp4 [CM-48]"); s.add_argument("frames"); s.add_argument("audio"); s.add_argument("out")
+    s.add_argument("--ass"); s.add_argument("--fps", type=int, default=30); s.add_argument("--start", type=int, default=0); s.add_argument("--crf", type=int, default=17); s.set_defaults(fn=cmd_mux)
     s = sp.add_parser("camcheck"); s.add_argument("plan"); s.add_argument("--fresh", action="store_true"); s.add_argument("--video"); s.set_defaults(fn=cmd_camcheck)
     s = sp.add_parser("dense"); s.add_argument("plan"); s.add_argument("video"); s.add_argument("--fresh", action="store_true"); s.set_defaults(fn=cmd_dense)
     s = sp.add_parser("check"); s.add_argument("plan"); s.add_argument("video"); s.add_argument("--fresh", action="store_true"); s.set_defaults(fn=cmd_check)

@@ -378,13 +378,14 @@ function faceLayer(fx = {}, ov = null, base) {
   return o; }
 const mixEmo = (A, B, k) => { const o = {}; for (const key of ["leanF", "lean", "nod", "tilt"]) o[key] = (A[key] || 0) + ((B[key] || 0) - (A[key] || 0)) * k; return o; };
 
+const FACE_BODY = new Set(["arms", "armsK", "legs", "lean", "leanF", "twist", "bodyY"]);   // everything else (face + head turn/nod/tilt) is locked to the frame centre [CM-51]
 export class StickPuppet {
   constructor(spec = {}) {
     this.spec = spec; this.seed = spec.seed || 1;
     const accent = spec.outfit?.color || spec.accent || "#d8432f";
     this.inner = stick({ accent, hat: HAT[spec.hat?.kind] || null, seed: this.seed, baseCol: BASES[this.seed % BASES.length], eyeStyle: spec.eyeStyle || "ring", base: spec.base !== false, paint: spec.paint || null });
     this.object = new THREE.Group(); this.object.add(this.inner);
-    this.k0 = (spec.height || 1.7) / 2.15; this.inner.scale.setScalar(this.k0);
+    this.k0 = (spec.height || 1.7) / 2.15; this.wx = spec.width || 1; this.inner.scale.set(this.k0 * this.wx, this.k0, this.k0 * this.wx);   // width: silhouette per role (V3 [CM-47])
     this.camYaw = 0; this.camPitch = 0;
   }
   update(cam) { const d = new THREE.Vector3(); cam.getWorldPosition(d); this.object.getWorldPosition(this._w || (this._w = V()));
@@ -499,11 +500,16 @@ export class StickPuppet {
       : act === "shock" ? [[0, 0, 0.32], [0, 0, 0.32]] : act === "cheer" || act === "tada" ? [[0, 0, 0.26], [0, 0, 0.26]] : act === "think" || act === "scratch" ? [[0.1, -0.05, 0.08], [-0.05, 0.12, 0.2]]
       : (() => { const w = w8, k = 0.7 * lifeRaw; return [[0.05 * k * Math.max(0, w), 0.3 * k * Math.max(0, w), 0.16 + 0.04 * w], [0.05 * k * Math.max(0, -w), 0.3 * k * Math.max(0, -w), 0.16 - 0.04 * w]]; })();
     const sweatOn = ex.sweat || fx.sweat;
-    this.inner.userData.set(t, { arms, armsK, mouth, browLR, eyes, ...ex, legs, headYaw, pupil, lid: eyes === "half" ? lid || 0.5 : lid, lidTilt, squint,
+    const P = { arms, armsK, mouth, browLR, eyes, ...ex, legs, headYaw, pupil, lid: eyes === "half" ? lid || 0.5 : lid, lidTilt, squint,
       nod, tilt, browPop: popOn && popU < 0.5 ? 1 : 0, lean, leanF, twist, headTwist, bodyY, blinkY: squint ? 1 : blinkY,
       eyeS: (B.eyeS || 1) * (1 + 0.15 * pop), mouthS: (B.mouthS || 1) * (mouth === "oh" && popOn ? 1 + 0.25 * pop : 1),
       headSq, nose: s.nose, noseK: s.noseK, talkShape, sweat: sweatOn, sweatAge: fu, lidBlink: !!this.spec.lidBlink,
-      ...faceLayer(fx, s.face, { pupil, browLR, nod }) });
+      ...faceLayer(fx, s.face, { pupil, browLR, nod }) };
+    // [CM-51] temporal shutter: discrete face states (expression switch, blink, lip-sync step) are drawn as seen at the FRAME CENTRE.
+    // Sub-samples straddling a face switch otherwise blend two faces into a double image (V3 18.8 s). Engine sets __FACE_LOCK.
+    if (globalThis.__FACE_LOCK && this._face) { for (const k in P) if (!FACE_BODY.has(k)) delete P[k]; for (const k in this._face) if (!FACE_BODY.has(k)) P[k] = this._face[k]; }
+    else if (!globalThis.__FACE_LOCK) this._face = P;
+    this.inner.userData.set(t, P);
     // ---------------- game-piece locomotion + squash/stretch (all closed form)
     const hasBase = this.inner.userData.hasBase;
     this.inner.userData.base.visible = hasBase && !sit; this.inner.userData.shadow.visible = !hasBase && !sit;
@@ -520,7 +526,7 @@ export class StickPuppet {
     if (act === "cheer") { const h = Math.max(0, Math.sin((t - aS) * 9 + sd)); this.inner.position.y = h * 0.3; sq += h > 0.1 ? 0.1 * h : -0.12; }
     if (act === "tada" || act === "clap") this.inner.position.y = 0.08 * Math.max(0, Math.sin(since * 8));
     if (B.hop) this.inner.position.y += B.hop * Math.max(0, Math.sin(t * 7 + sd));
-    this.inner.scale.set(this.k0 * (1 - sq * 0.55), this.k0 * (1 + sq), this.k0 * (1 - sq * 0.55));
+    this.inner.scale.set(this.k0 * this.wx * (1 - sq * 0.55), this.k0 * (1 + sq), this.k0 * this.wx * (1 - sq * 0.55));
   }
   anchor(which = "handA", out = V()) { this.object.updateMatrixWorld(true); const U = this.inner.userData;
     if (which === "head") return U.head.getWorldPosition(out); if (which === "footA" || which === "footB") return U.feet[which === "footB" ? 0 : 1].getWorldPosition(out);

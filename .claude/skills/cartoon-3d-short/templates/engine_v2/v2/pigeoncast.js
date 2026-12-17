@@ -111,18 +111,42 @@ function dress(p, L) {
   if (L.hat === "brodie") c.hat = brodieHat(head, L.hatCol || OLIVE_D); else if (L.hat) c.hat = addHat(head, L.hat, L.hatCol || "#f2f0ea", L.band);
   if (L.collar) U.scarf[0].material = M(L.collar, 0.7);
   if (L.base) U.base.children[0].material = M(L.base, 0.3, 0.05);
+  if (L.apron) c.apron = lathe(body, LATHE.apron, M(L.apron, 0.85, 0, { side: THREE.DoubleSide }), { phi: 1.2, ink: 1.06 });
+  const kit = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, par = body) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; par.add(m); const i = new THREE.Mesh(geo, INKM); i.scale.setScalar(1.12); m.add(i); return m; };
+  for (const k of L.kit || []) {
+    if (k === "mapcase") { kit(PR.rbox(0.2, 0.24, 0.06, 0.02), M("#6b4a2a", 0.6), 0.2, 0.98, 0.1, 0, 0.3, 0); kit(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 5), M("#4a3220", 0.7), 0.0, 1.3, 0.15, 0, 0, 0.75); }
+    if (k === "binoculars") for (const s of [-1, 1]) kit(new THREE.CylinderGeometry(0.035, 0.04, 0.12, 10), M("#2a2a26", 0.4, 0.3), s * 0.045, 1.36, 0.19, Math.PI / 2);
+    if (k === "rifle") { kit(PR.rbox(0.05, 1.25, 0.07, 0.02), M("#5a3e26", 0.6), 0.02, 1.25, -0.22, 0, 0, 0.55); }
+    if (k === "bedroll") kit(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 12), M("#8a7a5a", 0.85), 0, 1.58, -0.17, 0, 0, Math.PI / 2);
+    if (k === "reel") kit(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 14), M("#3a3a30", 0.6, 0.2), -0.2, 1.05, 0.02, 0, 0, Math.PI / 2);
+    if (k === "twigs" && c.hat) for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09, 0), M(["#5d7a32", "#6f8a3a", "#a8952e", "#5d7a32"][i], 0.8, 0, { flatShading: true })); l.position.set((i - 1.5) * 0.14, 0.62 + 0.04 * (i % 2), -0.05 + 0.06 * (i % 3)); c.hat.g.add(l); }
+  }
   PR.shadowAll(p.inner); return p;
 }
+// V3 [CM-47]: every role gets its OWN silhouette (height, width, headgear, kit), not only an accent colour. Check: phone-size
+// greyscale card, all five recognisable by outline (Cher Ami V3 cast sheet).
 const LOOKS = {
-  major:       { accent: "#c9a23a", coat: OLIVE, coatKind: "jacket", sleeves: [OLIVE, 4], hat: "brodie", base: "#4a4036", seed: 11, height: 2.5 },
-  funker:      { accent: "#2a5aa8", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 3, height: 2.35 },
-  spaeher:     { accent: "#4f8a4a", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 7, height: 2.3 },
-  retter:      { accent: "#b83a32", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 5, height: 2.45 },
-  gestuerzter: { accent: "#d8a82a", coat: OLIVE, sleeves: [OLIVE, 3], hat: null, base: "#6a5a40", seed: 9, height: 2.4 },
-  bediener:    { accent: "#e06a2a", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 13, height: 2.4 },
-  wart:        { accent: "#8a5aa8", coat: "#8a7a52", coatKind: "jacket", sleeves: ["#8a7a52", 4], hat: "cap", hatCol: "#6b6b3a", band: "#3a3a22", base: "#7a5a3a", seed: 15, height: 2.4 },
+  major:       { accent: "#c9a23a", coat: OLIVE, coatKind: "jacket", sleeves: [OLIVE, 4], hat: "brodie", base: "#4a4036", seed: 11, height: 2.7, width: 0.9, kit: ["mapcase", "binoculars"] },
+  funker:      { accent: "#2a5aa8", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 3, height: 2.35, width: 1.0, kit: ["reel"] },
+  spaeher:     { accent: "#4f8a4a", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 7, height: 2.15, width: 0.95, kit: ["rifle", "twigs"] },
+  retter:      { accent: "#b83a32", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 5, height: 2.45, width: 1.2, kit: ["bedroll"] },
+  gestuerzter: { accent: "#d8a82a", coat: OLIVE, sleeves: [OLIVE, 3], hat: null, base: "#6a5a40", seed: 9, height: 2.05, width: 0.88, kit: [] },
+  bediener:    { accent: "#e06a2a", coat: OLIVE, sleeves: [OLIVE, 3], hat: "brodie", base: "#6a5a40", seed: 13, height: 2.4, width: 1.05, kit: [] },
+  wart:        { accent: "#8a5aa8", coat: "#8a7a52", coatKind: "jacket", sleeves: ["#8a7a52", 4], hat: "cap", hatCol: "#6b6b3a", band: "#3a3a22", base: "#7a5a3a", seed: 15, height: 2.4, width: 1.1, apron: "#d9cfb6", kit: [] },
+  offizier:    { accent: "#3a6a8a", coat: OLIVE, coatKind: "jacket", sleeves: [OLIVE, 4], hat: "brodie", base: "#4a4036", seed: 17, height: 2.55, width: 1.0, kit: ["binoculars"] },
 };
 const HUMANS = Object.keys(LOOKS);
+// V2 looks (Cher Ami V2, commit d76950f), kept ONLY for the cast comparison sheet (stories/pigeon_castsheet.js)
+const LOOKS_V2 = {
+  major: { ...LOOKS.major, height: 2.5, width: 1, kit: [] }, funker: { ...LOOKS.funker, width: 1, kit: [] }, spaeher: { ...LOOKS.spaeher, height: 2.3, width: 1, kit: [] },
+  retter: { ...LOOKS.retter, width: 1, kit: [] }, gestuerzter: { ...LOOKS.gestuerzter, height: 2.4, width: 1, kit: [] }, bediener: { ...LOOKS.bediener, width: 1, kit: [] },
+  wart: { ...LOOKS.wart, width: 1, kit: [], apron: null } };
+/** cast sheet helper: one dressed puppet per role, `v2` = the old look (IDs = role + seed) */
+export function makeCastMember(scene, name, v2 = false) {
+  const L = (v2 ? LOOKS_V2 : LOOKS)[name]; if (!L) return null;
+  const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height, width: L.width, lidBlink: true, paint: { rough: 0.7 } });
+  p.name = name; p.object.rotation.order = "YXZ"; dress(p, L); scene.add(p.object); p.look = L; return p;
+}
 
 // ================================================================ the pigeon (low-poly, realistic proportions, big eye with glint)
 const IRID = () => new THREE.MeshPhysicalMaterial({ color: "#2f7470", roughness: 0.35, metalness: 0.1, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [250, 650], sheen: 0.7, sheenColor: new THREE.Color("#9a4aa8") });
@@ -164,9 +188,13 @@ export function makePigeon({ body = "#8c939c", head = "#7f868f", wing = "#9ba2ab
     add(lg, PR.rbox(0.012, 0.01, 0.035, 0.004), red, 0, -0.082, -0.02);
     return lg; });
   const capM = new THREE.MeshPhysicalMaterial({ color: "#e8b84a", metalness: 0.85, roughness: 0.2, clearcoat: 0.6, emissive: new THREE.Color("#5a3a08"), emissiveIntensity: 0.9 });
-  const capG = new THREE.Group(); capG.position.set(-0.028, -0.05, 0); capG.scale.setScalar(1.5); legs[0].add(capG);   // V2: 1.5x, readable at phone size
-  add(capG, new THREE.CylinderGeometry(0.018, 0.018, 0.064, 14), capM, 0, 0, 0, 1, 1, 1, 1.12);
-  const capLid = add(capG, new THREE.CylinderGeometry(0.02, 0.02, 0.012, 14), capM, 0, 0.036, 0);
+  // V3 (review: capsule was nearly as thick as the leg was long): slim tube, strapped to the SIDE of the leg with a dark band,
+  // knee joint visible above it, leg 1.6x longer -> leg and capsule read as two parts when the leg hangs
+  for (const lg of legs) { lg.children[0].scale.y = 1.6; lg.children[0].position.y = -0.064; lg.children.slice(1).forEach((t) => (t.position.y -= 0.048)); add(lg, S(0.017, 10, 8), red, 0, 0, 0); }
+  const capG = new THREE.Group(); capG.position.set(-0.024, -0.075, 0.004); capG.scale.setScalar(1.15); legs[0].add(capG);
+  add(capG, new THREE.CylinderGeometry(0.0125, 0.0125, 0.06, 14), capM, 0, 0, 0, 1, 1, 1, 1.14);
+  const capLid = add(capG, new THREE.CylinderGeometry(0.014, 0.014, 0.01, 14), capM, 0, 0.034, 0);
+  { const strap = add(legs[0], new THREE.TorusGeometry(0.016, 0.004, 6, 14), M("#3a2a1c", 0.7), -0.008, -0.075, 0.002); strap.rotation.x = Math.PI / 2; strap.scale.set(1.5, 1, 1); }
   capG.visible = false;
   const bandM = M("#f4f1ea", 0.92), band = new THREE.Group(); torso.add(band);
   { const b1 = add(band, new THREE.TorusGeometry(0.118, 0.026, 8, 22), bandM, 0, -0.01, 0.04, 1.06, 1, 1); void b1; const b2 = add(legs[0], new THREE.CylinderGeometry(0.02, 0.02, 0.05, 10), bandM, 0, -0.035, 0); band.userData.leg = b2; }
@@ -219,7 +247,9 @@ function makeBasket(scene) {
 }
 
 // ================================================================ paper with the note (canvas, characters revealed over time)
-const NOTE = ["Our artillery is dropping", "a barrage directly on us.", "For heaven's sake,", "stop it."];
+let NOTE = ["Our artillery is dropping", "a barrage directly on us.", "For heaven's sake,", "stop it."];
+/** V3: the note shows the POSITION first (historical text, SCRIPT.md sources): call before makePigeonCast */
+export function setNote(lines) { NOTE = lines; }
 function makePaper(scene) {
   const c = document.createElement("canvas"); c.width = 640; c.height = 480; const x = c.getContext("2d"), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   let last = -1;
@@ -240,14 +270,15 @@ function makePaper(scene) {
 export function makePigeonCast(scene, W = {}) {
   const A = W.anchors || {};
   const P = {};
-  for (const n of HUMANS) { const L = LOOKS[n]; const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height, lidBlink: true, paint: { rough: 0.7 } }); p.name = n; p.object.rotation.order = "YXZ"; dress(p, L); P[n] = p; scene.add(p.object); }
+  for (const n of HUMANS) { const L = LOOKS[n]; const p = new StickPuppet({ seed: L.seed, accent: L.accent, height: L.height, width: L.width, lidBlink: true, paint: { rough: 0.7 } }); p.name = n; p.object.rotation.order = "YXZ"; dress(p, L); P[n] = p; scene.add(p.object); }
+  P.offizier.object.visible = false;   // V3 only (battery officer), placed by stories/pigeon3.js
   const cher = makePigeon({ scale: 1.15 }); scene.add(cher.root); P.cher = cher;
   const FLOCK = [["#7c838c", "#6f767f"], ["#a6abb2", "#9aa0a7"], ["#5c6168", "#50555c"], ["#8c8070", "#7d7264"], ["#b8bcc2", "#adb1b7"], ["#6e757d", "#646b73"], ["#96887a", "#8a7c6e"]]
     .map(([b, h]) => { const q = makePigeon({ body: b, head: h, wing: b, scale: 1.05 }); scene.add(q.root); return q; });
   const basket = makeBasket(scene), paper = makePaper(scene);
   // props: the dented helmet (gag), pencil, rifle (helmet test), note for the keeper, leaf, three lost feathers, shaking leaves at the branch, shadow decal, log
   const helmGeo = BRODIE(); { const p = helmGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = p.getY(i); if (x > 0.12 && z > 0.02 && y > 0.06) p.setY(i, y - 0.05 * Math.min(1, (x - 0.12) / 0.1)); } helmGeo.computeVertexNormals(); }
-  const helmet = new THREE.Mesh(helmGeo, M(OLIVE_D, 0.55, 0.15)); helmet.scale.setScalar(1.22 * (LOOKS.gestuerzter.height / 2.15)); helmet.castShadow = true; { const i = new THREE.Mesh(helmGeo, INKM); i.scale.setScalar(1.05); helmet.add(i); } scene.add(helmet);
+  const helmet = new THREE.Mesh(helmGeo, M(OLIVE_D, 0.55, 0.15)); helmet.scale.setScalar(1.22 * 1.18 * (LOOKS.gestuerzter.height / 2.15)); helmet.castShadow = true; { const i = new THREE.Mesh(helmGeo, INKM); i.scale.setScalar(1.05); helmet.add(i); } scene.add(helmet);
   const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 6), M("#c99a4a", 0.6)); pencil.castShadow = true; scene.add(pencil);
   { const tipm = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.06, 6), M("#3a2f28", 0.6)); tipm.position.y = -0.24; tipm.rotation.x = Math.PI; pencil.add(tipm); }
   const rifle = new THREE.Group(); { const st = new THREE.Mesh(PR.rbox(0.09, 1.6, 0.12, 0.03), M("#5a3e26", 0.6)); st.position.y = 0.2; rifle.add(st); const br = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 8), M("#2c2c30", 0.4, 0.6)); br.position.y = 1.3; rifle.add(br); PR.shadowAll(rifle); } scene.add(rifle);
@@ -402,7 +433,7 @@ export function makePigeonCast(scene, W = {}) {
       else { o.pos = at(30.6, 24.4); o.heading = hdgTo(o.pos, [33.4, 0, 26.9]); o.reach = [{ hand: "handA", target: [30.95, gy(30.6, 24.4) + 1.42, 24.75], k: 1, pole: [0.5, -0.7, -0.4] }]; o.look = f < T.tilt2 - 10 ? birdNow(f) : null; o.emo = "content"; o.fc = 0.5; o.faces = [[(T.tilt2 - 10) / 30, "happy"]]; }
       put(P.wart, f, o, cam); }
     // ---------------- helmet gag
-    { const hd0 = P.gestuerzter.inner.userData.head; hd0.updateWorldMatrix(true, false); helmet.scale.setScalar(1.22 * hd0.getWorldScale(V()).x); const hp = helmetPos(f), hq = helmetRot(f); helmet.position.set(hp[0], hp[1], hp[2]); helmet.rotation.set(hq[0], hq[1], hq[2]); helmet.visible = true;
+    { const hd0 = P.gestuerzter.inner.userData.head; hd0.updateWorldMatrix(true, false); helmet.scale.setScalar(1.22 * 1.18 * hd0.getWorldScale(V()).x); const hp = helmetPos(f), hq = helmetRot(f); helmet.position.set(hp[0], hp[1], hp[2]); helmet.rotation.set(hq[0], hq[1], hq[2]); helmet.visible = true;
       if (f < T.helmetOff || (f >= 382 && f < T.helmetUp - 12) || f >= T.pullOut + 40) { const hd = P.gestuerzter.inner.userData.head; hd.updateWorldMatrix(true, false); helmet.position.copy(hd.localToWorld(V(0, 0.34, 0))); helmet.quaternion.copy(hd.getWorldQuaternion(new THREE.Quaternion())); } }
     rifle.visible = f >= T.helmetUp - 12 && f < T.pullOut; if (rifle.visible) { const h = hand("gestuerzter"); rifle.position.set(h[0], h[1] - 0.5, h[2]); rifle.rotation.set(0, 0, 0); }
     leafOnHelm.visible = f >= T.helmetUp && f < T.pullOut + 40; if (leafOnHelm.visible) { const u = ramp(f, T.helmetUp, T.helmetUp + 14), hp = toA(helmet.position); leafOnHelm.position.set(hp[0] + (1 - u) * 0.6 + 0.08 * Math.sin(f * 0.4) * (1 - u), hp[1] + 0.3 + (1 - u) * 2.2, hp[2] + 0.05); leafOnHelm.rotation.set(-Math.PI / 2 + (1 - u) * Math.sin(f * 0.3), f * 0.02 * (1 - u), 0.2); }

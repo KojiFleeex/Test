@@ -1,0 +1,155 @@
+{
+  "video": "79f77d52a83a9b522280c5a3d2c0d8de47db71d2ba9134847a2df74ff4ddbf06",
+  "plan": "b9f5047c9f50c96f253fbd44338211dbc9f73f968f606e0031028b58ee84c809",
+  "technik": {
+    "streams": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "30/1"
+      }
+    ],
+    "format": {
+      "duration": "47.733333"
+    }
+  },
+  "fehlende_farbangaben": [],
+  "pruefung": {
+    "Farbe": {
+      "status": "geprüft",
+      "beobachtung": "Farbangaben tv/bt709 vollständig. Quellframe vs MP4 an 15,0/19,5/25,65/30,1/39,85/46,3 s: 1–2 Stufen dunkler, Sättigung gleich (±0,5), kein Grünstich → Encoder unschuldig. Gegen die drei Referenzen (gleiche Höhe 480 px): V3 insgesamt deutlich dunkler und erdiger; Batterie 2,9 s mit dunkelbraunen, matschigen Schatten (Mangel), Major-CU 13,7 s Gesicht hell und lesbar aber Mantel sehr dunkel, Brief 22,4 s gut belichtet und lesbar, weniger gesättigt als Eiffel-Makro. Ursache Licht B (Gegenlicht, Belichtung 1,04) + Herbstpalette; Handy-Display ungeprüft (U5).",
+      "beleg": "qa/rgb_vs_mp4.jpg, qa/rgb_vs_mp4.md, licht_AB.jpg, farb_referenzen.jpg"
+    },
+    "Cast": {
+      "status": "geprüft",
+      "beobachtung": "V2/V3 nebeneinander mit IDs, Graustufen: Major (groß, Kartentasche), Späher (klein, Zweige), Retter (breit, Bettrolle), Gestürzter (schmal), Wart (Schürze, Mütze) unterscheidbar; Funker und Bediener bleiben ähnlich (Restpunkt).",
+      "beleg": "cast_v2_v3.jpg"
+    },
+    "Bewegung": {
+      "status": "geprüft",
+      "beobachtung": "Alle 42 Prüfbögen des Exports selbst angesehen (6–12 Bilder/s, frameweise an Aufprall/Verdacht). Flügel weich ohne Stufen (Verschluss 144°, bis 24 Samples). Mängel: Flügel liest sich 27,3–34 s als weiße Wurst (auch in V2), Scout 7,0–7,4 s grün verdeckt, Kapsel schwebt 23,3–23,7 s. Echtzeit-Fluss und Ton: ungeprüft (U1–U3).",
+      "beleg": "BEOBACHTUNGEN.md, qa/dense/index.md, qa/probes/*_vergleich.jpg"
+    },
+    "Korb": {
+      "status": "geprüft",
+      "beobachtung": "Mangel: tiefe Korbsicht und Tauben, die hochblicken (0,23 s), sind da; der Deckel ist nicht im Bild, der Einschlag dahinter frameweise 1,0–1,4 s nicht sichtbar, Major nur am Rand.",
+      "beleg": "qa/dense/hook_1.jpg, qa/dense/hook_frameweise_1.jpg"
+    },
+    "Batterie": {
+      "status": "geprüft",
+      "beobachtung": "U.S. auf Geschützschild (2,43 s) und auf der Kiste der Gruppe (3,67 s) gleich lesbar, Mündungsblitz 2,93 s, Einschlag hinter der Kiste 3,9 s.",
+      "beleg": "qa/dense/army_1.jpg, qa/dense/boom_frameweise_1.jpg"
+    },
+    "Ring": {
+      "status": "geprüft",
+      "beobachtung": "Draufsicht, Steinring um die Senke ab 5,57 s, Blätterdach öffnet und schließt; Figuren sehr klein.",
+      "beleg": "qa/dense/ring_1.jpg"
+    },
+    "Spaeher": {
+      "status": "geprüft",
+      "beobachtung": "Bodenhöhe, Späher mit Zweigen klettert (7,7–8,2 s) und kommt zurück; Mangel 7,0–7,4 s Bild grün verdeckt, 9,3–9,8 s leeres Waldbild.",
+      "beleg": "qa/dense/scout_1.jpg, qa/dense/scout_frameweise_1.jpg"
+    },
+    "Geschuetz": {
+      "status": "geprüft",
+      "beobachtung": "Bodenhöhe am Geschütz, U.S. frei 10,8–12,2 s, Bediener erschrickt 12,03 s; Helm fliegt beim Ducken 12,7–13,1 s.",
+      "beleg": "qa/dense/gun_1.jpg, qa/dense/duck_1.jpg"
+    },
+    "Major": {
+      "status": "geprüft",
+      "beobachtung": "Major winkt (13,6 s), Abflüge zeitversetzt 14,6/14,8/15,0/15,4 s, Schild RAMPONT 15,8–16,7 s lesbar.",
+      "beleg": "qa/dense/wave_1.jpg, qa/dense/send_1.jpg, qa/dense/loft_1.jpg"
+    },
+    "Letzte": {
+      "status": "geprüft",
+      "beobachtung": "Eine Taube allein im Korb, steigt auf die Kante 17,43 s, Major-Augen darüber; Name 18,03–19,23 s. Kleiner Mangel: Schielbild vor Ausdruckswechsel 18,77–18,83 s mit großen Augenringen.",
+      "beleg": "qa/dense/last_1.jpg, qa/dense/eye_frameweise_1.jpg"
+    },
+    "Brief": {
+      "status": "geprüft",
+      "beobachtung": "Position zuerst geschrieben (19,9 s „We are along the road / parallel 276.4“), „stop it.“ 22,2–22,7 s lesbar; Mangel: Kapsel fliegt 23,33–23,73 s ohne Hand; Kapsel am Bein 24,2 s.",
+      "beleg": "qa/dense/paper_1.jpg, qa/dense/stop_1.jpg, qa/dense/caps_1.jpg"
+    },
+    "Start": {
+      "status": "geprüft",
+      "beobachtung": "Tief an der Brustwehr, Soldat schreit „go.“, Taube steigt klein in den Himmel; Hinterkopf verdeckt 25,8–26,4 s viel Bild.",
+      "beleg": "qa/dense/rise_1.jpg, qa/low/rise_26.10s.jpg"
+    },
+    "Treffer": {
+      "status": "geprüft",
+      "beobachtung": "Paralleles Profil, Zeitlupe (Raten 28/35/40 % laut warp.json), Bein mit Kapsel getrennt 28,07–30,83 s; Mangel: Flügel als weiße Wurst 27,33–27,53 und 28,57–29,03 s, Explosion selbst nicht sichtbar, Ruck F826.",
+      "beleg": "qa/dense/hit_frameweise_1.jpg, qa/probes/p2_treffer_vergleich.jpg, warp.json"
+    },
+    "Kampf": {
+      "status": "geprüft",
+      "beobachtung": "Bein hängt 31,4–31,6 s, Flug geht weiter gegen Himmel, Draufsicht über Kronen 34,1–35,8 s ohne Schlag im Bild; Flügel-Wurst 33,2–33,9 s.",
+      "beleg": "qa/dense/leg_1.jpg, qa/dense/kept_1.jpg, qa/dense/where_1.jpg"
+    },
+    "Landung": {
+      "status": "geprüft",
+      "beobachtung": "Schild wiedererkannt 35,9 s, Landung auf dem Brett 37,03 s, tiefe Kamera am Boden, Wart von unten 37,3–39,1 s; Fokussprung F1140 (38,0 s) laut camcheck.",
+      "beleg": "qa/dense/home_1.jpg, qa/dense/land_1.jpg, qa/low/land_38.16s.jpg"
+    },
+    "Karte": {
+      "status": "geprüft",
+      "beobachtung": "Finger wandert und trifft den Kreis um 276.4 bei 40,03 s, verdeckt ihn danach teilweise; Zahl bleibt lesbar.",
+      "beleg": "qa/dense/map_1.jpg"
+    },
+    "Befehl": {
+      "status": "geprüft",
+      "beobachtung": "Nach Korrektur (Bediener und Offizier standen auf einer Sichtlinie = zwei Hüte): Bediener mit Abzugsleine links, Offizier rechts, Arm hebt sich 43,0 s (kurzer Streck-Pop), senkt sich, kein Schuss.",
+      "beleg": "qa/order_final.jpg"
+    },
+    "Stille": {
+      "status": "geprüft",
+      "beobachtung": "Gleiche tiefe Korbsicht wie 0 s, Korb leer, Major zuckt 44,5–45,0 s (Helm verdeckt kurz), dann erschrockenes Gesicht; Deckel nicht im Bild (gleicher Mangel wie Korb).",
+      "beleg": "qa/dense/still_1.jpg"
+    },
+    "Ende": {
+      "status": "geprüft",
+      "beobachtung": "Wart hält die bandagierte Taube, Lächeln zu Staunen, ruhiges Endbild 45,7–47,6 s, keine Moral, kein Text außer Untertitel.",
+      "beleg": "qa/dense/hand_1.jpg"
+    }
+  },
+  "tiefe_shots": [
+    {
+      "id": "Korb",
+      "hoehe": "Korbrand ca. 0,6 m über Boden (Figuren ~2,5)",
+      "fov": "80→78°",
+      "vordergrund": "Korbgeflecht und Tauben",
+      "beleg": "qa/low/hook_1.27s.jpg"
+    },
+    {
+      "id": "Spaeher",
+      "hoehe": "0,25 über Boden",
+      "fov": "76°",
+      "vordergrund": "Boden, Sockel",
+      "beleg": "qa/low/scout_8.42s.jpg"
+    },
+    {
+      "id": "Geschuetz",
+      "hoehe": "0,3 über Boden",
+      "fov": "84°",
+      "vordergrund": "Sandsäcke",
+      "beleg": "qa/low/gun_11.54s.jpg"
+    },
+    {
+      "id": "Start",
+      "hoehe": "Brustwehr-Rand",
+      "fov": "86°",
+      "vordergrund": "Major-Hinterkopf, Rad",
+      "beleg": "qa/low/rise_26.10s.jpg"
+    },
+    {
+      "id": "Landung",
+      "hoehe": "0,3 über Boden",
+      "fov": "84°",
+      "vordergrund": "Brett und Wand des Schlags",
+      "beleg": "qa/low/land_38.16s.jpg"
+    }
+  ]
+}

@@ -40,7 +40,7 @@ Sekunde sehen?** Der Bild-Hook stützt den Skript-Hook (STYLE_BIBLE: Paradox als
   Erkenntnisgewinn oder Enthüllung von Verborgenem. Ein bloßer Bildwechsel ist kein Storyfortschritt.
 - **Mehrere kleine Bögen** statt einer langen Erklärung. Flexibles Raster: ungewöhnliche Handlung → offene Frage → sichtbares Problem
   → erster Lösungsversuch → Komplikation → entscheidende Entdeckung → visuelle Erklärung → größere Konsequenz → befriedigender
-  Abschluss. Es läuft parallel zur Skriptformel der STYLE_BIBLE (Hook · Setting · Eskalation · Mystery-Beat · "You see," · Payoff)
+  Abschluss. Es läuft parallel zur **Spannungsregel** der STYLE_BIBLE (Creator 2026-12-17: absurde Handlung · warum das Naheliegende unmöglich ist · jeder Beat Hinweis oder Erschwernis · Frage offen bis zur Ankunft · letztes Bild antwortet; kein Erklärsatz vor der Auflösung)
   und bebildert sie. Werkzeuge: Curiosity Gap, Foreshadowing (Vorbote), Mini-Reveals, falsche Erwartung, Eskalation, Callback.
 - Abschnitte ohne neue Information oder Veränderung im Regieplan benennen und kürzen. Antworten nicht künstlich hinauszögern. Jede
   Enthüllung muss inhaltlich relevant sein.

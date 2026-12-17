@@ -10,6 +10,12 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
   (OUR RULE: no captions unless the user asks.)
 
 ## Script formula (20/20 follow it)
+> **Tension rule (creator 2026-12-17, Cher Ami V3 - takes precedence over points 4-6 below):** sentence 1 = an action that seems
+> absurd; sentence 2 = why the obvious solution is impossible; every later beat either gives a CLUE or makes the goal HARDER;
+> the question stays open until the arrival (no "You see," / analogy explanation before the payoff, no boomerang lines);
+> the last IMAGE answers the first question with a visible consequence (no moral). Write 3 hooks before recording and fill the
+> six storyboard fields (action / why wrong / viewer question / clue when / threat before goal / last action answers) in REGIE.md
+> (`gate` checks the section "Spannung"). Change the mechanism every episode; no invented twists. Uncertain history = "As the story goes".
 1. **Hook = paradox stated as fact, sentence 1, no setup.** A person did something that sounds dumb/impossible with stakes,
    or "If you X, you'd Y", or "X is illegal, yet ...". ~10-16 words.
 2. **Setting in 1-2 lines**, present tense, concrete details (time of day, a named everyman, numbers).
