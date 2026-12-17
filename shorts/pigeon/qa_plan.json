@@ -1,0 +1,191 @@
+{
+ "_hinweis": "Alle Zeiten in Sekunden im fertigen Video (Engine-Frame = Zeit * fps). Pfade relativ zu diesem Ordner. Schlüssel mit _ werden ignoriert.",
+ "episode": "pigeon",
+ "fps": 30,
+ "page": "t_story.html",
+ "query": "story=pigeon",
+ "audio": "mix.wav",
+ "audio_offset_s": 0.0,
+ "words": "words.json",
+ "voice": "voice.wav",
+ "words_offset_s": 0.1,
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 47.9,
+  "tolerance_s": 0.5
+ },
+ "keyframes": {
+  "A": 2.6,
+  "B": 31.5,
+  "C": 39.0,
+  "preview": 46.3
+ },
+ "thumb_candidates": [
+  46.3,
+  17.8,
+  30.2
+ ],
+ "critical_shots": [
+  {
+   "id": "treffer",
+   "start": 28.4,
+   "peak": 28.9,
+   "end": 29.4
+  },
+  {
+   "id": "ast",
+   "start": 30.7,
+   "peak": 32.4,
+   "end": 32.6
+  },
+  {
+   "id": "steg",
+   "start": 32.6,
+   "peak": 34.0,
+   "end": 35.0
+  },
+  {
+   "id": "stille",
+   "start": 38.4,
+   "peak": 39.0,
+   "end": 40.4
+  }
+ ],
+ "probes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 3.0,
+   "turn": 1.0,
+   "contacts": [
+    0.4
+   ]
+  },
+  {
+   "id": "held",
+   "start": 26.0,
+   "end": 33.0,
+   "turn": 28.9,
+   "contacts": [
+    28.9,
+    32.4
+   ]
+  },
+  {
+   "id": "ende",
+   "start": 38.4,
+   "end": 47.9,
+   "turn": 46.0
+  }
+ ],
+ "transitions": [],
+ "scenes": [
+  {
+   "id": "S01_hook",
+   "start": 0,
+   "end": 5.4
+  },
+  {
+   "id": "S02_kessel",
+   "start": 5.4,
+   "end": 7.8
+  },
+  {
+   "id": "S03_granaten",
+   "start": 7.8,
+   "end": 12.0
+  },
+  {
+   "id": "S04_korb",
+   "start": 12.0,
+   "end": 17.0
+  },
+  {
+   "id": "S05_letzter",
+   "start": 17.0,
+   "end": 20.6
+  },
+  {
+   "id": "S06_nachricht",
+   "start": 20.6,
+   "end": 26.3
+  },
+  {
+   "id": "S07_abflug",
+   "start": 26.3,
+   "end": 29.4
+  },
+  {
+   "id": "S08_bein",
+   "start": 29.4,
+   "end": 32.5
+  },
+  {
+   "id": "S09_heimweg",
+   "start": 32.5,
+   "end": 37.4
+  },
+  {
+   "id": "S10_schlag",
+   "start": 37.4,
+   "end": 38.4
+  },
+  {
+   "id": "S11_stille",
+   "start": 38.4,
+   "end": 40.4
+  },
+  {
+   "id": "S12_auszug",
+   "start": 40.4,
+   "end": 44.6
+  },
+  {
+   "id": "S13_hand",
+   "start": 44.6,
+   "end": 47.9
+  }
+ ],
+ "impacts": [
+  0.3,
+  8.3,
+  11.0,
+  28.9,
+  32.4,
+  37.6
+ ],
+ "cuts": [
+  3.2,
+  5.47,
+  6.77,
+  7.97,
+  9.57,
+  10.73,
+  12.13,
+  14.9,
+  17.2,
+  19.13,
+  20.83,
+  23.47,
+  24.23,
+  26.5,
+  27.2,
+  28.63,
+  29.47,
+  30.83,
+  31.6,
+  32.63,
+  35.07,
+  37.53,
+  38.5,
+  40.53,
+  42.77,
+  44.77
+ ],
+ "planned_jumps": [],
+ "dense_budget": 480,
+ "review_copy_dir": "C:/Users/ionli/Videos/bloky",
+ "qa_dir": "qa",
+ "thumb_video": "shorts/pigeon/pigeon_v2_nocap.mp4"
+}
