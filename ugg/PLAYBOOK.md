@@ -12,6 +12,7 @@ Fertige Videos (als Vorlage nutzen):
 | Sparta | `src/video/spartan/` | `Spartan` | `publish/spartan.md` |
 | Emu War | `src/video/emu/` | `Emu` | `publish/emu.md` |
 | Cleopatra / Time is fake | `src/video/cleo/` | `Cleo` | `publish/cleo.md` |
+| Tanzwut 1518 | `src/video/dance/` | `Dance` | `publish/dance.md` |
 
 Ideen-Liste: `IDEAS.md` (✅ = gemacht). Stil + Fehler-Checkliste: `LEARNINGS.md`. monke-Analyse: `../monke_visual_rules.md`, `../analyse_monke.md`.
 
@@ -79,6 +80,12 @@ python3 voice/build_voice.py gemini $W/voice_<v>/lines --video <v> --whisper-lib
   zwei Farbhälften mit je einem Wort · Mock-Zahl („DINNER: 1 PEA“) · Rätsel-Stempel („BABY CLIFF?“ + „FAKE?“) · Konter-Gag.
 - Immer 3+ Varianten, Empfehlung für YouTube „Test & Compare“ (max. 3).
 - Checks: nichts kreuzt den Text, keine schwebenden Requisiten, Labels zeigen aufs Richtige.
+
+## Lokal auf Windows (ab Tanzwut-Video, Dez 2026)
+- Worktree `Test - Krog` (Branch `claude/krog-dance`), `npm install` in `ugg/`. Remotion lädt seinen eigenen Browser; die Skripte setzen `browserExecutable` nur, wenn `/opt/pw-browsers/chromium` existiert.
+- Stimme: `voice.py` aus dem Skill free-voice direkt aufrufen (Key liegt dort in `key.txt`), `gemini_voice.sh` nicht nötig. Python heißt `python`, nicht `python3`; `PYTHONIOENCODING=utf-8` setzen.
+- `split_chunks.py ... . <out>` (Whisper-Lib-Pfad `.`, faster_whisper ist global installiert). Bei Zahlwörtern ("four hundred") kann eine Grenze mitten im Wort landen → Whisper gegenhören, Clip-Ende in die Folgezeile verschieben.
+- `fullstills.mjs` ruft `sheet.py` auf Windows ohne `-I` auf (sonst fehlt PIL).
 
 ## Stolperfallen
 - **Festplatte voll:** Jeder Render/Still-Lauf legt `/tmp/remotion-webpack-bundle-*` an (~400 MB, kopiert alle Stimmen).
