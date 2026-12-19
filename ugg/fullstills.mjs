@@ -17,5 +17,5 @@ for (const [i, s] of t.shots.entries()) {
 	const fr = Math.round((s.start + Math.min(1.0, (end - s.start) / 2)) * 30);
 	await renderStill({composition, serveUrl, output: `${outdir}/${s.k}.png`, frame: fr, inputProps: {voice: null}, browserExecutable, scale: 0.5});
 }
-execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-I', 'sheet.py', outdir]);
+execFileSync(process.platform === 'win32' ? 'python' : 'python3', process.platform === 'win32' ? ['sheet.py', outdir] : ['-I', 'sheet.py', outdir]);
 console.log('done', outdir);

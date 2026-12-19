@@ -7,6 +7,7 @@ import {Comb, Helmet} from './video/viking/props';
 import {Emu, Truck, Crate, Paper, Medal, LewisGun} from './video/emu/props';
 import {Broth, Reeds, Fox, Bread, Baby, Mountain, Shield} from './video/spartan/props';
 import {Pyramid, Phone, Mammoth, Timeline, Oxford, AztecTemple, Sphinx} from './video/cleo/props';
+import {Fiddle, Drum, Stage, RedShoe, Cathedral} from './video/dance/props';
 
 const INK = '#1E1A17';
 const RED = '#C8202A';
@@ -456,5 +457,54 @@ export const ThumbCleoD: React.FC = () => (
 		<At x={480} y={1040} anchor="bottom"><Oxford w={560} /></At>
 		<At x={1440} y={1040} anchor="bottom"><AztecTemple w={680} /></At>
 		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+
+// ---------- Dance plague 1518 ----------
+const DK = {costume: 'peasant', hat: 'hood'} as const;
+// Dance A: hero dancing mid-kick, musician left, doctor shaking head right
+export const ThumbDanceA: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={210}>DANCE PLAGUE</Big>
+		<At x={330} y={1060} anchor="bottom"><Roman kind="musician" h={520} mouth="smile" /></At>
+		<At x={110} y={1062} anchor="bottom"><Drum w={170} /></At>
+		<Krog x={960} y={1330} h={1000} p={{...DK, eyes: 'wide', brow: 'worried', mouth: 'grin', right: 'wave', left: 'fistUp', kick: true, lean: -8}} />
+		<At x={1640} y={1060} anchor="bottom"><Roman kind="physician" h={520} eyes="angry" mouth="x" flip /></At>
+		<At x={1560} y={520}><Sym kind="sweat" s={1.4} /></At>
+	</AbsoluteFill>
+);
+// Dance B: the absurd cure as a mock prescription
+export const ThumbDanceB: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={180}>CURE: DANCE MORE</Big>
+		<At x={1180} y={1060} anchor="bottom"><Stage w={1300} /></At>
+		<At x={760} y={830} anchor="bottom"><Roman kind="musician" h={360} mouth="smile" /></At>
+		<At x={1000} y={830} anchor="bottom"><Drum w={170} /></At>
+		<At x={1260} y={830} anchor="bottom"><Roman kind="townswoman" h={360} mouth="o" eyes="wide" arm="up" run /></At>
+		<At x={1530} y={830} anchor="bottom"><Roman kind="townsman" h={360} mouth="scream" arm="up" run /></At>
+		<Krog x={330} y={1330} h={900} p={{...DK, eyes: 'squint', brow: 'raised', mouth: 'frown', right: 'point', left: 'hang'}} />
+	</AbsoluteFill>
+);
+// Dance C: before/after split, one woman vs a crowd
+export const ThumbDanceC: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: 955, height: 1080, background: '#E3D9B8'}} />
+		<div style={{position: 'absolute', left: 965, top: 0, width: 955, height: 1080, background: '#F3E2B3'}} />
+		<Big x={480} y={130} size={200}>DAY 1</Big>
+		<Big x={1440} y={130} size={200}>DAY 30</Big>
+		<At x={480} y={1040} anchor="bottom"><Roman kind="townswoman" h={640} mouth="smile" arm="up" run /></At>
+		{[[1130, 760, 'townsman'], [1330, 760, 'townswoman'], [1540, 760, 'townsman'], [1740, 760, 'townswoman'], [1230, 1060, 'townswoman'], [1440, 1060, 'townsman'], [1660, 1060, 'townswoman']].map(([x, y, k], i) => (
+			<At key={i} x={x as number} y={y as number} anchor="bottom"><Roman kind={k as any} h={330} mouth={i % 2 ? 'o' : 'scream'} arm="up" run flip={i % 2 === 1} /></At>
+		))}
+		<div style={{position: 'absolute', left: 955, top: 0, width: 10, height: 1080, background: INK}} />
+	</AbsoluteFill>
+);
+// Dance D: mystery stamp - the red shoes
+export const ThumbDanceD: React.FC = () => (
+	<AbsoluteFill style={{background: F.bg, overflow: 'hidden'}}>
+		<Big x={960} y={125} size={200}>MAGIC SHOES?</Big>
+		<At x={620} y={1000} anchor="bottom"><RedShoe w={720} /></At>
+		<Krog x={1480} y={1330} h={1000} p={{...DK, eyes: 'wide', brow: 'raised', mouth: 'o', right: 'point', left: 'hang', redshoes: true, flip: true}} />
+		<Stamp2 text="CURE?" x={560} y={470} size={150} />
 	</AbsoluteFill>
 );

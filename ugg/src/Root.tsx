@@ -4,7 +4,7 @@ import {Sheet} from './Sheet';
 import {KrogSheet} from './KrogSheet';
 import {FlatSheet} from './FlatSheet';
 import {Profile, Banner} from './Branding';
-import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC, ThumbSpartanA, ThumbSpartanB, ThumbSpartanC, ThumbSpartanD, ThumbSpartanE, ThumbSpartanF, ThumbSpartanG, ThumbSpartanH, ThumbEmuA, ThumbEmuB, ThumbEmuC, ThumbEmuD, ThumbEmuE, ThumbCleoA, ThumbCleoB, ThumbCleoC, ThumbCleoD} from "./Thumb";
+import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC, ThumbSpartanA, ThumbSpartanB, ThumbSpartanC, ThumbSpartanD, ThumbSpartanE, ThumbSpartanF, ThumbSpartanG, ThumbSpartanH, ThumbEmuA, ThumbEmuB, ThumbEmuC, ThumbEmuD, ThumbEmuE, ThumbCleoA, ThumbCleoB, ThumbCleoC, ThumbCleoD, ThumbDanceA, ThumbDanceB, ThumbDanceC, ThumbDanceD} from "./Thumb";
 import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople, SpartanProps, EmuSheet, EmuPeople, EmuProps, CleoSheet, CleoPeople, CleoProps, DanceSheet, DancePeople, DanceProps} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
@@ -49,6 +49,10 @@ export const Root: React.FC = () => (
 		<Composition id="ThumbCleoC" component={ThumbCleoC} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbCleoB" component={ThumbCleoB} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="ThumbCleoA" component={ThumbCleoA} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbDanceA" component={ThumbDanceA} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbDanceB" component={ThumbDanceB} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbDanceC" component={ThumbDanceC} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="ThumbDanceD" component={ThumbDanceD} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} />
 		<Composition id="Rome" component={RomeVideo} durationInFrames={TOTAL} fps={30} width={1920} height={1080} defaultProps={{audio: true}} />
 		<Composition id="VikingProps" component={VikingProps} durationInFrames={1} fps={30} width={1920} height={1080} />
