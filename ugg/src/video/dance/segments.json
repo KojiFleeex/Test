@@ -1,0 +1,310 @@
+[
+ {
+  "id": "h01",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "July, fifteen eighteen. A woman in Strasbourg steps into the street and starts to dance. Nobody asked her to. Nobody can make her stop.",
+  "tt": "[dramatic] July, fifteen eighteen. A woman in Strasbourg steps into the street and starts to dance. Nobody asked her to. Nobody can make her stop."
+ },
+ {
+  "id": "h02",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog see lady dance. Krog join. Krog not know why.",
+  "tt": "[confused] Krog see lady dance. Krog join. Krog not know why."
+ },
+ {
+  "id": "h03",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "A month later, hundreds of people could not stop either. Welcome to the dance plague of fifteen eighteen, where nobody signed up for cardio and everybody got a lot.",
+  "tt": "[sarcastic] A month later, hundreds of people could not stop either. Welcome to the dance plague of fifteen eighteen, where nobody signed up for cardio and everybody got a lot."
+ },
+ {
+  "id": "h04",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog know cardio. Krog run from bear. Krog stop when bear stop.",
+  "tt": "[excited] Krog know cardio. Krog run from bear. Krog stop when bear stop."
+ },
+ {
+  "id": "h05",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Meet Krog, our guest from the very left of the timeline. Today he is the dance expert. He has no rhythm, but he has a lot of confidence.",
+  "tt": "[deadpan] Meet Krog, our guest from the very left of the timeline. Today he is the dance expert. He has no rhythm, but he has a lot of confidence."
+ },
+ {
+  "id": "h06",
+  "chapter": "hook",
+  "speaker": "krog",
+  "t": "Krog dance expert. Krog hips do one move. Move is lean.",
+  "tt": "[happy] Krog dance expert. Krog hips do one move. Move is lean."
+ },
+ {
+  "id": "h07",
+  "chapter": "hook",
+  "speaker": "narrator",
+  "t": "Five proofs that this really happened, one twist that makes it worse, and one recap. Fair warning, a five hundred year old story is probably part legend, so we will tell you which parts.",
+  "tt": "[narration] Five proofs that this really happened, one twist that makes it worse, and one recap. Fair warning, a five hundred year old story is probably part legend, so we will tell you which parts."
+ },
+ {
+  "id": "b101",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "Proof one. One woman. The records call her Frau Troffea. Around the fourteenth of July, she started dancing in a Strasbourg street. She did not stop for days.",
+  "tt": "[narration] Proof one. One woman. The records call her Frau Troffea. Around the fourteenth of July, she started dancing in a Strasbourg street. She did not stop for days."
+ },
+ {
+  "id": "b102",
+  "chapter": "b1",
+  "speaker": "krog",
+  "t": "Krog dance one minute. Krog need nap. Lady dance for days. Krog tired from watching.",
+  "tt": "[surprised] Krog dance one minute. Krog need nap. Lady dance for days. Krog tired from watching."
+ },
+ {
+  "id": "b103",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "Chroniclers say she danced until she dropped, napped, and then started again. Nobody knows why.",
+  "tt": "[sarcastic] Chroniclers say she danced until she dropped, napped, and then started again. Nobody knows why."
+ },
+ {
+  "id": "b104",
+  "chapter": "b1",
+  "speaker": "narrator",
+  "t": "At first, the neighbours in Strasbourg, then part of the Holy Roman Empire, probably treated it as a free show.",
+  "tt": "[deadpan] At first, the neighbours in Strasbourg, then part of the Holy Roman Empire, probably treated it as a free show."
+ },
+ {
+  "id": "b105",
+  "chapter": "b1",
+  "speaker": "krog",
+  "t": "Krog sell tickets. Krog take payment in bread.",
+  "tt": "[excited] Krog sell tickets. Krog take payment in bread."
+ },
+ {
+  "id": "b201",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Proof two. Dancing is contagious. Within about a week, dozens of people had joined her. By August, chroniclers reported up to four hundred dancers.",
+  "tt": "[narration] Proof two. Dancing is contagious. Within about a week, dozens of people had joined her. By August, chroniclers reported up to four hundred dancers."
+ },
+ {
+  "id": "b202",
+  "chapter": "b2",
+  "speaker": "krog",
+  "t": "Krog count dancers. Krog run out of fingers. Krog run out of toes. Krog start over.",
+  "tt": "[confused] Krog count dancers. Krog run out of fingers. Krog run out of toes. Krog start over."
+ },
+ {
+  "id": "b203",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Four hundred people in a medieval town, no group chat, no Wi-Fi. Just word of mouth and sore feet.",
+  "tt": "[deadpan] Four hundred people in a medieval town, no group chat, no Wi-Fi. Just word of mouth and sore feet."
+ },
+ {
+  "id": "b204",
+  "chapter": "b2",
+  "speaker": "narrator",
+  "t": "Reports say many danced until they could hardly stand, with feet in terrible shape.",
+  "tt": "[narration] Reports say many danced until they could hardly stand, with feet in terrible shape."
+ },
+ {
+  "id": "b205",
+  "chapter": "b2",
+  "speaker": "krog",
+  "t": "Krog feet hurt from walking. Krog not dance. Krog smart.",
+  "tt": "[happy] Krog feet hurt from walking. Krog not dance. Krog smart."
+ },
+ {
+  "id": "b301",
+  "chapter": "b3",
+  "speaker": "narrator",
+  "t": "Proof three, and this one is a warning label. You may have heard that around fifteen people died every day. That claim shows up in later sources. Historians doubt it. A lot.",
+  "tt": "[narration] Proof three, and this one is a warning label. You may have heard that around fifteen people died every day. That claim shows up in later sources. Historians doubt it. A lot."
+ },
+ {
+  "id": "b302",
+  "chapter": "b3",
+  "speaker": "krog",
+  "t": "Krog check number. Fifteen sound big. Krog ask for receipt.",
+  "tt": "[confused] Krog check number. Fifteen sound big. Krog ask for receipt."
+ },
+ {
+  "id": "b303",
+  "chapter": "b3",
+  "speaker": "narrator",
+  "t": "The honest version: some dancers may have died of exhaustion, strokes, or heart trouble. How many, nobody knows. The records from that summer are thin, and stories got bigger every time someone retold them.",
+  "tt": "[deadpan] The honest version: some dancers may have died of exhaustion, strokes, or heart trouble. How many, nobody knows. The records from that summer are thin, and stories got bigger every time someone retold them."
+ },
+ {
+  "id": "b305",
+  "chapter": "b3",
+  "speaker": "krog",
+  "t": "Krog trust source. Source is Krog cousin. Cousin lie.",
+  "tt": "[happy] Krog trust source. Source is Krog cousin. Cousin lie."
+ },
+ {
+  "id": "b401",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "Proof four. This was not the first time. In thirteen seventy four, crowds danced through towns along the Rhine, including Aachen. Strasbourg was the sequel.",
+  "tt": "[narration] Proof four. This was not the first time. In thirteen seventy four, crowds danced through towns along the Rhine, including Aachen. Strasbourg was the sequel."
+ },
+ {
+  "id": "b402",
+  "chapter": "b4",
+  "speaker": "krog",
+  "t": "Krog hate sequel. Sequel always worse. Krog still watch.",
+  "tt": "[angry] Krog hate sequel. Sequel always worse. Krog still watch."
+ },
+ {
+  "id": "b403",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "So what was going on? The classic suspect is ergot, a fungus that grows on rye and can poison bread. Ergot can cause hallucinations and painful cramps.",
+  "tt": "[narration] So what was going on? The classic suspect is ergot, a fungus that grows on rye and can poison bread. Ergot can cause hallucinations and painful cramps."
+ },
+ {
+  "id": "b404",
+  "chapter": "b4",
+  "speaker": "narrator",
+  "t": "The problem? Ergot makes your muscles convulse, not dance in rhythm for hours. Most historians doubt it. Nobody has ever convulsed through a whole polka.",
+  "tt": "[deadpan] The problem? Ergot makes your muscles convulse, not dance in rhythm for hours. Most historians doubt it. Nobody has ever convulsed through a whole polka."
+ },
+ {
+  "id": "b405",
+  "chapter": "b4",
+  "speaker": "krog",
+  "t": "Krog eat bad bread once. Krog not dance. Krog lie down and cry.",
+  "tt": "[sad] Krog eat bad bread once. Krog not dance. Krog lie down and cry."
+ },
+ {
+  "id": "b501",
+  "chapter": "b5",
+  "speaker": "narrator",
+  "t": "Proof five, the explanation many historians prefer. Historian John Waller argues it was probably mass psychogenic illness, which means stress can make real bodies do real things.",
+  "tt": "[narration] Proof five, the explanation many historians prefer. Historian John Waller argues it was probably mass psychogenic illness, which means stress can make real bodies do real things."
+ },
+ {
+  "id": "b502",
+  "chapter": "b5",
+  "speaker": "narrator",
+  "t": "And Strasbourg was stressed. Harsh winters, failed harvests, hunger, and disease had battered the region for years.",
+  "tt": "[deadpan] And Strasbourg was stressed. Harsh winters, failed harvests, hunger, and disease had battered the region for years."
+ },
+ {
+  "id": "b503",
+  "chapter": "b5",
+  "speaker": "krog",
+  "t": "Krog know stress. Krog stress when mammoth come. Krog not dance. Krog scream.",
+  "tt": "[surprised] Krog know stress. Krog stress when mammoth come. Krog not dance. Krog scream."
+ },
+ {
+  "id": "b504",
+  "chapter": "b5",
+  "speaker": "narrator",
+  "t": "Add a local belief in Saint Vitus, said to curse sinners with uncontrollable dancing, and you get a perfect recipe. If you believe a saint can make you dance, a brain under pressure may just obey.",
+  "tt": "[narration] Add a local belief in Saint Vitus, said to curse sinners with uncontrollable dancing, and you get a perfect recipe. If you believe a saint can make you dance, a brain under pressure may just obey."
+ },
+ {
+  "id": "b505",
+  "chapter": "b5",
+  "speaker": "krog",
+  "t": "Krog believe in bread saint. Bread saint never curse. Bread saint just feed.",
+  "tt": "[happy] Krog believe in bread saint. Bread saint never curse. Bread saint just feed."
+ },
+ {
+  "id": "t01",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Now the twist. The doctors had a diagnosis. Not astrology, not ghosts, but hot blood. And the cure for hot blood? More dancing.",
+  "tt": "[dramatic] Now the twist. The doctors had a diagnosis. Not astrology, not ghosts, but hot blood. And the cure for hot blood? More dancing."
+ },
+ {
+  "id": "t02",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog hear wrong. Doctor say dance more? Krog doctor say drink water.",
+  "tt": "[surprised] Krog hear wrong. Doctor say dance more? Krog doctor say drink water."
+ },
+ {
+  "id": "t03",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "So the city council went all in. They cleared the guild halls and a grain market, built a wooden stage, hired musicians, and even paid strong men to hold the dancers up and keep them moving.",
+  "tt": "[narration] So the city council went all in. They cleared the guild halls and a grain market, built a wooden stage, hired musicians, and even paid strong men to hold the dancers up and keep them moving."
+ },
+ {
+  "id": "t04",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "Imagine a house on fire. Now imagine the fire brigade arriving with a truckload of firewood and a band. It got worse. More people joined, because a stage with live music is excellent advertising.",
+  "tt": "[sarcastic] Imagine a house on fire. Now imagine the fire brigade arriving with a truckload of firewood and a band. It got worse. More people joined, because a stage with live music is excellent advertising."
+ },
+ {
+  "id": "t05",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "So the council reversed course. The stage went. Public music and dancing were banned, except for things like weddings with string instruments. The dancers were sent to the shrine of Saint Vitus near Saverne.",
+  "tt": "[narration] So the council reversed course. The stage went. Public music and dancing were banned, except for things like weddings with string instruments. The dancers were sent to the shrine of Saint Vitus near Saverne."
+ },
+ {
+  "id": "t06",
+  "chapter": "twist",
+  "speaker": "narrator",
+  "t": "They were given red shoes, with crosses marked on them in holy oil. By early September, the outbreak faded. Whether it was the shoes, the ban, or plain exhaustion, nobody can say.",
+  "tt": "[deadpan] They were given red shoes, with crosses marked on them in holy oil. By early September, the outbreak faded. Whether it was the shoes, the ban, or plain exhaustion, nobody can say."
+ },
+ {
+  "id": "t07",
+  "chapter": "twist",
+  "speaker": "krog",
+  "t": "Krog want red shoes. Krog want cross. Krog put on shoes. Krog now cured of everything.",
+  "tt": "[happy] Krog want red shoes. Krog want cross. Krog put on shoes. Krog now cured of everything."
+ },
+ {
+  "id": "r01",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Time for five lessons. One. One woman started it, probably. Two. It grew from dozens to maybe four hundred. Three. The fifteen deaths a day is probably an exaggeration.",
+  "tt": "[narration] Time for five lessons. One. One woman started it, probably. Two. It grew from dozens to maybe four hundred. Three. The fifteen deaths a day is probably an exaggeration."
+ },
+ {
+  "id": "r02",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog hold up fingers. Krog count three. Krog run out. Krog use toes.",
+  "tt": "[happy] Krog hold up fingers. Krog count three. Krog run out. Krog use toes."
+ },
+ {
+  "id": "r03",
+  "chapter": "recap",
+  "speaker": "narrator",
+  "t": "Four. Ergot is unlikely, and stress is the better suspect. Five. When you cannot fix a panic, do not give it a stage and a band.",
+  "tt": "[narration] Four. Ergot is unlikely, and stress is the better suspect. Five. When you cannot fix a panic, do not give it a stage and a band."
+ },
+ {
+  "id": "r04",
+  "chapter": "recap",
+  "speaker": "krog",
+  "t": "Krog add lesson six. Sit down. Sitting best.",
+  "tt": "[deadpan] Krog add lesson six. Sit down. Sitting best."
+ },
+ {
+  "id": "o01",
+  "chapter": "outro",
+  "speaker": "narrator",
+  "t": "If your feet hurt just from reading this, subscribe. Next time, more history your teacher skipped because it was too weird for the test. Thanks for watching.",
+  "tt": "[narration] If your feet hurt just from reading this, subscribe. Next time, more history your teacher skipped because it was too weird for the test. Thanks for watching."
+ },
+ {
+  "id": "o02",
+  "chapter": "outro",
+  "speaker": "krog",
+  "t": "Krog go sit. Krog sit very still. Stay Krog.",
+  "tt": "[happy] Krog go sit. Krog sit very still. Stay Krog."
+ }
+]

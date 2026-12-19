@@ -1,3 +1,4 @@
+import * as DP from './video/dance/props';
 import * as CP from './video/cleo/props';
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -105,5 +106,29 @@ export const CleoProps: React.FC = () => (
 		<CP.Pyramid w={300} old /><CP.Sphinx w={260} /><CP.Phone w={80} /><CP.Mammoth w={240} /><CP.TRex w={240} /><CP.Stego w={260} /><CP.Shark w={260} /><CP.Tree w={140} />
 		<CP.Oxford w={200} /><CP.AztecTemple w={240} /><CP.Fax w={180} /><CP.CalendarPage w={160} text="69 BC" /><CP.Camera w={100} />
 		<CP.Timeline w={1200} pins={[{x: 0, label: 'PYRAMID'}, {x: 0.55, label: 'CLEOPATRA', color: '#E8B923'}, {x: 1, label: 'IPHONE', color: '#2F5FA8'}]} gaps={[{a: 0, b: 1, label: '2,500 YRS'}, {a: 1, b: 2, label: '2,075 YRS', color: '#C8202A'}]} />
+	</AbsoluteFill>
+);
+
+const DA: KrogFlatProps[] = [
+	{costume: 'peasant', hat: 'hood', right: 'wave', left: 'fistUp', kick: true, lean: -8, mouth: 'grin', eyes: 'wide'},
+	{costume: 'peasant', right: 'shrug', mouth: 'o', eyes: 'wide', brow: 'worried'},
+	{costume: 'peasant', hat: 'hood', redshoes: true, right: 'thumb', mouth: 'smirk'},
+	{costume: 'peasant', sit: true, seat: '#8A5A34', eyes: 'closed', mouth: 'open', redshoes: true},
+	{costume: 'peasant', hat: 'hood', right: 'point', glasses: true, mouth: 'open'},
+];
+export const DanceSheet: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		{DA.map((p, i) => <div key={i} style={{width: 400, height: 500}}><KrogFlat {...p} /></div>)}
+	</AbsoluteFill>
+);
+export const DancePeople: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30}}>
+		<Roman kind="townswoman" h={300} mouth="smile" arm="up" run /><Roman kind="townsman" h={300} mouth="o" /><Roman kind="physician" h={300} eyes="angry" arm="out" /><Roman kind="councillor" h={300} /><Roman kind="musician" h={300} mouth="smile" /><Roman kind="priest" h={300} arm="up" />
+	</AbsoluteFill>
+);
+export const DanceProps: React.FC = () => (
+	<AbsoluteFill style={{background: '#F8F4D6', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', padding: 30, flexWrap: 'wrap', gap: 20}}>
+		<DP.Fiddle w={110} /><DP.Drum w={170} /><DP.Stage w={520} sign="DANCE HERE" /><DP.RedShoe w={180} /><DP.Cathedral w={230} />
+		<DP.Chronicle w={360} head="1518" sub="400?" /><DP.Rye w={80} /><DP.Rye w={80} ergot /><DP.Shrine w={360} /><DP.Decree w={300} />
 	</AbsoluteFill>
 );

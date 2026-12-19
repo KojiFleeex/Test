@@ -1,0 +1,1212 @@
+[
+ {
+  "k": "h01_1",
+  "seg": "h01",
+  "cue": "July, fifteen eighteen.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Calendar page JULY 1518 with a tiny ink drawing of a church spire and a tag STRASBOURG",
+  "text": "JULY 1518",
+  "gag": ""
+ },
+ {
+  "k": "h01_2",
+  "seg": "h01",
+  "cue": "A woman in Strasbourg steps into the street and starts to dance.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Narrow half-timbered street, a woman in a long dress and white cap dancing alone with arms up, three bored townsfolk watching",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h01_3",
+  "seg": "h01",
+  "cue": "Nobody asked her to.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Woman mid-twirl, a watcher with a puzzled face holding a sign NO ONE ASKED",
+  "text": "NO ONE ASKED",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "h01_4",
+  "seg": "h01",
+  "cue": "Nobody can make her stop.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Her feet in shoes mid-hop, a little STOP sign leaning on a wall being ignored",
+  "text": "STOP",
+  "gag": "ignored stop sign"
+ },
+ {
+  "k": "h02_1",
+  "seg": "h02",
+  "cue": "Krog see lady dance.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog pointing at a dancing woman in the distance, mouth open",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h02_2",
+  "seg": "h02",
+  "cue": "Krog join.",
+  "framing": "wide",
+  "krog": "right arm fistUp, left arm fistUp, mouth grin, eyes closed, brows normal, costume pelt",
+  "desc": "Krog and the woman both dancing, Krog stiff with arms up and eyes shut",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h02_3",
+  "seg": "h02",
+  "cue": "Krog not know why.",
+  "framing": "close",
+  "krog": "right arm shrug, left arm hang, mouth flat, eyes side, brows worried, costume pelt",
+  "desc": "Krog shrugging with question marks around his head",
+  "text": "",
+  "gag": "question marks"
+ },
+ {
+  "k": "h03_1",
+  "seg": "h03",
+  "cue": "A month later, hundreds of people could not stop either.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Packed street full of tiny dancers of all kinds, hats flying, one baker still holding a loaf",
+  "text": "HUNDREDS",
+  "gag": ""
+ },
+ {
+  "k": "h03_2",
+  "seg": "h03",
+  "cue": "Welcome to the dance plague of fifteen eighteen,",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Title card DANCE PLAGUE 1518 with a pair of tiny dancing feet underneath",
+  "text": "DANCE PLAGUE 1518",
+  "gag": ""
+ },
+ {
+  "k": "h03_3",
+  "seg": "h03",
+  "cue": "where nobody signed up for cardio and everybody got a lot.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Gym sign-up form, CARDIO box unticked, a big stamp ENROLLED ANYWAY over it",
+  "text": "CARDIO: MANDATORY",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "h04_1",
+  "seg": "h04",
+  "cue": "Krog know cardio.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm fistUp, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog flexing proudly with a smug grin",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h04_2",
+  "seg": "h04",
+  "cue": "Krog run from bear.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth open, eyes wide, brows worried, costume pelt",
+  "desc": "Krog sprinting with sweat drops, a bear chasing him",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "h04_3",
+  "seg": "h04",
+  "cue": "Krog stop when bear stop.",
+  "framing": "close",
+  "krog": "right arm hang, left arm scratch, mouth smirk, eyes closed, brows normal, costume pelt",
+  "desc": "Krog relieved and panting, a polite bear sitting in the corner",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h05_1",
+  "seg": "h05",
+  "cue": "Meet Krog, our guest from the very left of the timeline.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Timeline bar with a KROG pin at the far left end",
+  "text": "KROG: FAR LEFT",
+  "gag": ""
+ },
+ {
+  "k": "h05_2",
+  "seg": "h05",
+  "cue": "Today he is the dance expert.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Krog with glasses and a name tag DANCE EXPERT, arms folded proudly",
+  "text": "DANCE EXPERT",
+  "gag": ""
+ },
+ {
+  "k": "h05_3",
+  "seg": "h05",
+  "cue": "He has no rhythm, but he has a lot of confidence.",
+  "framing": "wide",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes closed, brows normal, costume pelt",
+  "desc": "Krog in a stiff dance pose next to a metronome, mock meter RHYTHM 0 percent and a trophy CONFIDENCE 100 percent",
+  "text": "RHYTHM 0%",
+  "gag": "mock UI"
+ },
+ {
+  "k": "h06_1",
+  "seg": "h06",
+  "cue": "Krog dance expert.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Krog with glasses, chest out, very proud",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h06_2",
+  "seg": "h06",
+  "cue": "Krog hips do one move.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth open, eyes normal, brows normal, costume pelt",
+  "desc": "Krog swinging his hips to the left with motion lines",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "h06_3",
+  "seg": "h06",
+  "cue": "Move is lean.",
+  "framing": "split",
+  "krog": "right arm hang, left arm hang, mouth smirk, eyes side, brows normal, costume pelt",
+  "desc": "Left panel MOVE ONE LEAN with Krog leaning, right panel MOVE TWO blank with a cobweb",
+  "text": "MOVE 2: ---",
+  "gag": "undercut"
+ },
+ {
+  "k": "h07_1",
+  "seg": "h07",
+  "cue": "Five proofs that this really happened, one twist that makes it worse, and one recap.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "List on a board: FIVE PROOFS, ONE TWIST, ONE RECAP with check boxes",
+  "text": "5 PROOFS + 1 TWIST",
+  "gag": ""
+ },
+ {
+  "k": "h07_2",
+  "seg": "h07",
+  "cue": "Fair warning, a five hundred year old story is probably part legend,",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Dusty old book with a cobweb and a stamp PROBABLY LEGEND",
+  "text": "PROBABLY LEGEND",
+  "gag": ""
+ },
+ {
+  "k": "h07_3",
+  "seg": "h07",
+  "cue": "so we will tell you which parts.",
+  "framing": "medium",
+  "krog": "right arm chin, left arm hang, mouth smirk, eyes squint, brows raised, costume pelt, glasses",
+  "desc": "Krog professor peering through a magnifying glass at the book",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b101_1",
+  "seg": "b101",
+  "cue": "Proof one.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chapter card PROOF 1 with a single dancing woman icon",
+  "text": "PROOF 1: ONE WOMAN",
+  "gag": ""
+ },
+ {
+  "k": "b101_2",
+  "seg": "b101",
+  "cue": "One woman. The records call her Frau Troffea.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Small framed portrait of a woman in a white cap with a name tag FRAU TROFFEA",
+  "text": "FRAU TROFFEA",
+  "gag": ""
+ },
+ {
+  "k": "b101_3",
+  "seg": "b101",
+  "cue": "Around the fourteenth of July, she started dancing in a Strasbourg street.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Wall calendar with 14 JULY circled in red beside the street where a woman dances",
+  "text": "~14 JULY",
+  "gag": ""
+ },
+ {
+  "k": "b101_4",
+  "seg": "b101",
+  "cue": "She did not stop for days.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Wall calendar with four days crossed off and a pair of shoes still tapping",
+  "text": "DAY 1 2 3 4",
+  "gag": "mock calendar"
+ },
+ {
+  "k": "b102_1",
+  "seg": "b102",
+  "cue": "Krog dance one minute. Krog need nap.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes closed, brows worried, costume pelt",
+  "desc": "Krog collapsed on a rock, exhausted, sleepy, tiny zzz",
+  "text": "",
+  "gag": "zzz"
+ },
+ {
+  "k": "b102_2",
+  "seg": "b102",
+  "cue": "Lady dance for days. Krog tired from watching.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm scratch, mouth frown, eyes squint, brows worried, costume pelt, sit",
+  "desc": "Woman dancing far in the background, Krog sitting on a rock in front with huge eye bags and sweat",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "b103_1",
+  "seg": "b103",
+  "cue": "Chroniclers say she danced until she dropped, napped, and then started again.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Woman asleep on the cobbles with zzz, one foot still tapping",
+  "text": "NAP BREAK",
+  "gag": "zzz"
+ },
+ {
+  "k": "b103_2",
+  "seg": "b103",
+  "cue": "Nobody knows why.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Parchment with a huge question mark and the words WHY NO IDEA",
+  "text": "WHY? NO IDEA",
+  "gag": ""
+ },
+ {
+  "k": "b104_1",
+  "seg": "b104",
+  "cue": "At first, the neighbours in Strasbourg, then part of the Holy Roman Empire, probably treated it as a free show.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Crowd watching the woman and chewing pretzels, a banner FREE SHOW and a small eagle flag",
+  "text": "FREE SHOW",
+  "gag": ""
+ },
+ {
+  "k": "b105_1",
+  "seg": "b105",
+  "cue": "Krog sell tickets.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes up, brows raised, costume pelt",
+  "desc": "Krog with a roll of tickets, big grin",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b105_2",
+  "seg": "b105",
+  "cue": "Krog take payment in bread.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Ticket booth sign 1 TICKET = 1 BREAD with a pile of loaves",
+  "text": "1 TICKET = 1 BREAD",
+  "gag": "mock price sign"
+ },
+ {
+  "k": "b201_1",
+  "seg": "b201",
+  "cue": "Proof two. Dancing is contagious.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chapter card PROOF 2 with a dance step icon and a little arrow hopping between stick figures",
+  "text": "PROOF 2: IT SPREADS",
+  "gag": ""
+ },
+ {
+  "k": "b201_2",
+  "seg": "b201",
+  "cue": "Within about a week, dozens of people had joined her.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "The woman with a small line of a dozen dancers behind her and a sign WEEK ONE",
+  "text": "WEEK 1: DOZENS",
+  "gag": ""
+ },
+ {
+  "k": "b201_3",
+  "seg": "b201",
+  "cue": "By August, chroniclers reported up to four hundred dancers.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Entire square filled with tiny dancers, banner counter UP TO 400",
+  "text": "UP TO 400",
+  "gag": "mock counter"
+ },
+ {
+  "k": "b202_1",
+  "seg": "b202",
+  "cue": "Krog count dancers. Krog run out of fingers.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm fistUp, mouth open, eyes wide, brows worried, costume pelt",
+  "desc": "Krog holding up all ten fingers in front of a crowd, sweating",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "b202_2",
+  "seg": "b202",
+  "cue": "Krog run out of toes.",
+  "framing": "close",
+  "krog": "right arm hang, left arm scratch, mouth frown, eyes small, brows worried, costume pelt",
+  "desc": "Krog looking down at his wiggling bare toes",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b202_3",
+  "seg": "b202",
+  "cue": "Krog start over.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Tally marks on a cave wall with a hand wiping them away",
+  "text": "COUNT: RESTART",
+  "gag": ""
+ },
+ {
+  "k": "b203_1",
+  "seg": "b203",
+  "cue": "Four hundred people in a medieval town,",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Medieval town gate with a big banner 400 and tiny dancers pouring through",
+  "text": "400",
+  "gag": ""
+ },
+ {
+  "k": "b203_2",
+  "seg": "b203",
+  "cue": "no group chat, no Wi-Fi.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel a phone with a crossed-out chat bubble, right panel a crossed-out Wi-Fi symbol",
+  "text": "NO CHAT / NO WI-FI",
+  "gag": ""
+ },
+ {
+  "k": "b203_3",
+  "seg": "b203",
+  "cue": "Just word of mouth and sore feet.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "A mouth whispering PSST into an ear next to a pair of bandaged feet",
+  "text": "WORD OF MOUTH",
+  "gag": ""
+ },
+ {
+  "k": "b204_1",
+  "seg": "b204",
+  "cue": "Reports say many danced until they could hardly stand, with feet in terrible shape.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Bandaged feet with plasters and little OUCH stars",
+  "text": "OUCH",
+  "gag": "stars"
+ },
+ {
+  "k": "b205_1",
+  "seg": "b205",
+  "cue": "Krog feet hurt from walking. Krog not dance.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth flat, eyes closed, brows normal, costume pelt, sit",
+  "desc": "Krog sitting on a rock with his feet in a bucket of water, dancers far behind",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b205_2",
+  "seg": "b205",
+  "cue": "Krog smart.",
+  "framing": "close",
+  "krog": "right arm chin, left arm hang, mouth smirk, eyes side, brows raised, costume pelt",
+  "desc": "Krog tapping his head smugly",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b301_1",
+  "seg": "b301",
+  "cue": "Proof three, and this one is a warning label.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chapter card PROOF 3 with a big yellow warning triangle",
+  "text": "PROOF 3: WARNING",
+  "gag": ""
+ },
+ {
+  "k": "b301_2",
+  "seg": "b301",
+  "cue": "You may have heard that around fifteen people died every day.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Doctor shaking his head beside a board 15 PER DAY, a dizzy exhausted dancer on the ground with stars",
+  "text": "15 / DAY?",
+  "gag": "stars"
+ },
+ {
+  "k": "b301_3",
+  "seg": "b301",
+  "cue": "That claim shows up in later sources.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Old book page with a sticky note WRITTEN LATER and an ink blot",
+  "text": "WRITTEN LATER",
+  "gag": "sticky note"
+ },
+ {
+  "k": "b301_4",
+  "seg": "b301",
+  "cue": "Historians doubt it. A lot.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Bearded historian with glasses raising one eyebrow, a big DOUBT stamp",
+  "text": "DOUBT",
+  "gag": "stamp"
+ },
+ {
+  "k": "b302_1",
+  "seg": "b302",
+  "cue": "Krog check number. Fifteen sound big.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm scratch, mouth frown, eyes squint, brows raised, costume pelt, glasses",
+  "desc": "Krog squinting at a sign saying 15 and scratching his head",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b302_2",
+  "seg": "b302",
+  "cue": "Krog ask for receipt.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Long receipt paper with the line PROOF and nothing next to it",
+  "text": "RECEIPT: NONE",
+  "gag": "mock receipt"
+ },
+ {
+  "k": "b303_1",
+  "seg": "b303",
+  "cue": "The honest version: some dancers may have died of exhaustion, strokes, or heart trouble.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "A few exhausted dancers lying on the street with stars and zzz, a doctor shaking his head",
+  "text": "MAYBE SOME",
+  "gag": "stars"
+ },
+ {
+  "k": "b303_2",
+  "seg": "b303",
+  "cue": "How many, nobody knows.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "A giant question mark on a plain card with three small question marks",
+  "text": "HOW MANY? ???",
+  "gag": ""
+ },
+ {
+  "k": "b303_3",
+  "seg": "b303",
+  "cue": "The records from that summer are thin,",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Torn parchment with only four lines of text and a stamp 4 PAGES",
+  "text": "RECORDS: 4 PAGES",
+  "gag": "mock UI"
+ },
+ {
+  "k": "b303_4",
+  "seg": "b303",
+  "cue": "and stories got bigger every time someone retold them.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel a small fish labelled RETELLING 1, right panel a gigantic fish labelled RETELLING 5",
+  "text": "RETELLING 1 / 5",
+  "gag": "exaggeration"
+ },
+ {
+  "k": "b305_1",
+  "seg": "b305",
+  "cue": "Krog trust source. Source is Krog cousin.",
+  "framing": "medium",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog thumbs up next to a shifty small caveman cousin with narrow eyes",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b305_2",
+  "seg": "b305",
+  "cue": "Cousin lie.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Stone tablet COUSIN SAYS 50 MAMMOTHS with a stamp NOT TRUE",
+  "text": "NOT TRUE",
+  "gag": "stamp"
+ },
+ {
+  "k": "b401_1",
+  "seg": "b401",
+  "cue": "Proof four. This was not the first time.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chapter card PROOF 4 with two dancing silhouettes",
+  "text": "PROOF 4: NOT THE FIRST",
+  "gag": ""
+ },
+ {
+  "k": "b401_2",
+  "seg": "b401",
+  "cue": "In thirteen seventy four, crowds danced through towns along the Rhine, including Aachen.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Winding Rhine river with tiny towns labelled AACHEN and dancers marching along the banks",
+  "text": "1374: RHINE",
+  "gag": ""
+ },
+ {
+  "k": "b401_3",
+  "seg": "b401",
+  "cue": "Strasbourg was the sequel.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Movie poster DANCE PLAGUE 2 STRASBOURG",
+  "text": "DANCE PLAGUE 2",
+  "gag": "movie poster"
+ },
+ {
+  "k": "b402_1",
+  "seg": "b402",
+  "cue": "Krog hate sequel. Sequel always worse.",
+  "framing": "close",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes squint, brows angry, costume pelt",
+  "desc": "Krog frowning with angry eyebrows",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b402_2",
+  "seg": "b402",
+  "cue": "Krog still watch.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth grin, eyes wide, brows normal, costume pelt, sit",
+  "desc": "Krog sitting in front of the poster with a bucket of snacks, eyes wide",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b403_1",
+  "seg": "b403",
+  "cue": "So what was going on?",
+  "framing": "wide",
+  "krog": "shrug",
+  "desc": "Krog in peasant tunic shrugging next to a big question-mark board, a tired dancer leaning on him",
+  "text": "WHAT HAPPENED?",
+  "gag": ""
+ },
+ {
+  "k": "b403_1b",
+  "seg": "b403",
+  "cue": "The classic suspect is ergot, a fungus that grows on rye and can poison bread.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel police lineup mugshot of a purple fungus tagged ERGOT, right panel a rye loaf with purple spots",
+  "text": "SUSPECT: ERGOT",
+  "gag": "police lineup"
+ },
+ {
+  "k": "b403_2",
+  "seg": "b403",
+  "cue": "Ergot can cause hallucinations and painful cramps.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Slice of bread with swirly eyes, a spiral above it and little lightning cramps",
+  "text": "BAD BREAD",
+  "gag": "spiral"
+ },
+ {
+  "k": "b404_1",
+  "seg": "b404",
+  "cue": "The problem? Ergot makes your muscles convulse, not dance in rhythm for hours.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Two figures: one shaking in jagged lines with a red cross, one waltzing neatly with a green check",
+  "text": "SHAKING / DANCING",
+  "gag": "check mark"
+ },
+ {
+  "k": "b404_2",
+  "seg": "b404",
+  "cue": "Most historians doubt it.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Historian shaking his head over a file stamped NOPE",
+  "text": "MOSTLY DOUBTED",
+  "gag": "stamp"
+ },
+ {
+  "k": "b404_3",
+  "seg": "b404",
+  "cue": "Nobody has ever convulsed through a whole polka.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Sheet music POLKA with a jagged scribble through it and a red X",
+  "text": "POLKA: FAILED",
+  "gag": ""
+ },
+ {
+  "k": "b405_1",
+  "seg": "b405",
+  "cue": "Krog eat bad bread once.",
+  "framing": "close",
+  "krog": "right arm shrug, left arm hang, mouth frown, eyes small, brows worried, hold rock, costume pelt",
+  "desc": "Krog with a green face holding a mouldy bread slice",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b405_2",
+  "seg": "b405",
+  "cue": "Krog not dance. Krog lie down and cry.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth frown, eyes closed, brows worried, costume pelt",
+  "desc": "Krog lying flat on a big rock crying a little fountain of tears, mouldy bread beside him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b501_1",
+  "seg": "b501",
+  "cue": "Proof five, the explanation many historians prefer.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chapter card PROOF 5 with a stress cloud icon",
+  "text": "PROOF 5: STRESS",
+  "gag": ""
+ },
+ {
+  "k": "b501_2",
+  "seg": "b501",
+  "cue": "Historian John Waller argues it was probably mass psychogenic illness,",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Professor with glasses at a lectern, board showing a very long word",
+  "text": "MASS PSYCHOGENIC ILLNESS",
+  "gag": ""
+ },
+ {
+  "k": "b501_3",
+  "seg": "b501",
+  "cue": "which means stress can make real bodies do real things.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Tiny sweating brain pulling a lever labelled FEET that moves a dancing shoe",
+  "text": "STRESS -> FEET",
+  "gag": ""
+ },
+ {
+  "k": "b502_1",
+  "seg": "b502",
+  "cue": "And Strasbourg was stressed.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Gauge with the needle pinned in the red zone labelled STRESS",
+  "text": "STRESS: MAX",
+  "gag": "gauge"
+ },
+ {
+  "k": "b502_2",
+  "seg": "b502",
+  "cue": "Harsh winters, failed harvests, hunger, and disease had battered the region for years.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "A villager squashed under four labelled boulders WINTER, FAMINE, DISEASE and BAD HARVEST",
+  "text": "4 BOULDERS",
+  "gag": "weight metaphor"
+ },
+ {
+  "k": "b503_1",
+  "seg": "b503",
+  "cue": "Krog know stress. Krog stress when mammoth come.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth open, eyes wide, brows worried, costume pelt",
+  "desc": "Krog sweating while a giant mammoth silhouette looms behind him",
+  "text": "",
+  "gag": "sweat"
+ },
+ {
+  "k": "b503_2",
+  "seg": "b503",
+  "cue": "Krog not dance. Krog scream.",
+  "framing": "close",
+  "krog": "right arm fistUp, left arm fistUp, mouth open, eyes closed, brows worried, costume pelt",
+  "desc": "Krog screaming with eyes shut",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b504_1",
+  "seg": "b504",
+  "cue": "Add a local belief in Saint Vitus, said to curse sinners with uncontrollable dancing,",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Portrait of Saint Vitus with a halo pointing a beam at tiny dancing feet",
+  "text": "ST VITUS: DANCE CURSE",
+  "gag": ""
+ },
+ {
+  "k": "b504_2",
+  "seg": "b504",
+  "cue": "and you get a perfect recipe.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Recipe card: ONE FAMINE, ONE FEAR, ONE SAINT, STIR, in a cooking pot",
+  "text": "RECIPE: PANIC",
+  "gag": "recipe"
+ },
+ {
+  "k": "b504_3",
+  "seg": "b504",
+  "cue": "If you believe a saint can make you dance, a brain under pressure may just obey.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Woman's head with a thought bubble of the saint pointing and her feet twitching below",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b505_1",
+  "seg": "b505",
+  "cue": "Krog believe in bread saint. Bread saint never curse.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm fistUp, mouth grin, eyes closed, brows raised, costume pelt",
+  "desc": "Krog praying in front of a loaf with a halo",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "b505_2",
+  "seg": "b505",
+  "cue": "Bread saint just feed.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth grin, eyes closed, brows normal, costume pelt",
+  "desc": "Krog happily biting the halo loaf while sparkles fall",
+  "text": "",
+  "gag": "undercut"
+ },
+ {
+  "k": "t01_1",
+  "seg": "t01",
+  "cue": "Now the twist.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Big card TWIST with a spiral and a drum-roll mark",
+  "text": "THE TWIST",
+  "gag": ""
+ },
+ {
+  "k": "t01_2",
+  "seg": "t01",
+  "cue": "The doctors had a diagnosis.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Medieval doctor in a robe pointing at a chart titled DIAGNOSIS",
+  "text": "DIAGNOSIS",
+  "gag": ""
+ },
+ {
+  "k": "t01_3",
+  "seg": "t01",
+  "cue": "Not astrology, not ghosts, but hot blood.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Checklist: ASTROLOGY crossed out, GHOSTS crossed out, HOT BLOOD ticked with a little thermometer",
+  "text": "HOT BLOOD",
+  "gag": "check mark"
+ },
+ {
+  "k": "t01_4",
+  "seg": "t01",
+  "cue": "And the cure for hot blood? More dancing.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Doctor handing a huge scroll PRESCRIPTION DANCE MORE to a horrified patient",
+  "text": "RX: DANCE MORE",
+  "gag": "prescription"
+ },
+ {
+  "k": "t02_1",
+  "seg": "t02",
+  "cue": "Krog hear wrong. Doctor say dance more?",
+  "framing": "close",
+  "krog": "right arm hang, left arm scratch, mouth o, eyes wide, brows raised, costume pelt",
+  "desc": "Krog with a hand at his ear and question marks",
+  "text": "",
+  "gag": "??"
+ },
+ {
+  "k": "t02_2",
+  "seg": "t02",
+  "cue": "Krog doctor say drink water.",
+  "framing": "medium",
+  "krog": "right arm shrug, left arm hang, mouth smirk, eyes normal, brows raised, hold bowl, costume pelt, glasses",
+  "desc": "Krog doctor with glasses holding a bowl of water proudly",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t03_1",
+  "seg": "t03",
+  "cue": "So the city council went all in.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Stack of coins pushed to the table centre with a tag ALL IN DANCING",
+  "text": "ALL IN",
+  "gag": ""
+ },
+ {
+  "k": "t03_2",
+  "seg": "t03",
+  "cue": "They cleared the guild halls and a grain market, built a wooden stage,",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Empty grain market with a carpenter hammering a wooden stage, a sign GUILD HALL",
+  "text": "NEW STAGE",
+  "gag": ""
+ },
+ {
+  "k": "t03_3",
+  "seg": "t03",
+  "cue": "hired musicians,",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Three musicians with a drum, pipe and lute on the stage",
+  "text": "LIVE MUSIC",
+  "gag": ""
+ },
+ {
+  "k": "t03_4",
+  "seg": "t03",
+  "cue": "and even paid strong men to hold the dancers up and keep them moving.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Two burly men in tunics holding up a wobbly exhausted dancer by the armpits, a coin purse at their belt",
+  "text": "PAID TO HOLD",
+  "gag": "exaggeration"
+ },
+ {
+  "k": "t04_1",
+  "seg": "t04",
+  "cue": "Imagine a house on fire.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Small cartoon house with big flames and a bucket beside it",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t04_2",
+  "seg": "t04",
+  "cue": "Now imagine the fire brigade arriving with a truckload of firewood and a band.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Cart piled with logs and a marching band led by men in fireman helmets",
+  "text": "FIREWOOD DELIVERY",
+  "gag": "undercut"
+ },
+ {
+  "k": "t04_3",
+  "seg": "t04",
+  "cue": "It got worse.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Chart with a red arrow shooting up off the page labelled DANCERS",
+  "text": "WORSE",
+  "gag": "mock chart"
+ },
+ {
+  "k": "t04_4",
+  "seg": "t04",
+  "cue": "More people joined, because a stage with live music is excellent advertising.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Crowd hurrying toward the stage under a banner FREE DANCE",
+  "text": "FREE DANCE",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "t05_1",
+  "seg": "t05",
+  "cue": "So the council reversed course.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Road sign with a big U-turn arrow",
+  "text": "U-TURN",
+  "gag": ""
+ },
+ {
+  "k": "t05_2",
+  "seg": "t05",
+  "cue": "The stage went.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Carpenter carrying planks away from a half-demolished stage",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "t05_3",
+  "seg": "t05",
+  "cue": "Public music and dancing were banned,",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Sign with a crossed-out music note and crossed-out dancing feet",
+  "text": "NO MUSIC. NO DANCING.",
+  "gag": "ban sign"
+ },
+ {
+  "k": "t05_4",
+  "seg": "t05",
+  "cue": "except for things like weddings with string instruments.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Small wedding with a violinist and lute player, a guard nodding at the gate",
+  "text": "EXCEPT WEDDINGS",
+  "gag": ""
+ },
+ {
+  "k": "t05_5",
+  "seg": "t05",
+  "cue": "The dancers were sent to the shrine of Saint Vitus near Saverne.",
+  "framing": "medium",
+  "krog": "none",
+  "desc": "Cart of tired dancers rolling toward a signpost SAVERNE and a small chapel",
+  "text": "SHRINE OF ST VITUS",
+  "gag": ""
+ },
+ {
+  "k": "t06_1",
+  "seg": "t06",
+  "cue": "They were given red shoes, with crosses marked on them in holy oil.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Pair of red shoes, a priest dabbing a cross of holy oil on one with a small oil bottle",
+  "text": "RED SHOES + HOLY OIL",
+  "gag": ""
+ },
+ {
+  "k": "t06_2",
+  "seg": "t06",
+  "cue": "By early September, the outbreak faded.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "Nearly empty street, a single falling leaf, sleepy citizens on steps with zzz",
+  "text": "SEPTEMBER: QUIET",
+  "gag": "zzz"
+ },
+ {
+  "k": "t06_3",
+  "seg": "t06",
+  "cue": "Whether it was the shoes, the ban, or plain exhaustion, nobody can say.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel red shoe and ban sign with question marks, right panel exhausted dancer asleep",
+  "text": "SHOES? BAN? NAP?",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "t07_1",
+  "seg": "t07",
+  "cue": "Krog want red shoes. Krog want cross.",
+  "framing": "close",
+  "krog": "right arm shrug, left arm hang, mouth grin, eyes up, brows raised, costume pelt",
+  "desc": "Krog hugging a pair of red shoes with hearts in his eyes",
+  "text": "",
+  "gag": "hearts"
+ },
+ {
+  "k": "t07_2",
+  "seg": "t07",
+  "cue": "Krog put on shoes. Krog now cured of everything.",
+  "framing": "wide",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt, extras shades",
+  "desc": "Krog wearing huge red shoes with crosses, sparkles around him",
+  "text": "CURED: EVERYTHING",
+  "gag": ""
+ },
+ {
+  "k": "r01_1",
+  "seg": "r01",
+  "cue": "Time for five lessons.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Chalkboard card with the title FIVE LESSONS",
+  "text": "5 LESSONS",
+  "gag": ""
+ },
+ {
+  "k": "r01_2",
+  "seg": "r01",
+  "cue": "One. One woman started it, probably.",
+  "framing": "medium",
+  "krog": "right arm point, left arm hang, mouth grin, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Krog professor pointing at a board item 1 ONE WOMAN",
+  "text": "1: ONE WOMAN",
+  "gag": ""
+ },
+ {
+  "k": "r01_3",
+  "seg": "r01",
+  "cue": "Two. It grew from dozens to maybe four hundred.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Board item 2 with a growing bar chart from DOZENS to 400",
+  "text": "2: DOZENS TO 400?",
+  "gag": "mock chart"
+ },
+ {
+  "k": "r01_4",
+  "seg": "r01",
+  "cue": "Three. The fifteen deaths a day is probably an exaggeration.",
+  "framing": "close",
+  "krog": "none",
+  "desc": "Board item 3 with 15 PER DAY being rubbed out by a big eraser",
+  "text": "3: 15/DAY? ERASED",
+  "gag": "eraser"
+ },
+ {
+  "k": "r02_1",
+  "seg": "r02",
+  "cue": "Krog hold up fingers. Krog count three.",
+  "framing": "medium",
+  "krog": "right arm fistUp, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog proudly holding up three fingers",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r02_2",
+  "seg": "r02",
+  "cue": "Krog run out. Krog use toes.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Krog's bare foot with five toes wiggling and a tiny number 4",
+  "text": "TOES: 5",
+  "gag": "undercut"
+ },
+ {
+  "k": "r03_1",
+  "seg": "r03",
+  "cue": "Four. Ergot is unlikely, and stress is the better suspect.",
+  "framing": "split",
+  "krog": "none",
+  "desc": "Left panel ergot with a red X, right panel a stress cloud with a green check",
+  "text": "ERGOT NO / STRESS YES",
+  "gag": "check mark"
+ },
+ {
+  "k": "r03_2",
+  "seg": "r03",
+  "cue": "Five. When you cannot fix a panic, do not give it a stage and a band.",
+  "framing": "wide",
+  "krog": "none",
+  "desc": "A bomb labelled PANIC on a stage with a band playing and a sweating mayor holding a microphone",
+  "text": "PANIC + STAGE = BAD",
+  "gag": "ironic caption"
+ },
+ {
+  "k": "r04_1",
+  "seg": "r04",
+  "cue": "Krog add lesson six.",
+  "framing": "close",
+  "krog": "right arm fistUp, left arm hang, mouth smirk, eyes normal, brows raised, costume pelt, glasses",
+  "desc": "Krog with glasses raising one finger",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "r04_2",
+  "seg": "r04",
+  "cue": "Sit down. Sitting best.",
+  "framing": "medium",
+  "krog": "right arm hang, left arm hang, mouth smirk, eyes normal, brows normal, costume pelt, extras shades",
+  "desc": "Krog sitting calmly on a rock with sunglasses, relaxed",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o01_1",
+  "seg": "o01",
+  "cue": "If your feet hurt just from reading this, subscribe.",
+  "framing": "insert",
+  "krog": "none",
+  "desc": "Red subscribe button with a plaster and a tiny bandaged foot",
+  "text": "SUBSCRIBE",
+  "gag": ""
+ },
+ {
+  "k": "o01_2",
+  "seg": "o01",
+  "cue": "Next time, more history your teacher skipped because it was too weird for the test.",
+  "framing": "card",
+  "krog": "none",
+  "desc": "Textbook with a page taped shut, label TOO WEIRD FOR THE TEST",
+  "text": "TOO WEIRD FOR THE TEST",
+  "gag": ""
+ },
+ {
+  "k": "o01_3",
+  "seg": "o01",
+  "cue": "Thanks for watching.",
+  "framing": "medium",
+  "krog": "right arm wave, left arm hang, mouth grin, eyes normal, brows normal, costume pelt",
+  "desc": "Krog waving goodbye with a big grin",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o02_1",
+  "seg": "o02",
+  "cue": "Krog go sit. Krog sit very still.",
+  "framing": "wide",
+  "krog": "right arm hang, left arm hang, mouth smirk, eyes closed, brows normal, costume pelt, sit",
+  "desc": "Krog sitting perfectly still on a rock while tiny dancing silhouettes whirl behind him",
+  "text": "",
+  "gag": ""
+ },
+ {
+  "k": "o02_2",
+  "seg": "o02",
+  "cue": "Stay Krog.",
+  "framing": "close",
+  "krog": "right arm thumb, left arm hang, mouth grin, eyes normal, brows normal, costume pelt, extras shades",
+  "desc": "Krog with sunglasses giving a thumbs up",
+  "text": "STAY KROG",
+  "gag": ""
+ }
+]

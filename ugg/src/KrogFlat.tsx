@@ -44,9 +44,11 @@ export type KrogFlatProps = {
 	blink?: number; // 0..1
 	lean?: number; // degrees, body tilt
 	hold?: 'rock' | 'bigRock' | 'coin' | 'sword' | 'torch' | 'scroll' | 'comb' | 'axe' | 'soap' | 'spear' | 'shield' | 'fox' | 'bowl' | 'rifle'; // rock/coin/scroll on right palm (right='shrug'); sword/torch in right fist (right='fistUp'); bigRock over both fists
-	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan' | 'slouch' | 'nemes';
-	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan' | 'digger' | 'pharaoh'; // spartan = red cloak, shaved head
+	hat?: 'laurel' | 'helmet' | 'crown' | 'furhat' | 'horns' | 'viking' | 'spartan' | 'slouch' | 'nemes' | 'hood';
+	costume?: 'toga' | 'armor' | 'emperor' | 'viking' | 'spartan' | 'digger' | 'pharaoh' | 'peasant'; // peasant = 1518 wool tunic, rope belt, patch // spartan = red cloak, shaved head
 	seat?: string; // colour of the sit rock (e.g. wood for a stump)
+	redshoes?: boolean; // red shoes with a white cross (St Vitus cure)
+	kick?: boolean; // near leg kicked up (dancing)
 	dirt?: boolean; // mud smudges + stink lines + flies // rock on right palm (use right='shrug') or big rock over both fists (fistUp)
 };
 
@@ -302,7 +304,12 @@ const Head: React.FC<Required<Pick<KrogFlatProps, 'mouth' | 'eyes' | 'brow' | 's
 };
 
 // ---------- legs / boots ----------
-const Boot: React.FC<{x: number; y: number; m?: 1 | -1; bare?: boolean}> = ({x, y, m = 1, bare}) => bare ? (
+const Boot: React.FC<{x: number; y: number; m?: 1 | -1; bare?: boolean; red?: boolean}> = ({x, y, m = 1, bare, red}) => red ? (
+	<g transform={`translate(${x} ${y}) scale(${m} 1)`}>
+		<P d="M-38,0 C-44,26 -46,52 -34,64 C-20,72 30,72 52,68 C78,64 80,44 60,36 C50,32 42,26 40,0 Z" fill="#C8202A" />
+		<path d="M8,24 v30 M-6,38 h28" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" />
+	</g>
+) : bare ? (
 	<g transform={`translate(${x} ${y}) scale(${m} 1)`}>
 		<P d="M-34,0 C-40,30 -42,54 -30,64 C-16,72 34,72 58,66 C78,60 74,46 56,42 C46,38 40,28 38,0 Z" fill={F.skin} />
 		<Line d="M46,46 v14 M60,48 v12" w={4} />
@@ -333,6 +340,8 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 	costume,
 	dirt = false,
 	seat,
+	redshoes = false,
+	kick = false,
 }) => {
 	const clip = useId();
 	const RA = rightArm(right, sit);
@@ -425,6 +434,18 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 					<path d="M154,274 C220,374 440,374 506,274 M232,256 C270,316 390,316 428,256" fill="none" stroke={F.ink} strokeWidth={5} />
 				</g>
 			)}
+			{costume === 'peasant' && (
+				<g>
+					<path d="M140,300 C170,250 230,232 262,240 C290,268 370,268 398,240 C430,232 480,256 490,300 L466,548 L440,560 L420,546 L396,566 L370,550 L340,568 L312,550 L286,568 L258,550 L232,566 L206,548 L166,548 Z" fill="#7E8C5A" stroke={F.ink} strokeWidth={LW} strokeLinejoin="round" />
+					<path d="M262,240 C290,276 370,276 398,240" fill="none" stroke={F.ink} strokeWidth={5} />
+					<path d="M330,262 L330,330 M318,282 h24 M318,306 h24" stroke={F.ink} strokeWidth={4} />
+					<path d="M172,470 C260,486 380,486 458,470" fill="none" stroke="#C9A86A" strokeWidth={18} />
+					<path d="M172,470 C260,486 380,486 458,470" fill="none" stroke={F.ink} strokeWidth={4} strokeDasharray="10 8" />
+					<path d="M300,480 C292,510 286,530 296,548 M312,482 C318,512 328,530 320,546" fill="none" stroke="#C9A86A" strokeWidth={9} strokeLinecap="round" />
+					<rect x={392} y={366} width={58} height={50} rx={6} fill="#A88B5A" stroke={F.ink} strokeWidth={5} transform="rotate(8 421 391)" />
+					<path d="M398,372 l6,6 M444,374 l-6,6 M398,410 l6,-6 M444,412 l-6,-6" stroke={F.ink} strokeWidth={3} />
+				</g>
+			)}
 			{/* bone necklace (shows under the chin) */}
 			<Line d="M262,300 C286,334 310,346 330,346 C352,346 372,330 392,300" w={4} />
 			<g transform="translate(330 356) rotate(-10)">
@@ -489,6 +510,13 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 						</g>
 						<path d="M268,140 C260,66 444,66 436,140 L464,300 L420,300 L422,152 C398,134 306,134 282,152 L284,300 L240,300 Z" fill="none" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
 						<path d="M352,74 C340,80 344,100 352,108 C360,100 364,80 352,74 Z" fill="#C8202A" stroke={F.ink} strokeWidth={4} />
+					</g>
+				)}
+				{hat === 'hood' && (
+					<g>
+						<path d="M292,100 C246,64 196,80 178,150 C172,176 192,184 202,164 C214,124 246,110 290,122 Z" fill="#A8402E" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M270,150 C262,58 442,58 434,150 L448,252 C424,266 404,262 416,236 L420,154 C398,128 306,128 284,154 L288,236 C300,262 280,266 256,252 Z" fill="#A8402E" stroke={F.ink} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M286,150 C320,134 384,134 418,150" fill="none" stroke="#7E2E20" strokeWidth={6} />
 					</g>
 				)}
 				{hat === 'slouch' && (
@@ -617,19 +645,27 @@ export const KrogFlat: React.FC<KrogFlatProps> = ({
 						<g transform={`translate(0 ${bodyY}) rotate(${lean} 310 560)`}>{upper}</g>
 						{/* far leg hangs down the rock front */}
 						<P d={blob([[250, 600], [236, 652]], [34, 30])} fill={F.skin} />
-						<Boot x={232} y={650} m={-1} bare={costume === 'spartan'} />
+						<Boot x={232} y={650} m={-1} bare={costume === 'spartan'} red={redshoes} />
 						{/* near thigh horizontal, knee up, shin down */}
 						<P d={blob([[340, 590], [420, 580], [478, 572]], [44, 42, 38])} fill={F.skin} />
 						<P d={blob([[484, 586], [492, 648]], [32, 28])} fill={F.skin} />
-						<Boot x={496} y={648} bare={costume === 'spartan'} />
+						<Boot x={496} y={648} bare={costume === 'spartan'} red={redshoes} />
 						<g transform={`translate(0 ${bodyY})`}>{right === 'chin' && <ArmDraw a={RA} />}</g>
 					</g>
 				) : (
 					<g>
 						<P d={blob([[250, 530], [226, 604]], [32, 28])} fill={F.skin} />
-						<P d={blob([[372, 530], [394, 604]], [32, 28])} fill={F.skin} />
-						<Boot x={222} y={600} m={-1} bare={costume === 'spartan'} />
-						<Boot x={398} y={600} bare={costume === 'spartan'} />
+						{kick ? (
+							<g>
+								<P d={blob([[372, 530], [476, 496]], [32, 30])} fill={F.skin} />
+								<P d={blob([[484, 500], [548, 548]], [30, 26])} fill={F.skin} />
+								<g transform="rotate(-28 556 548)"><Boot x={556} y={540} bare={costume === 'spartan'} red={redshoes} /></g>
+							</g>
+						) : (
+							<P d={blob([[372, 530], [394, 604]], [32, 28])} fill={F.skin} />
+						)}
+						<Boot x={222} y={600} m={-1} bare={costume === 'spartan'} red={redshoes} />
+						{!kick && <Boot x={398} y={600} bare={costume === 'spartan'} red={redshoes} />}
 						<g transform={`rotate(${lean} 310 560)`}>
 							{upper}
 							{right === 'chin' && <ArmDraw a={RA} />}

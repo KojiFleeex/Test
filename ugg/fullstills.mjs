@@ -9,7 +9,7 @@ const V = process.env.VIDEO || 'full';
 const t = JSON.parse(fs.readFileSync(`src/video/${V}/shot_timing.json`));
 fs.mkdirSync(outdir, {recursive: true});
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
-const browserExecutable = '/opt/pw-browsers/chromium';
+const browserExecutable = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : null;
 const composition = await selectComposition({serveUrl, id: V === 'full' ? 'Full' : V[0].toUpperCase() + V.slice(1), inputProps: {voice: null}, browserExecutable});
 for (const [i, s] of t.shots.entries()) {
 	if (pre.length && !pre.some((p) => s.k.startsWith(p))) continue;
@@ -17,5 +17,5 @@ for (const [i, s] of t.shots.entries()) {
 	const fr = Math.round((s.start + Math.min(1.0, (end - s.start) / 2)) * 30);
 	await renderStill({composition, serveUrl, output: `${outdir}/${s.k}.png`, frame: fr, inputProps: {voice: null}, browserExecutable, scale: 0.5});
 }
-execFileSync('python3', ['-I', 'sheet.py', outdir]);
+execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-I', 'sheet.py', outdir]);
 console.log('done', outdir);

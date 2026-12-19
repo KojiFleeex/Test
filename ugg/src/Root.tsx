@@ -5,12 +5,13 @@ import {KrogSheet} from './KrogSheet';
 import {FlatSheet} from './FlatSheet';
 import {Profile, Banner} from './Branding';
 import {ThumbRome, ThumbRomeA, ThumbRomeB, ThumbRomeC, ThumbRomeD, ThumbRomeE, ThumbRome2A, ThumbRome2B, ThumbRome2C, ThumbVikingA, ThumbVikingB, ThumbVikingC, ThumbSpartanA, ThumbSpartanB, ThumbSpartanC, ThumbSpartanD, ThumbSpartanE, ThumbSpartanF, ThumbSpartanG, ThumbSpartanH, ThumbEmuA, ThumbEmuB, ThumbEmuC, ThumbEmuD, ThumbEmuE, ThumbCleoA, ThumbCleoB, ThumbCleoC, ThumbCleoD} from "./Thumb";
-import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople, SpartanProps, EmuSheet, EmuPeople, EmuProps, CleoSheet, CleoPeople, CleoProps} from './CostumeSheet';
+import {CostumeSheet, VikingSheet, VikingProps, SpartanSheet, SpartanPeople, SpartanProps, EmuSheet, EmuPeople, EmuProps, CleoSheet, CleoPeople, CleoProps, DanceSheet, DancePeople, DanceProps} from './CostumeSheet';
 import {FullVideo, FULL_TOTAL} from './video/full/FullVideo';
 import {VikingVideo, VIKING_TOTAL} from './video/viking/VikingVideo';
 import {SpartanVideo, SPARTAN_TOTAL} from './video/spartan/SpartanVideo';
 import {EmuVideo, EMU_TOTAL} from './video/emu/EmuVideo';
 import {CleoVideo, CLEO_TOTAL} from './video/cleo/CleoVideo';
+import {DanceVideo, DANCE_TOTAL} from './video/dance/DanceVideo';
 import {RomeVideo, TOTAL} from './video/Video';
 
 export const Root: React.FC = () => (
@@ -55,6 +56,9 @@ export const Root: React.FC = () => (
 		<Composition id="EmuSheet" component={EmuSheet} durationInFrames={1} fps={30} width={1920} height={560} />
 		<Composition id="EmuPeople" component={EmuPeople} durationInFrames={1} fps={30} width={1920} height={420} />
 		<Composition id="CleoSheet" component={CleoSheet} durationInFrames={1} fps={30} width={1920} height={560} />
+		<Composition id="DanceSheet" component={DanceSheet} durationInFrames={1} fps={30} width={1920} height={560} />
+		<Composition id="DancePeople" component={DancePeople} durationInFrames={1} fps={30} width={1920} height={400} />
+		<Composition id="DanceProps" component={DanceProps} durationInFrames={1} fps={30} width={1920} height={1000} />
 		<Composition id="CleoPeople" component={CleoPeople} durationInFrames={1} fps={30} width={1920} height={420} />
 		<Composition id="CleoProps" component={CleoProps} durationInFrames={1} fps={30} width={1920} height={900} />
 		<Composition id="EmuProps" component={EmuProps} durationInFrames={1} fps={30} width={1920} height={1080} />
@@ -67,5 +71,6 @@ export const Root: React.FC = () => (
 		<Composition id="Spartan" component={SpartanVideo} durationInFrames={SPARTAN_TOTAL} fps={30} width={1920} height={1080} />
 		<Composition id="Emu" component={EmuVideo} durationInFrames={EMU_TOTAL} fps={30} width={1920} height={1080} />
 		<Composition id="Cleo" component={CleoVideo} durationInFrames={CLEO_TOTAL} fps={30} width={1920} height={1080} />
+		<Composition id="Dance" component={DanceVideo} durationInFrames={DANCE_TOTAL} fps={30} width={1920} height={1080} />
 	</>
 );
