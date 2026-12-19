@@ -645,7 +645,7 @@ export const SHOTS_C: Record<string, React.FC> = {
 		const kick = step(f, 6) % 2 === 0;
 		return (
 			<BG>
-				<Base x={960} y={1119}><Person kind="townswoman" h={780} run={kick} eyes="x" mouth="o" arm="up" /></Base>
+				<Base x={960} y={1119}><Person kind="townswoman" h={780} run={kick} eyes="wide" mouth="o" arm="up" /></Base>
 				<Base x={480} y={1150} sx={1.2}><Person kind="townsman" h={900} arm="out" mouth="smile" over={<Purse />} /></Base>
 				<Base x={1440} y={1150} sx={1.2}><Person kind="townsman" h={900} arm="out" flip mouth="smile" over={<Purse />} /></Base>
 				<At x={1080} y={420}><Sym kind="sweat" s={0.8} /></At>
